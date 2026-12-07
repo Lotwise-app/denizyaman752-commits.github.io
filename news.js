@@ -1,7 +1,7 @@
 /* Generated from src/ – do not edit, run npm run build */
 (function(root) {
   "use strict";
-  var TOPICS = ["btc", "eth", "altcoins", "memecoins", "gold", "macro", "regulation", "exchanges"];
+  var TOPICS = ["btc", "eth", "altcoins", "memecoins", "gold", "silver", "macro", "regulation", "exchanges"];
   function pageLang() {
     var lang = (document.documentElement.getAttribute("lang") || "en").toLowerCase();
     if (lang.indexOf("pt") === 0) return "pt";
@@ -62,27 +62,19 @@
       return true;
     });
   }
-  var CRYPTO_TOPICS = ["btc", "eth", "altcoins", "memecoins"];
   function topicsForMarket(marketId) {
     var id = String(marketId || "").toUpperCase();
     if (id === "BTC") return ["btc"];
     if (id === "ETH") return ["eth"];
-    if (id === "XAU" || id === "XAG") return ["gold", "macro"];
+    if (id === "XAU") return ["gold"];
+    if (id === "XAG") return ["silver"];
     return [];
   }
   function itemMatchesMarket(item, marketId) {
     var topics = item && item.topics || [];
     var id = String(marketId || "").toUpperCase();
-    if (id === "XAU" || id === "XAG") {
-      if (topics.indexOf("gold") >= 0) return true;
-      if (topics.indexOf("macro") >= 0) {
-        for (var i = 0; i < CRYPTO_TOPICS.length; i++) {
-          if (topics.indexOf(CRYPTO_TOPICS[i]) >= 0) return false;
-        }
-        return true;
-      }
-      return false;
-    }
+    if (id === "XAU") return topics.indexOf("gold") >= 0;
+    if (id === "XAG") return topics.indexOf("silver") >= 0;
     var want = topicsForMarket(id);
     for (var j = 0; j < want.length; j++) {
       if (topics.indexOf(want[j]) >= 0) return true;

@@ -97,6 +97,7 @@ footer a{color:var(--ink)}
         <option value="altcoins" data-i18n="topic_altcoins">Altcoins</option>
         <option value="memecoins" data-i18n="topic_memecoins">Memecoins</option>
         <option value="gold" data-i18n="topic_gold">Gold</option>
+        <option value="silver" data-i18n="topic_silver">Silver</option>
         <option value="macro" data-i18n="topic_macro">Macro</option>
         <option value="regulation" data-i18n="topic_regulation">Regulation</option>
         <option value="exchanges" data-i18n="topic_exchanges">Exchanges / hacks</option>
@@ -120,7 +121,7 @@ footer a{color:var(--ink)}
 </main>
 <footer>
   <div class="wrap">
-    <div>Lotwise v1.6.4 · <a href="../" data-i18n="navCalc">Calculator</a> · <a href="../trade/" data-i18n="navTrade">Practice</a> · <a href="../journal/" data-i18n="navJournal">Journal</a> · <a href="../markets/" data-i18n="navMarkets">Markets today</a> · <a href="../news/" data-i18n="navNews">News</a> · <a href="../kontakt/" data-i18n="navContact">Contact</a> · <a href="../datenschutz/" data-i18n="navPrivacy">Privacy</a> · <a href="https://github.com/denizyaman752-commits/trading-companion">GitHub</a> · <a href="https://github.com/denizyaman752-commits/trading-companion/issues" data-i18n="bug">Report a bug</a> · <a href="https://github.com/Lotwise-app/lotwise-app.github.io/issues/new?template=translation.yml" data-i18n="reportTranslation">Report a translation issue</a></div>
+    <div>Lotwise v1.6.5 · <a href="../" data-i18n="navCalc">Calculator</a> · <a href="../trade/" data-i18n="navTrade">Practice</a> · <a href="../journal/" data-i18n="navJournal">Journal</a> · <a href="../markets/" data-i18n="navMarkets">Markets today</a> · <a href="../news/" data-i18n="navNews">News</a> · <a href="../kontakt/" data-i18n="navContact">Contact</a> · <a href="../datenschutz/" data-i18n="navPrivacy">Privacy</a> · <a href="https://github.com/denizyaman752-commits/trading-companion">GitHub</a> · <a href="https://github.com/denizyaman752-commits/trading-companion/issues" data-i18n="bug">Report a bug</a> · <a href="https://github.com/Lotwise-app/lotwise-app.github.io/issues/new?template=translation.yml" data-i18n="reportTranslation">Report a translation issue</a></div>
   </div>
 </footer>
 <script>
@@ -137,7 +138,7 @@ const T = {
     loading: "Loading…", loadFail: "Could not load news.", empty: "No headlines for this filter.",
     filterTopic: "Topic", filterLang: "Source language",
     topic_all: "All topics", topic_btc: "BTC", topic_eth: "ETH", topic_altcoins: "Altcoins", topic_memecoins: "Memecoins",
-    topic_gold: "Gold", topic_macro: "Macro", topic_regulation: "Regulation", topic_exchanges: "Exchanges / hacks",
+    topic_gold: "Gold", topic_silver: "Silver", topic_macro: "Macro", topic_regulation: "Regulation", topic_exchanges: "Exchanges / hacks",
     lang_page_en: "Page language + English", lang_all: "All languages",
     justNow: "just now", minsAgo: "%s min ago", hoursAgo: "%s h ago", daysAgo: "%s d ago",
     headlines: "Latest headlines", moreNews: "More news →"
@@ -154,7 +155,7 @@ const T = {
     loading: "Laden…", loadFail: "News konnten nicht geladen werden.", empty: "Keine Überschriften für diesen Filter.",
     filterTopic: "Thema", filterLang: "Sprache der Quelle",
     topic_all: "Alle Themen", topic_btc: "BTC", topic_eth: "ETH", topic_altcoins: "Altcoins", topic_memecoins: "Memecoins",
-    topic_gold: "Gold", topic_macro: "Makro", topic_regulation: "Regulierung", topic_exchanges: "Börsen / Hacks",
+    topic_gold: "Gold", topic_silver: "Silber", topic_macro: "Makro", topic_regulation: "Regulierung", topic_exchanges: "Börsen / Hacks",
     lang_page_en: "Seitensprache + Englisch", lang_all: "Alle Sprachen",
     justNow: "gerade eben", minsAgo: "vor %s Min.", hoursAgo: "vor %s Std.", daysAgo: "vor %s T.",
     headlines: "Aktuelle Überschriften", moreNews: "Mehr News →"
@@ -171,7 +172,7 @@ const T = {
     loading: "Yükleniyor…", loadFail: "Haberler yüklenemedi.", empty: "Bu filtre için başlık yok.",
     filterTopic: "Konu", filterLang: "Kaynak dili",
     topic_all: "Tüm konular", topic_btc: "BTC", topic_eth: "ETH", topic_altcoins: "Altcoinler", topic_memecoins: "Memecoinler",
-    topic_gold: "Altın", topic_macro: "Makro", topic_regulation: "Regülasyon", topic_exchanges: "Borsalar / hackler",
+    topic_gold: "Altın", topic_silver: "Gümüş", topic_macro: "Makro", topic_regulation: "Regülasyon", topic_exchanges: "Borsalar / hackler",
     lang_page_en: "Sayfa dili + İngilizce", lang_all: "Tüm diller",
     justNow: "az önce", minsAgo: "%s dk önce", hoursAgo: "%s sa önce", daysAgo: "%s g önce",
     headlines: "Son başlıklar", moreNews: "Daha fazla haber →"
@@ -188,7 +189,7 @@ const T = {
     loading: "جارٍ التحميل…", loadFail: "تعذّر تحميل الأخبار.", empty: "لا عناوين لهذا التصفية.",
     filterTopic: "الموضوع", filterLang: "لغة المصدر",
     topic_all: "كل المواضيع", topic_btc: "BTC", topic_eth: "ETH", topic_altcoins: "العملات البديلة", topic_memecoins: "ميمكوين",
-    topic_gold: "ذهب", topic_macro: "ماكرو", topic_regulation: "تنظيم", topic_exchanges: "منصات / اختراقات",
+    topic_gold: "ذهب", topic_silver: "فضة", topic_macro: "ماكرو", topic_regulation: "تنظيم", topic_exchanges: "منصات / اختراقات",
     lang_page_en: "لغة الصفحة + الإنجليزية", lang_all: "كل اللغات",
     justNow: "الآن", minsAgo: "منذ %s د", hoursAgo: "منذ %s س", daysAgo: "منذ %s ي",
     headlines: "أحدث العناوين", moreNews: "المزيد من الأخبار →"
@@ -205,7 +206,7 @@ const T = {
     loading: "Cargando…", loadFail: "No se pudieron cargar las noticias.", empty: "No hay titulares para este filtro.",
     filterTopic: "Tema", filterLang: "Idioma de la fuente",
     topic_all: "Todos los temas", topic_btc: "BTC", topic_eth: "ETH", topic_altcoins: "Altcoins", topic_memecoins: "Memecoins",
-    topic_gold: "Oro", topic_macro: "Macro", topic_regulation: "Regulación", topic_exchanges: "Exchanges / hacks",
+    topic_gold: "Oro", topic_silver: "Plata", topic_macro: "Macro", topic_regulation: "Regulación", topic_exchanges: "Exchanges / hacks",
     lang_page_en: "Idioma de la página + inglés", lang_all: "Todos los idiomas",
     justNow: "ahora mismo", minsAgo: "hace %s min", hoursAgo: "hace %s h", daysAgo: "hace %s d",
     headlines: "Últimos titulares", moreNews: "Más noticias →"
@@ -222,7 +223,7 @@ const T = {
     loading: "Загрузка…", loadFail: "Не удалось загрузить новости.", empty: "Нет заголовков для этого фильтра.",
     filterTopic: "Тема", filterLang: "Язык источника",
     topic_all: "Все темы", topic_btc: "BTC", topic_eth: "ETH", topic_altcoins: "Альткоины", topic_memecoins: "Мемкоины",
-    topic_gold: "Золото", topic_macro: "Макро", topic_regulation: "Регулирование", topic_exchanges: "Биржи / хаки",
+    topic_gold: "Золото", topic_silver: "Серебро", topic_macro: "Макро", topic_regulation: "Регулирование", topic_exchanges: "Биржи / хаки",
     lang_page_en: "Язык страницы + английский", lang_all: "Все языки",
     justNow: "только что", minsAgo: "%s мин назад", hoursAgo: "%s ч назад", daysAgo: "%s д назад",
     headlines: "Свежие заголовки", moreNews: "Ещё новости →"
@@ -239,7 +240,7 @@ const T = {
     loading: "Carregando…", loadFail: "Não foi possível carregar as notícias.", empty: "Nenhuma manchete para este filtro.",
     filterTopic: "Tema", filterLang: "Idioma da fonte",
     topic_all: "Todos os temas", topic_btc: "BTC", topic_eth: "ETH", topic_altcoins: "Altcoins", topic_memecoins: "Memecoins",
-    topic_gold: "Ouro", topic_macro: "Macro", topic_regulation: "Regulação", topic_exchanges: "Corretoras / hacks",
+    topic_gold: "Ouro", topic_silver: "Prata", topic_macro: "Macro", topic_regulation: "Regulação", topic_exchanges: "Corretoras / hacks",
     lang_page_en: "Idioma da página + inglês", lang_all: "Todos os idiomas",
     justNow: "agora mesmo", minsAgo: "há %s min", hoursAgo: "há %s h", daysAgo: "há %s d",
     headlines: "Últimas manchetes", moreNews: "Mais notícias →"

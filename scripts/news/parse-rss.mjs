@@ -1,5 +1,6 @@
 /**
- * Minimal RSS 2.0 / Atom parser for headlines only (no HTML body extraction).
+ * Minimal RSS 2.0 / Atom parser for headlines only (no full HTML body extraction).
+ * Captures a short plain-text description when present (for topic tagging only).
  */
 
 function decodeEntities(s) {
@@ -16,10 +17,26 @@ function decodeEntities(s) {
     .trim();
 }
 
+function stripHtml(s) {
+  return decodeEntities(String(s || "").replace(/<[^>]+>/g, " ")).replace(/\s+/g, " ").trim();
+}
+
 function tagText(block, tag) {
   const re = new RegExp(`<${tag}(?:\\s[^>]*)?>([\\s\\S]*?)</${tag}>`, "i");
   const m = block.match(re);
   return m ? decodeEntities(m[1]) : "";
+}
+
+function descriptionFromItem(block) {
+  const raw =
+    tagText(block, "description") ||
+    tagText(block, "summary") ||
+    tagText(block, "content") ||
+    tagText(block, "content:encoded") ||
+    "";
+  if (!raw) return "";
+  // Keep a short plain snippet for tagging — never store full article HTML in news.json.
+  return stripHtml(raw).slice(0, 400);
 }
 
 function linkFromItem(block) {
@@ -48,7 +65,7 @@ function pubDateFromItem(block) {
 }
 
 /**
- * Parse RSS/Atom XML into { title, link, publishedAt }[].
+ * Parse RSS/Atom XML into { title, link, publishedAt, description }[].
  * Never throws on malformed input — returns [].
  */
 export function parseFeed(xml) {
@@ -66,10 +83,12 @@ export function parseFeed(xml) {
       const title = tagText(block, "title");
       const link = linkFromItem(block);
       if (!title || !link) continue;
+      const description = descriptionFromItem(block);
       out.push({
         title: title.replace(/\s+/g, " ").trim(),
         link: link.trim(),
         publishedAt: pubDateFromItem(block),
+        description: description || undefined,
       });
     }
     return out;

@@ -7,7 +7,7 @@
     "navContact": "اتصل بنا",
     "navPrivacy": "الخصوصية",
     "title": "اتصل بنا",
-    "lead": "تواصل مع Lotwise عبر GitHub أو Fiverr أو المحادثة في الموقع. لا رقم هاتف ولا عنوان بريدي.",
+    "lead": "تواصل مع Lotwise عبر GitHub أو Fiverr. لا رقم هاتف ولا عنوان بريدي.",
     "ghTitle": "GitHub Issues",
     "ghText": "أبلغ عن أخطاء أو اطرح أسئلة أو اقترح تحسينات في متتبع المشكلات العام.",
     "ghBtn": "الإبلاغ عن خلل / فتح مشكلة",
@@ -15,8 +15,9 @@
     "fvText": "حاسبات مخصصة وتقارير Excel وأتمتة بيانات بـ Python.",
     "fvBtn": "ملف Fiverr",
     "chatTitle": "محادثة مباشرة",
-    "chatText": "استخدم زر المحادثة أسفل اليمين. الاتصال بـ tawk.to يبدأ فقط بعد موافقتك.",
-    "langAria": "اللغة"
+    "chatText": "ابدأ المحادثة المباشرة من مربع المساعدة «؟». الاتصال بـ tawk.to يبدأ فقط بعد موافقتك.",
+    "langAria": "اللغة",
+    "leadNoChat": "تواصل مع Lotwise عبر GitHub أو Fiverr. لا رقم هاتف ولا عنوان بريدي."
   },
   "es": {
     "navCalc": "Calculadora",
@@ -26,7 +27,7 @@
     "navContact": "Contacto",
     "navPrivacy": "Privacidad",
     "title": "Contacto",
-    "lead": "Contacta a Lotwise por GitHub, Fiverr o el chat del sitio. No hay teléfono ni dirección postal.",
+    "lead": "Contacta a Lotwise por GitHub o Fiverr. No hay teléfono ni dirección postal.",
     "ghTitle": "GitHub Issues",
     "ghText": "Reporta errores, haz preguntas o sugiere mejoras en el rastreador público de issues.",
     "ghBtn": "Reportar un error / abrir un issue",
@@ -34,8 +35,9 @@
     "fvText": "Calculadoras a medida, informes en Excel y automatización de datos con Python.",
     "fvBtn": "Perfil en Fiverr",
     "chatTitle": "Chat en vivo",
-    "chatText": "Usa el botón Chat abajo a la derecha. La conexión con tawk.to solo empieza después de que confirmes.",
-    "langAria": "Idioma"
+    "chatText": "Inicia el chat en vivo desde el diálogo de Ayuda “?”. La conexión con tawk.to solo empieza después de que confirmes.",
+    "langAria": "Idioma",
+    "leadNoChat": "Contacta a Lotwise por GitHub o Fiverr. No hay teléfono ni dirección postal."
   },
   "ru": {
     "navCalc": "Калькулятор",
@@ -45,7 +47,7 @@
     "navContact": "Контакты",
     "navPrivacy": "Конфиденциальность",
     "title": "Контакты",
-    "lead": "Свяжитесь с Lotwise через GitHub, Fiverr или чат на сайте. Телефона и почтового адреса нет.",
+    "lead": "Свяжитесь с Lotwise через GitHub или Fiverr. Телефона и почтового адреса нет.",
     "ghTitle": "GitHub Issues",
     "ghText": "Сообщайте об ошибках, задавайте вопросы или предлагайте улучшения в публичном трекере.",
     "ghBtn": "Сообщить об ошибке / создать issue",
@@ -53,8 +55,9 @@
     "fvText": "Индивидуальные калькуляторы, отчёты Excel и автоматизация данных на Python.",
     "fvBtn": "Профиль на Fiverr",
     "chatTitle": "Онлайн-чат",
-    "chatText": "Кнопка «Чат» внизу справа. Подключение к tawk.to только после вашего подтверждения.",
-    "langAria": "Язык"
+    "chatText": "Запустите онлайн-чат из окна справки «?». Подключение к tawk.to только после вашего подтверждения.",
+    "langAria": "Язык",
+    "leadNoChat": "Свяжитесь с Lotwise через GitHub или Fiverr. Телефона и почтового адреса нет."
   },
   "pt": {
     "navCalc": "Calculadora",
@@ -64,7 +67,7 @@
     "navContact": "Contato",
     "navPrivacy": "Privacidade",
     "title": "Contato",
-    "lead": "Fale com o Lotwise pelo GitHub, Fiverr ou o chat do site. Sem telefone nem endereço postal.",
+    "lead": "Fale com o Lotwise pelo GitHub ou Fiverr. Sem telefone nem endereço postal.",
     "ghTitle": "GitHub Issues",
     "ghText": "Reporte bugs, tire dúvidas ou sugira melhorias no rastreador público de issues.",
     "ghBtn": "Reportar um bug / abrir issue",
@@ -72,7 +75,8 @@
     "fvText": "Calculadoras sob medida, relatórios Excel e automação de dados com Python.",
     "fvBtn": "Perfil no Fiverr",
     "chatTitle": "Chat ao vivo",
-    "chatText": "Use o botão Chat no canto inferior direito. A conexão com o tawk.to só começa depois da sua confirmação.",
-    "langAria": "Idioma"
+    "chatText": "Inicie o chat ao vivo pelo diálogo de Ajuda “?”. A conexão com o tawk.to só começa depois da sua confirmação.",
+    "langAria": "Idioma",
+    "leadNoChat": "Fale com o Lotwise pelo GitHub ou Fiverr. Sem telefone nem endereço postal."
   }
 }

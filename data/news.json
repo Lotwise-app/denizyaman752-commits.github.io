@@ -1,6 +1,6 @@
 {
-  "fetchedAt": "2026-12-07T17:56:49.126Z",
-  "count": 100,
+  "fetchedAt": "2026-12-07T18:29:43.771Z",
+  "count": 62,
   "items": [
     {
       "title": "BlackRock, Coinbase and Galaxy Throw Weight Behind Bitcoin Quantum Defense Plan",
@@ -12,17 +12,6 @@
       "topics": [
         "btc",
         "exchanges"
-      ]
-    },
-    {
-      "title": "¿Cómo salvar a Monero de la amenaza cuántica? Sus desarrolladores discrepan",
-      "source": "CriptoNoticias",
-      "sourceId": "criptonoticias",
-      "link": "https://www.criptonoticias.com/tecnologia/como-salvar-monero-amenaza-cuantica-desarrolladores",
-      "publishedAt": "2026-12-07T17:44:46.000Z",
-      "lang": "es",
-      "topics": [
-        "regulation"
       ]
     },
     {
@@ -49,17 +38,6 @@
       ]
     },
     {
-      "title": "NEAR, entre avances fundamentales y señal técnica que puede invalidar su rebote",
-      "source": "CriptoNoticias",
-      "sourceId": "criptonoticias",
-      "link": "https://www.criptonoticias.com/mercados/near-entre-avances-fundamentales-senal-tecnica-puede-invalidar",
-      "publishedAt": "2026-12-07T17:18:02.000Z",
-      "lang": "es",
-      "topics": [
-        "regulation"
-      ]
-    },
-    {
       "title": "Bitcoin hovers below $50K as Tesla stock slides after SpaceX merger talks collapse",
       "source": "Cointelegraph",
       "sourceId": "cointelegraph",
@@ -71,30 +49,6 @@
       ]
     },
     {
-      "title": "How Investors Are Reacting To Perseus Mining (ASX:PRU) CFO Departure",
-      "source": "Yahoo Finance GC=F",
-      "sourceId": "yahoo-gcf",
-      "link": "https://finance.yahoo.com/markets/stocks/articles/investors-reacting-perseus-mining-asx-171031628.html?.tsrc=rss",
-      "publishedAt": "2026-12-07T17:10:31.000Z",
-      "lang": "en",
-      "topics": [
-        "gold",
-        "macro"
-      ]
-    },
-    {
-      "title": "Iraq’s foreign reserves fall 1.6% to $71.8bn in November",
-      "source": "Yahoo Finance GC=F",
-      "sourceId": "yahoo-gcf",
-      "link": "https://www.intellinews.com/iraqs-foreign-reserves-fall-1-6-to-71-8bn-in-november-2/?.tsrc=rss",
-      "publishedAt": "2026-12-07T17:06:27.000Z",
-      "lang": "en",
-      "topics": [
-        "gold",
-        "macro"
-      ]
-    },
-    {
       "title": "Bitcoin 41 Bin Doların Altını Gördü: Vadeli İşlemlerde 5,6 Milyar Dolarlık Tasfiye",
       "source": "Koin Bülteni",
       "sourceId": "koinbulteni",
@@ -102,30 +56,7 @@
       "publishedAt": "2026-12-07T17:05:54.000Z",
       "lang": "tr",
       "topics": [
-        "btc",
-        "gold"
-      ]
-    },
-    {
-      "title": "Seguridad poscuántica: llegó la próxima narrativa del mercado",
-      "source": "CriptoNoticias",
-      "sourceId": "criptonoticias",
-      "link": "https://www.criptonoticias.com/mercados/seguridad-poscuantica-llego-proxima-narrativa-mercado",
-      "publishedAt": "2026-12-07T17:02:54.000Z",
-      "lang": "es",
-      "topics": [
-        "regulation"
-      ]
-    },
-    {
-      "title": "NYSE owner ICE turns to Circle’s USDC for futures collateral as Wall Street embraces longer hours",
-      "source": "CoinDesk",
-      "sourceId": "coindesk",
-      "link": "https://www.coindesk.com/markets/2026/12/07/nyse-owner-ice-turns-to-circle-s-usdc-for-futures-collateral-as-wall-street-embraces-longer-hours",
-      "publishedAt": "2026-12-07T17:02:30.000Z",
-      "lang": "en",
-      "topics": [
-        "regulation"
+        "btc"
       ]
     },
     {
@@ -140,29 +71,6 @@
       ]
     },
     {
-      "title": "Trump’s new Social Security law: Does your check change in 2027? Here’s the fastest way to find out",
-      "source": "Yahoo Finance GC=F",
-      "sourceId": "yahoo-gcf",
-      "link": "https://finance.yahoo.com/economy/policy/articles/trump-social-security-law-does-165500974.html?.tsrc=rss",
-      "publishedAt": "2026-12-07T16:55:00.000Z",
-      "lang": "en",
-      "topics": [
-        "gold",
-        "macro"
-      ]
-    },
-    {
-      "title": "NYSE parent ICE to allow USDC as collateral for crypto futures",
-      "source": "Cointelegraph",
-      "sourceId": "cointelegraph",
-      "link": "https://cointelegraph.com/news/nyse-parent-ice-usdc-as-collateral-crypto-futures?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-      "publishedAt": "2026-12-07T16:52:29.000Z",
-      "lang": "en",
-      "topics": [
-        "regulation"
-      ]
-    },
-    {
       "title": "Bitcoin selloff triggers biggest liquidations since 2021 as losses hit records",
       "source": "CoinDesk",
       "sourceId": "coindesk",
@@ -171,17 +79,6 @@
       "lang": "en",
       "topics": [
         "btc"
-      ]
-    },
-    {
-      "title": "DTCC, Broadridge to bring onchain proxy voting to tokenized stocks in 2027",
-      "source": "The Block",
-      "sourceId": "theblock",
-      "link": "https://www.theblock.co/news/business/2026-12-07-dtcc-broadridge-onchain-proxy-voting-tokenized-equities-451118",
-      "publishedAt": "2026-12-07T16:46:42.000Z",
-      "lang": "en",
-      "topics": [
-        "regulation"
       ]
     },
     {
@@ -196,17 +93,6 @@
       ]
     },
     {
-      "title": "Moore Threads поставила 20 000 GPU для одного ИИ-кластера",
-      "source": "ForkLog",
-      "sourceId": "forklog",
-      "link": "https://forklog.com/moore-threads-postavila-20-000-gpu-dlya-odnogo-ii-klastera",
-      "publishedAt": "2026-12-07T16:45:00.000Z",
-      "lang": "ru",
-      "topics": [
-        "regulation"
-      ]
-    },
-    {
       "title": "BlackRock, Strategy y otros 7 gigantes respaldan el plan poscuántico de Bitcoin",
       "source": "CriptoNoticias",
       "sourceId": "criptonoticias",
@@ -215,28 +101,6 @@
       "lang": "es",
       "topics": [
         "btc"
-      ]
-    },
-    {
-      "title": "From Wall Street's trading floors to collateral: 3 tokenization trends for 2027",
-      "source": "CoinDesk",
-      "sourceId": "coindesk",
-      "link": "https://www.coindesk.com/business/2026/12/07/from-wall-street-s-trading-floors-to-collateral-3-tokenization-trends-for-2027",
-      "publishedAt": "2026-12-07T16:37:24.000Z",
-      "lang": "en",
-      "topics": [
-        "regulation"
-      ]
-    },
-    {
-      "title": "Chainalysis acquires AI-agent crypto payments startup Gen Labs in $100 million deal",
-      "source": "CoinDesk",
-      "sourceId": "coindesk",
-      "link": "https://www.coindesk.com/business/2026/12/07/chainalysis-acquires-ai-agent-crypto-payments-startup-gen-labs-in-usd100-million-deal",
-      "publishedAt": "2026-12-07T16:32:51.000Z",
-      "lang": "en",
-      "topics": [
-        "regulation"
       ]
     },
     {
@@ -296,17 +160,6 @@
       ]
     },
     {
-      "title": "Глава Microsoft призвал бизнес оценивать отдачу от расходов на ИИ",
-      "source": "ForkLog",
-      "sourceId": "forklog",
-      "link": "https://forklog.com/news/ai/glava-microsoft-prizval-biznes-otsenivat-otdachu-ot-rashodov-na-ii",
-      "publishedAt": "2026-12-07T16:14:59.000Z",
-      "lang": "ru",
-      "topics": [
-        "regulation"
-      ]
-    },
-    {
       "title": "Bitcoin’s extreme moves probably aren't going away. Here's why it matters",
       "source": "CoinDesk",
       "sourceId": "coindesk",
@@ -315,29 +168,6 @@
       "lang": "en",
       "topics": [
         "btc"
-      ]
-    },
-    {
-      "title": "DTCC's tokenized stocks are getting shareholder voting, with Broadridge's help",
-      "source": "CoinDesk",
-      "sourceId": "coindesk",
-      "link": "https://www.coindesk.com/business/2026/12/07/dtcc-s-tokenized-stocks-are-getting-shareholder-voting-with-broadridge-s-help",
-      "publishedAt": "2026-12-07T16:00:01.000Z",
-      "lang": "en",
-      "topics": [
-        "regulation"
-      ]
-    },
-    {
-      "title": "The Oil Lesson Warren Buffett Wrote in 1979",
-      "source": "Yahoo Finance GC=F",
-      "sourceId": "yahoo-gcf",
-      "link": "https://finance.yahoo.com/energy/articles/oil-lesson-warren-buffett-wrote-160000932.html?.tsrc=rss",
-      "publishedAt": "2026-12-07T16:00:00.000Z",
-      "lang": "en",
-      "topics": [
-        "gold",
-        "macro"
       ]
     },
     {
@@ -463,17 +293,6 @@
       ]
     },
     {
-      "title": "«No somos cripto»: El Salvador redefine su apuesta por los activos digitales",
-      "source": "CriptoNoticias",
-      "sourceId": "criptonoticias",
-      "link": "https://www.criptonoticias.com/mercados/no-cripto-salvador-redefine-apuesta-activos-digitales",
-      "publishedAt": "2026-12-07T15:12:09.000Z",
-      "lang": "es",
-      "topics": [
-        "regulation"
-      ]
-    },
-    {
       "title": "BC-Gold Futures",
       "source": "Yahoo Finance GC=F",
       "sourceId": "yahoo-gcf",
@@ -485,17 +304,6 @@
       ]
     },
     {
-      "title": "MiniMax ограничила доступ к ИИ-модели из-за опасений за криптографию",
-      "source": "ForkLog",
-      "sourceId": "forklog",
-      "link": "https://forklog.com/news/ai/minimax-ogranichila-dostup-k-ii-modeli-iz-za-opasenij-za-kriptografiyu",
-      "publishedAt": "2026-12-07T15:02:25.000Z",
-      "lang": "ru",
-      "topics": [
-        "regulation"
-      ]
-    },
-    {
       "title": "Tom Lee calls crypto selloff over AI and quantum fears a ‘fire, ready, aim’ reaction as Bitmine adds 8,623 ETH",
       "source": "The Block",
       "sourceId": "theblock",
@@ -504,17 +312,6 @@
       "lang": "en",
       "topics": [
         "eth"
-      ]
-    },
-    {
-      "title": "IOTA приостановила работу EVM после инцидента с переводами USDT на $300 000",
-      "source": "ForkLog",
-      "sourceId": "forklog",
-      "link": "https://forklog.com/iota-priostanovila-rabotu-evm-posle-intsidenta-s-perevodami-usdt-na-300-000",
-      "publishedAt": "2026-12-07T14:30:00.000Z",
-      "lang": "ru",
-      "topics": [
-        "regulation"
       ]
     },
     {
@@ -530,18 +327,6 @@
       ]
     },
     {
-      "title": "Value per Security",
-      "source": "Yahoo Finance GC=F",
-      "sourceId": "yahoo-gcf",
-      "link": "https://finance.yahoo.com/markets/commodities/articles/value-per-security-142700178.html?.tsrc=rss",
-      "publishedAt": "2026-12-07T14:27:00.000Z",
-      "lang": "en",
-      "topics": [
-        "gold",
-        "macro"
-      ]
-    },
-    {
       "title": "Asante Advances and Highlights Kubi Gold Project Readiness: Development Progress and Exploration Upside on the Ashanti Belt, Ghana",
       "source": "Yahoo Finance GC=F",
       "sourceId": "yahoo-gcf",
@@ -550,29 +335,6 @@
       "lang": "en",
       "topics": [
         "gold"
-      ]
-    },
-    {
-      "title": "Кибератаки затронули поставщиков Tesla и Apple",
-      "source": "ForkLog",
-      "sourceId": "forklog",
-      "link": "https://forklog.com/news/kiberataki-zatronuli-postavshhikov-tesla-i-apple",
-      "publishedAt": "2026-12-07T14:15:43.000Z",
-      "lang": "ru",
-      "topics": [
-        "regulation"
-      ]
-    },
-    {
-      "title": "Friday Selloff Scrambles Scoreboard While Weekly Index Levels Stay Mixed",
-      "source": "Yahoo Finance GC=F",
-      "sourceId": "yahoo-gcf",
-      "link": "https://finance.yahoo.com/markets/stocks/articles/friday-selloff-scrambles-scoreboard-while-141400031.html?.tsrc=rss",
-      "publishedAt": "2026-12-07T14:14:00.000Z",
-      "lang": "en",
-      "topics": [
-        "gold",
-        "macro"
       ]
     },
     {
@@ -598,17 +360,6 @@
       ]
     },
     {
-      "title": "Here’s what happened in crypto today",
-      "source": "Cointelegraph",
-      "sourceId": "cointelegraph",
-      "link": "https://cointelegraph.com/news/what-happened-in-crypto-today?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-      "publishedAt": "2026-12-07T14:10:09.000Z",
-      "lang": "en",
-      "topics": [
-        "regulation"
-      ]
-    },
-    {
       "title": "Arizona Gold & Silver names Evolution Mining executive to board",
       "source": "Yahoo Finance GC=F",
       "sourceId": "yahoo-gcf",
@@ -616,6 +367,7 @@
       "publishedAt": "2026-12-07T14:04:00.000Z",
       "lang": "en",
       "topics": [
+        "silver",
         "gold"
       ]
     },
@@ -653,17 +405,6 @@
       ]
     },
     {
-      "title": "UK to extend digital securities sandbox to 2032 under Project Athena",
-      "source": "Cointelegraph",
-      "sourceId": "cointelegraph",
-      "link": "https://cointelegraph.com/news/uk-project-athena-accelerate-financial-markets-tokenization?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-      "publishedAt": "2026-12-07T13:51:07.000Z",
-      "lang": "en",
-      "topics": [
-        "regulation"
-      ]
-    },
-    {
       "title": "BitMine Ethereum Arzının Yüzde 5’ine Dayandı: Staking Hesabı 259 Milyon Dolar",
       "source": "Koin Bülteni",
       "sourceId": "koinbulteni",
@@ -686,18 +427,6 @@
       ]
     },
     {
-      "title": "European Gas Falls Below €80 for First Time Since October",
-      "source": "Investing.com Commodities",
-      "sourceId": "investing-commodities",
-      "link": "https://www.investing.com/analysis/european-gas-falls-below-80-for-first-time-since-october-200693045",
-      "publishedAt": "2026-12-07T13:34:00.000Z",
-      "lang": "en",
-      "topics": [
-        "gold",
-        "macro"
-      ]
-    },
-    {
       "title": "Bitcoin’de 1,5 Milyar Dolarlık Hareket: Kuantum Riski İzlenen Adreslerden 2013’ten Beri En Hızlı Çıkış",
       "source": "Koin Bülteni",
       "sourceId": "koinbulteni",
@@ -717,29 +446,6 @@
       "lang": "en",
       "topics": [
         "btc"
-      ]
-    },
-    {
-      "title": "Will Barrick Mining Earnings Keep Shining Amid Production Worries?",
-      "source": "Yahoo Finance GC=F",
-      "sourceId": "yahoo-gcf",
-      "link": "https://finance.yahoo.com/markets/commodities/articles/barrick-mining-earnings-keep-shining-132300322.html?.tsrc=rss",
-      "publishedAt": "2026-12-07T13:23:00.000Z",
-      "lang": "en",
-      "topics": [
-        "gold",
-        "macro"
-      ]
-    },
-    {
-      "title": "Tesla и SpaceX прекратили переговоры об объединении",
-      "source": "ForkLog",
-      "sourceId": "forklog",
-      "link": "https://forklog.com/news/tesla-i-spacex-prekratili-peregovory-ob-obedinenii",
-      "publishedAt": "2026-12-07T13:20:29.000Z",
-      "lang": "ru",
-      "topics": [
-        "regulation"
       ]
     },
     {
@@ -776,30 +482,6 @@
       ]
     },
     {
-      "title": "How Much Franco Nevada Do You Really Get Through 3 ETFs?",
-      "source": "Yahoo Finance GC=F",
-      "sourceId": "yahoo-gcf",
-      "link": "https://finance.yahoo.com/markets/commodities/articles/much-franco-nevada-really-3-130823417.html?.tsrc=rss",
-      "publishedAt": "2026-12-07T13:08:23.000Z",
-      "lang": "en",
-      "topics": [
-        "gold",
-        "macro"
-      ]
-    },
-    {
-      "title": "United States Antimony provides Fourth Quarter 2026 Antimony Production Guidance",
-      "source": "Yahoo Finance GC=F",
-      "sourceId": "yahoo-gcf",
-      "link": "https://finance.yahoo.com/markets/commodities/articles/united-states-antimony-provides-fourth-130000741.html?.tsrc=rss",
-      "publishedAt": "2026-12-07T13:00:00.000Z",
-      "lang": "en",
-      "topics": [
-        "gold",
-        "macro"
-      ]
-    },
-    {
       "title": "Tectonic Metals Drills 440.74 m of 0.60 g/t Gold, 475.94 m of 0.48 g/t Gold and 347.73 m of 0.56 g/t Gold, Extending Mineralization to 350 Metres Vertical Depth at Flat Gold Project, Alaska",
       "source": "Yahoo Finance GC=F",
       "sourceId": "yahoo-gcf",
@@ -833,17 +515,6 @@
       ]
     },
     {
-      "title": "В Великобритании подготовят правила для токенизированных ценных бумаг к 2028 году",
-      "source": "ForkLog",
-      "sourceId": "forklog",
-      "link": "https://forklog.com/news/v-velikobritanii-podgotovyat-pravila-dlya-tokenizirovannyh-tsennyh-bumag-k-2028-godu",
-      "publishedAt": "2026-12-07T12:46:51.000Z",
-      "lang": "ru",
-      "topics": [
-        "regulation"
-      ]
-    },
-    {
       "title": "Coinbase to move European cash accounts to Luxembourg, uniting fiat and crypto arms",
       "source": "CoinDesk",
       "sourceId": "coindesk",
@@ -874,28 +545,6 @@
       "lang": "en",
       "topics": [
         "btc"
-      ]
-    },
-    {
-      "title": "Tesla ends SpaceX merger talks after failing to agree on valuation; Hyperliquid TSLA perp drops 9%",
-      "source": "CoinDesk",
-      "sourceId": "coindesk",
-      "link": "https://www.coindesk.com/markets/2026/12/07/tesla-ends-spacex-merger-talks-after-failing-to-agree-on-valuation-hyperliquid-tsla-perp-drops-9",
-      "publishedAt": "2026-12-07T12:00:36.000Z",
-      "lang": "en",
-      "topics": [
-        "regulation"
-      ]
-    },
-    {
-      "title": "Chainflip отложил перезапуск сети после ноябрьского взлома на $12 млн",
-      "source": "ForkLog",
-      "sourceId": "forklog",
-      "link": "https://forklog.com/chainflip-otlozhil-perezapusk-seti-posle-noyabrskogo-vzloma-na-12-mln",
-      "publishedAt": "2026-12-07T12:00:00.000Z",
-      "lang": "ru",
-      "topics": [
-        "regulation"
       ]
     },
     {
@@ -980,17 +629,6 @@
       ]
     },
     {
-      "title": "Биткоин отскочил почти на 17% от локального минимума после рекордной капитуляции",
-      "source": "ForkLog",
-      "sourceId": "forklog",
-      "link": "https://forklog.com/news/bitkoin-otskochil-pochti-na-17-ot-lokalnogo-minimuma-posle-rekordnoj-kapitulyatsii",
-      "publishedAt": "2026-12-07T11:00:00.000Z",
-      "lang": "ru",
-      "topics": [
-        "regulation"
-      ]
-    },
-    {
       "title": "Gold and the Macro: What Lies Ahead of the FOMC and 2027",
       "source": "Investing.com Commodities",
       "sourceId": "investing-commodities",
@@ -1000,17 +638,6 @@
       "topics": [
         "gold",
         "macro"
-      ]
-    },
-    {
-      "title": "Генпрокурор США заявил об отсутствии доказательств вины главы Nvidia",
-      "source": "ForkLog",
-      "sourceId": "forklog",
-      "link": "https://forklog.com/news/genprokuror-ssha-zayavil-ob-otsutstvii-dokazatelstv-viny-glavy-nvidia",
-      "publishedAt": "2026-12-07T10:38:54.000Z",
-      "lang": "ru",
-      "topics": [
-        "regulation"
       ]
     },
     {
@@ -1025,28 +652,6 @@
       ]
     },
     {
-      "title": "Japan’s SBI joins Nasdaq Ventures-led funding round for European tokenized settlement platform Seturion",
-      "source": "The Block",
-      "sourceId": "theblock",
-      "link": "https://www.theblock.co/news/business/2026-12-07-japans-sbi-seturion-450877",
-      "publishedAt": "2026-12-07T10:32:16.000Z",
-      "lang": "en",
-      "topics": [
-        "regulation"
-      ]
-    },
-    {
-      "title": "Lloyds launches blockchain wallet for tokenized deposits and money market funds",
-      "source": "The Block",
-      "sourceId": "theblock",
-      "link": "https://www.theblock.co/news/business/2026-12-07-lloyds-launches-blockchain-wallet-for-tokenized-deposits-and-money-market-funds-450872",
-      "publishedAt": "2026-12-07T10:21:59.000Z",
-      "lang": "en",
-      "topics": [
-        "regulation"
-      ]
-    },
-    {
       "title": "Goldreserven: China nutzt Goldpreis-Schwäche für weitere Käufe",
       "source": "Goldreporter",
       "sourceId": "goldreporter",
@@ -1055,28 +660,6 @@
       "lang": "de",
       "topics": [
         "gold"
-      ]
-    },
-    {
-      "title": "UK regulators set mid-2028 target for tokenized securities rules as digital gilt nears",
-      "source": "CoinDesk",
-      "sourceId": "coindesk",
-      "link": "https://www.coindesk.com/policy/2026/12/07/uk-regulators-set-mid-2028-target-for-tokenized-securities-rules-as-digital-gilt-nears",
-      "publishedAt": "2026-12-07T10:09:20.000Z",
-      "lang": "en",
-      "topics": [
-        "regulation"
-      ]
-    },
-    {
-      "title": "UK targets near-final tokenized securities framework by mid-2028",
-      "source": "Cointelegraph",
-      "sourceId": "cointelegraph",
-      "link": "https://cointelegraph.com/news/uk-plans-tokenized-securities-framework-mid-2028?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-      "publishedAt": "2026-12-07T10:08:30.000Z",
-      "lang": "en",
-      "topics": [
-        "regulation"
       ]
     },
     {
@@ -1111,17 +694,6 @@
       "topics": [
         "gold",
         "macro"
-      ]
-    },
-    {
-      "title": "Квантовый налог: рынок оценил биткоин по готовности к будущему",
-      "source": "ForkLog",
-      "sourceId": "forklog",
-      "link": "https://forklog.com/news/kvantovyj-nalog-rynok-otsenil-bitkoin-po-gotovnosti-k-budushhemu",
-      "publishedAt": "2026-12-07T08:58:50.000Z",
-      "lang": "ru",
-      "topics": [
-        "regulation"
       ]
     }
   ]

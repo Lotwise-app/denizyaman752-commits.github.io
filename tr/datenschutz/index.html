@@ -77,8 +77,8 @@ footer a{color:var(--ink)}
   <h2 data-i18n="h4">Çerezler, izleme, giriş</h2>
   <p data-i18n="p4">İzleme çerezi yok, analitik pikseli yok, hesap girişi yok.</p>
 
-  <h2 data-i18n="hChat">Canlı sohbet</h2>
-  <p data-i18n="pChat">İsteğe bağlı canlı sohbet tawk.to tarafından sağlanır. Yardım “?” penceresinden başlatın; betik yalnızca onayınızdan sonra yüklenir. IP adresiniz ve sohbet mesajlarınız tawk.to’ya iletilir; tawk.to çerez koyabilir.</p>
+  <h2 id="hChat" data-i18n="hChat">Canlı sohbet</h2>
+  <p id="pChat" data-i18n="pChat">İsteğe bağlı canlı sohbet tawk.to tarafından sağlanır. Yardım “?” penceresinden başlatın; betik yalnızca onayınızdan sonra yüklenir. IP adresiniz ve sohbet mesajlarınız tawk.to’ya iletilir; tawk.to çerez koyabilir.</p>
   <h2 data-i18n="hNews">Haber başlıkları</h2>
   <p data-i18n="pNews">Haber başlıkları, bu siteyle birlikte GitHub’da barındırılan bir JSON dosyasından yüklenir (herkese açık RSS beslemelerinden zamanlanmış bir GitHub Action ile güncellenir). Lotwise yalnızca başlık, kaynak adı, bağlantı, zaman, dil ve konuları saklar — makale metni veya görsel yok. Bir başlığa tıkladığınızda Lotwise’tan çıkıp yayıncının sitesine gidersiniz.</p>
   <h2 data-i18n="h5">İletişim</h2>
@@ -87,7 +87,7 @@ footer a{color:var(--ink)}
 </main>
 <footer>
   <div class="wrap">
-    <div>Lotwise v1.6.4 · <a href="../" data-i18n="navCalc">Hesaplayıcı</a> · <a href="../trade/" data-i18n="navTrade">Pratik</a> · <a href="../journal/" data-i18n="navJournal">Günlük</a> · <a href="../markets/" data-i18n="navMarkets">Piyasa bugün</a> · <a href="../news/" data-i18n="navNews">Haberler</a> · <a href="../kontakt/" data-i18n="navContact">İletişim</a> · <a href="../datenschutz/" data-i18n="navPrivacy">Gizlilik</a> · <a href="https://github.com/denizyaman752-commits/trading-companion">GitHub</a> · <a href="https://github.com/denizyaman752-commits/trading-companion/issues" data-i18n="bug">Hata bildir</a> · <a href="https://github.com/Lotwise-app/lotwise-app.github.io/issues/new?template=translation.yml" data-i18n="reportTranslation">Çeviri hatası bildir</a></div>
+    <div>Lotwise v1.6.5 · <a href="../" data-i18n="navCalc">Hesaplayıcı</a> · <a href="../trade/" data-i18n="navTrade">Pratik</a> · <a href="../journal/" data-i18n="navJournal">Günlük</a> · <a href="../markets/" data-i18n="navMarkets">Piyasa bugün</a> · <a href="../news/" data-i18n="navNews">Haberler</a> · <a href="../kontakt/" data-i18n="navContact">İletişim</a> · <a href="../datenschutz/" data-i18n="navPrivacy">Gizlilik</a> · <a href="https://github.com/denizyaman752-commits/trading-companion">GitHub</a> · <a href="https://github.com/denizyaman752-commits/trading-companion/issues" data-i18n="bug">Hata bildir</a> · <a href="https://github.com/Lotwise-app/lotwise-app.github.io/issues/new?template=translation.yml" data-i18n="reportTranslation">Çeviri hatası bildir</a></div>
   </div>
 </footer>
 <script>
@@ -403,12 +403,22 @@ document.querySelectorAll("[data-i18n]").forEach((el) => {
 <script src="../../lotwise-pwa.js?v=71dd0cda"></script>
 <script src="../../lotwise-native.js?v=476421c7"></script>
 
-<script src="../../lotwise-config.js?v=c2f7352c"></script>
+<script src="../../lotwise-config.js?v=f416a5ed"></script>
 <script>
 (function() {
-  var cfg = typeof LOTWISE_CONFIG !== "undefined" ? LOTWISE_CONFIG : null;
-  var prop = cfg && cfg.TAWK_PROPERTY_ID ? String(cfg.TAWK_PROPERTY_ID).trim() : "";
-  if (!prop || prop === "BITTE_EINTRAGEN") {
+  function tawkConfigured() {
+    try {
+      if (typeof window.__LW_TAWK_ID === "string" && window.__LW_TAWK_ID.trim() && window.__LW_TAWK_ID.trim() !== "BITTE_EINTRAGEN") return true;
+    } catch (e) {
+    }
+    var cfg = typeof LOTWISE_CONFIG !== "undefined" ? LOTWISE_CONFIG : null;
+    if (!cfg) return false;
+    var a = cfg.TAWK_PROPERTY_ID != null ? String(cfg.TAWK_PROPERTY_ID).trim() : "";
+    var b = cfg.TAWK_ID != null ? String(cfg.TAWK_ID).trim() : "";
+    var prop = a || b;
+    return !!(prop && prop !== "BITTE_EINTRAGEN");
+  }
+  if (!tawkConfigured()) {
     var h = document.getElementById("hChat");
     var p = document.getElementById("pChat");
     if (h) h.hidden = true;
@@ -417,7 +427,7 @@ document.querySelectorAll("[data-i18n]").forEach((el) => {
 })();
 </script>
 <script src="../../help-data.js?v=02edf4e2"></script>
-<script src="../../lotwise-chat.js?v=51177573"></script>
-<script src="../../lotwise-help.js?v=9e882bd7"></script>
+<script src="../../lotwise-chat.js?v=849deb95"></script>
+<script src="../../lotwise-help.js?v=4f6f6624"></script>
 </body>
 </html>

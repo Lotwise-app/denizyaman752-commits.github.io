@@ -1,6 +1,8 @@
 /**
  * Keyword → topic assignment for news headlines.
- * Topics: btc, eth, altcoins, memecoins, gold, macro, regulation, exchanges
+ * Topics: btc, eth, altcoins, memecoins, gold, silver, macro, regulation, exchanges
+ *
+ * Topics come ONLY from title (+ optional description). Source topicsHint is ignored.
  */
 export const TOPICS = [
   "btc",
@@ -8,17 +10,27 @@ export const TOPICS = [
   "altcoins",
   "memecoins",
   "gold",
+  "silver",
   "macro",
   "regulation",
   "exchanges",
 ];
 
-/** Hints that may fill when the title matched nothing (never crypto). */
-const HINT_ALLOW = new Set(["gold", "macro"]);
+/** Letter/digit class for Unicode-safe Turkish word boundaries (no ASCII-only \\b). */
+const WORD = "A-Za-z0-9_À-ÖØ-öø-ÿĂăÂâÇçĞğİıÖöŞşÜüА-яЁё\\u0600-\\u06FF";
 
 /** Turkish forms of “altın” that mean “under / to under”, not gold metal. */
-const GOLD_DENY_RE =
-  /\b(altına|altında|altını|altından|fiyatın\s+altında|under\s+the\s+price)\b/i;
+const GOLD_DENY_RE = new RegExp(
+  `(?<![${WORD}])(altına|altında|altını|altından|fiyatın\\s+altında|under\\s+the\\s+price)(?![${WORD}])`,
+  "i"
+);
+
+const GOLD_CLEAR_RE = new RegExp(
+  `(?<![${WORD}])(gold|xau(?:\\/usd)?|bullion|goldpreis|ذهب|золото|(?:ons|gram)\\s+altın|\\boro\\b|\\bouro\\b)(?![${WORD}])`,
+  "i"
+);
+
+const GOLD_ALTIN_RE = new RegExp(`(?<![${WORD}])altın(?![${WORD}])`, "i");
 
 const RULES = [
   {
@@ -38,9 +50,16 @@ const RULES = [
     re: /\b(altcoin|solana|sol\b|xrp\b|ripple|bnb\b|cardano|ada\b|chainlink|link\b|avalanche|avax|toncoin|polkadot|dot\b|polygon|matic)\b/i,
   },
   {
+    id: "silver",
+    re: new RegExp(
+      `(?<![${WORD}])(silver|xag(?:\\/usd)?|silber|plata|prata|серебро|فضة|gümüş)(?![${WORD}])`,
+      "i"
+    ),
+  },
+  {
     id: "gold",
     // Unambiguous metal terms only; Turkish altın handled separately with deny list.
-    re: /\b(gold|xau(?:\/usd)?|xag(?:\/usd)?|bullion|goldpreis|ذهب|золото|(?:ons|gram)\s+altın|\baltın\b|\boro\b|\bouro\b)\b/i,
+    re: GOLD_CLEAR_RE,
   },
   {
     id: "macro",
@@ -60,16 +79,23 @@ function titleHitsGold(text) {
   if (GOLD_DENY_RE.test(text)) {
     // Deny ambiguous Turkish “under” forms even if “altın” stem appears nearby.
     // Still allow clear metal phrases like “ons altın”.
-    if (!/\b(ons|gram)\s+altın\b/i.test(text) && !/\b(gold|xau|xag|bullion|goldpreis|ذهب|золото|\boro\b|\bouro\b)\b/i.test(text)) {
+    if (!/(?:ons|gram)\s+altın/i.test(text) && !GOLD_CLEAR_RE.test(text)) {
       return false;
     }
   }
-  return RULES.find((r) => r.id === "gold").re.test(text);
+  if (GOLD_CLEAR_RE.test(text)) return true;
+  return GOLD_ALTIN_RE.test(text);
 }
 
-/** Return ordered unique topic ids matched in title (and optional source hints). */
-export function assignTopics(title, hints = []) {
-  const text = String(title || "");
+/**
+ * Return ordered unique topic ids matched in title (+ optional description).
+ * Second argument may be a description string, or a legacy hints array (ignored).
+ */
+export function assignTopics(title, descriptionOrHints) {
+  const description = Array.isArray(descriptionOrHints)
+    ? ""
+    : String(descriptionOrHints || "");
+  const text = [String(title || ""), description].filter(Boolean).join(" ");
   const out = [];
   const seen = new Set();
   for (const rule of RULES) {
@@ -81,50 +107,29 @@ export function assignTopics(title, hints = []) {
       out.push(rule.id);
     }
   }
-  // Source hints only when the title matched nothing — and never apply crypto hints.
-  if (out.length === 0) {
-    for (const h of hints || []) {
-      if (!HINT_ALLOW.has(h)) continue;
-      if (TOPICS.includes(h) && !seen.has(h)) {
-        seen.add(h);
-        out.push(h);
-        if (out.length >= 2) break;
-      }
-    }
-  }
   return out;
 }
-
-const CRYPTO_TOPICS = ["btc", "eth", "altcoins", "memecoins"];
 
 /** Map market card id → preferred topic filters */
 export function topicsForMarket(marketId) {
   const id = String(marketId || "").toUpperCase();
   if (id === "BTC") return ["btc"];
   if (id === "ETH") return ["eth"];
-  if (id === "XAU") return ["gold", "macro"];
-  if (id === "XAG") return ["gold", "macro"];
+  if (id === "XAU") return ["gold"];
+  if (id === "XAG") return ["silver"];
   return [];
 }
 
 /**
  * Whether a headline belongs on a markets card.
- * Gold/silver: gold topic, or macro without crypto topics (no BTC dump headlines).
+ * XAU = gold topic only; XAG = silver topic only (no macro-only).
  * BTC/ETH: matching crypto topic only.
  */
 export function itemMatchesMarket(item, marketId) {
   const topics = (item && item.topics) || [];
   const id = String(marketId || "").toUpperCase();
-  if (id === "XAU" || id === "XAG") {
-    if (topics.indexOf("gold") >= 0) return true;
-    if (topics.indexOf("macro") >= 0) {
-      for (let i = 0; i < CRYPTO_TOPICS.length; i++) {
-        if (topics.indexOf(CRYPTO_TOPICS[i]) >= 0) return false;
-      }
-      return true;
-    }
-    return false;
-  }
+  if (id === "XAU") return topics.indexOf("gold") >= 0;
+  if (id === "XAG") return topics.indexOf("silver") >= 0;
   const want = topicsForMarket(id);
   for (let i = 0; i < want.length; i++) {
     if (topics.indexOf(want[i]) >= 0) return true;

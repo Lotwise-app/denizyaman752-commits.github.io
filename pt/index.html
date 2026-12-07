@@ -234,7 +234,7 @@ footer a{color:var(--ink)}
 <footer>
   <div class="wrap">
     <div data-i18n="disclaimer">Somente cálculo. Sem sinais, sem auto-trading, sem assessoria de investimento. Margem e custos são estimativas; em gaps a perda pode ser maior. Liquidação é só estimativa (lição 6) – cada exchange calcula diferente.</div>
-    <div>Lotwise v1.6.4 · <a href="./" data-i18n="navCalc">Calculadora</a> · <a href="trade/" data-i18n="navTrade">Prática</a> · <a href="journal/" data-i18n="navJournal">Diário</a> · <a href="markets/" data-i18n="navMarkets">Mercados hoje</a> · <a href="news/" data-i18n="navNews">Notícias</a> · <a href="kontakt/" data-i18n="navContact">Contato</a> · <a href="datenschutz/" data-i18n="navPrivacy">Privacidade</a> · <a href="https://github.com/denizyaman752-commits/trading-companion">GitHub</a> · <a href="https://github.com/denizyaman752-commits/trading-companion/issues" data-i18n="bug">Reportar um bug</a> · <a href="https://github.com/Lotwise-app/lotwise-app.github.io/issues/new?template=translation.yml" data-i18n="reportTranslation">Reportar problema de tradução</a></div>
+    <div>Lotwise v1.6.5 · <a href="./" data-i18n="navCalc">Calculadora</a> · <a href="trade/" data-i18n="navTrade">Prática</a> · <a href="journal/" data-i18n="navJournal">Diário</a> · <a href="markets/" data-i18n="navMarkets">Mercados hoje</a> · <a href="news/" data-i18n="navNews">Notícias</a> · <a href="kontakt/" data-i18n="navContact">Contato</a> · <a href="datenschutz/" data-i18n="navPrivacy">Privacidade</a> · <a href="https://github.com/denizyaman752-commits/trading-companion">GitHub</a> · <a href="https://github.com/denizyaman752-commits/trading-companion/issues" data-i18n="bug">Reportar um bug</a> · <a href="https://github.com/Lotwise-app/lotwise-app.github.io/issues/new?template=translation.yml" data-i18n="reportTranslation">Reportar problema de tradução</a></div>
   </div>
 </footer>
 <script src="../engine.js?v=c8d100cb"></script>
@@ -396,8 +396,14 @@ var __spreadProps = (a, b) => __defProps(a, __getOwnPropDescs(b));
       applyExchangeFeeDefaults2(calcEx);
       marketDataEx = calcEx;
       loadPairSpec(pair);
-      if (!userEditedPs) seedExamplePrices(pair);
-      else compute2();
+      if (!userEditedPs) {
+        clearPsLevels2();
+        priceAwaitingLive = true;
+        netNote = t("priceLoading");
+        showNetNote2();
+        compute2();
+        seedExamplePrices(pair);
+      } else compute2();
     });
     const pairSel = box.querySelector("#i_pair");
     if (pairSel) pairSel.addEventListener("change", () => {
@@ -410,8 +416,14 @@ var __spreadProps = (a, b) => __defProps(a, __getOwnPropDescs(b));
       ensureExchangeForPair2(pair);
       renderFields2();
       loadPairSpec(pair);
-      if (!userEditedPs) seedExamplePrices(pair);
-      else compute2();
+      if (!userEditedPs) {
+        clearPsLevels2();
+        priceAwaitingLive = true;
+        netNote = t("priceLoading");
+        showNetNote2();
+        compute2();
+        seedExamplePrices(pair);
+      } else compute2();
     });
     box.querySelectorAll("[data-risk-unit]").forEach((btn) => btn.addEventListener("click", () => setRiskUnit2(btn.dataset.riskUnit)));
     const liveBtn = box.querySelector("#livePriceBtn");
@@ -554,20 +566,9 @@ var __spreadProps = (a, b) => __defProps(a, __getOwnPropDescs(b));
     if (s) s.value = "";
     if (tp) tp.value = "";
   }, applyFallbackLevels2 = function(base) {
-    if (deepLinkPair || priceAwaitingLive) {
-      clearPsLevels2();
-      netNote = t("priceFailed");
-      priceAwaitingLive = false;
-      showNetNote2();
-      compute2();
-      return;
-    }
-    const entry = FALLBACK_ENTRY[base] || FALLBACK_ENTRY.BTC;
-    const tick = FALLBACK_TICK[base] || null;
-    const levels = exampleTradeLevels({ side, entry, tick });
-    writePsLevels2(levels);
-    stopCoach = false;
-    if (netNote === t("priceFailed") || netNote === t("priceLoading")) netNote = "";
+    clearPsLevels2();
+    netNote = t("priceFailed");
+    priceAwaitingLive = false;
     showNetNote2();
     compute2();
   }, setRiskUnit2 = function(unit) {
@@ -646,6 +647,11 @@ var __spreadProps = (a, b) => __defProps(a, __getOwnPropDescs(b));
     document.querySelectorAll(".f").forEach((el) => el.classList.remove("bad"));
     try {
       if (tab === "ps") {
+        if (priceAwaitingLive) {
+          out.innerHTML = '<div class="soft">'.concat(esc(t("priceLoading")), "</div>");
+          showNetNote2();
+          return;
+        }
         const stopRaw = (values.ps.stop || "").trim();
         if (isValidStopNumber2(stopRaw)) stopCoach = false;
         if (!stopRaw) {
@@ -2214,9 +2220,13 @@ var __spreadProps = (a, b) => __defProps(a, __getOwnPropDescs(b));
     } catch (e) {
     }
   })();
+  let rememberedPair = false;
   try {
     const savedPair = localStorage.getItem("lw_pair");
-    if (savedPair && PAIRS.indexOf(savedPair) >= 0) pair = savedPair;
+    if (savedPair && PAIRS.indexOf(savedPair) >= 0) {
+      pair = savedPair;
+      rememberedPair = true;
+    }
     const savedUnit = localStorage.getItem("lw_risk_unit");
     if (savedUnit === "%" || savedUnit === "USDT") riskUnit = savedUnit;
   } catch (e) {
@@ -2242,11 +2252,6 @@ var __spreadProps = (a, b) => __defProps(a, __getOwnPropDescs(b));
           values.ps.exchange = calcEx;
           marketDataEx = calcEx;
         }
-        values.ps.entry = "";
-        values.ps.stop = "";
-        values.ps.tp = "";
-        priceAwaitingLive = true;
-        netNote = "";
       }
       if (qe) marketsEntryOverride = String(qe).trim().replace(",", ".");
       else {
@@ -2262,7 +2267,20 @@ var __spreadProps = (a, b) => __defProps(a, __getOwnPropDescs(b));
     } catch (e) {
     }
   })();
+  if (!marketsEntryOverride) {
+    values.ps.entry = "";
+    values.ps.stop = "";
+    values.ps.tp = "";
+    priceAwaitingLive = true;
+    netNote = "";
+  }
   try {
+    if (pair === "XAU" || pair === "XAG") {
+      const allowed = exchangesForPair2(pair);
+      calcEx = allowed.indexOf("okx") >= 0 ? "okx" : allowed[0] || "okx";
+      values.ps.exchange = calcEx;
+      marketDataEx = calcEx;
+    }
     ensureExchangeForPair2(pair);
   } catch (e) {
   }
@@ -2746,6 +2764,9 @@ var __spreadProps = (a, b) => __defProps(a, __getOwnPropDescs(b));
       stopCoach = false;
       userEditedPs = false;
       autoLevels = null;
+      clearPsLevels2();
+      priceAwaitingLive = true;
+      netNote = t("priceLoading");
     }
     renderFields2();
     compute2();
@@ -2821,8 +2842,8 @@ var __spreadProps = (a, b) => __defProps(a, __getOwnPropDescs(b));
 <script src="../migrate.js?v=76c3bda3"></script>
 <script src="../lotwise-pwa.js?v=71dd0cda"></script>
 <script src="../lotwise-native.js?v=476421c7"></script>
-<script src="../lotwise-config.js?v=c2f7352c"></script>
+<script src="../lotwise-config.js?v=f416a5ed"></script>
 <script src="../help-data.js?v=02edf4e2"></script>
-<script src="../lotwise-chat.js?v=51177573"></script>
-<script src="../lotwise-help.js?v=9e882bd7"></script>
+<script src="../lotwise-chat.js?v=849deb95"></script>
+<script src="../lotwise-help.js?v=4f6f6624"></script>
 </body></html>

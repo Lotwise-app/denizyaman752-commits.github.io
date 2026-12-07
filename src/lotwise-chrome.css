@@ -66,3 +66,27 @@
     flex-direction: row-reverse;
   }
 }
+
+/* Dark scrollbars for dense tables / panels (journal, practice, help) */
+.tablewrap,
+#lwHelpPanel,
+#lwHelpLog {
+  scrollbar-color: #24314F #0B1220;
+}
+.tablewrap::-webkit-scrollbar,
+#lwHelpPanel::-webkit-scrollbar,
+#lwHelpLog::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+.tablewrap::-webkit-scrollbar-track,
+#lwHelpPanel::-webkit-scrollbar-track,
+#lwHelpLog::-webkit-scrollbar-track {
+  background: #0B1220;
+}
+.tablewrap::-webkit-scrollbar-thumb,
+#lwHelpPanel::-webkit-scrollbar-thumb,
+#lwHelpLog::-webkit-scrollbar-thumb {
+  background: #24314F;
+  border-radius: 8px;
+}
