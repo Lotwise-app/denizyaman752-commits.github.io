@@ -31,6 +31,8 @@ CALC_DE = f"{BASE}/de/"
 CALC_TR = f"{BASE}/tr/"
 JOURNAL_DE = f"{BASE}/de/journal/"
 JOURNAL_TR = f"{BASE}/tr/journal/"
+MARKETS = f"{BASE}/markets/"
+MARKETS_DE = f"{BASE}/de/markets/"
 KONTAKT = f"{BASE}/kontakt/"
 DATENSCHUTZ = f"{BASE}/datenschutz/"
 TF = {"1m":60000,"5m":300000,"15m":900000,"1h":3600000,"4h":14400000,"1d":86400000,
@@ -1083,7 +1085,8 @@ print("=== v1.4 C chat"); run_v14_c_chat()
 def run_v14_d_pwa():
     """Manifest, SW registration, install UI, market hosts never cached."""
     sw = (ROOT / "sw.js").read_text()
-    check("lotwise-v1.4.1" in sw, "SW cache name v1.4.1")
+    check("lotwise-v1.5" in sw, "SW cache name v1.5")
+    check("/markets/" in sw and "calendar-data.js" in sw, "SW precaches markets shell")
     check("fapi.binance.com" in sw and "api.bybit.com" in sw, "SW lists market hosts")
     check("MARKET_HOSTS" in sw and "isMarket" in sw, "SW market bypass present")
     check("if (isMarket(req.url)) return" in sw or "if(isMarket(req.url))return" in sw.replace(" ", ""),
@@ -1345,6 +1348,61 @@ def run_v14_0_live_fixes():
         ctx.close(); b.close()
 
 print("=== v1.4.1 live-test fixes"); run_v14_0_live_fixes()
+
+
+def run_v15_markets():
+    """Markets today page: disclaimer, calendar offline from file, nav, help FAQs."""
+    check((ROOT / "markets" / "index.html").is_file(), "markets page built")
+    check((ROOT / "calendar-data.js").is_file() and (ROOT / "markets-math.js").is_file(), "markets JS built")
+    cal = (ROOT / "calendar-data.js").read_text()
+    check("federalreserve.gov" in cal and "bls.gov" in cal and "bea.gov" in cal, "calendar cites official sources")
+    check("12, 9" in cal.replace(" ", "") or "2026,12,9" in cal.replace(" ", "") or
+          "FOMC_2026" in cal, "FOMC Dec 2026 dates coded in calendar")
+    with sync_playwright() as pw:
+        b = pw.chromium.launch()
+        ctx = b.new_context(viewport={"width": 390, "height": 844})
+        # Offline calendar: block market hosts, allow local
+        ctx.route("https://www.okx.com/**", lambda route, req: route.abort())
+        ctx.route("https://fapi.binance.com/**", lambda route, req: route.abort())
+        pg = ctx.new_page()
+        pg.goto(MARKETS)
+        pg.wait_for_selector("#calBox")
+        pg.wait_for_timeout(400)
+        body = pg.inner_text("main")
+        check("Information only" in body or "No signals" in body or "no investment" in body.lower(),
+              "markets disclaimer visible")
+        check(pg.query_selector('[data-market="BTC"]') is not None, "BTC card")
+        check(pg.query_selector('[data-market="XAU"]') is not None, "Gold card")
+        cal_txt = pg.inner_text("#calBox")
+        check("official" in cal_txt.lower() or "as of" in cal_txt.lower() or "2026-12-07" in cal_txt,
+              "calendar as-of note (%r)" % cal_txt[:120])
+        # Calendar entries only from file – page should still render without network prices
+        check("CPI" in cal_txt or "FOMC" in cal_txt or "Employment" in cal_txt or "NFP" in cal_txt or "Next" in cal_txt or "important" in cal_txt.lower(),
+              "calendar shows event chrome offline")
+        # Nav
+        check(pg.query_selector('a[data-i18n="navMarkets"][aria-current="page"]') is not None, "markets nav current")
+        # DE locale
+        pg.goto(MARKETS_DE)
+        pg.wait_for_selector("#calBox")
+        de = pg.inner_text("main")
+        check("Nur Information" in de or "Keine Signale" in de, "DE disclaimer")
+        # Help FAQs
+        pg.goto(CALC)
+        pg.wait_for_function("typeof LotwiseHelp !== 'undefined'", timeout=8000)
+        for q, expect in (
+            ("What is CPI?", "what-is-cpi"),
+            ("What is NFP?", "what-is-nfp"),
+            ("What is FOMC?", "what-is-fomc"),
+            ("What does prior-day high mean?", "prior-day-high"),
+            ("Which session is active now?", "which-session"),
+        ):
+            res = pg.evaluate("(q) => LotwiseHelp.ask(q)", q)
+            check(res.get("type") == "hit" and res.get("entry", {}).get("id") == expect,
+                  "help %r → %s" % (q, expect))
+        ctx.close(); b.close()
+
+print("=== v1.5 markets"); run_v15_markets()
+
 
 def run_v14_e_store():
     """Store prep artifacts present; assetlinks placeholder; .nojekyll."""

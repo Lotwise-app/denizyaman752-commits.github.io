@@ -111,7 +111,8 @@ footer a{color:var(--ink)}
 <header>
   <div class="wrap top">
     <a class="brand" href="../"><span class="logo"><svg width="18" height="18" viewBox="0 0 20 20" fill="none"><path d="M3 14l4-5 3 3 6-8" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Lotwise</a>
-    <nav class="nav"><a href="../" data-i18n="navCalc">Calculator</a><a href="./" aria-current="page" data-i18n="navTrade">Practice</a><a href="../journal/" data-i18n="navJournal">Journal</a></nav>
+    <nav class="nav"><a href="../" data-i18n="navCalc">Calculator</a><a href="./" aria-current="page" data-i18n="navTrade">Practice</a><a href="../journal/" data-i18n="navJournal">Journal</a>
+        <a href="../markets/" data-i18n="navMarkets">Markets today</a></nav>
     <div class="lang" role="group" aria-label="Language">
       <a href="/trade/" hreflang="en" data-lang="en" aria-current="page">EN</a>
       <a href="/de/trade/" hreflang="de" data-lang="de">DE</a>
@@ -219,7 +220,7 @@ footer a{color:var(--ink)}
 <footer>
   <div class="wrap">
     <p data-i18n="disclaimer">Simulation for learning. No signals, no investment advice. Real fills, fees and liquidation rules differ by exchange. Public market data from Binance, OKX, Bybit and other exchanges.</p>
-    <p>Lotwise v1.4.1 · <a href="../" data-i18n="navCalc">Calculator</a> · <a href="../journal/" data-i18n="navJournal">Journal</a> · <a href="https://github.com/denizyaman752-commits/trading-companion">GitHub</a> · <a href="https://github.com/denizyaman752-commits/trading-companion/issues" data-i18n="bug">Report a bug</a> · <a href="../kontakt/" data-i18n="navContact">Contact</a> · <a href="../datenschutz/" data-i18n="navPrivacy">Privacy</a></p>
+    <p>Lotwise v1.5 · <a href="../" data-i18n="navCalc">Calculator</a> · <a href="../journal/" data-i18n="navJournal">Journal</a> · <a href="https://github.com/denizyaman752-commits/trading-companion">GitHub</a> · <a href="https://github.com/denizyaman752-commits/trading-companion/issues" data-i18n="bug">Report a bug</a> · <a href="../kontakt/" data-i18n="navContact">Contact</a> · <a href="../datenschutz/" data-i18n="navPrivacy">Privacy</a></p>
   </div>
 </footer>
 
@@ -229,7 +230,7 @@ footer a{color:var(--ink)}
 /* ============================================================ texts ===== */
 const T = {
   en: {
-    navCalc: "Calculator", navTrade: "Practice", navJournal: "Journal", navContact: "Contact", navPrivacy: "Privacy", title: "Practice trading with virtual money",
+    navCalc: "Calculator", navTrade: "Practice", navJournal: "Journal", navMarkets: "Markets today", navContact: "Contact", navPrivacy: "Privacy", title: "Practice trading with virtual money",
     lead: "Live charts from Binance, OKX, Bybit and others, paper trading with fees, slippage and funding, and replay of past markets – without risking real money.",
     notice: "Virtual money only. This page cannot place real orders: it has no access to any exchange account and needs no API key.",
     live: "Live", replay: "Replay", exchange: "Exchange", symbol: "Market", tf: "Timeframe", start: "Start time", load: "Load",
@@ -297,7 +298,7 @@ const T = {
     metalNote: "Perpetual contract on OKX (price in USDT) – not identical to the spot gold price XAU/USD."
   },
   de: {
-    navCalc: "Rechner", navTrade: "Üben", navJournal: "Journal", navContact: "Kontakt", navPrivacy: "Datenschutz", title: "Trading üben mit virtuellem Geld",
+    navCalc: "Rechner", navTrade: "Üben", navJournal: "Journal", navMarkets: "Markt heute", navContact: "Kontakt", navPrivacy: "Datenschutz", title: "Trading üben mit virtuellem Geld",
     lead: "Live-Charts von Binance, OKX, Bybit und weitere, Paper Trading mit Gebühren, Slippage und Funding und Replay vergangener Märkte – ohne echtes Geld zu riskieren.",
     notice: "Nur virtuelles Geld. Diese Seite kann keine echten Orders senden: Sie hat keinen Zugriff auf ein Börsenkonto und braucht keinen API-Schlüssel.",
     live: "Live", replay: "Replay", exchange: "Börse", symbol: "Markt", tf: "Zeitrahmen", start: "Startzeit", load: "Laden",
@@ -365,7 +366,7 @@ const T = {
     metalNote: "Perpetual-Kontrakt auf OKX (Preis in USDT) – nicht identisch mit dem Spot-Goldpreis XAU/USD."
   },
   tr: {
-    navCalc: "Hesaplayıcı", navTrade: "Pratik", navJournal: "Günlük", navContact: "İletişim", navPrivacy: "Gizlilik", title: "Sanal parayla trading pratiği",
+    navCalc: "Hesaplayıcı", navTrade: "Pratik", navJournal: "Günlük", navMarkets: "Piyasa bugün", navContact: "İletişim", navPrivacy: "Gizlilik", title: "Sanal parayla trading pratiği",
     lead: "Binance, OKX, Bybit ve diğerleri'ten canlı grafikler, komisyon, kayma ve funding dahil kâğıt üzerinde işlem ve geçmiş piyasaların tekrarı – gerçek para riske atmadan.",
     notice: "Sadece sanal para. Bu sayfa gerçek emir gönderemez: hiçbir borsa hesabına erişimi yoktur ve API anahtarı gerekmez.",
     live: "Canlı", replay: "Tekrar", exchange: "Borsa", symbol: "Piyasa", tf: "Zaman dilimi", start: "Başlangıç", load: "Yükle",

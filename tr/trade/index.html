@@ -112,7 +112,8 @@ footer a{color:var(--ink)}
 <header>
   <div class="wrap top">
     <a class="brand" href="../"><span class="logo"><svg width="18" height="18" viewBox="0 0 20 20" fill="none"><path d="M3 14l4-5 3 3 6-8" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Lotwise</a>
-    <nav class="nav"><a href="../" data-i18n="navCalc">Hesaplayıcı</a><a href="./" aria-current="page" data-i18n="navTrade">Pratik</a><a href="../journal/" data-i18n="navJournal">Günlük</a></nav>
+    <nav class="nav"><a href="../" data-i18n="navCalc">Hesaplayıcı</a><a href="./" aria-current="page" data-i18n="navTrade">Pratik</a><a href="../journal/" data-i18n="navJournal">Günlük</a>
+        <a href="../markets/" data-i18n="navMarkets">Piyasa bugün</a></nav>
     <div class="lang" role="group" aria-label="Language">
       <a href="/trade/" hreflang="en" data-lang="en" >EN</a>
       <a href="/de/trade/" hreflang="de" data-lang="de">DE</a>
@@ -220,7 +221,7 @@ footer a{color:var(--ink)}
 <footer>
   <div class="wrap">
     <p data-i18n="disclaimer">Öğrenmek için simülasyon. Sinyal yok, yatırım tavsiyesi değildir. Gerçek gerçekleşmeler, komisyonlar ve tasfiye kuralları borsaya göre değişir. Binance, OKX, Bybit ve diğer borsalardan herkese açık piyasa verileri.</p>
-    <p>Lotwise v1.4.1 · <a href="../" data-i18n="navCalc">Hesaplayıcı</a> · <a href="../journal/" data-i18n="navJournal">Günlük</a> · <a href="https://github.com/denizyaman752-commits/trading-companion">GitHub</a> · <a href="https://github.com/denizyaman752-commits/trading-companion/issues" data-i18n="bug">Hata bildir</a> · <a href="../kontakt/" data-i18n="navContact">İletişim</a> · <a href="../datenschutz/" data-i18n="navPrivacy">Gizlilik</a></p>
+    <p>Lotwise v1.5 · <a href="../" data-i18n="navCalc">Hesaplayıcı</a> · <a href="../journal/" data-i18n="navJournal">Günlük</a> · <a href="https://github.com/denizyaman752-commits/trading-companion">GitHub</a> · <a href="https://github.com/denizyaman752-commits/trading-companion/issues" data-i18n="bug">Hata bildir</a> · <a href="../kontakt/" data-i18n="navContact">İletişim</a> · <a href="../datenschutz/" data-i18n="navPrivacy">Gizlilik</a></p>
   </div>
 </footer>
 
@@ -232,6 +233,7 @@ const T = {
     navCalc: "Calculator",
     navTrade: "Practice",
     navJournal: "Journal",
+    navMarkets: "Markets today",
     navContact: "Contact",
     navPrivacy: "Privacy",
     title: "Practice trading with virtual money",
@@ -394,6 +396,7 @@ const T = {
     navCalc: "Rechner",
     navTrade: "\xDCben",
     navJournal: "Journal",
+    navMarkets: "Markt heute",
     navContact: "Kontakt",
     navPrivacy: "Datenschutz",
     title: "Trading \xFCben mit virtuellem Geld",
@@ -556,6 +559,7 @@ const T = {
     navCalc: "Hesaplay\u0131c\u0131",
     navTrade: "Pratik",
     navJournal: "G\xFCnl\xFCk",
+    navMarkets: "Piyasa bug\xFCn",
     navContact: "\u0130leti\u015Fim",
     navPrivacy: "Gizlilik",
     title: "Sanal parayla trading prati\u011Fi",
@@ -2287,10 +2291,10 @@ if (location.hash === "#replay") setMode("replay");
 else setMode("live");
 </script>
 
-<script src="../../lotwise-pwa.js?v=5bda737a"></script>
+<script src="../../lotwise-pwa.js?v=4c2a0dcc"></script>
 <script src="../../lotwise-native.js?v=476421c7"></script>
 
-<script src="../../help-data.js?v=12cf4a37"></script>
+<script src="../../help-data.js?v=e57556fa"></script>
 <script src="../../lotwise-help.js?v=f5dc773e"></script>
 <script src="../../lotwise-chat.js?v=9811aaa3"></script>
 </body>

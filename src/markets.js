@@ -1,0 +1,361 @@
+/**
+ * Lotwise /markets/ – fetch public candles/funding and render cards.
+ * Prices online only; calendar + explanations work offline.
+ */
+(function () {
+  "use strict";
+  if (typeof document === "undefined") return;
+
+  var MathH = typeof LotwiseMarketsMath !== "undefined" ? LotwiseMarketsMath : null;
+  var Cal = typeof LotwiseCalendar !== "undefined" ? LotwiseCalendar : null;
+  var lang = (document.documentElement.getAttribute("lang") || "en").slice(0, 2);
+  if (lang !== "de" && lang !== "tr") lang = "en";
+
+  var MARKETS = [
+    { id: "BTC", label: "BTC/USDT", kind: "crypto", okx: "BTC", binance: "BTC" },
+    { id: "ETH", label: "ETH/USDT", kind: "crypto", okx: "ETH", binance: "ETH" },
+    { id: "XAU", label: "XAU/USDT (Gold)", kind: "metal", okx: "XAU", binance: null },
+    { id: "XAG", label: "XAG/USDT (Silver)", kind: "metal", okx: "XAG", binance: null }
+  ];
+
+  function t(key) {
+    var dict = (window.LOTWISE_MARKETS_I18N && window.LOTWISE_MARKETS_I18N[lang]) || {};
+    return dict[key] != null ? dict[key] : key;
+  }
+
+  function fmtPrice(n, digits) {
+    if (n == null || !isFinite(n)) return "—";
+    var d = digits != null ? digits : (Math.abs(n) >= 1000 ? 2 : Math.abs(n) >= 1 ? 4 : 6);
+    var s = Number(n).toFixed(d).replace(/\.?0+$/, "");
+    if (lang === "de" || lang === "tr") s = s.replace(".", ",");
+    return s;
+  }
+
+  function fmtPct(n) {
+    if (n == null || !isFinite(n)) return "—";
+    var sign = n > 0 ? "+" : "";
+    var s = sign + n.toFixed(2);
+    if (lang === "de" || lang === "tr") s = s.replace(".", ",");
+    return s + " %";
+  }
+
+  function fmtFunding(n) {
+    if (n == null || !isFinite(n)) return "—";
+    var s = (n * 100).toFixed(4);
+    if (lang === "de" || lang === "tr") s = s.replace(".", ",");
+    return s + " %";
+  }
+
+  function fmtLocal(isoOrMs) {
+    var d = new Date(typeof isoOrMs === "number" ? isoOrMs : Date.parse(isoOrMs));
+    try {
+      return new Intl.DateTimeFormat(lang === "tr" ? "tr-TR" : lang === "de" ? "de-DE" : "en-GB", {
+        dateStyle: "medium", timeStyle: "short"
+      }).format(d);
+    } catch (e) {
+      return d.toISOString();
+    }
+  }
+
+  function countdown(ms) {
+    if (ms <= 0) return t("now");
+    var s = Math.floor(ms / 1000);
+    var d = Math.floor(s / 86400); s -= d * 86400;
+    var h = Math.floor(s / 3600); s -= h * 3600;
+    var m = Math.floor(s / 60);
+    if (d > 0) return d + "d " + h + "h";
+    if (h > 0) return h + "h " + m + "m";
+    return m + "m";
+  }
+
+  async function fetchJson(url) {
+    var res = await fetch(url, { cache: "no-store" });
+    if (!res.ok) throw new Error("HTTP " + res.status);
+    return res.json();
+  }
+
+  function mapOkxCandles(rows) {
+    // OKX: [ts, o, h, l, c, ...] newest first
+    return (rows || []).map(function (r) {
+      return { t: Number(r[0]), o: Number(r[1]), h: Number(r[2]), l: Number(r[3]), c: Number(r[4]) };
+    }).sort(function (a, b) { return a.t - b.t; });
+  }
+
+  function mapBinanceCandles(rows) {
+    return (rows || []).map(function (r) {
+      return { t: Number(r[0]), o: Number(r[1]), h: Number(r[2]), l: Number(r[3]), c: Number(r[4]) };
+    }).sort(function (a, b) { return a.t - b.t; });
+  }
+
+  async function fetchCandles(mkt, bar, limit) {
+    var lim = limit || 300;
+    try {
+      var okxBar = bar === "1D" ? "1Dutc" : bar;
+      var url = "https://www.okx.com/api/v5/market/candles?instId=" + mkt.okx + "-USDT-SWAP&bar=" + okxBar + "&limit=" + lim;
+      var j = await fetchJson(url);
+      if (j && j.code === "0" && j.data && j.data.length) {
+        return { candles: mapOkxCandles(j.data), source: "OKX" };
+      }
+    } catch (e) {}
+    if (mkt.binance) {
+      var iv = bar === "1D" ? "1d" : "1h";
+      var burl = "https://fapi.binance.com/fapi/v1/klines?symbol=" + mkt.binance + "USDT&interval=" + iv + "&limit=" + lim;
+      var rows = await fetchJson(burl);
+      return { candles: mapBinanceCandles(rows), source: "Binance" };
+    }
+    throw new Error("no data");
+  }
+
+  async function fetchMoreHistory(mkt, bar, afterTs, have) {
+    // OKX history-candles: after = earlier than
+    try {
+      var okxBar = bar === "1D" ? "1Dutc" : bar;
+      var url = "https://www.okx.com/api/v5/market/history-candles?instId=" + mkt.okx +
+        "-USDT-SWAP&bar=" + okxBar + "&limit=100&after=" + afterTs;
+      var j = await fetchJson(url);
+      if (j && j.code === "0" && j.data && j.data.length) {
+        var more = mapOkxCandles(j.data);
+        var map = {};
+        have.concat(more).forEach(function (c) { map[c.t] = c; });
+        return Object.keys(map).map(Number).sort(function (a, b) { return a - b; }).map(function (t) { return map[t]; });
+      }
+    } catch (e) {}
+    return have;
+  }
+
+  async function fetchFunding(mkt) {
+    if (mkt.kind !== "crypto") return null;
+    try {
+      var j = await fetchJson("https://www.okx.com/api/v5/public/funding-rate?instId=" + mkt.okx + "-USDT-SWAP");
+      var d = j && j.data && j.data[0];
+      if (d) return { rate: Number(d.fundingRate), next: Number(d.fundingTime), source: "OKX" };
+    } catch (e) {}
+    if (mkt.binance) {
+      try {
+        var b = await fetchJson("https://fapi.binance.com/fapi/v1/premiumIndex?symbol=" + mkt.binance + "USDT");
+        return { rate: Number(b.lastFundingRate), next: Number(b.nextFundingTime), source: "Binance" };
+      } catch (e2) {}
+    }
+    return null;
+  }
+
+  function drawMiniChart(canvas, candles, lines) {
+    if (!canvas || !candles || !candles.length) return;
+    var ctx = canvas.getContext("2d");
+    var dpr = window.devicePixelRatio || 1;
+    var w = canvas.clientWidth || 320;
+    var h = canvas.clientHeight || 140;
+    canvas.width = Math.floor(w * dpr);
+    canvas.height = Math.floor(h * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.clearRect(0, 0, w, h);
+    ctx.fillStyle = "#0B1220";
+    ctx.fillRect(0, 0, w, h);
+
+    var padL = 8, padR = 52, padT = 10, padB = 18;
+    var plotW = w - padL - padR, plotH = h - padT - padB;
+    var lo = Infinity, hi = -Infinity;
+    candles.forEach(function (c) {
+      if (c.l < lo) lo = c.l;
+      if (c.h > hi) hi = c.h;
+    });
+    (lines || []).forEach(function (ln) {
+      if (ln.value != null && isFinite(ln.value)) {
+        if (ln.value < lo) lo = ln.value;
+        if (ln.value > hi) hi = ln.value;
+      }
+    });
+    if (!isFinite(lo) || !isFinite(hi) || hi === lo) { hi = lo + 1; }
+    var span = hi - lo;
+    lo -= span * 0.05; hi += span * 0.05;
+    span = hi - lo;
+
+    function y(v) { return padT + (1 - (v - lo) / span) * plotH; }
+    function x(i) { return padL + (i / Math.max(1, candles.length - 1)) * plotW; }
+
+    // grid
+    ctx.strokeStyle = "#24314F";
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    ctx.moveTo(padL, padT); ctx.lineTo(padL, padT + plotH); ctx.lineTo(padL + plotW, padT + plotH);
+    ctx.stroke();
+
+    // candles
+    var bw = Math.max(1, plotW / candles.length * 0.6);
+    candles.forEach(function (c, i) {
+      var cx = x(i);
+      var up = c.c >= c.o;
+      ctx.strokeStyle = up ? "#22C55E" : "#EF4444";
+      ctx.fillStyle = ctx.strokeStyle;
+      ctx.beginPath();
+      ctx.moveTo(cx, y(c.h));
+      ctx.lineTo(cx, y(c.l));
+      ctx.stroke();
+      var top = y(Math.max(c.o, c.c)), bot = y(Math.min(c.o, c.c));
+      ctx.fillRect(cx - bw / 2, top, bw, Math.max(1, bot - top));
+    });
+
+    // labeled lines
+    (lines || []).forEach(function (ln) {
+      if (ln.value == null || !isFinite(ln.value)) return;
+      var yy = y(ln.value);
+      ctx.strokeStyle = ln.color || "#93A2C0";
+      ctx.setLineDash([4, 3]);
+      ctx.beginPath();
+      ctx.moveTo(padL, yy);
+      ctx.lineTo(padL + plotW, yy);
+      ctx.stroke();
+      ctx.setLineDash([]);
+      ctx.fillStyle = ln.color || "#93A2C0";
+      ctx.font = "11px Inter,system-ui,sans-serif";
+      ctx.textAlign = "left";
+      ctx.fillText(ln.label, padL + plotW + 4, yy + 3);
+    });
+  }
+
+  function hlRow(label, stats) {
+    if (!stats) return "<div class=\"row\"><span>" + label + "</span><span>—</span></div>";
+    return "<div class=\"row\"><span>" + label + "</span><span class=\"num\">" +
+      fmtPrice(stats.high) + " / " + fmtPrice(stats.low) +
+      (stats.close != null ? " · " + fmtPrice(stats.close) : "") +
+      "</span></div>";
+  }
+
+  function renderCard(mkt, data) {
+    var el = document.querySelector('[data-market="' + mkt.id + '"]');
+    if (!el) return;
+    if (!data || data.error) {
+      el.querySelector(".m-body").innerHTML = "<p class=\"err\">" + t("loadFail") + "</p>";
+      return;
+    }
+    var now = data.now;
+    var last = data.last;
+    var chg = data.changePct;
+    var chgCls = chg > 0 ? "up" : chg < 0 ? "down" : "";
+    var sessions = (data.sessions || []).map(function (s) {
+      var name = t("sess_" + s.id);
+      var act = s.active ? " active" : "";
+      var hl = (s.high != null) ? (fmtPrice(s.high) + " / " + fmtPrice(s.low)) : "—";
+      return "<div class=\"sess" + act + "\"><strong>" + name + "</strong><span class=\"num\">" + hl + "</span>" +
+        (s.active ? "<em>" + t("liveSession") + "</em>" : "") + "</div>";
+    }).join("");
+
+    var fundHtml = "";
+    if (mkt.kind === "crypto") {
+      fundHtml = "<div class=\"row\"><span>" + t("funding") + "</span><span class=\"num\">" +
+        fmtFunding(data.funding && data.funding.rate) + "</span></div>" +
+        "<div class=\"row\"><span>" + t("nextFunding") + "</span><span>" +
+        (data.funding && data.funding.next ? fmtLocal(data.funding.next) : "—") + "</span></div>";
+    }
+
+    var calcHref = (lang === "en" ? "/" : "/" + lang + "/") + "?pair=" + encodeURIComponent(mkt.id) +
+      "&entry=" + encodeURIComponent(String(last));
+
+    el.querySelector(".m-body").innerHTML =
+      "<div class=\"price-line\"><span class=\"big num\">" + fmtPrice(last) + "</span>" +
+      "<span class=\"chg " + chgCls + "\">" + fmtPct(chg) + " <small>" + t("sinceUtc") + "</small></span></div>" +
+      "<p class=\"src\">" + t("dataFrom") + " " + (data.source || "") + "</p>" +
+      hlRow(t("prevDay"), data.prevDay) +
+      hlRow(t("thisWeek"), data.week) +
+      hlRow(t("thisMonth"), data.month) +
+      "<div class=\"sess-wrap\"><div class=\"sess-title\">" + t("sessions") + "</div>" + sessions + "</div>" +
+      fundHtml +
+      "<canvas class=\"mini\" height=\"140\" aria-label=\"" + mkt.label + " chart\"></canvas>" +
+      "<a class=\"btn\" href=\"" + calcHref + "\">" + t("openCalc") + "</a>";
+
+    var canvas = el.querySelector("canvas.mini");
+    drawMiniChart(canvas, data.chart, [
+      { label: t("linePrevH"), value: data.prevDay && data.prevDay.high, color: "#F59E0B" },
+      { label: t("linePrevL"), value: data.prevDay && data.prevDay.low, color: "#F59E0B" },
+      { label: t("lineWeekH"), value: data.week && data.week.high, color: "#3B82F6" },
+      { label: t("lineWeekL"), value: data.week && data.week.low, color: "#3B82F6" }
+    ]);
+
+    el.querySelector("a.btn").addEventListener("click", function () {
+      try {
+        localStorage.setItem("lw_pair", mkt.id);
+        localStorage.setItem("lw_markets_entry", String(last));
+      } catch (e) {}
+    });
+  }
+
+  async function loadMarket(mkt) {
+    var now = Date.now();
+    var daily = await fetchCandles(mkt, "1D", 45);
+    var candles1d = daily.candles;
+    if (candles1d.length && candles1d[0].t > now - 40 * 86400000) {
+      candles1d = await fetchMoreHistory(mkt, "1D", candles1d[0].t, candles1d);
+    }
+    var hourly = await fetchCandles(mkt, "1H", 100);
+    var c1h = hourly.candles;
+    var source = daily.source;
+    var last = c1h.length ? c1h[c1h.length - 1].c : (candles1d.length ? candles1d[candles1d.length - 1].c : null);
+    var funding = await fetchFunding(mkt);
+    return {
+      now: now,
+      last: last,
+      source: source,
+      changePct: MathH.changeSinceUtcMidnight(c1h.length ? c1h : candles1d, last, now),
+      prevDay: MathH.prevDayStats(candles1d, now),
+      week: MathH.weekStats(candles1d, now),
+      month: MathH.monthStats(candles1d, now),
+      sessions: MathH.sessionStats(c1h, now),
+      chart: MathH.chartWindow(c1h, now, 3),
+      funding: funding
+    };
+  }
+
+  function renderCalendar() {
+    var box = document.getElementById("calBox");
+    if (!box || !Cal) return;
+    var now = Date.now();
+    var today = Cal.filterToday(now);
+    var week = Cal.filterThisWeek(now);
+    var next = Cal.nextImportant(now);
+    var expl = (Cal.explain[lang] || Cal.explain.en);
+
+    var html = "";
+    html += "<p class=\"cal-note\">" + t("calDisclaimer").replace("%s", Cal.asOf) + "</p>";
+    if (next) {
+      var left = Date.parse(next.utc) - now;
+      html += "<div class=\"cal-next\"><strong>" + t("nextEvent") + "</strong> " + next.name +
+        " · " + fmtLocal(next.utc) + " · " + countdown(left) +
+        "<div class=\"explain\">" + (expl[next.kind] || "") + "</div></div>";
+    }
+    html += "<h3>" + t("today") + "</h3>";
+    html += listEvents(today, expl) || "<p class=\"muted\">" + t("noneToday") + "</p>";
+    html += "<h3>" + t("thisWeekCal") + "</h3>";
+    html += listEvents(week, expl) || "<p class=\"muted\">" + t("noneWeek") + "</p>";
+    box.innerHTML = html;
+  }
+
+  function listEvents(list, expl) {
+    if (!list || !list.length) return "";
+    return "<ul class=\"cal-list\">" + list.map(function (e) {
+      return "<li><span class=\"imp " + e.importance + "\">" + e.importance + "</span> " +
+        "<strong>" + e.name + "</strong> · " + fmtLocal(e.utc) +
+        " <a href=\"" + e.sourceUrl + "\" target=\"_blank\" rel=\"noopener\">" + e.source + "</a>" +
+        "<div class=\"explain\">" + (expl[e.kind] || "") + "</div></li>";
+    }).join("") + "</ul>";
+  }
+
+  async function boot() {
+    if (!MathH) {
+      document.getElementById("marketsRoot").innerHTML = "<p class=\"err\">math missing</p>";
+      return;
+    }
+    renderCalendar();
+    for (var i = 0; i < MARKETS.length; i++) {
+      var m = MARKETS[i];
+      try {
+        var data = await loadMarket(m);
+        renderCard(m, data);
+      } catch (e) {
+        renderCard(m, { error: true });
+      }
+    }
+  }
+
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);
+  else boot();
+})();

@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lotwise – Markets today (Gold &amp; Crypto)</title>
+<meta name="description" content="Daily facts for BTC, ETH, gold and silver: price, prior-day and session highs/lows, US calendar. Information only – no signals.">
+<link rel="canonical" href="https://denizyaman752-commits.github.io/markets/">
+<link rel="alternate" hreflang="en" href="https://denizyaman752-commits.github.io/markets/">
+<link rel="alternate" hreflang="de" href="https://denizyaman752-commits.github.io/de/markets/">
+<link rel="alternate" hreflang="tr" href="https://denizyaman752-commits.github.io/tr/markets/">
+<link rel="alternate" hreflang="x-default" href="https://denizyaman752-commits.github.io/markets/">
+<meta property="og:title" content="Lotwise – Markets today">
+<meta property="og:description" content="Daily facts for BTC, ETH, gold and silver. Information only – no signals.">
+<meta property="og:url" content="https://denizyaman752-commits.github.io/markets/">
+<style>
+:root{--bg:#0B1220;--panel:#111A2E;--panel2:#16213A;--line:#24314F;--ink:#E6ECF7;--muted:#93A2C0;--accent:#3B82F6;--long:#22C55E;--short:#EF4444;--warn:#F59E0B}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:1120px;margin:0 auto;padding:0 max(4vw,16px)}
+.num{font-family:"JetBrains Mono",ui-monospace,Menlo,monospace;font-variant-numeric:tabular-nums}
+header{border-bottom:1px solid var(--line);background:linear-gradient(180deg,#0E1730,var(--bg))}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:22px 0;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;color:var(--ink);text-decoration:none}
+.logo{width:32px;height:32px;border-radius:8px;background:var(--accent);display:grid;place-items:center}
+.nav{display:flex;gap:4px;flex-wrap:wrap}
+.nav a{color:var(--muted);text-decoration:none;padding:6px 10px;border-radius:8px;font-weight:600;font-size:14px}
+.nav a[aria-current=page]{color:var(--ink);background:var(--panel2)}
+.lang{display:flex;gap:4px;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:4px}
+.lang a{color:var(--muted);text-decoration:none;padding:6px 12px;border-radius:7px;font-weight:600;font-size:14px;min-height:36px;display:inline-flex;align-items:center}
+.lang a[aria-current=page]{background:var(--panel2);color:var(--ink)}
+main{padding:28px 0 48px}
+h1{font-size:clamp(28px,4vw,40px);margin:0 0 10px;letter-spacing:-.01em}
+.lead{color:var(--muted);margin:0 0 16px;max-width:720px}
+.disclaimer{background:rgba(245,158,11,.1);border:1px solid var(--warn);color:#FDE68A;border-radius:12px;padding:12px 14px;margin:0 0 22px;font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+@media(max-width:860px){.grid{grid-template-columns:1fr}}
+.mcard{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px 16px 18px}
+.mcard h2{margin:0 0 10px;font-size:18px}
+.price-line{display:flex;flex-wrap:wrap;align-items:baseline;gap:10px 14px;margin-bottom:6px}
+.big{font-size:clamp(26px,4vw,34px);font-weight:600}
+.chg{font-weight:700}.chg.up{color:var(--long)}.chg.down{color:var(--short)}.chg small{font-weight:500;color:var(--muted)}
+.src,.muted{color:var(--muted);font-size:13px;margin:0 0 10px}
+.row{display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-bottom:1px solid var(--line);font-size:14px}
+.row span:first-child{color:var(--muted)}
+.sess-wrap{margin:12px 0 8px}
+.sess-title{font-size:13px;color:var(--muted);margin-bottom:6px;font-weight:600}
+.sess{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:8px 10px;border:1px solid var(--line);border-radius:10px;margin-bottom:6px;background:var(--bg)}
+.sess.active{border-color:var(--accent);background:rgba(59,130,246,.1)}
+.sess em{font-style:normal;font-size:12px;color:var(--accent);font-weight:700}
+.mini{width:100%;height:140px;margin:12px 0;border-radius:10px;border:1px solid var(--line);display:block}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 16px;border-radius:10px;background:var(--accent);color:#fff;font-weight:600;text-decoration:none;margin-top:4px}
+.err{color:#FCA5A5}
+.cal{margin-top:28px;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px}
+.cal h2{margin:0 0 8px;font-size:20px}
+.cal h3{margin:16px 0 8px;font-size:16px}
+.cal-note{font-size:13px;color:var(--muted);margin:0 0 12px}
+.cal-next{background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:12px;margin-bottom:10px}
+.cal-list{list-style:none;margin:0;padding:0}
+.cal-list li{padding:10px 0;border-bottom:1px solid var(--line)}
+.imp{display:inline-block;font-size:11px;font-weight:700;text-transform:uppercase;padding:2px 6px;border-radius:6px;margin-right:6px}
+.imp.high{background:rgba(239,68,68,.15);color:#FCA5A5}
+.imp.medium{background:rgba(245,158,11,.15);color:#FDE68A}
+.explain{margin-top:6px;font-size:13px;color:var(--muted)}
+.cal a{color:#93C5FD}
+footer{border-top:1px solid var(--line);padding:22px 0 40px;color:var(--muted);font-size:14px}
+footer a{color:var(--ink)}
+</style>
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#0B1220">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+</head>
+<body>
+<header>
+  <div class="wrap top">
+    <a class="brand" href="../"><span class="logo"><svg width="18" height="18" viewBox="0 0 20 20" fill="none"><path d="M3 14l4-5 3 3 6-8" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Lotwise</a>
+    <nav class="nav">
+      <a href="../" data-i18n="navCalc">Calculator</a>
+      <a href="../trade/" data-i18n="navTrade">Practice</a>
+      <a href="../journal/" data-i18n="navJournal">Journal</a>
+      <a href="./" aria-current="page" data-i18n="navMarkets">Markets today</a>
+    </nav>
+    <div class="lang" role="group" aria-label="Language">
+      <a href="/markets/" hreflang="en" data-lang="en" aria-current="page">EN</a>
+      <a href="/de/markets/" hreflang="de" data-lang="de">DE</a>
+      <a href="/tr/markets/" hreflang="tr" data-lang="tr">TR</a>
+    </div>
+  </div>
+</header>
+<main class="wrap" id="marketsRoot">
+  <h1 data-i18n="title">Markets today</h1>
+  <p class="lead" data-i18n="lead">Daily facts for Bitcoin, Ethereum, gold and silver. Highs and lows are past values – not a forecast.</p>
+  <p class="disclaimer" data-i18n="disclaimer">Information only. No signals, no investment advice. Highs/lows are past values, not a prediction.</p>
+
+  <div class="grid">
+    <article class="mcard" data-market="BTC"><h2>BTC/USDT</h2><div class="m-body"><p class="muted" data-i18n="loading">Loading…</p></div></article>
+    <article class="mcard" data-market="ETH"><h2>ETH/USDT</h2><div class="m-body"><p class="muted" data-i18n="loading">Loading…</p></div></article>
+    <article class="mcard" data-market="XAU"><h2>XAU/USDT (Gold)</h2><div class="m-body"><p class="muted" data-i18n="loading">Loading…</p></div></article>
+    <article class="mcard" data-market="XAG"><h2>XAG/USDT (Silver)</h2><div class="m-body"><p class="muted" data-i18n="loading">Loading…</p></div></article>
+  </div>
+
+  <section class="cal" aria-labelledby="calHeading">
+    <h2 id="calHeading" data-i18n="calTitle">Important US dates</h2>
+    <div id="calBox"><p class="muted" data-i18n="loading">Loading…</p></div>
+  </section>
+</main>
+<footer>
+  <div class="wrap">
+    <div>Lotwise v1.5 · <a href="../" data-i18n="navCalc">Calculator</a> · <a href="./" data-i18n="navMarkets">Markets today</a> · <a href="../kontakt/" data-i18n="navContact">Contact</a> · <a href="../datenschutz/" data-i18n="navPrivacy">Privacy</a></div>
+  </div>
+</footer>
+<script>
+const T = {
+  en: {
+    navCalc:"Calculator", navTrade:"Practice", navJournal:"Journal", navMarkets:"Markets today",
+    navContact:"Contact", navPrivacy:"Privacy",
+    title:"Markets today",
+    lead:"Daily facts for Bitcoin, Ethereum, gold and silver. Highs and lows are past values – not a forecast.",
+    disclaimer:"Information only. No signals, no investment advice. Highs/lows are past values, not a prediction.",
+    loading:"Loading…", loadFail:"Could not load market data. Prices need a network connection.",
+    sinceUtc:"since 00:00 UTC", dataFrom:"Data from",
+    prevDay:"Prior day H / L / close", thisWeek:"This week H / L", thisMonth:"This month H / L",
+    sessions:"Sessions today (UTC)", sess_asia:"Asia 00–08", sess_london:"London 07–16", sess_newyork:"New York 13–22",
+    liveSession:"Live", funding:"Funding rate", nextFunding:"Next funding",
+    openCalc:"Open in calculator",
+    linePrevH:"Prior H", linePrevL:"Prior L", lineWeekH:"Week H", lineWeekL:"Week L",
+    calTitle:"Important US dates",
+    calDisclaimer:"Dates from official sources, as of %s. Short-notice changes are possible.",
+    nextEvent:"Next important event:", today:"Today", thisWeekCal:"This week",
+    noneToday:"No listed US releases today.", noneWeek:"No listed US releases this week.", now:"now"
+  },
+  de: {
+    navCalc:"Rechner", navTrade:"Üben", navJournal:"Journal", navMarkets:"Markt heute",
+    navContact:"Kontakt", navPrivacy:"Datenschutz",
+    title:"Markt heute",
+    lead:"Tägliche Fakten zu Bitcoin, Ethereum, Gold und Silber. Hoch/Tief sind vergangene Werte – keine Vorhersage.",
+    disclaimer:"Nur Information. Keine Signale, keine Anlageberatung. Hoch/Tief sind vergangene Werte, keine Vorhersage.",
+    loading:"Laden…", loadFail:"Marktdaten nicht geladen. Preise brauchen eine Netzverbindung.",
+    sinceUtc:"seit 00:00 UTC", dataFrom:"Daten von",
+    prevDay:"Vortag H / T / Schluss", thisWeek:"Diese Woche H / T", thisMonth:"Dieser Monat H / T",
+    sessions:"Sessions heute (UTC)", sess_asia:"Asien 00–08", sess_london:"London 07–16", sess_newyork:"New York 13–22",
+    liveSession:"Live", funding:"Funding-Rate", nextFunding:"Nächste Zahlung",
+    openCalc:"Im Rechner öffnen",
+    linePrevH:"Vortag H", linePrevL:"Vortag T", lineWeekH:"Woche H", lineWeekL:"Woche T",
+    calTitle:"Wichtige US-Termine",
+    calDisclaimer:"Termine aus offiziellen Quellen, Stand %s. Kurzfristige Änderungen möglich.",
+    nextEvent:"Nächster wichtiger Termin:", today:"Heute", thisWeekCal:"Diese Woche",
+    noneToday:"Heute keine gelisteten US-Termine.", noneWeek:"Diese Woche keine gelisteten US-Termine.", now:"jetzt"
+  },
+  tr: {
+    navCalc:"Hesaplayıcı", navTrade:"Pratik", navJournal:"Günlük", navMarkets:"Piyasa bugün",
+    navContact:"İletişim", navPrivacy:"Gizlilik",
+    title:"Piyasa bugün",
+    lead:"Bitcoin, Ethereum, altın ve gümüş için günlük bilgiler. Yüksek/düşük geçmiş değerlerdir – tahmin değildir.",
+    disclaimer:"Yalnızca bilgi. Sinyal yok, yatırım tavsiyesi yok. Yüksek/düşük geçmiş değerlerdir, tahmin değildir.",
+    loading:"Yükleniyor…", loadFail:"Piyasa verisi alınamadı. Fiyatlar için ağ gerekir.",
+    sinceUtc:"00:00 UTC’den beri", dataFrom:"Veri:",
+    prevDay:"Önceki gün Y / D / kapanış", thisWeek:"Bu hafta Y / D", thisMonth:"Bu ay Y / D",
+    sessions:"Bugünkü seanslar (UTC)", sess_asia:"Asya 00–08", sess_london:"Londra 07–16", sess_newyork:"New York 13–22",
+    liveSession:"Canlı", funding:"Funding oranı", nextFunding:"Sonraki ödeme",
+    openCalc:"Hesaplayıcıda aç",
+    linePrevH:"Önceki Y", linePrevL:"Önceki D", lineWeekH:"Hafta Y", lineWeekL:"Hafta D",
+    calTitle:"Önemli ABD takvimi",
+    calDisclaimer:"Resmi kaynaklardan tarihler, güncel %s. Kısa sürede değişiklik olabilir.",
+    nextEvent:"Sonraki önemli olay:", today:"Bugün", thisWeekCal:"Bu hafta",
+    noneToday:"Bugün listelenmiş ABD açıklaması yok.", noneWeek:"Bu hafta listelenmiş ABD açıklaması yok.", now:"şimdi"
+  }
+};
+window.LOTWISE_MARKETS_I18N = T;
+(function applyI18n() {
+  const lang = (document.documentElement.getAttribute("lang") || "en").slice(0, 2);
+  const dict = T[lang] || T.en;
+  document.querySelectorAll("[data-i18n]").forEach(el => {
+    const k = el.getAttribute("data-i18n");
+    if (dict[k]) el.textContent = dict[k];
+  });
+})();
+</script>
+<script src="../markets-math.js"></script>
+<script src="../calendar-data.js"></script>
+<script src="../markets.js"></script>
+<script src="../lotwise-pwa.js"></script>
+<script src="../lotwise-config.js"></script>
+<script src="../help-data.js"></script>
+<script src="../lotwise-help.js"></script>
+<script src="../lotwise-chat.js"></script>
+</body>
+</html>

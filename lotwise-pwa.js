@@ -171,20 +171,20 @@
   }
   var swUrl = "/sw.js";
   var wantReload = false;
+  function showUpdate(worker) {
+    updateBar.hidden = false;
+    updateBar.innerHTML = "";
+    var b = document.createElement("button");
+    b.type = "button";
+    b.textContent = t.update;
+    b.addEventListener("click", function() {
+      wantReload = true;
+      if (worker) worker.postMessage({ type: "SKIP_WAITING" });
+      window.location.reload();
+    });
+    updateBar.appendChild(b);
+  }
   navigator.serviceWorker.register(swUrl).then(function(reg) {
-    function showUpdate(worker) {
-      updateBar.hidden = false;
-      updateBar.innerHTML = "";
-      var b = document.createElement("button");
-      b.type = "button";
-      b.textContent = t.update;
-      b.addEventListener("click", function() {
-        wantReload = true;
-        if (worker) worker.postMessage({ type: "SKIP_WAITING" });
-        window.location.reload();
-      });
-      updateBar.appendChild(b);
-    }
     if (reg.waiting) showUpdate(reg.waiting);
     reg.addEventListener("updatefound", function() {
       var nw = reg.installing;
@@ -193,10 +193,21 @@
         if (nw.state === "installed" && navigator.serviceWorker.controller) showUpdate(nw);
       });
     });
+    try {
+      setInterval(function() {
+        reg.update();
+      }, 60 * 60 * 1e3);
+    } catch (e) {
+    }
   }).catch(function() {
   });
+  var hadController = !!navigator.serviceWorker.controller;
   navigator.serviceWorker.addEventListener("controllerchange", function() {
-    if (!wantReload) return;
-    window.location.reload();
+    if (wantReload) {
+      window.location.reload();
+      return;
+    }
+    if (hadController) showUpdate(navigator.serviceWorker.controller);
+    hadController = true;
   });
 })();
