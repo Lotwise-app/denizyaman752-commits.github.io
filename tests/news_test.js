@@ -20,7 +20,7 @@ const { parseFeed, normalizeLink } = await import(
 const { assignTopics, itemMatchesMarket } = await import(
   pathToFileURL(path.join(ROOT, "scripts/news/topics.mjs")).href
 );
-const { mergeItems, buildItem, collectFromSources } = await import(
+const { mergeItems, buildItem, collectFromSources, selectItems } = await import(
   pathToFileURL(path.join(ROOT, "scripts/news/fetch-news.mjs")).href
 );
 
@@ -123,6 +123,29 @@ check(cfg.sources.some((s) => s.id === "world-gold-council"), "World Gold Counci
 check(cfg.sources.some((s) => /gold\.org\/rss\.xml/i.test(s.url)), "WGC RSS URL present");
 check(assignTopics("Quarterly update", ["gold", "macro"]).includes("gold"), "empty-title hints apply gold");
 check(assignTopics("Bitcoin hits ATH", ["gold"]).includes("btc") && !assignTopics("Bitcoin hits ATH", ["gold"]).includes("gold"), "hints do not override title hits");
+
+{
+  const flood = [];
+  for (let i = 0; i < 40; i++) {
+    flood.push({
+      title: "BTC move " + i,
+      link: "https://ex.com/btc-" + i,
+      publishedAt: "2026-12-07T12:00:00.000Z",
+      topics: ["btc"],
+      sourceId: "coindesk",
+    });
+  }
+  flood.push({
+    title: "Gold mining update",
+    link: "https://www.gold.org/old",
+    publishedAt: "2026-10-14T12:00:00.000Z",
+    topics: ["gold"],
+    sourceId: "world-gold-council",
+  });
+  const picked = selectItems(flood.sort((a, b) => Date.parse(b.publishedAt) - Date.parse(a.publishedAt)), 20, 5);
+  check(picked.some((x) => x.sourceId === "world-gold-council"), "selectItems reserves gold slot");
+  check(picked.length <= 20, "selectItems respects max");
+}
 for (const s of cfg.sources) {
   check(s.id && s.name && s.lang && s.url, `source fields ${s.id}`);
   check(/^https:\/\//.test(s.url), `https url ${s.id}`);
