@@ -22,6 +22,66 @@
     ru: { suggest: "\u041F\u0440\u0435\u0434\u043F\u043E\u0447\u0438\u0442\u0430\u0435\u0442\u0435 %s?", keep: "\u041E\u0441\u0442\u0430\u0442\u044C\u0441\u044F \u043D\u0430 \u044D\u0442\u043E\u043C \u044F\u0437\u044B\u043A\u0435", switch: "\u0421\u043C\u0435\u043D\u0438\u0442\u044C" },
     pt: { suggest: "Prefere %s?", keep: "Ficar neste idioma", switch: "Mudar" }
   };
+  var bannerQueue = /* @__PURE__ */ (function() {
+    var items = [];
+    var activeId = null;
+    var started = false;
+    function register(id, priority, eligible, activate) {
+      for (var i = 0; i < items.length; i++) {
+        if (items[i].id === id) {
+          items[i] = { id, priority, eligible, activate };
+          items.sort(function(a, b) {
+            return a.priority - b.priority;
+          });
+          if (started) kick();
+          return;
+        }
+      }
+      items.push({ id, priority, eligible, activate });
+      items.sort(function(a, b) {
+        return a.priority - b.priority;
+      });
+      if (started) kick();
+    }
+    function release(id) {
+      if (activeId === id) {
+        activeId = null;
+        kick();
+      }
+    }
+    function kick() {
+      if (activeId) return;
+      for (var i = 0; i < items.length; i++) {
+        var it = items[i];
+        var ok = false;
+        try {
+          ok = !!it.eligible();
+        } catch (e) {
+          ok = false;
+        }
+        if (!ok) continue;
+        activeId = it.id;
+        try {
+          it.activate(function() {
+            release(it.id);
+          });
+        } catch (e) {
+          activeId = null;
+          continue;
+        }
+        return;
+      }
+    }
+    function start() {
+      started = true;
+      kick();
+    }
+    function isActive(id) {
+      return activeId === id;
+    }
+    return { register, release, kick, start, isActive };
+  })();
+  window.LotwiseTopBanners = bannerQueue;
   function pageLang() {
     var raw = (document.documentElement.getAttribute("lang") || "en").toLowerCase();
     if (raw.indexOf("pt") === 0) return "pt";
@@ -70,22 +130,30 @@
       location.href = urlFor(next, enPath);
     });
   }
-  function showSuggest() {
-    var chosen = false;
+  function langSuggestEligible() {
     try {
-      chosen = localStorage.getItem(CHOSEN_KEY) === "1";
+      if (localStorage.getItem(CHOSEN_KEY) === "1") return false;
     } catch (e) {
     }
-    if (chosen) return;
     var want = navLang();
     var cur = pageLang();
-    if (!want || want === cur) return;
+    if (!want || want === cur) return false;
+    for (var i = 0; i < LANGS.length; i++) if (LANGS[i].id === want) return true;
+    return false;
+  }
+  function activateLangSuggest(done) {
+    var want = navLang();
+    var cur = pageLang();
     var meta = null;
     for (var i = 0; i < LANGS.length; i++) if (LANGS[i].id === want) meta = LANGS[i];
-    if (!meta) return;
+    if (!meta) {
+      done();
+      return;
+    }
     var copy = SUGGEST[cur] || SUGGEST.en;
     var bar = document.createElement("div");
     bar.className = "lw-lang-suggest";
+    bar.id = "lwLangBanner";
     bar.setAttribute("role", "status");
     bar.style.cssText = "display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;padding:10px 16px;background:#16213A;border-bottom:1px solid #24314F;color:#E6ECF7;font:14px/1.4 Inter,system-ui,sans-serif";
     var msg = document.createElement("span");
@@ -99,9 +167,13 @@
     go.type = "button";
     go.textContent = copy.switch + " \xB7 " + meta.native;
     go.style.cssText = "min-height:36px;padding:6px 12px;border-radius:10px;border:1px solid #3B82F6;background:#3B82F6;color:#fff;cursor:pointer;font:600 13px Inter,system-ui,sans-serif";
+    function finish() {
+      if (bar.parentNode) bar.remove();
+      done();
+    }
     keep.addEventListener("click", function() {
       markChosen(cur);
-      bar.remove();
+      finish();
     });
     go.addEventListener("click", function() {
       markChosen(want);
@@ -119,7 +191,10 @@
   ready(function() {
     var nodes = document.querySelectorAll("#langSelect, select.lang-select");
     for (var i = 0; i < nodes.length; i++) wireSelect(nodes[i]);
-    showSuggest();
+    bannerQueue.register("lang", 2, langSuggestEligible, activateLangSuggest);
+    setTimeout(function() {
+      if (!window.__lwBannerQueueStarted) bannerQueue.start();
+    }, 0);
   });
   window.LotwiseLang = {
     langs: LANGS,

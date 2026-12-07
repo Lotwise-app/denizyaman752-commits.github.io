@@ -1,5 +1,6 @@
 /**
  * Language select (7 locales), remember choice, suggest browser language (no auto-redirect).
+ * Also owns the top-banner queue so only one of migrate / language / install shows at a time.
  */
 (function () {
   if (typeof document === "undefined") return;
@@ -26,6 +27,60 @@
     ru: { suggest: "Предпочитаете %s?", keep: "Остаться на этом языке", switch: "Сменить" },
     pt: { suggest: "Prefere %s?", keep: "Ficar neste idioma", switch: "Mudar" }
   };
+
+  /**
+   * Priority queue for top banners (mobile + desktop).
+   * Lower priority number wins. Only one active; next starts after release().
+   * Priority: migrate (1) > language (2) > install (3).
+   */
+  var bannerQueue = (function () {
+    var items = [];
+    var activeId = null;
+    var started = false;
+    function register(id, priority, eligible, activate) {
+      for (var i = 0; i < items.length; i++) {
+        if (items[i].id === id) {
+          items[i] = { id: id, priority: priority, eligible: eligible, activate: activate };
+          items.sort(function (a, b) { return a.priority - b.priority; });
+          if (started) kick();
+          return;
+        }
+      }
+      items.push({ id: id, priority: priority, eligible: eligible, activate: activate });
+      items.sort(function (a, b) { return a.priority - b.priority; });
+      if (started) kick();
+    }
+    function release(id) {
+      if (activeId === id) {
+        activeId = null;
+        kick();
+      }
+    }
+    function kick() {
+      if (activeId) return;
+      for (var i = 0; i < items.length; i++) {
+        var it = items[i];
+        var ok = false;
+        try { ok = !!it.eligible(); } catch (e) { ok = false; }
+        if (!ok) continue;
+        activeId = it.id;
+        try {
+          it.activate(function () { release(it.id); });
+        } catch (e) {
+          activeId = null;
+          continue;
+        }
+        return;
+      }
+    }
+    function start() {
+      started = true;
+      kick();
+    }
+    function isActive(id) { return activeId === id; }
+    return { register: register, release: release, kick: kick, start: start, isActive: isActive };
+  })();
+  window.LotwiseTopBanners = bannerQueue;
 
   function pageLang() {
     var raw = (document.documentElement.getAttribute("lang") || "en").toLowerCase();
@@ -81,19 +136,27 @@
     });
   }
 
-  function showSuggest() {
-    var chosen = false;
-    try { chosen = localStorage.getItem(CHOSEN_KEY) === "1"; } catch (e) {}
-    if (chosen) return;
+  function langSuggestEligible() {
+    try {
+      if (localStorage.getItem(CHOSEN_KEY) === "1") return false;
+    } catch (e) {}
     var want = navLang();
     var cur = pageLang();
-    if (!want || want === cur) return;
+    if (!want || want === cur) return false;
+    for (var i = 0; i < LANGS.length; i++) if (LANGS[i].id === want) return true;
+    return false;
+  }
+
+  function activateLangSuggest(done) {
+    var want = navLang();
+    var cur = pageLang();
     var meta = null;
     for (var i = 0; i < LANGS.length; i++) if (LANGS[i].id === want) meta = LANGS[i];
-    if (!meta) return;
+    if (!meta) { done(); return; }
     var copy = SUGGEST[cur] || SUGGEST.en;
     var bar = document.createElement("div");
     bar.className = "lw-lang-suggest";
+    bar.id = "lwLangBanner";
     bar.setAttribute("role", "status");
     bar.style.cssText = "display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;padding:10px 16px;" +
       "background:#16213A;border-bottom:1px solid #24314F;color:#E6ECF7;font:14px/1.4 Inter,system-ui,sans-serif";
@@ -108,9 +171,13 @@
     go.type = "button";
     go.textContent = copy.switch + " · " + meta.native;
     go.style.cssText = "min-height:36px;padding:6px 12px;border-radius:10px;border:1px solid #3B82F6;background:#3B82F6;color:#fff;cursor:pointer;font:600 13px Inter,system-ui,sans-serif";
+    function finish() {
+      if (bar.parentNode) bar.remove();
+      done();
+    }
     keep.addEventListener("click", function () {
       markChosen(cur);
-      bar.remove();
+      finish();
     });
     go.addEventListener("click", function () {
       markChosen(want);
@@ -130,7 +197,11 @@
   ready(function () {
     var nodes = document.querySelectorAll("#langSelect, select.lang-select");
     for (var i = 0; i < nodes.length; i++) wireSelect(nodes[i]);
-    showSuggest();
+    bannerQueue.register("lang", 2, langSuggestEligible, activateLangSuggest);
+    // PWA registers migrate/install then calls start(); if PWA absent, start alone.
+    setTimeout(function () {
+      if (!window.__lwBannerQueueStarted) bannerQueue.start();
+    }, 0);
   });
 
   window.LotwiseLang = {

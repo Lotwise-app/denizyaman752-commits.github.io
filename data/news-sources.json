@@ -2,7 +2,8 @@
   "updated": "2026-12-07",
   "notes": [
     "Only official RSS/Atom feeds. Headlines + links only; no article body or images are stored.",
-    "Kitco News: category /rss URLs still return HTML (not XML) as of 2026-12-07; feedburner empty → entry kept with known URL so fetch can pick it up if Kitco restores XML; BBC Economy + Fed cover EN macro/gold drivers until then.",
+    "Kitco News: https://www.kitco.com/news/category/news/rss (and feedburner) still return HTML or empty as of 2026-12-07 – fetch skips non-XML. Kept for when Kitco restores RSS.",
+    "World Gold Council official RSS https://www.gold.org/rss.xml added as the working gold industry source (plus Fed/BBC for macro).",
     "Cointelegraph locale subdomains (de/tr/es/ru/br/ar) return 410 Gone → omitted; use local outlets instead.",
     "Federal Reserve monetary press RSS used for EN macro coverage (public domain US government)."
   ],
@@ -54,6 +55,14 @@
       "topicsHint": ["gold", "macro"],
       "url": "https://www.kitco.com/news/category/news/rss",
       "terms": "Official Kitco category RSS URL; currently serves HTML – skipped when not valid XML."
+    },
+    {
+      "id": "world-gold-council",
+      "name": "World Gold Council",
+      "lang": "en",
+      "topicsHint": ["gold", "macro"],
+      "url": "https://www.gold.org/rss.xml",
+      "terms": "Official World Gold Council RSS (gold.org)."
     },
     {
       "id": "bbc-economy",

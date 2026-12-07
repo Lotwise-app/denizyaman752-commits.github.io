@@ -119,6 +119,10 @@ check(Array.isArray(cfg.sources) && cfg.sources.length >= 8, "enough sources");
 check(cfg.notes.some((n) => /Kitco/i.test(n)), "Kitco status documented");
 check(cfg.sources.some((s) => s.id === "kitco-news"), "Kitco source entry present");
 check(cfg.sources.some((s) => /kitco\.com/i.test(s.url)), "Kitco URL present");
+check(cfg.sources.some((s) => s.id === "world-gold-council"), "World Gold Council source present");
+check(cfg.sources.some((s) => /gold\.org\/rss\.xml/i.test(s.url)), "WGC RSS URL present");
+check(assignTopics("Quarterly update", ["gold", "macro"]).includes("gold"), "empty-title hints apply gold");
+check(assignTopics("Bitcoin hits ATH", ["gold"]).includes("btc") && !assignTopics("Bitcoin hits ATH", ["gold"]).includes("gold"), "hints do not override title hits");
 for (const s of cfg.sources) {
   check(s.id && s.name && s.lang && s.url, `source fields ${s.id}`);
   check(/^https:\/\//.test(s.url), `https url ${s.id}`);

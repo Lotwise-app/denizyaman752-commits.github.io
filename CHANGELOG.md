@@ -1,5 +1,14 @@
 # Changelog
 
+## v1.6.2
+
+### Top banners (mobile)
+- At most one top banner at a time. Priority: “New address” → language suggest → install app. The next banner only appears after the previous one is dismissed.
+
+### Gold news sources
+- Kitco category RSS still returns HTML (not XML) → skipped by the fetcher; entry kept for when Kitco restores a real feed.
+- Added World Gold Council official RSS (`https://www.gold.org/rss.xml`) as a working gold industry source; source `topicsHint` fills gold/macro when the title has no keyword hit.
+
 ## v1.6.1
 
 ### Site move to lotwise-app.github.io
