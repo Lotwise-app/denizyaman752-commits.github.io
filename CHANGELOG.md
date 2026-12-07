@@ -2,6 +2,11 @@
 
 ## v1.4
 
+### Calculator / Hyperliquid / Privacy
+- Calculator example levels use the fallback exchange (OKX) live price when the selected venue is blocked or unreachable, instead of fixed table values.
+- Paper-trading account amounts show USDC when a Hyperliquid (USDC) market is selected.
+- Privacy “Go to Contact” link uses page ink styling.
+
 ### Live-only history fix
 - Live ticks append/update candles in place and never replace borrowed OKX/Binance history.
 - Chart title stays `History: OKX · Live: Bybit · BTC/USDT · 5m` after the first live tick; status becomes `Live · Bybit` without a “waiting for first candle” message when history is already shown.

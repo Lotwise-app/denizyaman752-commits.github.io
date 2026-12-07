@@ -1013,6 +1013,42 @@ def run_live_only_history():
 
 
 print("=== polish v1.3"); run_polish_v13()
+
+def run_v14_b_small():
+    """Calc uses OKX seed when exchange blocked; HL account shows USDC."""
+    global FORCE_CLOSE, BINANCE_BLOCKED
+    FORCE_CLOSE = None; BINANCE_BLOCKED = False
+    with sync_playwright() as pw:
+        b = pw.chromium.launch()
+        ctx = b.new_context(viewport={"width": 1280, "height": 900})
+        route_apis(ctx); ctx.add_init_script(FAKE_WS)
+        ctx.add_init_script("try { localStorage.setItem('lw_ex_blocked_bitget','1'); } catch (e) {}")
+        pg = ctx.new_page()
+        pg.goto(CALC)
+        pg.wait_for_selector("#i_exchange")
+        pg.select_option("#i_exchange", "bitget")
+        pg.wait_for_timeout(600)
+        entry = pg.input_value("#i_entry")
+        check(entry not in ("", "47000", "47000.0", "47000.00"), "calc blocked bitget: entry from live fallback not fixed 47000 (%r)" % entry)
+        ctx.close()
+
+        ctx = b.new_context(viewport={"width": 1366, "height": 900})
+        route_apis(ctx); ctx.add_init_script(FAKE_WS)
+        pg = ctx.new_page(); pg.on("dialog", lambda d: d.accept())
+        pg.goto(SITE)
+        pg.select_option("#ex", "hyperliquid")
+        pg.wait_for_function(
+            "document.getElementById('ex').value === 'hyperliquid' && chart.title && chart.title.indexOf('Hyperliquid') === 0",
+            timeout=15000)
+        pg.wait_for_function("document.getElementById('accRows').innerText.indexOf('USDC') >= 0", timeout=10000)
+        html = pg.inner_text("#accRows")
+        check("USDC" in html, "HL account rows show USDC (%r)" % html[:120])
+        start_lbl = pg.evaluate("([...document.querySelectorAll('[data-i18n=startCap]')].map(e => e.textContent).join('|'))")
+        check("USDC" in start_lbl, "HL start capital label USDC (%r)" % start_lbl)
+        ctx.close()
+        b.close()
+
 print("=== live-only history"); run_live_only_history()
+print("=== v1.4 B small"); run_v14_b_small()
 print("=== 375px screenshots + tabs"); run_tab_shots_375()
 print("FAILED:", check.failed); sys.exit(1 if check.failed else 0)
