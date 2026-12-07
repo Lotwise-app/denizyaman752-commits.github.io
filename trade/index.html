@@ -235,12 +235,13 @@ footer a{color:var(--ink)}
 <footer>
   <div class="wrap">
     <p data-i18n="disclaimer">Simulation for learning. No signals, no investment advice. Real fills, fees and liquidation rules differ by exchange. Public market data from Binance, OKX, Bybit and other exchanges.</p>
-    <p>Lotwise v1.6.2 · <a href="../" data-i18n="navCalc">Calculator</a> · <a href="../journal/" data-i18n="navJournal">Journal</a> · <a href="https://github.com/denizyaman752-commits/trading-companion">GitHub</a> · <a href="https://github.com/denizyaman752-commits/trading-companion/issues" data-i18n="bug">Report a bug</a> · <a href="../kontakt/" data-i18n="navContact">Contact</a> · <a href="../datenschutz/" data-i18n="navPrivacy">Privacy</a> · <a href="https://github.com/Lotwise-app/lotwise-app.github.io/issues/new?template=translation.yml" data-i18n="reportTranslation">Report a translation issue</a></p>
+    <p>Lotwise v1.6.3 · <a href="../" data-i18n="navCalc">Calculator</a> · <a href="../journal/" data-i18n="navJournal">Journal</a> · <a href="https://github.com/denizyaman752-commits/trading-companion">GitHub</a> · <a href="https://github.com/denizyaman752-commits/trading-companion/issues" data-i18n="bug">Report a bug</a> · <a href="../kontakt/" data-i18n="navContact">Contact</a> · <a href="../datenschutz/" data-i18n="navPrivacy">Privacy</a> · <a href="https://github.com/Lotwise-app/lotwise-app.github.io/issues/new?template=translation.yml" data-i18n="reportTranslation">Report a translation issue</a></p>
   </div>
 </footer>
 
 <script src="../engine.js?v=c8d100cb"></script>
 <script src="../paper.js?v=e92fc704"></script>
+<script src="../migrate.js?v=76c3bda3"></script>
 <script>
 const T = {
   en: {
@@ -3039,25 +3040,23 @@ $("#afile").addEventListener("change", () => {
   r.onload = () => {
     try {
       let j = JSON.parse(r.result);
-      if (j.lotwise === "migrate-bundle" && j.accounts) {
-        try {
-          if (j.journal && j.journal.lotwise === "journal" && j.journal.data) {
-            localStorage.setItem("lw_journal", JSON.stringify(j.journal.data));
-          }
-          if (j.settings) {
-            if (j.settings.tc_lang) localStorage.setItem("tc_lang", j.settings.tc_lang);
-            if (j.settings.lw_pair) localStorage.setItem("lw_pair", j.settings.lw_pair);
-          }
-        } catch (e) {
-        }
-        j = j.accounts;
+      if (typeof LotwiseMigrate !== "undefined" && LotwiseMigrate.isMigrateBundle(j)) {
+        LotwiseMigrate.applyImport(j, localStorage);
+        const ap = LotwiseMigrate.accountsPayload(j);
+        if (!ap || !Paper.validAccount(ap.live) || !Paper.validAccount(ap.replay)) throw new Error("bad");
+        acc.live = ap.live;
+        acc.replay = ap.replay;
+        save();
+        message(t("imported"), true);
+        renderAll();
+      } else {
+        if (j.lotwise !== "accounts" || !Paper.validAccount(j.live) || !Paper.validAccount(j.replay)) throw new Error("bad");
+        acc.live = j.live;
+        acc.replay = j.replay;
+        save();
+        message(t("imported"), true);
+        renderAll();
       }
-      if (j.lotwise !== "accounts" || !Paper.validAccount(j.live) || !Paper.validAccount(j.replay)) throw new Error("bad");
-      acc.live = j.live;
-      acc.replay = j.replay;
-      save();
-      message(t("imported"), true);
-      renderAll();
     } catch (e) {
       message(t("importBad"));
     }
@@ -3081,7 +3080,7 @@ else setMode("live");
 </script>
 
 <script src="../lotwise-lang.js?v=0469064a"></script>
-<script src="../lotwise-pwa.js?v=240f1f73"></script>
+<script src="../lotwise-pwa.js?v=71dd0cda"></script>
 <script src="../lotwise-native.js?v=476421c7"></script>
 
 <script src="../help-data.js?v=57526aa5"></script>

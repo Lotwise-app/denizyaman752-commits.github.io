@@ -176,6 +176,9 @@
     } catch (e) { return true; }
   }
   function applyMigrateBundle(j) {
+    if (typeof LotwiseMigrate !== "undefined" && LotwiseMigrate.applyImport) {
+      return !!LotwiseMigrate.applyImport(j, localStorage).ok;
+    }
     if (!j || j.lotwise !== "migrate-bundle") return false;
     var wrote = false;
     try {

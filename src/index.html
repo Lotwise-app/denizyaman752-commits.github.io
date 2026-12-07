@@ -242,7 +242,7 @@ footer a{color:var(--ink)}
 <footer>
   <div class="wrap">
     <div data-i18n="disclaimer">Calculation only. No signals, no auto-trading, no investment advice. Margin and costs are estimates; on price gaps the loss can be larger. Liquidation is only an estimate (see lesson 6) – each exchange calculates it differently.</div>
-    <div>Lotwise v1.6.2 · <span data-i18n="free">free and open source</span> (MIT) · <a href="https://github.com/denizyaman752-commits/trading-companion">GitHub</a> · <a href="https://github.com/denizyaman752-commits/trading-companion/issues" data-i18n="bug">Report a bug</a> · <a href="https://github.com/Lotwise-app/lotwise-app.github.io/blob/main/CHANGELOG.md" data-i18n="changes">Changes</a> · <a href="kontakt/" data-i18n="navContact">Contact</a> · <a href="datenschutz/" data-i18n="navPrivacy">Privacy</a> · <a href="https://github.com/Lotwise-app/lotwise-app.github.io/issues/new?template=translation.yml" data-i18n="reportTranslation">Report a translation issue</a></div>
+    <div>Lotwise v1.6.3 · <span data-i18n="free">free and open source</span> (MIT) · <a href="https://github.com/denizyaman752-commits/trading-companion">GitHub</a> · <a href="https://github.com/denizyaman752-commits/trading-companion/issues" data-i18n="bug">Report a bug</a> · <a href="https://github.com/Lotwise-app/lotwise-app.github.io/blob/main/CHANGELOG.md" data-i18n="changes">Changes</a> · <a href="kontakt/" data-i18n="navContact">Contact</a> · <a href="datenschutz/" data-i18n="navPrivacy">Privacy</a> · <a href="https://github.com/Lotwise-app/lotwise-app.github.io/issues/new?template=translation.yml" data-i18n="reportTranslation">Report a translation issue</a></div>
   </div>
 </footer>
 <script src="engine.js"></script>
@@ -1671,7 +1671,9 @@ const T = {
 };
 
 /* field definitions per tab: [key, i18n label, default, optional?] ; strings "#group" insert a divider */
-const PAIRS = (typeof Paper !== "undefined" && Paper.SYMBOLS) ? Paper.SYMBOLS.slice() : ["BTC","ETH","SOL","XRP","BNB","DOGE","ADA","LINK"];
+const PAIRS = (typeof Paper !== "undefined" && Paper.MARKETS)
+  ? Paper.MARKETS.map(m => m.id)
+  : ["BTC","ETH","SOL","XRP","BNB","DOGE","ADA","LINK","XAU","XAG"];
 const FIELDS = {
   ps: [["exchange","exchange","binance"],["pair","pair","BTC"],["equity","equity","1000"],["risk","risk","1"],["entry","entry","47000"],["stop","stop","46530"],
        ["tp","tp","47940",1],
@@ -1683,8 +1685,26 @@ const FIELDS = {
   be: [["entry","entry","100"],"#gCosts",["feeIn","feeIn","0.05",1],["feeOut","feeOut","0.05",1]],
 };
 
-const FALLBACK_ENTRY = { BTC:"47000", ETH:"3500", SOL:"150", XRP:"0.60", BNB:"600", DOGE:"0.15", ADA:"0.45", LINK:"15" };
-const FALLBACK_TICK = { BTC:"0.10", ETH:"0.01", SOL:"0.01", XRP:"0.0001", BNB:"0.01", DOGE:"0.00001", ADA:"0.0001", LINK:"0.001" };
+const FALLBACK_ENTRY = { BTC:"47000", ETH:"3500", SOL:"150", XRP:"0.60", BNB:"600", DOGE:"0.15", ADA:"0.45", LINK:"15", XAU:"2650", XAG:"31" };
+const FALLBACK_TICK = { BTC:"0.10", ETH:"0.01", SOL:"0.01", XRP:"0.0001", BNB:"0.01", DOGE:"0.00001", ADA:"0.0001", LINK:"0.001", XAU:"0.01", XAG:"0.001" };
+
+function exchangesForPair(p) {
+  if (typeof Paper !== "undefined" && Paper.marketById) {
+    const m = Paper.marketById(p);
+    if (m && m.exchanges && m.exchanges.length) return m.exchanges.slice();
+  }
+  return (typeof Paper !== "undefined" && Paper.EXCHANGE_ORDER) ? Paper.EXCHANGE_ORDER.slice() : ["binance", "okx"];
+}
+function ensureExchangeForPair(p) {
+  const allowed = exchangesForPair(p);
+  if (allowed.indexOf(calcEx) < 0) {
+    calcEx = allowed[0] || "okx";
+    values.ps.exchange = calcEx;
+    applyExchangeFeeDefaults(calcEx);
+    marketDataEx = calcEx;
+  }
+  return calcEx;
+}
 
 let lang = "en", tab = "ps", side = "LONG", riskUnit = "%", pair = "BTC", calcEx = "binance", detailsOpen = false, netNote = "";
 let stopCoach = false;
@@ -1719,6 +1739,13 @@ let marketsEntryOverride = null;
     if (qp && PAIRS.indexOf(qp) >= 0) {
       pair = qp;
       try { localStorage.setItem("lw_pair", qp); } catch (e) {}
+      // Metals (XAU/XAG) are OKX-only — same as paper trading.
+      const allowed = exchangesForPair(qp);
+      if (allowed.indexOf(calcEx) < 0 || qp === "XAU" || qp === "XAG") {
+        calcEx = allowed.indexOf("okx") >= 0 ? "okx" : (allowed[0] || "okx");
+        values.ps.exchange = calcEx;
+        marketDataEx = calcEx;
+      }
     }
     if (qe) marketsEntryOverride = String(qe).trim().replace(",", ".");
     else {
@@ -1730,6 +1757,7 @@ let marketsEntryOverride = null;
     }
   } catch (e) {}
 })();
+try { ensureExchangeForPair(pair); } catch (e) {}
 
 const $ = s => document.querySelector(s);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -1828,17 +1856,21 @@ function renderFields() {
       ? toInputNum(fromInputNum(v)) : v;
 
     if (tab === "ps" && key === "exchange") {
-      const ids = (typeof Paper !== "undefined" && Paper.EXCHANGE_ORDER) ? Paper.EXCHANGE_ORDER : ["binance","okx"];
+      const ids = exchangesForPair(pair);
+      ensureExchangeForPair(pair);
       if (v === undefined || ids.indexOf(v) < 0) v = calcEx;
       calcEx = v; values.ps.exchange = v;
       const opts = ids.map(id => {
-        const n = Paper.EXCHANGES[id] ? Paper.EXCHANGES[id].name : id;
+        const n = (typeof Paper !== "undefined" && Paper.EXCHANGES[id]) ? Paper.EXCHANGES[id].name : id;
         return `<option value="${id}"${id === calcEx ? " selected" : ""}>${n}</option>`;
       }).join("");
       return fieldShell(key, esc(t("exchange")) + optMark, `<select id="i_exchange">${opts}</select>`, "h_exchange", hidden);
     }
     if (tab === "ps" && key === "pair") {
-      const opts = PAIRS.map(p => `<option value="${p}"${p === pair ? " selected" : ""}>${p}/USDT</option>`).join("");
+      const opts = PAIRS.map(p => {
+        const label = (p === "XAU" || p === "XAG") ? (p + "/USDT") : (p + "/USDT");
+        return `<option value="${p}"${p === pair ? " selected" : ""}>${label}</option>`;
+      }).join("");
       return fieldShell(key, esc(t("pair")) + optMark, `<select id="i_pair">${opts}</select>`, hintKey, hidden);
     }
     if (tab === "ps" && (key === "feeIn" || key === "feeOut")) {
@@ -1887,6 +1919,8 @@ function renderFields() {
   if (pairSel) pairSel.addEventListener("change", () => {
     pair = pairSel.value; values.ps.pair = pair;
     try { localStorage.setItem("lw_pair", pair); } catch (e) {}
+    ensureExchangeForPair(pair);
+    renderFields();
     loadPairSpec(pair);
     if (!userEditedPs) seedExamplePrices(pair);
     else compute();
@@ -2073,7 +2107,7 @@ async function fetchTickerPriceOnly(base) {
     } catch (e) {}
     return { price: String(parsed.price), tick, exId };
   }
-  let preferred = calcEx || marketDataEx || "binance";
+  let preferred = (typeof ensureExchangeForPair === "function" ? ensureExchangeForPair(base) : null) || calcEx || marketDataEx || "binance";
   if (typeof Paper !== "undefined" && Paper.isExchangeBlocked && Paper.isExchangeBlocked(preferred)) {
     preferred = Paper.FALLBACK_EX || "okx";
   }
@@ -2207,14 +2241,16 @@ function decimalsFromTick(tick) {
   return s.replace(/0+$/, "").split(".")[1].length;
 }
 
-async function adoptOkxSpec(base) {
+async function adoptOkxSpec(base, opts) {
   const spec = await loadOkxSpec(base);
   marketDataEx = "okx";
-  Paper.setBinanceBlocked(true);
+  const metal = typeof Paper !== "undefined" && Paper.marketById && Paper.marketById(base) && Paper.marketById(base).category === "metals";
+  if (!(opts && opts.skipBlock) && !metal) Paper.setBinanceBlocked(true);
   applySpecToPs(spec);
 }
 async function loadPairSpec(base) {
   if (typeof Paper === "undefined") return;
+  ensureExchangeForPair(base);
   async function tryEx(exId) {
     const E = Paper.EXCHANGES[exId];
     if (!E) throw new Error("NO_EX");
@@ -2234,7 +2270,11 @@ async function loadPairSpec(base) {
       marketDataEx = "binance";
       return;
     }
-    if (exId === "okx") { await adoptOkxSpec(base); return; }
+    if (exId === "okx") {
+      const m = Paper.marketById(base);
+      await adoptOkxSpec(base, { skipBlock: !!(m && m.category === "metals") });
+      return;
+    }
     const req = E.specUrl(base);
     if (!req) { applySpecToPs(E.parseSpec(null, base)); marketDataEx = exId; return; }
     const url = typeof req === "string" ? req : req.url;
@@ -2245,7 +2285,7 @@ async function loadPairSpec(base) {
     applySpecToPs(E.parseSpec(json, base));
     marketDataEx = exId;
   }
-  const preferred = calcEx || "binance";
+  const preferred = ensureExchangeForPair(base) || calcEx || "binance";
   if (Paper.isExchangeBlocked(preferred) && preferred !== "okx") {
     try { await tryEx("okx"); return; } catch (e) {}
   }
@@ -2262,7 +2302,7 @@ async function loadPairSpec(base) {
       }
       return;
     }
-    if (preferred !== "binance") {
+    if (preferred !== "binance" && exchangesForPair(base).indexOf("binance") >= 0) {
       try { await tryEx("binance"); return; } catch (e3) {}
     }
     if (preferred !== "okx") {
@@ -2528,6 +2568,7 @@ if (tab === "ps") { loadPairSpec(pair); seedExamplePrices(pair); }
 </script>
 
 <script src="lotwise-lang.js"></script>
+<script src="migrate.js"></script>
 <script src="lotwise-pwa.js"></script>
 <script src="lotwise-native.js"></script>
 <script src="lotwise-config.js"></script>

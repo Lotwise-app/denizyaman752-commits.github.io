@@ -62,8 +62,8 @@ h1{font-size:clamp(28px,4vw,40px);margin:0 0 10px;letter-spacing:-.01em}
 .m-news a{color:#93C5FD;text-decoration:none;font-weight:600}
 .m-news .nmeta{color:var(--muted);font-size:12px;font-weight:500}
 .m-news .more{font-size:13px;font-weight:600;color:var(--accent);text-decoration:none}
-.news-note{background:rgba(59,130,246,.1);border:1px solid var(--accent);color:#BFDBFE;border-radius:12px;padding:12px 14px;margin:0 0 12px;font-size:14px}
 .news-stale{background:rgba(239,68,68,.12);border:1px solid #EF4444;color:#FCA5A5;border-radius:12px;padding:10px 14px;margin:0 0 16px;font-size:14px}
+.local-time{cursor:help;border-bottom:1px dotted rgba(147,162,192,.55)}
 .corr-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:14px}
 @media(max-width:860px){.corr-grid{grid-template-columns:1fr}}
 .ccard{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
@@ -122,8 +122,7 @@ footer a{color:var(--ink)}
 <main class="wrap" id="marketsRoot">
   <h1 data-i18n="title">Markets today</h1>
   <p class="lead" data-i18n="lead">Daily facts for Bitcoin, Ethereum, gold and silver. Highs and lows are past values – not a forecast.</p>
-  <p class="disclaimer" data-i18n="disclaimer">Information only. No signals, no investment advice. Highs/lows are past values, not a prediction.</p>
-  <p class="news-note" data-i18n="newsDisclaimer">Headlines and links to external sources. Lotwise does not verify the content. No signals, no investment advice.</p>
+  <p class="disclaimer" data-i18n="disclaimer">Information only. No signals, no investment advice. Highs/lows are past values, not a prediction. Headlines link to external sources that Lotwise does not verify.</p>
   <p id="newsStale" class="news-stale" hidden data-i18n="newsStale">News may be out of date</p>
 
   <div class="grid">
@@ -146,7 +145,7 @@ footer a{color:var(--ink)}
 </main>
 <footer>
   <div class="wrap">
-    <div>Lotwise v1.6.2 · <a href="../" data-i18n="navCalc">Calculator</a> · <a href="./" data-i18n="navMarkets">Markets today</a> · <a href="../kontakt/" data-i18n="navContact">Contact</a> · <a href="../datenschutz/" data-i18n="navPrivacy">Privacy</a> · <a href="https://github.com/Lotwise-app/lotwise-app.github.io/issues/new?template=translation.yml" data-i18n="reportTranslation">Report a translation issue</a></div>
+    <div>Lotwise v1.6.3 · <a href="../" data-i18n="navCalc">Calculator</a> · <a href="./" data-i18n="navMarkets">Markets today</a> · <a href="../kontakt/" data-i18n="navContact">Contact</a> · <a href="../datenschutz/" data-i18n="navPrivacy">Privacy</a> · <a href="https://github.com/Lotwise-app/lotwise-app.github.io/issues/new?template=translation.yml" data-i18n="reportTranslation">Report a translation issue</a></div>
   </div>
 </footer>
 <script>
@@ -187,7 +186,7 @@ const T = {
     navPrivacy: "Privacy",
     title: "Markets today",
     lead: "Daily facts for Bitcoin, Ethereum, gold and silver.",
-    disclaimer: "Information only. No signals, no investment advice. Highs/lows are past values, not a prediction.",
+    disclaimer: "Information only. No signals, no investment advice. Highs/lows are past values, not a prediction. Headlines link to external sources that Lotwise does not verify.",
     loading: "Loading…",
     loadFail: "Could not load market data. Prices need a network connection.",
     sinceUtc: "since 00:00 UTC",
@@ -202,6 +201,7 @@ const T = {
     liveSession: "Live",
     funding: "Funding rate",
     nextFunding: "Next funding",
+    yourTime: "(your time)",
     openCalc: "Open in calculator",
     linePrevH: "Prior H",
     linePrevL: "Prior L",
@@ -265,7 +265,7 @@ const T = {
     navPrivacy: "Datenschutz",
     title: "Markt heute",
     lead: "Tägliche Fakten zu Bitcoin, Ethereum, Gold und Silber.",
-    disclaimer: "Nur Information. Keine Signale, keine Anlageberatung. Hoch/Tief sind vergangene Werte, keine Vorhersage.",
+    disclaimer: "Nur Information. Keine Signale, keine Anlageberatung. Hoch/Tief sind vergangene Werte, keine Vorhersage. Überschriften verlinken auf externe Quellen, die Lotwise nicht prüft.",
     loading: "Laden…",
     loadFail: "Marktdaten nicht geladen. Preise brauchen eine Netzverbindung.",
     sinceUtc: "seit 00:00 UTC",
@@ -280,6 +280,7 @@ const T = {
     liveSession: "Live",
     funding: "Funding-Rate",
     nextFunding: "Nächste Zahlung",
+    yourTime: "(deine Zeit)",
     openCalc: "Im Rechner öffnen",
     linePrevH: "Vortag H",
     linePrevL: "Vortag T",
@@ -343,7 +344,7 @@ const T = {
     navPrivacy: "Gizlilik",
     title: "Piyasa bugün",
     lead: "Bitcoin, Ethereum, altın ve gümüş için günlük bilgiler.",
-    disclaimer: "Yalnızca bilgi. Sinyal yok, yatırım tavsiyesi yok. Yüksek/düşük geçmiş değerlerdir, tahmin değildir.",
+    disclaimer: "Yalnızca bilgi. Sinyal yok, yatırım tavsiyesi yok. Yüksek/düşük geçmiş değerlerdir, tahmin değildir. Başlıklar Lotwise’ın doğrulamadığı harici kaynaklara gider.",
     loading: "Yükleniyor…",
     loadFail: "Piyasa verisi alınamadı. Fiyatlar için ağ gerekir.",
     sinceUtc: "00:00 UTC’den beri",
@@ -358,6 +359,7 @@ const T = {
     liveSession: "Canlı",
     funding: "Funding oranı",
     nextFunding: "Sonraki ödeme",
+    yourTime: "(senin saatin)",
     openCalc: "Hesaplayıcıda aç",
     linePrevH: "Önceki Y",
     linePrevL: "Önceki D",
@@ -391,11 +393,11 @@ const T = {
     onBtcDown: "في أيام هبوط BTC: متوسط العملة",
     onBtcUp: "في أيام صعود BTC: متوسط العملة",
     betaMoved: "تحرّك في المتوسط %s× بقدر BTC",
-    betaStronger: "moved more than BTC over the last 30 days – up AND down",
-    betaSimilar: "moved about as strongly as BTC over the last 30 days",
-    betaWeaker: "moved less than BTC over the last 30 days",
-    noGoldNews: "No recent gold news",
-    noCryptoNews: "No matching crypto headlines",
+    betaStronger: "تحرك أكثر من BTC خلال آخر 30 يومًا – صعودًا وهبوطًا",
+    betaSimilar: "تحرك بقوة مشابهة لـ BTC خلال آخر 30 يومًا",
+    betaWeaker: "تحرك أقل من BTC خلال آخر 30 يومًا",
+    noGoldNews: "لا توجد أخبار ذهب حديثة",
+    noCryptoNews: "لا توجد عناوين كريبتو مطابقة",
     beta30: "بيتا مقابل BTC (30 يومًا)",
     corrWeak: "ضعيف",
     corrMedium: "متوسط",
@@ -421,7 +423,7 @@ const T = {
     navPrivacy: "الخصوصية",
     title: "الأسواق اليوم",
     lead: "حقائق يومية عن Bitcoin وEthereum والذهب والفضة.",
-    disclaimer: "للمعلومات فقط. لا إشارات ولا نصائح استثمارية. أعلى/أدنى السعر قيم سابقة وليست تنبؤًا.",
+    disclaimer: "للمعلومات فقط. لا إشارات ولا نصائح استثمارية. أعلى/أدنى السعر قيم سابقة وليست تنبؤًا. العناوين تربط بمصادر خارجية لا يتحقق منها Lotwise.",
     loading: "جارٍ التحميل…",
     loadFail: "تعذّر تحميل بيانات السوق. الأسعار تحتاج اتصالًا بالشبكة.",
     sinceUtc: "منذ 00:00 UTC",
@@ -436,6 +438,7 @@ const T = {
     liveSession: "مباشر",
     funding: "Funding",
     nextFunding: "موعد Funding التالي",
+    yourTime: "(توقيتك)",
     openCalc: "فتح في الحاسبة",
     linePrevH: "أعلى السابق",
     linePrevL: "أدنى السابق",
@@ -492,11 +495,11 @@ const T = {
     onBtcDown: "En días con BTC a la baja: media del coin",
     onBtcUp: "En días con BTC al alza: media del coin",
     betaMoved: "se movió de media %s× tanto como BTC",
-    betaStronger: "moved more than BTC over the last 30 days – up AND down",
-    betaSimilar: "moved about as strongly as BTC over the last 30 days",
-    betaWeaker: "moved less than BTC over the last 30 days",
-    noGoldNews: "No recent gold news",
-    noCryptoNews: "No matching crypto headlines",
+    betaStronger: "se movió más que BTC en los últimos 30 días – al alza Y a la baja",
+    betaSimilar: "se movió con una fuerza similar a BTC en los últimos 30 días",
+    betaWeaker: "se movió menos que BTC en los últimos 30 días",
+    noGoldNews: "No hay noticias recientes sobre oro",
+    noCryptoNews: "No hay titulares cripto coincidentes",
     beta30: "Beta vs BTC (30 d)",
     corrWeak: "débil",
     corrMedium: "media",
@@ -522,7 +525,7 @@ const T = {
     navPrivacy: "Privacidad",
     title: "Mercados hoy",
     lead: "Datos diarios de Bitcoin, Ethereum, oro y plata.",
-    disclaimer: "Solo información. Sin señales ni asesoramiento de inversión. Máx./mín. son valores pasados, no una predicción.",
+    disclaimer: "Solo información. Sin señales ni asesoramiento de inversión. Máx./mín. son valores pasados, no una predicción. Los titulares enlazan a fuentes externas que Lotwise no verifica.",
     loading: "Cargando…",
     loadFail: "No se pudieron cargar los datos del mercado. Los precios requieren conexión.",
     sinceUtc: "desde 00:00 UTC",
@@ -537,6 +540,7 @@ const T = {
     liveSession: "En vivo",
     funding: "Funding",
     nextFunding: "Próximo funding",
+    yourTime: "(tu hora)",
     openCalc: "Abrir en la calculadora",
     linePrevH: "Máx. ant.",
     linePrevL: "Mín. ant.",
@@ -593,11 +597,11 @@ const T = {
     onBtcDown: "В дни падения BTC: среднее по монете",
     onBtcUp: "В дни роста BTC: среднее по монете",
     betaMoved: "в среднем двигалась в %s× сильнее BTC",
-    betaStronger: "moved more than BTC over the last 30 days – up AND down",
-    betaSimilar: "moved about as strongly as BTC over the last 30 days",
-    betaWeaker: "moved less than BTC over the last 30 days",
-    noGoldNews: "No recent gold news",
-    noCryptoNews: "No matching crypto headlines",
+    betaStronger: "двигалась сильнее BTC за последние 30 дней — вверх И вниз",
+    betaSimilar: "двигалась примерно так же сильно, как BTC, за последние 30 дней",
+    betaWeaker: "двигалась слабее BTC за последние 30 дней",
+    noGoldNews: "Нет актуальных новостей по золоту",
+    noCryptoNews: "Нет подходящих крипто-заголовков",
     beta30: "Бета к BTC (30 д)",
     corrWeak: "слабая",
     corrMedium: "средняя",
@@ -623,7 +627,7 @@ const T = {
     navPrivacy: "Конфиденциальность",
     title: "Рынки сегодня",
     lead: "Ежедневные факты по Bitcoin, Ethereum, золоту и серебру.",
-    disclaimer: "Только информация. Без сигналов и инвестиционных советов. Макс./мин. — прошлые значения, не прогноз.",
+    disclaimer: "Только информация. Без сигналов и инвестиционных советов. Макс./мин. — прошлые значения, не прогноз. Заголовки ведут на внешние источники, которые Lotwise не проверяет.",
     loading: "Загрузка…",
     loadFail: "Не удалось загрузить рыночные данные. Для цен нужно сетевое подключение.",
     sinceUtc: "с 00:00 UTC",
@@ -638,6 +642,7 @@ const T = {
     liveSession: "В эфире",
     funding: "Funding",
     nextFunding: "Следующий funding",
+    yourTime: "(ваше время)",
     openCalc: "Открыть в калькуляторе",
     linePrevH: "Пред. H",
     linePrevL: "Пред. L",
@@ -694,11 +699,11 @@ const T = {
     onBtcDown: "Em dias de queda do BTC: média da moeda",
     onBtcUp: "Em dias de alta do BTC: média da moeda",
     betaMoved: "moveu-se em média %s× tanto quanto o BTC",
-    betaStronger: "moved more than BTC over the last 30 days – up AND down",
-    betaSimilar: "moved about as strongly as BTC over the last 30 days",
-    betaWeaker: "moved less than BTC over the last 30 days",
-    noGoldNews: "No recent gold news",
-    noCryptoNews: "No matching crypto headlines",
+    betaStronger: "moveu-se mais que o BTC nos últimos 30 dias – para cima E para baixo",
+    betaSimilar: "moveu-se com força semelhante ao BTC nos últimos 30 dias",
+    betaWeaker: "moveu-se menos que o BTC nos últimos 30 dias",
+    noGoldNews: "Sem notícias atuais sobre ouro",
+    noCryptoNews: "Sem manchetes cripto correspondentes",
     beta30: "Beta vs BTC (30 d)",
     corrWeak: "fraca",
     corrMedium: "média",
@@ -724,7 +729,7 @@ const T = {
     navPrivacy: "Privacidade",
     title: "Mercados hoje",
     lead: "Fatos diários sobre Bitcoin, Ethereum, ouro e prata.",
-    disclaimer: "Somente informação. Sem sinais nem recomendação de investimento. Máx./mín. são valores passados, não previsão.",
+    disclaimer: "Somente informação. Sem sinais nem recomendação de investimento. Máx./mín. são valores passados, não previsão. Manchetes ligam a fontes externas que a Lotwise não verifica.",
     loading: "Carregando…",
     loadFail: "Não foi possível carregar os dados de mercado. Preços precisam de rede.",
     sinceUtc: "desde 00:00 UTC",
@@ -739,6 +744,7 @@ const T = {
     liveSession: "Ao vivo",
     funding: "Funding",
     nextFunding: "Próximo funding",
+    yourTime: "(seu horário)",
     openCalc: "Abrir na calculadora",
     linePrevH: "Máx. ant.",
     linePrevL: "Mín. ant.",
@@ -810,6 +816,7 @@ window.LOTWISE_MARKETS_I18N = T;
 <script src="../news.js"></script>
 <script src="../markets.js"></script>
 <script src="../lotwise-lang.js"></script>
+<script src="../migrate.js"></script>
 <script src="../lotwise-pwa.js"></script>
 <script src="../lotwise-config.js"></script>
 <script src="../help-data.js"></script>

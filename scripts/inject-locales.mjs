@@ -37,7 +37,8 @@ const MARKETS_EXTRA = new Set([
   "metalGold", "metalSilver", "imp_high", "imp_medium", "cd_d", "cd_h", "cd_m", "langAria",
   "newsDisclaimer", "newsStale", "headlines", "moreNews", "justNow", "minsAgo", "hoursAgo", "daysAgo", "navNews",
   "corrTitle", "corrExplain", "corr30", "corr90", "corrStrong", "corrMedium", "corrWeak",
-  "beta30", "betaMoved", "onBtcUp", "onBtcDown", "scatterCaption", "barsCaption"
+  "beta30", "betaMoved", "betaStronger", "betaSimilar", "betaWeaker", "onBtcUp", "onBtcDown", "scatterCaption", "barsCaption",
+  "yourTime", "noGoldNews", "noCryptoNews"
 ]);
 
 function readJson(name) {

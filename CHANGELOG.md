@@ -1,5 +1,28 @@
 # Changelog
 
+## v1.6.3
+
+### Markets dates & funding
+- Event times and “Next funding” show the user’s local time with a “(your time)” suffix in all 7 languages; UTC is available as a tooltip.
+
+### News
+- Items older than 14 days are never shown (fetcher + UI).
+- World Gold Council: skip thank-you / invitation pages; keep research/articles.
+- Gold cards keep the empty state “Keine aktuellen Gold-News” (localized).
+
+### Markets today
+- The two top hint boxes are merged into a single disclaimer.
+
+### Calculator
+- XAU/USDT and XAG/USDT pairs (OKX only, same as paper trading).
+- `?pair=XAU` / `?pair=XAG` selects the pair and sets the exchange to OKX.
+
+### Import
+- Journal / Practice / migrate banner accept the redirect-page `lotwise-migrate.json` backup format; covered by a fixture unit test.
+
+### Meta
+- Version and service worker cache `lotwise-v1.6.3`.
+
 ## v1.6.2
 
 ### Top banners (mobile)

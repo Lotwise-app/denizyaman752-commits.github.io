@@ -78,8 +78,29 @@
     return fmtNumber(n * 100, 4) + " %";
   }
 
+  function escAttr(s) {
+    return String(s == null ? "" : s)
+      .replace(/&/g, "&amp;")
+      .replace(/"/g, "&quot;")
+      .replace(/</g, "&lt;");
+  }
+
+  function fmtUtcTooltip(d) {
+    try {
+      return new Intl.DateTimeFormat("en-GB", {
+        timeZone: "UTC",
+        dateStyle: "medium",
+        timeStyle: "short"
+      }).format(d) + " UTC";
+    } catch (e) {
+      return d.toISOString().replace(/\.\d{3}Z$/, "Z") + " UTC";
+    }
+  }
+
+  /** Local wall time + "(your time)" label; UTC string as title tooltip. */
   function fmtLocal(isoOrMs) {
     var d = new Date(typeof isoOrMs === "number" ? isoOrMs : Date.parse(isoOrMs));
+    if (!isFinite(d.getTime())) return "—";
     var locale =
       lang === "tr" ? "tr-TR" :
       lang === "de" ? "de-DE" :
@@ -87,13 +108,18 @@
       lang === "ru" ? "ru-RU" :
       lang === "pt" ? "pt-BR" :
       lang === "ar" ? "ar" : "en-GB";
+    var local;
     try {
-      return new Intl.DateTimeFormat(locale, {
+      local = new Intl.DateTimeFormat(locale, {
         dateStyle: "medium", timeStyle: "short"
       }).format(d);
     } catch (e) {
-      return d.toISOString();
+      local = d.toISOString();
     }
+    var tip = fmtUtcTooltip(d);
+    var suffix = t("yourTime");
+    return "<span class=\"local-time\" title=\"" + escAttr(tip) + "\">" +
+      escAttr(local) + " " + escAttr(suffix) + "</span>";
   }
 
   function countdown(ms) {

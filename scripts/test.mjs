@@ -228,6 +228,13 @@ if (news.stderr) process.stderr.write(news.stderr);
 if (!/\b0 failed\b/.test(news.stdout)) fail('news_test.js did not report "0 failed"');
 console.log('OK: news_test.js reported "0 failed"');
 
+console.log("→ migrate_test.js");
+const migrate = run(process.execPath, [path.join("tests", "migrate_test.js")]);
+process.stdout.write(migrate.stdout);
+if (migrate.stderr) process.stderr.write(migrate.stderr);
+if (!/\b0 failed\b/.test(migrate.stdout)) fail('migrate_test.js did not report "0 failed"');
+console.log('OK: migrate_test.js reported "0 failed"');
+
 console.log("→ no_en_ui_test.js");
 const noEn = run(process.execPath, [path.join("tests", "no_en_ui_test.js")]);
 process.stdout.write(noEn.stdout);
