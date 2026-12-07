@@ -49,13 +49,19 @@ function isGoldItem(it) {
   return Array.isArray(it.topics) && it.topics.indexOf("gold") >= 0;
 }
 
+function isPrimaryGoldSource(it) {
+  return it && (it.sourceId === "world-gold-council" || it.sourceId === "kitco-news");
+}
+
 /** Keep newest items but reserve slots so gold sources are not crowded out by crypto RSS. */
 export function selectItems(sorted, max = MAX_ITEMS, goldReserve = GOLD_RESERVE) {
   const list = sorted || [];
   if (list.length <= max) return list.slice();
   const reserve = Math.min(goldReserve, max);
-  const gold = list.filter(isGoldItem);
-  const pickedGold = gold.slice(0, reserve);
+  // Prefer dedicated gold publishers first (even if older than Fed/BBC rows).
+  const primary = list.filter(isPrimaryGoldSource);
+  const secondary = list.filter((it) => isGoldItem(it) && !isPrimaryGoldSource(it));
+  const pickedGold = primary.concat(secondary).slice(0, reserve);
   const goldLinks = new Set(pickedGold.map((x) => x.link));
   const rest = [];
   for (const it of list) {

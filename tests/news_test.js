@@ -142,8 +142,17 @@ check(assignTopics("Bitcoin hits ATH", ["gold"]).includes("btc") && !assignTopic
     topics: ["gold"],
     sourceId: "world-gold-council",
   });
+  for (let i = 0; i < 10; i++) {
+    flood.push({
+      title: "Fed note " + i,
+      link: "https://ex.com/fed-" + i,
+      publishedAt: "2026-12-07T15:00:00.000Z",
+      topics: ["gold", "macro"],
+      sourceId: "fed-monetary",
+    });
+  }
   const picked = selectItems(flood.sort((a, b) => Date.parse(b.publishedAt) - Date.parse(a.publishedAt)), 20, 5);
-  check(picked.some((x) => x.sourceId === "world-gold-council"), "selectItems reserves gold slot");
+  check(picked.some((x) => x.sourceId === "world-gold-council"), "selectItems prefers WGC over hinted Fed gold");
   check(picked.length <= 20, "selectItems respects max");
 }
 for (const s of cfg.sources) {

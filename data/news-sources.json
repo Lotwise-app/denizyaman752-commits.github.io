@@ -44,7 +44,7 @@
       "id": "fed-monetary",
       "name": "Federal Reserve (monetary)",
       "lang": "en",
-      "topicsHint": ["macro", "gold"],
+      "topicsHint": ["macro"],
       "url": "https://www.federalreserve.gov/feeds/press_monetary.xml",
       "terms": "US government public RSS."
     },
@@ -68,7 +68,7 @@
       "id": "bbc-economy",
       "name": "BBC News (Economy)",
       "lang": "en",
-      "topicsHint": ["macro", "gold"],
+      "topicsHint": ["macro"],
       "url": "https://feeds.bbci.co.uk/news/business/economy/rss.xml",
       "terms": "Public BBC News RSS; macro/economy headlines."
     },
