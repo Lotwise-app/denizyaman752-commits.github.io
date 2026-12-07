@@ -192,7 +192,8 @@
     "l12p": "الشموع والـ Swings وBOS وCHoCH وFVG وOrder Blocks وغيرها – مفاهيم لقراءة الرسوم وليست إشارات. افتح تعلّم لفصول قصيرة واختبارات وتمارين Replay مع طبقة الهيكل.",
     "l12e": "ادرس التعريفات ثم تمرّن على رصد الهيكل في Replay بمخاطرة ثابتة.",
     "l12a": "افتح تعلّم →",
-    "navLearn": "تعلّم"
+    "navLearn": "تعلّم",
+    "learnCourseCard": "تعلّم التداول – دورة للمبتدئين ←"
   },
   "es": {
     "lTitle": "Aprende gestión de riesgo en 12 lecciones cortas",
@@ -387,7 +388,8 @@
     "l12p": "Velas, swings, BOS, CHoCH, FVG, Order Blocks y más – conceptos para leer gráficos, no señales. Abre Aprender para capítulos cortos, quizzes y práctica en Replay con el overlay de estructura.",
     "l12e": "Estudia las definiciones y practica ver estructura en Replay con riesgo fijo.",
     "l12a": "Abrir Aprender →",
-    "navLearn": "Aprender"
+    "navLearn": "Aprender",
+    "learnCourseCard": "Aprende trading – curso para principiantes →"
   },
   "ru": {
     "lTitle": "Изучите управление риском в 12 коротких уроках",
@@ -582,7 +584,8 @@
     "l12p": "Свечи, swings, BOS, CHoCH, FVG, Order Blocks и другое – понятия для чтения графиков, не сигналы. Откройте Обучение: короткие главы, тесты и Replay с оверлеем структуры.",
     "l12e": "Изучите определения, затем практикуйте структуру в Replay с фиксированным риском.",
     "l12a": "Открыть Обучение →",
-    "navLearn": "Обучение"
+    "navLearn": "Обучение",
+    "learnCourseCard": "Изучай трейдинг – курс для начинающих →"
   },
   "pt": {
     "lTitle": "Aprenda gestão de risco em 12 lições curtas",
@@ -777,6 +780,7 @@
     "l12p": "Candles, swings, BOS, CHoCH, FVG, Order Blocks e mais – conceitos para ler gráficos, não sinais. Abra Aprender para capítulos curtos, quizzes e prática no Replay com o overlay de estrutura.",
     "l12e": "Estude as definições e pratique ver estrutura no Replay com risco fixo.",
     "l12a": "Abrir Aprender →",
-    "navLearn": "Aprender"
+    "navLearn": "Aprender",
+    "learnCourseCard": "Aprenda trading – curso para iniciantes →"
   }
 }
