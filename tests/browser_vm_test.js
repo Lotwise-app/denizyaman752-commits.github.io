@@ -104,6 +104,13 @@ function loadChain(label, files) {
   const ctx = loadChain("journal chain", ["engine.js", "paper.js", "journal.js"]);
   if (ctx) {
     ok(vm.runInContext("typeof Paper !== 'undefined' && Paper !== null", ctx), "Paper is defined");
+    ok(vm.runInContext("typeof Paper.isBinanceUnavailable === 'function'", ctx), "Paper.isBinanceUnavailable defined");
+    ok(vm.runInContext("Paper.isBinanceUnavailable(new TypeError('Failed to fetch')) === true", ctx),
+      "Failed to fetch → try OKX");
+    ok(vm.runInContext("Paper.isBinanceUnavailable({status:451,message:'HTTP 451'}) === true", ctx),
+      "HTTP 451 → try OKX");
+    ok(vm.runInContext("Paper.isBinanceUnavailable(new Error('TIMEOUT')) === true", ctx),
+      "TIMEOUT → try OKX");
     ok(vm.runInContext("typeof Journal !== 'undefined' && Journal !== null", ctx), "Journal is defined");
     ok(vm.runInContext("typeof Journal.computeMetrics === 'function'", ctx), "Journal.computeMetrics is a function");
 

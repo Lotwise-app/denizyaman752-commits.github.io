@@ -501,6 +501,38 @@ var Paper = (function() {
   function validAccount(x) {
     return x && x.version === 1 && typeof x.cash === "string" && Array.isArray(x.trades) && Array.isArray(x.orders);
   }
+  var BINANCE_BLOCKED_KEY = "lw_binance_blocked";
+  function isBinanceUnavailable(err2) {
+    if (!err2) return false;
+    if (err2.restricted) return true;
+    var st = err2.status || 0;
+    if (st === 451 || st === 403) return true;
+    var name = err2.name || "";
+    var msg = String(err2.message || err2.body || "");
+    if (typeof TypeError !== "undefined" && err2 instanceof TypeError) return true;
+    if (name === "TypeError" || name === "AbortError") return true;
+    if (/Failed to fetch/i.test(msg) || /NetworkError/i.test(msg) || /Load failed/i.test(msg)) return true;
+    if (/TIMEOUT/i.test(msg) || /aborted/i.test(msg) || /network/i.test(msg)) return true;
+    if (/restricted\s+location/i.test(msg)) return true;
+    return false;
+  }
+  function preferOkxStored(storage) {
+    storage = storage || (typeof localStorage !== "undefined" ? localStorage : null);
+    try {
+      return !!(storage && storage.getItem(BINANCE_BLOCKED_KEY) === "1");
+    } catch (e) {
+      return false;
+    }
+  }
+  function setBinanceBlocked(on, storage) {
+    storage = storage || (typeof localStorage !== "undefined" ? localStorage : null);
+    if (!storage) return;
+    try {
+      if (on) storage.setItem(BINANCE_BLOCKED_KEY, "1");
+      else storage.removeItem(BINANCE_BLOCKED_KEY);
+    } catch (e) {
+    }
+  }
   return {
     TF_MS,
     SYMBOLS,
@@ -525,7 +557,11 @@ var Paper = (function() {
     sizeByRisk,
     stats,
     Replay,
-    validAccount
+    validAccount,
+    isBinanceUnavailable,
+    preferOkxStored,
+    setBinanceBlocked,
+    BINANCE_BLOCKED_KEY
   };
 })();
 if (typeof module !== "undefined") module.exports = Paper;

@@ -541,14 +541,6 @@ const ex = () => Paper.EXCHANGES[$("#ex").value];
 const base = () => $("#sym").value;
 const tf = () => $("#tf").value;
 const tfMs = () => Paper.TF_MS[tf()];
-function isRestrictedErr(err) {
-  if (!err) return false;
-  if (err.restricted) return true;
-  const st = err.status || 0;
-  if (st === 451 || st === 403) return true;
-  const msg = String(err.body || err.message || "");
-  return /restricted\s+location/i.test(msg);
-}
 function getJSON(url) {
   return new Promise((resolve, reject) => {
     const ctrl = typeof AbortController !== "undefined" ? new AbortController() : null;
@@ -572,12 +564,6 @@ function getJSON(url) {
     }).then(j => { clearTimeout(timer); resolve(j); }, e => { clearTimeout(timer); reject(e); });
   });
 }
-function preferOkxStored() {
-  try { return localStorage.getItem("lw_binance_blocked") === "1"; } catch (e) { return false; }
-}
-function rememberBinanceBlocked() {
-  try { localStorage.setItem("lw_binance_blocked", "1"); } catch (e) {}
-}
 function showExNote(text) {
   const el = $("#exNote");
   if (!el) return;
@@ -586,13 +572,17 @@ function showExNote(text) {
   clearTimeout(exNoteTimer);
   if (text) exNoteTimer = setTimeout(() => { el.hidden = true; el.textContent = ""; }, 8000);
 }
-function switchToOkxForBinanceBlock() {
-  if ($("#ex").value !== "binance") return false;
-  rememberBinanceBlocked();
+/** Switch UI to OKX and remember only after caller confirms OKX works. */
+function adoptOkxAfterBinanceFail() {
   $("#ex").value = "okx";
   fillSymbols($("#sym").value);
+  Paper.setBinanceBlocked(true);
   showExNote(t("binanceBlocked"));
-  return true;
+}
+async function loadLiveSnapshot() {
+  await loadSpec();
+  const recent = await fetchRecent();
+  return recent;
 }
 function toNum(c) { return { t: c.t, o: Number(c.o), h: Number(c.h), l: Number(c.l), c: Number(c.c), v: Number(c.v), s: c }; }
 function setStatus(text, isErr) { const el = $("#status"); el.textContent = text; el.className = "status" + (isErr ? " err" : ""); }
@@ -639,32 +629,44 @@ async function fetchFunding(from, to, m) {
 }
 
 /* ================================================================= live mode ===== */
+function applyLiveSnapshot(token, recent) {
+  if (token !== loadToken) return;
+  liveCandles = recent.map(toNum);
+  const lastC = recent[recent.length - 1];
+  lastPrice = lastC.c; lastTime = Date.now();
+  catchUpLive(recent);
+  chart.title = ex().name + " " + base() + "USDT · " + tf();
+  chart.setData(liveCandles, tfMs());
+  setStatus(t("stLive", { ex: ex().name, mkt: base() + "USDT" }));
+  connectWs(token);
+  refreshFunding();
+}
 async function startLive() {
   stopLive(); const token = ++loadToken;
   const open = acc.live.position || acc.live.orders[0];
   if (open) { $("#ex").value = open.exchange; $("#sym").value = open.symbol; }
-  else if (preferOkxStored() && $("#ex").value === "binance") { $("#ex").value = "okx"; fillSymbols(); }
+  else if (Paper.preferOkxStored() && $("#ex").value === "binance") { $("#ex").value = "okx"; fillSymbols(); }
   setStatus(t("stLoading"));
   try {
-    await loadSpec();
-    const recent = await fetchRecent();
-    if (token !== loadToken) return;
-    liveCandles = recent.map(toNum);
-    const lastC = recent[recent.length - 1];
-    lastPrice = lastC.c; lastTime = Date.now();
-    catchUpLive(recent);
-    chart.title = ex().name + " " + base() + "USDT · " + tf();
-    chart.setData(liveCandles, tfMs());
-    setStatus(t("stLive", { ex: ex().name, mkt: base() + "USDT" }));
-    connectWs(token);
-    refreshFunding();
+    const recent = await loadLiveSnapshot();
+    applyLiveSnapshot(token, recent);
   } catch (e) {
     if (token !== loadToken) return;
-    if (isRestrictedErr(e) && switchToOkxForBinanceBlock()) {
-      startLive();
-      return;
+    if ($("#ex").value === "binance" && Paper.isBinanceUnavailable(e)) {
+      $("#ex").value = "okx";
+      fillSymbols($("#sym").value);
+      try {
+        const recent = await loadLiveSnapshot();
+        if (token !== loadToken) return;
+        adoptOkxAfterBinanceFail();
+        applyLiveSnapshot(token, recent);
+      } catch (e2) {
+        // OKX also failed → normal error, do NOT remember Binance block
+        setStatus(t("stError", { ex: ex().name }), true);
+      }
+    } else {
+      setStatus(t("stError", { ex: ex().name }), true);
     }
-    setStatus(t("stError", { ex: ex().name }), true);
   }
   renderAll();
 }
@@ -718,7 +720,15 @@ async function pollLiveCandle(token) {
     onLiveTick(ks[ks.length - 1]);
   } catch (e) {
     if (token !== loadToken) return;
-    if (isRestrictedErr(e) && switchToOkxForBinanceBlock()) startLive();
+    if ($("#ex").value !== "binance" || !Paper.isBinanceUnavailable(e)) return;
+    // Probe OKX once; only switch + remember if it works
+    try {
+      const raw = await getJSON(Paper.EXCHANGES.okx.klinesUrl(base(), tf(), { limit: 2 }));
+      Paper.EXCHANGES.okx.parseKlines(raw);
+      if (token !== loadToken) return;
+      adoptOkxAfterBinanceFail();
+      startLive();
+    } catch (e2) { /* both failed – keep polling / do not remember */ }
   }
 }
 function connectWs(token, background) {
@@ -805,6 +815,21 @@ function maybeLiveFunding() {
 /* =============================================================== replay mode ===== */
 function defaultStart() { const d = new Date(Date.now() - 7 * 86400000); d.setMinutes(0, 0, 0); return d; }
 function toLocalInput(d) { const p = n => (n < 10 ? "0" : "") + n; return d.getFullYear() + "-" + p(d.getMonth() + 1) + "-" + p(d.getDate()) + "T" + p(d.getHours()) + ":" + p(d.getMinutes()); }
+async function finishReplayLoad(token, startMs, ms) {
+  await loadSpec();
+  const from = startMs - 200 * ms, to = Math.min(startMs + 300 * ms, Date.now());
+  const meta = { ex: $("#ex").value, base: base(), tf: tf(), loadedTo: to };
+  const candles = await fetchRange(from, to, meta);
+  if (token !== loadToken) return false;
+  if (!candles.length) throw new Error("NO_DATA");
+  let idx = 0; candles.forEach((c, i) => { if (c.t <= startMs) idx = i; });
+  replay = new Paper.Replay(candles.map(c => Object.assign({}, c)), idx);
+  replayMeta = meta;
+  replayFunding = await fetchFunding(from, to, meta);
+  chart.title = ex().name + " " + base() + "USDT · " + tf() + " · Replay";
+  chart.offset = 0; showReplay();
+  return true;
+}
 async function loadReplay() {
   const a = acc.replay;
   if ((a.position || a.orders.length) && !confirm(t("confirmLoad"))) return;
@@ -818,20 +843,22 @@ async function loadReplay() {
   const ms = tfMs(), token = ++loadToken;
   setStatus(t("stLoading"));
   try {
-    await loadSpec();
-    const from = startMs - 200 * ms, to = Math.min(startMs + 300 * ms, Date.now());
-    const meta = { ex: $("#ex").value, base: base(), tf: tf(), loadedTo: to };
-    const candles = await fetchRange(from, to, meta);
-    if (token !== loadToken) return;
-    if (!candles.length) throw new Error("NO_DATA");
-    let idx = 0; candles.forEach((c, i) => { if (c.t <= startMs) idx = i; });
-    replay = new Paper.Replay(candles.map(c => Object.assign({}, c)), idx);
-    replayMeta = meta;
-    replayFunding = await fetchFunding(from, to, meta);
-    chart.title = ex().name + " " + base() + "USDT · " + tf() + " · Replay";
-    chart.offset = 0; showReplay();
+    await finishReplayLoad(token, startMs, ms);
   } catch (e) {
-    if (token === loadToken) setStatus(t("stError", { ex: ex().name }), true);
+    if (token !== loadToken) return;
+    if ($("#ex").value === "binance" && Paper.isBinanceUnavailable(e)) {
+      $("#ex").value = "okx";
+      fillSymbols($("#sym").value);
+      try {
+        await finishReplayLoad(token, startMs, ms);
+        if (token !== loadToken) return;
+        adoptOkxAfterBinanceFail();
+      } catch (e2) {
+        if (token === loadToken) setStatus(t("stError", { ex: ex().name }), true);
+      }
+    } else if (token === loadToken) {
+      setStatus(t("stError", { ex: ex().name }), true);
+    }
   }
   renderAll();
 }
