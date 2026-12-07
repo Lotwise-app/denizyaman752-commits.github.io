@@ -209,5 +209,27 @@ const acc = () => P.newAccount("10000");   // taker 0.05 %, maker 0.02 %, slippa
   is(O.klinesUrl("BTC", "1h", { history: true, before: 123 }).indexOf("bar=1H") > 0, true, "okx bar name");
 }
 
+// Beginner mode helpers: risk in USDT ↔ % with exact Dec (same math as src/index.html)
+{
+  function riskPercentFromAmount(equity, amount) {
+    const eq = D(equity), amt = D(amount);
+    if (!eq.gt("0") || !amt.gt("0")) throw new ENG.CalcError("VALIDATION_ERROR", "INVALID");
+    if (amt.gt(eq)) throw new ENG.CalcError("VALIDATION_ERROR", "RISK_OVER_EQUITY");
+    return amt.div(eq).mul("100").toPlain();
+  }
+  const common = {
+    side: "LONG", equity: "1000", entry: "100", stop: "95", multiplier: "1", qtyStep: "0.001",
+    costs: { entryFee: "0.0005", exitFee: "0.0005", slippageBps: "5" }
+  };
+  const pct = riskPercentFromAmount("1000", "10");
+  eq(pct, "1", "10 USDT of 1000 equity = exactly 1 %");
+  const byPct = ENG.positionSize(Object.assign({}, common, { riskPercent: "1" }));
+  const byAmt = ENG.positionSize(Object.assign({}, common, { riskPercent: pct }));
+  eq(byAmt.quantity, byPct.quantity.toPlain(), "risk 10 USDT → same position size as risk 1 %");
+  eq(byAmt.netRisk, byPct.netRisk.toPlain(), "risk 10 USDT → same net risk as 1 %");
+  throwsCode(() => riskPercentFromAmount("1000", "1500"), "RISK_OVER_EQUITY", "risk amount larger than account");
+  throwsCode(() => riskPercentFromAmount("1000", "1000.000000000000000001"), "RISK_OVER_EQUITY", "tiny over-equity still rejected");
+}
+
 console.log(passed + " passed, " + failed + " failed");
 process.exit(failed ? 1 : 0);
