@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lotwise – Privacy</title>
+<meta name="description" content="Lotwise privacy: GitHub Pages hosting, market data from Binance and OKX in your browser, journal and paper trading stay in localStorage. No cookies, no tracking, no login.">
+<link rel="canonical" href="https://denizyaman752-commits.github.io/datenschutz/">
+<link rel="alternate" hreflang="en" href="https://denizyaman752-commits.github.io/datenschutz/">
+<link rel="alternate" hreflang="de" href="https://denizyaman752-commits.github.io/de/datenschutz/">
+<link rel="alternate" hreflang="tr" href="https://denizyaman752-commits.github.io/tr/datenschutz/">
+<link rel="alternate" hreflang="x-default" href="https://denizyaman752-commits.github.io/datenschutz/">
+<style>
+:root{--bg:#0B1220;--panel:#111A2E;--panel2:#16213A;--line:#24314F;--ink:#E6ECF7;--muted:#93A2C0;--accent:#3B82F6}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif}
+.wrap{max-width:720px;margin:0 auto;padding:0 max(4vw,16px)}
+header{border-bottom:1px solid var(--line);padding:22px 0}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;color:var(--ink);text-decoration:none}
+.logo{width:32px;height:32px;border-radius:8px;background:var(--accent);display:grid;place-items:center}
+.nav{display:flex;gap:4px;flex-wrap:wrap}
+.nav a{color:var(--muted);text-decoration:none;padding:6px 10px;border-radius:8px;font-weight:600;font-size:14px}
+.lang{display:flex;gap:4px;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:4px}
+.lang a{color:var(--muted);text-decoration:none;padding:6px 12px;border-radius:7px;font-weight:600;font-size:14px;min-height:36px;display:inline-flex;align-items:center}
+.lang a[aria-current=page]{background:var(--panel2);color:var(--ink)}
+main{padding:36px 0 48px}
+h1{font-size:clamp(28px,4vw,40px);margin:0 0 12px;letter-spacing:-.01em}
+.lead{color:var(--muted);margin:0 0 28px}
+h2{font-size:18px;margin:26px 0 8px}
+p{color:var(--muted);margin:0 0 12px}
+footer{border-top:1px solid var(--line);padding:22px 0 40px;color:var(--muted);font-size:14px}
+footer a{color:var(--ink)}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap top">
+    <a class="brand" href="../"><span class="logo"><svg width="18" height="18" viewBox="0 0 20 20" fill="none"><path d="M3 14l4-5 3 3 6-8" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Lotwise</a>
+    <nav class="nav">
+      <a href="../" data-i18n="navCalc">Calculator</a>
+      <a href="../trade/" data-i18n="navTrade">Practice</a>
+      <a href="../journal/" data-i18n="navJournal">Journal</a>
+    </nav>
+    <div class="lang" role="group" aria-label="Language">
+      <a href="/datenschutz/" hreflang="en" data-lang="en" aria-current="page">EN</a>
+      <a href="/de/datenschutz/" hreflang="de" data-lang="de">DE</a>
+      <a href="/tr/datenschutz/" hreflang="tr" data-lang="tr">TR</a>
+    </div>
+  </div>
+</header>
+<main class="wrap">
+  <h1 data-i18n="title">Privacy</h1>
+  <p class="lead" data-i18n="lead">Short and plain. Lotwise is a static site. We do not run a backend that receives your trades.</p>
+
+  <h2 data-i18n="h1">Hosting</h2>
+  <p data-i18n="p1">The site is hosted on GitHub Pages. GitHub may store technical logs (including IP addresses) according to GitHub’s own policies.</p>
+
+  <h2 data-i18n="h2">Market data</h2>
+  <p data-i18n="p2">Price and market data are fetched directly from your browser to Binance and OKX. Your IP address is sent to those exchanges as part of the request. Lotwise does not proxy or store that traffic.</p>
+
+  <h2 data-i18n="h3">Journal and paper trading</h2>
+  <p data-i18n="p3">Journal entries and paper-trading state stay only in your browser (localStorage). They are not sent to us.</p>
+
+  <h2 data-i18n="h4">Cookies, tracking, login</h2>
+  <p data-i18n="p4">No cookies for tracking, no analytics pixels, no account login.</p>
+
+  <h2 data-i18n="h5">Contact</h2>
+  <p data-i18n="p5">Same channels as on the contact page: GitHub Issues and Fiverr. No phone number, no postal address.</p>
+  <p><a href="../kontakt/" data-i18n="toContact">Go to Contact →</a></p>
+</main>
+<footer>
+  <div class="wrap">
+    <div>Lotwise · <a href="../" data-i18n="navCalc">Calculator</a> · <a href="../kontakt/" data-i18n="navContact">Contact</a> · <a href="./" data-i18n="navPrivacy">Privacy</a></div>
+  </div>
+</footer>
+<script>
+{
+const T = {
+  en: {
+    navCalc:"Calculator", navTrade:"Practice", navJournal:"Journal",
+    navContact:"Contact", navPrivacy:"Privacy",
+    title:"Privacy",
+    lead:"Short and plain. Lotwise is a static site. We do not run a backend that receives your trades.",
+    h1:"Hosting",
+    p1:"The site is hosted on GitHub Pages. GitHub may store technical logs (including IP addresses) according to GitHub’s own policies.",
+    h2:"Market data",
+    p2:"Price and market data are fetched directly from your browser to Binance and OKX. Your IP address is sent to those exchanges as part of the request. Lotwise does not proxy or store that traffic.",
+    h3:"Journal and paper trading",
+    p3:"Journal entries and paper-trading state stay only in your browser (localStorage). They are not sent to us.",
+    h4:"Cookies, tracking, login",
+    p4:"No cookies for tracking, no analytics pixels, no account login.",
+    h5:"Contact",
+    p5:"Same channels as on the contact page: GitHub Issues and Fiverr. No phone number, no postal address.",
+    toContact:"Go to Contact →",
+  },
+  de: {
+    navCalc:"Rechner", navTrade:"Üben", navJournal:"Journal",
+    navContact:"Kontakt", navPrivacy:"Datenschutz",
+    title:"Datenschutz",
+    lead:"Kurz und verständlich. Lotwise ist eine statische Seite. Es gibt kein Backend, das deine Trades empfängt.",
+    h1:"Hosting",
+    p1:"Die Seite wird über GitHub Pages gehostet. GitHub speichert technische Logs (inkl. IP-Adressen) nach den eigenen Regeln von GitHub.",
+    h2:"Marktdaten",
+    p2:"Kurs- und Marktdaten holt dein Browser direkt bei Binance und OKX. Dabei wird deine IP-Adresse an diese Börsen übertragen. Lotwise leitet diese Anfragen nicht über einen eigenen Server und speichert sie nicht.",
+    h3:"Journal und Paper Trading",
+    p3:"Journal- und Paper-Trading-Daten bleiben nur in deinem Browser (localStorage) und werden nicht an uns gesendet.",
+    h4:"Cookies, Tracking, Anmeldung",
+    p4:"Keine Cookies zum Tracking, keine Analyse-Pixel, keine Anmeldung.",
+    h5:"Kontakt",
+    p5:"Wie auf der Kontaktseite: GitHub Issues und Fiverr. Keine Telefonnummer, keine Postadresse.",
+    toContact:"Zum Kontakt →",
+  },
+  tr: {
+    navCalc:"Hesaplayıcı", navTrade:"Pratik", navJournal:"Günlük",
+    navContact:"İletişim", navPrivacy:"Gizlilik",
+    title:"Gizlilik",
+    lead:"Kısa ve anlaşılır. Lotwise statik bir sitedir. İşlemlerinizi alan bir sunucumuz yoktur.",
+    h1:"Barındırma",
+    p1:"Site GitHub Pages üzerinde barındırılır. GitHub, kendi politikalarına göre teknik günlükler (IP adresleri dahil) saklayabilir.",
+    h2:"Piyasa verileri",
+    p2:"Fiyat ve piyasa verileri tarayıcınızdan doğrudan Binance ve OKX'e istenir. Bu istekte IP adresiniz bu borsalara iletilir. Lotwise bu trafiği kendi sunucusundan geçirmez ve saklamaz.",
+    h3:"Günlük ve kâğıt işlem",
+    p3:"Günlük ve kâğıt işlem verileri yalnızca tarayıcınızda (localStorage) kalır; bize gönderilmez.",
+    h4:"Çerezler, izleme, giriş",
+    p4:"İzleme çerezi yok, analitik pikseli yok, hesap girişi yok.",
+    h5:"İletişim",
+    p5:"İletişim sayfasındaki kanallar: GitHub Issues ve Fiverr. Telefon numarası ve posta adresi yoktur.",
+    toContact:"İletişime git →",
+  },
+};
+const pageLang = (document.documentElement.getAttribute("lang") || "en").slice(0, 2);
+let lang = T[pageLang] ? pageLang : "en";
+try { localStorage.setItem("tc_lang", lang); } catch (e) {}
+const t = k => T[lang][k] || k;
+document.querySelectorAll("[data-i18n]").forEach(el => { el.textContent = t(el.dataset.i18n); });
+document.querySelectorAll(".lang [data-lang]").forEach(a => {
+  if (a.dataset.lang === lang) a.setAttribute("aria-current", "page");
+  else a.removeAttribute("aria-current");
+});
+}
+</script>
+</body>
+</html>

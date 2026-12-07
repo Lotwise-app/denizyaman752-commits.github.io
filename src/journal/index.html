@@ -6,6 +6,10 @@
 <title>Lotwise Journal – Real Trades & Psychology</title>
 <meta name="description" content="Private trading journal in your browser: log real trades, psychology checklists, rule-break costs and statistics. No login, data stays on your device.">
 <link rel="canonical" href="https://denizyaman752-commits.github.io/journal/">
+<link rel="alternate" hreflang="en" href="https://denizyaman752-commits.github.io/journal/">
+<link rel="alternate" hreflang="de" href="https://denizyaman752-commits.github.io/de/journal/">
+<link rel="alternate" hreflang="tr" href="https://denizyaman752-commits.github.io/tr/journal/">
+<link rel="alternate" hreflang="x-default" href="https://denizyaman752-commits.github.io/journal/">
 <style>
 :root{--bg:#0B1220;--panel:#111A2E;--panel2:#16213A;--line:#24314F;--ink:#E6ECF7;--muted:#93A2C0;--accent:#3B82F6;--long:#22C55E;--short:#EF4444;--warn:#F59E0B}
 *{box-sizing:border-box;min-width:0}
@@ -22,8 +26,8 @@ header{border-bottom:1px solid var(--line);background:linear-gradient(180deg,#0E
 .nav a{color:var(--muted);text-decoration:none;padding:6px 10px;border-radius:8px;font-weight:600;font-size:14px}
 .nav a[aria-current=page]{color:var(--ink);background:var(--panel2)}
 .lang{display:flex;gap:4px;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:4px}
-.lang button{border:0;background:none;padding:6px 10px;border-radius:7px;cursor:pointer;color:var(--muted);font-weight:600;min-height:36px}
-.lang button[aria-pressed=true]{background:var(--panel2);color:var(--ink)}
+.lang a{border:0;background:none;padding:6px 10px;border-radius:7px;color:var(--muted);font-weight:600;min-height:36px;text-decoration:none;display:inline-flex;align-items:center}
+.lang a[aria-current=page]{background:var(--panel2);color:var(--ink)}
 .hero{padding:8px 0 18px}
 .hero h1{font-size:clamp(24px,4vw,34px);margin:0 0 6px;letter-spacing:-.01em}
 .hero p{margin:0;color:var(--muted);max-width:640px}
@@ -97,9 +101,9 @@ footer a{color:var(--ink)}
         <a href="./" aria-current="page" data-i18n="navJournal">Journal</a>
       </nav>
       <div class="lang" role="group" aria-label="Language">
-        <button data-lang="en" aria-pressed="true">EN</button>
-        <button data-lang="de" aria-pressed="false">DE</button>
-        <button data-lang="tr" aria-pressed="false">TR</button>
+        <a href="/journal/" hreflang="en" data-lang="en" aria-current="page">EN</a>
+        <a href="/de/journal/" hreflang="de" data-lang="de">DE</a>
+        <a href="/tr/journal/" hreflang="tr" data-lang="tr">TR</a>
       </div>
     </div>
     <div class="hero">
@@ -224,7 +228,7 @@ footer a{color:var(--ink)}
 <footer>
   <div class="wrap">
     <div data-i18n="disclaimer">Journal data stays in this browser (localStorage). Export backups regularly. Safari may delete unused site data after 7 days – add Lotwise to your Home Screen.</div>
-    <div>Lotwise · <a href="../" data-i18n="navCalc">Calculator</a> · <a href="../trade/" data-i18n="navTrade">Practice</a></div>
+    <div>Lotwise · <a href="../" data-i18n="navCalc">Calculator</a> · <a href="../trade/" data-i18n="navTrade">Practice</a> · <a href="../kontakt/" data-i18n="navContact">Contact</a> · <a href="../datenschutz/" data-i18n="navPrivacy">Privacy</a></div>
   </div>
 </footer>
 
@@ -235,7 +239,7 @@ footer a{color:var(--ink)}
 {
 const T = {
   en: {
-    navCalc:"Calculator", navTrade:"Practice", navJournal:"Journal",
+    navCalc:"Calculator", navTrade:"Practice", navJournal:"Journal", navContact:"Contact", navPrivacy:"Privacy",
     title:"Real-trade journal & psychology",
     lead:"Log your real trades on this device only. Checklists, rule-break costs and stats – no login, no server.",
     tabNew:"New trade", tabList:"Trades", tabStats:"Statistics", tabGuide:"Psychology guide",
@@ -281,7 +285,7 @@ const T = {
     invalid:"Please enter valid numbers.", importBad:"This file is not a Lotwise journal export."
   },
   de: {
-    navCalc:"Rechner", navTrade:"Üben", navJournal:"Journal",
+    navCalc:"Rechner", navTrade:"Üben", navJournal:"Journal", navContact:"Kontakt", navPrivacy:"Datenschutz",
     title:"Echte Trades & Psychologie",
     lead:"Logge echte Trades nur auf diesem Gerät. Checklisten, Kosten der Regelbrüche und Statistik – kein Login, kein Server.",
     tabNew:"Neuer Trade", tabList:"Trades", tabStats:"Statistik", tabGuide:"Psychologie-Guide",
@@ -327,7 +331,7 @@ const T = {
     invalid:"Bitte gültige Zahlen eingeben.", importBad:"Diese Datei ist kein Lotwise-Journal-Export."
   },
   tr: {
-    navCalc:"Hesaplayıcı", navTrade:"Pratik", navJournal:"Günlük",
+    navCalc:"Hesaplayıcı", navTrade:"Pratik", navJournal:"Günlük", navContact:"İletişim", navPrivacy:"Gizlilik",
     title:"Gerçek işlem günlüğü & psikoloji",
     lead:"Gerçek işlemleri yalnızca bu cihazda kaydet. Kontrol listeleri, kural ihlali maliyeti ve istatistik – giriş yok, sunucu yok.",
     tabNew:"Yeni işlem", tabList:"İşlemler", tabStats:"İstatistik", tabGuide:"Psikoloji rehberi",
@@ -375,8 +379,15 @@ const T = {
 };
 
 let lang = "en", side = "LONG", editingId = null, store = Journal.load();
-try { lang = localStorage.getItem("tc_lang") || (navigator.language||"en").slice(0,2); } catch(e) {}
-if (!T[lang]) lang = "en";
+(function initLang(){
+  const pageLang = (document.documentElement.getAttribute("lang") || "en").slice(0,2);
+  if (T[pageLang]) lang = pageLang;
+  else {
+    try { lang = localStorage.getItem("tc_lang") || (navigator.language||"en").slice(0,2); } catch(e) {}
+    if (!T[lang]) lang = "en";
+  }
+  try { localStorage.setItem("tc_lang", lang); } catch(e) {}
+})();
 
 const $ = s => document.querySelector(s);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -477,7 +488,10 @@ function onSetupChange() {
 function applyLang() {
   document.documentElement.lang = lang;
   document.querySelectorAll("[data-i18n]").forEach(el => { el.textContent = t(el.dataset.i18n); });
-  document.querySelectorAll(".lang button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.lang === lang)));
+  document.querySelectorAll(".lang [data-lang]").forEach(b => {
+    if (b.dataset.lang === lang) b.setAttribute("aria-current", "page");
+    else b.removeAttribute("aria-current");
+  });
   fillStatic();
   renderMetrics(); renderList(); renderStats(); updateBackupBanner();
 }
@@ -707,9 +721,7 @@ function download(name, text, type) {
 }
 
 /* wiring */
-document.querySelectorAll(".lang button").forEach(b => b.addEventListener("click", () => {
-  lang = b.dataset.lang; try { localStorage.setItem("tc_lang", lang); } catch(e) {} applyLang();
-}));
+
 document.querySelectorAll("[data-side]").forEach(b => b.addEventListener("click", () => {
   side = b.dataset.side; document.querySelectorAll("[data-side]").forEach(x => x.setAttribute("aria-pressed", String(x===b))); renderMetrics();
 }));

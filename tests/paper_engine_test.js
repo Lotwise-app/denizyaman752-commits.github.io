@@ -274,5 +274,22 @@ const acc = () => P.newAccount("10000");   // taker 0.05 %, maker 0.02 %, slippa
   throwsCode(() => riskPercentFromAmount("1000", "1000.000000000000000001"), "RISK_OVER_EQUITY", "tiny over-equity still rejected");
 }
 
+// ── exampleTradeLevels: ±1% stop / ±2% TP, tick rounding, liquidation lesson numbers
+{
+  const long = ENG.exampleTradeLevels({ side: "LONG", entry: "47000", tick: "0.10" });
+  eq(long.entry, "47000.0", "BTC long entry tick");
+  eq(long.stop, "46530.0", "BTC long stop −1%");
+  eq(long.takeProfit, "47940.0", "BTC long TP +2%");
+  const short = ENG.exampleTradeLevels({ side: "SHORT", entry: "47000", tick: "0.10" });
+  eq(short.stop, "47470.0", "BTC short stop +1%");
+  eq(short.takeProfit, "46060.0", "BTC short TP −2%");
+  // Lesson 6 liquidation estimate: Long 50000, 10x, 0.5% maintenance → 45250
+  const entry = D("50000"), lev = D("10"), mm = D("0.005");
+  const liq = entry.mul(D("1").sub(D("1").div(lev)).add(mm));
+  eq(liq.toPlain(), "45250", "lesson6 liq ≈ 45,250");
+  eq(ENG.roundPriceToTick("100.004", "0.01"), "100.00", "roundPriceToTick half-down-ish via toFixed");
+  eq(ENG.roundPriceToTick("100.006", "0.01"), "100.01", "roundPriceToTick up");
+}
+
 console.log(passed + " passed, " + failed + " failed");
 process.exit(failed ? 1 : 0);

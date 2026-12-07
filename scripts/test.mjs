@@ -67,6 +67,15 @@ function snapshotBuilt() {
     if (!fs.existsSync(out)) fail(`built file missing: ${rel}`);
     map[rel] = hashFile(out);
   }
+  // Locale mirrors are generated at build time (not authored under src/)
+  for (const lang of ["de", "tr"]) {
+    for (const sub of ["index.html", path.join("trade", "index.html"), path.join("journal", "index.html"), path.join("kontakt", "index.html"), path.join("datenschutz", "index.html")]) {
+      const rel = path.join(lang, sub);
+      const out = path.join(ROOT, rel);
+      if (!fs.existsSync(out)) fail(`built locale missing: ${rel}`);
+      map[rel] = hashFile(out);
+    }
+  }
   return map;
 }
 
@@ -103,7 +112,14 @@ function checkNoModernSyntax() {
 }
 
 function checkCacheBust() {
-  const htmlFiles = ["index.html", path.join("trade", "index.html"), path.join("journal", "index.html")];
+  const htmlFiles = [
+    "index.html",
+    path.join("trade", "index.html"),
+    path.join("journal", "index.html"),
+    path.join("de", "index.html"),
+    path.join("de", "trade", "index.html"),
+    path.join("tr", "journal", "index.html"),
+  ];
   for (const rel of htmlFiles) {
     const text = fs.readFileSync(path.join(ROOT, rel), "utf8");
     const re = /<script\b[^>]*\bsrc\s*=\s*(["'])([^"']+)\1/gi;
@@ -121,6 +137,28 @@ function checkCacheBust() {
     if (found === 0) fail(`${rel}: expected local <script src="…js?v=…"> tags`);
   }
   console.log("OK: built HTML local scripts have ?v= cache-busting");
+}
+
+function checkLocalePages() {
+  const need = [
+    path.join("de", "index.html"),
+    path.join("tr", "trade", "index.html"),
+    path.join("de", "journal", "index.html"),
+    path.join("kontakt", "index.html"),
+    path.join("datenschutz", "index.html"),
+    path.join("de", "kontakt", "index.html"),
+    path.join("tr", "datenschutz", "index.html"),
+  ];
+  for (const rel of need) {
+    const full = path.join(ROOT, rel);
+    if (!fs.existsSync(full)) fail(`locale/legal page missing: ${rel}`);
+    const text = fs.readFileSync(full, "utf8");
+    if (!/hreflang="x-default"/.test(text)) fail(`${rel}: missing hreflang x-default`);
+  }
+  const de = fs.readFileSync(path.join(ROOT, "de", "index.html"), "utf8");
+  if (!/lang="de"/.test(de)) fail("de/index.html: html lang not de");
+  if (!/Risikomanagement|Positionsgröße|Hebel/.test(de)) fail("de/index.html: expected German body text");
+  console.log("OK: locale and legal pages present with hreflang");
 }
 
 // --- 1. build ---
@@ -156,6 +194,9 @@ checkNoModernSyntax();
 
 // --- 4. cache-busting on local scripts ---
 checkCacheBust();
+
+// --- 4b. locale / legal pages ---
+checkLocalePages();
 
 // --- 5. deterministic build ---
 console.log("→ second build (determinism)");
