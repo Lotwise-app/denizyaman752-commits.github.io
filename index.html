@@ -74,7 +74,8 @@ header{border-bottom:1px solid var(--line);background:linear-gradient(180deg,#0E
 
 <style>
 main{padding:28px 0 48px}
-.tabs{display:flex;gap:6px;border-bottom:1px solid var(--line);margin-bottom:22px;overflow-x:auto;-webkit-overflow-scrolling:touch}
+.tabs{display:flex;gap:6px;border-bottom:1px solid var(--line);margin-bottom:22px;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;-ms-overflow-style:none}
+.tabs::-webkit-scrollbar{display:none}
 .tabs button{flex:0 0 auto;border:0;background:none;padding:12px 16px;cursor:pointer;color:var(--muted);font-weight:600;border-bottom:2px solid transparent;white-space:nowrap;min-height:44px}
 .tabs button[aria-selected=true]{color:var(--ink);border-color:var(--accent)}
 .grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:22px;align-items:start}
@@ -143,7 +144,7 @@ button.group{display:flex;align-items:center;gap:8px;width:100%;background:none;
 @media(max-width:760px){.ticket{position:static}}
 </style>
 <main class="wrap">
-  <ol class="steps"><li data-i18n="s1">Enter balance and risk %</li><li data-i18n="s2">Set entry and stop-loss</li><li data-i18n="s3">Add fees and slippage</li><li data-i18n="s4">Check size and loss at stop</li></ol>
+  <ol class="steps"><li data-i18n="s1">Choose pair and account size</li><li data-i18n="s2">Set risk in % or USDT</li><li data-i18n="s3">Enter entry and stop-loss</li><li data-i18n="s4">Read off position size</li></ol>
   <div class="tabs" role="tablist" aria-label="Calculator">
     <button role="tab" id="tab_ps" aria-controls="panel" data-tab="ps" aria-selected="true" tabindex="0" data-i18n="tabPs">Position size + R:R</button>
     <button role="tab" id="tab_pnl" aria-controls="panel" data-tab="pnl" aria-selected="false" tabindex="-1" data-i18n="tabPnl">Trade PnL</button>
@@ -340,15 +341,45 @@ var __spreadProps = (a, b) => __defProps(a, __getOwnPropDescs(b));
     const pairEl = document.getElementById("net_pair");
     const entryEl = document.getElementById("net_entry");
     if (pairEl) {
-      const show = netNote === t("specFailed");
-      pairEl.hidden = !show;
-      pairEl.textContent = show ? netNote : "";
+      if (netNote === t("specFailed")) {
+        pairEl.hidden = false;
+        pairEl.textContent = netNote;
+      } else if (marketDataEx === "okx") {
+        pairEl.hidden = false;
+        pairEl.textContent = t("dataFromOkx");
+      } else {
+        pairEl.hidden = true;
+        pairEl.textContent = "";
+      }
     }
     if (entryEl) {
-      const show = netNote === t("priceFailed");
-      entryEl.hidden = !show;
-      entryEl.textContent = show ? netNote : "";
+      if (netNote === t("priceFailed")) {
+        entryEl.hidden = false;
+        entryEl.textContent = netNote;
+      } else {
+        entryEl.hidden = true;
+        entryEl.textContent = "";
+      }
     }
+  }, isBinanceRestricted2 = function(res, body) {
+    if (!res) return false;
+    if (res.status === 451 || res.status === 403) return true;
+    return /restricted\s+location/i.test(String(body || ""));
+  }, applySpecToPs2 = function(spec) {
+    if (spec.step != null) values.ps.step = String(spec.step);
+    if (spec.minQty != null) values.ps.minQty = String(spec.minQty);
+    if (spec.minNotional != null) values.ps.minNotional = String(spec.minNotional);
+    else if (marketDataEx === "okx") values.ps.minNotional = "";
+    if (netNote === t("specFailed")) netNote = "";
+    groupSummary2();
+    const stepInp = document.getElementById("i_step");
+    if (stepInp) stepInp.value = values.ps.step || "";
+    const mq = document.getElementById("i_minQty");
+    if (mq) mq.value = values.ps.minQty || "";
+    const mn = document.getElementById("i_minNotional");
+    if (mn) mn.value = values.ps.minNotional || "";
+    showNetNote2();
+    compute2();
   }, setRiskUnit2 = function(unit) {
     if (unit === riskUnit) return;
     const equityRaw = (values.ps.equity || "").trim();
@@ -474,7 +505,7 @@ var __spreadProps = (a, b) => __defProps(a, __getOwnPropDescs(b));
     renderFields2();
     compute2();
   };
-  var fmt = fmt2, fmtQty = fmtQty2, riskPercentFromAmount = riskPercentFromAmount2, groupSummary = groupSummary2, labelFor = labelFor2, hintFor = hintFor2, fieldShell = fieldShell2, renderFields = renderFields2, showNetNote = showNetNote2, setRiskUnit = setRiskUnit2, decimalsFromTick = decimalsFromTick2, val = val2, riskPercentForPs = riskPercentForPs2, compute = compute2, applyLang = applyLang2;
+  var fmt = fmt2, fmtQty = fmtQty2, riskPercentFromAmount = riskPercentFromAmount2, groupSummary = groupSummary2, labelFor = labelFor2, hintFor = hintFor2, fieldShell = fieldShell2, renderFields = renderFields2, showNetNote = showNetNote2, isBinanceRestricted = isBinanceRestricted2, applySpecToPs = applySpecToPs2, setRiskUnit = setRiskUnit2, decimalsFromTick = decimalsFromTick2, val = val2, riskPercentForPs = riskPercentForPs2, compute = compute2, applyLang = applyLang2;
   const T = {
     en: {
       lTitle: "Learn risk management in 5 minutes",
@@ -506,10 +537,11 @@ var __spreadProps = (a, b) => __defProps(a, __getOwnPropDescs(b));
       minNotional: "Min. order value (USDT)",
       resFundPS: "+ Funding",
       help: "Explain",
-      s1: "Enter balance and risk %",
-      s2: "Set entry and stop-loss",
-      s3: "Add fees and slippage",
-      s4: "Check size and loss at stop",
+      s1: "Choose pair and account size",
+      s2: "Set risk in % or USDT",
+      s3: "Enter entry and stop-loss",
+      s4: "Read off position size",
+      dataFromOkx: "Data from OKX",
       exampleNote: "Example values \u2013 replace them with your trade.",
       reset: "Reset",
       copy: "Copy result",
@@ -661,10 +693,11 @@ var __spreadProps = (a, b) => __defProps(a, __getOwnPropDescs(b));
       minNotional: "Mindest-Orderwert (USDT)",
       resFundPS: "+ Funding",
       help: "Erkl\xE4ren",
-      s1: "Kapital und Risiko eingeben",
-      s2: "Entry und Stop-Loss festlegen",
-      s3: "Geb\xFChren und Slippage eintragen",
-      s4: "Gr\xF6\xDFe und Verlust am Stop pr\xFCfen",
+      s1: "Paar und Kontogr\xF6\xDFe w\xE4hlen",
+      s2: "Risiko in % oder USDT festlegen",
+      s3: "Entry und Stop-Loss eintragen",
+      s4: "Positionsgr\xF6\xDFe ablesen",
+      dataFromOkx: "Daten von OKX",
       exampleNote: "Beispielwerte \u2013 durch deinen Trade ersetzen.",
       reset: "Zur\xFCcksetzen",
       copy: "Ergebnis kopieren",
@@ -816,10 +849,11 @@ var __spreadProps = (a, b) => __defProps(a, __getOwnPropDescs(b));
       minNotional: "Min. emir de\u011Feri (USDT)",
       resFundPS: "+ Funding",
       help: "A\xE7\u0131kla",
-      s1: "Bakiye ve risk %'sini girin",
-      s2: "Giri\u015F ve stop belirleyin",
-      s3: "Komisyon ve kaymay\u0131 ekleyin",
-      s4: "B\xFCy\xFCkl\xFC\u011F\xFC ve stoptaki zarar\u0131 kontrol edin",
+      s1: "Parite ve hesap b\xFCy\xFCkl\xFC\u011F\xFCn\xFC se\xE7in",
+      s2: "Riski % veya USDT olarak belirleyin",
+      s3: "Giri\u015F ve stop-loss girin",
+      s4: "Pozisyon b\xFCy\xFCkl\xFC\u011F\xFCn\xFC okuyun",
+      dataFromOkx: "Veriler OKX'ten",
       exampleNote: "\xD6rnek de\u011Ferler \u2013 kendi i\u015Fleminizle de\u011Fi\u015Ftirin.",
       reset: "S\u0131f\u0131rla",
       copy: "Sonucu kopyala",
@@ -977,7 +1011,7 @@ var __spreadProps = (a, b) => __defProps(a, __getOwnPropDescs(b));
   };
   let lang = "en", tab = "ps", side = "LONG", riskUnit = "%", pair = "BTC", detailsOpen = false, netNote = "";
   const values = { ps: {}, pnl: {}, be: {} };
-  let binanceInfo = null;
+  let binanceInfo = null, okxSpecCache = {}, marketDataEx = "binance";
   try {
     lang = localStorage.getItem("tc_lang") || (navigator.language || "en").slice(0, 2);
   } catch (e) {
@@ -999,46 +1033,85 @@ var __spreadProps = (a, b) => __defProps(a, __getOwnPropDescs(b));
   const pctToRate = (v) => v === null ? null : D(v).div("100").toPlain();
   const COLLAPSIBLE = { gAdvanced: true };
   const openGroups = { gAdvanced: false };
+  async function fetchOkxTicker(base) {
+    const ex = Paper.EXCHANGES.okx;
+    const res = await fetch("https://www.okx.com/api/v5/market/ticker?instId=" + base + "-USDT-SWAP");
+    if (!res.ok) throw new Error("HTTP");
+    const json = await res.json();
+    const last = json && json.data && json.data[0] && json.data[0].last;
+    if (last == null) throw new Error("BAD");
+    return String(last);
+  }
+  async function loadOkxSpec(base) {
+    const ex = Paper.EXCHANGES.okx;
+    if (!okxSpecCache[base]) {
+      const res = await fetch(ex.specUrl(base));
+      if (!res.ok) throw new Error("HTTP");
+      okxSpecCache[base] = await res.json();
+    }
+    return ex.parseSpec(okxSpecCache[base], base);
+  }
   async function loadPairSpec(base) {
     if (typeof Paper === "undefined") return;
+    const preferOkx = (() => {
+      try {
+        return localStorage.getItem("lw_binance_blocked") === "1";
+      } catch (e) {
+        return false;
+      }
+    })();
+    if (preferOkx || marketDataEx === "okx") {
+      try {
+        const spec = await loadOkxSpec(base);
+        marketDataEx = "okx";
+        applySpecToPs2(spec);
+        return;
+      } catch (e) {
+      }
+    }
     const ex = Paper.EXCHANGES.binance;
     try {
       if (!binanceInfo) {
         const res = await fetch(ex.specUrl());
-        if (!res.ok) throw new Error("HTTP");
+        const body = res.ok ? null : await res.text().catch(() => "");
+        if (!res.ok) {
+          if (isBinanceRestricted2(res, body)) {
+            try {
+              localStorage.setItem("lw_binance_blocked", "1");
+            } catch (e) {
+            }
+            const spec2 = await loadOkxSpec(base);
+            marketDataEx = "okx";
+            applySpecToPs2(spec2);
+            return;
+          }
+          throw new Error("HTTP");
+        }
         binanceInfo = await res.json();
       }
       const spec = ex.parseSpec(binanceInfo, base);
-      if (spec.step != null) values.ps.step = String(spec.step);
-      if (spec.minQty != null) values.ps.minQty = String(spec.minQty);
-      if (spec.minNotional != null) values.ps.minNotional = String(spec.minNotional);
-      if (netNote === t("specFailed")) netNote = "";
-      groupSummary2();
-      const stepInp = document.getElementById("i_step");
-      if (stepInp) stepInp.value = values.ps.step || "";
-      const mq = document.getElementById("i_minQty");
-      if (mq) mq.value = values.ps.minQty || "";
-      const mn = document.getElementById("i_minNotional");
-      if (mn) mn.value = values.ps.minNotional || "";
-      compute2();
+      marketDataEx = "binance";
+      applySpecToPs2(spec);
     } catch (e) {
-      netNote = t("specFailed");
-      showNetNote2();
+      try {
+        const spec = await loadOkxSpec(base);
+        marketDataEx = "okx";
+        try {
+          localStorage.setItem("lw_binance_blocked", "1");
+        } catch (e2) {
+        }
+        applySpecToPs2(spec);
+      } catch (e2) {
+        netNote = t("specFailed");
+        showNetNote2();
+      }
     }
   }
   async function fetchLivePrice(base) {
-    try {
-      const res = await fetch("https://fapi.binance.com/fapi/v1/ticker/price?symbol=" + base + "USDT");
-      if (!res.ok) throw new Error("HTTP");
-      const json = await res.json();
-      if (!json || json.price == null) throw new Error("BAD");
-      let price = String(json.price);
+    async function applyPrice(price, tick) {
       try {
-        if (binanceInfo) {
-          const tick = Paper.EXCHANGES.binance.parseSpec(binanceInfo, base).tick;
-          const dp = decimalsFromTick2(tick);
-          if (dp != null) price = D(price).toFixed(dp);
-        }
+        const dp = decimalsFromTick2(tick);
+        if (dp != null) price = D(price).toFixed(dp);
       } catch (e) {
       }
       values.ps.entry = price;
@@ -1047,9 +1120,72 @@ var __spreadProps = (a, b) => __defProps(a, __getOwnPropDescs(b));
       if (netNote === t("priceFailed")) netNote = "";
       showNetNote2();
       compute2();
+    }
+    const preferOkx = marketDataEx === "okx" || (() => {
+      try {
+        return localStorage.getItem("lw_binance_blocked") === "1";
+      } catch (e) {
+        return false;
+      }
+    })();
+    if (preferOkx) {
+      try {
+        let price = await fetchOkxTicker(base);
+        let tick = null;
+        try {
+          tick = (await loadOkxSpec(base)).tick;
+        } catch (e) {
+        }
+        marketDataEx = "okx";
+        await applyPrice(price, tick);
+        return;
+      } catch (e) {
+      }
+    }
+    try {
+      const res = await fetch("https://fapi.binance.com/fapi/v1/ticker/price?symbol=" + base + "USDT");
+      const body = res.ok ? null : await res.text().catch(() => "");
+      if (!res.ok) {
+        if (isBinanceRestricted2(res, body)) {
+          try {
+            localStorage.setItem("lw_binance_blocked", "1");
+          } catch (e) {
+          }
+        }
+        let price2 = await fetchOkxTicker(base);
+        let tick2 = null;
+        try {
+          tick2 = (await loadOkxSpec(base)).tick;
+        } catch (e) {
+        }
+        marketDataEx = "okx";
+        await applyPrice(price2, tick2);
+        return;
+      }
+      const json = await res.json();
+      if (!json || json.price == null) throw new Error("BAD");
+      let price = String(json.price);
+      let tick = null;
+      try {
+        if (binanceInfo) tick = Paper.EXCHANGES.binance.parseSpec(binanceInfo, base).tick;
+      } catch (e) {
+      }
+      marketDataEx = "binance";
+      await applyPrice(price, tick);
     } catch (e) {
-      netNote = t("priceFailed");
-      showNetNote2();
+      try {
+        let price = await fetchOkxTicker(base);
+        let tick = null;
+        try {
+          tick = (await loadOkxSpec(base)).tick;
+        } catch (e2) {
+        }
+        marketDataEx = "okx";
+        await applyPrice(price, tick);
+      } catch (e2) {
+        netNote = t("priceFailed");
+        showNetNote2();
+      }
     }
   }
   const row = (a, b, cls = "", note = "") => '<div class="row '.concat(cls, '"><span>').concat(esc(a), '</span><span class="num">').concat(esc(b)).concat(note ? "<small>".concat(esc(note), "</small>") : "", "</span></div>");
