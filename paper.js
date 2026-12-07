@@ -6,14 +6,14 @@ var Paper = (function() {
   var ZERO = Dd("0"), ONE = Dd("1"), HUNDRED = Dd("100"), TENK = Dd("10000");
   var TF_MS = { "1m": 6e4, "5m": 3e5, "15m": 9e5, "1h": 36e5, "4h": 144e5, "1d": 864e5 };
   var MARKETS = [
-    { id: "BTC", category: "crypto", exchanges: ["binance", "okx"] },
-    { id: "ETH", category: "crypto", exchanges: ["binance", "okx"] },
-    { id: "SOL", category: "crypto", exchanges: ["binance", "okx"] },
-    { id: "XRP", category: "crypto", exchanges: ["binance", "okx"] },
-    { id: "BNB", category: "crypto", exchanges: ["binance", "okx"] },
-    { id: "DOGE", category: "crypto", exchanges: ["binance", "okx"] },
-    { id: "ADA", category: "crypto", exchanges: ["binance", "okx"] },
-    { id: "LINK", category: "crypto", exchanges: ["binance", "okx"] },
+    { id: "BTC", category: "crypto", exchanges: ["binance", "okx", "bybit", "bitget", "gate", "mexc", "bingx", "hyperliquid"] },
+    { id: "ETH", category: "crypto", exchanges: ["binance", "okx", "bybit", "bitget", "gate", "mexc", "bingx", "hyperliquid"] },
+    { id: "SOL", category: "crypto", exchanges: ["binance", "okx", "bybit", "bitget", "gate", "mexc", "bingx", "hyperliquid"] },
+    { id: "XRP", category: "crypto", exchanges: ["binance", "okx", "bybit", "bitget", "gate", "mexc", "bingx", "hyperliquid"] },
+    { id: "BNB", category: "crypto", exchanges: ["binance", "okx", "bybit", "bitget", "gate", "mexc", "bingx", "hyperliquid"] },
+    { id: "DOGE", category: "crypto", exchanges: ["binance", "okx", "bybit", "bitget", "gate", "mexc", "bingx", "hyperliquid"] },
+    { id: "ADA", category: "crypto", exchanges: ["binance", "okx", "bybit", "bitget", "gate", "mexc", "bingx", "hyperliquid"] },
+    { id: "LINK", category: "crypto", exchanges: ["binance", "okx", "bybit", "bitget", "gate", "mexc", "bingx", "hyperliquid"] },
     { id: "XAU", category: "metals", exchanges: ["okx"] },
     { id: "XAG", category: "metals", exchanges: ["okx"] }
   ];
@@ -163,7 +163,449 @@ var Paper = (function() {
           return a.t - b.t;
         });
       }
+    },
+    /* ---- new exchanges (browser CORS probed 2026-12-07) ---- */
+    bybit: {
+      name: "Bybit",
+      market: "USDT perpetual linear",
+      maxPerRequest: 1e3,
+      capabilities: { rest: false, ws: true, replay: false },
+      rangeStyle: "none",
+      wsBinary: null,
+      defaultFees: { taker: "0.055", maker: "0.02" },
+      defaultTicks: { BTC: "0.10", ETH: "0.01", SOL: "0.01", XRP: "0.0001", BNB: "0.01", DOGE: "0.00001", ADA: "0.0001", LINK: "0.001" },
+      symbol: function(base) {
+        return base + "USDT";
+      },
+      klinesUrl: function() {
+        return null;
+      },
+      parseKlines: function() {
+        throw new Error("NO_REST");
+      },
+      wsUrl: function() {
+        return "wss://stream.bybit.com/v5/public/linear";
+      },
+      wsSubscribe: function(base, tf) {
+        var map = { "1m": "1", "5m": "5", "15m": "15", "1h": "60", "4h": "240", "1d": "D" };
+        var iv = map[tf] || "5";
+        return JSON.stringify({ op: "subscribe", args: ["kline." + iv + "." + base + "USDT", "tickers." + base + "USDT"] });
+      },
+      parseWs: function(msg) {
+        if (!msg || !msg.topic) return null;
+        if (msg.topic.indexOf("kline.") === 0 && msg.data && msg.data[0]) {
+          var k = msg.data[0];
+          return { t: Number(k.start), o: num(k.open), h: num(k.high), l: num(k.low), c: num(k.close), v: num(k.volume), closed: !!k.confirm };
+        }
+        return null;
+      },
+      parseWsTicker: function(msg) {
+        if (!msg || !msg.topic || msg.topic.indexOf("tickers.") !== 0 || !msg.data) return null;
+        var d = msg.data;
+        return { price: num(d.lastPrice), tick: null, fundingRate: d.fundingRate != null ? num(d.fundingRate) : null, nextFunding: d.nextFundingTime != null ? Number(d.nextFundingTime) : null };
+      },
+      specUrl: function() {
+        return null;
+      },
+      parseSpec: function(json, base) {
+        var tick = this.defaultTicks && this.defaultTicks[base] || "0.01";
+        return { tick, step: "0.001", minQty: "0.001", minNotional: "5" };
+      },
+      fundingNowUrl: function() {
+        return null;
+      },
+      parseFundingNow: function() {
+        return null;
+      },
+      fundingHistUrl: function() {
+        return null;
+      },
+      parseFundingHist: function() {
+        return [];
+      }
+    },
+    bitget: {
+      name: "Bitget",
+      market: "USDT-FUTURES",
+      maxPerRequest: 200,
+      capabilities: { rest: true, ws: true, replay: true },
+      rangeStyle: "end_limit",
+      wsBinary: null,
+      defaultFees: { taker: "0.06", maker: "0.02" },
+      symbol: function(base) {
+        return base + "USDT";
+      },
+      bar: { "1m": "1m", "5m": "5m", "15m": "15m", "1h": "1H", "4h": "4H", "1d": "1D" },
+      klinesUrl: function(base, tf, opt) {
+        var u = "https://api.bitget.com/api/v2/mix/market/candles?productType=USDT-FUTURES&symbol=" + base + "USDT&granularity=" + (this.bar[tf] || "5m") + "&limit=" + (opt.limit || 200);
+        if (opt.end != null) u += "&endTime=" + opt.end;
+        if (opt.start != null) u += "&startTime=" + opt.start;
+        return u;
+      },
+      parseKlines: function(json) {
+        if (!json || json.code !== "00000" || !Array.isArray(json.data)) throw new Error("BAD_DATA");
+        return json.data.map(function(k) {
+          return { t: Number(k[0]), o: num(k[1]), h: num(k[2]), l: num(k[3]), c: num(k[4]), v: num(k[5]) };
+        }).sort(function(a, b) {
+          return a.t - b.t;
+        });
+      },
+      wsUrl: function() {
+        return "wss://ws.bitget.com/v2/ws/public";
+      },
+      wsSubscribe: function(base, tf) {
+        var ch = { "1m": "candle1m", "5m": "candle5m", "15m": "candle15m", "1h": "candle1H", "4h": "candle4H", "1d": "candle1D" }[tf] || "candle5m";
+        return JSON.stringify({ op: "subscribe", args: [{ instType: "USDT-FUTURES", channel: ch, instId: base + "USDT" }] });
+      },
+      parseWs: function(msg) {
+        if (!msg || !msg.arg || !Array.isArray(msg.data) || !msg.data[0]) return null;
+        var k = msg.data[0];
+        return { t: Number(k[0]), o: num(k[1]), h: num(k[2]), l: num(k[3]), c: num(k[4]), v: num(k[5]), closed: false };
+      },
+      wsPing: function() {
+        return "ping";
+      },
+      specUrl: function() {
+        return "https://api.bitget.com/api/v2/mix/market/contracts?productType=USDT-FUTURES";
+      },
+      parseSpec: function(json, base) {
+        var rows = json && json.data || [];
+        var s = null;
+        for (var i = 0; i < rows.length; i++) if (rows[i].symbol === base + "USDT") {
+          s = rows[i];
+          break;
+        }
+        if (!s) throw new Error("NO_SYMBOL");
+        return {
+          tick: s.pricePlace != null ? String(Math.pow(10, -Number(s.pricePlace))) : s.tickSize || null,
+          step: s.sizeMultiplier || s.minTradeNum || "0.001",
+          minQty: s.minTradeNum || null,
+          minNotional: s.minTradeUSDT || null
+        };
+      },
+      fundingNowUrl: function(base) {
+        return "https://api.bitget.com/api/v2/mix/market/current-fund-rate?productType=USDT-FUTURES&symbol=" + base + "USDT";
+      },
+      parseFundingNow: function(json) {
+        var d = json && json.data && json.data[0];
+        if (!d) throw new Error("BAD_DATA");
+        return { rate: num(d.fundingRate), next: Number(d.nextUpdate), mark: null };
+      },
+      fundingHistUrl: function(base, start, end) {
+        return "https://api.bitget.com/api/v2/mix/market/history-fund-rate?productType=USDT-FUTURES&symbol=" + base + "USDT&pageSize=100";
+      },
+      parseFundingHist: function(json) {
+        return (json && json.data || []).map(function(x) {
+          return { t: Number(x.fundingTime), rate: num(x.fundingRate) };
+        }).sort(function(a, b) {
+          return a.t - b.t;
+        });
+      },
+      tickerUrl: function(base) {
+        return "https://api.bitget.com/api/v2/mix/market/ticker?productType=USDT-FUTURES&symbol=" + base + "USDT";
+      },
+      parseTicker: function(json) {
+        var d = json && json.data && json.data[0];
+        if (!d || d.lastPr == null) throw new Error("BAD_DATA");
+        return { price: num(d.lastPr) };
+      }
+    },
+    gate: {
+      name: "Gate",
+      market: "USDT perpetual",
+      maxPerRequest: 2e3,
+      capabilities: { rest: true, ws: true, replay: true },
+      rangeStyle: "forward",
+      wsBinary: null,
+      defaultFees: { taker: "0.05", maker: "0.015" },
+      symbol: function(base) {
+        return base + "_USDT";
+      },
+      bar: { "1m": "1m", "5m": "5m", "15m": "15m", "1h": "1h", "4h": "4h", "1d": "1d" },
+      klinesUrl: function(base, tf, opt) {
+        var u = "https://api.gateio.ws/api/v4/futures/usdt/candlesticks?contract=" + base + "_USDT&interval=" + (this.bar[tf] || "5m") + "&limit=" + (opt.limit || 500);
+        if (opt.start != null) u += "&from=" + Math.floor(opt.start / 1e3);
+        if (opt.end != null) u += "&to=" + Math.floor(opt.end / 1e3);
+        return u;
+      },
+      parseKlines: function(json) {
+        if (!Array.isArray(json)) throw new Error("BAD_DATA");
+        return json.map(function(k) {
+          return { t: Number(k.t) * (String(k.t).length < 13 ? 1e3 : 1), o: num(k.o), h: num(k.h), l: num(k.l), c: num(k.c), v: num(k.v != null ? k.v : k.sum) };
+        }).sort(function(a, b) {
+          return a.t - b.t;
+        });
+      },
+      wsUrl: function() {
+        return "wss://fx-ws.gateio.ws/v4/ws/usdt";
+      },
+      wsSubscribe: function(base, tf) {
+        return JSON.stringify({ time: Math.floor(Date.now() / 1e3), channel: "futures.candlesticks", event: "subscribe", payload: [this.bar[tf] || "5m", base + "_USDT"] });
+      },
+      parseWs: function(msg) {
+        if (!msg || msg.channel !== "futures.candlesticks" || msg.event !== "update" || !msg.result || !msg.result[0]) return null;
+        var k = msg.result[0];
+        return { t: Number(k.t) * 1e3, o: num(k.o), h: num(k.h), l: num(k.l), c: num(k.c), v: num(k.v != null ? k.v : k.a), closed: false };
+      },
+      specUrl: function(base) {
+        return "https://api.gateio.ws/api/v4/futures/usdt/contracts/" + base + "_USDT";
+      },
+      parseSpec: function(json) {
+        if (!json || json.name == null) throw new Error("NO_SYMBOL");
+        return { tick: json.order_price_round || json.mark_price_round || null, step: json.order_size_min != null ? String(json.order_size_min) : null, minQty: json.order_size_min != null ? String(json.order_size_min) : null, minNotional: null };
+      },
+      fundingNowUrl: function(base) {
+        return "https://api.gateio.ws/api/v4/futures/usdt/contracts/" + base + "_USDT";
+      },
+      parseFundingNow: function(json) {
+        return { rate: num(json.funding_rate), next: json.funding_next_apply ? Number(json.funding_next_apply) * 1e3 : 0, mark: json.mark_price != null ? num(json.mark_price) : null };
+      },
+      fundingHistUrl: function(base, start, end) {
+        return "https://api.gateio.ws/api/v4/futures/usdt/funding_rate?contract=" + base + "_USDT&limit=100";
+      },
+      parseFundingHist: function(json) {
+        return (json || []).map(function(x) {
+          return { t: Number(x.t) * 1e3, rate: num(x.r) };
+        }).sort(function(a, b) {
+          return a.t - b.t;
+        });
+      },
+      tickerUrl: function(base) {
+        return "https://api.gateio.ws/api/v4/futures/usdt/tickers?contract=" + base + "_USDT";
+      },
+      parseTicker: function(json) {
+        var d = Array.isArray(json) ? json[0] : json;
+        if (!d || d.last == null) throw new Error("BAD_DATA");
+        return { price: num(d.last) };
+      }
+    },
+    mexc: {
+      name: "MEXC",
+      market: "USDT perpetual",
+      maxPerRequest: 0,
+      capabilities: { rest: false, ws: true, replay: false },
+      rangeStyle: "none",
+      wsBinary: null,
+      defaultFees: { taker: "0.02", maker: "0" },
+      defaultTicks: { BTC: "0.1", ETH: "0.01", SOL: "0.01", XRP: "0.0001", BNB: "0.01", DOGE: "0.00001", ADA: "0.0001", LINK: "0.001" },
+      symbol: function(base) {
+        return base + "_USDT";
+      },
+      klinesUrl: function() {
+        return null;
+      },
+      parseKlines: function() {
+        throw new Error("NO_REST");
+      },
+      wsUrl: function() {
+        return "wss://contract.mexc.com/edge";
+      },
+      wsSubscribe: function(base, tf) {
+        var map = { "1m": "Min1", "5m": "Min5", "15m": "Min15", "1h": "Min60", "4h": "Hour4", "1d": "Day1" };
+        return JSON.stringify({ method: "sub.kline", param: { symbol: base + "_USDT", interval: map[tf] || "Min5" } });
+      },
+      parseWs: function(msg) {
+        if (!msg || msg.channel !== "push.kline" || !msg.data) return null;
+        var k = msg.data;
+        return { t: Number(k.t) * 1e3, o: num(k.o), h: num(k.h), l: num(k.l), c: num(k.c), v: num(k.q != null ? k.q : k.a), closed: false };
+      },
+      specUrl: function() {
+        return null;
+      },
+      parseSpec: function(json, base) {
+        var tick = this.defaultTicks && this.defaultTicks[base] || "0.01";
+        return { tick, step: "0.001", minQty: "0.001", minNotional: "5" };
+      },
+      fundingNowUrl: function() {
+        return null;
+      },
+      parseFundingNow: function() {
+        return null;
+      },
+      fundingHistUrl: function() {
+        return null;
+      },
+      parseFundingHist: function() {
+        return [];
+      }
+    },
+    bingx: {
+      name: "BingX",
+      market: "USDT-M swap",
+      maxPerRequest: 0,
+      capabilities: { rest: false, ws: true, replay: false },
+      rangeStyle: "none",
+      wsBinary: "gzip",
+      defaultFees: { taker: "0.05", maker: "0.02" },
+      defaultTicks: { BTC: "0.10", ETH: "0.01", SOL: "0.01", XRP: "0.0001", BNB: "0.01", DOGE: "0.00001", ADA: "0.0001", LINK: "0.001" },
+      symbol: function(base) {
+        return base + "-USDT";
+      },
+      klinesUrl: function() {
+        return null;
+      },
+      parseKlines: function() {
+        throw new Error("NO_REST");
+      },
+      wsUrl: function() {
+        return "wss://open-api-swap.bingx.com/swap-market";
+      },
+      wsSubscribe: function(base, tf) {
+        return JSON.stringify({ id: String(Date.now()), reqType: "sub", dataType: base + "-USDT@kline_" + tf });
+      },
+      parseWs: function(msg) {
+        if (!msg || !msg.dataType || String(msg.dataType).indexOf("@kline_") < 0) return null;
+        var row = Array.isArray(msg.data) ? msg.data[0] : msg.data;
+        if (!row) return null;
+        return { t: Number(row.T || row.t), o: num(row.o), h: num(row.h), l: num(row.l), c: num(row.c), v: num(row.v), closed: false };
+      },
+      specUrl: function() {
+        return null;
+      },
+      parseSpec: function(json, base) {
+        var tick = this.defaultTicks && this.defaultTicks[base] || "0.01";
+        return { tick, step: "0.001", minQty: "0.001", minNotional: "5" };
+      },
+      fundingNowUrl: function() {
+        return null;
+      },
+      parseFundingNow: function() {
+        return null;
+      },
+      fundingHistUrl: function() {
+        return null;
+      },
+      parseFundingHist: function() {
+        return [];
+      }
+    },
+    hyperliquid: {
+      name: "Hyperliquid",
+      market: "perpetual",
+      maxPerRequest: 5e3,
+      capabilities: { rest: true, ws: true, replay: true },
+      rangeStyle: "hl_snapshot",
+      wsBinary: null,
+      defaultFees: { taker: "0.035", maker: "0.01" },
+      symbol: function(base) {
+        return base;
+      },
+      bar: { "1m": "1m", "5m": "5m", "15m": "15m", "1h": "1h", "4h": "4h", "1d": "1d" },
+      klinesReq: function(base, tf, opt) {
+        var end = opt.end != null ? opt.end : Date.now();
+        var start = opt.start != null ? opt.start : end - (opt.limit || 300) * ({ "1m": 6e4, "5m": 3e5, "15m": 9e5, "1h": 36e5, "4h": 144e5, "1d": 864e5 }[tf] || 3e5);
+        return {
+          url: "https://api.hyperliquid.xyz/info",
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ type: "candleSnapshot", req: { coin: base, interval: this.bar[tf] || "5m", startTime: start, endTime: end } })
+        };
+      },
+      klinesUrl: function(base, tf, opt) {
+        return this.klinesReq(base, tf, opt);
+      },
+      parseKlines: function(json) {
+        if (!Array.isArray(json)) throw new Error("BAD_DATA");
+        return json.map(function(k) {
+          return { t: Number(k.t), o: num(k.o), h: num(k.h), l: num(k.l), c: num(k.c), v: num(k.v) };
+        }).sort(function(a, b) {
+          return a.t - b.t;
+        });
+      },
+      wsUrl: function() {
+        return "wss://api.hyperliquid.xyz/ws";
+      },
+      wsSubscribe: function(base, tf) {
+        return JSON.stringify({ method: "subscribe", subscription: { type: "candle", coin: base, interval: this.bar[tf] || "5m" } });
+      },
+      parseWs: function(msg) {
+        if (!msg || msg.channel !== "candle" || !msg.data) return null;
+        var k = msg.data;
+        return { t: Number(k.t), o: num(k.o), h: num(k.h), l: num(k.l), c: num(k.c), v: num(k.v), closed: false };
+      },
+      specReq: function() {
+        return { url: "https://api.hyperliquid.xyz/info", method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ type: "meta" }) };
+      },
+      specUrl: function() {
+        return this.specReq();
+      },
+      parseSpec: function(json, base) {
+        var uni = json && json.universe || [];
+        var s = null;
+        for (var i = 0; i < uni.length; i++) if (uni[i].name === base) {
+          s = uni[i];
+          break;
+        }
+        if (!s) throw new Error("NO_SYMBOL");
+        var dp = Number(s.szDecimals != null ? s.szDecimals : 3);
+        var step = String(Math.pow(10, -dp));
+        return { tick: "0.1", step, minQty: step, minNotional: null };
+      },
+      fundingNowReq: function() {
+        return { url: "https://api.hyperliquid.xyz/info", method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ type: "metaAndAssetCtxs" }) };
+      },
+      fundingNowUrl: function() {
+        return this.fundingNowReq();
+      },
+      parseFundingNow: function(json, base) {
+        var uni = json && json[0] && json[0].universe;
+        var ctx = json && json[1];
+        if (!uni || !ctx) throw new Error("BAD_DATA");
+        var idx = -1;
+        for (var i = 0; i < uni.length; i++) if (uni[i].name === base) {
+          idx = i;
+          break;
+        }
+        if (idx < 0 || !ctx[idx]) throw new Error("NO_SYMBOL");
+        var c = ctx[idx];
+        return { rate: num(c.funding), next: 0, mark: c.markPx != null ? num(c.markPx) : null };
+      },
+      fundingHistUrl: function() {
+        return null;
+      },
+      parseFundingHist: function() {
+        return [];
+      },
+      tickerReq: function() {
+        return { url: "https://api.hyperliquid.xyz/info", method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ type: "allMids" }) };
+      },
+      tickerUrl: function() {
+        return this.tickerReq();
+      },
+      parseTicker: function(json, base) {
+        if (!json || json[base] == null) throw new Error("BAD_DATA");
+        return { price: num(json[base]) };
+      }
     }
+  };
+  var EXCHANGE_ORDER = ["binance", "okx", "bybit", "bitget", "gate", "mexc", "bingx", "hyperliquid"];
+  var FALLBACK_EX = "okx";
+  EXCHANGES.binance.capabilities = { rest: true, ws: true, replay: true };
+  EXCHANGES.binance.rangeStyle = "forward";
+  EXCHANGES.binance.wsBinary = null;
+  EXCHANGES.binance.defaultFees = { taker: "0.05", maker: "0.02" };
+  EXCHANGES.binance.tickerUrl = function(base) {
+    return "https://fapi.binance.com/fapi/v1/ticker/price?symbol=" + base + "USDT";
+  };
+  EXCHANGES.binance.parseTicker = function(json) {
+    if (!json || json.price == null) throw new Error("BAD_DATA");
+    return { price: num(json.price) };
+  };
+  EXCHANGES.binance.wsPing = null;
+  EXCHANGES.okx.capabilities = { rest: true, ws: true, replay: true };
+  EXCHANGES.okx.rangeStyle = "backward";
+  EXCHANGES.okx.wsBinary = null;
+  EXCHANGES.okx.defaultFees = { taker: "0.05", maker: "0.02" };
+  EXCHANGES.okx.tickerUrl = function(base) {
+    return "https://www.okx.com/api/v5/market/ticker?instId=" + base + "-USDT-SWAP";
+  };
+  EXCHANGES.okx.parseTicker = function(json) {
+    var d = json && json.data && json.data[0];
+    if (!d || d.last == null) throw new Error("BAD_DATA");
+    return { price: num(d.last) };
+  };
+  EXCHANGES.okx.wsPing = function() {
+    return "ping";
   };
   var DEFAULT_SETTINGS = { takerFee: "0.05", makerFee: "0.02", slipBps: "5", mmr: "0.5" };
   function newAccount(start, settings) {
@@ -502,7 +944,8 @@ var Paper = (function() {
     return x && x.version === 1 && typeof x.cash === "string" && Array.isArray(x.trades) && Array.isArray(x.orders);
   }
   var BINANCE_BLOCKED_KEY = "lw_binance_blocked";
-  function isBinanceUnavailable(err2) {
+  var EX_BLOCKED_PREFIX = "lw_ex_blocked_";
+  function isExchangeUnavailable(err2) {
     if (!err2) return false;
     if (err2.restricted) return true;
     var st = err2.status || 0;
@@ -516,28 +959,57 @@ var Paper = (function() {
     if (/restricted\s+location/i.test(msg)) return true;
     return false;
   }
-  function preferOkxStored(storage) {
+  function isBinanceUnavailable(err2) {
+    return isExchangeUnavailable(err2);
+  }
+  function isExchangeBlocked(exId, storage) {
     storage = storage || (typeof localStorage !== "undefined" ? localStorage : null);
+    if (!storage) return false;
     try {
-      return !!(storage && storage.getItem(BINANCE_BLOCKED_KEY) === "1");
+      if (exId === "binance" && storage.getItem(BINANCE_BLOCKED_KEY) === "1") return true;
+      return storage.getItem(EX_BLOCKED_PREFIX + exId) === "1";
     } catch (e) {
       return false;
     }
   }
-  function setBinanceBlocked(on, storage) {
+  function setExchangeBlocked(exId, on, storage) {
     storage = storage || (typeof localStorage !== "undefined" ? localStorage : null);
-    if (!storage) return;
+    if (!storage || !exId) return;
     try {
-      if (on) storage.setItem(BINANCE_BLOCKED_KEY, "1");
-      else storage.removeItem(BINANCE_BLOCKED_KEY);
+      if (exId === "binance") {
+        if (on) storage.setItem(BINANCE_BLOCKED_KEY, "1");
+        else storage.removeItem(BINANCE_BLOCKED_KEY);
+      }
+      if (on) storage.setItem(EX_BLOCKED_PREFIX + exId, "1");
+      else storage.removeItem(EX_BLOCKED_PREFIX + exId);
     } catch (e) {
     }
+  }
+  function preferOkxStored(storage) {
+    return isExchangeBlocked("binance", storage);
+  }
+  function setBinanceBlocked(on, storage) {
+    setExchangeBlocked("binance", on, storage);
+  }
+  function caps(exId) {
+    var e = EXCHANGES[exId];
+    return e && e.capabilities || { rest: true, ws: true, replay: true };
+  }
+  function exchangeIds() {
+    return EXCHANGE_ORDER.slice();
+  }
+  function exchangeNames() {
+    return EXCHANGE_ORDER.map(function(id) {
+      return EXCHANGES[id].name;
+    });
   }
   return {
     TF_MS,
     SYMBOLS,
     MARKETS,
     EXCHANGES,
+    EXCHANGE_ORDER,
+    FALLBACK_EX,
     DEFAULT_SETTINGS,
     marketsForExchange,
     symbolsForExchange,
@@ -559,8 +1031,14 @@ var Paper = (function() {
     Replay,
     validAccount,
     isBinanceUnavailable,
+    isExchangeUnavailable,
     preferOkxStored,
     setBinanceBlocked,
+    isExchangeBlocked,
+    setExchangeBlocked,
+    caps,
+    exchangeIds,
+    exchangeNames,
     BINANCE_BLOCKED_KEY
   };
 })();
