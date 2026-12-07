@@ -144,6 +144,13 @@ if (journal.stderr) process.stderr.write(journal.stderr);
 if (!/\b0 failed\b/.test(journal.stdout)) fail('journal_test.js did not report "0 failed"');
 console.log('OK: journal_test.js reported "0 failed"');
 
+console.log("→ browser_vm_test.js");
+const browserVm = run(process.execPath, [path.join("tests", "browser_vm_test.js")]);
+process.stdout.write(browserVm.stdout);
+if (browserVm.stderr) process.stderr.write(browserVm.stderr);
+if (!/\b0 failed\b/.test(browserVm.stdout)) fail('browser_vm_test.js did not report "0 failed"');
+console.log('OK: browser_vm_test.js reported "0 failed"');
+
 // --- 3. no ?? / ?. ---
 checkNoModernSyntax();
 
