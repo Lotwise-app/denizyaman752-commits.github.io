@@ -4,8 +4,9 @@
  */
 (function () {
   if (typeof document === "undefined" || typeof window === "undefined") return;
-  var lang = (document.documentElement.getAttribute("lang") || "en").slice(0, 2);
-  if (lang !== "de" && lang !== "tr") lang = "en";
+  var lang = (document.documentElement.getAttribute("lang") || "en").toLowerCase();
+  if (lang.indexOf("pt") === 0) lang = "pt"; else lang = lang.slice(0, 2);
+  if (["en","de","tr","ar","es","ru","pt"].indexOf(lang) < 0) lang = "en";
   var I18N = {
     en: {
       install: "Install app",
@@ -33,6 +34,42 @@
       iosTitle: "iPhone’a yükle",
       iosBody: "Paylaş’a dokunun, sonra “Ana Ekrana Ekle”.",
       close: "Kapat"
+    },
+    ar: {
+      install: "تثبيت التطبيق",
+      later: "لاحقًا",
+      banner: "ثبّت Lotwise كتطبيق للوصول السريع.",
+      update: "يتوفر تحديث – أعد التحميل",
+      iosTitle: "التثبيت على iPhone",
+      iosBody: "اضغط مشاركة، ثم «إضافة إلى الشاشة الرئيسية».",
+      close: "إغلاق"
+    },
+    es: {
+      install: "Instalar app",
+      later: "Más tarde",
+      banner: "Instala Lotwise como app para acceso rápido.",
+      update: "Actualización disponible – recargar",
+      iosTitle: "Instalar en iPhone",
+      iosBody: "Toca Compartir y luego «Añadir a pantalla de inicio».",
+      close: "Cerrar"
+    },
+    ru: {
+      install: "Установить приложение",
+      later: "Позже",
+      banner: "Установите Lotwise как приложение для быстрого доступа.",
+      update: "Доступно обновление – перезагрузить",
+      iosTitle: "Установка на iPhone",
+      iosBody: "Нажмите «Поделиться», затем «На экран „Домой“».",
+      close: "Закрыть"
+    },
+    pt: {
+      install: "Instalar app",
+      later: "Depois",
+      banner: "Instale o Lotwise como app para acesso rápido.",
+      update: "Atualização disponível – recarregar",
+      iosTitle: "Instalar no iPhone",
+      iosBody: "Toque em Compartilhar e depois em «Adicionar à Tela de Início».",
+      close: "Fechar"
     }
   };
   var t = I18N[lang] || I18N.en;

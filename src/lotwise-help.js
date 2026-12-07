@@ -5,8 +5,9 @@
 (function () {
   if (typeof document === "undefined" || typeof window === "undefined") return;
 
-  var lang = (document.documentElement.getAttribute("lang") || "en").slice(0, 2);
-  if (lang !== "de" && lang !== "tr") lang = "en";
+  var lang = (document.documentElement.getAttribute("lang") || "en").toLowerCase();
+  if (lang.indexOf("pt") === 0) lang = "pt"; else lang = lang.slice(0, 2);
+  if (["en","de","tr","ar","es","ru","pt"].indexOf(lang) < 0) lang = "en";
 
   var I18N = {
     en: {
@@ -68,11 +69,81 @@
         "Replay ile nasıl pratik yaparım?",
         "Bu gerçek para mı?"
       ]
+    },
+    ar: {
+      ask: "أسئلة؟",
+      askShort: "؟",
+      title: "المساعدة",
+      placeholder: "اسأل عن المخاطرة أو Replay أو اليومية…",
+      send: "اسأل",
+      close: "إغلاق",
+      openLink: "فتح",
+      related: "ذات صلة",
+      empty: "ليس لدي إجابة على ذلك. راسلنا من صفحة اتصل بنا.",
+      contact: "إلى اتصل بنا ←",
+      refuse: "لا يقدّم Lotwise توصيات تداول أو إشارات. يمكنني أن أشرح كيف تحسب مخاطرتك بدلًا من ذلك.",
+      calcLink: "افتح الحاسبة ←",
+      starters: []
+    },
+    es: {
+      ask: "¿Preguntas?",
+      askShort: "?",
+      title: "Ayuda",
+      placeholder: "Pregunta sobre riesgo, Replay, diario…",
+      send: "Preguntar",
+      close: "Cerrar",
+      openLink: "Abrir",
+      related: "Relacionado",
+      empty: "No tengo respuesta para eso. Escríbenos en la página de Contacto.",
+      contact: "Ir a Contacto →",
+      refuse: "Lotwise no da recomendaciones ni señales de trading. Puedo explicarte cómo calcular tu riesgo.",
+      calcLink: "Abrir calculadora →",
+      starters: []
+    },
+    ru: {
+      ask: "Вопросы?",
+      askShort: "?",
+      title: "Справка",
+      placeholder: "Спросите о риске, Replay, журнале…",
+      send: "Спросить",
+      close: "Закрыть",
+      openLink: "Открыть",
+      related: "Похожие",
+      empty: "У меня нет ответа на это. Напишите нам на странице «Контакты».",
+      contact: "К контактам →",
+      refuse: "Lotwise не даёт торговых рекомендаций и сигналов. Могу объяснить, как рассчитать риск.",
+      calcLink: "Открыть калькулятор →",
+      starters: []
+    },
+    pt: {
+      ask: "Dúvidas?",
+      askShort: "?",
+      title: "Ajuda",
+      placeholder: "Pergunte sobre risco, Replay, diário…",
+      send: "Perguntar",
+      close: "Fechar",
+      openLink: "Abrir",
+      related: "Relacionado",
+      empty: "Não tenho resposta para isso. Escreva na página de Contato.",
+      contact: "Ir para Contato →",
+      refuse: "O Lotwise não dá recomendações nem sinais de trading. Posso explicar como calcular seu risco.",
+      calcLink: "Abrir calculadora →",
+      starters: []
     }
   };
   var t = I18N[lang] || I18N.en;
 
   var STARTER_IDS = ["position-size", "liquidation", "replay-practice", "paper-vs-real"];
+  function fillStarters() {
+    var data = typeof LOTWISE_HELP_DATA !== "undefined" ? LOTWISE_HELP_DATA : [];
+    t.starters = STARTER_IDS.map(function (id) {
+      for (var i = 0; i < data.length; i++) {
+        if (data[i].id === id && data[i].q && data[i].q[lang]) return data[i].q[lang];
+      }
+      return null;
+    }).filter(Boolean);
+    if (!t.starters.length && I18N.en.starters) t.starters = I18N.en.starters.slice();
+  }
 
   // Matched against fold()-ed text (ASCII-ish, no diacritics).
   var REFUSE_RE = /(?:^|[^a-z0-9])(?:buy|sell|long this|short this|signal|signals|which coin|what coin|will it rise|going to moon|prediction|prognose|forecast|kaufen|verkaufen|welcher coin|welche coin|steigt|signale|empfehlung|satin al|satinal|hangi coin|yukselir|tahmin|sinyal)(?:[^a-z0-9]|$)/;
@@ -83,7 +154,7 @@
       .normalize("NFD")
       .replace(/[\u0300-\u036f]/g, "")
       .replace(/ß/g, "ss")
-      .replace(/[^a-z0-9%:+.\s\-]/gi, " ")
+      .replace(/[^\u0030-\u0039a-z\u00c0-\u024f\u0400-\u04ff\u0600-\u06ff%:+.\s\-]/gi, " ")
       .replace(/\s+/g, " ")
       .trim();
   }
@@ -133,13 +204,11 @@
   }
 
   function localePath(path) {
-    var p = path || "/";
-    if (lang === "en") return p;
-    if (p === "/" || p === "/#") return "/" + lang + "/";
-    if (p.charAt(0) === "/" && p.indexOf("/#") === 0) return "/" + lang + "/#" + p.slice(2);
-    if (p.indexOf("/#") === 0) return "/" + lang + p;
-    if (p.charAt(0) === "/") return "/" + lang + p;
-    return "/" + lang + "/" + p;
+    var p = String(path || "/");
+    if (p.charAt(0) !== "/") p = "/" + p;
+    var loc = lang === "en" ? "" : "/" + lang;
+    if (p === "/") return loc ? loc + "/" : "/";
+    return loc + p;
   }
 
   function entryText(entry) {
@@ -267,6 +336,8 @@
     }
   };
 
+  fillStarters();
+
   /* ---------- UI ---------- */
   var style = document.createElement("style");
   style.textContent = [
@@ -304,7 +375,11 @@
     "padding:8px 10px;font:14px Inter,system-ui,sans-serif}",
     "#lwHelpForm button{min-height:40px;padding:8px 12px;border-radius:10px;border:1px solid #3B82F6;background:#3B82F6;color:#fff;",
     "font:600 13px Inter,system-ui,sans-serif;cursor:pointer}",
-    "#lwChatBtn{bottom:66px !important;right:14px !important}"
+    "#lwChatBtn{bottom:66px !important;right:14px !important}",
+    "html[dir=rtl] #lwHelpBtn{right:auto!important;left:14px!important}",
+    "html[dir=rtl] #lwHelpPanel{right:auto!important;left:14px!important}",
+    "html[dir=rtl] #lwChatBtn{right:auto!important;left:14px!important}",
+    "@media(max-width:760px){html[dir=rtl] main.wrap{padding-right:0!important;padding-left:64px!important}}"
   ].join("");
   document.head.appendChild(style);
 

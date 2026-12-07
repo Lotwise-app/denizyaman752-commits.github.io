@@ -1,13 +1,49 @@
 /**
- * Generate /de/… and /tr/… HTML from English src pages:
- * translated data-i18n text, <html lang>, title/description, path fixes.
+ * Generate /de|tr|ar|es|ru|pt/… HTML from English src pages.
  */
 import vm from "node:vm";
 import path from "node:path";
 
 const SITE = "https://denizyaman752-commits.github.io";
 
-export const LOCALES = ["de", "tr"];
+export const LOCALES = ["de", "tr", "ar", "es", "ru", "pt"];
+
+/** Path segment → <html lang> */
+export function htmlLangAttr(lang) {
+  if (lang === "pt") return "pt-BR";
+  return lang;
+}
+
+/** Alternate link tags: hreflang value + path language id */
+const HREFLANG_ROWS = [
+  { h: "en", pathLang: "en" },
+  { h: "de", pathLang: "de" },
+  { h: "tr", pathLang: "tr" },
+  { h: "ar", pathLang: "ar" },
+  { h: "es", pathLang: "es" },
+  { h: "ru", pathLang: "ru" },
+  { h: "pt-BR", pathLang: "pt" },
+  { h: "x-default", pathLang: "en" },
+];
+
+const LANG_SELECT = (enPath, current) => {
+  const opts = [
+    ["en", "en", "English"],
+    ["de", "de", "Deutsch"],
+    ["tr", "tr", "Türkçe"],
+    ["ar", "ar", "العربية"],
+    ["es", "es", "Español"],
+    ["ru", "ru", "Русский"],
+    ["pt", "pt-BR", "Português (Brasil)"],
+  ]
+    .map(([id, hl, label]) => {
+      const sel = id === current ? " selected" : "";
+      return `<option value="${id}" lang="${hl}" hreflang="${hl}"${sel}>${label}</option>`;
+    })
+    .join("");
+  return `<div class="lang"><label class="lang-label"><span class="visually-hidden">Language</span>` +
+    `<select id="langSelect" class="lang-select" aria-label="Language" data-en-path="${enPath}">${opts}</select></label></div>`;
+};
 
 export const PAGE_SPECS = [
   {
@@ -18,7 +54,7 @@ export const PAGE_SPECS = [
       en: {
         title: "Lotwise – Free Position Size Calculator for Crypto Futures",
         description:
-          "Lotwise: free position size calculator for crypto futures (Long and Short). Risk/reward, PnL and break-even with fees and slippage, plus short lessons on risk management. English, Deutsch, Türkçe.",
+          "Lotwise: free position size calculator for crypto futures (Long and Short). Risk/reward, PnL and break-even with fees and slippage, plus short lessons on risk management.",
       },
       de: {
         title: "Lotwise – Kostenloser Positionsgrößen-Rechner für Crypto-Futures",
@@ -29,6 +65,26 @@ export const PAGE_SPECS = [
         title: "Lotwise – Kripto Vadeli İşlemler için Ücretsiz Pozisyon Hesaplayıcı",
         description:
           "Lotwise: kripto vadeli işlemler için ücretsiz pozisyon büyüklüğü hesaplayıcı (Long ve Short). Risk/ödül, kâr/zarar ve başabaş; komisyon ve kayma dahil, kısa risk yönetimi dersleri.",
+      },
+      ar: {
+        title: "Lotwise – حاسبة حجم المركز المجانية لعقود العملات المشفرة الآجلة",
+        description:
+          "Lotwise: حاسبة مجانية لحجم المركز في العقود الآجلة (Long و Short). المخاطرة/العائد والربح/الخسارة ونقطة التعادل مع الرسوم والانزلاق، ودروس قصيرة لإدارة المخاطر.",
+      },
+      es: {
+        title: "Lotwise – Calculadora gratuita de tamaño de posición para futuros cripto",
+        description:
+          "Lotwise: calculadora gratuita de tamaño de posición para futuros cripto (Long y Short). Riesgo/recompensa, PnL y break-even con comisiones y deslizamiento, más lecciones breves de gestión del riesgo.",
+      },
+      ru: {
+        title: "Lotwise – Бесплатный калькулятор размера позиции для криптофьючерсов",
+        description:
+          "Lotwise: бесплатный калькулятор размера позиции для криптофьючерсов (Long и Short). Риск/доходность, PnL и безубыток с комиссиями и проскальзыванием, короткие уроки по риск-менеджменту.",
+      },
+      pt: {
+        title: "Lotwise – Calculadora gratuita de tamanho de posição para futuros cripto",
+        description:
+          "Lotwise: calculadora gratuita de tamanho de posição para futuros cripto (Long e Short). Risco/retorno, PnL e break-even com taxas e slippage, mais lições curtas de gestão de risco.",
       },
     },
   },
@@ -52,6 +108,26 @@ export const PAGE_SPECS = [
         description:
           "Sanal parayla kripto vadeli pratik: Binance ve OKX canlı grafikler, komisyon/kayma/funding ile kâğıt işlem ve geçmiş piyasa tekrarı. Giriş yok, gerçek emir yok.",
       },
+      ar: {
+        title: "Lotwise تدريب – تداول ورقي مع رسوم بيانية مباشرة وإعادة التشغيل",
+        description:
+          "تدرّب على العقود الآجلة بأموال افتراضية: رسوم حية من Binance وOKX، تداول ورقي مع رسوم وانزلاق وتمويل، وإعادة تشغيل الأسواق السابقة. بلا تسجيل وبلا أوامر حقيقية.",
+      },
+      es: {
+        title: "Lotwise Práctica – Paper trading con gráficos en vivo y Replay",
+        description:
+          "Practica futuros cripto con dinero virtual: gráficos en vivo de Binance y OKX, paper trading con comisiones, deslizamiento y funding, y replay de mercados pasados. Sin login ni órdenes reales.",
+      },
+      ru: {
+        title: "Lotwise Практика – бумажная торговля с живыми графиками и Replay",
+        description:
+          "Практика криптофьючерсов на виртуальные деньги: живые графики Binance и OKX, бумажная торговля с комиссиями, проскальзыванием и funding, а также replay прошлых рынков. Без входа и без реальных ордеров.",
+      },
+      pt: {
+        title: "Lotwise Prática – Paper trading com gráficos ao vivo e Replay",
+        description:
+          "Pratique futuros cripto com dinheiro virtual: gráficos ao vivo da Binance e OKX, paper trading com taxas, slippage e funding, e replay de mercados passados. Sem login e sem ordens reais.",
+      },
     },
   },
   {
@@ -62,7 +138,7 @@ export const PAGE_SPECS = [
       en: {
         title: "Lotwise Journal – Real-Trade Log & Psychology",
         description:
-          "Log real trades on this device only. Checklists, rule-break costs and stats. No login, no server. English, Deutsch, Türkçe.",
+          "Log real trades on this device only. Checklists, rule-break costs and stats. No login, no server.",
       },
       de: {
         title: "Lotwise Journal – Echte Trades & Psychologie",
@@ -73,6 +149,26 @@ export const PAGE_SPECS = [
         title: "Lotwise Günlük – Gerçek İşlem Kaydı ve Psikoloji",
         description:
           "Gerçek işlemleri yalnızca bu cihazda kaydedin. Kontrol listeleri, kural ihlali maliyeti ve istatistik. Giriş yok, sunucu yok.",
+      },
+      ar: {
+        title: "Lotwise اليومية – سجل صفقات حقيقية وعلم نفس",
+        description:
+          "سجّل الصفقات الحقيقية على هذا الجهاز فقط. قوائم تحقق وتكلفة كسر القواعد وإحصاءات. بلا تسجيل وبلا خادم.",
+      },
+      es: {
+        title: "Lotwise Diario – Registro de trades reales y psicología",
+        description:
+          "Registra trades reales solo en este dispositivo. Listas de control, coste de romper reglas y estadísticas. Sin login ni servidor.",
+      },
+      ru: {
+        title: "Lotwise Журнал – реальные сделки и психология",
+        description:
+          "Записывайте реальные сделки только на этом устройстве. Чек-листы, цена нарушения правил и статистика. Без входа и без сервера.",
+      },
+      pt: {
+        title: "Lotwise Diário – registro de trades reais e psicologia",
+        description:
+          "Registre trades reais só neste dispositivo. Checklists, custo de quebrar regras e estatísticas. Sem login e sem servidor.",
       },
     },
   },
@@ -96,6 +192,26 @@ export const PAGE_SPECS = [
         description:
           "BTC, ETH, altın ve gümüş için günlük bilgiler: fiyat, önceki gün ve seans yüksek/düşük, ABD takvimi. Yalnızca bilgi – sinyal yok.",
       },
+      ar: {
+        title: "Lotwise – الأسواق اليوم (الذهب والعملات المشفرة)",
+        description:
+          "حقائق يومية عن BTC وETH والذهب والفضة: السعر وأعلى/أدنى اليوم السابق والجلسات وتقويم الولايات المتحدة. للمعلومات فقط – بلا إشارات.",
+      },
+      es: {
+        title: "Lotwise – Mercados hoy (oro y cripto)",
+        description:
+          "Datos diarios de BTC, ETH, oro y plata: precio, máx./mín. del día anterior y de sesión, calendario de EE. UU. Solo información – sin señales.",
+      },
+      ru: {
+        title: "Lotwise – Рынки сегодня (золото и крипто)",
+        description:
+          "Ежедневные факты по BTC, ETH, золоту и серебру: цена, максимумы/минимумы предыдущего дня и сессий, календарь США. Только информация – без сигналов.",
+      },
+      pt: {
+        title: "Lotwise – Mercados hoje (ouro e cripto)",
+        description:
+          "Fatos diários de BTC, ETH, ouro e prata: preço, máximas/mínimas do dia anterior e das sessões, calendário dos EUA. Só informação – sem sinais.",
+      },
     },
   },
   {
@@ -114,6 +230,22 @@ export const PAGE_SPECS = [
       tr: {
         title: "Lotwise – İletişim",
         description: "Lotwise'a GitHub Issues veya Fiverr üzerinden ulaşın. Telefon yok, posta adresi yok.",
+      },
+      ar: {
+        title: "Lotwise – اتصل بنا",
+        description: "تواصل مع Lotwise عبر GitHub Issues أو Fiverr. بلا رقم هاتف وبلا عنوان بريدي.",
+      },
+      es: {
+        title: "Lotwise – Contacto",
+        description: "Contacta con Lotwise vía GitHub Issues o Fiverr. Sin teléfono ni dirección postal.",
+      },
+      ru: {
+        title: "Lotwise – Контакты",
+        description: "Свяжитесь с Lotwise через GitHub Issues или Fiverr. Без телефона и почтового адреса.",
+      },
+      pt: {
+        title: "Lotwise – Contato",
+        description: "Fale com a Lotwise via GitHub Issues ou Fiverr. Sem telefone e sem endereço postal.",
       },
     },
   },
@@ -137,18 +269,64 @@ export const PAGE_SPECS = [
         description:
           "Lotwise gizlilik: GitHub Pages barındırma, Binance ve OKX piyasa verileri tarayıcıda, günlük ve kâğıt işlem yalnızca localStorage'da. Çerez yok, izleme yok, giriş yok.",
       },
+      ar: {
+        title: "Lotwise – الخصوصية",
+        description:
+          "خصوصية Lotwise: استضافة GitHub Pages، بيانات السوق من Binance وOKX في متصفحك، واليومية والتداول الورقي في localStorage فقط. بلا ملفات تعريف وبلا تتبّع وبلا تسجيل.",
+      },
+      es: {
+        title: "Lotwise – Privacidad",
+        description:
+          "Privacidad de Lotwise: hosting en GitHub Pages, datos de mercado de Binance y OKX en tu navegador, diario y paper trading solo en localStorage. Sin cookies, sin tracking, sin login.",
+      },
+      ru: {
+        title: "Lotwise – Конфиденциальность",
+        description:
+          "Конфиденциальность Lotwise: хостинг GitHub Pages, рыночные данные Binance и OKX в браузере, журнал и бумажная торговля только в localStorage. Без cookie, без трекинга, без входа.",
+      },
+      pt: {
+        title: "Lotwise – Privacidade",
+        description:
+          "Privacidade Lotwise: hospedagem no GitHub Pages, dados de mercado da Binance e OKX no navegador, diário e paper trading só no localStorage. Sem cookies, sem tracking, sem login.",
+      },
     },
   },
 ];
 
 function extractT(html) {
-  const m = html.match(/const T = (\{[\s\S]*?\n\});/);
-  if (!m) return null;
-  try {
-    return vm.runInNewContext("(" + m[1] + ")", Object.create(null), { timeout: 1000 });
-  } catch (e) {
-    throw new Error("Failed to parse T dictionary: " + e.message);
+  const start = html.search(/const T\s*=\s*\{/);
+  if (start < 0) return null;
+  const braceAt = html.indexOf("{", start);
+  let depth = 0;
+  for (let i = braceAt; i < html.length; i++) {
+    const c = html[i];
+    if (c === '"' || c === "'" || c === "`") {
+      const q = c;
+      i += 1;
+      while (i < html.length) {
+        if (html[i] === "\\") {
+          i += 2;
+          continue;
+        }
+        if (html[i] === q) break;
+        i += 1;
+      }
+      continue;
+    }
+    if (c === "{") depth += 1;
+    else if (c === "}") {
+      depth -= 1;
+      if (depth === 0) {
+        const block = html.slice(braceAt, i + 1);
+        try {
+          return vm.runInNewContext("(" + block + ")", Object.create(null), { timeout: 10000 });
+        } catch (e) {
+          throw new Error("Failed to parse T dictionary: " + e.message);
+        }
+      }
+    }
   }
+  return null;
 }
 
 function depthOf(rel) {
@@ -160,22 +338,17 @@ function scriptPrefixFor(lang, srcRel) {
   return ups === 0 ? "" : "../".repeat(ups);
 }
 
-function localePath(lang, enPath) {
+export function localePath(lang, enPath) {
   if (lang === "en") return enPath;
   if (enPath === "/") return `/${lang}/`;
   return `/${lang}${enPath}`;
 }
 
 function rewriteHreflang(html, enPath) {
-  const block = ["en", "de", "tr", "x-default"]
-    .map((h) => {
-      const lang = h === "x-default" ? "en" : h;
-      const href = SITE + localePath(lang === "en" && h === "x-default" ? "en" : lang, enPath);
-      // x-default → English URL
-      const url = h === "x-default" ? SITE + enPath : SITE + localePath(h, enPath);
-      return `<link rel="alternate" hreflang="${h}" href="${url}">`;
-    })
-    .join("\n");
+  const block = HREFLANG_ROWS.map(({ h, pathLang }) => {
+    const url = SITE + (h === "x-default" ? enPath : localePath(pathLang, enPath));
+    return `<link rel="alternate" hreflang="${h}" href="${url}">`;
+  }).join("\n");
   if (/<link rel="alternate" hreflang=/.test(html)) {
     return html.replace(/(?:<link rel="alternate" hreflang="[^"]+" href="[^"]*">\s*)+/g, block + "\n");
   }
@@ -191,10 +364,18 @@ function setCanonical(html, url) {
 
 function setTitleDesc(html, title, description) {
   let out = html.replace(/<title>[^<]*<\/title>/, `<title>${title}</title>`);
-  out = out.replace(/<meta name="description" content="[^"]*">/, `<meta name="description" content="${description.replace(/"/g, "&quot;")}">`);
-  out = out.replace(/<meta property="og:title" content="[^"]*">/, `<meta property="og:title" content="${title.replace(/"/g, "&quot;")}">`);
-  out = out.replace(/<meta property="og:description" content="[^"]*">/, `<meta property="og:description" content="${description.replace(/"/g, "&quot;")}">`);
-  out = out.replace(/<meta property="og:url" content="[^"]*">/, (m) => m); // leave; fixed via canonical mainly
+  out = out.replace(
+    /<meta name="description" content="[^"]*">/,
+    `<meta name="description" content="${description.replace(/"/g, "&quot;")}">`
+  );
+  out = out.replace(
+    /<meta property="og:title" content="[^"]*">/,
+    `<meta property="og:title" content="${title.replace(/"/g, "&quot;")}">`
+  );
+  out = out.replace(
+    /<meta property="og:description" content="[^"]*">/,
+    `<meta property="og:description" content="${description.replace(/"/g, "&quot;")}">`
+  );
   return out;
 }
 
@@ -214,7 +395,6 @@ function fixScriptSrc(html, lang, srcRel) {
     if (!/\bsrc\s*=/i.test(attrs)) return tag;
     const next = attrs.replace(/\bsrc\s*=\s*(["'])([^"']+)\1/i, (m, q, src) => {
       if (/^(https?:)?\/\//i.test(src) || src.startsWith("data:") || src.startsWith("/")) return m;
-      // strip existing relative ups then apply locale prefix + original basename path
       const clean = src.replace(/^(\.\.\/)+/, "").replace(/^\.\//, "");
       return `src=${q}${prefix}${clean}${q}`;
     });
@@ -222,17 +402,36 @@ function fixScriptSrc(html, lang, srcRel) {
   });
 }
 
-function fixLangSwitcher(html, lang, enPath) {
-  return html.replace(/<div class="lang"[^>]*>[\s\S]*?<\/div>/, (block) => {
-    return block
-      .replace(/\bhref="[^"]*"/g, (m) => m) // keep absolute hrefs
-      .replace(/\baria-current="page"/g, "")
-      .replace(new RegExp(`(data-lang="${lang}")([^>]*)>`, "g"), `$1$2 aria-current="page">`);
+function fixLinkHref(html, lang, srcRel) {
+  const prefix = scriptPrefixFor(lang, srcRel);
+  if (!prefix) return html;
+  // Absolute site CSS that stays absolute; relative stylesheet paths get prefix
+  return html.replace(/<link\b([^>]*)>/gi, (tag, attrs) => {
+    if (!/\bhref\s*=/i.test(attrs)) return tag;
+    const next = attrs.replace(/\bhref\s*=\s*(["'])([^"']+)\1/i, (m, q, href) => {
+      if (/^(https?:)?\/\//i.test(href) || href.startsWith("data:") || href.startsWith("/") || href.startsWith("#")) return m;
+      if (!/\.css(\?|$)/i.test(href) && !href.endsWith(".webmanifest")) return m;
+      const clean = href.replace(/^(\.\.\/)+/, "").replace(/^\.\//, "");
+      return `href=${q}${prefix}${clean}${q}`;
+    });
+    return `<link${next}>`;
   });
 }
 
+function fixLangSwitcher(html, lang, enPath) {
+  if (/<select[^>]*id="langSelect"/.test(html) || /<select[^>]*class="[^"]*lang-select/.test(html)) {
+    return html.replace(/<div class="lang"[\s\S]*?<\/div>/, LANG_SELECT(enPath, lang));
+  }
+  return html.replace(/<div class="lang"[^>]*>[\s\S]*?<\/div>/, LANG_SELECT(enPath, lang));
+}
+
 function forceHtmlLang(html, lang) {
-  return html.replace(/<html\s+lang="[^"]*"/, `<html lang="${lang}"`);
+  const attr = htmlLangAttr(lang);
+  const dir = lang === "ar" ? ' dir="rtl"' : ' dir="ltr"';
+  if (/<html\b[^>]*>/.test(html)) {
+    return html.replace(/<html\b[^>]*>/, `<html lang="${attr}"${dir}>`);
+  }
+  return html;
 }
 
 /** Build localized HTML string for one page + locale. */
@@ -243,6 +442,7 @@ export function localizeHtml(srcHtml, spec, lang) {
   }
   const dict = dictRoot[lang];
   const meta = spec.meta[lang];
+  if (!meta) throw new Error(`No meta for ${lang} in ${spec.src}`);
   const url = SITE + localePath(lang, spec.enPath);
 
   let html = srcHtml;
@@ -254,6 +454,7 @@ export function localizeHtml(srcHtml, spec, lang) {
   html = applyDataI18n(html, dict);
   html = fixLangSwitcher(html, lang, spec.enPath);
   html = fixScriptSrc(html, lang, spec.src);
+  html = fixLinkHref(html, lang, spec.src);
   return html;
 }
 

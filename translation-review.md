@@ -1,0 +1,30 @@
+# Translation review – uncertain items
+
+Honest flags for human review before shipping ar / es / ru / pt locales.
+
+| Language | Key | Original (DE or EN) | Translation | Back-to-DE | Reason |
+|----------|-----|---------------------|-------------|------------|--------|
+| all | `title` vs `helpTitle` | EN Help: "Help" / Markets: "Markets today" | `title` = markets headline; `helpTitle` = help panel | — | Single flat `common.json` cannot hold two different `title` values; integrator should map `helpTitle` → help widget `title`. |
+| ar | `safetyNoSignals` | "No signals, no investment advice" | لا إشارات ولا نصائح استثمارية | Keine Signale, keine Anlageberatung | "نصائح استثمارية" is broad; may need stricter wording matching DE *Anlageberatung* (regulated term). |
+| ar | `disclaimer` / markets | "investment advice" | نصائح استثمارية | Anlageberatung | Same legal nuance; MSA financial sites often keep English disclaimer phrases. |
+| es | `navJournal` | "Journal" (product) | Diario | Journal / Tagebuch | *Diario* is clear but loses the EN trading-journal brand; DE keeps "Journal". |
+| es | `journal-why` (help) | "review weekly" | revisa semanalmente | wöchentlich reviewen | *Review* as trading habit vs *revisar* (check); tone for psychology section. |
+| ru | `liveSession` | "Live" | В эфире | Live | FX session label vs broadcast "on air"; EN/DE use literal "Live". |
+| ru | `paper-vs-real` (help) | "paper-trading simulator" | симулятор бумажной торговли | Paper-Trading-Simulator | Glossary keeps EN *Paper trading* on product; RU full translation may feel non-native to crypto UI. |
+| pt | `refuse` (help) | "trading recommendations or signals" | recomendações nem sinais de trading | Trading-Empfehlungen oder Signale | Brazilian consumer law may prefer "recomendação de investimento"; not legal-reviewed. |
+| pt | `min-notional` (help) | "min notional" | notional mín. | Min.-Notional | *Notional* often kept EN on Binance pt-BR; gloss vs localize. |
+| ar | `stop-placement` (help) | "proves your idea wrong" | ينفي فكرتك | widerlegt deine Idee | Psychology/invalidation idiom; literal vs trader jargon *invalidation*. |
+| es | `risk-reward` (help) | "break even" (implicit) | punto de equilibrio | Break-even | Lesson uses EN *break even*; LatAm traders also say *breakeven* EN. |
+| ar | `replay-practice` (help) | "not after one lucky win" | لا بعد ربح محظوظ واحد | nicht nach einem Glückstreffer | *Glückstreffer* nuance (luck vs skill bias); Arabic may sound harsher. |
+| ru | `what-is-lotwise` (help) | "open-source learning tool" | инструмент с открытым кодом | Open-Source-Lernwerkzeug | *Learning tool* vs *educational* — avoids *investment advice* wording but softer than DE. |
+| ar | `calc.l5p` / `l2p` | "proves your idea wrong" | يثبت خطأ فكرتك / ينفي فكرتك (help) | widerlegt deine Idee | Invalidation idiom; not standard SMC *invalidation* term in MSA. |
+| ar | `journal.chkSlLiq` | "SL behind liquidity" | SL خلف السيولة | SL hinter Liquidität | Kept *SL* EN; "سيولة" is generic liquidity, not liquidity pool level. |
+| es | `calc.tabBe` / `resBe` | "Break-even" | Break-even / punto de equilibrio mix | Break-even | LatAm often keeps EN *break-even* on futures UIs; `resBe` localized. |
+| es | `trade.market` | "Market" (order type) | Mercado | Market | Order-type label vs noun *market*; Binance ES often keeps *Market*. |
+| ru | `trade.live` / `stLive` | "Live" | Live | Live | Matches exchange UI; not localized to *в реальном времени*. |
+| ru | `calc.tp` | "Take-Profit" | Take-Profit | Take-Profit | Glossary has EN for RU; consistent with Binance RU UI mix. |
+| pt | `journal.gDisclaimer` | "no investment advice" | sem assessoria de investimento | keine Anlageberatung | CVM-style wording assumed; not legal-reviewed. |
+| pt | `calc.minNotional` | "Min. order value" | Valor mín. de ordem | Min.-Orderwert | *Notional* concept omitted; aligns with glossary note on pt-BR. |
+| all | `journal.setup*` | SMC pattern names | Sweep → CHoCH → Retest, BOS, FVG… kept EN | EN | Intentional: community terms; no official ar/es/ru/pt gloss from exchanges. |
+| all | `calc.l6p` | maintenance in formula | صيانة / mantenimiento / maintenance / manutenção | Wartungsmargin | Simplified *maintenance* vs full *maintenance margin rate* label. |
+| ar | `trade.uncertainTip` | "worse case was taken" | أسوأ الحالتين | schlechterer Fall | Same-candle SL/TP ambiguity wording; not exchange-specific fill rule text. |

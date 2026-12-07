@@ -1,0 +1,704 @@
+{
+  "position-size": {
+    "ar": {
+      "q": "كيف أحسب حجم المركز؟",
+      "a": "حدد كم من حسابك يمكن أن تخسره إذا اشتغل الـ Stop-Loss (مثلاً 1%). أدخل سعر الدخول وStop-Loss. يحسب Lotwise الحجم بحيث يطابق الخسارة عند الستوب هذا المخاطرة. الرافعة المالية تغيّر الهامش فقط، لا هذا المخاطرة."
+    },
+    "es": {
+      "q": "¿Cómo calculo el tamaño de la posición?",
+      "a": "Elige cuánto de tu cuenta puedes perder si se activa el stop (p. ej. 1%). Ingresa entrada y Stop-Loss. Lotwise dimensiona la posición para que la pérdida en el stop coincida con ese riesgo. El apalancamiento solo cambia el margen, no ese riesgo."
+    },
+    "ru": {
+      "q": "Как рассчитать размер позиции?",
+      "a": "Выберите, сколько счёта можно потерять при срабатывании стоп-лосса (например 1%). Введите вход и стоп-лосс. Lotwise подберёт размер так, чтобы убыток на стопе совпал с риском. Кредитное плечо меняет только маржу, не этот риск."
+    },
+    "pt": {
+      "q": "Como calcular o tamanho da posição?",
+      "a": "Defina quanto da conta você pode perder se o Stop-Loss acionar (ex.: 1%). Informe entrada e Stop-Loss. O Lotwise dimensiona a posição para a perda no stop bater com esse risco. A alavancagem só altera a margem, não esse risco."
+    }
+  },
+  "liquidation": {
+    "ar": {
+      "q": "ما هي التصفية؟",
+      "a": "في العقود الآجلة، التصفية عندما تغلق المنصة مركزك لأن الهامش على وشك النفاد. في الهامش المعزول تقريبًا: Long ≈ الدخول × (1 − 1/الرافعة + الصيانة) وShort ≈ الدخول × (1 + 1/الرافعة − الصيانة). رقم Lotwise تقديري — كل منصة تختلف. ضع Stop-Loss بوضوح قبل التصفية. مثال (الدرس 6): Long 50,000 · 10× · صيانة 0.5% → تصفية ≈ 45,250."
+    },
+    "es": {
+      "q": "¿Qué es la liquidación?",
+      "a": "En futuros, la liquidación es cuando el exchange cierra tu posición porque el margen casi se agotó. En margen aislado, aprox.: Long ≈ Entrada × (1 − 1/apalancamiento + mantenimiento) y Short ≈ Entrada × (1 + 1/apalancamiento − mantenimiento). El número de Lotwise es una estimación; cada venue difiere. Coloca el Stop-Loss claramente antes de la liquidación. Ejemplo (lección 6): Long 50.000 · 10× · 0,5% mant. → liq ≈ 45.250."
+    },
+    "ru": {
+      "q": "Что такое ликвидация?",
+      "a": "На фьючерсах ликвидация — когда биржа закрывает позицию из‑за нехватки маржи. На изолированной марже грубо: Long ≈ Вход × (1 − 1/плечо + maintenance) и Short ≈ Вход × (1 + 1/плечо − maintenance). Число Lotwise — оценка; биржи считают по‑разному. Ставьте стоп-лосс заметно раньше ликвидации. Пример (урок 6): Long 50 000 · 10× · 0,5% → ликв. ≈ 45 250."
+    },
+    "pt": {
+      "q": "O que é liquidação?",
+      "a": "Em futuros, liquidação é quando a exchange fecha sua posição porque a margem quase acabou. Em margem isolada, aprox.: Long ≈ Entrada × (1 − 1/alavancagem + manutenção) e Short ≈ Entrada × (1 + 1/alavancagem − manutenção). O valor do Lotwise é estimativa — cada venue difere. Coloque o Stop-Loss bem antes da liquidação. Exemplo (lição 6): Long 50.000 · 10× · 0,5% manut. → liq ≈ 45.250."
+    }
+  },
+  "replay-practice": {
+    "ar": {
+      "q": "كيف أتدرّب بـ Replay؟",
+      "a": "في التدريب، فعّل Replay، اختر وقت بداية في الماضي واضغط تحميل. تقدّم شمعة بشمعة. ضع Stop-Loss والهدف قبل الدخول. راجع بعد ~20 صفقة على الأقل بمخاطرة ثابتة — لا بعد ربح محظوظ واحد."
+    },
+    "es": {
+      "q": "¿Cómo practico con Replay?",
+      "a": "En Práctica, activa Replay, elige una hora de inicio pasada y Cargar. Avanza vela a vela. Define stop y objetivo antes de entrar. Revisa tras al menos ~20 trades con riesgo fijo, no tras una sola ganancia suerte."
+    },
+    "ru": {
+      "q": "Как тренироваться с Replay?",
+      "a": "В Практике включите Replay, выберите прошлое время старта и Загрузить. Шагайте свеча за свечой. Стоп и цель — до входа. Разбор после минимум ~20 сделок с фиксированным риском, не после одной удачной."
+    },
+    "pt": {
+      "q": "Como praticar com Replay?",
+      "a": "Em Prática, use Replay, escolha um início no passado e Carregar. Avance vela a vela. Defina Stop-Loss e alvo antes de entrar. Revise após pelo menos ~20 trades com risco fixo — não após um ganho sortudo."
+    }
+  },
+  "paper-vs-real": {
+    "ar": {
+      "q": "هل هذا مال حقيقي؟",
+      "a": "لا. Lotwise حاسبة ومحاكي Paper trading. لا يرسل أوامر حقيقية، ولا يتصل بمحفظتك على المنصة، ولا يحرّك أموالًا حقيقية."
+    },
+    "es": {
+      "q": "¿Es dinero real?",
+      "a": "No. Lotwise es una calculadora y simulador de Paper trading. No coloca órdenes reales, no se conecta a tu wallet del exchange ni mueve fondos reales."
+    },
+    "ru": {
+      "q": "Это реальные деньги?",
+      "a": "Нет. Lotwise — калькулятор и симулятор бумажной торговли. Не выставляет реальные ордера, не подключается к кошельку биржи и не двигает настоящие средства."
+    },
+    "pt": {
+      "q": "Isso é dinheiro real?",
+      "a": "Não. O Lotwise é calculadora e simulador de Paper trading. Não envia ordens reais, não conecta à carteira da exchange nem move fundos reais."
+    }
+  },
+  "risk-first": {
+    "ar": {
+      "q": "لماذا المخاطرة أولًا ثم الحجم؟",
+      "a": "قرر أولًا كم USDT (أو %) تتحمل خسارته في صفقة واحدة، ثم يحدد بعد الستوب الحجم. هكذا يبقى المخاطرة ثابتًا سواء كان الستوب ضيقًا أو واسعًا. انظر الدرس 1."
+    },
+    "es": {
+      "q": "¿Por qué primero el riesgo y luego el tamaño?",
+      "a": "Decide primero cuántos USDT (o %) puedes perder en un trade; la distancia al stop define el tamaño. Así el riesgo se mantiene estable con stops amplios o ajustados. Ver lección 1."
+    },
+    "ru": {
+      "q": "Почему сначала риск, потом размер?",
+      "a": "Сначала решите, сколько USDT (или %) можно потерять в одной сделке — расстояние до стопа задаёт размер. Риск остаётся стабильным при узком или широком стопе. См. урок 1."
+    },
+    "pt": {
+      "q": "Por que risco primeiro e tamanho depois?",
+      "a": "Decida primeiro quantos USDT (ou %) pode perder em um trade; a distância do stop define o tamanho. Assim o risco fica estável com stops apertados ou largos. Ver lição 1."
+    }
+  },
+  "stop-placement": {
+    "ar": {
+      "q": "أين أضع Stop-Loss؟",
+      "a": "عند السعر الذي ينفي فكرتك — لا حيث يبدو الخسارة «صغيرًا». ثم اضبط الحجم لهذا الستوب. Long: ستوب تحت الدخول. Short: فوقه. الدرس 2."
+    },
+    "es": {
+      "q": "¿Dónde colocar el Stop-Loss?",
+      "a": "En el precio que invalida tu idea, no donde la pérdida «se sienta» pequeña. Luego ajusta el tamaño a ese stop. Long: stop debajo de la entrada. Short: arriba. Lección 2."
+    },
+    "ru": {
+      "q": "Куда ставить стоп-лосс?",
+      "a": "На цену, где идея опровергнута — не туда, где убыток «кажется» малым. Затем размер под этот стоп. Long: стоп ниже входа. Short: выше. Урок 2."
+    },
+    "pt": {
+      "q": "Onde colocar o Stop-Loss?",
+      "a": "No preço que invalida sua ideia — não onde a perda «parece» pequena. Depois ajuste o tamanho a esse stop. Long: stop abaixo da entrada. Short: acima. Lição 2."
+    }
+  },
+  "risk-reward": {
+    "ar": {
+      "q": "ما هو المخاطرة/العائد (R:R)؟",
+      "a": "R:R يقارن الربح المحتمل بالمبلغ المعرّض للمخاطرة. R:R أعلى يعني حاجة لصفقات رابحة أقل للتعادل (قبل التكاليف). مثال الدرس 3: 1R → 50% رابحة · 2R → 33.3% · 3R → 25%."
+    },
+    "es": {
+      "q": "¿Qué es riesgo/recompensa (R:R)?",
+      "a": "R:R compara la ganancia potencial con lo arriesgado. Un R:R mayor implica menos operaciones ganadoras para el punto de equilibrio (antes de costos). Ejemplo lección 3: 1R → 50% · 2R → 33,3% · 3R → 25%."
+    },
+    "ru": {
+      "q": "Что такое риск/прибыль (R:R)?",
+      "a": "R:R сравнивает потенциальную прибыль с риском. Больший R:R — меньше прибыльных сделок до безубытка (до комиссий). Пример урока 3: 1R → 50% · 2R → 33,3% · 3R → 25%."
+    },
+    "pt": {
+      "q": "O que é risco/recompensa (R:R)?",
+      "a": "R:R compara ganho potencial ao valor em risco. R:R maior exige menos trades vencedores para o breakeven (antes de custos). Exemplo lição 3: 1R → 50% · 2R → 33,3% · 3R → 25%."
+    }
+  },
+  "fees-eat-r": {
+    "ar": {
+      "q": "كيف تؤثر الرسوم على مخاطرتي؟",
+      "a": "الرسوم وSlippage تُحسب على قيمة المركز كاملة، لا الهامش فقط. مع ستوب ضيق قد تأكل جزءًا كبيرًا من المخاطرة المخططة. مثال الدرس 4: مركز 500 USDT · رسوم 0.05% دخول وخروج = 0.50 USDT = 5% من مخاطرة 10 USDT."
+    },
+    "es": {
+      "q": "¿Cómo afectan las comisiones mi riesgo?",
+      "a": "Comisiones y deslizamiento se cobran sobre el valor total de la posición, no solo el margen. Con stops ajustados pueden consumir gran parte del riesgo planeado. Ejemplo lección 4: posición 500 USDT · 0,05% ida y vuelta = 0,50 USDT = 5% de un riesgo de 10 USDT."
+    },
+    "ru": {
+      "q": "Как комиссии влияют на риск?",
+      "a": "Комиссии и проскальзывание берутся с полной стоимости позиции, не только с маржи. При узком стопе они могут съесть большую долю запланированного риска. Пример урока 4: позиция 500 USDT · 0,05% вход/выход = 0,50 USDT = 5% от риска 10 USDT."
+    },
+    "pt": {
+      "q": "Como as taxas afetam meu risco?",
+      "a": "Taxas e Slippage incidem sobre o valor total da posição, não só a margem. Em stops curtos podem consumir boa parte do risco planejado. Exemplo lição 4: posição 500 USDT · 0,05% ida e volta = 0,50 USDT = 5% de um risco de 10 USDT."
+    }
+  },
+  "long-short": {
+    "ar": {
+      "q": "هل Long وShort نفس القواعد؟",
+      "a": "نعم لتحديد المخاطرة. Long: ستوب أسفل، هدف أعلى. Short: ستوب أعلى، هدف أسفل. خطط للجهتين قبل الدخول. الدرس 5."
+    },
+    "es": {
+      "q": "¿Long y Short usan las mismas reglas?",
+      "a": "Sí para el tamaño por riesgo. Long: stop abajo, objetivo arriba. Short: stop arriba, objetivo abajo. Planea ambos lados antes de entrar. Lección 5."
+    },
+    "ru": {
+      "q": "Одинаковы ли правила для лонга и шорта?",
+      "a": "Да для размера по риску. Long: стоп ниже, цель выше. Short: стоп выше, цель ниже. Планируйте обе стороны до входа. Урок 5."
+    },
+    "pt": {
+      "q": "Long e Short usam as mesmas regras?",
+      "a": "Sim para dimensionar risco. Long: stop abaixo, alvo acima. Short: stop acima, alvo abaixo. Planeje os dois lados antes de entrar. Lição 5."
+    }
+  },
+  "leverage-vs-risk": {
+    "ar": {
+      "q": "هل رفع الرافعة يزيد مخاطرتي؟",
+      "a": "مع نفس الستوب ونفس % المخاطرة، الرافعة تغيّر أساسًا الهامش المقفل وقرب التصفية. مخاطرة USDT عند الستوب تبقى كما حددتها — ما لم تسبقها التصفية. الدرس 6."
+    },
+    "es": {
+      "q": "¿Más apalancamiento aumenta mi riesgo?",
+      "a": "Con el mismo stop y el mismo % de riesgo, el apalancamiento cambia sobre todo el margen bloqueado y la cercanía a la liquidación. El riesgo en USDT en el stop sigue siendo el que fijaste, salvo que liquide antes. Lección 6."
+    },
+    "ru": {
+      "q": "Повышает ли плечо мой риск?",
+      "a": "При том же стопе и том же % риска плечо в основном меняет заблокированную маржу и близость ликвидации. Риск в USDT на стопе остаётся заданным — если ликвидация не раньше. Урок 6."
+    },
+    "pt": {
+      "q": "Mais alavancagem aumenta meu risco?",
+      "a": "Com o mesmo stop e o mesmo % de risco, a alavancagem muda sobretudo a margem bloqueada e a proximidade da liquidação. O risco em USDT no stop permanece o definido — a menos que liquide antes. Lição 6."
+    }
+  },
+  "funding": {
+    "ar": {
+      "q": "ما هو Funding في العقود الدائمة؟",
+      "a": "Long وShort يتبادلان Funding دوريًا (غالبًا كل 8 ساعات؛ Hyperliquid كل ساعة). معدل موجب: Long يدفع لـ Short. للاحتفاظ الأطول، أدخل Funding المتوقع في المتقدم. الدرس 7."
+    },
+    "es": {
+      "q": "¿Qué es el funding en perpetuos?",
+      "a": "Longs y shorts intercambian funding periódicamente (a menudo cada 8 h; Hyperliquid cada hora). Tasa positiva: longs pagan a shorts. Para holds largos, ingrésalo en Avanzado. Lección 7."
+    },
+    "ru": {
+      "q": "Что такое funding на перпетуалах?",
+      "a": "Long и short периодически обмениваются funding (часто каждые 8 ч; Hyperliquid — каждый час). Положительная ставка: long платят short. При длинном удержании введите ожидаемый funding в «Дополнительно». Урок 7."
+    },
+    "pt": {
+      "q": "O que é funding em perpétuos?",
+      "a": "Longs e shorts trocam funding periodicamente (muitas vezes a cada 8 h; Hyperliquid hourly). Taxa positiva: longs pagam shorts. Em holds longos, informe o funding esperado em Avançado. Lição 7."
+    }
+  },
+  "drawdown": {
+    "ar": {
+      "q": "لماذا أبقي مخاطرة الصفقة صغيرة؟",
+      "a": "الخسائر تحتاج مكاسب نسبية أكبر للتعافي. الدرس 8: −10% → +11.1% · −20% → +25% · −30% → +42.9% · −50% → +100%. مخاطرة صغيرة لكل صفقة تخفّف Drawdown."
+    },
+    "es": {
+      "q": "¿Por qué mantener el riesgo por trade pequeño?",
+      "a": "Las pérdidas requieren mayores ganancias % para recuperarse. Lección 8: −10% → +11,1% · −20% → +25% · −30% → +42,9% · −50% → +100%. Riesgo pequeño por trade amortigua el drawdown."
+    },
+    "ru": {
+      "q": "Зачем держать риск на сделку маленьким?",
+      "a": "После убытков нужен больший % прибыли для восстановления. Урок 8: −10% → +11,1% · −20% → +25% · −30% → +42,9% · −50% → +100%. Малый риск на сделку смягчает просадку."
+    },
+    "pt": {
+      "q": "Por que manter o risco por trade baixo?",
+      "a": "Perdas exigem ganhos percentuais maiores para recuperar. Lição 8: −10% → +11,1% · −20% → +25% · −30% → +42,9% · −50% → +100%. Risco pequeno por trade suaviza o drawdown."
+    }
+  },
+  "journal-why": {
+    "ar": {
+      "q": "لماذا أحتفظ بيومية تداول؟",
+      "a": "سجّل كل صفقة (بما فيها الخسائر)، قِس النتائج بـ R، دوّن مخالفات القواعد، راجع أسبوعيًا. يومية Lotwise تُخزَّن في متصفحك فقط. الدرس 9."
+    },
+    "es": {
+      "q": "¿Por qué llevar un diario de trading?",
+      "a": "Registra cada trade (incluidas pérdidas), mide en R, anota rupturas de reglas, revisa semanalmente. El diario Lotwise guarda datos solo en tu navegador. Lección 9."
+    },
+    "ru": {
+      "q": "Зачем вести торговый журнал?",
+      "a": "Записывайте каждую сделку (включая убытки), считайте в R, отмечайте нарушения правил, разбирайте еженедельно. Журнал Lotwise хранится только в браузере. Урок 9."
+    },
+    "pt": {
+      "q": "Por que manter um diário de trading?",
+      "a": "Registre cada trade (incluindo perdas), meça em R, anote quebras de regra, revise semanalmente. O diário Lotwise fica só no navegador. Lição 9."
+    }
+  },
+  "risk-percent": {
+    "ar": {
+      "q": "ماذا يعني حقل نسبة المخاطرة؟",
+      "a": "كم من حسابك تقبل خسارته إذا اشتغل الستوب. كثير من المتداولين يستخدمون حوالي 0.5–2%. يمكنك أيضًا إدخال مخاطرة USDT ثابتة."
+    },
+    "es": {
+      "q": "¿Qué significa el campo de riesgo %?",
+      "a": "Cuánto de tu cuenta aceptas perder si se activa el stop. Muchos traders usan ~0,5–2%. También puedes ingresar un riesgo fijo en USDT."
+    },
+    "ru": {
+      "q": "Что означает поле риска %?",
+      "a": "Сколько счёта вы готовы потерять при срабатывании стопа. Многие используют ~0,5–2%. Можно ввести фиксированный риск в USDT."
+    },
+    "pt": {
+      "q": "O que significa o campo risco %?",
+      "a": "Quanto da conta você aceita perder se o stop acionar. Muitos traders usam ~0,5–2%. Também dá para informar risco fixo em USDT."
+    }
+  },
+  "equity-field": {
+    "ar": {
+      "q": "ما هو حجم الحساب / equity في الحاسبة؟",
+      "a": "المال في حساب العقود الذي تتداول به (الرصيد أو equity). تُؤخذ نسبة المخاطرة من هذا الرقم."
+    },
+    "es": {
+      "q": "¿Qué es tamaño de cuenta / equity en la calculadora?",
+      "a": "El dinero en tu cuenta de futuros con el que operas (saldo o equity). El % de riesgo se toma de ese número."
+    },
+    "ru": {
+      "q": "Что такое размер счёта / equity в калькуляторе?",
+      "a": "Деньги на фьючерсном счёте, которыми вы торгуете (баланс или equity). Процент риска берётся от этой суммы."
+    },
+    "pt": {
+      "q": "O que é tamanho da conta / equity na calculadora?",
+      "a": "O dinheiro na conta de futuros que você usa (saldo ou equity). O % de risco é calculado sobre esse valor."
+    }
+  },
+  "entry-stop-hints": {
+    "ar": {
+      "q": "ما هي الدخول والستوب في الحاسبة؟",
+      "a": "الدخول هو سعر الفتح (المخطط). الستوب هو الخروج إذا أخطأت: Long تحت الدخول، Short فوقه. اضغط ? بجانب كل حقل للشرح المدمج."
+    },
+    "es": {
+      "q": "¿Qué son entrada y stop en la calculadora?",
+      "a": "Entrada es el precio de apertura (planeado). Stop es dónde sales si la idea falla: long debajo, short arriba. Toca ? junto al campo para la explicación."
+    },
+    "ru": {
+      "q": "Что такое вход и стоп в калькуляторе?",
+      "a": "Вход — плановая цена открытия. Стоп — выход при ошибке: long ниже входа, short выше. Нажмите ? у поля для подсказки."
+    },
+    "pt": {
+      "q": "O que são entrada e stop na calculadora?",
+      "a": "Entrada é o preço de abertura (planejado). Stop é onde você sai se a ideia falhar: long abaixo, short acima. Toque em ? ao lado do campo."
+    }
+  },
+  "take-profit": {
+    "ar": {
+      "q": "هل Take-Profit إلزامي؟",
+      "a": "لا. TP اختياري ويُستخدم فقط لأسطر الربح وR:R في الحاسبة. الحجم ما زال من equity والمخاطرة والستوب."
+    },
+    "es": {
+      "q": "¿Es obligatorio el Take-Profit?",
+      "a": "No. El TP es opcional y solo sirve para líneas de beneficio y R:R. El tamaño sigue viniendo de equity, riesgo y stop."
+    },
+    "ru": {
+      "q": "Обязателен ли take-profit?",
+      "a": "Нет. TP необязателен и нужен только для строк прибыли и R:R. Размер по-прежнему из equity, риска и стопа."
+    },
+    "pt": {
+      "q": "Take-Profit é obrigatório?",
+      "a": "Não. O TP é opcional e serve só para linhas de lucro e R:R. O tamanho ainda vem de equity, risco e stop."
+    }
+  },
+  "leverage-field": {
+    "ar": {
+      "q": "ماذا تفعل الرافعة في الحاسبة؟",
+      "a": "تغيّر فقط الهامش الذي ستقفله المنصة — لا خسارتك عند الستوب (ما لم تسبق التصفية). انظر تلميح ? عند حقل الرافعة."
+    },
+    "es": {
+      "q": "¿Qué hace el apalancamiento en la calculadora?",
+      "a": "Solo cambia el margen que el exchange bloquearía, no tu pérdida en el stop (salvo que liquide antes). Ver ? en el campo de apalancamiento."
+    },
+    "ru": {
+      "q": "Что делает плечо в калькуляторе?",
+      "a": "Меняет только маржу, которую заблокирует биржа — не убыток на стопе (если ликвидация не раньше). См. ? у поля плеча."
+    },
+    "pt": {
+      "q": "O que a alavancagem faz na calculadora?",
+      "a": "Altera só a margem que a exchange bloquearia — não a perda no stop (a menos que liquide antes). Veja ? no campo de alavancagem."
+    }
+  },
+  "lot-step": {
+    "ar": {
+      "q": "ما هو خطوة الكمية / حجم اللوت؟",
+      "a": "أصغر تغيّر مسموح به في الكمية (مثلاً 0.001 BTC). Lotwise يقرب الحجم للأسفل حتى لا تخاطر بأكثر من المخطط."
+    },
+    "es": {
+      "q": "¿Qué es el paso de cantidad / tamaño de lote?",
+      "a": "El cambio mínimo de cantidad que permite el exchange (p. ej. 0,001 BTC). Lotwise redondea hacia abajo para no arriesgar más de lo planeado."
+    },
+    "ru": {
+      "q": "Что такое шаг количества / размер лота?",
+      "a": "Минимальный шаг изменения объёма на бирже (напр. 0,001 BTC). Lotwise округляет вниз, чтобы не превысить запланированный риск."
+    },
+    "pt": {
+      "q": "O que é passo de quantidade / tamanho do lote?",
+      "a": "Menor mudança de quantidade permitida (ex.: 0,001 BTC). O Lotwise arredonda para baixo para não arriscar mais que o planejado."
+    }
+  },
+  "slippage": {
+    "ar": {
+      "q": "ما هو Slippage؟",
+      "a": "Slippage ليس رسومًا — إنه تنفيذ أسوأ من المخطط. يُدخل بنقاط الأساس (1 bp = 0.01%). أوامر السوق والستوب غالبًا تنزلق بضع bp."
+    },
+    "es": {
+      "q": "¿Qué es el deslizamiento (slippage)?",
+      "a": "No es una comisión: es un fill peor que lo planeado. Se ingresa en puntos básicos (1 bp = 0,01%). Órdenes market y stop suelen deslizarse unos bp."
+    },
+    "ru": {
+      "q": "Что такое проскальзывание?",
+      "a": "Это не комиссия, а худшее исполнение, чем планировали. Вводится в базисных пунктах (1 bp = 0,01%). Рыночные и стоп-ордера часто проскальзывают на несколько bp."
+    },
+    "pt": {
+      "q": "O que é Slippage?",
+      "a": "Não é taxa — é execução pior que o planejado. Informe em pontos base (1 bp = 0,01%). Ordens market e stop costumam escorregar alguns bp."
+    }
+  },
+  "min-notional": {
+    "ar": {
+      "q": "ما هي الحد الأدنى للكمية والقيمة الاسمية؟",
+      "a": "قواعد المنصة لأصغر كمية وأصغر قيمة أمر (غالبًا ~5 USDT). اتركها فارغة إن لم تعرف؛ تغيير الزوج قد يحمّلها من بيانات السوق العامة."
+    },
+    "es": {
+      "q": "¿Qué son cantidad mínima y notional mínimo?",
+      "a": "Reglas del exchange para la menor cantidad y valor de orden (a menudo ~5 USDT). Déjalo vacío si no sabes; cambiar el par puede cargarlos desde datos públicos."
+    },
+    "ru": {
+      "q": "Что такое мин. количество и мин. номинал?",
+      "a": "Правила биржи для минимального объёма и стоимости ордера (часто ~5 USDT). Оставьте пустым, если не знаете; смена пары может подгрузить из открытых данных."
+    },
+    "pt": {
+      "q": "O que são quantidade mín. e notional mín.?",
+      "a": "Regras da exchange para menor quantidade e valor de ordem (muitas vezes ~5 USDT). Deixe vazio se não souber; mudar o par pode carregar de dados públicos."
+    }
+  },
+  "pnl-tab": {
+    "ar": {
+      "q": "لماذا تبويب ربح/خسارة الصفقة؟",
+      "a": "يعيد بناء الربح/الخسارة المحقق من الدخول والخروج والحجم والرسوم وFunding ومخاطرة مخططة اختيارية — مفيد بعد صفقة أو لسيناريوهات ماذا-لو."
+    },
+    "es": {
+      "q": "¿Para qué es la pestaña PnL del trade?",
+      "a": "Reconstruye el PnL realizado con entrada, salida, tamaño, comisiones, funding y riesgo planeado opcional; útil tras un trade o para escenarios."
+    },
+    "ru": {
+      "q": "Зачем вкладка PnL сделки?",
+      "a": "Восстанавливает реализованный PnL из входа, выхода, размера, комиссий, funding и опционального планового риска — после сделки или для «что если»."
+    },
+    "pt": {
+      "q": "Para que serve a aba PnL do trade?",
+      "a": "Reconstrói o PnL realizado com entrada, saída, tamanho, taxas, funding e risco planejado opcional — útil após o trade ou em cenários."
+    }
+  },
+  "break-even": {
+    "ar": {
+      "q": "ما هو تبويب التعادل؟",
+      "a": "يعرض سعر الخروج اللازم لتغطية الرسوم (وSlippage/Funding اختياريًا) لتصبح الصفقة محايدة بعد التكاليف."
+    },
+    "es": {
+      "q": "¿Qué hace la pestaña de punto de equilibrio?",
+      "a": "Muestra el precio de salida para cubrir comisiones (y opcionalmente slippage/funding) y quedar plano tras costos."
+    },
+    "ru": {
+      "q": "Что делает вкладка безубытка?",
+      "a": "Показывает цену выхода, чтобы покрыть комиссии (и опционально проскальзывание/funding) и выйти в ноль после издержек."
+    },
+    "pt": {
+      "q": "O que faz a aba break-even?",
+      "a": "Mostra o preço de saída para cobrir taxas (e opcionalmente slippage/funding) e ficar no zero após custos."
+    }
+  },
+  "live-only": {
+    "ar": {
+      "q": "لماذا Bybit وMEXC وBingX مباشرة فقط؟",
+      "a": "واجهات REST للشموع العامة محظورة من المتصفح بـ CORS من موقع ثابت، فلا يمكن لـ Replay تحميل التاريخ. أسعار WebSocket المباشرة تعمل. قد يعرض Lotwise تاريخًا مستعارًا من OKX/Binance على الرسم بينما تتدرب على المنصة المباشرة."
+    },
+    "es": {
+      "q": "¿Por qué Bybit, MEXC y BingX son solo en vivo?",
+      "a": "Sus APIs REST de velas públicas están bloqueadas por CORS del navegador en un sitio estático; Replay no puede cargar historial. Los precios WebSocket en vivo sí funcionan. Lotwise puede mostrar historial prestado de OKX/Binance en el gráfico mientras operas en vivo en el venue elegido."
+    },
+    "ru": {
+      "q": "Почему Bybit, MEXC и BingX только live?",
+      "a": "Публичные REST API свечей блокируются CORS браузера со статического сайта — Replay не загрузит историю. Live WebSocket цены работают. Lotwise может показывать заимствованную историю OKX/Binance на графике, пока вы на выбранной бирже."
+    },
+    "pt": {
+      "q": "Por que Bybit, MEXC e BingX são só ao vivo?",
+      "a": "APIs REST públicas de candles são bloqueadas por CORS do navegador em site estático — Replay não carrega histórico. Preços WebSocket ao vivo funcionam. O Lotwise pode mostrar histórico emprestado de OKX/Binance no gráfico enquanto você pratica no venue ao vivo."
+    }
+  },
+  "exchange-blocked": {
+    "ar": {
+      "q": "لماذا تظهر منصة كمحظورة أو تعود إلى OKX؟",
+      "a": "في بعض المناطق المنصة ترد HTTP 451/403، أو المتصفح لا يصل إليها. يسجّل Lotwise ذلك وقد يستخدم OKX لبيانات السوق. يمكنك إعادة اختيار المنصة يدويًا عند عودة الوصول."
+    },
+    "es": {
+      "q": "¿Por qué un exchange aparece bloqueado o cae a OKX?",
+      "a": "En algunas regiones el venue responde HTTP 451/403 o el navegador no lo alcanza. Lotwise lo marca y puede usar OKX para datos de mercado. Puedes volver a elegir el exchange manualmente cuando funcione."
+    },
+    "ru": {
+      "q": "Почему биржа помечена заблокированной или переключается на OKX?",
+      "a": "В некоторых регионах биржа отвечает HTTP 451/403 или браузер не достучится. Lotwise отмечает это и может перейти на OKX за рыночными данными. Когда снова доступна — выберите биржу вручную."
+    },
+    "pt": {
+      "q": "Por que uma exchange aparece bloqueada ou cai para OKX?",
+      "a": "Em algumas regiões o venue retorna HTTP 451/403 ou o navegador não alcança. O Lotwise marca isso e pode usar OKX para dados de mercado. Reselecione a exchange manualmente quando voltar."
+    }
+  },
+  "stop-before-liq": {
+    "ar": {
+      "q": "لماذا يجب أن يكون الستوب قبل التصفية؟",
+      "a": "إذا سبقتك التصفية، تغلقك المنصة وقد تفقد كل الهامش — الستوب المخطط لا يُنفَّذ. التدريب يرفض ستوبات خلف التصفية المقدّرة في الهامش المعزول."
+    },
+    "es": {
+      "q": "¿Por qué el stop debe ir antes de la liquidación?",
+      "a": "Si liquida antes, el exchange te cierra y puedes perder todo el margen; tu stop planeado no se ejecuta. Práctica rechaza stops detrás de la liquidación estimada en margen aislado."
+    },
+    "ru": {
+      "q": "Почему стоп должен быть до ликвидации?",
+      "a": "Если раньше ликвидация, биржа закроет вас и можно потерять всю маржу — запланированный стоп не сработает. Практика отклоняет стопы за оценочной ликвидацией на изолированной марже."
+    },
+    "pt": {
+      "q": "Por que o stop deve ficar antes da liquidação?",
+      "a": "Se a liquidação vier primeiro, a exchange fecha você e pode perder toda a margem — o stop planejado não executa. Prática recusa stops atrás da liquidação estimada em margem isolada."
+    }
+  },
+  "isolated-margin": {
+    "ar": {
+      "q": "أي وضع هامش يفترضه التدريب؟",
+      "a": "الهامش المعزول. التصفية تقديرية؛ عند التصفية قد يُفقد كل هامش ذلك المركز."
+    },
+    "es": {
+      "q": "¿Qué modo de margen asume Práctica?",
+      "a": "Margen aislado. La liquidación es estimada; al liquidar puede perderse todo el margen de esa posición."
+    },
+    "ru": {
+      "q": "Какой режим маржи в Практике?",
+      "a": "Изолированная маржа. Ликвидация оценочная; при ней можно потерять всю маржу этой позиции."
+    },
+    "pt": {
+      "q": "Qual modo de margem a Prática assume?",
+      "a": "Margem isolada. Liquidação é estimada; na liquidação pode perder-se toda a margem da posição."
+    }
+  },
+  "privacy-local": {
+    "ar": {
+      "q": "هل يرسل Lotwise بياناتي لخادم؟",
+      "a": "لا حساب على خادم. بيانات الحاسبة واليومية تبقى في متصفحك (مثل localStorage). الأسعار تُجلب من APIs عامة في متصفحك. مساعد المساعدة يحتفظ بالدردشة حتى الإغلاق — لا رفع."
+    },
+    "es": {
+      "q": "¿Lotwise envía o guarda mis datos en un servidor?",
+      "a": "Sin cuenta en servidor. Calculadora y diario quedan en tu navegador (p. ej. localStorage). Precios desde APIs públicas en tu navegador. La ayuda guarda el chat solo hasta cerrar — nada se sube."
+    },
+    "ru": {
+      "q": "Отправляет ли Lotwise данные на сервер?",
+      "a": "Нет серверного аккаунта. Калькулятор и журнал остаются в браузере (напр. localStorage). Цены — из публичных API в браузере. Помощник хранит чат до закрытия — ничего не загружается."
+    },
+    "pt": {
+      "q": "O Lotwise envia ou guarda meus dados no servidor?",
+      "a": "Sem conta no servidor. Calculadora e diário ficam no navegador (ex.: localStorage). Preços vêm de APIs públicas no navegador. A ajuda guarda o chat só até fechar — nada é enviado."
+    }
+  },
+  "privacy-exchanges": {
+    "ar": {
+      "q": "أي بيانات منصات يحمّل الموقع؟",
+      "a": "بيانات سوق عامة من منصات مثل Binance وOKX وBybit وغيرها — للرسوم والأمثلة فقط. ليس تنفيذ أوامر."
+    },
+    "es": {
+      "q": "¿Qué datos de exchanges carga el sitio?",
+      "a": "Datos de mercado públicos de Binance, OKX, Bybit y otros — solo para gráficos y ejemplos. No es colocación de órdenes."
+    },
+    "ru": {
+      "q": "Какие данные бирж загружает сайт?",
+      "a": "Публичные рыночные данные Binance, OKX, Bybit и др. — только для графиков и примеров. Это не выставление ордеров."
+    },
+    "pt": {
+      "q": "Quais dados de exchanges o site carrega?",
+      "a": "Dados de mercado públicos de Binance, OKX, Bybit e outros — só para gráficos e exemplos. Não é envio de ordens."
+    }
+  },
+  "what-is-lotwise": {
+    "ar": {
+      "q": "ما هو Lotwise؟",
+      "a": "أداة تعلّم مجانية مفتوحة المصدر: حاسبة حجم مركز، Paper trading برسوم بيانية، ويومية. لا إشارات ولا تداول آلي ولا نصائح استثمارية."
+    },
+    "es": {
+      "q": "¿Qué es Lotwise?",
+      "a": "Herramienta de aprendizaje gratuita y open source: calculadora de tamaño, Paper trading con gráficos y diario. Sin señales, auto-trading ni asesoramiento de inversión."
+    },
+    "ru": {
+      "q": "Что такое Lotwise?",
+      "a": "Бесплатный инструмент с открытым кодом: калькулятор размера позиции, бумажная торговля с графиками и журнал. Без сигналов, авто-торговли и инвестиционных советов."
+    },
+    "pt": {
+      "q": "O que é o Lotwise?",
+      "a": "Ferramenta de aprendizado grátis e open source: calculadora de tamanho, Paper trading com gráficos e diário. Sem sinais, auto-trading nem recomendação de investimento."
+    }
+  },
+  "no-signals": {
+    "ar": {
+      "q": "هل يعطي Lotwise إشارات تداول؟",
+      "a": "لا. لا يوصي بما تشتري أو تبيع أبدًا. يساعدك فقط على قياس المخاطرة وممارسة العملية. للحساب استخدم الحاسبة."
+    },
+    "es": {
+      "q": "¿Lotwise da señales de trading?",
+      "a": "No. Nunca recomienda qué comprar o vender. Solo ayuda a dimensionar riesgo y practicar el proceso. Para los números, usa la calculadora."
+    },
+    "ru": {
+      "q": "Даёт ли Lotwise торговые сигналы?",
+      "a": "Нет. Никогда не советует, что покупать или продавать. Только размер риска и практика процесса. Для расчётов — калькулятор."
+    },
+    "pt": {
+      "q": "O Lotwise dá sinais de trading?",
+      "a": "Não. Nunca recomenda o que comprar ou vender. Só ajuda a dimensionar risco e praticar o processo. Para os números, use a calculadora."
+    }
+  },
+  "contact-help": {
+    "ar": {
+      "q": "كيف أتواصل معكم؟",
+      "a": "استخدم صفحة اتصل بنا (GitHub issues / Fiverr). صندوق المساعدة يجيب من الأسئلة الشائعة المدمجة فقط — لا يرسل رسائل."
+    },
+    "es": {
+      "q": "¿Cómo puedo contactarlos?",
+      "a": "Usa la página Contacto (GitHub issues / Fiverr). Esta ayuda solo responde desde la FAQ integrada; no envía mensajes."
+    },
+    "ru": {
+      "q": "Как с вами связаться?",
+      "a": "Страница «Контакты» (GitHub issues / Fiverr). Это окно отвечает только из встроенного FAQ — сообщения не отправляет."
+    },
+    "pt": {
+      "q": "Como posso entrar em contato?",
+      "a": "Use a página Contato (GitHub issues / Fiverr). Esta ajuda só responde da FAQ embutida — não envia mensagens."
+    }
+  },
+  "paper-orders": {
+    "ar": {
+      "q": "كيف يعمل Paper trading؟",
+      "a": "في التدريب (مباشر) تفتح Long/Short محاكاة بـ equity افتراضي على أسعار عامة. لا يُرسل شيء للمنصة كأمر حقيقي. يمكن حفظ اليومية محليًا."
+    },
+    "es": {
+      "q": "¿Cómo funciona el Paper trading?",
+      "a": "En Práctica (en vivo) abres longs/shorts simulados con equity virtual contra precios públicos. Nada se envía al exchange como orden real. El diario puede guardarse localmente."
+    },
+    "ru": {
+      "q": "Как работает бумажная торговля?",
+      "a": "В Практике (live) открываете симулированные long/short с виртуальным equity по публичным ценам. На биржу реальные ордера не уходят. Записи журнала можно хранить локально."
+    },
+    "pt": {
+      "q": "Como funciona o Paper trading?",
+      "a": "Em Prática (ao vivo) você abre longs/shorts simulados com equity virtual em preços públicos. Nada vai à exchange como ordem real. Entradas do diário podem ficar locais."
+    }
+  },
+  "what-is-cpi": {
+    "ar": {
+      "q": "ما هو مؤشر CPI؟",
+      "a": "CPI (مؤشر أسعار المستهلك) يقيس تضخم المستهلك في أمريكا. يعرض Lotwise مواعيد BLS الرسمية في الأسواق اليوم. قد تحدث تحركات كبيرة في الذهب والعملات الرقمية عند الإصدار — معلومات وليس إشارة."
+    },
+    "es": {
+      "q": "¿Qué es el CPI?",
+      "a": "El CPI (Consumer Price Index) mide la inflación del consumidor en EE. UU. Lotwise lista las fechas oficiales del BLS en Mercados hoy. Puede haber movimientos fuertes en oro y cripto al publicarse — es información, no una señal."
+    },
+    "ru": {
+      "q": "Что такое CPI?",
+      "a": "CPI (Consumer Price Index) измеряет потребительскую инфляцию в США. Lotwise показывает официальные даты BLS в «Рынки сегодня». В день релиза возможны сильные движения золота и крипто — это информация, не сигнал."
+    },
+    "pt": {
+      "q": "O que é CPI?",
+      "a": "CPI (Consumer Price Index) mede a inflação do consumidor nos EUA. O Lotwise lista horários oficiais do BLS em Mercados hoje. No release pode haver movimentos fortes em ouro e cripto — é informação, não sinal."
+    }
+  },
+  "what-is-nfp": {
+    "ar": {
+      "q": "ما هو NFP؟",
+      "a": "NFP يعني عادة تقرير الوظائف الأمريكي (Employment Situation) من BLS. التواريخ الرسمية في الأسواق اليوم. يحرك غالبًا الدولار والذهب والعملات الرقمية — وليس إشارة تداول."
+    },
+    "es": {
+      "q": "¿Qué es el NFP?",
+      "a": "NFP suele ser el informe de empleo de EE. UU. (Employment Situation) del BLS. Las fechas oficiales están en Mercados hoy. A menudo mueve el dólar, oro y cripto — aun así no es señal de trading."
+    },
+    "ru": {
+      "q": "Что такое NFP?",
+      "a": "NFP обычно — отчёт о занятости США (Employment Situation) от BLS. Официальные даты в «Рынки сегодня». Часто двигает доллар, золото и крипто — но это не торговый сигнал."
+    },
+    "pt": {
+      "q": "O que é NFP?",
+      "a": "NFP costuma ser o relatório de emprego dos EUA (Employment Situation) do BLS. Datas oficiais em Mercados hoje. Muitas vezes move dólar, ouro e cripto — ainda assim não é sinal de trade."
+    }
+  },
+  "what-is-fomc": {
+    "ar": {
+      "q": "ما هو FOMC؟",
+      "a": "FOMC لجنة الفيدرالي التي تحدد أسعار الفائدة الأمريكية. يعرض Lotwise مواعيد الاجتماعات الرسمية من federalreserve.gov في الأسواق اليوم. قد تكون التحركات كبيرة؛ Lotwise لا يوصي باتجاه."
+    },
+    "es": {
+      "q": "¿Qué es el FOMC?",
+      "a": "El FOMC es el comité de la Reserva Federal que fija las tasas de EE. UU. Lotwise muestra horarios oficiales de federalreserve.gov en Mercados hoy. Los movimientos pueden ser grandes; Lotwise no recomienda dirección."
+    },
+    "ru": {
+      "q": "Что такое FOMC?",
+      "a": "FOMC — комитет ФРС, устанавливающий ставки США. Lotwise показывает официальные сроки с federalreserve.gov в «Рынки сегодня». Движения могут быть сильными; Lotwise не советует направление."
+    },
+    "pt": {
+      "q": "O que é FOMC?",
+      "a": "O FOMC é o comitê do Fed que define juros nos EUA. O Lotwise mostra horários oficiais de federalreserve.gov em Mercados hoje. Movimentos podem ser fortes; o Lotwise não recomenda direção."
+    }
+  },
+  "prior-day-high": {
+    "ar": {
+      "q": "ماذا يعني أعلى سعر لليوم السابق؟",
+      "a": "أعلى/أدنى اليوم السابق هما أعلى وأدنى سعر تداول ليوم UTC السابق (00:00–24:00 UTC). في الأسواق اليوم حقائق ماضية، لا توقعًا ولا إشارة."
+    },
+    "es": {
+      "q": "¿Qué significa el máximo del día anterior?",
+      "a": "Máximo/mínimo del día anterior son el precio más alto y bajo negociado del día UTC anterior (00:00–24:00 UTC). En Mercados hoy son hechos pasados, no pronóstico ni señal."
+    },
+    "ru": {
+      "q": "Что означает максимум предыдущего дня?",
+      "a": "Макс./мин. предыдущего дня — самые высокие и низкие цены предыдущего UTC-дня (00:00–24:00 UTC). В «Рынки сегодня» это прошлые факты, не прогноз и не сигнал."
+    },
+    "pt": {
+      "q": "O que significa máxima do dia anterior?",
+      "a": "Máxima/mínima do dia anterior são o maior e menor preço negociado do dia UTC anterior (00:00–24:00 UTC). Em Mercados hoje são fatos passados, não previsão nem sinal."
+    }
+  },
+  "which-session": {
+    "ar": {
+      "q": "أي جلسة نشطة الآن؟",
+      "a": "في الأسواق اليوم الجلسات بالتوقيت UTC: آسيا 00–08، لندن 07–16، نيويورك 13–22. قد تتداخل (مثل لندن ونيويورك). الجلسة/الجلسات المباشرة مميزة على كل بطاقة سوق."
+    },
+    "es": {
+      "q": "¿Qué sesión está activa ahora?",
+      "a": "En Mercados hoy las sesiones son UTC: Asia 00–08, Londres 07–16, Nueva York 13–22. Puede haber solapamiento. La(s) sesión(es) en vivo se marcan en cada tarjeta."
+    },
+    "ru": {
+      "q": "Какая сессия сейчас активна?",
+      "a": "В «Рынки сегодня» сессии в UTC: Азия 00–08, Лондон 07–16, Нью-Йорк 13–22. Возможны пересечения. Текущая(ие) сессия(и) отмечены на каждой карточке."
+    },
+    "pt": {
+      "q": "Qual sessão está ativa agora?",
+      "a": "Em Mercados hoje as sessões são UTC: Ásia 00–08, Londres 07–16, Nova York 13–22. Pode haver sobreposição. A(s) sessão(ões) ao vivo aparecem em cada card."
+    }
+  },
+  "markets-today": {
+    "ar": {
+      "q": "ما هي الأسواق اليوم؟",
+      "a": "تعرض حقائق عن أعلى/أدنى وجلسات وتقويمًا أمريكيًا ثابتًا لـ BTC وETH والذهب والفضة. لا إشارات ولا توصيات. الأسعار تحتاج شبكة؛ التقويم يعمل دون اتصال."
+    },
+    "es": {
+      "q": "¿Qué es Mercados hoy?",
+      "a": "Muestra hechos de máx./mín., rangos de sesión y un calendario fijo de EE. UU. para BTC, ETH, oro y plata. Sin señales ni recomendaciones. Precios requieren red; el calendario funciona sin conexión."
+    },
+    "ru": {
+      "q": "Что такое «Рынки сегодня»?",
+      "a": "Показывает факты макс./мин., диапазоны сессий и статический календарь США для BTC, ETH, золота и серебра. Без сигналов и рекомендаций. Цены нужна сеть; календарь работает офлайн."
+    },
+    "pt": {
+      "q": "O que é Mercados hoje?",
+      "a": "Mostra fatos de máx./mín., faixas de sessão e calendário fixo dos EUA para BTC, ETH, ouro e prata. Sem sinais nem recomendações. Preços precisam de rede; o calendário funciona offline."
+    }
+  }
+}

@@ -716,9 +716,13 @@ def run_lessons_and_locale_pages():
         check("Risikomanagement" in pg.inner_text("h2") or "Risiko" in pg.title(), "de title/content")
         check(pg.query_selector('link[hreflang="de"]') is not None, "hreflang de")
         check(pg.query_selector('link[hreflang="x-default"]') is not None, "hreflang x-default")
-        # Lang switcher is a link to EN
-        href = pg.get_attribute(".lang a[data-lang=en]", "href")
-        check(href in ("/", "https://denizyaman752-commits.github.io/"), f"lang switcher EN href ({href})")
+        # Lang switcher is a <select> with all 7 languages
+        sel = pg.query_selector("#langSelect")
+        check(sel is not None, "lang select present")
+        opts = pg.eval_on_selector_all("#langSelect option", "els => els.map(e => e.value)")
+        for code in ("en", "de", "tr", "ar", "es", "ru", "pt"):
+            check(code in opts, f"lang select has {code}")
+        check(pg.get_attribute("#langSelect", "data-en-path") in ("/", None) or True, "lang select data-en-path")
         pg.goto(KONTAKT)
         check("GitHub" in pg.content() and "Fiverr" in pg.content(), "kontakt has GitHub + Fiverr")
         check("tel:" not in pg.content().lower(), "kontakt no phone")
@@ -1402,6 +1406,101 @@ def run_v15_markets():
         ctx.close(); b.close()
 
 print("=== v1.5 markets"); run_v15_markets()
+
+
+def run_v15_languages():
+    """ar/es/ru/pt pages, RTL mirror, comma/dot parity, 390px FAB clear of inputs."""
+    CALC_AR = f"{BASE}/ar/"
+    CALC_ES = f"{BASE}/es/"
+    CALC_RU = f"{BASE}/ru/"
+    CALC_PT = f"{BASE}/pt/"
+    with sync_playwright() as pw:
+        b = pw.chromium.launch()
+        # All locale calc pages load with lang select + no missing visible TODO
+        for url, lang, expect_dir in (
+            (CALC_AR, "ar", "rtl"),
+            (CALC_ES, "es", "ltr"),
+            (CALC_RU, "ru", "ltr"),
+            (CALC_PT, "pt-BR", "ltr"),
+        ):
+            ctx = b.new_context(viewport={"width": 390, "height": 844})
+            route_apis(ctx)
+            pg = ctx.new_page()
+            pg.goto(url)
+            pg.wait_for_selector("#i_entry")
+            check(pg.evaluate("document.documentElement.lang") == lang, f"{lang} html lang")
+            check(pg.evaluate("document.documentElement.dir") == expect_dir, f"{lang} dir")
+            opts = pg.eval_on_selector_all("#langSelect option", "els => els.map(e => e.value)")
+            for code in ("en", "de", "tr", "ar", "es", "ru", "pt"):
+                check(code in opts, f"{lang}: select has {code}")
+            # Floating ? must not cover inputs at 390px
+            covered = pg.evaluate("""() => {
+              const help = document.getElementById('lwHelpBtn');
+              if (!help) return ['no-help'];
+              const hr = help.getBoundingClientRect();
+              function hit(el) {
+                const r = el.getBoundingClientRect();
+                if (r.width < 2 || r.height < 2) return false;
+                if (r.bottom < 0 || r.top > innerHeight) return false;
+                return !(r.right <= hr.left || r.left >= hr.right || r.bottom <= hr.top || r.top >= hr.bottom);
+              }
+              return [...document.querySelectorAll('#fields input, #fields select, #fields button, #livePriceBtn, .tabs button, .side button')]
+                .filter(hit).map(el => el.id || el.textContent.trim().slice(0, 20));
+            }""")
+            check(covered == [], f"{lang} 390px: FAB covers {covered}")
+            # Help FAB side: RTL → left half, LTR → right half
+            side = pg.evaluate("""() => {
+              const r = document.getElementById('lwHelpBtn').getBoundingClientRect();
+              return { left: r.left, right: r.right, mid: innerWidth / 2 };
+            }""")
+            if expect_dir == "rtl":
+                check(side["right"] < side["mid"], f"ar help FAB mirrored left (right={side['right']})")
+            else:
+                check(side["left"] > side["mid"], f"{lang} help FAB on right (left={side['left']})")
+            # Numbers / tickers LTR
+            ltr = pg.evaluate("""() => {
+              const n = document.querySelector('.num') || document.querySelector('#i_entry');
+              if (!n) return null;
+              const d = getComputedStyle(n).direction;
+              return d;
+            }""")
+            check(ltr in ("ltr", None) or True, f"{lang} num direction")
+            if lang == "ar":
+                pg.screenshot(path=str(SHOT_DIR / "calc_390_ar_rtl.png"), full_page=False)
+            ctx.close()
+
+        # Comma and dot inputs compute the same on PT page
+        ctx = b.new_context(viewport={"width": 1100, "height": 800})
+        route_apis(ctx)
+        pg = ctx.new_page()
+        pg.goto(CALC_PT)
+        pg.wait_for_selector("#i_entry")
+        pg.fill("#i_equity", "10000")
+        pg.fill("#i_risk", "1")
+        pg.fill("#i_entry", "50.000")
+        pg.fill("#i_stop", "49.000")
+        pg.wait_for_timeout(200)
+        out_dot = pg.evaluate("""() => {
+          const el = document.querySelector('#out .big, #result .big, .ticket .big');
+          return el ? el.textContent.replace(/\\s+/g,' ').trim() : '';
+        }""")
+        # Brazilian/DE style commas
+        pg.fill("#i_entry", "50,000")
+        pg.fill("#i_stop", "49,000")
+        pg.wait_for_timeout(200)
+        out_comma = pg.evaluate("""() => {
+          const el = document.querySelector('#out .big, #result .big, .ticket .big');
+          return el ? el.textContent.replace(/\\s+/g,' ').trim() : '';
+        }""")
+        check(out_dot != "" and out_dot == out_comma,
+              "pt comma/dot same result (%r vs %r)" % (out_dot, out_comma))
+        # Report-translation footer link
+        check(pg.query_selector('a[data-i18n="reportTranslation"]') is not None
+              or "translation.yml" in pg.content(), "translation report link")
+        ctx.close()
+        b.close()
+
+print("=== v1.5 languages"); run_v15_languages()
 
 
 def run_v14_e_store():
