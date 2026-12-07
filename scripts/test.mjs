@@ -16,7 +16,14 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, "..");
 const SRC = path.join(ROOT, "src");
 
-const BUILT = ["index.html", "engine.js", "paper.js", path.join("trade", "index.html")];
+const BUILT = [
+  "index.html",
+  "engine.js",
+  "paper.js",
+  "journal.js",
+  path.join("trade", "index.html"),
+  path.join("journal", "index.html"),
+];
 
 function fail(msg) {
   console.error("FAIL:", msg);
@@ -96,7 +103,7 @@ function checkNoModernSyntax() {
 }
 
 function checkCacheBust() {
-  const htmlFiles = ["index.html", path.join("trade", "index.html")];
+  const htmlFiles = ["index.html", path.join("trade", "index.html"), path.join("journal", "index.html")];
   for (const rel of htmlFiles) {
     const text = fs.readFileSync(path.join(ROOT, rel), "utf8");
     const re = /<script\b[^>]*\bsrc\s*=\s*(["'])([^"']+)\1/gi;
@@ -129,6 +136,13 @@ process.stdout.write(unit.stdout);
 if (unit.stderr) process.stderr.write(unit.stderr);
 if (!/\b0 failed\b/.test(unit.stdout)) fail('paper_engine_test.js did not report "0 failed"');
 console.log('OK: paper_engine_test.js reported "0 failed"');
+
+console.log("→ journal_test.js");
+const journal = run(process.execPath, [path.join("tests", "journal_test.js")]);
+process.stdout.write(journal.stdout);
+if (journal.stderr) process.stderr.write(journal.stderr);
+if (!/\b0 failed\b/.test(journal.stdout)) fail('journal_test.js did not report "0 failed"');
+console.log('OK: journal_test.js reported "0 failed"');
 
 // --- 3. no ?? / ?. ---
 checkNoModernSyntax();

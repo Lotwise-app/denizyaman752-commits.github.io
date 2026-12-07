@@ -35,6 +35,9 @@ header{border-bottom:1px solid var(--line);background:linear-gradient(180deg,#0E
 .top{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:22px 0 0;flex-wrap:wrap}
 .brand{display:flex;align-items:center;gap:12px;font-weight:700;font-size:18px}
 .logo{width:34px;height:34px;border-radius:9px;background:var(--accent);display:grid;place-items:center}
+.nav{display:flex;gap:4px;flex-wrap:wrap;align-items:center}
+.nav a{color:var(--muted);text-decoration:none;padding:6px 10px;border-radius:8px;font-weight:600;font-size:14px}
+.nav a[aria-current=page]{color:var(--ink);background:var(--panel2)}
 .lang{display:flex;gap:4px;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:4px}
 .lang button{border:0;background:none;padding:6px 12px;border-radius:7px;cursor:pointer;color:var(--muted);font-weight:600;font-size:14px;min-height:36px}
 .lang button[aria-pressed=true]{background:var(--panel2);color:var(--ink)}
@@ -49,6 +52,11 @@ header{border-bottom:1px solid var(--line);background:linear-gradient(180deg,#0E
   <div class="wrap">
     <div class="top">
       <div class="brand"><span class="logo"><svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M3 14l4-5 3 3 6-8" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Lotwise</div>
+      <nav class="nav">
+        <a href="./" aria-current="page" data-i18n="navCalc">Calculator</a>
+        <a href="trade/" data-i18n="navTrade">Practice</a>
+        <a href="journal/" data-i18n="navJournal">Journal</a>
+      </nav>
       <div class="lang" role="group" aria-label="Language">
         <button data-lang="en" aria-pressed="true">EN</button>
         <button data-lang="de" aria-pressed="false">DE</button>
@@ -544,6 +552,9 @@ var __spreadProps = (a, b) => __defProps(a, __getOwnPropDescs(b));
       chipFees: "Fees + slippage",
       chipExact: "Exact decimals",
       chipPrivate: "No login \xB7 inputs stay in your browser",
+      navCalc: "Calculator",
+      navTrade: "Practice",
+      navJournal: "Journal",
       tabPs: "Position size + R:R",
       tabPnl: "Trade PnL",
       tabBe: "Break-even",
@@ -696,6 +707,9 @@ var __spreadProps = (a, b) => __defProps(a, __getOwnPropDescs(b));
       chipFees: "Geb\xFChren + Slippage",
       chipExact: "Exakte Dezimalzahlen",
       chipPrivate: "Kein Login \xB7 Eingaben bleiben im Browser",
+      navCalc: "Rechner",
+      navTrade: "\xDCben",
+      navJournal: "Journal",
       tabPs: "Positionsgr\xF6\xDFe + R:R",
       tabPnl: "Gewinn/Verlust",
       tabBe: "Break-even",
@@ -848,6 +862,9 @@ var __spreadProps = (a, b) => __defProps(a, __getOwnPropDescs(b));
       chipFees: "Komisyon + kayma",
       chipExact: "Kesin ondal\u0131k",
       chipPrivate: "Giri\u015F yok \xB7 girdiler taray\u0131c\u0131da kal\u0131r",
+      navCalc: "Hesaplay\u0131c\u0131",
+      navTrade: "Pratik",
+      navJournal: "G\xFCnl\xFCk",
       tabPs: "Pozisyon + R:R",
       tabPnl: "K\xE2r/Zarar",
       tabBe: "Ba\u015Faba\u015F",
