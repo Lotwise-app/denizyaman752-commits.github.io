@@ -43,6 +43,7 @@ input:focus,select:focus{border-color:var(--accent);outline:none}
 .btn:disabled{opacity:.45;cursor:not-allowed}
 .status{font-size:13px;color:var(--muted);margin-left:auto;align-self:center}
 .status.err{color:#FCA5A5}
+.metal-note{margin:0;padding:8px 12px;font-size:12px;color:var(--muted);border-top:1px solid var(--line);background:rgba(245,158,11,.06)}
 .layout{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:12px;align-items:start}
 @media(max-width:900px){.layout{grid-template-columns:minmax(0,1fr)}}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px}
@@ -139,6 +140,7 @@ footer a{color:var(--ink)}
           <select id="rspeed"><option value="1000">1×</option><option value="500" selected>2×</option><option value="200">5×</option><option value="100">10×</option></select></label>
         <span class="info" id="rinfo"></span>
       </div>
+      <p class="metal-note" id="metalNote" hidden></p>
     </section>
 
     <aside class="stack">
@@ -262,7 +264,10 @@ const T = {
       QTY_ZERO: "With this risk the size rounds down to 0.", STOP_LONG: "For LONG the stop-loss must be below the price.",
       STOP_SHORT: "For SHORT the stop-loss must be above the price.", INVALID: "Please enter valid numbers." },
     disclaimer: "Simulation for learning. No signals, no investment advice. Real fills, fees and liquidation rules differ by exchange. Data: Binance and OKX public market data.",
-    bug: "Report a bug"
+    bug: "Report a bug",
+    catCrypto: "Crypto", catMetals: "Precious metals",
+    metalGold: "Gold (XAU/USDT)", metalSilver: "Silver (XAG/USDT)",
+    metalNote: "Perpetual contract on OKX (price in USDT) – not identical to the spot gold price XAU/USD."
   },
   de: {
     navCalc: "Rechner", navTrade: "Üben", title: "Trading üben mit virtuellem Geld",
@@ -313,7 +318,10 @@ const T = {
       QTY_ZERO: "Mit diesem Risiko wird die Größe auf 0 abgerundet.", STOP_LONG: "Bei LONG muss der Stop-Loss unter dem Preis liegen.",
       STOP_SHORT: "Bei SHORT muss der Stop-Loss über dem Preis liegen.", INVALID: "Bitte gültige Zahlen eingeben." },
     disclaimer: "Simulation zum Lernen. Keine Signale, keine Anlageberatung. Echte Ausführungen, Gebühren und Liquidationsregeln sind je nach Börse anders. Daten: öffentliche Marktdaten von Binance und OKX.",
-    bug: "Fehler melden"
+    bug: "Fehler melden",
+    catCrypto: "Krypto", catMetals: "Edelmetalle",
+    metalGold: "Gold (XAU/USDT)", metalSilver: "Silber (XAG/USDT)",
+    metalNote: "Perpetual-Kontrakt auf OKX (Preis in USDT) – nicht identisch mit dem Spot-Goldpreis XAU/USD."
   },
   tr: {
     navCalc: "Hesaplayıcı", navTrade: "Pratik", title: "Sanal parayla trading pratiği",
@@ -364,7 +372,10 @@ const T = {
       QTY_ZERO: "Bu riskle büyüklük 0'a yuvarlanıyor.", STOP_LONG: "LONG'da zarar durdur fiyatın altında olmalı.",
       STOP_SHORT: "SHORT'ta zarar durdur fiyatın üstünde olmalı.", INVALID: "Lütfen geçerli sayılar girin." },
     disclaimer: "Öğrenmek için simülasyon. Sinyal yok, yatırım tavsiyesi değildir. Gerçek gerçekleşmeler, komisyonlar ve tasfiye kuralları borsaya göre değişir. Veri: Binance ve OKX herkese açık piyasa verileri.",
-    bug: "Hata bildir"
+    bug: "Hata bildir",
+    catCrypto: "Kripto", catMetals: "Değerli metaller",
+    metalGold: "Altın (XAU/USDT)", metalSilver: "Gümüş (XAG/USDT)",
+    metalNote: "OKX perpetual sözleşmesi (fiyat USDT) – spot altın fiyatı XAU/USD ile aynı değildir."
   }
 };
 let lang = "en";
@@ -385,9 +396,19 @@ function fmt(x, places) {
   i = i.replace(/\B(?=(\d{3})+(?!\d))/g, th);
   return (neg ? "−" : "") + i + (parts[1] ? dp + parts[1] : "");
 }
-function decimals(step) { if (!step) return 2; const s = D(step).toPlain(); const k = s.indexOf("."); return k < 0 ? 0 : s.length - k - 1; }
-const pd = () => Math.min(8, Math.max(2, decimals(spec && spec.tick)));          // price decimals
-const qd = () => Math.min(8, decimals(spec && spec.step) || 3);                   // quantity decimals
+function decimals(step) {
+  if (step === null || step === undefined || step === "") return null;
+  const s = D(String(step)).toPlain();
+  const k = s.indexOf(".");
+  return k < 0 ? 0 : s.replace(/0+$/, "").length - k - 1;
+}
+const pd = () => { const d = decimals(spec && spec.tick); return Math.min(8, d === null ? 2 : Math.max(0, d)); }; // from tick
+const qd = () => { const d = decimals(spec && spec.step); return Math.min(8, d === null ? 3 : Math.max(0, d)); }; // from step
+function applySpecInputs() {
+  const q = $("#oqty"), p = $("#oprice"), sl = $("#osl"), tp = $("#otp");
+  if (q) { q.step = (spec && spec.step) || "any"; q.setAttribute("inputmode", "decimal"); }
+  [p, sl, tp].forEach(el => { if (el) el.step = (spec && spec.tick) || "any"; });
+}
 function fmtTime(ms, withDate) {
   const d = new Date(ms), p = n => (n < 10 ? "0" : "") + n;
   const hm = p(d.getHours()) + ":" + p(d.getMinutes());
@@ -524,6 +545,7 @@ function setStatus(text, isErr) { const el = $("#status"); el.textContent = text
 async function loadSpec() {
   spec = null;
   try { spec = ex().parseSpec(await getJSON(ex().specUrl(base())), base()); } catch (e) { spec = null; }
+  applySpecInputs();
 }
 /* recent candles for live */
 async function fetchRecent() {
@@ -851,6 +873,53 @@ function renderJournal() {
   $("#jt").querySelectorAll("[data-note]").forEach(inp => inp.addEventListener("change", () => {
     const tr = a.trades.filter(x => String(x.id) === inp.dataset.note)[0]; if (tr) { tr.note = inp.value.slice(0, 500); save(); } }));
 }
+function marketLabel(m) {
+  if (m.id === "XAU") return t("metalGold");
+  if (m.id === "XAG") return t("metalSilver");
+  return m.id + "/USDT";
+}
+function fillSymbols(prefer) {
+  const exId = $("#ex").value;
+  const keep = prefer || $("#sym").value;
+  const markets = Paper.marketsForExchange(exId);
+  const byCat = { crypto: [], metals: [] };
+  markets.forEach(m => { (byCat[m.category] || (byCat[m.category] = [])).push(m); });
+  const sel = $("#sym");
+  sel.innerHTML = "";
+  [["crypto", "catCrypto"], ["metals", "catMetals"]].forEach(([cat, labelKey]) => {
+    const list = byCat[cat] || [];
+    if (!list.length) return;
+    const og = document.createElement("optgroup");
+    og.label = t(labelKey);
+    list.forEach(m => {
+      const o = document.createElement("option");
+      o.value = m.id; o.textContent = marketLabel(m);
+      og.appendChild(o);
+    });
+    sel.appendChild(og);
+  });
+  const values = markets.map(m => m.id);
+  if (keep && values.indexOf(keep) >= 0) sel.value = keep;
+  else if (values.length) sel.value = values[0];
+  updateMetalNote();
+}
+function updateMetalNote() {
+  const m = Paper.marketById(base());
+  const note = $("#metalNote");
+  const show = m && m.category === "metals";
+  note.hidden = !show;
+  note.textContent = show ? t("metalNote") : "";
+}
+function syncExchangeForSymbol() {
+  const m = Paper.marketById(base());
+  if (!m) return false;
+  if (m.exchanges.indexOf($("#ex").value) < 0) {
+    $("#ex").value = m.exchanges[0];
+    fillSymbols(m.id);
+    return true;
+  }
+  return false;
+}
 function renderTexts() {
   document.documentElement.lang = lang;
   document.querySelectorAll("[data-i18n]").forEach(el => { el.textContent = t(el.dataset.i18n); });
@@ -858,13 +927,17 @@ function renderTexts() {
   $("#qtyLabel").textContent = t("qty", { coin: base() });
   $("#rules").innerHTML = t("rules").map(r => `<li>${esc(r)}</li>`).join("");
   $("#rplay").textContent = playing ? t("pause") : t("play");
+  updateMetalNote();
 }
 function renderAll() { renderTexts(); renderSummary(); renderPosition(); renderAccount(); renderJournal(); if (mode === "replay") renderReplayInfo(); }
 
 /* =================================================================== wiring ===== */
-Paper.SYMBOLS.forEach(s => { const o = document.createElement("option"); o.value = s; o.textContent = s + "USDT"; $("#sym").appendChild(o); });
+fillSymbols();
 $("#rstart").value = toLocalInput(defaultStart());
-document.querySelectorAll(".lang button").forEach(b => b.addEventListener("click", () => { lang = b.dataset.lang; try { localStorage.setItem("tc_lang", lang); } catch (e) {} renderAll(); chart.draw(); }));
+document.querySelectorAll(".lang button").forEach(b => b.addEventListener("click", () => {
+  lang = b.dataset.lang; try { localStorage.setItem("tc_lang", lang); } catch (e) {}
+  fillSymbols($("#sym").value); renderAll(); chart.draw();
+}));
 document.querySelectorAll(".side button").forEach(b => b.addEventListener("click", () => {
   side = b.dataset.side; document.querySelectorAll(".side button").forEach(x => x.setAttribute("aria-pressed", String(x === b))); renderSummary(); }));
 document.querySelectorAll("[data-otype]").forEach(b => b.addEventListener("click", () => {
@@ -881,8 +954,18 @@ function setMode(m) {
   if (m === "live") startLive(); else { stopLive(); showReplay(); if (!replay) setStatus(t("pickStart")); renderAll(); }
 }
 document.querySelectorAll(".modes button").forEach(b => b.addEventListener("click", () => setMode(b.dataset.mode)));
-["#ex", "#sym", "#tf"].forEach(id => $(id).addEventListener("change", () => { renderTexts(); if (mode === "live") startLive(); }));
-$("#rload").addEventListener("click", loadReplay);
+$("#ex").addEventListener("change", () => {
+  fillSymbols();
+  renderTexts();
+  if (mode === "live") startLive();
+});
+$("#sym").addEventListener("change", () => {
+  syncExchangeForSymbol();
+  updateMetalNote();
+  renderTexts();
+  if (mode === "live") startLive();
+});
+$("#tf").addEventListener("change", () => { renderTexts(); if (mode === "live") startLive(); });$("#rload").addEventListener("click", loadReplay);
 $("#rstep").addEventListener("click", () => { stopPlay(); replayStep(); });
 $("#rback").addEventListener("click", replayBack);
 $("#rplay").addEventListener("click", togglePlay);

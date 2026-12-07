@@ -5,7 +5,37 @@ var Paper = (function() {
   var Dd = ENG.D, CalcError_ = ENG.CalcError;
   var ZERO = Dd("0"), ONE = Dd("1"), HUNDRED = Dd("100"), TENK = Dd("10000");
   var TF_MS = { "1m": 6e4, "5m": 3e5, "15m": 9e5, "1h": 36e5, "4h": 144e5, "1d": 864e5 };
-  var SYMBOLS = ["BTC", "ETH", "SOL", "XRP", "BNB", "DOGE", "ADA", "LINK"];
+  var MARKETS = [
+    { id: "BTC", category: "crypto", exchanges: ["binance", "okx"] },
+    { id: "ETH", category: "crypto", exchanges: ["binance", "okx"] },
+    { id: "SOL", category: "crypto", exchanges: ["binance", "okx"] },
+    { id: "XRP", category: "crypto", exchanges: ["binance", "okx"] },
+    { id: "BNB", category: "crypto", exchanges: ["binance", "okx"] },
+    { id: "DOGE", category: "crypto", exchanges: ["binance", "okx"] },
+    { id: "ADA", category: "crypto", exchanges: ["binance", "okx"] },
+    { id: "LINK", category: "crypto", exchanges: ["binance", "okx"] },
+    { id: "XAU", category: "metals", exchanges: ["okx"] },
+    { id: "XAG", category: "metals", exchanges: ["okx"] }
+  ];
+  var SYMBOLS = MARKETS.filter(function(m) {
+    return m.category === "crypto";
+  }).map(function(m) {
+    return m.id;
+  });
+  function marketsForExchange(exchange) {
+    return MARKETS.filter(function(m) {
+      return m.exchanges.indexOf(exchange) >= 0;
+    });
+  }
+  function symbolsForExchange(exchange) {
+    return marketsForExchange(exchange).map(function(m) {
+      return m.id;
+    });
+  }
+  function marketById(id) {
+    for (var i = 0; i < MARKETS.length; i++) if (MARKETS[i].id === id) return MARKETS[i];
+    return null;
+  }
   function num(x) {
     return String(x);
   }
@@ -474,8 +504,12 @@ var Paper = (function() {
   return {
     TF_MS,
     SYMBOLS,
+    MARKETS,
     EXCHANGES,
     DEFAULT_SETTINGS,
+    marketsForExchange,
+    symbolsForExchange,
+    marketById,
     newAccount,
     liqPrice,
     checkOrder,

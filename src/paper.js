@@ -27,7 +27,32 @@ var Paper = (function () {
 
   /* ------------------------------------------------------------------ market data ---- */
   var TF_MS = { "1m": 60000, "5m": 300000, "15m": 900000, "1h": 3600000, "4h": 14400000, "1d": 86400000 };
-  var SYMBOLS = ["BTC", "ETH", "SOL", "XRP", "BNB", "DOGE", "ADA", "LINK"];
+  /* Markets: category + which exchanges offer them. Crypto on Binance+OKX; precious metals OKX-only. */
+  var MARKETS = [
+    { id: "BTC", category: "crypto", exchanges: ["binance", "okx"] },
+    { id: "ETH", category: "crypto", exchanges: ["binance", "okx"] },
+    { id: "SOL", category: "crypto", exchanges: ["binance", "okx"] },
+    { id: "XRP", category: "crypto", exchanges: ["binance", "okx"] },
+    { id: "BNB", category: "crypto", exchanges: ["binance", "okx"] },
+    { id: "DOGE", category: "crypto", exchanges: ["binance", "okx"] },
+    { id: "ADA", category: "crypto", exchanges: ["binance", "okx"] },
+    { id: "LINK", category: "crypto", exchanges: ["binance", "okx"] },
+    { id: "XAU", category: "metals", exchanges: ["okx"] },
+    { id: "XAG", category: "metals", exchanges: ["okx"] }
+  ];
+  /* Crypto base list – same as before so calculator pairs / old localStorage stay valid. */
+  var SYMBOLS = MARKETS.filter(function (m) { return m.category === "crypto"; }).map(function (m) { return m.id; });
+
+  function marketsForExchange(exchange) {
+    return MARKETS.filter(function (m) { return m.exchanges.indexOf(exchange) >= 0; });
+  }
+  function symbolsForExchange(exchange) {
+    return marketsForExchange(exchange).map(function (m) { return m.id; });
+  }
+  function marketById(id) {
+    for (var i = 0; i < MARKETS.length; i++) if (MARKETS[i].id === id) return MARKETS[i];
+    return null;
+  }
 
   function num(x) { return String(x); }
 
@@ -383,7 +408,8 @@ var Paper = (function () {
     return x && x.version === 1 && typeof x.cash === "string" && Array.isArray(x.trades) && Array.isArray(x.orders);
   }
 
-  return { TF_MS: TF_MS, SYMBOLS: SYMBOLS, EXCHANGES: EXCHANGES, DEFAULT_SETTINGS: DEFAULT_SETTINGS,
+  return { TF_MS: TF_MS, SYMBOLS: SYMBOLS, MARKETS: MARKETS, EXCHANGES: EXCHANGES, DEFAULT_SETTINGS: DEFAULT_SETTINGS,
+    marketsForExchange: marketsForExchange, symbolsForExchange: symbolsForExchange, marketById: marketById,
     newAccount: newAccount, liqPrice: liqPrice, checkOrder: checkOrder, marketOrder: marketOrder, limitOrder: limitOrder,
     cancelOrder: cancelOrder, setStops: setStops, closePosition: closePosition, applyFunding: applyFunding,
     onCandle: onCandle, unrealized: unrealized, equity: equity, sizeByRisk: sizeByRisk, stats: stats,

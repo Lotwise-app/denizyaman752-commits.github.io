@@ -209,6 +209,49 @@ const acc = () => P.newAccount("10000");   // taker 0.05 %, maker 0.02 %, slippa
   is(O.klinesUrl("BTC", "1h", { history: true, before: 123 }).indexOf("bar=1H") > 0, true, "okx bar name");
 }
 
+// Markets: Binance has no XAU/XAG; OKX lists metals; SYMBOLS stays crypto-only
+{ const bin = P.symbolsForExchange("binance"), okx = P.symbolsForExchange("okx");
+  is(bin.indexOf("XAU") < 0 && bin.indexOf("XAG") < 0, true, "binance list has no XAU/XAG");
+  is(okx.indexOf("XAU") >= 0 && okx.indexOf("XAG") >= 0, true, "okx list includes XAU and XAG");
+  is(P.SYMBOLS.indexOf("BTC") >= 0 && P.SYMBOLS.indexOf("XAU") < 0, true, "Paper.SYMBOLS remains crypto-only (compat)");
+  is(P.marketById("XAU").exchanges.join(","), "okx", "XAU only on OKX");
+  is(P.marketsForExchange("binance").every(m => m.category === "crypto"), true, "binance markets are all crypto");
+}
+
+/* XAU Short example – hand-calculated (taker 0.05 %, slip 5 bp, qty step 0.001, mmr 0.5 %, risk budget 1 USDT):
+   Entry 3769.8, SL 3783.2, Short, 20×.
+   Adv. entry (sell): 3769.8 × 0.9995 = 3767.9151
+   Adv. stop  (buy):  3783.2 × 1.0005 = 3785.0916
+   priceLossPU = 3785.0916 − 3767.9151 = 17.1765
+   feePU = 3767.9151×0.0005 + 3785.0916×0.0005 = 3.77650335
+   riskPU = 17.1765 + 3.77650335 = 20.95300335
+   qRaw = 1 / 20.95300335 ≈ 0.047725855… → floor to 0.001 = 0.047
+   Liq at raw entry: 3769.8 × (1 + 1/20 − 0.005) = 3769.8 × 1.045 = 3939.441
+   If stop hits with same slip: gross = (3767.9151 − 3785.0916)×0.047 = −0.8072955
+   fees = 0.047 × 3.77650335 = 0.17749565745 → net = −0.98479115745
+*/
+{ const costs = { entryFee: "0.0005", exitFee: "0.0005", slippageBps: "5" };
+  const r = ENG.positionSize({
+    side: "SHORT", equity: "10000", riskPercent: "0.01", entry: "3769.8", stop: "3783.2",
+    qtyStep: "0.001", leverage: "20", costs: costs
+  });
+  eq(r.riskBudget, "1", "XAU: risk budget 1 USDT");
+  eq(r.quantity, "0.047", "XAU: qty floored to 0.001 step");
+  eq(r.notional, "177.1806", "XAU: notional = 0.047 × 3769.8");
+  eq(r.margin, "8.85903", "XAU: margin = notional / 20");
+  eq(r.netRisk, "0.98479115745", "XAU: net risk on 0.047 coins");
+  const liq = P.liqPrice("SHORT", "3769.8", "20", "0.5");
+  eq(liq, "3939.441", "XAU: liq = entry × (1 + 1/lev − mmr)");
+  const fill = D("3769.8").mul("0.9995"), exit = D("3783.2").mul("1.0005");
+  const pnl = ENG.tradePnl({
+    side: "SHORT", quantity: "0.047", entry: fill.toPlain(), exit: exit.toPlain(),
+    entryFee: "0.0005", exitFee: "0.0005", funding: "0", initialRisk: "1"
+  });
+  eq(pnl.gross, "-0.8072955", "XAU: gross PnL at slipped stop");
+  eq(pnl.fees, "0.17749565745", "XAU: round-trip taker fees");
+  eq(pnl.net, "-0.98479115745", "XAU: net PnL = gross − fees");
+}
+
 // Beginner mode helpers: risk in USDT ↔ % with exact Dec (same math as src/index.html)
 {
   function riskPercentFromAmount(equity, amount) {
