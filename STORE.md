@@ -1,6 +1,8 @@
 # Lotwise – Echte Apps für Google Play & App Store
 
-**Wichtig: Nichts in den Stores einreichen**, bis Konten, Texte, Screenshots und Signaturen geprüft sind. Dieses Repo enthält vorbereitete Projekte und ein signiertes **Test**-Android-Paket.
+**Nur Vorbereitung.** In diesem Schritt (und in diesem Repo) wird **nichts bezahlt**, **kein** Google-/Apple-Entwicklerkonto angelegt und **nichts** hochgeladen oder eingereicht.
+
+Fertig vorbereitet sind Projekte, Texte, Screenshots, Asset Links und ein signiertes **Test**-`.aab`. Später reichen im Wesentlichen: Konto anlegen → Paket/Archive hochladen → Listing ausfüllen.
 
 Live-Website: https://denizyaman752-commits.github.io/  
 Paket- / Bundle-ID: `io.github.denizyaman752.lotwise`  
@@ -8,7 +10,7 @@ App-Name: **Lotwise**
 
 ---
 
-## Checkliste – was brauche ich vorher?
+## Checkliste – was brauche ich *später* (nicht jetzt)?
 
 ### Allgemein
 - [ ] Fertige Store-Texte (unten) und Screenshots unter `store/screenshots/`
@@ -17,18 +19,17 @@ App-Name: **Lotwise**
 - [ ] Support-URL: https://denizyaman752-commits.github.io/kontakt/
 - [ ] Klarstellung: Lern-/Simulations-App, virtuelles Geld, keine echten Orders, keine Signale, keine Anlageberatung
 
-### Google Play
+### Google Play *(erst wenn du veröffentlichen willst – kostet Geld)*
 - [ ] Google-Konto
-- [ ] Google-Play-Entwicklerkonto (einmalige Gebühr, aktuell oft ca. 25 USD – Betrag in der Play Console prüfen)
-- [ ] JDK 17, Android SDK, Bubblewrap CLI (oder Android Studio)
-- [ ] Eigenen Upload-Keystore erzeugen und **sicher aufbewahren** (nicht ins Git committen)
-- [ ] `.well-known/assetlinks.json` mit SHA-256 des Upload- **oder** Play-App-Signing-Zertifikats
+- [ ] Google-Play-Entwicklerkonto anlegen und Gebühr zahlen (Betrag in der Play Console prüfen)
+- [ ] Optional lokal: JDK 17 / Android SDK / Bubblewrap, falls du das `.aab` neu bauen willst (Test-`.aab` liegt schon unter `apps/android/`)
+- [ ] Eigenen Upload-Keystore erzeugen und **sicher aufbewahren** (nicht ins Git)
+- [ ] `.well-known/assetlinks.json` mit finalem SHA-256 (Upload- oder Play-App-Signing-Zertifikat)
 
-### Apple
+### Apple *(erst wenn du veröffentlichen willst – kostet Geld, braucht Mac)*
 - [ ] Apple-ID
-- [ ] Apple-Developer-Programm (jährliche Gebühr – Betrag auf developer.apple.com prüfen)
-- [ ] **Mac** mit aktueller **Xcode**-Version
-- [ ] CocoaPods (`sudo gem install cocoapods` oder per Homebrew)
+- [ ] Apple-Developer-Programm beitreten und Gebühr zahlen (Betrag auf developer.apple.com prüfen)
+- [ ] **Mac** mit aktueller **Xcode**-Version + CocoaPods
 - [ ] Signing Team in Xcode (Automatic Signing)
 
 ---
@@ -93,13 +94,15 @@ bubblewrap build --skipPwaValidation \
 # Ergebnis: app-release-bundle.aab
 ```
 
-### 1.5 Google Play – Schritt für Schritt (Anfänger)
+### 1.5 Google Play – später, Schritt für Schritt (Anfänger)
+
+*Alles hier ist Zukunftsmusik. Jetzt weder Konto noch Upload.*
 
 1. **Konto:** https://play.google.com/console → Entwicklerkonto anlegen und bezahlen.  
 2. **App anlegen:** „App erstellen“ → Name **Lotwise**, Sprache, App (nicht nur Spiel), kostenlos.  
-3. **Paket hochladen:** Release → Testen → Geschlossener Test → neues Release → `.aab` (`app-release-bundle.aab`) hochladen.  
+3. **Paket hochladen:** Release → Testen → Geschlossener Test → neues Release → `.aab` (`apps/android/app-release-bundle.aab`) hochladen.  
 4. **Store-Eintrag:** Texte EN/DE/TR (unten), Kategorie **Bildung / Education** (nicht Finanzen), Screenshots, Icon, Datenschutz- und Support-URL.  
-5. **Data Safety:** Keine von der App gesammelten Nutzerdaten; Abruf öffentlicher Marktdaten bei Börsen erwähnen (siehe Abschnitt 6).  
+5. **Data Safety:** Keine von der App gesammelten Nutzerdaten; Abruf öffentlicher Marktdaten bei Börsen erwähnen (siehe Abschnitt 5).  
 6. **Geschlossener Test:** Mindestens **12 Tester** einladen, App **mindestens 14 Tage** im geschlossenen Test lassen (Regel für viele private Konten – aktuelle Play-Hilfe prüfen).  
 7. **Produktion beantragen:** Erst danach Produktions-Track / Prüfung anstoßen.  
 8. **Nicht vergessen:** Asset Links live, sonst keine stabile TWA-Vollbildanzeige.
