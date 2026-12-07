@@ -11,8 +11,6 @@
 <meta property="og:image" content="https://denizyaman752-commits.github.io/img/lotwise.png">
 <meta property="og:url" content="https://denizyaman752-commits.github.io/">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
 <style>
 /* VOICE: calm, exact, professional trading tool
    IDEA: an exchange order ticket — inputs on the left, the result ticket on the right
@@ -99,24 +97,44 @@ main{padding:28px 0 48px}
 .warn li{padding:3px 0 3px 18px;position:relative}
 .warn li::before{content:"";position:absolute;left:2px;top:10px;width:7px;height:7px;border-radius:50%;background:var(--warn)}
 [hidden]{display:none!important}
+.steps{list-style:none;margin:24px 0 18px;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;counter-reset:st}
+.steps li{counter-increment:st;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px 12px 10px 40px;position:relative;font-size:14px;color:var(--muted)}
+.steps li::before{content:counter(st);position:absolute;left:12px;top:9px;width:20px;height:20px;border-radius:6px;background:var(--panel2);color:var(--accent);font-weight:700;font-size:12px;display:grid;place-items:center}
+@media(max-width:760px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.tools{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:-4px 0 14px;font-size:13px;color:var(--muted)}
+.tbtn{border:1px solid var(--line);background:var(--panel2);color:var(--ink);border-radius:8px;padding:6px 12px;font-size:13px;font-weight:600;cursor:pointer;min-height:36px;white-space:nowrap}
+.hbtn{border:1px solid var(--line);background:var(--panel2);color:var(--muted);border-radius:50%;width:20px;height:20px;padding:0;font-size:12px;font-weight:700;line-height:18px;cursor:pointer;margin-left:4px;vertical-align:1px}
+.hbtn[aria-expanded=true]{color:var(--ink);border-color:var(--accent)}
+.hint{margin:6px 0 0;font-size:13px;color:var(--muted);background:var(--panel2);border-radius:8px;padding:8px 10px}
+button.group{display:flex;align-items:center;gap:8px;width:100%;background:none;border:0;border-top:1px solid var(--line);text-align:left;cursor:pointer;padding:12px 0 0;color:var(--muted);font:inherit;font-size:12px;font-weight:600}
+.gsum{font-weight:400;color:#6B7A99;flex:1}
+.chev{font-size:16px;line-height:1;color:var(--ink)}
+.hirisk{background:rgba(245,158,11,.12);border:1px solid var(--warn);color:#FCD34D;border-radius:10px;padding:10px 12px;font-size:14px;margin-bottom:12px}
+.say{margin:0 0 14px;font-size:14px;color:var(--ink);background:var(--panel2);border-radius:9px;padding:10px 12px}
+.unote{font-size:12px;color:var(--muted);margin:-2px 0 6px}
+.copyrow{margin-top:14px;display:flex;justify-content:flex-end}
+@media(max-width:760px){.ticket{position:static}}
 </style>
 <main class="wrap">
-  <div class="tabs" role="tablist">
-    <button role="tab" data-tab="ps" aria-selected="true" data-i18n="tabPs">Position size + R:R</button>
-    <button role="tab" data-tab="pnl" aria-selected="false" data-i18n="tabPnl">Trade PnL</button>
-    <button role="tab" data-tab="be" aria-selected="false" data-i18n="tabBe">Break-even</button>
+  <ol class="steps"><li data-i18n="s1">Enter balance and risk %</li><li data-i18n="s2">Set entry and stop-loss</li><li data-i18n="s3">Add fees and slippage</li><li data-i18n="s4">Check size and loss at stop</li></ol>
+  <div class="tabs" role="tablist" aria-label="Calculator">
+    <button role="tab" id="tab_ps" aria-controls="panel" data-tab="ps" aria-selected="true" tabindex="0" data-i18n="tabPs">Position size + R:R</button>
+    <button role="tab" id="tab_pnl" aria-controls="panel" data-tab="pnl" aria-selected="false" tabindex="-1" data-i18n="tabPnl">Trade PnL</button>
+    <button role="tab" id="tab_be" aria-controls="panel" data-tab="be" aria-selected="false" tabindex="-1" data-i18n="tabBe">Break-even</button>
   </div>
 
-  <div class="grid">
+  <div class="grid" role="tabpanel" id="panel" aria-labelledby="tab_ps">
     <form class="card" id="form" autocomplete="off" onsubmit="return false">
       <div class="side" role="group">
         <button type="button" data-side="LONG" aria-pressed="true">LONG</button>
         <button type="button" data-side="SHORT" aria-pressed="false">SHORT</button>
       </div>
+      <div class="tools"><span data-i18n="exampleNote">Example values – replace them with your trade.</span><button type="button" class="tbtn" id="resetBtn" data-i18n="reset">Reset</button></div>
       <div class="fields" id="fields"></div>
     </form>
     <section class="card ticket" aria-live="polite">
       <div id="out"></div>
+      <div class="copyrow"><button type="button" class="tbtn" id="copyBtn" data-i18n="copy">Copy result</button></div>
     </section>
   </div>
 </main>
@@ -160,7 +178,7 @@ footer a{color:var(--ink)}
 <footer>
   <div class="wrap">
     <div data-i18n="disclaimer">Calculation only. No signals, no auto-trading, no investment advice. Margin and costs are estimates; on price gaps the loss can be larger. Liquidation price is not included because it depends on each exchange's rules.</div>
-    <div>Lotwise · <span data-i18n="free">free and open source</span> · <a href="https://github.com/denizyaman752-commits/trading-companion">GitHub</a></div>
+    <div>Lotwise v1.1 · <span data-i18n="free">free and open source</span> (MIT) · <a href="https://github.com/denizyaman752-commits/trading-companion">GitHub</a> · <a href="https://github.com/denizyaman752-commits/trading-companion/issues" data-i18n="bug">Report a bug</a> · <a href="https://github.com/denizyaman752-commits/trading-companion/blob/main/CHANGELOG.md" data-i18n="changes">Changes</a></div>
   </div>
 </footer>
 <script>
@@ -457,11 +475,12 @@ function makeCosts(c = {}) {
 }
 const advEntry = (side, p, s) => side === "LONG" ? p.mul(ONE.add(s)) : p.mul(ONE.sub(s));
 const advExit = (side, p, s) => side === "LONG" ? p.mul(ONE.sub(s)) : p.mul(ONE.add(s));
-function positionSize({ side, equity, riskPercent, entry, stop, multiplier = "1", qtyStep = null, leverage = null, costs = {} }) {
+function positionSize({ side, equity, riskPercent, entry, stop, multiplier = "1", qtyStep = null, leverage = null, minQty = null, minNotional = null, costs = {} }) {
   const eq = positive(equity, "EQUITY"), rp = positive(riskPercent, "RISK");
   if (rp.gt(HUNDRED)) throw new CalcError("VALIDATION_ERROR", "RISK_MAX");
   const E = positive(entry, "ENTRY"), S = positive(stop, "STOP"), M = positive(multiplier, "MULT");
   const L = opt(leverage, positive, "LEVERAGE"), step = opt(qtyStep, positive, "STEP");
+  const minQ = opt(minQty, nonNeg, "MIN_QTY"), minN = opt(minNotional, nonNeg, "MIN_NOTIONAL");
   const c = makeCosts(costs);
   validateStop(side, E, S);
   const warnings = [];
@@ -480,7 +499,9 @@ function positionSize({ side, equity, riskPercent, entry, stop, multiplier = "1"
     warnings.push("NO_QUANTITY_STEP");
   }
   if (q.le(ZERO)) throw new CalcError("ORDER_BELOW_MINIMUM", "QTY_ZERO");
+  if (minQ && q.lt(minQ)) throw new CalcError("ORDER_BELOW_MINIMUM", "MIN_QTY");
   const notional = q.mul(E).mul(M);
+  if (minN && notional.lt(minN)) throw new CalcError("ORDER_BELOW_MINIMUM", "MIN_NOTIONAL");
   const stopDist = E.sub(S).abs();
   const gross = q.mul(stopDist).mul(M);
   const netRisk = q.mul(riskPU);
@@ -571,21 +592,47 @@ if (typeof module !== "undefined") module.exports = { Dec, D, CalcError, positio
     const [i, f] = s.split(".");
     if (!f) return fmt2(d, 0);
     return fmt2(d, Math.min(f.length, 8));
+  }, groupSummary2 = function() {
+    const el = document.getElementById("sum_gMarket");
+    if (el) el.textContent = t("sumMarket").replace("{step}", values[tab].step || "\u2013").replace("{mult}", values[tab].mult || "1");
   }, renderFields2 = function() {
     const box = $("#fields");
+    let grp = null;
     box.innerHTML = FIELDS[tab].map((f) => {
       var _a;
-      if (typeof f === "string") return '<div class="group">'.concat(esc(t(f.slice(1))), "</div>");
+      if (typeof f === "string") {
+        grp = f.slice(1);
+        if (COLLAPSIBLE[grp]) return '<button type="button" class="group" data-group="'.concat(grp, '" aria-expanded="').concat(openGroups[grp], '"><span>').concat(esc(t(grp)), '</span><span class="gsum" id="sum_').concat(grp, '"></span><span class="chev" aria-hidden="true">').concat(openGroups[grp] ? "\u2212" : "+", "</span></button>");
+        return '<div class="group">'.concat(esc(t(grp)), "</div>");
+      }
       const [key, label, def, opt2] = f;
       const sideDef = { stop: ["95", "105"], tp: ["110", "90"], exit: ["110", "90"] }[key];
       const v = (_a = values[tab][key]) != null ? _a : sideDef ? sideDef[side === "LONG" ? 0 : 1] : def;
       values[tab][key] = v;
-      return '<div class="f" data-key="'.concat(key, '"><label for="i_').concat(key, '">').concat(esc(t(label))).concat(opt2 ? " <small>\xB7 ".concat(esc(t("optional")), "</small>") : "", '</label>\n      <input id="i_').concat(key, '" inputmode="decimal" value="').concat(esc(v), '"></div>');
+      const hidden = grp && COLLAPSIBLE[grp] && !openGroups[grp];
+      const hasHint = T[lang]["h_" + key] !== void 0;
+      return '<div class="f" data-key="'.concat(key, '"').concat(hidden ? " hidden" : "", '><label for="i_').concat(key, '">').concat(esc(t(label))).concat(opt2 ? " <small>\xB7 ".concat(esc(t("optional")), "</small>") : "").concat(hasHint ? ' <button type="button" class="hbtn" aria-label="'.concat(esc(t("help")), ": ").concat(esc(t(label)), '" aria-expanded="false" aria-controls="h_').concat(key, '">?</button>') : "", '</label>\n      <input id="i_').concat(key, '" inputmode="decimal" value="').concat(esc(v), '"').concat(hasHint ? ' aria-describedby="h_'.concat(key, '"') : "", ">").concat(hasHint ? '<p class="hint" id="h_'.concat(key, '" hidden>').concat(esc(t("h_" + key)), "</p>") : "", "</div>");
     }).join("");
     box.querySelectorAll("input").forEach((inp) => inp.addEventListener("input", (e) => {
       values[tab][e.target.closest(".f").dataset.key] = e.target.value;
+      groupSummary2();
       compute2();
     }));
+    box.querySelectorAll(".hbtn").forEach((btn) => btn.addEventListener("click", () => {
+      const hint = document.getElementById(btn.getAttribute("aria-controls"));
+      const open = hint.hidden;
+      hint.hidden = !open;
+      btn.setAttribute("aria-expanded", String(open));
+    }));
+    box.querySelectorAll("button.group").forEach((btn) => btn.addEventListener("click", () => {
+      const g = btn.dataset.group;
+      openGroups[g] = !openGroups[g];
+      renderFields2();
+      compute2();
+      const again = box.querySelector('button.group[data-group="'.concat(g, '"]'));
+      if (again) again.focus();
+    }));
+    groupSummary2();
   }, val2 = function(key, required) {
     var _a;
     const raw = ((_a = values[tab][key]) != null ? _a : "").trim();
@@ -596,6 +643,17 @@ if (typeof module !== "undefined") module.exports = { Dec, D, CalcError, positio
         throw new CalcError("VALIDATION_ERROR", "INVALID");
       }
       return null;
+    }
+    if (el && el.hidden) {
+      try {
+        D(raw);
+      } catch (e) {
+        openGroups.gMarket = true;
+        setTimeout(() => {
+          renderFields2();
+          compute2();
+        }, 0);
+      }
     }
     try {
       D(raw);
@@ -610,11 +668,23 @@ if (typeof module !== "undefined") module.exports = { Dec, D, CalcError, positio
     document.querySelectorAll(".f").forEach((el) => el.classList.remove("bad"));
     try {
       if (tab === "ps") {
-        const costs = { entryFee: pctToRate(val2("feeIn")), exitFee: pctToRate(val2("feeOut")), slippageBps: val2("slip"), funding: null };
+        const fundRate = pctToRate(val2("fund"));
+        const costs = { entryFee: pctToRate(val2("feeIn")), exitFee: pctToRate(val2("feeOut")), slippageBps: val2("slip"), funding: fundRate };
         const common = { side, entry: val2("entry", 1), stop: val2("stop", 1), multiplier: val2("mult") || "1" };
-        const r = positionSize(__spreadProps(__spreadValues({}, common), { equity: val2("equity", 1), riskPercent: val2("risk", 1), qtyStep: val2("step"), leverage: val2("lev"), costs }));
-        let html = '<div class="label">'.concat(esc(t("resQty")), '</div>\n        <div class="big num">').concat(esc(fmtQty2(r.quantity)), ' <span style="font-size:.45em;color:var(--muted)">').concat(esc(t("units")), '</span></div>\n        <div class="sub">').concat(esc(t("resNotional")), ' <span class="num">').concat(esc(fmt2(r.notional, 2)), " USDT</span>").concat(r.margin ? " \xB7 ".concat(esc(t("resMargin")), ' <span class="num">').concat(esc(fmt2(r.margin, 2)), " USDT</span>") : "", '</div>\n        <div class="rows">') + row(t("resBudget"), fmt2(r.riskBudget, 2) + " USDT") + row(t("resStopDist"), "".concat(fmt2(r.stopDistance, 4), " (").concat(fmt2(r.stopDistancePercent, 2), " %)")) + row(t("resGross"), fmt2(r.grossLoss, 4) + " USDT") + row(t("resFees"), fmt2(r.fees, 4) + " USDT") + row(t("resSlip"), fmt2(r.slippage, 4) + " USDT") + row(t("resNet"), "".concat(fmt2(r.netRisk, 4), " USDT"), "total", "".concat(fmt2(r.budgetUsedPercent, 1), " % ").concat(t("ofBudget")));
-        let warnings = r.warnings;
+        const equity = val2("equity", 1);
+        const r = positionSize(__spreadProps(__spreadValues({}, common), {
+          equity,
+          riskPercent: val2("risk", 1),
+          qtyStep: val2("step"),
+          leverage: val2("lev"),
+          minQty: val2("minQty"),
+          minNotional: val2("minNotional"),
+          costs
+        }));
+        const say = t("say").replace("{loss}", fmt2(r.netRisk, 2)).replace("{pct}", fmt2(r.netRisk.div(equity).mul("100"), 2));
+        const hi = r.warnings.indexOf("HIGH_RISK_PERCENT") >= 0;
+        let html = (hi ? '<div class="hirisk" role="alert">'.concat(esc(t("hiRisk")), "</div>") : "") + '<div class="label">'.concat(esc(t("resQty")), '</div>\n        <div class="big num">').concat(esc(fmtQty2(r.quantity)), ' <span style="font-size:.45em;color:var(--muted)">').concat(esc(t("units")), '</span></div>\n        <div class="unote">').concat(esc(t("unitsNote")), '</div>\n        <div class="sub">').concat(esc(t("resNotional")), ' <span class="num">').concat(esc(fmt2(r.notional, 2)), " USDT</span>").concat(r.margin ? " \xB7 ".concat(esc(t("resMargin")), ' <span class="num">').concat(esc(fmt2(r.margin, 2)), " USDT</span>") : "", '</div>\n        <p class="say">').concat(esc(say), '</p>\n        <div class="rows">') + row(t("resBudget"), fmt2(r.riskBudget, 2) + " USDT") + row(t("resStopDist"), "".concat(fmt2(r.stopDistance, 4), " (").concat(fmt2(r.stopDistancePercent, 2), " %)")) + row(t("resGross"), fmt2(r.grossLoss, 4) + " USDT") + row(t("resFees"), fmt2(r.fees, 4) + " USDT") + row(t("resSlip"), fmt2(r.slippage, 4) + " USDT") + (fundRate !== null ? row(t("resFundPS"), fmt2(r.funding, 4) + " USDT") : "") + row(t("resNet"), "".concat(fmt2(r.netRisk, 4), " USDT"), "total", "".concat(fmt2(r.budgetUsedPercent, 1), " % ").concat(t("ofBudget")));
+        let warnings = r.warnings.filter((w) => w !== "HIGH_RISK_PERCENT");
         const tp = val2("tp");
         if (tp) {
           const rr = riskReward(__spreadProps(__spreadValues({}, common), { takeProfit: tp, costs }));
@@ -653,36 +723,73 @@ if (typeof module !== "undefined") module.exports = { Dec, D, CalcError, positio
     renderFields2();
     compute2();
   };
-  var fmt = fmt2, fmtQty = fmtQty2, renderFields = renderFields2, val = val2, compute = compute2, applyLang = applyLang2;
+  var fmt = fmt2, fmtQty = fmtQty2, groupSummary = groupSummary2, renderFields = renderFields2, val = val2, compute = compute2, applyLang = applyLang2;
   const T = {
     en: {
       lTitle: "Learn risk management in 5 minutes",
       lLead: "Five short lessons. Try every example in the calculator above.",
       l1h: "Risk first, size second",
       l1p: "Decide how much you may lose on one trade, then let the stop distance set the position size. Leverage changes the margin, not the risk.",
-      l1e: "1,000 USDT account \xB7 1% risk = 10 USDT \xB7 stop 2% away \u2192 position 500 USDT",
+      l1e: "1,000 USDT account \xB7 1% risk = 10 USDT \xB7 stop 2% away \u2192 position 500 USDT (before fees and slippage \u2013 the calculator includes them, so it shows a bit less)",
       l2h: "The stop goes where the idea is wrong",
       l2p: "Place the stop-loss at the price that proves your idea wrong, not where the loss feels small. Then size the position to that stop, never the other way round.",
       l2e: "Wider stop \u2192 smaller position. Same risk in USDT.",
       l3h: "Risk/reward and win rate",
       l3p: "R:R compares what you can win with what you risk. The higher it is, the fewer winners you need to break even.",
-      l3e: "1R \u2192 50% winners needed \xB7 2R \u2192 33.3% \xB7 3R \u2192 25% (before costs)",
+      l3e: "1R \u2192 50% winners needed \xB7 2R \u2192 33.3% \xB7 3R \u2192 25% \u2013 if every loss is exactly 1R and every win reaches the target, before costs",
       l4h: "Fees eat your R",
-      l4p: "Fees and slippage are paid on the whole position, not on your margin. On tight stops they take a big part of your risk.",
+      l4p: "Fees are charged on the whole position, not on your margin. Slippage is no fee, but a worse fill price than planned. On tight stops both take a big part of your risk.",
       l4e: "500 USDT position \xB7 0.05% fee in and out = 0.50 USDT = 5% of a 10 USDT risk",
       l5h: "Long and Short: same rules",
-      l5p: "Long: stop below entry, target above. Short: stop above entry, target below. Plan both scenarios before you enter, then let the numbers decide the size.",
+      l5p: "Long: stop below entry, target above. Short: stop above entry, target below. Plan both scenarios before you enter. A stop is not guaranteed: on price gaps or thin markets the loss can be bigger.",
       l5e: "Switch LONG / SHORT in the calculator and compare.",
       hTitle: "Want your own tool?",
       hText: "Custom trading calculators, Excel reports and data automation with Python. English, Deutsch, T\xFCrk\xE7e.",
       hBtn: "Order on Fiverr",
       free: "free and open source",
+      bug: "Report a bug",
+      changes: "Changes",
+      fund: "Expected funding (%)",
+      minQty: "Min. quantity",
+      minNotional: "Min. order value (USDT)",
+      resFundPS: "+ Funding",
+      help: "Explain",
+      s1: "Enter balance and risk %",
+      s2: "Set entry and stop-loss",
+      s3: "Add fees and slippage",
+      s4: "Check size and loss at stop",
+      exampleNote: "Example values \u2013 replace them with your trade.",
+      reset: "Reset",
+      copy: "Copy result",
+      copied: "Copied \u2713",
+      say: "If the stop is hit you lose about {loss} USDT ({pct} % of your account), with the costs you entered.",
+      unitsNote: "Units = coins (e.g. BTC). With a contract multiplier other than 1: contracts.",
+      hiRisk: "High risk: more than 5 % of your account on one trade. A few losses in a row can cost a large part of the account.",
+      sumMarket: "step {step} \xB7 multiplier {mult}",
+      h_equity: "The money in your futures account that you trade with (balance or equity).",
+      h_risk: "How much of the account you accept to lose if the stop is hit. Many traders use 0.5\u20132 %.",
+      h_entry: "The price at which you open (or plan to open) the trade.",
+      h_stop: "The price where the trade is closed if it goes against you. Long: below entry. Short: above entry.",
+      h_tp: "Optional target price. Used only for the profit and R:R lines.",
+      h_lev: "Changes only the margin the exchange locks, not your loss at the stop.",
+      h_step: "Smallest quantity change the exchange allows for this coin (lot size), e.g. 0.001 BTC. The size is always rounded DOWN to it, so you never risk more than planned.",
+      h_mult: "Coins per contract. Enter 1 if the exchange counts in coins. Example: 1 contract = 0.01 BTC \u2192 enter 0.01, the size is then shown in contracts.",
+      h_minQty: "Smallest order quantity of the exchange for this coin. Leave empty if you don't know it.",
+      h_minNotional: "Smallest order value in USDT (often 5 USDT). Leave empty if you don't know it.",
+      h_feeIn: "Fee for opening, in percent of the position value. Taker fees are often 0.04\u20130.06 %, maker fees lower. Check your exchange.",
+      h_feeOut: "Fee for closing, in percent of the position value. A stop-loss usually fills as taker.",
+      h_slip: "Slippage is not a fee: it is a worse fill price than planned. In basis points, 1 bp = 0.01 %. Market and stop orders often slip a few bp.",
+      h_fund: "Expected funding over your holding time, in percent of the position value. Positive = you pay, negative = you receive. Leave empty to ignore it.",
+      h_qty: "Position size in coins (or in contracts if you set a multiplier).",
+      h_exit: "The price at which you closed or plan to close.",
+      h_funding: "Funding you paid during the trade in USDT. Negative if you received funding.",
+      h_initRisk: "What you planned to lose at the stop. Used to show the result in R.",
       oldBrowser: "Your browser is too old for exact calculations. Please update your phone (iPhone: iOS 14 or newer) or open this page in Chrome.",
       heroTitle: "Size every futures trade to your risk",
       heroText: "Position size, risk/reward, PnL and break-even for linear USDT/USDC futures. Fees and slippage included, exact decimal math, runs fully in your browser.",
       chipFees: "Fees + slippage",
       chipExact: "Exact decimals",
-      chipPrivate: "No login, no data sent",
+      chipPrivate: "No login \xB7 inputs stay in your browser",
       tabPs: "Position size + R:R",
       tabPnl: "Trade PnL",
       tabBe: "Break-even",
@@ -728,6 +835,8 @@ if (typeof module !== "undefined") module.exports = { Dec, D, CalcError, positio
       resMove: "Required move",
       fill: "Fill in the fields to see the result.",
       errors: {
+        MIN_QTY: "The size is below the exchange's minimum quantity. Increase the risk budget or skip this trade.",
+        MIN_NOTIONAL: "The position value is below the exchange's minimum order value. Increase the risk budget or skip this trade.",
         STOP_LONG: "For LONG the stop-loss must be BELOW the entry.",
         STOP_SHORT: "For SHORT the stop-loss must be ABOVE the entry.",
         TP_LONG: "For LONG the take-profit must be ABOVE the entry.",
@@ -761,29 +870,66 @@ if (typeof module !== "undefined") module.exports = { Dec, D, CalcError, positio
       lLead: "F\xFCnf kurze Lektionen. Probier jedes Beispiel oben im Rechner aus.",
       l1h: "Erst das Risiko, dann die Gr\xF6\xDFe",
       l1p: "Leg fest, wie viel du bei einem Trade verlieren darfst. Dann bestimmt der Abstand zum Stop die Positionsgr\xF6\xDFe. Der Hebel \xE4ndert die Margin, nicht das Risiko.",
-      l1e: "Konto 1.000 USDT \xB7 1 % Risiko = 10 USDT \xB7 Stop 2 % entfernt \u2192 Position 500 USDT",
+      l1e: "Konto 1.000 USDT \xB7 1 % Risiko = 10 USDT \xB7 Stop 2 % entfernt \u2192 Position 500 USDT (vor Geb\xFChren und Slippage \u2013 der Rechner zieht sie ab und zeigt daher etwas weniger)",
       l2h: "Der Stop geh\xF6rt dahin, wo die Idee falsch ist",
       l2p: "Setz den Stop-Loss auf den Preis, der deine Idee widerlegt, nicht dahin, wo der Verlust klein wirkt. Danach passt du die Position an den Stop an, nie umgekehrt.",
       l2e: "Weiterer Stop \u2192 kleinere Position. Gleiches Risiko in USDT.",
       l3h: "Chance/Risiko und Trefferquote",
       l3p: "Das CRV vergleicht m\xF6glichen Gewinn mit dem Risiko. Je h\xF6her es ist, desto weniger Gewinner brauchst du, um auf null zu kommen.",
-      l3e: "1R \u2192 50 % Gewinner n\xF6tig \xB7 2R \u2192 33,3 % \xB7 3R \u2192 25 % (vor Kosten)",
+      l3e: "1R \u2192 50 % Gewinner n\xF6tig \xB7 2R \u2192 33,3 % \xB7 3R \u2192 25 % \u2013 wenn jeder Verlust genau 1R ist und jeder Gewinner das Ziel erreicht, vor Kosten",
       l4h: "Geb\xFChren fressen dein R",
-      l4p: "Geb\xFChren und Slippage zahlst du auf die ganze Position, nicht auf die Margin. Bei engen Stops nehmen sie einen gro\xDFen Teil deines Risikos.",
+      l4p: "Geb\xFChren zahlst du auf die ganze Position, nicht auf die Margin. Slippage ist keine Geb\xFChr, sondern ein schlechterer Ausf\xFChrungspreis als geplant. Bei engen Stops nehmen beide einen gro\xDFen Teil deines Risikos.",
       l4e: "Position 500 USDT \xB7 0,05 % Geb\xFChr rein und raus = 0,50 USDT = 5 % von 10 USDT Risiko",
       l5h: "Long und Short: gleiche Regeln",
-      l5p: "Long: Stop unter dem Einstieg, Ziel dar\xFCber. Short: Stop \xFCber dem Einstieg, Ziel darunter. Plan beide Szenarien vor dem Einstieg und lass die Zahlen die Gr\xF6\xDFe bestimmen.",
+      l5p: "Long: Stop unter dem Einstieg, Ziel dar\xFCber. Short: Stop \xFCber dem Einstieg, Ziel darunter. Plan beide Szenarien vor dem Einstieg. Ein Stop ist keine Garantie: Bei Kursl\xFCcken oder d\xFCnnem Markt kann der Verlust gr\xF6\xDFer sein.",
       l5e: "Schalte im Rechner zwischen LONG und SHORT um und vergleiche.",
       hTitle: "Eigenes Tool gew\xFCnscht?",
       hText: "Individuelle Trading-Rechner, Excel-Berichte und Datenautomatisierung mit Python. English, Deutsch, T\xFCrk\xE7e.",
       hBtn: "Auf Fiverr bestellen",
       free: "kostenlos und offener Code",
+      bug: "Fehler melden",
+      changes: "\xC4nderungen",
+      fund: "Erwartetes Funding (%)",
+      minQty: "Mindestmenge",
+      minNotional: "Mindest-Orderwert (USDT)",
+      resFundPS: "+ Funding",
+      help: "Erkl\xE4ren",
+      s1: "Kapital und Risiko eingeben",
+      s2: "Entry und Stop-Loss festlegen",
+      s3: "Geb\xFChren und Slippage eintragen",
+      s4: "Gr\xF6\xDFe und Verlust am Stop pr\xFCfen",
+      exampleNote: "Beispielwerte \u2013 durch deinen Trade ersetzen.",
+      reset: "Zur\xFCcksetzen",
+      copy: "Ergebnis kopieren",
+      copied: "Kopiert \u2713",
+      say: "Wird der Stop erreicht, verlierst du etwa {loss} USDT ({pct} % deines Kontos) \u2013 mit den eingegebenen Kosten.",
+      unitsNote: "Einheiten = Coins (z. B. BTC). Mit Contract Multiplier ungleich 1: Kontrakte.",
+      hiRisk: "Hohes Risiko: mehr als 5 % des Kontos in einem Trade. Wenige Verluste in Folge kosten einen gro\xDFen Teil des Kontos.",
+      sumMarket: "Schritt {step} \xB7 Multiplier {mult}",
+      h_equity: "Das Geld auf deinem Futures-Konto, mit dem du handelst (Guthaben bzw. Equity).",
+      h_risk: "Wie viel vom Konto du verlieren willst, wenn der Stop erreicht wird. Viele Trader nehmen 0,5\u20132 %.",
+      h_entry: "Der Preis, zu dem du den Trade er\xF6ffnest (oder er\xF6ffnen willst).",
+      h_stop: "Der Preis, bei dem der Trade geschlossen wird, wenn er gegen dich l\xE4uft. Long: unter dem Entry. Short: \xFCber dem Entry.",
+      h_tp: "Optionales Kursziel. Nur f\xFCr Gewinn und CRV.",
+      h_lev: "\xC4ndert nur die Margin, die die B\xF6rse blockiert \u2013 nicht deinen Verlust am Stop.",
+      h_step: "Kleinste Mengen\xE4nderung, die die B\xF6rse f\xFCr diese Coin erlaubt (Lot-Gr\xF6\xDFe), z. B. 0,001 BTC. Die Gr\xF6\xDFe wird immer darauf ABGERUNDET, damit du nie mehr riskierst als geplant.",
+      h_mult: "Coins pro Kontrakt. 1 eintragen, wenn die B\xF6rse in Coins rechnet. Beispiel: 1 Kontrakt = 0,01 BTC \u2192 0,01 eintragen, die Gr\xF6\xDFe ist dann in Kontrakten.",
+      h_minQty: "Kleinste Ordermenge der B\xF6rse f\xFCr diese Coin. Leer lassen, wenn du sie nicht kennst.",
+      h_minNotional: "Kleinster Orderwert in USDT (oft 5 USDT). Leer lassen, wenn du ihn nicht kennst.",
+      h_feeIn: "Geb\xFChr beim Er\xF6ffnen, in Prozent vom Positionswert. Taker oft 0,04\u20130,06 %, Maker weniger. Bei deiner B\xF6rse nachsehen.",
+      h_feeOut: "Geb\xFChr beim Schlie\xDFen, in Prozent vom Positionswert. Ein Stop-Loss wird meist als Taker ausgef\xFChrt.",
+      h_slip: "Slippage ist keine Geb\xFChr, sondern ein schlechterer Ausf\xFChrungspreis als geplant. In Basispunkten, 1 bp = 0,01 %. Market- und Stop-Orders rutschen oft ein paar bp.",
+      h_fund: "Erwartetes Funding \xFCber deine Haltedauer, in Prozent vom Positionswert. Positiv = du zahlst, negativ = du bekommst. Leer lassen, um es nicht zu ber\xFCcksichtigen.",
+      h_qty: "Positionsgr\xF6\xDFe in Coins (oder in Kontrakten, wenn du einen Multiplier nutzt).",
+      h_exit: "Der Preis, zu dem du geschlossen hast oder schlie\xDFen willst.",
+      h_funding: "Funding, das du w\xE4hrend des Trades bezahlt hast, in USDT. Negativ, wenn du Funding bekommen hast.",
+      h_initRisk: "Was du am Stop verlieren wolltest. Damit wird das Ergebnis in R angezeigt.",
       oldBrowser: "Dein Browser ist zu alt f\xFCr exakte Berechnungen. Bitte aktualisiere dein Handy (iPhone: iOS 14 oder neuer) oder \xF6ffne die Seite in Chrome.",
       heroTitle: "Jeden Futures-Trade passend zum Risiko planen",
       heroText: "Positionsgr\xF6\xDFe, Risk/Reward, Gewinn/Verlust und Break-even f\xFCr lineare USDT/USDC-Futures. Mit Geb\xFChren und Slippage, exakte Dezimalrechnung, l\xE4uft komplett im Browser.",
       chipFees: "Geb\xFChren + Slippage",
       chipExact: "Exakte Dezimalzahlen",
-      chipPrivate: "Kein Login, keine Daten\xFCbertragung",
+      chipPrivate: "Kein Login \xB7 Eingaben bleiben im Browser",
       tabPs: "Positionsgr\xF6\xDFe + R:R",
       tabPnl: "Gewinn/Verlust",
       tabBe: "Break-even",
@@ -829,6 +975,8 @@ if (typeof module !== "undefined") module.exports = { Dec, D, CalcError, positio
       resMove: "N\xF6tige Bewegung",
       fill: "Felder ausf\xFCllen, um das Ergebnis zu sehen.",
       errors: {
+        MIN_QTY: "Die Gr\xF6\xDFe liegt unter der Mindestmenge der B\xF6rse. Risikobudget erh\xF6hen oder den Trade auslassen.",
+        MIN_NOTIONAL: "Der Positionswert liegt unter dem Mindest-Orderwert der B\xF6rse. Risikobudget erh\xF6hen oder den Trade auslassen.",
         STOP_LONG: "Bei LONG muss der Stop-Loss UNTER dem Entry liegen.",
         STOP_SHORT: "Bei SHORT muss der Stop-Loss \xDCBER dem Entry liegen.",
         TP_LONG: "Bei LONG muss der Take-Profit \xDCBER dem Entry liegen.",
@@ -862,29 +1010,66 @@ if (typeof module !== "undefined") module.exports = { Dec, D, CalcError, positio
       lLead: "Be\u015F k\u0131sa ders. Her \xF6rne\u011Fi yukar\u0131daki hesaplay\u0131c\u0131da dene.",
       l1h: "\xD6nce risk, sonra b\xFCy\xFCkl\xFCk",
       l1p: "Bir i\u015Flemde ne kadar kaybedebilece\u011Fine karar ver; pozisyon b\xFCy\xFCkl\xFC\u011F\xFCn\xFC stop mesafesi belirlesin. Kald\u0131ra\xE7 teminat\u0131 de\u011Fi\u015Ftirir, riski de\u011Fil.",
-      l1e: "1.000 USDT hesap \xB7 %1 risk = 10 USDT \xB7 stop %2 uzakta \u2192 pozisyon 500 USDT",
+      l1e: "1.000 USDT hesap \xB7 %1 risk = 10 USDT \xB7 stop %2 uzakta \u2192 pozisyon 500 USDT (komisyon ve kayma hari\xE7 \u2013 hesaplay\u0131c\u0131 bunlar\u0131 dahil eder, bu y\xFCzden biraz daha az g\xF6sterir)",
       l2h: "Stop, fikrin yanl\u0131\u015F oldu\u011Fu yere konur",
       l2p: "Stop-loss'u zarar\u0131n k\xFC\xE7\xFCk g\xF6r\xFCnd\xFC\u011F\xFC yere de\u011Fil, fikrini \xE7\xFCr\xFCten fiyata koy. Sonra pozisyonu bu stopa g\xF6re ayarla, tersini asla yapma.",
       l2e: "Daha geni\u015F stop \u2192 daha k\xFC\xE7\xFCk pozisyon. USDT olarak ayn\u0131 risk.",
       l3h: "Risk/\xF6d\xFCl ve kazanma oran\u0131",
       l3p: "R:R olas\u0131 kazanc\u0131 riskle kar\u015F\u0131la\u015Ft\u0131r\u0131r. Ne kadar y\xFCksekse ba\u015Fa ba\u015F i\xE7in o kadar az kazanan i\u015Flem gerekir.",
-      l3e: "1R \u2192 %50 kazanan gerekir \xB7 2R \u2192 %33,3 \xB7 3R \u2192 %25 (maliyetlerden \xF6nce)",
+      l3e: "1R \u2192 %50 kazanan gerekir \xB7 2R \u2192 %33,3 \xB7 3R \u2192 %25 \u2013 her kay\u0131p tam 1R ve her kazan\xE7 hedefe ula\u015F\u0131rsa, maliyetlerden \xF6nce",
       l4h: "Komisyon R'\u0131n\u0131 yer",
-      l4p: "Komisyon ve kayma teminat \xFCzerinden de\u011Fil, pozisyonun tamam\u0131 \xFCzerinden \xF6denir. Dar stoplarda riskinin b\xFCy\xFCk k\u0131sm\u0131n\u0131 al\u0131r.",
+      l4p: "Komisyon teminat \xFCzerinden de\u011Fil, pozisyonun tamam\u0131 \xFCzerinden \xF6denir. Kayma bir komisyon de\u011Fil, planlanandan k\xF6t\xFC ger\xE7ekle\u015Fme fiyat\u0131d\u0131r. Dar stoplarda ikisi de riskinin b\xFCy\xFCk k\u0131sm\u0131n\u0131 al\u0131r.",
       l4e: "500 USDT pozisyon \xB7 giri\u015F ve \xE7\u0131k\u0131\u015Fta %0,05 komisyon = 0,50 USDT = 10 USDT riskin %5'i",
       l5h: "Long ve Short: ayn\u0131 kurallar",
-      l5p: "Long: stop giri\u015Fin alt\u0131nda, hedef \xFCst\xFCnde. Short: stop giri\u015Fin \xFCst\xFCnde, hedef alt\u0131nda. Girmeden \xF6nce iki senaryoyu da planla, b\xFCy\xFCkl\xFC\u011F\xFC rakamlar belirlesin.",
+      l5p: "Long: stop giri\u015Fin alt\u0131nda, hedef \xFCst\xFCnde. Short: stop giri\u015Fin \xFCst\xFCnde, hedef alt\u0131nda. Girmeden \xF6nce iki senaryoyu da planla. Stop garanti de\u011Fildir: fiyat bo\u015Fluklar\u0131nda veya s\u0131\u011F piyasada zarar daha b\xFCy\xFCk olabilir.",
       l5e: "Hesaplay\u0131c\u0131da LONG / SHORT aras\u0131nda ge\xE7i\u015F yap ve kar\u015F\u0131la\u015Ft\u0131r.",
       hTitle: "Kendi arac\u0131n\u0131 m\u0131 istiyorsun?",
       hText: "Python ile \xF6zel trading hesaplay\u0131c\u0131lar\u0131, Excel raporlar\u0131 ve veri otomasyonu. English, Deutsch, T\xFCrk\xE7e.",
       hBtn: "Fiverr'da sipari\u015F ver",
       free: "\xFCcretsiz ve a\xE7\u0131k kaynak",
+      bug: "Hata bildir",
+      changes: "De\u011Fi\u015Fiklikler",
+      fund: "Beklenen funding (%)",
+      minQty: "Min. miktar",
+      minNotional: "Min. emir de\u011Feri (USDT)",
+      resFundPS: "+ Funding",
+      help: "A\xE7\u0131kla",
+      s1: "Bakiye ve risk %'sini girin",
+      s2: "Giri\u015F ve stop belirleyin",
+      s3: "Komisyon ve kaymay\u0131 ekleyin",
+      s4: "B\xFCy\xFCkl\xFC\u011F\xFC ve stoptaki zarar\u0131 kontrol edin",
+      exampleNote: "\xD6rnek de\u011Ferler \u2013 kendi i\u015Fleminizle de\u011Fi\u015Ftirin.",
+      reset: "S\u0131f\u0131rla",
+      copy: "Sonucu kopyala",
+      copied: "Kopyaland\u0131 \u2713",
+      say: "Stop \xE7al\u0131\u015F\u0131rsa yakla\u015F\u0131k {loss} USDT kaybedersiniz (hesab\u0131n\u0131z\u0131n %{pct}'i), girdi\u011Finiz maliyetler dahil.",
+      unitsNote: "Birim = coin (\xF6r. BTC). Kontrat \xE7arpan\u0131 1 de\u011Filse: kontrat.",
+      hiRisk: "Y\xFCksek risk: tek i\u015Flemde hesab\u0131n %5'inden fazlas\u0131. Arka arkaya birka\xE7 kay\u0131p hesab\u0131n b\xFCy\xFCk k\u0131sm\u0131n\u0131 g\xF6t\xFCrebilir.",
+      sumMarket: "ad\u0131m {step} \xB7 \xE7arpan {mult}",
+      h_equity: "\u0130\u015Flem yapt\u0131\u011F\u0131n\u0131z vadeli hesab\u0131n\u0131zdaki para (bakiye veya \xF6zkaynak).",
+      h_risk: "Stop \xE7al\u0131\u015F\u0131rsa hesab\u0131n ne kadar\u0131n\u0131 kaybetmeyi kabul etti\u011Finiz. Bir\xE7ok trader %0,5\u20132 kullan\u0131r.",
+      h_entry: "\u0130\u015Flemi a\xE7t\u0131\u011F\u0131n\u0131z (veya a\xE7may\u0131 planlad\u0131\u011F\u0131n\u0131z) fiyat.",
+      h_stop: "\u0130\u015Flem aleyhinize giderse kapat\u0131laca\u011F\u0131 fiyat. Long: giri\u015Fin alt\u0131nda. Short: giri\u015Fin \xFCst\xFCnde.",
+      h_tp: "\u0130ste\u011Fe ba\u011Fl\u0131 hedef fiyat. Sadece k\xE2r ve R:R sat\u0131rlar\u0131 i\xE7in kullan\u0131l\u0131r.",
+      h_lev: "Sadece borsan\u0131n ay\u0131rd\u0131\u011F\u0131 teminat\u0131 de\u011Fi\u015Ftirir, stoptaki zarar\u0131n\u0131z\u0131 de\u011Fil.",
+      h_step: "Borsan\u0131n bu coin i\xE7in izin verdi\u011Fi en k\xFC\xE7\xFCk miktar de\u011Fi\u015Fimi (lot ad\u0131m\u0131), \xF6r. 0,001 BTC. B\xFCy\xFCkl\xFCk her zaman buna A\u015EA\u011EI yuvarlan\u0131r; planlad\u0131\u011F\u0131n\u0131zdan fazla risk almazs\u0131n\u0131z.",
+      h_mult: "Kontrat ba\u015F\u0131na coin. Borsa coin cinsinden say\u0131yorsa 1 girin. \xD6rnek: 1 kontrat = 0,01 BTC \u2192 0,01 girin, b\xFCy\xFCkl\xFCk kontrat olarak g\xF6sterilir.",
+      h_minQty: "Borsan\u0131n bu coin i\xE7in en k\xFC\xE7\xFCk emir miktar\u0131. Bilmiyorsan\u0131z bo\u015F b\u0131rak\u0131n.",
+      h_minNotional: "USDT cinsinden en k\xFC\xE7\xFCk emir de\u011Feri (genelde 5 USDT). Bilmiyorsan\u0131z bo\u015F b\u0131rak\u0131n.",
+      h_feeIn: "A\xE7\u0131l\u0131\u015F komisyonu, pozisyon de\u011Ferinin y\xFCzdesi olarak. Taker genelde %0,04\u20130,06, maker daha d\xFC\u015F\xFCk. Borsan\u0131za bak\u0131n.",
+      h_feeOut: "Kapan\u0131\u015F komisyonu, pozisyon de\u011Ferinin y\xFCzdesi olarak. Stop-loss genelde taker olarak ger\xE7ekle\u015Fir.",
+      h_slip: "Kayma bir komisyon de\u011Fildir; planlanandan daha k\xF6t\xFC ger\xE7ekle\u015Fme fiyat\u0131d\u0131r. Baz puan cinsinden, 1 bp = %0,01. Piyasa ve stop emirleri genelde birka\xE7 bp kayar.",
+      h_fund: "Elde tutma s\xFCreniz boyunca beklenen funding, pozisyon de\u011Ferinin y\xFCzdesi olarak. Pozitif = siz \xF6dersiniz, negatif = siz al\u0131rs\u0131n\u0131z. Hesaba katmamak i\xE7in bo\u015F b\u0131rak\u0131n.",
+      h_qty: "Coin cinsinden pozisyon b\xFCy\xFCkl\xFC\u011F\xFC (\xE7arpan kullan\u0131yorsan\u0131z kontrat).",
+      h_exit: "Kapatt\u0131\u011F\u0131n\u0131z veya kapatmay\u0131 planlad\u0131\u011F\u0131n\u0131z fiyat.",
+      h_funding: "\u0130\u015Flem s\xFCresince \xF6dedi\u011Finiz funding (USDT). Funding ald\u0131ysan\u0131z negatif.",
+      h_initRisk: "Stopta kaybetmeyi planlad\u0131\u011F\u0131n\u0131z tutar. Sonucu R cinsinden g\xF6stermek i\xE7in.",
       oldBrowser: "Taray\u0131c\u0131n\u0131z kesin hesaplamalar i\xE7in \xE7ok eski. L\xFCtfen telefonunuzu g\xFCncelleyin (iPhone: iOS 14 veya \xFCst\xFC) ya da sayfay\u0131 Chrome'da a\xE7\u0131n.",
       heroTitle: "Her vadeli i\u015Flemi riskinize g\xF6re boyutland\u0131r\u0131n",
       heroText: "Lineer USDT/USDC vadeli i\u015Flemler i\xE7in pozisyon b\xFCy\xFCkl\xFC\u011F\xFC, risk/\xF6d\xFCl, k\xE2r/zarar ve ba\u015Faba\u015F fiyat\u0131. Komisyon ve kayma dahil, kesin ondal\u0131k hesaplama, tamamen taray\u0131c\u0131da \xE7al\u0131\u015F\u0131r.",
       chipFees: "Komisyon + kayma",
       chipExact: "Kesin ondal\u0131k",
-      chipPrivate: "Giri\u015F yok, veri g\xF6nderilmez",
+      chipPrivate: "Giri\u015F yok \xB7 girdiler taray\u0131c\u0131da kal\u0131r",
       tabPs: "Pozisyon + R:R",
       tabPnl: "K\xE2r/Zarar",
       tabBe: "Ba\u015Faba\u015F",
@@ -930,6 +1115,8 @@ if (typeof module !== "undefined") module.exports = { Dec, D, CalcError, positio
       resMove: "Gereken hareket",
       fill: "Sonucu g\xF6rmek i\xE7in alanlar\u0131 doldurun.",
       errors: {
+        MIN_QTY: "B\xFCy\xFCkl\xFCk borsan\u0131n minimum miktar\u0131n\u0131n alt\u0131nda. Risk b\xFCt\xE7esini art\u0131r\u0131n veya bu i\u015Flemi atlay\u0131n.",
+        MIN_NOTIONAL: "Pozisyon de\u011Feri borsan\u0131n minimum emir de\u011Ferinin alt\u0131nda. Risk b\xFCt\xE7esini art\u0131r\u0131n veya bu i\u015Flemi atlay\u0131n.",
         STOP_LONG: "LONG'da zarar durdur giri\u015Fin ALTINDA olmal\u0131.",
         STOP_SHORT: "SHORT'ta zarar durdur giri\u015Fin \xDCST\xDCNDE olmal\u0131.",
         TP_LONG: "LONG'da k\xE2r al giri\u015Fin \xDCST\xDCNDE olmal\u0131.",
@@ -967,13 +1154,16 @@ if (typeof module !== "undefined") module.exports = { Dec, D, CalcError, positio
       ["stop", "stop", "95"],
       ["tp", "tp", "110", 1],
       ["lev", "lev", "10", 1],
-      "#gMarket",
-      ["step", "step", "0.001", 1],
-      ["mult", "mult", "1", 1],
       "#gCosts",
       ["feeIn", "feeIn", "0.05", 1],
       ["feeOut", "feeOut", "0.05", 1],
-      ["slip", "slip", "5", 1]
+      ["slip", "slip", "5", 1],
+      ["fund", "fund", "", 1],
+      "#gMarket",
+      ["step", "step", "0.001", 1],
+      ["mult", "mult", "1", 1],
+      ["minQty", "minQty", "", 1],
+      ["minNotional", "minNotional", "", 1]
     ],
     pnl: [
       ["qty", "qty", "1.5"],
@@ -1002,6 +1192,8 @@ if (typeof module !== "undefined") module.exports = { Dec, D, CalcError, positio
     return (_a = T[lang][k]) != null ? _a : k;
   };
   const pctToRate = (v) => v === null ? null : D(v).div("100").toPlain();
+  const COLLAPSIBLE = { gMarket: true };
+  const openGroups = { gMarket: false };
   const row = (a, b, cls = "", note = "") => '<div class="row '.concat(cls, '"><span>').concat(esc(a), '</span><span class="num">').concat(esc(b)).concat(note ? "<small>".concat(esc(note), "</small>") : "", "</span></div>");
   const warnList = (ws) => ws.length ? '<ul class="warn">'.concat([...new Set(ws)].map((w) => "<li>".concat(esc(T[lang].warn[w] || w), "</li>")).join(""), "</ul>") : "";
   document.querySelectorAll(".lang button").forEach((b) => b.addEventListener("click", () => {
@@ -1012,9 +1204,57 @@ if (typeof module !== "undefined") module.exports = { Dec, D, CalcError, positio
     }
     applyLang2();
   }));
+  const tabButtons = Array.prototype.slice.call(document.querySelectorAll(".tabs button"));
+  document.querySelector(".tabs").addEventListener("keydown", (e) => {
+    const i = tabButtons.indexOf(document.activeElement);
+    if (i < 0) return;
+    let n = null;
+    if (e.key === "ArrowRight") n = (i + 1) % tabButtons.length;
+    else if (e.key === "ArrowLeft") n = (i - 1 + tabButtons.length) % tabButtons.length;
+    else if (e.key === "Home") n = 0;
+    else if (e.key === "End") n = tabButtons.length - 1;
+    if (n !== null) {
+      e.preventDefault();
+      tabButtons[n].focus();
+      tabButtons[n].click();
+    }
+  });
+  $("#resetBtn").addEventListener("click", () => {
+    values[tab] = {};
+    renderFields2();
+    compute2();
+  });
+  $("#copyBtn").addEventListener("click", () => {
+    const text = $("#out").innerText.replace(/\n{2,}/g, "\n") + "\n" + location.href.split("#")[0];
+    const done = () => {
+      const b = $("#copyBtn");
+      b.textContent = t("copied");
+      setTimeout(() => {
+        b.textContent = t("copy");
+      }, 1500);
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(done, () => {
+    });
+    else {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand("copy");
+        done();
+      } catch (err) {
+      }
+      document.body.removeChild(ta);
+    }
+  });
   document.querySelectorAll(".tabs button").forEach((b) => b.addEventListener("click", () => {
     tab = b.dataset.tab;
-    document.querySelectorAll(".tabs button").forEach((x) => x.setAttribute("aria-selected", x === b));
+    document.querySelectorAll(".tabs button").forEach((x) => {
+      x.setAttribute("aria-selected", x === b);
+      x.tabIndex = x === b ? 0 : -1;
+    });
+    $("#panel").setAttribute("aria-labelledby", b.id);
     renderFields2();
     compute2();
   }));
