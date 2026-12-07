@@ -1,0 +1,30 @@
+{
+  "errors": {
+    "MIN_QTY": "El tamaño está bajo la cantidad mínima del exchange. Aumenta el presupuesto de riesgo u omite la operación.",
+    "MIN_NOTIONAL": "El valor de la posición está bajo el mínimo de orden del exchange. Aumenta el presupuesto de riesgo u omite la operación.",
+    "STOP_LONG": "En LONG el Stop-Loss debe estar DEBAJO de la entrada.",
+    "STOP_SHORT": "En SHORT el Stop-Loss debe estar ENCIMA de la entrada.",
+    "TP_LONG": "En LONG el Take-Profit debe estar ENCIMA de la entrada.",
+    "TP_SHORT": "En SHORT el Take-Profit debe estar DEBAJO de la entrada.",
+    "QTY_ZERO": "El tamaño se redondea a 0 con este paso de cantidad. Aumenta el riesgo o usa un paso menor.",
+    "RISK_MAX": "El riesgo por operación puede ser como máximo 100 %.",
+    "FEE_TOO_HIGH": "Comisión demasiado alta – ingrésala en porcentaje (0.05 = 0.05 %).",
+    "RISK_PER_UNIT": "El riesgo por unidad no es positivo – revisa los costos.",
+    "BREAK_EVEN_INVALID": "No hay precio break-even válido (costos demasiado altos).",
+    "RISK_OVER_EQUITY": "El monto de riesgo es mayor que tu cuenta. Ingresa un monto menor.",
+    "INVALID": "Ingresa números positivos válidos."
+  },
+  "warn": {
+    "NO_QUANTITY_STEP": "Sin paso de cantidad – el tamaño no se redondea al lote del exchange.",
+    "FEES_NOT_INCLUDED": "Calculado sin comisiones (completas).",
+    "FEES_INCOMPLETE": "Comisiones incompletas – PnL neto sin comisiones faltantes.",
+    "SLIPPAGE_NOT_INCLUDED": "Calculado sin deslizamiento.",
+    "FUNDING_NOT_INCLUDED": "Funding no incluido.",
+    "FUNDING_ESTIMATED": "El funding es una estimación.",
+    "MARGIN_EXCEEDS_EQUITY": "El margen estimado es mayor que tu saldo.",
+    "HIGH_RISK_PERCENT": "Riesgo por encima del 5 % por operación.",
+    "ESTIMATE_MARGIN": "El margen es estimado; con gaps la pérdida puede ser mayor.",
+    "NO_POSITIVE_NET_RR": "Tras costos no hay ganancia en el Take-Profit.",
+    "ESTIMATE_COSTS": "Comisiones y funding reales pueden diferir."
+  }
+}
