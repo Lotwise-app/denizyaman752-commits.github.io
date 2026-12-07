@@ -102,6 +102,10 @@ td input{width:100%;min-width:140px;min-height:32px;padding:4px 6px;font-family:
 footer{border-top:1px solid var(--line);padding:20px 0 36px;color:var(--muted);font-size:13px;margin-top:24px}
 footer a{color:var(--ink)}
 </style>
+
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#0B1220">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
 </head>
 <body>
 <header>
@@ -1513,7 +1517,8 @@ document.addEventListener("keydown", e => {
 if (location.hash === "#replay") setMode("replay"); else setMode("live");
 </script>
 
-<script src="../lotwise-config.js"></script>
+<script src="../lotwise-pwa.js"></script>
+
 <script src="../lotwise-chat.js"></script>
 </body>
 </html>

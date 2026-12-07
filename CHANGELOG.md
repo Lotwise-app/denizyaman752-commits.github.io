@@ -2,6 +2,9 @@
 
 ## v1.4
 
+### PWA
+- `manifest.webmanifest`, icons (192/512/maskable/apple-touch), service worker caching the app shell (never market-data APIs), install button + iOS tip, update banner.
+
 ### Live chat (tawk.to)
 - Optional Chat button (EN/DE/TR). tawk.to loads only after an explicit “Start chat” confirmation. Hidden while `TAWK_PROPERTY_ID` is `BITTE_EINTRAGEN` (`lotwise-config.js`).
 - Privacy and Contact pages document the chat provider and consent flow.

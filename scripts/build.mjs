@@ -119,6 +119,24 @@ for (const f of jsFiles) buildJs(f);
 for (const f of htmlFiles) buildHtml(f);
 for (const f of otherFiles) buildCopy(f);
 
+// Stamp content hashes into the service-worker precache list so offline
+// loads match the ?v= busted script URLs in HTML.
+{
+  const swOut = path.join(ROOT, "sw.js");
+  if (fs.existsSync(swOut)) {
+    let sw = fs.readFileSync(swOut, "utf8");
+    for (const [base, hash] of jsHashes) {
+      if (base === "sw.js") continue;
+      const bare = `/${base}`;
+      const stamped = `/${base}?v=${hash}`;
+      sw = sw.split(`"${bare}"`).join(`"${stamped}"`);
+      sw = sw.split(`'${bare}'`).join(`'${stamped}'`);
+    }
+    fs.writeFileSync(swOut, sw);
+    jsHashes.set("sw.js", shortHash(sw));
+  }
+}
+
 // Locale mirrors (/de/…, /tr/…) from English sources – after JS hashes exist for ?v=
 let localeCount = 0;
 for (const spec of PAGE_SPECS) {
