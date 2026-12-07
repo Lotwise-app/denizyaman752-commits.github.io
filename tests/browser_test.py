@@ -1,3 +1,4 @@
+import os
 import json, math, re, sys, time, urllib.parse as up
 from http.server import ThreadingHTTPServer, SimpleHTTPRequestHandler
 from pathlib import Path
@@ -1939,5 +1940,91 @@ def run_v180_learn():
         ctx.close()
         b.close()
 
+SHOT_DIR = os.environ.get("LW_SHOTS")
+
+def run_v181_learn():
+    """v1.8.1: every learn SVG has visible content, own stage tests with image questions,
+    stage 6 has 6.1–6.7, RTL ok, overlay bar above chart and not covered by the OHLC line."""
+    langs = ["", "de/", "tr/", "ar/", "es/", "ru/", "pt/"]
+    with sync_playwright() as pw:
+        b = pw.chromium.launch()
+        for lang in langs:
+            errors = []
+            ctx = b.new_context(viewport={"width": 390, "height": 844}, device_scale_factor=1)
+            route_apis(ctx)
+            pg = ctx.new_page()
+            pg.on("pageerror", lambda e: errors.append(str(e)))
+            pg.on("console", lambda m: errors.append(m.text) if m.type == "error" else None)
+            for n in range(1, 8):
+                pg.goto(BASE + f"/{lang}learn/{n}/", wait_until="domcontentloaded", timeout=45000)
+                pg.wait_for_selector("#learnRoot .chapter, #learnRoot article", timeout=12000)
+                pg.wait_for_timeout(100)
+                info = pg.evaluate("""() => {
+                  const svgs = [...document.querySelectorAll('#learnRoot svg')];
+                  const empty = svgs.filter(s => {
+                    const r = s.getBoundingClientRect();
+                    const marks = s.querySelectorAll('path,line,rect,text,circle').length;
+                    return r.width < 40 || r.height < 20 || marks < 4;
+                  }).length;
+                  const qfigs = document.querySelectorAll('#stageTestQs .qfig svg').length;
+                  const arts = document.querySelectorAll('#learnRoot [id^="ch-"]').length;
+                  const d = document.documentElement;
+                  return { n: svgs.length, empty, qfigs, arts, dir: d.getAttribute('dir'),
+                           over: d.scrollWidth - d.clientWidth, svgDir: svgs.every(s => getComputedStyle(s).direction === 'ltr') };
+                }""")
+                tag = f"{lang or 'en/'}learn/{n}"
+                check(info["n"] >= 2 and info["empty"] == 0, f"{tag}: all {info['n']} SVGs have visible content (empty={info['empty']})")
+                check(info["qfigs"] >= 3, f"{tag}: stage test shows ≥3 image questions (got {info['qfigs']})")
+                check(info["over"] <= 1, f"{tag}: 390px no horizontal overflow")
+                check(info["svgDir"], f"{tag}: SVGs stay LTR")
+                if lang == "ar/":
+                    check(info["dir"] == "rtl", f"{tag}: page is RTL")
+                if n == 6:
+                    check(info["arts"] >= 7 and pg.query_selector("#ch-6-7") is not None, f"{tag}: stage 6 has 6.1–6.7")
+                if SHOT_DIR and lang in ("de/", "ar/") and n in (2, 4, 6):
+                    pg.screenshot(path=f"{SHOT_DIR}/learn-{lang.strip('/')}-{n}.png", full_page=False)
+                    el = pg.query_selector("#ch-4-2 .trio, #ch-2-3 .quad, #ch-6-7 .duo")
+                    if el:
+                        el.scroll_into_view_if_needed()
+                        el.screenshot(path=f"{SHOT_DIR}/learn-{lang.strip('/')}-{n}-fig.png")
+            check(errors == [], f"{lang or 'en/'}learn v1.8.1 no console errors: {errors[:2]}")
+            ctx.close()
+
+        # Overlay: bar above chart, legend not over the bar, labels limited
+        for lang in langs:
+            errors = []
+            ctx = b.new_context(viewport={"width": 390, "height": 844}, device_scale_factor=1)
+            route_apis(ctx)
+            pg = ctx.new_page()
+            pg.on("pageerror", lambda e: errors.append(str(e)))
+            pg.on("console", lambda m: errors.append(m.text) if m.type == "error" else None)
+            pg.goto(BASE + f"/{lang}trade/?learn=1", wait_until="domcontentloaded", timeout=45000)
+            pg.wait_for_selector("#learnStruct", timeout=12000)
+            pg.wait_for_timeout(1200)
+            g = pg.evaluate("""() => {
+              const bar = document.querySelector('.learn-bar').getBoundingClientRect();
+              const cv = document.getElementById('chart').getBoundingClientRect();
+              const lg = document.getElementById('legend').getBoundingClientRect();
+              const aria = document.querySelector('.learn-toggles').getAttribute('aria-label');
+              const d = document.documentElement;
+              return { barBottom: bar.bottom, cvTop: cv.top, lgTop: lg.top, aria, over: d.scrollWidth - d.clientWidth,
+                       labels: (typeof chart !== 'undefined' && chart._learnLabels) || 0, n: (typeof chart !== 'undefined' && chart.data) ? chart.data.length : 0 };
+            }""")
+            tag = f"{lang or 'en/'}trade overlay"
+            check(g["barBottom"] <= g["cvTop"] + 1, f"{tag}: learn bar above chart")
+            check(g["lgTop"] >= g["barBottom"] - 1, f"{tag}: OHLC legend does not cover the learn bar")
+            check(g["over"] <= 1, f"{tag}: 390px no horizontal overflow")
+            if lang:
+                check(g["aria"] != "Learning aid", f"{tag}: 'Learning aid' translated ({g['aria']})")
+            if g["n"]:
+                check(g["labels"] <= g["n"], f"{tag}: at most one label per candle ({g['labels']}/{g['n']})")
+            if SHOT_DIR and lang in ("de/", "ar/"):
+                pg.screenshot(path=f"{SHOT_DIR}/trade-{lang.strip('/')}-overlay.png")
+            errors = [e for e in errors if "wss://" not in e]  # sandbox has no WebSocket network
+            check(errors == [], f"{tag}: no console errors: {errors[:2]}")
+            ctx.close()
+        b.close()
+
 print("=== v1.8.0 learn"); run_v180_learn()
+print("=== v1.8.1 learn"); run_v181_learn()
 print("FAILED:", check.failed); sys.exit(1 if check.failed else 0)
