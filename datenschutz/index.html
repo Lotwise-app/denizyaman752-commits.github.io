@@ -67,13 +67,15 @@ footer a{color:var(--ink)}
   <h2 data-i18n="h4">Cookies, tracking, login</h2>
   <p data-i18n="p4">No cookies for tracking, no analytics pixels, no account login.</p>
 
+  <h2 data-i18n="hChat">Live chat</h2>
+  <p data-i18n="pChat">Optional live chat is provided by tawk.to. The chat script loads only after you click Chat and confirm. Your IP address and chat messages are then sent to tawk.to, which may set cookies.</p>
   <h2 data-i18n="h5">Contact</h2>
-  <p data-i18n="p5">Same channels as on the contact page: GitHub Issues and Fiverr. No phone number, no postal address.</p>
+  <p data-i18n="p5">Same channels as on the contact page: GitHub Issues, Fiverr and the optional chat. No phone number, no postal address.</p>
   <p><a class="ink-link" href="../kontakt/" data-i18n="toContact">Go to Contact →</a></p>
 </main>
 <footer>
   <div class="wrap">
-    <div>Lotwise v1.3 · <a href="../" data-i18n="navCalc">Calculator</a> · <a href="../kontakt/" data-i18n="navContact">Contact</a> · <a href="./" data-i18n="navPrivacy">Privacy</a></div>
+    <div>Lotwise v1.4 · <a href="../" data-i18n="navCalc">Calculator</a> · <a href="../kontakt/" data-i18n="navContact">Contact</a> · <a href="./" data-i18n="navPrivacy">Privacy</a></div>
   </div>
 </footer>
 <script>
@@ -96,8 +98,10 @@ footer a{color:var(--ink)}
       h4: "Cookies, tracking, login",
       p4: "No cookies for tracking, no analytics pixels, no account login.",
       h5: "Contact",
-      p5: "Same channels as on the contact page: GitHub Issues and Fiverr. No phone number, no postal address.",
-      toContact: "Go to Contact \u2192"
+      toContact: "Go to Contact \u2192",
+      hChat: "Live chat",
+      pChat: "Optional live chat is provided by tawk.to. The chat script loads only after you click Chat and confirm. Your IP address and chat messages are then sent to tawk.to, which may set cookies.",
+      p5: "Same channels as on the contact page: GitHub Issues, Fiverr and the optional chat. No phone number, no postal address."
     },
     de: {
       navCalc: "Rechner",
@@ -116,8 +120,10 @@ footer a{color:var(--ink)}
       h4: "Cookies, Tracking, Anmeldung",
       p4: "Keine Cookies zum Tracking, keine Analyse-Pixel, keine Anmeldung.",
       h5: "Kontakt",
-      p5: "Wie auf der Kontaktseite: GitHub Issues und Fiverr. Keine Telefonnummer, keine Postadresse.",
-      toContact: "Zum Kontakt \u2192"
+      toContact: "Zum Kontakt \u2192",
+      hChat: "Live-Chat",
+      pChat: "Optionaler Live-Chat wird von tawk.to bereitgestellt. Das Chat-Script wird erst geladen, nachdem du auf Chat klickst und best\xE4tigst. Dabei werden deine IP-Adresse und Chat-Nachrichten an tawk.to \xFCbertragen; tawk.to kann dann Cookies setzen.",
+      p5: "Wie auf der Kontaktseite: GitHub Issues, Fiverr und der optionale Chat. Keine Telefonnummer, keine Postadresse."
     },
     tr: {
       navCalc: "Hesaplay\u0131c\u0131",
@@ -136,8 +142,10 @@ footer a{color:var(--ink)}
       h4: "\xC7erezler, izleme, giri\u015F",
       p4: "\u0130zleme \xE7erezi yok, analitik pikseli yok, hesap giri\u015Fi yok.",
       h5: "\u0130leti\u015Fim",
-      p5: "\u0130leti\u015Fim sayfas\u0131ndaki kanallar: GitHub Issues ve Fiverr. Telefon numaras\u0131 ve posta adresi yoktur.",
-      toContact: "\u0130leti\u015Fime git \u2192"
+      toContact: "\u0130leti\u015Fime git \u2192",
+      hChat: "Canl\u0131 sohbet",
+      pChat: "\u0130ste\u011Fe ba\u011Fl\u0131 canl\u0131 sohbet tawk.to taraf\u0131ndan sa\u011Flan\u0131r. Sohbet beti\u011Fi yaln\u0131zca Sohbet\u2019e t\u0131klay\u0131p onaylad\u0131ktan sonra y\xFCklenir. IP adresiniz ve sohbet mesajlar\u0131n\u0131z tawk.to\u2019ya iletilir; tawk.to \xE7erez koyabilir.",
+      p5: "\u0130leti\u015Fim sayfas\u0131ndaki kanallar: GitHub Issues, Fiverr ve iste\u011Fe ba\u011Fl\u0131 sohbet. Telefon numaras\u0131 ve posta adresi yoktur."
     }
   };
   const pageLang = (document.documentElement.getAttribute("lang") || "en").slice(0, 2);
@@ -156,5 +164,8 @@ footer a{color:var(--ink)}
   });
 }
 </script>
+
+<script src="../lotwise-config.js?v=c2f7352c"></script>
+<script src="../lotwise-chat.js?v=9811aaa3"></script>
 </body>
 </html>

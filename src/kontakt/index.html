@@ -52,7 +52,7 @@ footer a{color:var(--ink)}
 </header>
 <main class="wrap">
   <h1 data-i18n="title">Contact</h1>
-  <p class="lead" data-i18n="lead">Reach Lotwise through GitHub or Fiverr. There is no phone number and no postal address.</p>
+  <p class="lead" data-i18n="lead">Reach Lotwise through GitHub, Fiverr or the on-site chat. There is no phone number and no postal address.</p>
   <div class="card">
     <h2 data-i18n="ghTitle">GitHub Issues</h2>
     <p data-i18n="ghText">Report bugs, ask questions or suggest improvements in the public issue tracker.</p>
@@ -63,10 +63,14 @@ footer a{color:var(--ink)}
     <p data-i18n="fvText">Custom calculators, Excel reports and Python data automation.</p>
     <a class="btn" href="https://www.fiverr.com/deniz10yaman/automate-your-excel-reports-and-data-cleaning-with-python" target="_blank" rel="noopener" data-i18n="fvBtn">Fiverr profile</a>
   </div>
+  <div class="card">
+    <h2 data-i18n="chatTitle">Live chat</h2>
+    <p data-i18n="chatText">Use the Chat button at the bottom right. The connection to tawk.to starts only after you confirm.</p>
+  </div>
 </main>
 <footer>
   <div class="wrap">
-    <div>Lotwise v1.3 · <a href="../" data-i18n="navCalc">Calculator</a> · <a href="./" data-i18n="navContact">Contact</a> · <a href="../datenschutz/" data-i18n="navPrivacy">Privacy</a></div>
+    <div>Lotwise v1.4 · <a href="../" data-i18n="navCalc">Calculator</a> · <a href="./" data-i18n="navContact">Contact</a> · <a href="../datenschutz/" data-i18n="navPrivacy">Privacy</a></div>
   </div>
 </footer>
 <script>
@@ -76,37 +80,43 @@ const T = {
     navCalc:"Calculator", navTrade:"Practice", navJournal:"Journal",
     navContact:"Contact", navPrivacy:"Privacy",
     title:"Contact",
-    lead:"Reach Lotwise through GitHub or Fiverr. There is no phone number and no postal address.",
+    lead:"Reach Lotwise through GitHub, Fiverr or the on-site chat. There is no phone number and no postal address.",
     ghTitle:"GitHub Issues",
     ghText:"Report bugs, ask questions or suggest improvements in the public issue tracker.",
     ghBtn:"Report a bug / open an issue",
     fvTitle:"Fiverr",
     fvText:"Custom calculators, Excel reports and Python data automation.",
     fvBtn:"Fiverr profile",
+    chatTitle:"Live chat",
+    chatText:"Use the Chat button at the bottom right. The connection to tawk.to starts only after you confirm.",
   },
   de: {
     navCalc:"Rechner", navTrade:"Üben", navJournal:"Journal",
     navContact:"Kontakt", navPrivacy:"Datenschutz",
     title:"Kontakt",
-    lead:"Lotwise erreichst du über GitHub oder Fiverr. Es gibt keine Telefonnummer und keine Postadresse.",
+    lead:"Lotwise erreichst du über GitHub, Fiverr oder den Chat auf der Seite. Es gibt keine Telefonnummer und keine Postadresse.",
     ghTitle:"GitHub Issues",
     ghText:"Fehler melden, Fragen stellen oder Verbesserungen vorschlagen – im öffentlichen Issue-Tracker.",
     ghBtn:"Fehler melden / Issue öffnen",
     fvTitle:"Fiverr",
     fvText:"Individuelle Rechner, Excel-Berichte und Datenautomatisierung mit Python.",
     fvBtn:"Fiverr-Profil",
+    chatTitle:"Live-Chat",
+    chatText:"Nutze den Chat-Button unten rechts. Die Verbindung zu tawk.to startet erst nach deiner Bestätigung.",
   },
   tr: {
     navCalc:"Hesaplayıcı", navTrade:"Pratik", navJournal:"Günlük",
     navContact:"İletişim", navPrivacy:"Gizlilik",
     title:"İletişim",
-    lead:"Lotwise'a GitHub veya Fiverr üzerinden ulaşın. Telefon numarası ve posta adresi yoktur.",
+    lead:"Lotwise'a GitHub, Fiverr veya sitedeki sohbet üzerinden ulaşın. Telefon numarası ve posta adresi yoktur.",
     ghTitle:"GitHub Issues",
     ghText:"Hata bildirin, soru sorun veya iyileştirme önerin – genel issue takipçisinde.",
     ghBtn:"Hata bildir / issue aç",
     fvTitle:"Fiverr",
     fvText:"Özel hesaplayıcılar, Excel raporları ve Python ile veri otomasyonu.",
     fvBtn:"Fiverr profili",
+    chatTitle:"Canlı sohbet",
+    chatText:"Sağ alttaki Sohbet düğmesini kullanın. tawk.to bağlantısı yalnızca onayınızdan sonra başlar.",
   },
 };
 const pageLang = (document.documentElement.getAttribute("lang") || "en").slice(0, 2);
@@ -120,5 +130,8 @@ document.querySelectorAll(".lang [data-lang]").forEach(a => {
 });
 }
 </script>
+
+<script src="../lotwise-config.js"></script>
+<script src="../lotwise-chat.js"></script>
 </body>
 </html>

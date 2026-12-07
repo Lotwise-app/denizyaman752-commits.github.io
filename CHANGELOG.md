@@ -2,6 +2,10 @@
 
 ## v1.4
 
+### Live chat (tawk.to)
+- Optional Chat button (EN/DE/TR). tawk.to loads only after an explicit “Start chat” confirmation. Hidden while `TAWK_PROPERTY_ID` is `BITTE_EINTRAGEN` (`lotwise-config.js`).
+- Privacy and Contact pages document the chat provider and consent flow.
+
 ### Calculator / Hyperliquid / Privacy
 - Calculator example levels use the fallback exchange (OKX) live price when the selected venue is blocked or unreachable, instead of fixed table values.
 - Paper-trading account amounts show USDC when a Hyperliquid (USDC) market is selected.

@@ -1049,6 +1049,34 @@ def run_v14_b_small():
         b.close()
 
 print("=== live-only history"); run_live_only_history()
+
+def run_v14_c_chat():
+    """Chat button hidden while TAWK_PROPERTY_ID is placeholder; privacy has chat section."""
+    with sync_playwright() as pw:
+        b = pw.chromium.launch()
+        ctx = b.new_context(viewport={"width": 390, "height": 800})
+        pg = ctx.new_page()
+        pg.goto(CALC)
+        check(pg.evaluate("typeof LOTWISE_CONFIG !== 'undefined' && LOTWISE_CONFIG.TAWK_PROPERTY_ID === 'BITTE_EINTRAGEN'"),
+              "config placeholder present")
+        check(pg.query_selector("#lwChatBtn") is None, "chat button hidden with placeholder")
+        pg.goto(SITE.replace("/trade/", "/datenschutz/") if False else CALC.rsplit("/",1)[0] + "/datenschutz/")
+        # CALC is .../ or file:// - use ROOT relative
+        pg.goto(CALC)
+        # navigate privacy
+        base = CALC if CALC.endswith('/') else CALC.rsplit('/',1)[0] + '/'
+        # SITE is trade URL; privacy from root
+        root = SITE.rsplit('/trade', 1)[0] + '/'
+        pg.goto(root + "datenschutz/")
+        body = pg.inner_text("main").lower()
+        check("tawk.to" in body, "privacy mentions tawk.to")
+        check("cookie" in body or "çerez" in body or "cookies" in body, "privacy mentions cookies for chat")
+        pg.goto(root + "kontakt/")
+        check("chat" in pg.inner_text("main").lower() or "sohbet" in pg.inner_text("main").lower(),
+              "kontakt mentions chat")
+        ctx.close(); b.close()
+
 print("=== v1.4 B small"); run_v14_b_small()
+print("=== v1.4 C chat"); run_v14_c_chat()
 print("=== 375px screenshots + tabs"); run_tab_shots_375()
 print("FAILED:", check.failed); sys.exit(1 if check.failed else 0)
