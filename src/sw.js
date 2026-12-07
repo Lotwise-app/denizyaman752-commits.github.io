@@ -1,5 +1,5 @@
 /* Lotwise service worker – cache app shell; never cache market-data APIs. */
-var CACHE = "lotwise-v1.6.6";
+var CACHE = "lotwise-v1.7.0";
 var PRECACHE = [
   "/",
   "/index.html",
@@ -7,6 +7,8 @@ var PRECACHE = [
   "/trade/index.html",
   "/journal/",
   "/journal/index.html",
+  "/learn/",
+  "/learn/index.html",
   "/markets/",
   "/markets/index.html",
   "/news.js",
@@ -20,6 +22,7 @@ var PRECACHE = [
   "/paper.js",
   "/migrate.js",
   "/journal.js",
+  "/learn-math.js",
   "/markets-math.js",
   "/calendar-data.js",
   "/markets.js",

@@ -47,6 +47,8 @@ header{border-bottom:1px solid var(--line);background:linear-gradient(180deg,#0E
 .fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 12px;align-items:start}
 @media(max-width:520px){.fields{grid-template-columns:1fr}}
 .f{display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--muted);align-self:start}
+.setup-learn{display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;margin-inline-start:6px;border-radius:50%;border:1px solid var(--line);color:#93C5FD;text-decoration:none;font-weight:700;font-size:12px;vertical-align:middle}
+.f > span{display:inline-flex;align-items:center;flex-wrap:wrap;gap:2px}
 .f.span2{grid-column:1/-1}
 .f input,.f select,.f textarea{width:100%;background:var(--bg);border:1px solid var(--line);border-radius:9px;padding:10px 12px;font-size:16px;min-height:44px;box-sizing:border-box}
 .f input:not([type="datetime-local"]),.f select{height:44px;max-height:44px}
@@ -116,6 +118,7 @@ footer a{color:var(--ink)}
         <a href="../" data-i18n="navCalc">Calculadora</a>
         <a href="../trade/" data-i18n="navTrade">Práctica</a>
         <a href="./" aria-current="page" data-i18n="navJournal">Diario</a>
+        <a href="../learn/" data-i18n="navLearn">Aprender</a>
         <a href="../markets/" data-i18n="navMarkets">Mercados hoy</a>
       <a href="../news/" data-i18n="navNews">Noticias</a>
       </nav>
@@ -156,7 +159,7 @@ footer a{color:var(--ink)}
             <input id="exchangeOther" hidden placeholder="…" autocomplete="off">
           </label>
           <label class="f"><span data-i18n="market">Mercado</span><input id="market" list="mktList" placeholder="BTC / XAU"><datalist id="mktList"></datalist></label>
-          <label class="f"><span data-i18n="setup">Setup</span><select id="setup"></select></label>
+          <label class="f"><span data-i18n="setup">Setup</span> <a id="setupLearn" class="setup-learn" href="../learn/#ch-11" title="Learn" aria-label="Learn">?</a><select id="setup"></select></label>
           <label class="f"><span data-i18n="entry">Entrada</span><input id="entry" inputmode="decimal"></label>
           <label class="f"><span data-i18n="stop">Stop-Loss</span><input id="stop" inputmode="decimal"></label>
           <label class="f"><span data-i18n="tp">Take-Profit</span><input id="tp" inputmode="decimal"></label>
@@ -251,7 +254,7 @@ footer a{color:var(--ink)}
 <footer>
   <div class="wrap">
     <div data-i18n="disclaimer">Los datos del diario permanecen en este navegador (localStorage). Exporta respaldos con frecuencia. Safari puede borrar datos tras 7 días — añade Lotwise a la pantalla de inicio.</div>
-    <div>Lotwise v1.6.6 · <a href="../" data-i18n="navCalc">Calculadora</a> · <a href="../trade/" data-i18n="navTrade">Práctica</a> · <a href="../journal/" data-i18n="navJournal">Diario</a> · <a href="../markets/" data-i18n="navMarkets">Mercados hoy</a> · <a href="../news/" data-i18n="navNews">Noticias</a> · <a href="../kontakt/" data-i18n="navContact">Contacto</a> · <a href="../datenschutz/" data-i18n="navPrivacy">Privacidad</a> · <a href="https://github.com/denizyaman752-commits/trading-companion">GitHub</a> · <a href="https://github.com/denizyaman752-commits/trading-companion/issues" data-i18n="bug">Reportar un error</a> · <a href="https://github.com/Lotwise-app/lotwise-app.github.io/issues/new?template=translation.yml" data-i18n="reportTranslation">Reportar un problema de traducción</a></div>
+    <div>Lotwise v1.7.0 · <a href="../" data-i18n="navCalc">Calculadora</a> · <a href="../trade/" data-i18n="navTrade">Práctica</a> · <a href="../journal/" data-i18n="navJournal">Diario</a> · <a href="../learn/" data-i18n="navLearn">Aprender</a> · <a href="../markets/" data-i18n="navMarkets">Mercados hoy</a> · <a href="../news/" data-i18n="navNews">Noticias</a> · <a href="../kontakt/" data-i18n="navContact">Contacto</a> · <a href="../datenschutz/" data-i18n="navPrivacy">Privacidad</a> · <a href="https://github.com/denizyaman752-commits/trading-companion">GitHub</a> · <a href="https://github.com/denizyaman752-commits/trading-companion/issues" data-i18n="bug">Reportar un error</a> · <a href="https://github.com/Lotwise-app/lotwise-app.github.io/issues/new?template=translation.yml" data-i18n="reportTranslation">Reportar un problema de traducción</a></div>
   </div>
 </footer>
 
@@ -286,6 +289,7 @@ footer a{color:var(--ink)}
     const ids = Journal.SETUPS.map((s) => s.id).concat((store.customSetups || []).map((s) => s.id));
     $("#setup").value = ids.indexOf(keep) >= 0 ? keep : "sweep_choch";
     setupPrev = $("#setup").value;
+    syncSetupLearn2();
   }, fillStatic2 = function() {
     const dl = $("#mktList");
     dl.innerHTML = Journal.MARKET_SUGGESTIONS.map((m) => '<option value="'.concat(m, '">')).join("");
@@ -335,8 +339,20 @@ footer a{color:var(--ink)}
         }, 2500);
       };
     });
+  }, setupLearnHref2 = function(id) {
+    const s = String(id || "").toLowerCase();
+    let hash = "#ch-11";
+    if (/bos|breakout|continuation/.test(s)) hash = "#ch-4";
+    else if (/fvg|fair\s*value|imbalance/.test(s)) hash = "#ch-7";
+    else if (/sweep|choch|retest/.test(s)) hash = "#ch-11";
+    return "../learn/" + hash;
+  }, syncSetupLearn2 = function() {
+    const a = $("#setupLearn");
+    if (!a) return;
+    a.href = setupLearnHref2($("#setup").value);
   }, onSetupChange2 = function() {
     const sel = $("#setup");
+    syncSetupLearn2();
     if (sel.value !== SETUP_NEW) {
       setupPrev = sel.value;
       return;
@@ -686,7 +702,7 @@ footer a{color:var(--ink)}
       msg.textContent = t("backupOk");
     }
   };
-  var fmt = fmt2, v = v2, setupLabel = setupLabel2, fillSetupSelect = fillSetupSelect2, fillStatic = fillStatic2, renderCustomSetupSettings = renderCustomSetupSettings2, onSetupChange = onSetupChange2, applyLang = applyLang2, collectForm = collectForm2, renderMetrics = renderMetrics2, persist = persist2, showSaveOk = showSaveOk2, saveTrade = saveTrade2, restoreEquityField = restoreEquityField2, persistEquityField = persistEquityField2, resetForm = resetForm2, loadTrade = loadTrade2, renderList = renderList2, drawEquity = drawEquity2, tableHTML = tableHTML2, renderStats = renderStats2, updateBackupBanner = updateBackupBanner2, download = download2;
+  var fmt = fmt2, v = v2, setupLabel = setupLabel2, fillSetupSelect = fillSetupSelect2, fillStatic = fillStatic2, renderCustomSetupSettings = renderCustomSetupSettings2, setupLearnHref = setupLearnHref2, syncSetupLearn = syncSetupLearn2, onSetupChange = onSetupChange2, applyLang = applyLang2, collectForm = collectForm2, renderMetrics = renderMetrics2, persist = persist2, showSaveOk = showSaveOk2, saveTrade = saveTrade2, restoreEquityField = restoreEquityField2, persistEquityField = persistEquityField2, resetForm = resetForm2, loadTrade = loadTrade2, renderList = renderList2, drawEquity = drawEquity2, tableHTML = tableHTML2, renderStats = renderStats2, updateBackupBanner = updateBackupBanner2, download = download2;
   const T = {
     en: {
       navNews: "News",
@@ -694,6 +710,7 @@ footer a{color:var(--ink)}
       navCalc: "Calculator",
       navTrade: "Practice",
       navJournal: "Journal",
+      navLearn: "Learn",
       navMarkets: "Markets today",
       navContact: "Contact",
       navPrivacy: "Privacy",
@@ -830,6 +847,7 @@ footer a{color:var(--ink)}
       navCalc: "Rechner",
       navTrade: "\xDCben",
       navJournal: "Journal",
+      navLearn: "Lernen",
       navMarkets: "Markt heute",
       navContact: "Kontakt",
       navPrivacy: "Datenschutz",
@@ -966,6 +984,7 @@ footer a{color:var(--ink)}
       navCalc: "Hesaplay\u0131c\u0131",
       navTrade: "Pratik",
       navJournal: "G\xFCnl\xFCk",
+      navLearn: "\xD6\u011Fren",
       navMarkets: "Piyasa bug\xFCn",
       navContact: "\u0130leti\u015Fim",
       navPrivacy: "Gizlilik",
@@ -1102,6 +1121,7 @@ footer a{color:var(--ink)}
       navCalc: "\u0627\u0644\u062D\u0627\u0633\u0628\u0629",
       navTrade: "\u0627\u0644\u062A\u062F\u0631\u064A\u0628",
       navJournal: "\u0627\u0644\u064A\u0648\u0645\u064A\u0629",
+      navLearn: "\u062A\u0639\u0644\u0651\u0645",
       navMarkets: "\u0627\u0644\u0623\u0633\u0648\u0627\u0642 \u0627\u0644\u064A\u0648\u0645",
       navContact: "\u0627\u062A\u0635\u0644 \u0628\u0646\u0627",
       navPrivacy: "\u0627\u0644\u062E\u0635\u0648\u0635\u064A\u0629",
@@ -1260,6 +1280,7 @@ footer a{color:var(--ink)}
       navCalc: "Calculadora",
       navTrade: "Pr\xE1ctica",
       navJournal: "Diario",
+      navLearn: "Aprender",
       navMarkets: "Mercados hoy",
       navContact: "Contacto",
       navPrivacy: "Privacidad",
@@ -1418,6 +1439,7 @@ footer a{color:var(--ink)}
       navCalc: "\u041A\u0430\u043B\u044C\u043A\u0443\u043B\u044F\u0442\u043E\u0440",
       navTrade: "\u041F\u0440\u0430\u043A\u0442\u0438\u043A\u0430",
       navJournal: "\u0416\u0443\u0440\u043D\u0430\u043B",
+      navLearn: "\u041E\u0431\u0443\u0447\u0435\u043D\u0438\u0435",
       navMarkets: "\u0420\u044B\u043D\u043A\u0438 \u0441\u0435\u0433\u043E\u0434\u043D\u044F",
       navContact: "\u041A\u043E\u043D\u0442\u0430\u043A\u0442\u044B",
       navPrivacy: "\u041A\u043E\u043D\u0444\u0438\u0434\u0435\u043D\u0446\u0438\u0430\u043B\u044C\u043D\u043E\u0441\u0442\u044C",
@@ -1576,6 +1598,7 @@ footer a{color:var(--ink)}
       navCalc: "Calculadora",
       navTrade: "Pr\xE1tica",
       navJournal: "Di\xE1rio",
+      navLearn: "Aprender",
       navMarkets: "Mercados hoje",
       navContact: "Contato",
       navPrivacy: "Privacidade",
@@ -1835,7 +1858,7 @@ footer a{color:var(--ink)}
 <script src="../../lotwise-native.js?v=476421c7"></script>
 
 <script src="../../lotwise-config.js?v=f416a5ed"></script>
-<script src="../../help-data.js?v=02edf4e2"></script>
+<script src="../../help-data.js?v=0126eb00"></script>
 <script src="../../lotwise-chat.js?v=849deb95"></script>
 <script src="../../lotwise-help.js?v=dc5b7e21"></script>
 </body>

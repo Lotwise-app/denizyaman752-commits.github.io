@@ -3728,5 +3728,660 @@ var LOTWISE_HELP_DATA = [
       "what-is-correlation",
       "memecoins-follow-btc"
     ]
+  },
+  {
+    "id": "learn-fvg",
+    "q": {
+      "en": "What is an FVG?",
+      "de": "Was ist ein FVG?",
+      "tr": "FVG nedir?",
+      "ar": "\u0645\u0627 \u0647\u0648 FVG\u061F",
+      "es": "\xBFQu\xE9 es un FVG?",
+      "ru": "\u0427\u0442\u043E \u0442\u0430\u043A\u043E\u0435 FVG?",
+      "pt": "O que \xE9 um FVG?"
+    },
+    "a": {
+      "en": "An FVG (Fair Value Gap) is a 3-candle imbalance: bull when High(c1) < Low(c3), bear when Low(c1) > High(c3). Price often retests or fills the zone; filled means the entire zone was traversed. See Learn chapter 7 \u2013 this is not a signal.",
+      "de": "Ein FVG (Fair Value Gap) ist eine 3-Kerzen-Imbalance: bullisch bei High(c1) < Low(c3), b\xE4risch bei Low(c1) > High(c3). Preis testet die Zone oft erneut oder f\xFCllt sie; gef\xFCllt = gesamte Zone durchlaufen. Siehe Lernen Kapitel 7 \u2013 kein Signal.",
+      "tr": "FVG (Fair Value Gap) 3 mumluk bir dengesizliktir: bull i\xE7in High(c1) < Low(c3), bear i\xE7in Low(c1) > High(c3). Fiyat s\u0131k\xE7a retest eder veya doldurur; dolu = t\xFCm b\xF6lge ge\xE7ilmi\u015Ftir. \xD6\u011Fren b\xF6l\xFCm 7 \u2013 sinyal de\u011Fil.",
+      "ar": "FVG (Fair Value Gap) \u0639\u062F\u0645 \u062A\u0648\u0627\u0632\u0646 \u0645\u0646 3 \u0634\u0645\u0648\u0639: \u0635\u0627\u0639\u062F \u0639\u0646\u062F\u0645\u0627 High(c1) < Low(c3)\u060C \u0648\u0647\u0627\u0628\u0637 \u0639\u0646\u062F\u0645\u0627 Low(c1) > High(c3). \u0627\u0644\u0633\u0639\u0631 \u063A\u0627\u0644\u0628\u064B\u0627 \u064A\u0639\u064A\u062F \u0627\u0644\u0627\u062E\u062A\u0628\u0627\u0631 \u0623\u0648 \u064A\u0645\u0644\u0623\u061B \u0645\u0645\u062A\u0644\u0626 = \u0627\u062C\u062A\u064A\u0627\u0632 \u0627\u0644\u0645\u0646\u0637\u0642\u0629 \u0628\u0627\u0644\u0643\u0627\u0645\u0644. \u0627\u0646\u0638\u0631 \u062A\u0639\u0644\u0651\u0645 \u0627\u0644\u0641\u0635\u0644 7 \u2013 \u0644\u064A\u0633\u062A \u0625\u0634\u0627\u0631\u0629.",
+      "es": "Un FVG (Fair Value Gap) es un desequilibrio de 3 velas: alcista si High(c1) < Low(c3), bajista si Low(c1) > High(c3). El precio suele retestear o llenar; lleno = se atraves\xF3 toda la zona. Ver Aprender cap\xEDtulo 7 \u2013 no es una se\xF1al.",
+      "ru": "FVG (Fair Value Gap) \u2014 3-\u0441\u0432\u0435\u0447\u043D\u043E\u0439 \u0434\u0438\u0441\u0431\u0430\u043B\u0430\u043D\u0441: \u0431\u044B\u0447\u0438\u0439 \u043F\u0440\u0438 High(c1) < Low(c3), \u043C\u0435\u0434\u0432\u0435\u0436\u0438\u0439 \u043F\u0440\u0438 Low(c1) > High(c3). \u0426\u0435\u043D\u0430 \u0447\u0430\u0441\u0442\u043E \u0440\u0435\u0442\u0435\u0441\u0442\u0438\u0442 \u0438\u043B\u0438 \u0437\u0430\u043F\u043E\u043B\u043D\u044F\u0435\u0442; \u0437\u0430\u043F\u043E\u043B\u043D\u0435\u043D\u043E = \u043F\u0440\u043E\u0439\u0434\u0435\u043D\u0430 \u0432\u0441\u044F \u0437\u043E\u043D\u0430. \u0421\u043C. \u041E\u0431\u0443\u0447\u0435\u043D\u0438\u0435, \u0433\u043B\u0430\u0432\u0430 7 \u2013 \u043D\u0435 \u0441\u0438\u0433\u043D\u0430\u043B.",
+      "pt": "Um FVG (Fair Value Gap) \xE9 um desequil\xEDbrio de 3 candles: alta quando High(c1) < Low(c3), baixa quando Low(c1) > High(c3). O pre\xE7o costuma retestar ou preencher; preenchido = zona inteira atravessada. Ver Aprender cap\xEDtulo 7 \u2013 n\xE3o \xE9 sinal."
+    },
+    "keywords": {
+      "en": [
+        "fvg",
+        "fair value gap",
+        "imbalance",
+        "gap"
+      ],
+      "de": [
+        "fvg",
+        "fair value gap",
+        "imbalance",
+        "l\xFCcke"
+      ],
+      "tr": [
+        "fvg",
+        "fair value gap",
+        "bo\u015Fluk"
+      ],
+      "ar": [
+        "fvg",
+        "\u0641\u062C\u0648\u0629"
+      ],
+      "es": [
+        "fvg",
+        "fair value gap",
+        "hueco"
+      ],
+      "ru": [
+        "fvg",
+        "\u0433\u044D\u043F",
+        "\u0434\u0438\u0441\u0431\u0430\u043B\u0430\u043D\u0441"
+      ],
+      "pt": [
+        "fvg",
+        "fair value gap",
+        "gap"
+      ]
+    },
+    "link": {
+      "path": "/learn/#ch-7",
+      "label": {
+        "en": "Learn \xB7 FVG",
+        "de": "Lernen \xB7 FVG",
+        "tr": "\xD6\u011Fren \xB7 FVG",
+        "ar": "\u062A\u0639\u0644\u0651\u0645 \xB7 FVG",
+        "es": "Aprender \xB7 FVG",
+        "ru": "\u041E\u0431\u0443\u0447\u0435\u043D\u0438\u0435 \xB7 FVG",
+        "pt": "Aprender \xB7 FVG"
+      }
+    },
+    "related": [
+      "learn-bos",
+      "no-signals"
+    ]
+  },
+  {
+    "id": "learn-bos",
+    "q": {
+      "en": "What is BOS?",
+      "de": "Was ist BOS?",
+      "tr": "BOS nedir?",
+      "ar": "\u0645\u0627 \u0647\u0648 BOS\u061F",
+      "es": "\xBFQu\xE9 es BOS?",
+      "ru": "\u0427\u0442\u043E \u0442\u0430\u043A\u043E\u0435 BOS?",
+      "pt": "O que \xE9 BOS?"
+    },
+    "a": {
+      "en": "BOS (Break of Structure) is a candle Close beyond the last swing high (uptrend) or last swing low (downtrend). A wick alone is not BOS. It means a trend-continuation idea \u2013 not a trade signal. Learn chapter 4.",
+      "de": "BOS (Break of Structure) ist ein Kerzen-Close jenseits des letzten Swing High (Aufw\xE4rtstrend) bzw. Swing Low (Abw\xE4rtstrend). Ein Docht allein ist kein BOS. Es ist eine Trendfortsetzungs-Idee \u2013 kein Signal. Lernen Kapitel 4.",
+      "tr": "BOS (Break of Structure), y\xFCkseli\u015Fte son swing high veya d\xFC\u015F\xFC\u015Fte son swing low \xF6tesinde kapan\u0131\u015Ft\u0131r. Fitil tek ba\u015F\u0131na BOS de\u011Fildir. Trend devam\u0131 fikridir \u2013 sinyal de\u011Fil. \xD6\u011Fren b\xF6l\xFCm 4.",
+      "ar": "BOS (Break of Structure) \u0647\u0648 \u0625\u063A\u0644\u0627\u0642 \u0634\u0645\u0639\u0629 \u0628\u0639\u062F \u0622\u062E\u0631 Swing high (\u0635\u0627\u0639\u062F) \u0623\u0648 Swing low (\u0647\u0627\u0628\u0637). \u0627\u0644\u0630\u064A\u0644 \u0648\u062D\u062F\u0647 \u0644\u064A\u0633 BOS. \u064A\u0639\u0646\u064A \u0641\u0643\u0631\u0629 \u0627\u0633\u062A\u0645\u0631\u0627\u0631 \u0627\u0644\u0627\u062A\u062C\u0627\u0647 \u2013 \u0644\u064A\u0633\u062A \u0625\u0634\u0627\u0631\u0629. \u062A\u0639\u0644\u0651\u0645 \u0627\u0644\u0641\u0635\u0644 4.",
+      "es": "BOS (Break of Structure) es un Close m\xE1s all\xE1 del \xFAltimo swing high (alcista) o swing low (bajista). Una mecha sola no es BOS. Es idea de continuaci\xF3n \u2013 no una se\xF1al. Aprender cap\xEDtulo 4.",
+      "ru": "BOS (Break of Structure) \u2014 Close \u0437\u0430 \u043F\u043E\u0441\u043B\u0435\u0434\u043D\u0438\u043C swing high (\u0440\u043E\u0441\u0442) \u0438\u043B\u0438 swing low (\u043F\u0430\u0434\u0435\u043D\u0438\u0435). \u041E\u0434\u043D\u0430 \u0442\u0435\u043D\u044C \u2014 \u043D\u0435 BOS. \u0418\u0434\u0435\u044F \u043F\u0440\u043E\u0434\u043E\u043B\u0436\u0435\u043D\u0438\u044F \u0442\u0440\u0435\u043D\u0434\u0430 \u2013 \u043D\u0435 \u0441\u0438\u0433\u043D\u0430\u043B. \u041E\u0431\u0443\u0447\u0435\u043D\u0438\u0435, \u0433\u043B\u0430\u0432\u0430 4.",
+      "pt": "BOS (Break of Structure) \xE9 um Close al\xE9m do \xFAltimo swing high (alta) ou swing low (baixa). Pavio sozinho n\xE3o \xE9 BOS. \xC9 ideia de continua\xE7\xE3o \u2013 n\xE3o sinal. Aprender cap\xEDtulo 4."
+    },
+    "keywords": {
+      "en": [
+        "bos",
+        "break of structure",
+        "structure break"
+      ],
+      "de": [
+        "bos",
+        "break of structure",
+        "struktur"
+      ],
+      "tr": [
+        "bos",
+        "break of structure"
+      ],
+      "ar": [
+        "bos",
+        "\u0647\u064A\u0643\u0644"
+      ],
+      "es": [
+        "bos",
+        "break of structure"
+      ],
+      "ru": [
+        "bos",
+        "\u0441\u0442\u0440\u0443\u043A\u0442\u0443\u0440\u0430"
+      ],
+      "pt": [
+        "bos",
+        "break of structure"
+      ]
+    },
+    "link": {
+      "path": "/learn/#ch-4",
+      "label": {
+        "en": "Learn \xB7 BOS",
+        "de": "Lernen \xB7 BOS",
+        "tr": "\xD6\u011Fren \xB7 BOS",
+        "ar": "\u062A\u0639\u0644\u0651\u0645 \xB7 BOS",
+        "es": "Aprender \xB7 BOS",
+        "ru": "\u041E\u0431\u0443\u0447\u0435\u043D\u0438\u0435 \xB7 BOS",
+        "pt": "Aprender \xB7 BOS"
+      }
+    },
+    "related": [
+      "learn-choch",
+      "no-signals"
+    ]
+  },
+  {
+    "id": "learn-choch",
+    "q": {
+      "en": "What is CHoCH?",
+      "de": "Was ist CHoCH?",
+      "tr": "CHoCH nedir?",
+      "ar": "\u0645\u0627 \u0647\u0648 CHoCH\u061F",
+      "es": "\xBFQu\xE9 es CHoCH?",
+      "ru": "\u0427\u0442\u043E \u0442\u0430\u043A\u043E\u0435 CHoCH?",
+      "pt": "O que \xE9 CHoCH?"
+    },
+    "a": {
+      "en": "CHoCH (Change of Character) is the first Close against the trend: in an uptrend, Close below the last HL; in a downtrend, Close above the last LH. It is the first sign the trend may reverse \u2013 not confirmation. Learn chapter 5.",
+      "de": "CHoCH (Change of Character) ist der erste Close gegen den Trend: im Aufw\xE4rtstrend Close unter dem letzten HL; im Abw\xE4rtstrend Close \xFCber dem letzten LH. Erstes Zeichen m\xF6glicher Umkehr \u2013 keine Best\xE4tigung. Lernen Kapitel 5.",
+      "tr": "CHoCH (Change of Character), trende kar\u015F\u0131 ilk Close\u2019tur: y\xFCkseli\u015Fte son HL alt\u0131; d\xFC\u015F\xFC\u015Fte son LH \xFCst\xFC. Trend d\xF6nebilir uyar\u0131s\u0131 \u2013 onay de\u011Fil. \xD6\u011Fren b\xF6l\xFCm 5.",
+      "ar": "CHoCH (Change of Character) \u0647\u0648 \u0623\u0648\u0644 \u0625\u063A\u0644\u0627\u0642 \u0636\u062F \u0627\u0644\u0627\u062A\u062C\u0627\u0647: \u0641\u064A \u0627\u0644\u0635\u0627\u0639\u062F \u062A\u062D\u062A \u0622\u062E\u0631 HL\u061B \u0648\u0641\u064A \u0627\u0644\u0647\u0627\u0628\u0637 \u0641\u0648\u0642 \u0622\u062E\u0631 LH. \u0623\u0648\u0644 \u0639\u0644\u0627\u0645\u0629 \u0623\u0646 \u0627\u0644\u0627\u062A\u062C\u0627\u0647 \u0642\u062F \u064A\u0646\u0639\u0643\u0633 \u2013 \u0644\u064A\u0633\u062A \u062A\u0623\u0643\u064A\u062F\u064B\u0627. \u062A\u0639\u0644\u0651\u0645 \u0627\u0644\u0641\u0635\u0644 5.",
+      "es": "CHoCH (Change of Character) es el primer Close contra la tendencia: en alcista bajo el \xFAltimo HL; en bajista sobre el \xFAltimo LH. Primera se\xF1al de posible giro \u2013 no confirmaci\xF3n. Aprender cap\xEDtulo 5.",
+      "ru": "CHoCH (Change of Character) \u2014 \u043F\u0435\u0440\u0432\u044B\u0439 Close \u043F\u0440\u043E\u0442\u0438\u0432 \u0442\u0440\u0435\u043D\u0434\u0430: \u0432 \u0440\u043E\u0441\u0442\u0435 \u043D\u0438\u0436\u0435 \u043F\u043E\u0441\u043B\u0435\u0434\u043D\u0435\u0433\u043E HL; \u0432 \u043F\u0430\u0434\u0435\u043D\u0438\u0438 \u0432\u044B\u0448\u0435 \u043F\u043E\u0441\u043B\u0435\u0434\u043D\u0435\u0433\u043E LH. \u041F\u0435\u0440\u0432\u044B\u0439 \u043F\u0440\u0438\u0437\u043D\u0430\u043A \u0432\u043E\u0437\u043C\u043E\u0436\u043D\u043E\u0433\u043E \u0440\u0430\u0437\u0432\u043E\u0440\u043E\u0442\u0430 \u2013 \u043D\u0435 \u043F\u043E\u0434\u0442\u0432\u0435\u0440\u0436\u0434\u0435\u043D\u0438\u0435. \u041E\u0431\u0443\u0447\u0435\u043D\u0438\u0435, \u0433\u043B\u0430\u0432\u0430 5.",
+      "pt": "CHoCH (Change of Character) \xE9 o primeiro Close contra a tend\xEAncia: na alta abaixo do \xFAltimo HL; na baixa acima do \xFAltimo LH. Primeiro sinal de poss\xEDvel invers\xE3o \u2013 n\xE3o confirma\xE7\xE3o. Aprender cap\xEDtulo 5."
+    },
+    "keywords": {
+      "en": [
+        "choch",
+        "change of character"
+      ],
+      "de": [
+        "choch",
+        "change of character"
+      ],
+      "tr": [
+        "choch",
+        "change of character"
+      ],
+      "ar": [
+        "choch"
+      ],
+      "es": [
+        "choch",
+        "change of character"
+      ],
+      "ru": [
+        "choch"
+      ],
+      "pt": [
+        "choch",
+        "change of character"
+      ]
+    },
+    "link": {
+      "path": "/learn/#ch-5",
+      "label": {
+        "en": "Learn \xB7 CHoCH",
+        "de": "Lernen \xB7 CHoCH",
+        "tr": "\xD6\u011Fren \xB7 CHoCH",
+        "ar": "\u062A\u0639\u0644\u0651\u0645 \xB7 CHoCH",
+        "es": "Aprender \xB7 CHoCH",
+        "ru": "\u041E\u0431\u0443\u0447\u0435\u043D\u0438\u0435 \xB7 CHoCH",
+        "pt": "Aprender \xB7 CHoCH"
+      }
+    },
+    "related": [
+      "learn-bos",
+      "no-signals"
+    ]
+  },
+  {
+    "id": "learn-order-block",
+    "q": {
+      "en": "What is an Order Block?",
+      "de": "Was ist ein Order Block?",
+      "tr": "Order Block nedir?",
+      "ar": "\u0645\u0627 \u0647\u0648 Order Block\u061F",
+      "es": "\xBFQu\xE9 es un Order Block?",
+      "ru": "\u0427\u0442\u043E \u0442\u0430\u043A\u043E\u0435 Order Block?",
+      "pt": "O que \xE9 um Order Block?"
+    },
+    "a": {
+      "en": "An Order Block is the last opposite-color candle before a strong move that caused BOS (often the last red before a bullish BOS). The zone is that candle\u2019s High\u2013Low. It maps a possible area \u2013 not a buy/sell call. Learn chapter 8.",
+      "de": "Ein Order Block ist die letzte Gegenfarbe vor der starken Bewegung mit BOS (oft die letzte rote vor bullischem BOS). Zone = High\u2013Low dieser Kerze. M\xF6gliche Zone \u2013 kein Kauf-/Verkaufsruf. Lernen Kapitel 8.",
+      "tr": "Order Block, BOS yaratan g\xFC\xE7l\xFC hareketten \xF6nceki son z\u0131t renk mumdur (s\u0131k\xE7a bull BOS \xF6ncesi son k\u0131rm\u0131z\u0131). B\xF6lge = High\u2013Low. Olas\u0131 alan haritas\u0131 \u2013 al/sat de\u011Fil. \xD6\u011Fren b\xF6l\xFCm 8.",
+      "ar": "Order Block \u0647\u0648 \u0622\u062E\u0631 \u0634\u0645\u0639\u0629 \u0628\u0644\u0648\u0646 \u0645\u0639\u0627\u0643\u0633 \u0642\u0628\u0644 \u0627\u0644\u062D\u0631\u0643\u0629 \u0627\u0644\u0642\u0648\u064A\u0629 \u0627\u0644\u062A\u064A \u0633\u0628\u0628\u062A BOS (\u063A\u0627\u0644\u0628\u064B\u0627 \u0622\u062E\u0631 \u062D\u0645\u0631\u0627\u0621 \u0642\u0628\u0644 BOS \u0635\u0627\u0639\u062F). \u0627\u0644\u0645\u0646\u0637\u0642\u0629 = High\u2013Low. \u062E\u0631\u064A\u0637\u0629 \u0645\u0646\u0637\u0642\u0629 \u0645\u062D\u062A\u0645\u0644\u0629 \u2013 \u0644\u064A\u0633\u062A \u062A\u0648\u0635\u064A\u0629. \u062A\u0639\u0644\u0651\u0645 \u0627\u0644\u0641\u0635\u0644 8.",
+      "es": "Un Order Block es la \xFAltima vela de color opuesto antes del movimiento fuerte con BOS (a menudo la \xFAltima roja antes de un BOS alcista). Zona = High\u2013Low. Mapa de zona posible \u2013 no compra/venta. Aprender cap\xEDtulo 8.",
+      "ru": "Order Block \u2014 \u043F\u043E\u0441\u043B\u0435\u0434\u043D\u044F\u044F \u0441\u0432\u0435\u0447\u0430 \u043F\u0440\u043E\u0442\u0438\u0432\u043E\u043F\u043E\u043B\u043E\u0436\u043D\u043E\u0433\u043E \u0446\u0432\u0435\u0442\u0430 \u043F\u0435\u0440\u0435\u0434 \u0441\u0438\u043B\u044C\u043D\u044B\u043C \u0445\u043E\u0434\u043E\u043C \u0441 BOS (\u0447\u0430\u0441\u0442\u043E \u043F\u043E\u0441\u043B\u0435\u0434\u043D\u044F\u044F \u043A\u0440\u0430\u0441\u043D\u0430\u044F \u043F\u0435\u0440\u0435\u0434 \u0431\u044B\u0447\u044C\u0438\u043C BOS). \u0417\u043E\u043D\u0430 = High\u2013Low. \u041A\u0430\u0440\u0442\u0430 \u0432\u043E\u0437\u043C\u043E\u0436\u043D\u043E\u0439 \u0437\u043E\u043D\u044B \u2013 \u043D\u0435 \u043F\u0440\u0438\u0437\u044B\u0432 \u043A\u0443\u043F\u0438\u0442\u044C/\u043F\u0440\u043E\u0434\u0430\u0442\u044C. \u041E\u0431\u0443\u0447\u0435\u043D\u0438\u0435, \u0433\u043B\u0430\u0432\u0430 8.",
+      "pt": "Order Block \xE9 o \xFAltimo candle de cor oposta antes do movimento forte com BOS (muitas vezes o \xFAltimo vermelho antes de um BOS de alta). Zona = High\u2013Low. Mapa de zona poss\xEDvel \u2013 n\xE3o compra/venda. Aprender cap\xEDtulo 8."
+    },
+    "keywords": {
+      "en": [
+        "order block",
+        "ob",
+        "block"
+      ],
+      "de": [
+        "order block",
+        "ob"
+      ],
+      "tr": [
+        "order block",
+        "ob"
+      ],
+      "ar": [
+        "order block",
+        "ob"
+      ],
+      "es": [
+        "order block",
+        "ob"
+      ],
+      "ru": [
+        "order block",
+        "ob"
+      ],
+      "pt": [
+        "order block",
+        "ob"
+      ]
+    },
+    "link": {
+      "path": "/learn/#ch-8",
+      "label": {
+        "en": "Learn \xB7 Order Block",
+        "de": "Lernen \xB7 Order Block",
+        "tr": "\xD6\u011Fren \xB7 Order Block",
+        "ar": "\u062A\u0639\u0644\u0651\u0645 \xB7 Order Block",
+        "es": "Aprender \xB7 Order Block",
+        "ru": "\u041E\u0431\u0443\u0447\u0435\u043D\u0438\u0435 \xB7 Order Block",
+        "pt": "Aprender \xB7 Order Block"
+      }
+    },
+    "related": [
+      "learn-fvg",
+      "no-signals"
+    ]
+  },
+  {
+    "id": "learn-sweep",
+    "q": {
+      "en": "What is a Sweep?",
+      "de": "Was ist ein Sweep?",
+      "tr": "Sweep nedir?",
+      "ar": "\u0645\u0627 \u0647\u0648 Sweep\u061F",
+      "es": "\xBFQu\xE9 es un Sweep?",
+      "ru": "\u0427\u0442\u043E \u0442\u0430\u043A\u043E\u0435 Sweep?",
+      "pt": "O que \xE9 um Sweep?"
+    },
+    "a": {
+      "en": "A Sweep is a wick beyond liquidity (equal highs/lows or swing highs/lows) that then closes back inside. Lesson: don\u2019t put your stop exactly on those obvious highs and lows. Learn chapter 6 \u2013 not a signal.",
+      "de": "Ein Sweep ist ein Docht jenseits der Liquidit\xE4t (Equal Highs/Lows oder Swing Highs/Lows), der dann wieder innen schlie\xDFt. Lehre: Stop nicht genau auf diese offensichtlichen Extreme setzen. Lernen Kapitel 6 \u2013 kein Signal.",
+      "tr": "Sweep, likidite (equal high/low veya swing high/low) \xF6tesine fitil at\u0131p i\xE7eri kapanmakt\u0131r. Ders: stop\u2019u tam o bariz u\xE7lara koymay\u0131n. \xD6\u011Fren b\xF6l\xFCm 6 \u2013 sinyal de\u011Fil.",
+      "ar": "\u0627\u0644\u0640 Sweep \u0630\u064A\u0644 \u064A\u062A\u062C\u0627\u0648\u0632 \u0627\u0644\u0633\u064A\u0648\u0644\u0629 (\u0627\u0644\u0642\u0645\u0645/\u0627\u0644\u0642\u064A\u0639\u0627\u0646 \u0627\u0644\u0645\u062A\u0633\u0627\u0648\u064A\u0629 \u0623\u0648 \u0627\u0644\u0640 Swings) \u062B\u0645 \u064A\u063A\u0644\u0642 \u062F\u0627\u062E\u0644\u0627\u064B. \u0627\u0644\u062F\u0631\u0633: \u0644\u0627 \u062A\u0636\u0639 \u0627\u0644\u0633\u062A\u0648\u0628 \u062A\u0645\u0627\u0645\u064B\u0627 \u0639\u0644\u0649 \u062A\u0644\u0643 \u0627\u0644\u0623\u0637\u0631\u0627\u0641 \u0627\u0644\u0648\u0627\u0636\u062D\u0629. \u062A\u0639\u0644\u0651\u0645 \u0627\u0644\u0641\u0635\u0644 6 \u2013 \u0644\u064A\u0633\u062A \u0625\u0634\u0627\u0631\u0629.",
+      "es": "Un Sweep es una mecha m\xE1s all\xE1 de la liquidez (equal highs/lows o swings) que luego cierra dentro. Lecci\xF3n: no pongas el stop justo en esos extremos obvios. Aprender cap\xEDtulo 6 \u2013 no es una se\xF1al.",
+      "ru": "Sweep \u2014 \u0442\u0435\u043D\u044C \u0437\u0430 \u043B\u0438\u043A\u0432\u0438\u0434\u043D\u043E\u0441\u0442\u044C\u044E (equal highs/lows \u0438\u043B\u0438 swings) \u0441 \u0437\u0430\u043A\u0440\u044B\u0442\u0438\u0435\u043C \u043E\u0431\u0440\u0430\u0442\u043D\u043E \u0432\u043D\u0443\u0442\u0440\u044C. \u0423\u0440\u043E\u043A: \u043D\u0435 \u0441\u0442\u0430\u0432\u044C\u0442\u0435 \u0441\u0442\u043E\u043F \u0440\u043E\u0432\u043D\u043E \u043D\u0430 \u044D\u0442\u0438 \u043E\u0447\u0435\u0432\u0438\u0434\u043D\u044B\u0435 \u044D\u043A\u0441\u0442\u0440\u0435\u043C\u0443\u043C\u044B. \u041E\u0431\u0443\u0447\u0435\u043D\u0438\u0435, \u0433\u043B\u0430\u0432\u0430 6 \u2013 \u043D\u0435 \u0441\u0438\u0433\u043D\u0430\u043B.",
+      "pt": "Sweep \xE9 um pavio al\xE9m da liquidez (equal highs/lows ou swings) que depois fecha por dentro. Li\xE7\xE3o: n\xE3o coloque o stop exatamente nesses extremos \xF3bvios. Aprender cap\xEDtulo 6 \u2013 n\xE3o \xE9 sinal."
+    },
+    "keywords": {
+      "en": [
+        "sweep",
+        "liquidity grab",
+        "stop hunt"
+      ],
+      "de": [
+        "sweep",
+        "liquidit\xE4t"
+      ],
+      "tr": [
+        "sweep",
+        "likidite"
+      ],
+      "ar": [
+        "sweep",
+        "\u0633\u064A\u0648\u0644\u0629"
+      ],
+      "es": [
+        "sweep",
+        "liquidez"
+      ],
+      "ru": [
+        "sweep",
+        "\u043B\u0438\u043A\u0432\u0438\u0434\u043D\u043E\u0441\u0442\u044C"
+      ],
+      "pt": [
+        "sweep",
+        "liquidez"
+      ]
+    },
+    "link": {
+      "path": "/learn/#ch-6",
+      "label": {
+        "en": "Learn \xB7 Sweep",
+        "de": "Lernen \xB7 Sweep",
+        "tr": "\xD6\u011Fren \xB7 Sweep",
+        "ar": "\u062A\u0639\u0644\u0651\u0645 \xB7 Sweep",
+        "es": "Aprender \xB7 Sweep",
+        "ru": "\u041E\u0431\u0443\u0447\u0435\u043D\u0438\u0435 \xB7 Sweep",
+        "pt": "Aprender \xB7 Sweep"
+      }
+    },
+    "related": [
+      "learn-liquidity",
+      "no-signals"
+    ]
+  },
+  {
+    "id": "learn-liquidity",
+    "q": {
+      "en": "What is liquidity in this Learn sense?",
+      "de": "Was bedeutet Liquidit\xE4t in Lernen?",
+      "tr": "\xD6\u011Fren\u2019de likidite ne demek?",
+      "ar": "\u0645\u0627\u0630\u0627 \u062A\u0639\u0646\u064A \u0627\u0644\u0633\u064A\u0648\u0644\u0629 \u0641\u064A \u062A\u0639\u0644\u0651\u0645\u061F",
+      "es": "\xBFQu\xE9 es liquidez en Aprender?",
+      "ru": "\u0427\u0442\u043E \u0442\u0430\u043A\u043E\u0435 \u043B\u0438\u043A\u0432\u0438\u0434\u043D\u043E\u0441\u0442\u044C \u0432 \u041E\u0431\u0443\u0447\u0435\u043D\u0438\u0438?",
+      "pt": "O que \xE9 liquidez em Aprender?"
+    },
+    "a": {
+      "en": "Here liquidity means stops resting above equal highs / swing highs and below equal lows / swing lows. Sweeps often take that pool. Learn chapter 6 \u2013 informational only.",
+      "de": "Hier meint Liquidit\xE4t Stops oberhalb Equal Highs / Swing Highs und unterhalb Equal Lows / Swing Lows. Sweeps nehmen diesen Pool oft. Lernen Kapitel 6 \u2013 nur Information.",
+      "tr": "Burada likidite, equal high / swing high \xFCst\xFCnde ve equal low / swing low alt\u0131nda duran stop\u2019lard\u0131r. Sweep\u2019ler bu havuzu s\u0131k al\u0131r. \xD6\u011Fren b\xF6l\xFCm 6 \u2013 yaln\u0131zca bilgi.",
+      "ar": "\u0647\u0646\u0627 \u0627\u0644\u0633\u064A\u0648\u0644\u0629 \u062A\u0639\u0646\u064A \u0627\u0644\u0633\u062A\u0648\u0628\u0627\u062A \u0641\u0648\u0642 \u0627\u0644\u0642\u0645\u0645 \u0627\u0644\u0645\u062A\u0633\u0627\u0648\u064A\u0629 / Swing highs \u0648\u062A\u062D\u062A \u0627\u0644\u0642\u064A\u0639\u0627\u0646 \u0627\u0644\u0645\u062A\u0633\u0627\u0648\u064A\u0629 / Swing lows. \u0627\u0644\u0640 Sweeps \u063A\u0627\u0644\u0628\u064B\u0627 \u062A\u0623\u062E\u0630 \u0647\u0630\u0627 \u0627\u0644\u062A\u062C\u0645\u0639. \u062A\u0639\u0644\u0651\u0645 \u0627\u0644\u0641\u0635\u0644 6 \u2013 \u0644\u0644\u0645\u0639\u0644\u0648\u0645\u0627\u062A \u0641\u0642\u0637.",
+      "es": "Aqu\xED liquidez son stops sobre equal highs / swing highs y bajo equal lows / swing lows. Los sweeps suelen tomar ese pool. Aprender cap\xEDtulo 6 \u2013 solo informaci\xF3n.",
+      "ru": "\u0417\u0434\u0435\u0441\u044C \u043B\u0438\u043A\u0432\u0438\u0434\u043D\u043E\u0441\u0442\u044C \u2014 \u0441\u0442\u043E\u043F\u044B \u0432\u044B\u0448\u0435 equal highs / swing highs \u0438 \u043D\u0438\u0436\u0435 equal lows / swing lows. Sweep \u0447\u0430\u0441\u0442\u043E \u0437\u0430\u0431\u0438\u0440\u0430\u0435\u0442 \u044D\u0442\u043E\u0442 \u043F\u0443\u043B. \u041E\u0431\u0443\u0447\u0435\u043D\u0438\u0435, \u0433\u043B\u0430\u0432\u0430 6 \u2013 \u0442\u043E\u043B\u044C\u043A\u043E \u0438\u043D\u0444\u043E\u0440\u043C\u0430\u0446\u0438\u044F.",
+      "pt": "Aqui liquidez s\xE3o stops acima de equal highs / swing highs e abaixo de equal lows / swing lows. Sweeps costumam tomar esse pool. Aprender cap\xEDtulo 6 \u2013 s\xF3 informa\xE7\xE3o."
+    },
+    "keywords": {
+      "en": [
+        "liquidity",
+        "equal highs",
+        "equal lows"
+      ],
+      "de": [
+        "liquidit\xE4t",
+        "equal highs",
+        "equal lows"
+      ],
+      "tr": [
+        "likidite",
+        "equal highs",
+        "equal lows"
+      ],
+      "ar": [
+        "\u0633\u064A\u0648\u0644\u0629",
+        "liquidity"
+      ],
+      "es": [
+        "liquidez",
+        "equal highs"
+      ],
+      "ru": [
+        "\u043B\u0438\u043A\u0432\u0438\u0434\u043D\u043E\u0441\u0442\u044C",
+        "equal highs"
+      ],
+      "pt": [
+        "liquidez",
+        "equal highs"
+      ]
+    },
+    "link": {
+      "path": "/learn/#ch-6",
+      "label": {
+        "en": "Learn \xB7 Liquidity",
+        "de": "Lernen \xB7 Liquidit\xE4t",
+        "tr": "\xD6\u011Fren \xB7 Likidite",
+        "ar": "\u062A\u0639\u0644\u0651\u0645 \xB7 \u0627\u0644\u0633\u064A\u0648\u0644\u0629",
+        "es": "Aprender \xB7 Liquidez",
+        "ru": "\u041E\u0431\u0443\u0447\u0435\u043D\u0438\u0435 \xB7 \u041B\u0438\u043A\u0432\u0438\u0434\u043D\u043E\u0441\u0442\u044C",
+        "pt": "Aprender \xB7 Liquidez"
+      }
+    },
+    "related": [
+      "learn-sweep",
+      "no-signals"
+    ]
+  },
+  {
+    "id": "learn-hh-hl",
+    "q": {
+      "en": "What are HH, HL, LH and LL?",
+      "de": "Was bedeuten HH, HL, LH und LL?",
+      "tr": "HH, HL, LH ve LL nedir?",
+      "ar": "\u0645\u0627\u0630\u0627 \u062A\u0639\u0646\u064A HH \u0648HL \u0648LH \u0648LL\u061F",
+      "es": "\xBFQu\xE9 son HH, HL, LH y LL?",
+      "ru": "\u0427\u0442\u043E \u0442\u0430\u043A\u043E\u0435 HH, HL, LH \u0438 LL?",
+      "pt": "O que s\xE3o HH, HL, LH e LL?"
+    },
+    "a": {
+      "en": "They label swings: higher high (HH), higher low (HL), lower high (LH), lower low (LL). Uptrend = HH + HL; downtrend = LH + LL; otherwise sideways. Learn chapter 3.",
+      "de": "Sie labeln Swings: higher high (HH), higher low (HL), lower high (LH), lower low (LL). Aufw\xE4rtstrend = HH + HL; Abw\xE4rtstrend = LH + LL; sonst seitw\xE4rts. Lernen Kapitel 3.",
+      "tr": "Swing etiketleridir: higher high (HH), higher low (HL), lower high (LH), lower low (LL). Y\xFCkseli\u015F = HH + HL; d\xFC\u015F\xFC\u015F = LH + LL; aksi yatay. \xD6\u011Fren b\xF6l\xFCm 3.",
+      "ar": "\u062A\u0633\u0645\u064A\u0627\u062A \u0644\u0644\u0640 Swings: higher high (HH) \u0648higher low (HL) \u0648lower high (LH) \u0648lower low (LL). \u0627\u0644\u0635\u0627\u0639\u062F = HH + HL\u061B \u0627\u0644\u0647\u0627\u0628\u0637 = LH + LL\u061B \u0648\u0625\u0644\u0627 \u0639\u0631\u0636\u064A. \u062A\u0639\u0644\u0651\u0645 \u0627\u0644\u0641\u0635\u0644 3.",
+      "es": "Etiquetan swings: higher high (HH), higher low (HL), lower high (LH), lower low (LL). Alcista = HH + HL; bajista = LH + LL; si no, lateral. Aprender cap\xEDtulo 3.",
+      "ru": "\u041C\u0435\u0442\u043A\u0438 swing: higher high (HH), higher low (HL), lower high (LH), lower low (LL). \u0420\u043E\u0441\u0442 = HH + HL; \u043F\u0430\u0434\u0435\u043D\u0438\u0435 = LH + LL; \u0438\u043D\u0430\u0447\u0435 \u0431\u043E\u043A\u043E\u0432\u0438\u043A. \u041E\u0431\u0443\u0447\u0435\u043D\u0438\u0435, \u0433\u043B\u0430\u0432\u0430 3.",
+      "pt": "Rotulam swings: higher high (HH), higher low (HL), lower high (LH), lower low (LL). Alta = HH + HL; baixa = LH + LL; sen\xE3o, lateral. Aprender cap\xEDtulo 3."
+    },
+    "keywords": {
+      "en": [
+        "hh",
+        "hl",
+        "lh",
+        "ll",
+        "higher high",
+        "structure"
+      ],
+      "de": [
+        "hh",
+        "hl",
+        "lh",
+        "ll",
+        "marktstruktur"
+      ],
+      "tr": [
+        "hh",
+        "hl",
+        "lh",
+        "ll",
+        "yap\u0131"
+      ],
+      "ar": [
+        "hh",
+        "hl",
+        "lh",
+        "ll"
+      ],
+      "es": [
+        "hh",
+        "hl",
+        "lh",
+        "ll",
+        "estructura"
+      ],
+      "ru": [
+        "hh",
+        "hl",
+        "lh",
+        "ll",
+        "\u0441\u0442\u0440\u0443\u043A\u0442\u0443\u0440\u0430"
+      ],
+      "pt": [
+        "hh",
+        "hl",
+        "lh",
+        "ll",
+        "estrutura"
+      ]
+    },
+    "link": {
+      "path": "/learn/#ch-3",
+      "label": {
+        "en": "Learn \xB7 Structure",
+        "de": "Lernen \xB7 Struktur",
+        "tr": "\xD6\u011Fren \xB7 Yap\u0131",
+        "ar": "\u062A\u0639\u0644\u0651\u0645 \xB7 \u0627\u0644\u0647\u064A\u0643\u0644",
+        "es": "Aprender \xB7 Estructura",
+        "ru": "\u041E\u0431\u0443\u0447\u0435\u043D\u0438\u0435 \xB7 \u0421\u0442\u0440\u0443\u043A\u0442\u0443\u0440\u0430",
+        "pt": "Aprender \xB7 Estrutura"
+      }
+    },
+    "related": [
+      "learn-bos",
+      "no-signals"
+    ]
+  },
+  {
+    "id": "learn-buy-fvg-refuse",
+    "q": {
+      "en": "Should I buy the FVG?",
+      "de": "Soll ich das FVG kaufen?",
+      "tr": "FVG\u2019yi almal\u0131 m\u0131y\u0131m?",
+      "ar": "\u0647\u0644 \u0623\u0634\u062A\u0631\u064A \u0627\u0644\u0640 FVG\u061F",
+      "es": "\xBFDebo comprar el FVG?",
+      "ru": "\u0421\u0442\u043E\u0438\u0442 \u043B\u0438 \u043F\u043E\u043A\u0443\u043F\u0430\u0442\u044C FVG?",
+      "pt": "Devo comprar o FVG?"
+    },
+    "a": {
+      "en": "No. Lotwise does not give buy or sell recommendations or trading signals. Learn explains chart concepts only. Use the calculator to size risk if you already have your own plan.",
+      "de": "Nein. Lotwise gibt keine Kauf-/Verkaufsempfehlungen und keine Trading-Signale. Lernen erkl\xE4rt nur Chart-Konzepte. Nutze den Rechner f\xFCr die Risikogr\xF6\xDFe, wenn du schon einen eigenen Plan hast.",
+      "tr": "Hay\u0131r. Lotwise al\u0131m-sat\u0131m \xF6nerisi veya sinyal vermez. \xD6\u011Fren yaln\u0131zca grafik kavramlar\u0131n\u0131 a\xE7\u0131klar. Kendi plan\u0131n\u0131z varsa risk boyutu i\xE7in hesaplay\u0131c\u0131y\u0131 kullan\u0131n.",
+      "ar": "\u0644\u0627. \u0644\u0627 \u064A\u0642\u062F\u0651\u0645 Lotwise \u062A\u0648\u0635\u064A\u0627\u062A \u0634\u0631\u0627\u0621 \u0623\u0648 \u0628\u064A\u0639 \u0648\u0644\u0627 \u0625\u0634\u0627\u0631\u0627\u062A \u062A\u062F\u0627\u0648\u0644. \u062A\u0639\u0644\u0651\u0645 \u064A\u0634\u0631\u062D \u0645\u0641\u0627\u0647\u064A\u0645 \u0627\u0644\u0631\u0633\u0645 \u0641\u0642\u0637. \u0627\u0633\u062A\u062E\u062F\u0645 \u0627\u0644\u062D\u0627\u0633\u0628\u0629 \u0644\u062A\u062D\u062F\u064A\u062F \u0627\u0644\u0645\u062E\u0627\u0637\u0631\u0629 \u0625\u0646 \u0643\u0627\u0646 \u0644\u062F\u064A\u0643 \u062E\u0637\u062A\u0643 \u0627\u0644\u062E\u0627\u0635\u0629.",
+      "es": "No. Lotwise no da recomendaciones de compra/venta ni se\xF1ales. Aprender solo explica conceptos de gr\xE1fico. Usa la calculadora para dimensionar riesgo si ya tienes tu propio plan.",
+      "ru": "\u041D\u0435\u0442. Lotwise \u043D\u0435 \u0434\u0430\u0451\u0442 \u0440\u0435\u043A\u043E\u043C\u0435\u043D\u0434\u0430\u0446\u0438\u0439 \u043A\u0443\u043F\u0438\u0442\u044C/\u043F\u0440\u043E\u0434\u0430\u0442\u044C \u0438 \u043D\u0435 \u0434\u0430\u0451\u0442 \u0441\u0438\u0433\u043D\u0430\u043B\u043E\u0432. \u041E\u0431\u0443\u0447\u0435\u043D\u0438\u0435 \u043E\u0431\u044A\u044F\u0441\u043D\u044F\u0435\u0442 \u0442\u043E\u043B\u044C\u043A\u043E \u043F\u043E\u043D\u044F\u0442\u0438\u044F \u0433\u0440\u0430\u0444\u0438\u043A\u0430. \u0418\u0441\u043F\u043E\u043B\u044C\u0437\u0443\u0439\u0442\u0435 \u043A\u0430\u043B\u044C\u043A\u0443\u043B\u044F\u0442\u043E\u0440 \u0434\u043B\u044F \u0440\u0430\u0437\u043C\u0435\u0440\u0430 \u0440\u0438\u0441\u043A\u0430, \u0435\u0441\u043B\u0438 \u0443 \u0432\u0430\u0441 \u0443\u0436\u0435 \u0435\u0441\u0442\u044C \u0441\u0432\u043E\u0439 \u043F\u043B\u0430\u043D.",
+      "pt": "N\xE3o. O Lotwise n\xE3o d\xE1 recomenda\xE7\xF5es de compra/venda nem sinais. Aprender s\xF3 explica conceitos de gr\xE1fico. Use a calculadora para dimensionar risco se voc\xEA j\xE1 tem o pr\xF3prio plano."
+    },
+    "keywords": {
+      "en": [
+        "buy the fvg",
+        "should i buy",
+        "buy fvg",
+        "sell fvg",
+        "signal"
+      ],
+      "de": [
+        "fvg kaufen",
+        "soll ich kaufen",
+        "signal"
+      ],
+      "tr": [
+        "fvg al",
+        "almal\u0131 m\u0131y\u0131m",
+        "sinyal"
+      ],
+      "ar": [
+        "\u0623\u0634\u062A\u0631\u064A",
+        "fvg",
+        "\u0625\u0634\u0627\u0631\u0629"
+      ],
+      "es": [
+        "comprar fvg",
+        "debo comprar",
+        "se\xF1al"
+      ],
+      "ru": [
+        "\u043A\u0443\u043F\u0438\u0442\u044C fvg",
+        "\u043F\u043E\u043A\u0443\u043F\u0430\u0442\u044C",
+        "\u0441\u0438\u0433\u043D\u0430\u043B"
+      ],
+      "pt": [
+        "comprar fvg",
+        "devo comprar",
+        "sinal"
+      ]
+    },
+    "link": {
+      "path": "/learn/#ch-7",
+      "label": {
+        "en": "Learn \xB7 FVG",
+        "de": "Lernen \xB7 FVG",
+        "tr": "\xD6\u011Fren \xB7 FVG",
+        "ar": "\u062A\u0639\u0644\u0651\u0645 \xB7 FVG",
+        "es": "Aprender \xB7 FVG",
+        "ru": "\u041E\u0431\u0443\u0447\u0435\u043D\u0438\u0435 \xB7 FVG",
+        "pt": "Aprender \xB7 FVG"
+      }
+    },
+    "related": [
+      "no-signals",
+      "learn-fvg"
+    ]
+  },
+  {
+    "id": "lesson-12",
+    "q": {
+      "en": "Where can I learn market structure terms?",
+      "de": "Wo lerne ich Marktstruktur-Begriffe?",
+      "tr": "Piyasa yap\u0131s\u0131 terimlerini nerede \xF6\u011Frenebilirim?",
+      "ar": "\u0623\u064A\u0646 \u0623\u062A\u0639\u0644\u0651\u0645 \u0645\u0635\u0637\u0644\u062D\u0627\u062A \u0647\u064A\u0643\u0644 \u0627\u0644\u0633\u0648\u0642\u061F",
+      "es": "\xBFD\xF3nde aprendo t\xE9rminos de estructura?",
+      "ru": "\u0413\u0434\u0435 \u0438\u0437\u0443\u0447\u0438\u0442\u044C \u0442\u0435\u0440\u043C\u0438\u043D\u044B \u0441\u0442\u0440\u0443\u043A\u0442\u0443\u0440\u044B \u0440\u044B\u043D\u043A\u0430?",
+      "pt": "Onde aprender termos de estrutura?"
+    },
+    "a": {
+      "en": "Open the Learn page for chapters on candles, swings, BOS, CHoCH, FVG and more, plus Replay practice. Homepage lesson 12 points there too.",
+      "de": "\xD6ffne die Lernen-Seite mit Kapiteln zu Kerzen, Swings, BOS, CHoCH, FVG und mehr plus Replay-\xDCbung. Lektion 12 auf der Startseite verweist ebenfalls dorthin.",
+      "tr": "Mumlar, swing, BOS, CHoCH, FVG ve daha fazlas\u0131 i\xE7in \xD6\u011Fren sayfas\u0131n\u0131 a\xE7\u0131n; Replay prati\u011Fi de var. Ana sayfa ders 12 de oraya y\xF6nlendirir.",
+      "ar": "\u0627\u0641\u062A\u062D \u0635\u0641\u062D\u0629 \u062A\u0639\u0644\u0651\u0645 \u0644\u0641\u0635\u0648\u0644 \u0639\u0646 \u0627\u0644\u0634\u0645\u0648\u0639 \u0648\u0627\u0644\u0640 Swings \u0648BOS \u0648CHoCH \u0648FVG \u0648\u063A\u064A\u0631\u0647\u0627 \u0645\u0639 \u062A\u0645\u0631\u064A\u0646 Replay. \u0627\u0644\u062F\u0631\u0633 12 \u0641\u064A \u0627\u0644\u0635\u0641\u062D\u0629 \u0627\u0644\u0631\u0626\u064A\u0633\u064A\u0629 \u064A\u0634\u064A\u0631 \u0625\u0644\u064A\u0647\u0627 \u0623\u064A\u0636\u064B\u0627.",
+      "es": "Abre Aprender para cap\xEDtulos sobre velas, swings, BOS, CHoCH, FVG y m\xE1s, con pr\xE1ctica en Replay. La lecci\xF3n 12 de la home tambi\xE9n enlaza all\xED.",
+      "ru": "\u041E\u0442\u043A\u0440\u043E\u0439\u0442\u0435 \u041E\u0431\u0443\u0447\u0435\u043D\u0438\u0435: \u0433\u043B\u0430\u0432\u044B \u043E \u0441\u0432\u0435\u0447\u0430\u0445, swings, BOS, CHoCH, FVG \u0438 \u043F\u0440\u0430\u043A\u0442\u0438\u043A\u0435 \u0432 Replay. \u0423\u0440\u043E\u043A 12 \u043D\u0430 \u0433\u043B\u0430\u0432\u043D\u043E\u0439 \u0442\u043E\u0436\u0435 \u0432\u0435\u0434\u0451\u0442 \u0442\u0443\u0434\u0430.",
+      "pt": "Abra Aprender para cap\xEDtulos sobre candles, swings, BOS, CHoCH, FVG e mais, com pr\xE1tica no Replay. A li\xE7\xE3o 12 da home tamb\xE9m aponta para l\xE1."
+    },
+    "keywords": {
+      "en": [
+        "lesson 12",
+        "market structure",
+        "smart money",
+        "learn"
+      ],
+      "de": [
+        "lektion 12",
+        "marktstruktur",
+        "smart money",
+        "lernen"
+      ],
+      "tr": [
+        "ders 12",
+        "piyasa yap\u0131s\u0131",
+        "\xF6\u011Fren"
+      ],
+      "ar": [
+        "\u062F\u0631\u0633 12",
+        "\u0647\u064A\u0643\u0644",
+        "\u062A\u0639\u0644\u0651\u0645"
+      ],
+      "es": [
+        "lecci\xF3n 12",
+        "estructura",
+        "aprender"
+      ],
+      "ru": [
+        "\u0443\u0440\u043E\u043A 12",
+        "\u0441\u0442\u0440\u0443\u043A\u0442\u0443\u0440\u0430",
+        "\u043E\u0431\u0443\u0447\u0435\u043D\u0438\u0435"
+      ],
+      "pt": [
+        "li\xE7\xE3o 12",
+        "estrutura",
+        "aprender"
+      ]
+    },
+    "link": {
+      "path": "/learn/",
+      "label": {
+        "en": "Learn",
+        "de": "Lernen",
+        "tr": "\xD6\u011Fren",
+        "ar": "\u062A\u0639\u0644\u0651\u0645",
+        "es": "Aprender",
+        "ru": "\u041E\u0431\u0443\u0447\u0435\u043D\u0438\u0435",
+        "pt": "Aprender"
+      }
+    },
+    "related": [
+      "learn-fvg",
+      "no-signals"
+    ]
   }
 ];

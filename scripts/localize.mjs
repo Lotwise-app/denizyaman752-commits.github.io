@@ -226,6 +226,48 @@ export const PAGE_SPECS = [
     },
   },
   {
+    src: path.join("learn", "index.html"),
+    key: "learn",
+    enPath: "/learn/",
+    meta: {
+      en: {
+        title: "Lotwise – Learn market structure & Smart Money terms",
+        description:
+          "Beginner guide to candles, swings, BOS, CHoCH, FVG, Order Blocks and more. Concepts for reading charts – not trading signals.",
+      },
+      de: {
+        title: "Lotwise – Marktstruktur & Smart-Money-Begriffe lernen",
+        description:
+          "Einsteigerleitfaden zu Kerzen, Swings, BOS, CHoCH, FVG, Order Blocks und mehr. Konzepte zum Chartlesen – keine Trading-Signale.",
+      },
+      tr: {
+        title: "Lotwise – Piyasa yapısı ve Smart Money terimlerini öğren",
+        description:
+          "Mumlar, swing’ler, BOS, CHoCH, FVG, Order Block ve daha fazlası için başlangıç rehberi. Grafik okuma kavramları – alım-satım sinyali yok.",
+      },
+      ar: {
+        title: "Lotwise – تعلّم هيكل السوق ومصطلحات Smart Money",
+        description:
+          "دليل للمبتدئين عن الشموع والـ Swings وBOS وCHoCH وFVG وOrder Blocks وغيرها. مفاهيم لقراءة الرسوم – بلا إشارات تداول.",
+      },
+      es: {
+        title: "Lotwise – Aprende estructura de mercado y términos Smart Money",
+        description:
+          "Guía para principiantes sobre velas, swings, BOS, CHoCH, FVG, Order Blocks y más. Conceptos para leer gráficos – sin señales de trading.",
+      },
+      ru: {
+        title: "Lotwise – Структура рынка и термины Smart Money",
+        description:
+          "Гид для начинающих: свечи, swings, BOS, CHoCH, FVG, Order Blocks и другое. Понятия для чтения графиков – без торговых сигналов.",
+      },
+      pt: {
+        title: "Lotwise – Aprenda estrutura de mercado e termos Smart Money",
+        description:
+          "Guia para iniciantes sobre candles, swings, BOS, CHoCH, FVG, Order Blocks e mais. Conceitos para ler gráficos – sem sinais de trading.",
+      },
+    },
+  },
+  {
     src: path.join("news", "index.html"),
     key: "news",
     enPath: "/news/",

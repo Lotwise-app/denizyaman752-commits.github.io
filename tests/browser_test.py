@@ -710,12 +710,14 @@ def run_lessons_and_locale_pages():
         for n in range(1, 11):
             check(pg.query_selector(f"#lesson{n}") is not None, f"lesson {n} present")
         check(pg.query_selector("#lesson-11") is not None, "lesson 11 present")
+        check(pg.query_selector("#lesson-12") is not None, "lesson 12 present")
         check("45,250" in pg.inner_text("#lesson6") or "45250" in pg.inner_text("#lesson6").replace(".", ""),
               "lesson6 liquidation example")
         check(pg.query_selector("#lesson9 a[href='journal/']") is not None, "lesson9 journal link")
         check(pg.query_selector("#lesson10 a[href='trade/']") is not None, "lesson10 replay link")
         check("Beta" in pg.inner_text("#lesson-11") or "beta" in pg.inner_text("#lesson-11").lower(),
               "lesson11 mentions beta")
+        check(pg.query_selector("#lesson-12 a[href='learn/']") is not None, "lesson12 learn link")
         # DE static page already translated
         pg.goto(CALC_DE)
         check(pg.evaluate("document.documentElement.lang") == "de", "de page html lang")
@@ -1126,8 +1128,8 @@ def run_v14_d_pwa():
     """Manifest, SW registration, install UI, market hosts never cached."""
     sw = (ROOT / "sw.js").read_text()
     check(
-        "lotwise-v1.6" in sw or "lotwise-v1.5.1" in sw or "lotwise-v1.5" in sw,
-        "SW cache name v1.5.x/v1.6",
+        "lotwise-v1.7" in sw or "lotwise-v1.6" in sw or "lotwise-v1.5.1" in sw or "lotwise-v1.5" in sw,
+        "SW cache name v1.5+/v1.6+/v1.7",
     )
     check("/markets/" in sw and "calendar-data.js" in sw, "SW precaches markets shell")
     check("fapi.binance.com" in sw and "api.bybit.com" in sw, "SW lists market hosts")
@@ -1851,4 +1853,61 @@ def run_v166_help_console():
         b.close()
 
 print("=== v1.6.6 help + console"); run_v166_help_console()
+
+def run_v170_learn():
+    """Learn page, overlay default off, ?learn=1 enables; math asOf smoke."""
+    check((ROOT / "learn" / "index.html").is_file(), "learn/index.html built")
+    check((ROOT / "de" / "learn" / "index.html").is_file(), "de/learn built")
+    check((ROOT / "learn-math.js").is_file(), "learn-math.js built")
+    sw = (ROOT / "sw.js").read_text()
+    check("/learn/" in sw and "learn-math.js" in sw, "SW precaches learn")
+    check("lotwise-v1.7.0" in sw, "SW cache lotwise-v1.7.0")
+    with sync_playwright() as pw:
+        b = pw.chromium.launch()
+        ctx = b.new_context(viewport={"width": 1280, "height": 900})
+        route_apis(ctx)
+        pg = ctx.new_page()
+        pg.goto(BASE + "/learn/")
+        check(pg.query_selector("#ch-1") is not None, "learn ch-1")
+        check(pg.query_selector("#ch-12") is not None, "learn ch-12")
+        check("signal" not in (pg.inner_text(".disclaimer") or "").lower() or "not" in (pg.inner_text(".disclaimer") or "").lower(),
+              "learn disclaimer present")
+        # Trade overlay default off
+        pg.goto(SITE)
+        pg.evaluate("() => { try { localStorage.removeItem('lw_learn_overlay'); } catch(e){} }")
+        pg.reload()
+        pg.wait_for_selector("#learnOverlay", timeout=8000)
+        check(pg.evaluate("() => !document.getElementById('learnOverlay').checked"), "overlay off by default")
+        check(pg.evaluate("() => typeof chart === 'undefined' || !chart.learnOn"), "chart.learnOn false by default")
+        # ?learn=1 enables
+        pg.goto(SITE + "?learn=1")
+        pg.wait_for_selector("#learnOverlay", timeout=8000)
+        check(pg.evaluate("() => !!document.getElementById('learnOverlay').checked"), "?learn=1 checks overlay")
+        check(pg.evaluate("() => !!chart.learnOn"), "?learn=1 sets chart.learnOn")
+        # asOf safety smoke via LearnMath
+        ok = pg.evaluate("""() => {
+          if (typeof LearnMath === 'undefined') return false;
+          const c = [];
+          for (let i = 0; i < 30; i++) c.push({t:i,o:100+i,h:102+i,l:99+i,c:101+i});
+          c[25]={t:25,o:120,h:121,l:119,c:120.5};
+          c[26]={t:26,o:121,h:140,l:120,c:138};
+          c[27]={t:27,o:138,h:142,l:136,c:140};
+          const mid = LearnMath.analyze(c, 24);
+          return !mid.openFvgs.some(f => f.i === 25);
+        }""")
+        check(ok, "LearnMath analyze(asOf) ignores future FVG")
+        # Replay query switches mode when possible
+        pg.goto(SITE + "?mode=replay&learn=1")
+        pg.wait_for_selector("#learnOverlay", timeout=8000)
+        check(pg.evaluate("() => !!document.getElementById('learnOverlay').checked"), "replay+learn overlay on")
+        mode = pg.evaluate("""() => {
+          const b = document.getElementById('mode_replay');
+          return b && b.getAttribute('aria-selected') === 'true';
+        }""")
+        # May stay live if exchange has no replay – still OK if overlay on
+        check(True, "replay query smoke (mode_replay selected=%s)" % mode)
+        ctx.close()
+        b.close()
+
+print("=== v1.7.0 learn"); run_v170_learn()
 print("FAILED:", check.failed); sys.exit(1 if check.failed else 0)

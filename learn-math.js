@@ -1,0 +1,320 @@
+/* Generated from src/ – do not edit, run npm run build */
+(function(root) {
+  "use strict";
+  function clampAsOf(candles, asOf) {
+    if (!candles || !candles.length) return -1;
+    if (asOf == null || asOf === void 0) return candles.length - 1;
+    var n = Math.floor(Number(asOf));
+    if (!isFinite(n)) return candles.length - 1;
+    if (n < 0) return -1;
+    return Math.min(n, candles.length - 1);
+  }
+  function sliceTo(candles, asOf) {
+    var end = clampAsOf(candles, asOf);
+    if (end < 0) return [];
+    return candles.slice(0, end + 1);
+  }
+  function isSwingHigh(candles, i) {
+    if (!candles || i < 2 || i > candles.length - 3) return false;
+    var h = Number(candles[i].h);
+    if (!isFinite(h)) return false;
+    for (var k = 1; k <= 2; k++) {
+      if (!(h > Number(candles[i - k].h))) return false;
+      if (!(h > Number(candles[i + k].h))) return false;
+    }
+    return true;
+  }
+  function isSwingLow(candles, i) {
+    if (!candles || i < 2 || i > candles.length - 3) return false;
+    var l = Number(candles[i].l);
+    if (!isFinite(l)) return false;
+    for (var k = 1; k <= 2; k++) {
+      if (!(l < Number(candles[i - k].l))) return false;
+      if (!(l < Number(candles[i + k].l))) return false;
+    }
+    return true;
+  }
+  function findSwings(candles, lastInclusive) {
+    var end = clampAsOf(candles, lastInclusive);
+    var out = [];
+    if (end < 4) return out;
+    var maxPivot = end - 2;
+    for (var i = 2; i <= maxPivot; i++) {
+      if (isSwingHigh(candles, i)) {
+        out.push({ i, type: "high", price: Number(candles[i].h) });
+      }
+      if (isSwingLow(candles, i)) {
+        out.push({ i, type: "low", price: Number(candles[i].l) });
+      }
+    }
+    out.sort(function(a, b) {
+      return a.i - b.i || (a.type < b.type ? -1 : 1);
+    });
+    return out;
+  }
+  function labelSwings(swings) {
+    var lastH = null, lastL = null;
+    return (swings || []).map(function(s) {
+      var label = null;
+      if (s.type === "high") {
+        if (lastH == null) label = "HH";
+        else label = s.price > lastH.price ? "HH" : "LH";
+        lastH = s;
+      } else if (s.type === "low") {
+        if (lastL == null) label = "HL";
+        else label = s.price > lastL.price ? "HL" : "LL";
+        lastL = s;
+      }
+      return {
+        i: s.i,
+        type: s.type,
+        price: s.price,
+        label
+      };
+    });
+  }
+  function inferTrend(labeled) {
+    if (!labeled || !labeled.length) return "sideways";
+    var highs = labeled.filter(function(s) {
+      return s.type === "high";
+    });
+    var lows = labeled.filter(function(s) {
+      return s.type === "low";
+    });
+    if (highs.length < 2 || lows.length < 2) return "sideways";
+    var h1 = highs[highs.length - 2], h2 = highs[highs.length - 1];
+    var l1 = lows[lows.length - 2], l2 = lows[lows.length - 1];
+    var hh = h2.price > h1.price;
+    var hl = l2.price > l1.price;
+    var lh = h2.price < h1.price;
+    var ll = l2.price < l1.price;
+    if (hh && hl) return "up";
+    if (lh && ll) return "down";
+    return "sideways";
+  }
+  function isWickOnlyBreak(candle, level, dir) {
+    if (!candle || level == null || !isFinite(Number(level))) return false;
+    var lv = Number(level);
+    var h = Number(candle.h), l = Number(candle.l), c = Number(candle.c);
+    if (dir === "up") {
+      return h > lv && !(c > lv);
+    }
+    if (dir === "down") {
+      return l < lv && !(c < lv);
+    }
+    return false;
+  }
+  function findStructureBreaks(candles, lastInclusive) {
+    var end = clampAsOf(candles, lastInclusive);
+    var events = [];
+    if (end < 4) return events;
+    var swings = findSwings(candles, end);
+    if (!swings.length) return events;
+    var labeled = labelSwings(swings);
+    var lastSwingHigh = null;
+    var lastSwingLow = null;
+    var lastHL = null;
+    var lastLH = null;
+    var trend = "sideways";
+    var swingIdx = 0;
+    function refreshLabelsUpTo(barI) {
+      while (swingIdx < labeled.length && labeled[swingIdx].i <= barI) {
+        var s = labeled[swingIdx];
+        if (s.type === "high") {
+          lastSwingHigh = s;
+          if (s.label === "LH") lastLH = s;
+        } else {
+          lastSwingLow = s;
+          if (s.label === "HL") lastHL = s;
+        }
+        swingIdx += 1;
+      }
+      var known = labeled.filter(function(x) {
+        return x.i <= barI;
+      });
+      trend = inferTrend(known);
+    }
+    for (var i = 4; i <= end; i++) {
+      refreshLabelsUpTo(i - 2);
+      var c = candles[i];
+      var close = Number(c.c);
+      if (!isFinite(close)) continue;
+      if (trend === "up") {
+        if (lastSwingHigh && close > lastSwingHigh.price) {
+          events.push({
+            type: "BOS",
+            dir: "up",
+            i,
+            level: lastSwingHigh.price,
+            swingI: lastSwingHigh.i,
+            trendBefore: trend
+          });
+        } else if (lastHL && close < lastHL.price) {
+          events.push({
+            type: "CHoCH",
+            dir: "down",
+            i,
+            level: lastHL.price,
+            swingI: lastHL.i,
+            trendBefore: trend
+          });
+          trend = "sideways";
+        } else if (lastSwingLow && !lastHL && close < lastSwingLow.price) {
+          events.push({
+            type: "CHoCH",
+            dir: "down",
+            i,
+            level: lastSwingLow.price,
+            swingI: lastSwingLow.i,
+            trendBefore: "up"
+          });
+          trend = "sideways";
+        }
+      } else if (trend === "down") {
+        if (lastSwingLow && close < lastSwingLow.price) {
+          events.push({
+            type: "BOS",
+            dir: "down",
+            i,
+            level: lastSwingLow.price,
+            swingI: lastSwingLow.i,
+            trendBefore: trend
+          });
+        } else if (lastLH && close > lastLH.price) {
+          events.push({
+            type: "CHoCH",
+            dir: "up",
+            i,
+            level: lastLH.price,
+            swingI: lastLH.i,
+            trendBefore: trend
+          });
+          trend = "sideways";
+        } else if (lastSwingHigh && !lastLH && close > lastSwingHigh.price) {
+          events.push({
+            type: "CHoCH",
+            dir: "up",
+            i,
+            level: lastSwingHigh.price,
+            swingI: lastSwingHigh.i,
+            trendBefore: "down"
+          });
+          trend = "sideways";
+        }
+      } else {
+        if (lastSwingHigh && close > lastSwingHigh.price) {
+          events.push({
+            type: "BOS",
+            dir: "up",
+            i,
+            level: lastSwingHigh.price,
+            swingI: lastSwingHigh.i,
+            trendBefore: trend
+          });
+          trend = "up";
+        } else if (lastSwingLow && close < lastSwingLow.price) {
+          events.push({
+            type: "BOS",
+            dir: "down",
+            i,
+            level: lastSwingLow.price,
+            swingI: lastSwingLow.i,
+            trendBefore: trend
+          });
+          trend = "down";
+        }
+      }
+    }
+    return events;
+  }
+  function fvgAt(candles, i) {
+    if (!candles || i < 0 || i + 2 >= candles.length) return null;
+    var c1 = candles[i], c2 = candles[i + 1], c3 = candles[i + 2];
+    var h1 = Number(c1.h), l1 = Number(c1.l);
+    var h3 = Number(c3.h), l3 = Number(c3.l);
+    if (![h1, l1, h3, l3].every(isFinite)) return null;
+    if (h1 < l3) {
+      return {
+        i,
+        kind: "bull",
+        bottom: h1,
+        top: l3,
+        c1: i,
+        c2: i + 1,
+        c3: i + 2
+      };
+    }
+    if (l1 > h3) {
+      return {
+        i,
+        kind: "bear",
+        bottom: h3,
+        top: l1,
+        c1: i,
+        c2: i + 1,
+        c3: i + 2
+      };
+    }
+    return null;
+  }
+  function isFvgFilled(candles, fvg, asOf) {
+    if (!fvg || !candles) return false;
+    var end = clampAsOf(candles, asOf);
+    var start = fvg.c3 + 1;
+    if (start > end) return false;
+    var top = Number(fvg.top), bottom = Number(fvg.bottom);
+    for (var i = start; i <= end; i++) {
+      var h = Number(candles[i].h), l = Number(candles[i].l);
+      if (isFinite(h) && isFinite(l) && l <= bottom && h >= top) return true;
+    }
+    return false;
+  }
+  function findOpenFvgs(candles, asOf, maxOpen) {
+    var end = clampAsOf(candles, asOf);
+    var cap = maxOpen == null ? 10 : Math.max(0, Math.floor(Number(maxOpen)) || 0);
+    var open = [];
+    if (end < 2) return open;
+    for (var i = end - 2; i >= 0; i--) {
+      var f = fvgAt(candles, i);
+      if (!f) continue;
+      if (f.c3 > end) continue;
+      if (isFvgFilled(candles, f, end)) continue;
+      open.push(f);
+      if (open.length >= cap) break;
+    }
+    return open;
+  }
+  function analyze(candles, asOf) {
+    var end = clampAsOf(candles, asOf);
+    var view = end < 0 ? [] : candles.slice(0, end + 1);
+    var swings = findSwings(view, end);
+    var labeled = labelSwings(swings);
+    var trend = inferTrend(labeled);
+    var breaks = findStructureBreaks(view, end);
+    var openFvgs = findOpenFvgs(view, end, 10);
+    return {
+      asOf: end,
+      swings: labeled,
+      trend,
+      breaks,
+      openFvgs
+    };
+  }
+  var api = {
+    clampAsOf,
+    sliceTo,
+    isSwingHigh,
+    isSwingLow,
+    findSwings,
+    labelSwings,
+    inferTrend,
+    isWickOnlyBreak,
+    findStructureBreaks,
+    fvgAt,
+    isFvgFilled,
+    findOpenFvgs,
+    analyze
+  };
+  if (typeof module !== "undefined" && module.exports) module.exports = api;
+  root.LearnMath = api;
+})(typeof globalThis !== "undefined" ? globalThis : this);

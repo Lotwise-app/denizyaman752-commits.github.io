@@ -16,7 +16,7 @@ const LANGS = ["ar", "es", "ru", "pt"];
 
 /** Keys from common.json that belong on every page (not markets-only). */
 const SHARED_COMMON = new Set([
-  "navCalc", "navTrade", "navJournal", "navMarkets", "navContact", "navPrivacy",
+  "navCalc", "navTrade", "navJournal", "navLearn", "navMarkets", "navContact", "navPrivacy",
   "free", "bug", "changes", "reportTranslation",
   "langSuggest", "langKeep", "langSwitch",
   "safetyNoSignals", "safetyVirtual", "safetyNoOrders",
@@ -179,6 +179,30 @@ function mergeHelp(extra) {
   console.log("merged help-data.js entries", data.length);
 }
 
+function mergeLearn(common) {
+  const file = path.join(SRC, "learn", "index.html");
+  if (!fs.existsSync(file)) {
+    console.log("skip learn (missing)");
+    return;
+  }
+  let html = fs.readFileSync(file, "utf8");
+  const { T } = extractT(html);
+  const pack = readJson("learn.json");
+  ensureFooterKeys(T);
+  const allLangs = ["en", "de", "tr", "ar", "es", "ru", "pt"];
+  for (const lang of allLangs) {
+    const shared = pick(common[lang] || {}, SHARED_COMMON);
+    const learn = pack[lang] || {};
+    // Keep existing page chrome, then overlay learn pack + shared nav
+    T[lang] = Object.assign({}, T.en || {}, T[lang] || {}, learn, shared);
+    // Ensure navLearn from pack/chrome wins when present
+    if (learn.navLearn) T[lang].navLearn = learn.navLearn;
+  }
+  if (!T.de || !T.tr) throw new Error("learn/index.html missing de/tr after merge");
+  fs.writeFileSync(file, replaceT(html, T));
+  console.log("merged learn/index.html →", Object.keys(T).join(","));
+}
+
 const common = readJson("common.json");
 const helpExtra = readJson("help-extra.json");
 mergePage("index.html", "calc.json", common);
@@ -187,5 +211,6 @@ mergePage(path.join("journal", "index.html"), "journal.json", common);
 mergePage(path.join("kontakt", "index.html"), "kontakt.json", common);
 mergePage(path.join("datenschutz", "index.html"), "datenschutz.json", common);
 mergeMarkets(common);
+mergeLearn(common);
 mergeHelp(helpExtra);
 console.log("inject-locales done");

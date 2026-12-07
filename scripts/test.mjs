@@ -69,7 +69,7 @@ function snapshotBuilt() {
   }
   // Locale mirrors are generated at build time (not authored under src/)
   for (const lang of ["de", "tr", "ar", "es", "ru", "pt"]) {
-    for (const sub of ["index.html", path.join("trade", "index.html"), path.join("journal", "index.html"), path.join("markets", "index.html"), path.join("news", "index.html"), path.join("kontakt", "index.html"), path.join("datenschutz", "index.html")]) {
+    for (const sub of ["index.html", path.join("trade", "index.html"), path.join("journal", "index.html"), path.join("learn", "index.html"), path.join("markets", "index.html"), path.join("news", "index.html"), path.join("kontakt", "index.html"), path.join("datenschutz", "index.html")]) {
       const rel = path.join(lang, sub);
       const out = path.join(ROOT, rel);
       if (!fs.existsSync(out)) fail(`built locale missing: ${rel}`);
@@ -142,6 +142,9 @@ function checkCacheBust() {
 function checkLocalePages() {
   const need = [
     path.join("markets", "index.html"),
+    path.join("learn", "index.html"),
+    path.join("de", "learn", "index.html"),
+    path.join("ar", "learn", "index.html"),
     path.join("de", "markets", "index.html"),
     path.join("tr", "markets", "index.html"),
     path.join("ar", "markets", "index.html"),
@@ -213,6 +216,13 @@ process.stdout.write(markets.stdout);
 if (markets.stderr) process.stderr.write(markets.stderr);
 if (!/\b0 failed\b/.test(markets.stdout)) fail('markets_math_test.js did not report "0 failed"');
 console.log('OK: markets_math_test.js reported "0 failed"');
+
+console.log("→ learn_math_test.js");
+const learnMath = run(process.execPath, [path.join("tests", "learn_math_test.js"), "."]);
+process.stdout.write(learnMath.stdout);
+if (learnMath.stderr) process.stderr.write(learnMath.stderr);
+if (!/\b0 failed\b/.test(learnMath.stdout)) fail('learn_math_test.js did not report "0 failed"');
+console.log('OK: learn_math_test.js reported "0 failed"');
 
 console.log("→ markets_i18n_test.js");
 const marketsI18n = run(process.execPath, [path.join("tests", "markets_i18n_test.js")]);

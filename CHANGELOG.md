@@ -1,3 +1,18 @@
+## v1.7.0
+
+### Learn
+- New **/learn/** page in EN/DE/TR/AR/ES/RU/PT: market structure & Smart Money terms for beginners (candles, swings, BOS, CHoCH, liquidity/sweep, FVG, Order Block, retest, premium/discount, combined study flow, A–Z glossary).
+- Chapters include Long/Short diagram pairs, takeaways, common mistakes, mini-quizzes, and “Practice in Replay →” (`?mode=replay&learn=1`).
+- Concepts only – **no trading signals** or buy/sell recommendations.
+
+### Practice overlay
+- Toggle **Learning aid: Structure · FVG** on the Practice chart (default off, persisted as `lw_learn_overlay`).
+- Draws swings (HH/HL/LH/LL), BOS/CHoCH, and open FVGs on **closed** candles only; Replay-safe `asOf` via `learn-math.js`.
+
+### Links & chrome
+- Nav/footer Learn link; sitemap `/learn/` × 7 langs; SW precache; homepage lesson 12; journal Setup `?` → Learn chapter; help Q&As for FVG/BOS/CHoCH/Order Block/Sweep/Liquidity/HH-HL (refuses “Should I buy the FVG?”).
+- Version and service worker cache `lotwise-v1.7.0`.
+
 # Changelog
 
 ## v1.6.6

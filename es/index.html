@@ -72,7 +72,9 @@ header{border-bottom:1px solid var(--line);background:linear-gradient(180deg,#0E
         <a href="./" aria-current="page" data-i18n="navCalc">Calculadora</a>
         <a href="trade/" data-i18n="navTrade">Práctica</a>
         <a href="journal/" data-i18n="navJournal">Diario</a>
-        <a href="markets/" data-i18n="navMarkets">Mercados hoy</a>
+        
+<a href="learn/" data-i18n="navLearn">Aprender</a>
+<a href="markets/" data-i18n="navMarkets">Mercados hoy</a>
       <a href="news/" data-i18n="navNews">Noticias</a>
       </nav>
       <div class="lang"><label class="lang-label"><span class="visually-hidden">Idioma</span><select id="langSelect" class="lang-select" aria-label="Idioma" data-i18n-aria="langAria" data-en-path="/"><option value="en" lang="en" hreflang="en">English</option><option value="de" lang="de" hreflang="de">Deutsch</option><option value="tr" lang="tr" hreflang="tr">Türkçe</option><option value="ar" lang="ar" hreflang="ar">العربية</option><option value="es" lang="es" hreflang="es" selected>Español</option><option value="ru" lang="ru" hreflang="ru">Русский</option><option value="pt" lang="pt-BR" hreflang="pt-BR">Português (Brasil)</option></select></label></div>
@@ -205,8 +207,8 @@ button.group{display:flex;align-items:center;gap:8px;width:100%;background:none;
 .btn{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:10px;background:var(--accent);color:#fff;font-weight:600;text-decoration:none;white-space:nowrap}
 </style>
 <section class="wrap learn" id="learn">
-  <h2 data-i18n="lTitle">Aprende gestión de riesgo en 11 lecciones breves</h2>
-  <p class="lead" data-i18n="lLead">Once lecciones cortas. Prueba cada ejemplo en la calculadora de arriba.</p>
+  <h2 data-i18n="lTitle">Aprende gestión de riesgo en 12 lecciones cortas</h2>
+  <p class="lead" data-i18n="lLead">Doce lecciones cortas. Prueba cada ejemplo en la calculadora de arriba.</p>
   <div class="lessons">
     <article class="lesson" id="lesson1"><span class="n">1</span><h3 data-i18n="l1h">Primero el riesgo, luego el tamaño</h3><p data-i18n="l1p">Decide cuánto puedes perder en una operación; la distancia al stop fija el tamaño. El apalancamiento cambia el margen, no el riesgo.</p><p class="ex" data-i18n="l1e">Cuenta 1,000 USDT · 1% riesgo = 10 USDT · stop a 2% → posición 500 USDT (antes de comisiones y deslizamiento – la calculadora los incluye y muestra un poco menos)</p></article>
     <article class="lesson" id="lesson2"><span class="n">2</span><h3 data-i18n="l2h">El stop va donde la idea falla</h3><p data-i18n="l2p">Coloca el Stop-Loss donde el precio demuestra que tu idea está mal, no donde la pérdida parece pequeña. Luego dimensiona al stop, nunca al revés.</p><p class="ex" data-i18n="l2e">Stop más amplio → posición menor. Mismo riesgo en USDT.</p></article>
@@ -219,6 +221,7 @@ button.group{display:flex;align-items:center;gap:8px;width:100%;background:none;
     <article class="lesson" id="lesson9"><span class="n">9</span><h3 data-i18n="l9h">Lleva un diario</h3><p data-i18n="l9p">Registra cada operación, también las pérdidas. Mide en R, marca roturas de reglas con honestidad y revisa una vez por semana.</p><p class="ex"><span data-i18n="l9e">Abre el Diario, guarda una práctica y revisa Estadísticas.</span> <a href="journal/" data-i18n="l9a">Ir al Diario →</a></p></article>
     <article class="lesson" id="lesson10"><span class="n">10</span><h3 data-i18n="l10h">Practica con Replay</h3><p data-i18n="l10p">Decide antes de cada vela. Pon stop y objetivo primero. Evalúa solo tras al menos 20 operaciones – no tras una ganancia de suerte.</p><p class="ex"><span data-i18n="l10e">Cambia Práctica a Replay, elige un día pasado y haz 20 operaciones con riesgo fijo.</span> <a href="trade/" data-i18n="l10a">Abrir Replay →</a></p></article>
     <article class="lesson" id="lesson-11"><span class="n">11</span><h3 data-i18n="l11h">Correlación y Beta</h3><p data-i18n="l11p">La correlación muestra cuán parecido se mueve un coin con Bitcoin (−1 a +1). La beta muestra la fuerza: beta 2 ≈ el doble de movimiento que BTC. Memecoins con beta alta implican más riesgo con el mismo presupuesto en USDT → posición más pequeña. Ambas cambian con el tiempo.</p><div class="ex"><svg viewBox="0 0 320 120" width="100%" height="120" role="img" aria-label="BTC vs coin scatter sketch" style="max-width:320px;background:#0B1220;border-radius:8px;border:1px solid #24314F"><line x1="20" y1="100" x2="300" y2="100" stroke="#24314F"/><line x1="20" y1="100" x2="20" y2="10" stroke="#24314F"/><line x1="30" y1="90" x2="290" y2="20" stroke="#F59E0B" stroke-width="2"/><circle cx="70" cy="78" r="3" fill="#93C5FD"/><circle cx="110" cy="70" r="3" fill="#93C5FD"/><circle cx="150" cy="55" r="3" fill="#93C5FD"/><circle cx="190" cy="48" r="3" fill="#93C5FD"/><circle cx="230" cy="35" r="3" fill="#93C5FD"/><circle cx="260" cy="28" r="3" fill="#93C5FD"/><text x="24" y="14" fill="#93A2C0" font-size="10">coin %</text><text x="250" y="114" fill="#93A2C0" font-size="10">BTC %</text></svg><p data-i18n="l11e">Ejemplo: mismo riesgo 10 USDT. Un coin que oscila el doble que BTC necesita aproximadamente la mitad de tamaño con el mismo stop en %. Abre la calculadora y compara.</p> <a href="./" data-i18n="l11a">Abrir calculadora →</a></div></article>
+    <article class="lesson" id="lesson-12"><span class="n">12</span><h3 data-i18n="l12h">Estructura de mercado y términos Smart Money</h3><p data-i18n="l12p">Velas, swings, BOS, CHoCH, FVG, Order Blocks y más – conceptos para leer gráficos, no señales. Abre Aprender para capítulos cortos, quizzes y práctica en Replay con el overlay de estructura.</p><p class="ex"><span data-i18n="l12e">Estudia las definiciones y practica ver estructura en Replay con riesgo fijo.</span> <a href="learn/" data-i18n="l12a">Abrir Aprender →</a></p></article>
   </div>
   <div class="hire">
     <div><h2 data-i18n="hTitle">¿Quieres tu propia herramienta?</h2><p data-i18n="hText">Calculadoras de trading a medida, informes Excel y automatización de datos con Python. English, Deutsch, Türkçe.</p></div>
@@ -234,7 +237,7 @@ footer a{color:var(--ink)}
 <footer>
   <div class="wrap">
     <div data-i18n="disclaimer">Solo cálculo. Sin señales, sin auto-trading, sin asesoramiento de inversión. Margen y costos son estimaciones; con gaps la pérdida puede ser mayor. La liquidación es solo estimación (lección 6) – cada exchange calcula distinto.</div>
-    <div>Lotwise v1.6.6 · <a href="./" data-i18n="navCalc">Calculadora</a> · <a href="trade/" data-i18n="navTrade">Práctica</a> · <a href="journal/" data-i18n="navJournal">Diario</a> · <a href="markets/" data-i18n="navMarkets">Mercados hoy</a> · <a href="news/" data-i18n="navNews">Noticias</a> · <a href="kontakt/" data-i18n="navContact">Contacto</a> · <a href="datenschutz/" data-i18n="navPrivacy">Privacidad</a> · <a href="https://github.com/denizyaman752-commits/trading-companion">GitHub</a> · <a href="https://github.com/denizyaman752-commits/trading-companion/issues" data-i18n="bug">Reportar un error</a> · <a href="https://github.com/Lotwise-app/lotwise-app.github.io/issues/new?template=translation.yml" data-i18n="reportTranslation">Reportar un problema de traducción</a></div>
+    <div>Lotwise v1.7.0 · <a href="./" data-i18n="navCalc">Calculadora</a> · <a href="trade/" data-i18n="navTrade">Práctica</a> · <a href="journal/" data-i18n="navJournal">Diario</a> · <a href="learn/" data-i18n="navLearn">Aprender</a> · <a href="markets/" data-i18n="navMarkets">Mercados hoy</a> · <a href="news/" data-i18n="navNews">Noticias</a> · <a href="kontakt/" data-i18n="navContact">Contacto</a> · <a href="datenschutz/" data-i18n="navPrivacy">Privacidad</a> · <a href="https://github.com/denizyaman752-commits/trading-companion">GitHub</a> · <a href="https://github.com/denizyaman752-commits/trading-companion/issues" data-i18n="bug">Reportar un error</a> · <a href="https://github.com/Lotwise-app/lotwise-app.github.io/issues/new?template=translation.yml" data-i18n="reportTranslation">Reportar un problema de traducción</a></div>
   </div>
 </footer>
 <script src="../engine.js?v=c8d100cb"></script>
@@ -744,8 +747,8 @@ var __spreadProps = (a, b) => __defProps(a, __getOwnPropDescs(b));
       riskUnitAria: "Risk unit",
       tabsAria: "Calculator",
       langAria: "Language",
-      lTitle: "Learn risk management in 11 short lessons",
-      lLead: "Eleven short lessons. Try every example in the calculator above.",
+      lTitle: "Learn risk management in 12 short lessons",
+      lLead: "Twelve short lessons. Try every example in the calculator above.",
       l1h: "Risk first, size second",
       l1p: "Decide how much you may lose on one trade, then let the stop distance set the position size. Leverage changes the margin, not the risk.",
       l1e: "1,000 USDT account \xB7 1% risk = 10 USDT \xB7 stop 2% away \u2192 position 500 USDT (before fees and slippage \u2013 the calculator includes them, so it shows a bit less)",
@@ -779,6 +782,10 @@ var __spreadProps = (a, b) => __defProps(a, __getOwnPropDescs(b));
       l10e: "Switch Practice to Replay, pick a past day, and take 20 trades with fixed risk.",
       l10a: "Open Replay \u2192",
       l11a: "Open calculator \u2192",
+      l12h: "Market structure & Smart Money terms",
+      l12p: "Candles, swings, BOS, CHoCH, FVG, Order Blocks and more \u2013 concepts for reading charts, not signals. Open Learn for short chapters, quizzes and Replay practice with the structure overlay.",
+      l12e: "Study the definitions, then practise spotting structure in Replay with fixed risk.",
+      l12a: "Open Learn \u2192",
       l11e: "Example: same 10 USDT risk. A coin that swings twice as much as BTC needs roughly half the position size for the same stop distance in %. Open the calculator and compare.",
       l11p: "Correlation shows how similarly a coin moves with Bitcoin (from \u22121 to +1). Beta shows how strongly: beta 2 means the coin moved about twice as much as BTC on average. High-beta memecoins mean higher risk for the same USDT risk budget \u2192 use a smaller position. Correlation and beta change over time.",
       l11h: "Correlation and Beta",
@@ -853,6 +860,7 @@ var __spreadProps = (a, b) => __defProps(a, __getOwnPropDescs(b));
       navCalc: "Calculator",
       navTrade: "Practice",
       navJournal: "Journal",
+      navLearn: "Learn",
       navMarkets: "Markets today",
       tabPs: "Position size + R:R",
       tabPnl: "Trade PnL",
@@ -936,8 +944,8 @@ var __spreadProps = (a, b) => __defProps(a, __getOwnPropDescs(b));
       riskUnitAria: "Risiko-Einheit",
       tabsAria: "Rechner",
       langAria: "Sprache",
-      lTitle: "Risikomanagement in 11 kurzen Lektionen",
-      lLead: "Elf kurze Lektionen. Probiere jedes Beispiel im Rechner oben aus.",
+      lTitle: "Risikomanagement in 12 kurzen Lektionen",
+      lLead: "Zw\xF6lf kurze Lektionen. Probiere jedes Beispiel im Rechner oben aus.",
       l1h: "Erst das Risiko, dann die Gr\xF6\xDFe",
       l1p: "Leg fest, wie viel du bei einem Trade verlieren darfst. Dann bestimmt der Abstand zum Stop die Positionsgr\xF6\xDFe. Der Hebel \xE4ndert die Margin, nicht das Risiko.",
       l1e: "Konto 1.000 USDT \xB7 1 % Risiko = 10 USDT \xB7 Stop 2 % entfernt \u2192 Position 500 USDT (vor Geb\xFChren und Slippage \u2013 der Rechner zieht sie ab und zeigt daher etwas weniger)",
@@ -971,6 +979,10 @@ var __spreadProps = (a, b) => __defProps(a, __getOwnPropDescs(b));
       l10e: "Stelle \xDCben auf Replay, w\xE4hle einen vergangenen Tag und mache 20 Trades mit festem Risiko.",
       l10a: "Replay \xF6ffnen \u2192",
       l11a: "Rechner \xF6ffnen \u2192",
+      l12h: "Marktstruktur & Smart-Money-Begriffe",
+      l12p: "Kerzen, Swings, BOS, CHoCH, FVG, Order Blocks und mehr \u2013 Konzepte zum Chartlesen, keine Signale. Unter Lernen findest du kurze Kapitel, Quizzes und Replay-\xDCbung mit Struktur-Overlay.",
+      l12e: "Lerne die Definitionen, dann \xFCbe Struktur im Replay mit festem Risiko.",
+      l12a: "Lernen \xF6ffnen \u2192",
       l11e: "Beispiel: gleiches Risiko 10 USDT. Ein Coin, der doppelt so stark schwankt wie BTC, braucht bei gleichem Stop in % etwa die halbe Positionsgr\xF6\xDFe. \xD6ffne den Rechner und vergleiche.",
       l11p: "Korrelation zeigt, wie \xE4hnlich sich ein Coin mit Bitcoin bewegt (\u22121 bis +1). Beta zeigt, wie stark: Beta 2 hei\xDFt etwa doppelt so starke Bewegung wie BTC. Memecoins mit hohem Beta bedeuten h\xF6heres Risiko bei gleichem USDT-Risiko \u2192 kleinere Position. Beides \xE4ndert sich mit der Zeit.",
       l11h: "Korrelation und Beta",
@@ -1045,6 +1057,7 @@ var __spreadProps = (a, b) => __defProps(a, __getOwnPropDescs(b));
       navCalc: "Rechner",
       navTrade: "\xDCben",
       navJournal: "Journal",
+      navLearn: "Lernen",
       navMarkets: "Markt heute",
       tabPs: "Positionsgr\xF6\xDFe + R:R",
       tabPnl: "Gewinn/Verlust",
@@ -1128,8 +1141,8 @@ var __spreadProps = (a, b) => __defProps(a, __getOwnPropDescs(b));
       riskUnitAria: "Risk birimi",
       tabsAria: "Hesaplay\u0131c\u0131",
       langAria: "Dil",
-      lTitle: "11 k\u0131sa derste risk y\xF6netimi \xF6\u011Fren",
-      lLead: "On bir k\u0131sa ders. Yukar\u0131daki hesaplay\u0131c\u0131da her \xF6rne\u011Fi dene.",
+      lTitle: "12 k\u0131sa derste risk y\xF6netimi \xF6\u011Fren",
+      lLead: "On iki k\u0131sa ders. Yukar\u0131daki hesaplay\u0131c\u0131da her \xF6rne\u011Fi dene.",
       l1h: "\xD6nce risk, sonra b\xFCy\xFCkl\xFCk",
       l1p: "Bir i\u015Flemde ne kadar kaybedebilece\u011Fine karar ver; pozisyon b\xFCy\xFCkl\xFC\u011F\xFCn\xFC stop mesafesi belirlesin. Kald\u0131ra\xE7 teminat\u0131 de\u011Fi\u015Ftirir, riski de\u011Fil.",
       l1e: "1.000 USDT hesap \xB7 %1 risk = 10 USDT \xB7 stop %2 uzakta \u2192 pozisyon 500 USDT (komisyon ve kayma hari\xE7 \u2013 hesaplay\u0131c\u0131 bunlar\u0131 dahil eder, bu y\xFCzden biraz daha az g\xF6sterir)",
@@ -1163,6 +1176,10 @@ var __spreadProps = (a, b) => __defProps(a, __getOwnPropDescs(b));
       l10e: "Pratik'te Replay'e ge\xE7, ge\xE7mi\u015F bir g\xFCn se\xE7 ve sabit riskle 20 i\u015Flem yap.",
       l10a: "Replay'i a\xE7 \u2192",
       l11a: "Hesaplay\u0131c\u0131y\u0131 a\xE7 \u2192",
+      l12h: "Piyasa yap\u0131s\u0131 ve Smart Money terimleri",
+      l12p: "Mumlar, swing\u2019ler, BOS, CHoCH, FVG, Order Block ve daha fazlas\u0131 \u2013 grafik okuma kavramlar\u0131, sinyal de\u011Fil. \xD6\u011Fren\u2019de k\u0131sa b\xF6l\xFCmler, quizler ve yap\u0131 katman\u0131yla Replay prati\u011Fi var.",
+      l12e: "Tan\u0131mlar\u0131 \xF6\u011Frenin, sonra sabit riskle Replay\u2019de yap\u0131y\u0131 g\xF6r\xFCn.",
+      l12a: "\xD6\u011Fren\u2019i a\xE7 \u2192",
       l11e: "\xD6rnek: ayn\u0131 10 USDT risk. BTC\u2019den iki kat oynak bir coin, % stop mesafesi ayn\u0131ysa kabaca yar\u0131 pozisyon ister. Hesaplay\u0131c\u0131y\u0131 a\xE7\u0131p kar\u015F\u0131la\u015Ft\u0131r.",
       l11p: "Korelasyon, bir coinin Bitcoin ile ne kadar benzer hareket etti\u011Fini g\xF6sterir (\u22121 ile +1). Beta g\xFCc\xFC g\xF6sterir: beta 2 \u2248 BTC\u2019nin iki kat\u0131 hareket. Y\xFCksek betal\u0131 memecoinler ayn\u0131 USDT riskinde daha y\xFCksek risk demektir \u2192 daha k\xFC\xE7\xFCk pozisyon. \u0130kisi de zamanla de\u011Fi\u015Fir.",
       l11h: "Korelasyon ve Beta",
@@ -1237,6 +1254,7 @@ var __spreadProps = (a, b) => __defProps(a, __getOwnPropDescs(b));
       navCalc: "Hesaplay\u0131c\u0131",
       navTrade: "Pratik",
       navJournal: "G\xFCnl\xFCk",
+      navLearn: "\xD6\u011Fren",
       navMarkets: "Piyasa bug\xFCn",
       tabPs: "Pozisyon + R:R",
       tabPnl: "K\xE2r/Zarar",
@@ -1320,8 +1338,8 @@ var __spreadProps = (a, b) => __defProps(a, __getOwnPropDescs(b));
       riskUnitAria: "\u0648\u062D\u062F\u0629 \u0627\u0644\u0645\u062E\u0627\u0637\u0631\u0629",
       tabsAria: "\u0627\u0644\u062D\u0627\u0633\u0628\u0629",
       langAria: "\u0627\u0644\u0644\u063A\u0629",
-      lTitle: "\u062A\u0639\u0644\u0651\u0645 \u0625\u062F\u0627\u0631\u0629 \u0627\u0644\u0645\u062E\u0627\u0637\u0631 \u0641\u064A 11 \u062F\u0631\u0633\u064B\u0627 \u0642\u0635\u064A\u0631\u064B\u0627",
-      lLead: "\u0623\u062D\u062F \u0639\u0634\u0631 \u062F\u0631\u0633\u064B\u0627 \u0642\u0635\u064A\u0631\u064B\u0627. \u062C\u0631\u0651\u0628 \u0643\u0644 \u0645\u062B\u0627\u0644 \u0641\u064A \u0627\u0644\u062D\u0627\u0633\u0628\u0629 \u0623\u0639\u0644\u0627\u0647.",
+      lTitle: "\u062A\u0639\u0644\u0651\u0645 \u0625\u062F\u0627\u0631\u0629 \u0627\u0644\u0645\u062E\u0627\u0637\u0631 \u0641\u064A 12 \u062F\u0631\u0633\u064B\u0627 \u0642\u0635\u064A\u0631\u064B\u0627",
+      lLead: "\u0627\u062B\u0646\u0627 \u0639\u0634\u0631 \u062F\u0631\u0633\u064B\u0627 \u0642\u0635\u064A\u0631\u064B\u0627. \u062C\u0631\u0651\u0628 \u0643\u0644 \u0645\u062B\u0627\u0644 \u0641\u064A \u0627\u0644\u062D\u0627\u0633\u0628\u0629 \u0623\u0639\u0644\u0627\u0647.",
       l1h: "\u0627\u0644\u0645\u062E\u0627\u0637\u0631\u0629 \u0623\u0648\u0644\u064B\u0627\u060C \u062B\u0645 \u0627\u0644\u062D\u062C\u0645",
       l1p: "\u062D\u062F\u062F \u0643\u0645 \u064A\u0645\u0643\u0646\u0643 \u062E\u0633\u0627\u0631\u062A\u0647 \u0641\u064A \u0635\u0641\u0642\u0629 \u0648\u0627\u062D\u062F\u0629\u060C \u062B\u0645 \u064A\u062D\u062F\u062F \u0628\u0639\u062F \u0627\u0644\u0633\u062A\u0648\u0628 \u062D\u062C\u0645 \u0627\u0644\u0645\u0631\u0643\u0632. \u0627\u0644\u0631\u0627\u0641\u0639\u0629 \u0627\u0644\u0645\u0627\u0644\u064A\u0629 \u062A\u063A\u064A\u0651\u0631 \u0627\u0644\u0647\u0627\u0645\u0634\u060C \u0644\u0627 \u0627\u0644\u0645\u062E\u0627\u0637\u0631\u0629.",
       l1e: "1,000 USDT \u062D\u0633\u0627\u0628 \xB7 1% \u0645\u062E\u0627\u0637\u0631\u0629 = 10 USDT \xB7 \u0633\u062A\u0648\u0628 \u0639\u0644\u0649 \u0628\u064F\u0639\u062F 2% \u2192 \u0645\u0631\u0643\u0632 500 USDT (\u0642\u0628\u0644 \u0627\u0644\u0631\u0633\u0648\u0645 \u0648Slippage \u2013 \u0627\u0644\u062D\u0627\u0633\u0628\u0629 \u062A\u0636\u0645\u0651\u0647\u0645\u0627 \u0641\u062A\u0639\u0631\u0636 \u0623\u0642\u0644 \u0642\u0644\u064A\u0644\u064B\u0627)",
@@ -1355,6 +1373,10 @@ var __spreadProps = (a, b) => __defProps(a, __getOwnPropDescs(b));
       l10e: "\u0628\u062F\u0651\u0644 \u0627\u0644\u062A\u062F\u0631\u064A\u0628 \u0625\u0644\u0649 Replay\u060C \u0627\u062E\u062A\u0631 \u064A\u0648\u0645\u064B\u0627 \u0645\u0627\u0636\u064A\u064B\u0627\u060C \u0648\u0646\u0641\u0651\u0630 20 \u0635\u0641\u0642\u0629 \u0628\u0645\u062E\u0627\u0637\u0631\u0629 \u062B\u0627\u0628\u062A\u0629.",
       l10a: "\u0627\u0641\u062A\u062D Replay \u2192",
       l11a: "\u0627\u0641\u062A\u062D \u0627\u0644\u062D\u0627\u0633\u0628\u0629 \u2192",
+      l12h: "\u0647\u064A\u0643\u0644 \u0627\u0644\u0633\u0648\u0642 \u0648\u0645\u0635\u0637\u0644\u062D\u0627\u062A Smart Money",
+      l12p: "\u0627\u0644\u0634\u0645\u0648\u0639 \u0648\u0627\u0644\u0640 Swings \u0648BOS \u0648CHoCH \u0648FVG \u0648Order Blocks \u0648\u063A\u064A\u0631\u0647\u0627 \u2013 \u0645\u0641\u0627\u0647\u064A\u0645 \u0644\u0642\u0631\u0627\u0621\u0629 \u0627\u0644\u0631\u0633\u0648\u0645 \u0648\u0644\u064A\u0633\u062A \u0625\u0634\u0627\u0631\u0627\u062A. \u0627\u0641\u062A\u062D \u062A\u0639\u0644\u0651\u0645 \u0644\u0641\u0635\u0648\u0644 \u0642\u0635\u064A\u0631\u0629 \u0648\u0627\u062E\u062A\u0628\u0627\u0631\u0627\u062A \u0648\u062A\u0645\u0627\u0631\u064A\u0646 Replay \u0645\u0639 \u0637\u0628\u0642\u0629 \u0627\u0644\u0647\u064A\u0643\u0644.",
+      l12e: "\u0627\u062F\u0631\u0633 \u0627\u0644\u062A\u0639\u0631\u064A\u0641\u0627\u062A \u062B\u0645 \u062A\u0645\u0631\u0651\u0646 \u0639\u0644\u0649 \u0631\u0635\u062F \u0627\u0644\u0647\u064A\u0643\u0644 \u0641\u064A Replay \u0628\u0645\u062E\u0627\u0637\u0631\u0629 \u062B\u0627\u0628\u062A\u0629.",
+      l12a: "\u0627\u0641\u062A\u062D \u062A\u0639\u0644\u0651\u0645 \u2192",
       l11e: "\u0645\u062B\u0627\u0644: \u0646\u0641\u0633 \u0645\u062E\u0627\u0637\u0631\u0629 10 USDT. \u0639\u0645\u0644\u0629 \u062A\u062A\u0630\u0628\u0630\u0628 \u0636\u0639\u0641 BTC \u062A\u062D\u062A\u0627\u062C \u062A\u0642\u0631\u064A\u0628\u064B\u0627 \u0646\u0635\u0641 \u062D\u062C\u0645 \u0627\u0644\u0645\u0631\u0643\u0632 \u0644\u0646\u0641\u0633 \u0645\u0633\u0627\u0641\u0629 \u0627\u0644\u0633\u062A\u0648\u0628 \u0628\u0627\u0644\u0646\u0633\u0628\u0629 \u0627\u0644\u0645\u0626\u0648\u064A\u0629. \u0627\u0641\u062A\u062D \u0627\u0644\u062D\u0627\u0633\u0628\u0629 \u0648\u0642\u0627\u0631\u0646.",
       l11p: "\u0627\u0644\u0627\u0631\u062A\u0628\u0627\u0637 \u064A\u0648\u0636\u062D \u0645\u062F\u0649 \u062A\u0634\u0627\u0628\u0647 \u062D\u0631\u0643\u0629 \u0627\u0644\u0639\u0645\u0644\u0629 \u0645\u0639 Bitcoin (\u0645\u0646 \u22121 \u0625\u0644\u0649 +1). \u0627\u0644\u0628\u064A\u062A\u0627 \u062A\u0648\u0636\u062D \u0627\u0644\u0642\u0648\u0629: \u0628\u064A\u062A\u0627 2 \u062A\u0639\u0646\u064A \u062A\u0642\u0631\u064A\u0628\u064B\u0627 \u0636\u0639\u0641 \u062D\u0631\u0643\u0629 BTC. \u0627\u0644\u0645\u064A\u0645\u0643\u0648\u064A\u0646 \u0630\u0627\u062A \u0627\u0644\u0628\u064A\u062A\u0627 \u0627\u0644\u0639\u0627\u0644\u064A\u0629 \u062A\u0639\u0646\u064A \u0645\u062E\u0627\u0637\u0631\u0629 \u0623\u0639\u0644\u0649 \u0644\u0646\u0641\u0633 \u0645\u064A\u0632\u0627\u0646\u064A\u0629 USDT \u2192 \u0645\u0631\u0643\u0632 \u0623\u0635\u063A\u0631. \u0627\u0644\u0642\u064A\u0645\u062A\u0627\u0646 \u062A\u062A\u063A\u064A\u0651\u0631\u0627\u0646 \u0645\u0639 \u0627\u0644\u0648\u0642\u062A.",
       l11h: "\u0627\u0644\u0627\u0631\u062A\u0628\u0627\u0637 \u0648\u0628\u064A\u062A\u0627",
@@ -1429,6 +1451,7 @@ var __spreadProps = (a, b) => __defProps(a, __getOwnPropDescs(b));
       navCalc: "\u0627\u0644\u062D\u0627\u0633\u0628\u0629",
       navTrade: "\u0627\u0644\u062A\u062F\u0631\u064A\u0628",
       navJournal: "\u0627\u0644\u064A\u0648\u0645\u064A\u0629",
+      navLearn: "\u062A\u0639\u0644\u0651\u0645",
       navMarkets: "\u0627\u0644\u0623\u0633\u0648\u0627\u0642 \u0627\u0644\u064A\u0648\u0645",
       tabPs: "\u062D\u062C\u0645 \u0627\u0644\u0645\u0631\u0643\u0632 + \u0645\u062E\u0627\u0637\u0631\u0629/\u0639\u0627\u0626\u062F",
       tabPnl: "PnL \u0627\u0644\u0635\u0641\u0642\u0629",
@@ -1532,8 +1555,8 @@ var __spreadProps = (a, b) => __defProps(a, __getOwnPropDescs(b));
       riskUnitAria: "Unidad de riesgo",
       tabsAria: "Calculadora",
       langAria: "Idioma",
-      lTitle: "Aprende gesti\xF3n de riesgo en 11 lecciones breves",
-      lLead: "Once lecciones cortas. Prueba cada ejemplo en la calculadora de arriba.",
+      lTitle: "Aprende gesti\xF3n de riesgo en 12 lecciones cortas",
+      lLead: "Doce lecciones cortas. Prueba cada ejemplo en la calculadora de arriba.",
       l1h: "Primero el riesgo, luego el tama\xF1o",
       l1p: "Decide cu\xE1nto puedes perder en una operaci\xF3n; la distancia al stop fija el tama\xF1o. El apalancamiento cambia el margen, no el riesgo.",
       l1e: "Cuenta 1,000 USDT \xB7 1% riesgo = 10 USDT \xB7 stop a 2% \u2192 posici\xF3n 500 USDT (antes de comisiones y deslizamiento \u2013 la calculadora los incluye y muestra un poco menos)",
@@ -1567,6 +1590,10 @@ var __spreadProps = (a, b) => __defProps(a, __getOwnPropDescs(b));
       l10e: "Cambia Pr\xE1ctica a Replay, elige un d\xEDa pasado y haz 20 operaciones con riesgo fijo.",
       l10a: "Abrir Replay \u2192",
       l11a: "Abrir calculadora \u2192",
+      l12h: "Estructura de mercado y t\xE9rminos Smart Money",
+      l12p: "Velas, swings, BOS, CHoCH, FVG, Order Blocks y m\xE1s \u2013 conceptos para leer gr\xE1ficos, no se\xF1ales. Abre Aprender para cap\xEDtulos cortos, quizzes y pr\xE1ctica en Replay con el overlay de estructura.",
+      l12e: "Estudia las definiciones y practica ver estructura en Replay con riesgo fijo.",
+      l12a: "Abrir Aprender \u2192",
       l11e: "Ejemplo: mismo riesgo 10 USDT. Un coin que oscila el doble que BTC necesita aproximadamente la mitad de tama\xF1o con el mismo stop en %. Abre la calculadora y compara.",
       l11p: "La correlaci\xF3n muestra cu\xE1n parecido se mueve un coin con Bitcoin (\u22121 a +1). La beta muestra la fuerza: beta 2 \u2248 el doble de movimiento que BTC. Memecoins con beta alta implican m\xE1s riesgo con el mismo presupuesto en USDT \u2192 posici\xF3n m\xE1s peque\xF1a. Ambas cambian con el tiempo.",
       l11h: "Correlaci\xF3n y Beta",
@@ -1641,6 +1668,7 @@ var __spreadProps = (a, b) => __defProps(a, __getOwnPropDescs(b));
       navCalc: "Calculadora",
       navTrade: "Pr\xE1ctica",
       navJournal: "Diario",
+      navLearn: "Aprender",
       navMarkets: "Mercados hoy",
       tabPs: "Tama\xF1o + riesgo/recompensa",
       tabPnl: "PnL de operaci\xF3n",
@@ -1744,8 +1772,8 @@ var __spreadProps = (a, b) => __defProps(a, __getOwnPropDescs(b));
       riskUnitAria: "\u0415\u0434\u0438\u043D\u0438\u0446\u0430 \u0440\u0438\u0441\u043A\u0430",
       tabsAria: "\u041A\u0430\u043B\u044C\u043A\u0443\u043B\u044F\u0442\u043E\u0440",
       langAria: "\u042F\u0437\u044B\u043A",
-      lTitle: "\u0423\u043F\u0440\u0430\u0432\u043B\u0435\u043D\u0438\u0435 \u0440\u0438\u0441\u043A\u043E\u043C \u0437\u0430 11 \u043A\u043E\u0440\u043E\u0442\u043A\u0438\u0445 \u0443\u0440\u043E\u043A\u043E\u0432",
-      lLead: "\u041E\u0434\u0438\u043D\u043D\u0430\u0434\u0446\u0430\u0442\u044C \u043A\u043E\u0440\u043E\u0442\u043A\u0438\u0445 \u0443\u0440\u043E\u043A\u043E\u0432. \u041F\u043E\u043F\u0440\u043E\u0431\u0443\u0439\u0442\u0435 \u043A\u0430\u0436\u0434\u044B\u0439 \u043F\u0440\u0438\u043C\u0435\u0440 \u0432 \u043A\u0430\u043B\u044C\u043A\u0443\u043B\u044F\u0442\u043E\u0440\u0435 \u0432\u044B\u0448\u0435.",
+      lTitle: "\u0418\u0437\u0443\u0447\u0438\u0442\u0435 \u0443\u043F\u0440\u0430\u0432\u043B\u0435\u043D\u0438\u0435 \u0440\u0438\u0441\u043A\u043E\u043C \u0432 12 \u043A\u043E\u0440\u043E\u0442\u043A\u0438\u0445 \u0443\u0440\u043E\u043A\u0430\u0445",
+      lLead: "\u0414\u0432\u0435\u043D\u0430\u0434\u0446\u0430\u0442\u044C \u043A\u043E\u0440\u043E\u0442\u043A\u0438\u0445 \u0443\u0440\u043E\u043A\u043E\u0432. \u041F\u043E\u043F\u0440\u043E\u0431\u0443\u0439\u0442\u0435 \u043A\u0430\u0436\u0434\u044B\u0439 \u043F\u0440\u0438\u043C\u0435\u0440 \u0432 \u043A\u0430\u043B\u044C\u043A\u0443\u043B\u044F\u0442\u043E\u0440\u0435 \u0432\u044B\u0448\u0435.",
       l1h: "\u0421\u043D\u0430\u0447\u0430\u043B\u0430 \u0440\u0438\u0441\u043A, \u043F\u043E\u0442\u043E\u043C \u0440\u0430\u0437\u043C\u0435\u0440",
       l1p: "\u0420\u0435\u0448\u0438\u0442\u0435, \u0441\u043A\u043E\u043B\u044C\u043A\u043E \u043C\u043E\u0436\u0435\u0442\u0435 \u043F\u043E\u0442\u0435\u0440\u044F\u0442\u044C \u0432 \u043E\u0434\u043D\u043E\u0439 \u0441\u0434\u0435\u043B\u043A\u0435; \u0440\u0430\u0441\u0441\u0442\u043E\u044F\u043D\u0438\u0435 \u0434\u043E \u0441\u0442\u043E\u043F\u0430 \u0437\u0430\u0434\u0430\u0451\u0442 \u0440\u0430\u0437\u043C\u0435\u0440 \u043F\u043E\u0437\u0438\u0446\u0438\u0438. \u041A\u0440\u0435\u0434\u0438\u0442\u043D\u043E\u0435 \u043F\u043B\u0435\u0447\u043E \u043C\u0435\u043D\u044F\u0435\u0442 \u043C\u0430\u0440\u0436\u0443, \u043D\u0435 \u0440\u0438\u0441\u043A.",
       l1e: "\u0421\u0447\u0451\u0442 1,000 USDT \xB7 1% \u0440\u0438\u0441\u043A = 10 USDT \xB7 \u0441\u0442\u043E\u043F \u043D\u0430 2% \u2192 \u043F\u043E\u0437\u0438\u0446\u0438\u044F 500 USDT (\u0434\u043E \u043A\u043E\u043C\u0438\u0441\u0441\u0438\u0439 \u0438 \u043F\u0440\u043E\u0441\u043A\u0430\u043B\u044C\u0437\u044B\u0432\u0430\u043D\u0438\u044F \u2013 \u043A\u0430\u043B\u044C\u043A\u0443\u043B\u044F\u0442\u043E\u0440 \u0438\u0445 \u0443\u0447\u0438\u0442\u044B\u0432\u0430\u0435\u0442 \u0438 \u043F\u043E\u043A\u0430\u0437\u044B\u0432\u0430\u0435\u0442 \u0447\u0443\u0442\u044C \u043C\u0435\u043D\u044C\u0448\u0435)",
@@ -1779,6 +1807,10 @@ var __spreadProps = (a, b) => __defProps(a, __getOwnPropDescs(b));
       l10e: "\u041F\u0435\u0440\u0435\u043A\u043B\u044E\u0447\u0438\u0442\u0435 \u041F\u0440\u0430\u043A\u0442\u0438\u043A\u0443 \u043D\u0430 Replay, \u0432\u044B\u0431\u0435\u0440\u0438\u0442\u0435 \u043F\u0440\u043E\u0448\u043B\u044B\u0439 \u0434\u0435\u043D\u044C \u0438 \u0441\u0434\u0435\u043B\u0430\u0439\u0442\u0435 20 \u0441\u0434\u0435\u043B\u043E\u043A \u0441 \u0444\u0438\u043A\u0441\u0438\u0440\u043E\u0432\u0430\u043D\u043D\u044B\u043C \u0440\u0438\u0441\u043A\u043E\u043C.",
       l10a: "\u041E\u0442\u043A\u0440\u044B\u0442\u044C Replay \u2192",
       l11a: "\u041E\u0442\u043A\u0440\u044B\u0442\u044C \u043A\u0430\u043B\u044C\u043A\u0443\u043B\u044F\u0442\u043E\u0440 \u2192",
+      l12h: "\u0421\u0442\u0440\u0443\u043A\u0442\u0443\u0440\u0430 \u0440\u044B\u043D\u043A\u0430 \u0438 \u0442\u0435\u0440\u043C\u0438\u043D\u044B Smart Money",
+      l12p: "\u0421\u0432\u0435\u0447\u0438, swings, BOS, CHoCH, FVG, Order Blocks \u0438 \u0434\u0440\u0443\u0433\u043E\u0435 \u2013 \u043F\u043E\u043D\u044F\u0442\u0438\u044F \u0434\u043B\u044F \u0447\u0442\u0435\u043D\u0438\u044F \u0433\u0440\u0430\u0444\u0438\u043A\u043E\u0432, \u043D\u0435 \u0441\u0438\u0433\u043D\u0430\u043B\u044B. \u041E\u0442\u043A\u0440\u043E\u0439\u0442\u0435 \u041E\u0431\u0443\u0447\u0435\u043D\u0438\u0435: \u043A\u043E\u0440\u043E\u0442\u043A\u0438\u0435 \u0433\u043B\u0430\u0432\u044B, \u0442\u0435\u0441\u0442\u044B \u0438 Replay \u0441 \u043E\u0432\u0435\u0440\u043B\u0435\u0435\u043C \u0441\u0442\u0440\u0443\u043A\u0442\u0443\u0440\u044B.",
+      l12e: "\u0418\u0437\u0443\u0447\u0438\u0442\u0435 \u043E\u043F\u0440\u0435\u0434\u0435\u043B\u0435\u043D\u0438\u044F, \u0437\u0430\u0442\u0435\u043C \u043F\u0440\u0430\u043A\u0442\u0438\u043A\u0443\u0439\u0442\u0435 \u0441\u0442\u0440\u0443\u043A\u0442\u0443\u0440\u0443 \u0432 Replay \u0441 \u0444\u0438\u043A\u0441\u0438\u0440\u043E\u0432\u0430\u043D\u043D\u044B\u043C \u0440\u0438\u0441\u043A\u043E\u043C.",
+      l12a: "\u041E\u0442\u043A\u0440\u044B\u0442\u044C \u041E\u0431\u0443\u0447\u0435\u043D\u0438\u0435 \u2192",
       l11e: "\u041F\u0440\u0438\u043C\u0435\u0440: \u0442\u043E\u0442 \u0436\u0435 \u0440\u0438\u0441\u043A 10 USDT. \u041C\u043E\u043D\u0435\u0442\u0430 \u0441 \u0432\u0434\u0432\u043E\u0435 \u0431\u043E\u043B\u044C\u0448\u0435\u0439 \u0432\u043E\u043B\u0430\u0442\u0438\u043B\u044C\u043D\u043E\u0441\u0442\u044C\u044E, \u0447\u0435\u043C BTC, \u043F\u0440\u0438 \u0442\u043E\u043C \u0436\u0435 \u0441\u0442\u043E\u043F\u0435 \u0432 % \u0442\u0440\u0435\u0431\u0443\u0435\u0442 \u043F\u0440\u0438\u043C\u0435\u0440\u043D\u043E \u043F\u043E\u043B\u043E\u0432\u0438\u043D\u0443 \u0440\u0430\u0437\u043C\u0435\u0440\u0430. \u041E\u0442\u043A\u0440\u043E\u0439\u0442\u0435 \u043A\u0430\u043B\u044C\u043A\u0443\u043B\u044F\u0442\u043E\u0440 \u0438 \u0441\u0440\u0430\u0432\u043D\u0438\u0442\u0435.",
       l11p: "\u041A\u043E\u0440\u0440\u0435\u043B\u044F\u0446\u0438\u044F \u043F\u043E\u043A\u0430\u0437\u044B\u0432\u0430\u0435\u0442, \u043D\u0430\u0441\u043A\u043E\u043B\u044C\u043A\u043E \u043F\u043E\u0445\u043E\u0436\u0435 \u043C\u043E\u043D\u0435\u0442\u0430 \u0434\u0432\u0438\u0436\u0435\u0442\u0441\u044F \u0441 Bitcoin (\u22121\u2026+1). \u0411\u0435\u0442\u0430 \u2014 \u0441\u0438\u043B\u0443: \u0431\u0435\u0442\u0430 2 \u2248 \u0432\u0434\u0432\u043E\u0435 \u0441\u0438\u043B\u044C\u043D\u0435\u0435 BTC. \u041C\u0435\u043C\u043A\u043E\u0438\u043D\u044B \u0441 \u0432\u044B\u0441\u043E\u043A\u043E\u0439 \u0431\u0435\u0442\u043E\u0439 \u043F\u0440\u0438 \u0442\u043E\u043C \u0436\u0435 \u0440\u0438\u0441\u043A\u0435 \u0432 USDT \u043E\u0437\u043D\u0430\u0447\u0430\u044E\u0442 \u0431\u043E\u043B\u044C\u0448\u0438\u0439 \u0440\u0438\u0441\u043A \u2192 \u043C\u0435\u043D\u044C\u0448\u0430\u044F \u043F\u043E\u0437\u0438\u0446\u0438\u044F. \u041E\u0431\u0430 \u043F\u043E\u043A\u0430\u0437\u0430\u0442\u0435\u043B\u044F \u043C\u0435\u043D\u044F\u044E\u0442\u0441\u044F \u0441\u043E \u0432\u0440\u0435\u043C\u0435\u043D\u0435\u043C.",
       l11h: "\u041A\u043E\u0440\u0440\u0435\u043B\u044F\u0446\u0438\u044F \u0438 \u0431\u0435\u0442\u0430",
@@ -1853,6 +1885,7 @@ var __spreadProps = (a, b) => __defProps(a, __getOwnPropDescs(b));
       navCalc: "\u041A\u0430\u043B\u044C\u043A\u0443\u043B\u044F\u0442\u043E\u0440",
       navTrade: "\u041F\u0440\u0430\u043A\u0442\u0438\u043A\u0430",
       navJournal: "\u0416\u0443\u0440\u043D\u0430\u043B",
+      navLearn: "\u041E\u0431\u0443\u0447\u0435\u043D\u0438\u0435",
       navMarkets: "\u0420\u044B\u043D\u043A\u0438 \u0441\u0435\u0433\u043E\u0434\u043D\u044F",
       tabPs: "\u0420\u0430\u0437\u043C\u0435\u0440 \u043F\u043E\u0437\u0438\u0446\u0438\u0438 + \u0440\u0438\u0441\u043A/\u043F\u0440\u0438\u0431\u044B\u043B\u044C",
       tabPnl: "PnL \u0441\u0434\u0435\u043B\u043A\u0438",
@@ -1956,8 +1989,8 @@ var __spreadProps = (a, b) => __defProps(a, __getOwnPropDescs(b));
       riskUnitAria: "Unidade de risco",
       tabsAria: "Calculadora",
       langAria: "Idioma",
-      lTitle: "Aprenda gest\xE3o de risco em 11 li\xE7\xF5es curtas",
-      lLead: "Onze li\xE7\xF5es curtas. Experimente cada exemplo na calculadora acima.",
+      lTitle: "Aprenda gest\xE3o de risco em 12 li\xE7\xF5es curtas",
+      lLead: "Doze li\xE7\xF5es curtas. Experimente cada exemplo na calculadora acima.",
       l1h: "Risco primeiro, tamanho depois",
       l1p: "Decida quanto pode perder em um trade; a dist\xE2ncia ao stop define o tamanho. A alavancagem muda a margem, n\xE3o o risco.",
       l1e: "Conta 1.000 USDT \xB7 1% risco = 10 USDT \xB7 stop a 2% \u2192 posi\xE7\xE3o 500 USDT (antes de taxas e slippage \u2013 a calculadora inclui e mostra um pouco menos)",
@@ -1991,6 +2024,10 @@ var __spreadProps = (a, b) => __defProps(a, __getOwnPropDescs(b));
       l10e: "Mude Pr\xE1tica para Replay, escolha um dia passado e fa\xE7a 20 trades com risco fixo.",
       l10a: "Abrir Replay \u2192",
       l11a: "Abrir calculadora \u2192",
+      l12h: "Estrutura de mercado e termos Smart Money",
+      l12p: "Candles, swings, BOS, CHoCH, FVG, Order Blocks e mais \u2013 conceitos para ler gr\xE1ficos, n\xE3o sinais. Abra Aprender para cap\xEDtulos curtos, quizzes e pr\xE1tica no Replay com o overlay de estrutura.",
+      l12e: "Estude as defini\xE7\xF5es e pratique ver estrutura no Replay com risco fixo.",
+      l12a: "Abrir Aprender \u2192",
       l11e: "Exemplo: mesmo risco 10 USDT. Um coin que oscila o dobro do BTC precisa de cerca de metade do tamanho com o mesmo stop em %. Abra a calculadora e compare.",
       l11p: "Correla\xE7\xE3o mostra o qu\xE3o parecido um coin se move com o Bitcoin (\u22121 a +1). Beta mostra a for\xE7a: beta 2 \u2248 o dobro do movimento do BTC. Memecoins de beta alto significam mais risco com o mesmo or\xE7amento em USDT \u2192 posi\xE7\xE3o menor. Ambos mudam com o tempo.",
       l11h: "Correla\xE7\xE3o e Beta",
@@ -2065,6 +2102,7 @@ var __spreadProps = (a, b) => __defProps(a, __getOwnPropDescs(b));
       navCalc: "Calculadora",
       navTrade: "Pr\xE1tica",
       navJournal: "Di\xE1rio",
+      navLearn: "Aprender",
       navMarkets: "Mercados hoje",
       tabPs: "Tamanho + risco/recompensa",
       tabPnl: "PnL do trade",
@@ -2846,7 +2884,7 @@ var __spreadProps = (a, b) => __defProps(a, __getOwnPropDescs(b));
 <script src="../lotwise-pwa.js?v=71dd0cda"></script>
 <script src="../lotwise-native.js?v=476421c7"></script>
 <script src="../lotwise-config.js?v=f416a5ed"></script>
-<script src="../help-data.js?v=02edf4e2"></script>
+<script src="../help-data.js?v=0126eb00"></script>
 <script src="../lotwise-chat.js?v=849deb95"></script>
 <script src="../lotwise-help.js?v=dc5b7e21"></script>
 </body></html>

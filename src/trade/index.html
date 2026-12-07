@@ -58,6 +58,10 @@ input:focus,select:focus{border-color:var(--accent);outline:none}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px}
 .chartbox{padding:0;overflow:hidden;position:relative}
 #chart{display:block;width:100%;height:min(62vh,560px);touch-action:none;cursor:crosshair}
+.learn-bar{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;padding:8px 10px;border-bottom:1px solid var(--line);background:var(--panel2);font-size:13px}
+.learn-toggle{display:inline-flex;align-items:center;gap:8px;font-weight:600;color:var(--ink);cursor:pointer}
+.learn-note{color:var(--muted);flex:1 1 180px}
+.learn-link{color:#93C5FD;font-weight:600;text-decoration:none;white-space:nowrap}
 @media(max-width:600px){#chart{height:52vh}}
 .legend{position:absolute;left:10px;top:8px;font-size:12px;color:var(--muted);pointer-events:none;line-height:1.4}
 .legend b{color:var(--ink)}
@@ -123,7 +127,9 @@ footer a{color:var(--ink)}
   <div class="wrap top">
     <a class="brand" href="../"><span class="logo"><svg width="18" height="18" viewBox="0 0 20 20" fill="none"><path d="M3 14l4-5 3 3 6-8" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Lotwise</a>
     <nav class="nav"><a href="../" data-i18n="navCalc">Calculator</a><a href="./" aria-current="page" data-i18n="navTrade">Practice</a><a href="../journal/" data-i18n="navJournal">Journal</a>
-        <a href="../markets/" data-i18n="navMarkets">Markets today</a>
+        
+<a href="../learn/" data-i18n="navLearn">Learn</a>
+<a href="../markets/" data-i18n="navMarkets">Markets today</a>
       <a href="../news/" data-i18n="navNews">News</a></nav>
     <div class="lang"><label class="lang-label"><span class="visually-hidden" data-i18n="langAria">Language</span>
         <select id="langSelect" class="lang-select" aria-label="Language" data-i18n-aria="langAria" data-en-path="/trade/">
@@ -160,6 +166,11 @@ footer a{color:var(--ink)}
 
   <div class="layout">
     <section class="card chartbox">
+      <div class="learn-bar">
+        <label class="learn-toggle"><input type="checkbox" id="learnOverlay"> <span data-i18n="learnAid">Learning aid: Structure · FVG</span></label>
+        <span class="learn-note" data-i18n="learnAidNote">Detected automatically – learning aid, not a signal.</span>
+        <a class="learn-link" href="../learn/" data-i18n="learnMore">Learn →</a>
+      </div>
       <canvas id="chart" aria-label="Price chart"></canvas>
       <div class="legend num" id="legend"></div>
       <div class="rbar ronly" hidden>
@@ -237,13 +248,14 @@ footer a{color:var(--ink)}
 <footer>
   <div class="wrap">
     <p data-i18n="disclaimer">Simulation for learning. No signals, no investment advice. Real fills, fees and liquidation rules differ by exchange. Public market data from Binance, OKX, Bybit and other exchanges.</p>
-    <p>Lotwise v1.6.6 · <a href="../" data-i18n="navCalc">Calculator</a> · <a href="../trade/" data-i18n="navTrade">Practice</a> · <a href="../journal/" data-i18n="navJournal">Journal</a> · <a href="../markets/" data-i18n="navMarkets">Markets today</a> · <a href="../news/" data-i18n="navNews">News</a> · <a href="../kontakt/" data-i18n="navContact">Contact</a> · <a href="../datenschutz/" data-i18n="navPrivacy">Privacy</a> · <a href="https://github.com/denizyaman752-commits/trading-companion">GitHub</a> · <a href="https://github.com/denizyaman752-commits/trading-companion/issues" data-i18n="bug">Report a bug</a> · <a href="https://github.com/Lotwise-app/lotwise-app.github.io/issues/new?template=translation.yml" data-i18n="reportTranslation">Report a translation issue</a></p>
+    <p>Lotwise v1.7.0 · <a href="../" data-i18n="navCalc">Calculator</a> · <a href="../trade/" data-i18n="navTrade">Practice</a> · <a href="../journal/" data-i18n="navJournal">Journal</a> · <a href="../learn/" data-i18n="navLearn">Learn</a> · <a href="../markets/" data-i18n="navMarkets">Markets today</a> · <a href="../news/" data-i18n="navNews">News</a> · <a href="../kontakt/" data-i18n="navContact">Contact</a> · <a href="../datenschutz/" data-i18n="navPrivacy">Privacy</a> · <a href="https://github.com/denizyaman752-commits/trading-companion">GitHub</a> · <a href="https://github.com/denizyaman752-commits/trading-companion/issues" data-i18n="bug">Report a bug</a> · <a href="https://github.com/Lotwise-app/lotwise-app.github.io/issues/new?template=translation.yml" data-i18n="reportTranslation">Report a translation issue</a></p>
   </div>
 </footer>
 
 <script src="../engine.js"></script>
 <script src="../paper.js"></script>
 <script src="../migrate.js"></script>
+<script src="../learn-math.js"></script>
 <script>
 /* ============================================================ texts ===== */
 const T = {
@@ -253,9 +265,13 @@ const T = {
     navCalc: "Calculator",
     navTrade: "Practice",
     navJournal: "Journal",
+    navLearn: "Learn",
     navMarkets: "Markets today",
     navContact: "Contact",
     navPrivacy: "Privacy",
+    learnAid: "Learning aid: Structure · FVG",
+    learnAidNote: "Detected automatically – learning aid, not a signal.",
+    learnMore: "Learn →",
     title: "Practice trading with virtual money",
     lead: "Live charts from Binance, OKX, Bybit and others, paper trading with fees, slippage and funding, and replay of past markets – without risking real money.",
     notice: "Virtual money only. This page cannot place real orders: it has no access to any exchange account and needs no API key.",
@@ -419,9 +435,13 @@ const T = {
     navCalc: "Rechner",
     navTrade: "Üben",
     navJournal: "Journal",
+    navLearn: "Lernen",
     navMarkets: "Markt heute",
     navContact: "Kontakt",
     navPrivacy: "Datenschutz",
+    learnAid: "Lernhilfe: Struktur · FVG",
+    learnAidNote: "Automatisch erkannt – Lernhilfe, kein Signal.",
+    learnMore: "Lernen →",
     title: "Trading üben mit virtuellem Geld",
     lead: "Live-Charts von Binance, OKX, Bybit und weitere, Paper Trading mit Gebühren, Slippage und Funding und Replay vergangener Märkte – ohne echtes Geld zu riskieren.",
     notice: "Nur virtuelles Geld. Diese Seite kann keine echten Orders senden: Sie hat keinen Zugriff auf ein Börsenkonto und braucht keinen API-Schlüssel.",
@@ -585,9 +605,13 @@ const T = {
     navCalc: "Hesaplayıcı",
     navTrade: "Pratik",
     navJournal: "Günlük",
+    navLearn: "Öğren",
     navMarkets: "Piyasa bugün",
     navContact: "İletişim",
     navPrivacy: "Gizlilik",
+    learnAid: "Öğrenme yardımı: Yapı · FVG",
+    learnAidNote: "Otomatik tespit – öğrenme yardımı, sinyal değil.",
+    learnMore: "Öğren →",
     title: "Sanal parayla trading pratiği",
     lead: "Binance, OKX, Bybit ve diğer borsalardan canlı grafikler, komisyon, kayma ve funding dahil kâğıt üzerinde işlem ve geçmiş piyasaların tekrarı – gerçek para riske atmadan.",
     notice: "Sadece sanal para. Bu sayfa gerçek emir gönderemez: hiçbir borsa hesabına erişimi yoktur ve API anahtarı gerekmez.",
@@ -751,9 +775,13 @@ const T = {
     navCalc: "الحاسبة",
     navTrade: "التدريب",
     navJournal: "اليومية",
+    navLearn: "تعلّم",
     navMarkets: "الأسواق اليوم",
     navContact: "اتصل بنا",
     navPrivacy: "الخصوصية",
+    learnAid: "مساعدة التعلّم: الهيكل · FVG",
+    learnAidNote: "يُكتشف تلقائيًا – مساعدة تعلّم وليست إشارة.",
+    learnMore: "تعلّم →",
     title: "تدرّب على التداول بأموال افتراضية",
     lead: "رسوم بيانية مباشرة من Binance وOKX وBybit وغيرها، Paper trading مع رسوم وSlippage وFunding، وReplay لأسواق سابقة — دون المخاطرة بأموال حقيقية.",
     notice: "أموال افتراضية فقط. لا يمكن لهذه الصفحة إرسال أوامر حقيقية: لا وصول لأي حساب على المنصة ولا حاجة لمفتاح API.",
@@ -938,9 +966,13 @@ const T = {
     navCalc: "Calculadora",
     navTrade: "Práctica",
     navJournal: "Diario",
+    navLearn: "Aprender",
     navMarkets: "Mercados hoy",
     navContact: "Contacto",
     navPrivacy: "Privacidad",
+    learnAid: "Ayuda de aprendizaje: Estructura · FVG",
+    learnAidNote: "Detectado automáticamente – ayuda de aprendizaje, no una señal.",
+    learnMore: "Aprender →",
     title: "Practica trading con dinero virtual",
     lead: "Gráficos en vivo de Binance, OKX, Bybit y otros, paper trading con comisiones, deslizamiento y funding, y replay de mercados pasados — sin arriesgar dinero real.",
     notice: "Solo dinero virtual. Esta página no puede enviar órdenes reales: no tiene acceso a ninguna cuenta del exchange ni necesita API key.",
@@ -1125,9 +1157,13 @@ const T = {
     navCalc: "Калькулятор",
     navTrade: "Практика",
     navJournal: "Журнал",
+    navLearn: "Обучение",
     navMarkets: "Рынки сегодня",
     navContact: "Контакты",
     navPrivacy: "Конфиденциальность",
+    learnAid: "Подсказка обучения: Структура · FVG",
+    learnAidNote: "Определяется автоматически – подсказка обучения, не сигнал.",
+    learnMore: "Обучение →",
     title: "Практикуйтесь с виртуальными деньгами",
     lead: "Графики в реальном времени с Binance, OKX, Bybit и др., бумажная торговля с комиссиями, проскальзыванием и funding, и Replay прошлых рынков — без риска реальных денег.",
     notice: "Только виртуальные деньги. Страница не может отправлять реальные ордера: нет доступа к счёту биржи и не нужен API-ключ.",
@@ -1312,9 +1348,13 @@ const T = {
     navCalc: "Calculadora",
     navTrade: "Prática",
     navJournal: "Diário",
+    navLearn: "Aprender",
     navMarkets: "Mercados hoje",
     navContact: "Contato",
     navPrivacy: "Privacidade",
+    learnAid: "Ajuda de aprendizado: Estrutura · FVG",
+    learnAidNote: "Detectado automaticamente – ajuda de aprendizado, não um sinal.",
+    learnMore: "Aprender →",
     title: "Pratique trading com dinheiro virtual",
     lead: "Gráficos ao vivo da Binance, OKX, Bybit e outros, paper trading com taxas, slippage e funding, e replay de mercados passados — sem arriscar dinheiro real.",
     notice: "Somente dinheiro virtual. Esta página não envia ordens reais: não acessa conta em exchange e não precisa de API key.",
@@ -1545,6 +1585,7 @@ function validNum(v) { try { D(v); return true; } catch (e) { return false; } }
 function Chart(canvas, legend) {
   this.cv = canvas; this.ctx = canvas.getContext("2d"); this.legend = legend;
   this.data = []; this.bw = 9; this.offset = 0; this.lines = []; this.hover = null; this.tf = 60000; this.histBoundary = null;
+  this.learnOn = false; this._learnCache = null; this._learnAsOf = -1;
   const self = this; let drag = null, pinch = null;
   const idxAt = x => { const n = this.data.length; const k = Math.round((this.plotW() - this.rightPad() - x) / this.bw + this.offset); return n - 1 - k; };
   canvas.addEventListener("mousedown", e => { drag = { x: e.clientX, off: self.offset }; });
@@ -1639,6 +1680,61 @@ Chart.prototype.draw = function () {
     g.beginPath(); g.moveTo(Math.round(xx) + .5, y(c.h)); g.lineTo(Math.round(xx) + .5, y(c.l)); g.stroke();
     const yo = y(c.o), yc = y(c.c); g.fillRect(xx - bwid / 2, Math.min(yo, yc), bwid, Math.max(1, Math.abs(yc - yo)));
   }
+  // Learning aid overlay (closed candles only; cached by asOf)
+  if (this.learnOn && typeof LearnMath !== "undefined" && n > 4) {
+    // Live: exclude forming last bar; Replay visible series is already as-of
+    const asOf = (typeof mode !== "undefined" && mode === "live") ? n - 2 : n - 1;
+    if (asOf >= 4) {
+      if (!this._learnCache || this._learnAsOf !== asOf) {
+        this._learnCache = LearnMath.analyze(this.data, asOf);
+        this._learnAsOf = asOf;
+      }
+      const an = this._learnCache;
+      // FVG boxes first (behind markers)
+      (an.openFvgs || []).forEach(f => {
+        const x1 = xOf(f.c1);
+        const xEnd = xOf(Math.min(asOf, n - 1));
+        const topY = y(f.top), botY = y(f.bottom);
+        const left = Math.min(x1, xEnd);
+        const width = Math.max(this.bw, Math.abs(xEnd - x1) + this.bw);
+        g.fillStyle = f.kind === "bull" ? "rgba(34,197,94,.18)" : "rgba(239,68,68,.18)";
+        g.fillRect(left - bwid / 2, Math.min(topY, botY), width, Math.max(2, Math.abs(botY - topY)));
+        g.strokeStyle = f.kind === "bull" ? "rgba(34,197,94,.55)" : "rgba(239,68,68,.55)";
+        g.strokeRect(left - bwid / 2, Math.min(topY, botY), width, Math.max(2, Math.abs(botY - topY)));
+      });
+      // Swing markers + labels
+      g.font = "10px ui-monospace,Menlo,monospace";
+      (an.swings || []).forEach(s => {
+        if (s.i < first - 2 || s.i > last + 2) return;
+        const xx = xOf(s.i);
+        const yy = y(s.price);
+        g.fillStyle = s.type === "high" ? "#93C5FD" : "#FCA5A5";
+        g.beginPath();
+        if (s.type === "high") { g.moveTo(xx, yy - 6); g.lineTo(xx - 4, yy); g.lineTo(xx + 4, yy); }
+        else { g.moveTo(xx, yy + 6); g.lineTo(xx - 4, yy); g.lineTo(xx + 4, yy); }
+        g.closePath(); g.fill();
+        if (s.label) {
+          g.fillStyle = "#C5D0E6";
+          g.textAlign = "center";
+          g.fillText(s.label, xx, s.type === "high" ? yy - 10 : yy + 14);
+          g.textAlign = "left";
+        }
+      });
+      // BOS / CHoCH dashed lines
+      (an.breaks || []).forEach(ev => {
+        if (ev.i < first - 5 || ev.swingI > last + 5) return;
+        const x0 = xOf(ev.swingI), x1 = xOf(ev.i), yy = Math.round(y(ev.level)) + .5;
+        g.strokeStyle = ev.type === "BOS" ? "#F59E0B" : "#A78BFA";
+        g.setLineDash([4, 3]); g.lineWidth = 1;
+        g.beginPath(); g.moveTo(x0, yy); g.lineTo(x1, yy); g.stroke();
+        g.setLineDash([]);
+        g.fillStyle = g.strokeStyle;
+        g.font = "10px ui-monospace,Menlo,monospace";
+        g.fillText(ev.type, Math.min(pw - 36, Math.max(4, x1 + 4)), yy - 4);
+      });
+      g.font = "11px ui-monospace,Menlo,monospace";
+    }
+  }
   // boundary between borrowed history and live candles
   if (this.histBoundary != null && this.histBoundary >= 0 && this.histBoundary < n) {
     const bi = this.histBoundary;
@@ -1673,6 +1769,7 @@ Chart.prototype.draw = function () {
 };
 function niceStep(x) { const p = Math.pow(10, Math.floor(Math.log10(x || 1))), m = x / p; return (m < 1.5 ? 1 : m < 3 ? 2 : m < 7 ? 5 : 10) * p; }
 const chart = new Chart($("#chart"), $("#legend"));
+try { window.chart = chart; } catch (e) {}
 
 /* ========================================================== state & storage ===== */
 let mode = "live", side = "LONG", otype = "market", spec = null, lastPrice = null, lastTime = null;
@@ -2649,6 +2746,55 @@ document.addEventListener("keydown", e => {
   if (e.key === "ArrowRight") { stopPlay(); replayStep(); } else if (e.key === "ArrowLeft") replayBack(); else if (e.key === " ") { e.preventDefault(); togglePlay(); }
 });
 if (location.hash === "#replay") setMode("replay"); else setMode("live");
+
+/* —— Learning aid overlay toggle + ?learn=1 —— */
+(function initLearnOverlay() {
+  const box = $("#learnOverlay");
+  if (!box) return;
+  let on = false;
+  try { on = localStorage.getItem("lw_learn_overlay") === "1"; } catch (e) {}
+  let qs = {};
+  try { qs = Object.fromEntries(new URLSearchParams(location.search)); } catch (e) {}
+  if (qs.learn === "1" || qs.learn === "true") {
+    on = true;
+    try { localStorage.setItem("lw_learn_overlay", "1"); } catch (e) {}
+    if (qs.mode === "replay" || location.hash === "#replay") {
+      if (ex().capabilities && ex().capabilities.replay) setMode("replay");
+    }
+  }
+  box.checked = !!on;
+  chart.learnOn = !!on;
+  chart._learnCache = null;
+  box.addEventListener("change", () => {
+    const v = !!box.checked;
+    chart.learnOn = v;
+    chart._learnCache = null;
+    chart._learnAsOf = -1;
+    try { localStorage.setItem("lw_learn_overlay", v ? "1" : "0"); } catch (e) {}
+    chart.draw();
+  });
+  // Invalidate learn cache when series is replaced
+  const _setData = chart.setData.bind(chart);
+  chart.setData = function (arr, tf) {
+    this._learnCache = null;
+    this._learnAsOf = -1;
+    return _setData(arr, tf);
+  };
+  const _upd = chart.updateFromLive.bind(chart);
+  chart.updateFromLive = function (candle) {
+    // Forming bar changes often; only invalidate when a new closed bar appears
+    const before = this.data.length;
+    const lastT = before ? Number(this.data[before - 1].t) : null;
+    const out = _upd(candle);
+    const after = this.data.length;
+    const newT = after ? Number(this.data[after - 1].t) : null;
+    if (after !== before || (lastT != null && newT != null && newT !== lastT)) {
+      this._learnCache = null;
+      this._learnAsOf = -1;
+    }
+    return out;
+  };
+})();
 </script>
 
 <script src="../lotwise-lang.js"></script>
