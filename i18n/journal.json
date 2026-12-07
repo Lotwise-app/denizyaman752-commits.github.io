@@ -129,7 +129,8 @@
     "disclaimer": "بيانات اليومية تبقى في هذا المتصفح (localStorage). صدّر نسخًا احتياطية بانتظام. قد يحذف Safari بيانات غير مستخدمة بعد 7 أيام — أضف Lotwise إلى الشاشة الرئيسية.",
     "invalid": "يرجى إدخال أرقام صالحة.",
     "importBad": "هذا الملف ليس تصديرًا ليومية Lotwise.",
-    "langAria": "اللغة"
+    "langAria": "اللغة",
+    "noRuleBreaks": "لا مخالفات قواعد مسجّلة بعد"
   },
   "es": {
     "navCalc": "Calculadora",
@@ -261,7 +262,8 @@
     "disclaimer": "Los datos del diario permanecen en este navegador (localStorage). Exporta respaldos con frecuencia. Safari puede borrar datos tras 7 días — añade Lotwise a la pantalla de inicio.",
     "invalid": "Ingresa números válidos.",
     "importBad": "Este archivo no es una exportación del diario Lotwise.",
-    "langAria": "Idioma"
+    "langAria": "Idioma",
+    "noRuleBreaks": "Aún no hay rupturas de reglas registradas"
   },
   "ru": {
     "navCalc": "Калькулятор",
@@ -393,7 +395,8 @@
     "disclaimer": "Данные журнала остаются в этом браузере (localStorage). Регулярно экспортируйте бэкапы. Safari может удалить данные через 7 дней — добавьте Lotwise на главный экран.",
     "invalid": "Введите корректные числа.",
     "importBad": "Этот файл не экспорт журнала Lotwise.",
-    "langAria": "Язык"
+    "langAria": "Язык",
+    "noRuleBreaks": "Нарушений правил пока не зафиксировано"
   },
   "pt": {
     "navCalc": "Calculadora",
@@ -525,6 +528,7 @@
     "disclaimer": "Os dados do diário ficam neste navegador (localStorage). Exporte backups com frequência. O Safari pode apagar dados após 7 dias — adicione o Lotwise à Tela de Início.",
     "invalid": "Digite números válidos.",
     "importBad": "Este arquivo não é uma exportação do diário Lotwise.",
-    "langAria": "Idioma"
+    "langAria": "Idioma",
+    "noRuleBreaks": "Ainda não há quebras de regra registradas"
   }
 }

@@ -40,7 +40,7 @@
     "prevDay": "اليوم السابق",
     "thisWeek": "هذا الأسبوع",
     "thisMonth": "هذا الشهر",
-    "sessions": "جلسات اليوم (UTC)",
+    "sessions": "جلسات اليوم",
     "sess_asia": "آسيا 00–08",
     "sess_london": "لندن 07–16",
     "sess_newyork": "نيويورك 13–22",
@@ -99,7 +99,10 @@
     "noCryptoNews": "لا توجد عناوين كريبتو مطابقة",
     "betaStronger": "تحرك أكثر من BTC خلال آخر 30 يومًا – صعودًا وهبوطًا",
     "betaSimilar": "تحرك بقوة مشابهة لـ BTC خلال آخر 30 يومًا",
-    "betaWeaker": "تحرك أقل من BTC خلال آخر 30 يومًا"
+    "betaWeaker": "تحرك أقل من BTC خلال آخر 30 يومًا",
+    "sessAsia": "آسيا",
+    "sessLondon": "لندن",
+    "sessNewYork": "نيويورك"
   },
   "es": {
     "navCalc": "Calculadora",
@@ -142,7 +145,7 @@
     "prevDay": "Día anterior",
     "thisWeek": "Esta semana",
     "thisMonth": "Este mes",
-    "sessions": "Sesiones hoy (UTC)",
+    "sessions": "Sesiones hoy",
     "sess_asia": "Asia 00–08",
     "sess_london": "Londres 07–16",
     "sess_newyork": "Nueva York 13–22",
@@ -201,7 +204,10 @@
     "noCryptoNews": "No hay titulares cripto coincidentes",
     "betaStronger": "se movió más que BTC en los últimos 30 días – al alza Y a la baja",
     "betaSimilar": "se movió con una fuerza similar a BTC en los últimos 30 días",
-    "betaWeaker": "se movió menos que BTC en los últimos 30 días"
+    "betaWeaker": "se movió menos que BTC en los últimos 30 días",
+    "sessAsia": "Asia",
+    "sessLondon": "Londres",
+    "sessNewYork": "Nueva York"
   },
   "ru": {
     "navCalc": "Калькулятор",
@@ -244,7 +250,7 @@
     "prevDay": "Предыдущий день",
     "thisWeek": "Эта неделя",
     "thisMonth": "Этот месяц",
-    "sessions": "Сессии сегодня (UTC)",
+    "sessions": "Сессии сегодня",
     "sess_asia": "Азия 00–08",
     "sess_london": "Лондон 07–16",
     "sess_newyork": "Нью-Йорк 13–22",
@@ -303,7 +309,10 @@
     "noCryptoNews": "Нет подходящих крипто-заголовков",
     "betaStronger": "двигалась сильнее BTC за последние 30 дней — вверх И вниз",
     "betaSimilar": "двигалась примерно так же сильно, как BTC, за последние 30 дней",
-    "betaWeaker": "двигалась слабее BTC за последние 30 дней"
+    "betaWeaker": "двигалась слабее BTC за последние 30 дней",
+    "sessAsia": "Азия",
+    "sessLondon": "Лондон",
+    "sessNewYork": "Нью-Йорк"
   },
   "pt": {
     "navCalc": "Calculadora",
@@ -346,7 +355,7 @@
     "prevDay": "Dia anterior",
     "thisWeek": "Esta semana",
     "thisMonth": "Este mês",
-    "sessions": "Sessões hoje (UTC)",
+    "sessions": "Sessões hoje",
     "sess_asia": "Ásia 00–08",
     "sess_london": "Londres 07–16",
     "sess_newyork": "Nova York 13–22",
@@ -405,6 +414,9 @@
     "noCryptoNews": "Sem manchetes cripto correspondentes",
     "betaStronger": "moveu-se mais que o BTC nos últimos 30 dias – para cima E para baixo",
     "betaSimilar": "moveu-se com força semelhante ao BTC nos últimos 30 dias",
-    "betaWeaker": "moveu-se menos que o BTC nos últimos 30 dias"
+    "betaWeaker": "moveu-se menos que o BTC nos últimos 30 dias",
+    "sessAsia": "Ásia",
+    "sessLondon": "Londres",
+    "sessNewYork": "Nova York"
   }
 }

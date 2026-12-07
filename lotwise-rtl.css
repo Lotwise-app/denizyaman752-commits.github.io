@@ -48,11 +48,6 @@ html[dir="rtl"] #lwHelpPanel {
   right: auto !important;
   left: 14px !important;
 }
-html[dir="rtl"] #lwChatBtn {
-  right: auto !important;
-  left: 14px !important;
-  bottom: 66px !important;
-}
 html[dir="rtl"] #lwHelpLog .bubble.me {
   align-self: flex-start;
 }
@@ -61,8 +56,9 @@ html[dir="rtl"] #lwHelpLog .chip {
 }
 @media (max-width: 760px) {
   html[dir="rtl"] main.wrap {
-    padding-right: 0 !important;
-    padding-left: 64px !important;
+    /* Logical end = away from the mirrored Help FAB (left in RTL) */
+    padding-inline-end: 64px !important;
+    padding-inline-start: max(4vw, 16px) !important;
   }
 }
 html[dir="rtl"] #lwInstallBanner {

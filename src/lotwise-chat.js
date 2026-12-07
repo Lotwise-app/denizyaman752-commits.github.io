@@ -3,12 +3,18 @@
  * Exposed as window.LotwiseChat for Help / Contact pages. No floating button.
  */
 (function () {
+  if (typeof window === "undefined") return;
   var PLACEHOLDER = "BITTE_EINTRAGEN";
   var cfg = typeof LOTWISE_CONFIG !== "undefined" ? LOTWISE_CONFIG : null;
   var prop = cfg && cfg.TAWK_PROPERTY_ID ? String(cfg.TAWK_PROPERTY_ID).trim() : "";
   var configured = !!(prop && prop !== PLACEHOLDER);
 
-  var lang = (document.documentElement.getAttribute("lang") || "en").toLowerCase();
+  var lang = "en";
+  try {
+    if (typeof document !== "undefined" && document.documentElement) {
+      lang = (document.documentElement.getAttribute("lang") || "en").toLowerCase();
+    }
+  } catch (e) {}
   if (lang.indexOf("pt") === 0) lang = "pt"; else lang = lang.slice(0, 2);
   if (["en", "de", "tr", "ar", "es", "ru", "pt"].indexOf(lang) < 0) lang = "en";
 

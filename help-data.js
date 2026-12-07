@@ -3528,7 +3528,7 @@ var LOTWISE_HELP_DATA = [
       ]
     },
     "link": {
-      "href": "#lesson11",
+      "path": "/#lesson-11",
       "label": {
         "en": "Lesson 11",
         "de": "Lektion 11",
@@ -3712,7 +3712,7 @@ var LOTWISE_HELP_DATA = [
       ]
     },
     "link": {
-      "href": "#lesson11",
+      "path": "/#lesson-11",
       "label": {
         "en": "Lesson 11",
         "de": "Lektion 11",

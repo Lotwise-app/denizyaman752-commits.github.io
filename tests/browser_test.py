@@ -704,13 +704,14 @@ def run_lessons_and_locale_pages():
         route_apis(ctx)
         pg = ctx.new_page()
         pg.goto(CALC)
-        for n in range(1, 12):
+        for n in range(1, 11):
             check(pg.query_selector(f"#lesson{n}") is not None, f"lesson {n} present")
+        check(pg.query_selector("#lesson-11") is not None, "lesson 11 present")
         check("45,250" in pg.inner_text("#lesson6") or "45250" in pg.inner_text("#lesson6").replace(".", ""),
               "lesson6 liquidation example")
         check(pg.query_selector("#lesson9 a[href='journal/']") is not None, "lesson9 journal link")
         check(pg.query_selector("#lesson10 a[href='trade/']") is not None, "lesson10 replay link")
-        check("Beta" in pg.inner_text("#lesson11") or "beta" in pg.inner_text("#lesson11").lower(),
+        check("Beta" in pg.inner_text("#lesson-11") or "beta" in pg.inner_text("#lesson-11").lower(),
               "lesson11 mentions beta")
         # DE static page already translated
         pg.goto(CALC_DE)

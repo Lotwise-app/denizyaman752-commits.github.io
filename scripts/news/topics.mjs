@@ -14,7 +14,7 @@ export const TOPICS = [
 ];
 
 /** Hints that may fill when the title matched nothing (never crypto). */
-const HINT_ALLOW = new Set(["gold", "macro", "regulation"]);
+const HINT_ALLOW = new Set(["gold", "macro"]);
 
 /** Turkish forms of “altın” that mean “under / to under”, not gold metal. */
 const GOLD_DENY_RE =
