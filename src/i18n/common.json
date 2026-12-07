@@ -32,7 +32,7 @@
     "refuse": "لا يقدّم Lotwise توصيات تداول أو إشارات. يمكنني أن أشرح كيف تحسب مخاطرتك بدلًا من ذلك.",
     "title": "الأسواق اليوم",
     "lead": "حقائق يومية عن Bitcoin وEthereum والذهب والفضة.",
-    "disclaimer": "للمعلومات فقط. لا إشارات ولا نصائح استثمارية. أعلى/أدنى السعر قيم سابقة وليست تنبؤًا.",
+    "disclaimer": "للمعلومات فقط. لا إشارات ولا نصائح استثمارية. أعلى/أدنى السعر قيم سابقة وليست تنبؤًا. العناوين تربط بمصادر خارجية لا يتحقق منها Lotwise.",
     "loading": "جارٍ التحميل…",
     "loadFail": "تعذّر تحميل بيانات السوق. الأسعار تحتاج اتصالًا بالشبكة.",
     "sinceUtc": "منذ 00:00 UTC",
@@ -93,7 +93,13 @@
     "onBtcUp": "في أيام صعود BTC: متوسط العملة",
     "onBtcDown": "في أيام هبوط BTC: متوسط العملة",
     "scatterCaption": "تغيّر BTC اليومي (x) مقابل العملة (y)",
-    "barsCaption": "المتوسط في أيام صعود/هبوط BTC"
+    "barsCaption": "المتوسط في أيام صعود/هبوط BTC",
+    "yourTime": "(توقيتك)",
+    "noGoldNews": "لا توجد أخبار ذهب حديثة",
+    "noCryptoNews": "لا توجد عناوين كريبتو مطابقة",
+    "betaStronger": "تحرك أكثر من BTC خلال آخر 30 يومًا – صعودًا وهبوطًا",
+    "betaSimilar": "تحرك بقوة مشابهة لـ BTC خلال آخر 30 يومًا",
+    "betaWeaker": "تحرك أقل من BTC خلال آخر 30 يومًا"
   },
   "es": {
     "navCalc": "Calculadora",
@@ -128,7 +134,7 @@
     "refuse": "Lotwise no da recomendaciones ni señales de trading. Puedo explicarte cómo calcular tu riesgo.",
     "title": "Mercados hoy",
     "lead": "Datos diarios de Bitcoin, Ethereum, oro y plata.",
-    "disclaimer": "Solo información. Sin señales ni asesoramiento de inversión. Máx./mín. son valores pasados, no una predicción.",
+    "disclaimer": "Solo información. Sin señales ni asesoramiento de inversión. Máx./mín. son valores pasados, no una predicción. Los titulares enlazan a fuentes externas que Lotwise no verifica.",
     "loading": "Cargando…",
     "loadFail": "No se pudieron cargar los datos del mercado. Los precios requieren conexión.",
     "sinceUtc": "desde 00:00 UTC",
@@ -189,7 +195,13 @@
     "onBtcUp": "En días con BTC al alza: media del coin",
     "onBtcDown": "En días con BTC a la baja: media del coin",
     "scatterCaption": "Cambio diario BTC (x) vs coin (y)",
-    "barsCaption": "Media en días BTC+ vs BTC−"
+    "barsCaption": "Media en días BTC+ vs BTC−",
+    "yourTime": "(tu hora)",
+    "noGoldNews": "No hay noticias recientes sobre oro",
+    "noCryptoNews": "No hay titulares cripto coincidentes",
+    "betaStronger": "se movió más que BTC en los últimos 30 días – al alza Y a la baja",
+    "betaSimilar": "se movió con una fuerza similar a BTC en los últimos 30 días",
+    "betaWeaker": "se movió menos que BTC en los últimos 30 días"
   },
   "ru": {
     "navCalc": "Калькулятор",
@@ -224,7 +236,7 @@
     "refuse": "Lotwise не даёт торговых рекомендаций и сигналов. Могу объяснить, как рассчитать риск.",
     "title": "Рынки сегодня",
     "lead": "Ежедневные факты по Bitcoin, Ethereum, золоту и серебру.",
-    "disclaimer": "Только информация. Без сигналов и инвестиционных советов. Макс./мин. — прошлые значения, не прогноз.",
+    "disclaimer": "Только информация. Без сигналов и инвестиционных советов. Макс./мин. — прошлые значения, не прогноз. Заголовки ведут на внешние источники, которые Lotwise не проверяет.",
     "loading": "Загрузка…",
     "loadFail": "Не удалось загрузить рыночные данные. Для цен нужно сетевое подключение.",
     "sinceUtc": "с 00:00 UTC",
@@ -285,7 +297,13 @@
     "onBtcUp": "В дни роста BTC: среднее по монете",
     "onBtcDown": "В дни падения BTC: среднее по монете",
     "scatterCaption": "Дневное изменение BTC (x) против монеты (y)",
-    "barsCaption": "Среднее в дни BTC+ vs BTC−"
+    "barsCaption": "Среднее в дни BTC+ vs BTC−",
+    "yourTime": "(ваше время)",
+    "noGoldNews": "Нет актуальных новостей по золоту",
+    "noCryptoNews": "Нет подходящих крипто-заголовков",
+    "betaStronger": "двигалась сильнее BTC за последние 30 дней — вверх И вниз",
+    "betaSimilar": "двигалась примерно так же сильно, как BTC, за последние 30 дней",
+    "betaWeaker": "двигалась слабее BTC за последние 30 дней"
   },
   "pt": {
     "navCalc": "Calculadora",
@@ -320,7 +338,7 @@
     "refuse": "O Lotwise não dá recomendações nem sinais de trading. Posso explicar como calcular seu risco.",
     "title": "Mercados hoje",
     "lead": "Fatos diários sobre Bitcoin, Ethereum, ouro e prata.",
-    "disclaimer": "Somente informação. Sem sinais nem recomendação de investimento. Máx./mín. são valores passados, não previsão.",
+    "disclaimer": "Somente informação. Sem sinais nem recomendação de investimento. Máx./mín. são valores passados, não previsão. Manchetes ligam a fontes externas que a Lotwise não verifica.",
     "loading": "Carregando…",
     "loadFail": "Não foi possível carregar os dados de mercado. Preços precisam de rede.",
     "sinceUtc": "desde 00:00 UTC",
@@ -381,6 +399,12 @@
     "onBtcUp": "Em dias de alta do BTC: média da moeda",
     "onBtcDown": "Em dias de queda do BTC: média da moeda",
     "scatterCaption": "Variação diária BTC (x) vs moeda (y)",
-    "barsCaption": "Média em dias BTC+ vs BTC−"
+    "barsCaption": "Média em dias BTC+ vs BTC−",
+    "yourTime": "(seu horário)",
+    "noGoldNews": "Sem notícias atuais sobre ouro",
+    "noCryptoNews": "Sem manchetes cripto correspondentes",
+    "betaStronger": "moveu-se mais que o BTC nos últimos 30 dias – para cima E para baixo",
+    "betaSimilar": "moveu-se com força semelhante ao BTC nos últimos 30 dias",
+    "betaWeaker": "moveu-se menos que o BTC nos últimos 30 dias"
   }
 }

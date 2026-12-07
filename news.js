@@ -31,11 +31,32 @@
     if (!Number.isFinite(t)) return true;
     return (nowMs || Date.now()) - t > 2 * 60 * 60 * 1e3;
   }
+  var MAX_AGE_MS = 14 * 24 * 60 * 60 * 1e3;
+  function isFreshItem(it, nowMs) {
+    if (!it) return false;
+    if (!it.publishedAt) return true;
+    var t = Date.parse(it.publishedAt);
+    if (!Number.isFinite(t)) return true;
+    return (nowMs || Date.now()) - t <= MAX_AGE_MS;
+  }
+  function isAcceptableWgcItem(it) {
+    if (!it) return false;
+    var link = String(it.link || "").toLowerCase();
+    var title = String(it.title || "").trim();
+    if (/\/invitations\//.test(link)) return false;
+    if (/thanks?/.test(link.split("/").pop() || "")) return false;
+    if (/^thank you\b/i.test(title)) return false;
+    if (/^danke\b/i.test(title)) return false;
+    return true;
+  }
   function filterItems(items, opts) {
     opts = opts || {};
     var langs = opts.langs || [];
     var topic = opts.topic || "";
+    var nowMs = opts.nowMs || Date.now();
     return (items || []).filter(function(it) {
+      if (!isFreshItem(it, nowMs)) return false;
+      if (it.sourceId === "world-gold-council" && !isAcceptableWgcItem(it)) return false;
       if (langs.length && langs.indexOf(it.lang) < 0) return false;
       if (topic && (!it.topics || it.topics.indexOf(topic) < 0)) return false;
       return true;
@@ -71,7 +92,10 @@
   function headlinesForMarket(items, marketId, limit, opts) {
     opts = opts || {};
     var langs = opts.langs || null;
+    var nowMs = opts.nowMs || Date.now();
     var scored = (items || []).filter(function(it) {
+      if (!isFreshItem(it, nowMs)) return false;
+      if (it.sourceId === "world-gold-council" && !isAcceptableWgcItem(it)) return false;
       if (!it.topics || !it.topics.length) return false;
       if (langs && langs.length && langs.indexOf(it.lang) < 0) return false;
       return itemMatchesMarket(it, marketId);
@@ -148,6 +172,8 @@
     pageLang,
     relTime,
     isStale,
+    isFreshItem,
+    isAcceptableWgcItem,
     filterItems,
     topicsForMarket,
     itemMatchesMarket,

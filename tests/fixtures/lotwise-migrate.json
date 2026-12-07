@@ -1,0 +1,76 @@
+{
+  "lotwise": "migrate-bundle",
+  "version": 1,
+  "exported": "2026-12-07T12:00:00.000Z",
+  "from": "https://denizyaman752-commits.github.io",
+  "accounts": {
+    "lotwise": "accounts",
+    "version": 1,
+    "exported": "2026-12-07T12:00:00.000Z",
+    "live": {
+      "version": 1,
+      "start": "10000",
+      "cash": "10000",
+      "position": null,
+      "orders": [],
+      "trades": [
+        {
+          "id": "t1",
+          "side": "LONG",
+          "symbol": "BTC",
+          "qty": "0.01",
+          "entry": "50000",
+          "exit": "51000",
+          "pnl": "10"
+        }
+      ],
+      "settings": {
+        "takerFee": "0.05",
+        "makerFee": "0.02",
+        "slipBps": "5",
+        "mmr": "0.5"
+      }
+    },
+    "replay": {
+      "version": 1,
+      "start": "10000",
+      "cash": "10000",
+      "position": null,
+      "orders": [],
+      "trades": [],
+      "settings": {
+        "takerFee": "0.05",
+        "makerFee": "0.02",
+        "slipBps": "5",
+        "mmr": "0.5"
+      }
+    }
+  },
+  "journal": {
+    "lotwise": "journal",
+    "version": 1,
+    "exported": "2026-12-07T12:00:00.000Z",
+    "data": {
+      "version": 1,
+      "trades": [
+        {
+          "id": "j1",
+          "side": "LONG",
+          "market": "ETH",
+          "entry": "3000",
+          "exit": "3100",
+          "qty": "1",
+          "resultUsdt": "100"
+        }
+      ],
+      "checklist": [],
+      "lastBackup": "2026-12-07T12:00:00.000Z"
+    }
+  },
+  "settings": {
+    "tc_lang": "de",
+    "lw_lang": "de",
+    "lw_pair": "ETH",
+    "lw_risk_unit": "%"
+  }
+}

@@ -247,12 +247,13 @@ footer a{color:var(--ink)}
 <footer>
   <div class="wrap">
     <div data-i18n="disclaimer">بيانات اليومية تبقى في هذا المتصفح (localStorage). صدّر نسخًا احتياطية بانتظام. قد يحذف Safari بيانات غير مستخدمة بعد 7 أيام — أضف Lotwise إلى الشاشة الرئيسية.</div>
-    <div>Lotwise v1.6.2 · <a href="../" data-i18n="navCalc">الحاسبة</a> · <a href="../trade/" data-i18n="navTrade">التدريب</a> · <a href="../kontakt/" data-i18n="navContact">اتصل بنا</a> · <a href="../datenschutz/" data-i18n="navPrivacy">الخصوصية</a> · <a href="https://github.com/Lotwise-app/lotwise-app.github.io/issues/new?template=translation.yml" data-i18n="reportTranslation">الإبلاغ عن مشكلة في الترجمة</a></div>
+    <div>Lotwise v1.6.3 · <a href="../" data-i18n="navCalc">الحاسبة</a> · <a href="../trade/" data-i18n="navTrade">التدريب</a> · <a href="../kontakt/" data-i18n="navContact">اتصل بنا</a> · <a href="../datenschutz/" data-i18n="navPrivacy">الخصوصية</a> · <a href="https://github.com/Lotwise-app/lotwise-app.github.io/issues/new?template=translation.yml" data-i18n="reportTranslation">الإبلاغ عن مشكلة في الترجمة</a></div>
   </div>
 </footer>
 
 <script src="../../engine.js?v=c8d100cb"></script>
 <script src="../../paper.js?v=e92fc704"></script>
+<script src="../../migrate.js?v=76c3bda3"></script>
 <script src="../../journal.js?v=9e6e2c1b"></script>
 <script>
 {
@@ -1757,22 +1758,20 @@ footer a{color:var(--ink)}
     r.onload = () => {
       try {
         const j = JSON.parse(r.result);
-        let payload = j;
-        if (j.lotwise === "migrate-bundle" && j.journal) {
-          payload = j.journal;
-          try {
-            if (j.accounts && j.accounts.lotwise === "accounts") {
-              if (j.accounts.live) localStorage.setItem("lw_acc_live", JSON.stringify(j.accounts.live));
-              if (j.accounts.replay) localStorage.setItem("lw_acc_replay", JSON.stringify(j.accounts.replay));
-            }
-            if (j.settings) {
-              if (j.settings.tc_lang) localStorage.setItem("tc_lang", j.settings.tc_lang);
-              if (j.settings.lw_pair) localStorage.setItem("lw_pair", j.settings.lw_pair);
-            }
-          } catch (e) {
+        if (typeof LotwiseMigrate !== "undefined" && LotwiseMigrate.isMigrateBundle(j)) {
+          const jp = LotwiseMigrate.journalPayload(j);
+          LotwiseMigrate.applyImport(j, localStorage);
+          if (jp && jp.data) {
+            store = jp.data;
+            if (!store.version) store.version = Journal.VERSION;
+            Journal.markBackup(store);
+            persist2();
           }
+          applyLang2();
+          return;
         }
-        if (payload.lotwise !== "journal" || !payload.data || !Array.isArray(payload.data.trades)) throw new Error("bad");
+        const payload = typeof LotwiseMigrate !== "undefined" ? LotwiseMigrate.journalPayload(j) : j.lotwise === "journal" && j.data && Array.isArray(j.data.trades) ? j : null;
+        if (!payload || !payload.data || !Array.isArray(payload.data.trades)) throw new Error("bad");
         store = payload.data;
         if (!store.version) store.version = Journal.VERSION;
         Journal.markBackup(store);
@@ -1796,7 +1795,7 @@ footer a{color:var(--ink)}
 </script>
 
 <script src="../../lotwise-lang.js?v=0469064a"></script>
-<script src="../../lotwise-pwa.js?v=240f1f73"></script>
+<script src="../../lotwise-pwa.js?v=71dd0cda"></script>
 <script src="../../lotwise-native.js?v=476421c7"></script>
 
 <script src="../../help-data.js?v=57526aa5"></script>

@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-07T17:28:12.763Z",
+  "fetchedAt": "2026-12-07T17:36:10.277Z",
   "count": 100,
   "items": [
     {
@@ -1041,119 +1041,118 @@
       ]
     },
     {
-      "title": "Veramark Assurance and the Consolidated Mining Standard",
-      "source": "World Gold Council",
-      "sourceId": "world-gold-council",
-      "link": "https://www.gold.org/industry-standards/veramark-assurance-and-the-consolidated-mining-standard",
-      "publishedAt": "2026-10-14T13:06:36.000Z",
-      "lang": "en",
+      "title": "NYSE и Nasdaq запустили почти круглосуточную торговлю акциями",
+      "source": "ForkLog",
+      "sourceId": "forklog",
+      "link": "https://forklog.com/nyse-i-nasdaq-zapustili-pochti-kruglosutochnuyu-torgovlyu-aktsiyami",
+      "publishedAt": "2026-12-07T08:36:36.000Z",
+      "lang": "ru",
       "topics": [
-        "gold",
+        "btc",
+        "eth"
+      ]
+    },
+    {
+      "title": "Bitcoin erholt sich nach historischem Crash: Jetzt entscheidet die Fed",
+      "source": "BTC-ECHO",
+      "sourceId": "btc-echo",
+      "link": "https://www.btc-echo.de/news/bitcoin-erholt-sich-nach-historischem-crash-jetzt-entscheidet-die-fed-242141",
+      "publishedAt": "2026-12-07T08:06:30.000Z",
+      "lang": "de",
+      "topics": [
+        "btc",
         "macro"
       ]
     },
     {
-      "title": "Thank you",
-      "source": "World Gold Council",
-      "sourceId": "world-gold-council",
-      "link": "https://www.gold.org/invitations/gdt-q3-2026-thanks",
-      "publishedAt": "2026-10-06T09:49:18.000Z",
-      "lang": "en",
+      "title": "В Ethereum Foundation назвали небезопасной криптографию Tornado Cash",
+      "source": "ForkLog",
+      "sourceId": "forklog",
+      "link": "https://forklog.com/news/v-ethereum-foundation-nazvali-nebezopasnoj-kriptografiyu-tornado-cash",
+      "publishedAt": "2026-12-07T07:40:40.000Z",
+      "lang": "ru",
       "topics": [
-        "gold",
-        "macro"
+        "eth"
       ]
     },
     {
-      "title": "Gold Demand Trends Q3 2026 Webinar",
-      "source": "World Gold Council",
-      "sourceId": "world-gold-council",
-      "link": "https://www.gold.org/invitations/gdt-q3-2026",
-      "publishedAt": "2026-10-06T09:45:25.000Z",
-      "lang": "en",
+      "title": "Ethereum ETF’lerindeki Fon Çıkışı 10 Haftaya Ulaşarak Rekor Kırdı",
+      "source": "BTC Haber",
+      "sourceId": "btchaber",
+      "link": "https://www.btchaber.com/ethereum-etflerindeki-fon-cikisi-10-haftaya-ulasarak-rekor-kirdi",
+      "publishedAt": "2026-12-07T07:10:01.000Z",
+      "lang": "tr",
       "topics": [
-        "gold"
+        "eth"
       ]
     },
     {
-      "title": "Guidance Note on Supply Chain Transparency",
-      "source": "World Gold Council",
-      "sourceId": "world-gold-council",
-      "link": "https://www.gold.org/gold-standards/supply-chain-transparency",
-      "publishedAt": "2026-10-05T09:09:32.000Z",
-      "lang": "en",
+      "title": "LG Energy Solution остановила все заводы из-за кибератаки",
+      "source": "ForkLog",
+      "sourceId": "forklog",
+      "link": "https://forklog.com/lg-energy-solution-ostanovila-vse-zavody-iz-za-kiberataki",
+      "publishedAt": "2026-12-07T07:00:00.000Z",
+      "lang": "ru",
       "topics": [
-        "gold",
-        "macro"
+        "btc",
+        "eth"
       ]
     },
     {
-      "title": "The social and economic contribution of gold mining – 2026 data update",
-      "source": "World Gold Council",
-      "sourceId": "world-gold-council",
-      "link": "https://www.gold.org/esg/the-social-and-economic-contribution-of-gold-mining-2026-data-update",
-      "publishedAt": "2026-10-02T09:36:19.000Z",
+      "title": "Spot bitcoin ETFs shed $1.8 billion in second-largest weekly outflow on record",
+      "source": "The Block",
+      "sourceId": "theblock",
+      "link": "https://www.theblock.co/news/markets/2026-12-07-spot-bitcoin-etfs-second-largest-weekly-outflow-450864",
+      "publishedAt": "2026-12-07T06:11:51.000Z",
       "lang": "en",
       "topics": [
-        "gold"
+        "btc"
       ]
     },
     {
-      "title": "Investment Commentary",
-      "source": "World Gold Council",
-      "sourceId": "world-gold-council",
-      "link": "https://www.gold.org/goldhub/research/investment-commentary",
-      "publishedAt": "2026-09-08T14:37:52.000Z",
-      "lang": "en",
+      "title": "СМИ: Google, OpenAI и Anthropic приостановили криптографические исследования с ИИ по просьбе АНБ",
+      "source": "ForkLog",
+      "sourceId": "forklog",
+      "link": "https://forklog.com/news/ai/smi-google-openai-i-anthropic-priostanovili-kriptograficheskie-issledovaniya-po-prosbe-anb",
+      "publishedAt": "2026-12-07T06:03:22.000Z",
+      "lang": "ru",
       "topics": [
-        "gold",
-        "macro"
+        "btc",
+        "eth"
       ]
     },
     {
-      "title": "ESG",
-      "source": "World Gold Council",
-      "sourceId": "world-gold-council",
-      "link": "https://www.gold.org/goldhub/research/esg",
-      "publishedAt": "2026-09-08T14:35:15.000Z",
+      "title": "BN254 explained: What Ethereum’s warning means for crypto",
+      "source": "Cointelegraph",
+      "sourceId": "cointelegraph",
+      "link": "https://cointelegraph.com/news/bn254-explained-what-ethereums-warning-means-for-crypto?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "publishedAt": "2026-12-07T06:00:11.000Z",
       "lang": "en",
       "topics": [
-        "gold",
-        "macro"
+        "eth"
       ]
     },
     {
-      "title": "Central Banks",
-      "source": "World Gold Council",
-      "sourceId": "world-gold-council",
-      "link": "https://www.gold.org/goldhub/research/central-banks",
-      "publishedAt": "2026-09-08T12:50:55.000Z",
-      "lang": "en",
+      "title": "TON начнет подготовку кошельков к квантовой угрозе с резервных ключей",
+      "source": "ForkLog",
+      "sourceId": "forklog",
+      "link": "https://forklog.com/ton-nachnet-podgotovku-koshelkov-k-kvantovoj-ugroze-s-rezervnyh-klyuchej",
+      "publishedAt": "2026-12-07T05:36:26.000Z",
+      "lang": "ru",
       "topics": [
-        "gold",
-        "macro"
+        "btc",
+        "eth"
       ]
     },
     {
-      "title": "Gold Market Structure and Trends",
-      "source": "World Gold Council",
-      "sourceId": "world-gold-council",
-      "link": "https://www.gold.org/goldhub/research/gold-market-structure-trends",
-      "publishedAt": "2026-09-08T11:59:06.000Z",
+      "title": "Bitcoin jumps 2% after steepest weekly slide since Three Arrows' collapse",
+      "source": "CoinDesk",
+      "sourceId": "coindesk",
+      "link": "https://www.coindesk.com/markets/2026/12/07/bitcoin-jumps-2-after-steepest-weekly-slide-since-three-arrows-collapse",
+      "publishedAt": "2026-12-07T05:27:16.000Z",
       "lang": "en",
       "topics": [
-        "gold"
-      ]
-    },
-    {
-      "title": "Gold Investor, October 2018",
-      "source": "World Gold Council",
-      "sourceId": "world-gold-council",
-      "link": "https://www.gold.org/goldhub/research/gold-investor/gold-investor-october-2018",
-      "publishedAt": "2018-10-18T09:54:59.000Z",
-      "lang": "en",
-      "topics": [
-        "gold"
+        "btc"
       ]
     }
   ]

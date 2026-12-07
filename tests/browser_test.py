@@ -1621,4 +1621,27 @@ def run_v14_e_store():
 
 print("=== v1.4 E store"); run_v14_e_store()
 print("=== 375px screenshots + tabs"); run_tab_shots_375()
+
+
+def run_calc_metal_pair_query():
+    """?pair=XAU / ?pair=XAG selects metal pair and forces OKX (calculator)."""
+    with sync_playwright() as pw:
+        b = pw.chromium.launch()
+        for metal in ("XAU", "XAG"):
+            ctx = b.new_context()
+            route_apis(ctx)
+            pg = ctx.new_page()
+            pg.goto(f"{CALC}?pair={metal}")
+            pg.wait_for_selector("#i_pair")
+            pg.wait_for_timeout(400)
+            check(pg.input_value("#i_pair") == metal, f"calc ?pair={metal} selects pair")
+            check(pg.input_value("#i_exchange") == "okx", f"calc ?pair={metal} forces OKX")
+            opts = pg.eval_on_selector_all("#i_exchange option", "els => els.map(e => e.value)")
+            check(opts == ["okx"], f"calc {metal}: only OKX in exchange list ({opts})")
+            pair_opts = pg.eval_on_selector_all("#i_pair option", "els => els.map(e => e.value)")
+            check("XAU" in pair_opts and "XAG" in pair_opts, "calc lists XAU/XAG pairs")
+            ctx.close()
+        b.close()
+
+print("=== calc metal pair query"); run_calc_metal_pair_query()
 print("FAILED:", check.failed); sys.exit(1 if check.failed else 0)

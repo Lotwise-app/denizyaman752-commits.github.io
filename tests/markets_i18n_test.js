@@ -61,12 +61,16 @@ for (; i < html.length; i++) {
   }
 }
 const T = vm.runInNewContext("(" + html.slice(braceAt, i + 1) + ")");
-const need = ["metalGold", "metalSilver", "imp_high", "imp_medium", "cd_d", "cd_h", "cd_m"];
+const need = ["metalGold", "metalSilver", "imp_high", "imp_medium", "cd_d", "cd_h", "cd_m", "yourTime", "noGoldNews"];
 for (const lang of ["en", "de", "tr", "ar", "es", "ru", "pt"]) {
   for (const k of need) {
     check(!!T[lang][k], `T.${lang}.${k}`);
   }
 }
+check(T.de.yourTime === "(deine Zeit)", "DE yourTime");
+check(T.de.noGoldNews === "Keine aktuellen Gold-News", "DE noGoldNews");
+check(!/^No recent gold news$/.test(T.ar.noGoldNews), "AR noGoldNews localized");
+check(!/\.news-note/.test(html) || html.indexOf('class="news-note"') < 0, "markets: single hint box (no news-note)");
 check(T.de.metalSilver === "Silber", "DE Silver");
 check(T.ar.metalGold === "ذهب", "AR Gold");
 check(T.de.imp_high === "hoch", "DE high");

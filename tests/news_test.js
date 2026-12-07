@@ -20,7 +20,7 @@ const { parseFeed, normalizeLink } = await import(
 const { assignTopics, itemMatchesMarket } = await import(
   pathToFileURL(path.join(ROOT, "scripts/news/topics.mjs")).href
 );
-const { mergeItems, buildItem, collectFromSources, selectItems } = await import(
+const { mergeItems, buildItem, collectFromSources, selectItems, isFreshItem, isAcceptableWgcItem, acceptNewsItem } = await import(
   pathToFileURL(path.join(ROOT, "scripts/news/fetch-news.mjs")).href
 );
 
@@ -137,8 +137,15 @@ check(assignTopics("Bitcoin hits ATH", ["gold"]).includes("btc") && !assignTopic
   }
   flood.push({
     title: "Gold mining update",
-    link: "https://www.gold.org/old",
-    publishedAt: "2026-10-14T12:00:00.000Z",
+    link: "https://www.gold.org/goldhub/research/gold-mining-update",
+    publishedAt: "2026-12-01T12:00:00.000Z",
+    topics: ["gold"],
+    sourceId: "world-gold-council",
+  });
+  flood.push({
+    title: "Thank you",
+    link: "https://www.gold.org/invitations/gdt-q3-2026-thanks",
+    publishedAt: "2026-12-06T12:00:00.000Z",
     topics: ["gold"],
     sourceId: "world-gold-council",
   });
@@ -151,8 +158,16 @@ check(assignTopics("Bitcoin hits ATH", ["gold"]).includes("btc") && !assignTopic
       sourceId: "fed-monetary",
     });
   }
-  const picked = selectItems(flood.sort((a, b) => Date.parse(b.publishedAt) - Date.parse(a.publishedAt)), 20, 5);
-  check(picked.some((x) => x.sourceId === "world-gold-council"), "selectItems prefers WGC over hinted Fed gold");
+  const now = Date.parse("2026-12-07T16:00:00.000Z");
+  check(isFreshItem({ publishedAt: "2026-12-01T00:00:00.000Z" }, now), "fresh within 14d");
+  check(!isFreshItem({ publishedAt: "2026-10-14T00:00:00.000Z" }, now), "stale >14d dropped");
+  check(!isAcceptableWgcItem({ title: "Thank you", link: "https://www.gold.org/invitations/x" }), "WGC invitation rejected");
+  check(isAcceptableWgcItem({ title: "Gold mining update", link: "https://www.gold.org/goldhub/research/x" }), "WGC research kept");
+  check(!acceptNewsItem(flood.find((x) => x.title === "Thank you"), now), "acceptNewsItem drops invitation");
+  const filtered = flood.filter((it) => acceptNewsItem(it, now));
+  check(!filtered.some((x) => /thank you/i.test(x.title)), "filtered has no thank-you");
+  const picked = selectItems(filtered.sort((a, b) => Date.parse(b.publishedAt) - Date.parse(a.publishedAt)), 20, 5);
+  check(picked.some((x) => x.sourceId === "world-gold-council" && /mining/i.test(x.title)), "selectItems prefers WGC research");
   check(picked.length <= 20, "selectItems respects max");
 }
 for (const s of cfg.sources) {

@@ -16,7 +16,35 @@ const ROOT = path.resolve(__dirname, "../..");
 const SOURCES_PATH = path.join(ROOT, "data", "news-sources.json");
 const OUT_PATH = path.join(ROOT, "data", "news.json");
 const MAX_ITEMS = 100;
+const MAX_AGE_MS = 14 * 24 * 60 * 60 * 1000;
 const UA = "LotwiseNewsBot/1.0 (+https://lotwise-app.github.io; headlines only)";
+
+/** Drop items older than 14 days (keep undated). */
+export function isFreshItem(it, nowMs = Date.now()) {
+  if (!it) return false;
+  if (!it.publishedAt) return true;
+  const t = Date.parse(it.publishedAt);
+  if (!Number.isFinite(t)) return true;
+  return (nowMs - t) <= MAX_AGE_MS;
+}
+
+/** World Gold Council: keep research/articles; skip thank-you / invitation pages. */
+export function isAcceptableWgcItem(it) {
+  if (!it) return false;
+  const link = String(it.link || "").toLowerCase();
+  const title = String(it.title || "").trim();
+  if (/\/invitations\//.test(link)) return false;
+  if (/\/thanks?\b/.test(link) || /thanks?\b/.test(link.split("/").pop() || "")) return false;
+  if (/^thank you\b/i.test(title)) return false;
+  if (/^danke\b/i.test(title)) return false;
+  return true;
+}
+
+export function acceptNewsItem(it, nowMs = Date.now()) {
+  if (!isFreshItem(it, nowMs)) return false;
+  if (it.sourceId === "world-gold-council" && !isAcceptableWgcItem(it)) return false;
+  return true;
+}
 
 export function mergeItems(existing, incoming) {
   const map = new Map();
@@ -116,7 +144,9 @@ export async function collectFromSources(sources, fetchFn = fetchText) {
       errors.push({ id: source.id, error: String(e && e.message ? e.message : e) });
     }
   }
-  return { items: selectItems(mergeItems([], incoming), MAX_ITEMS), errors };
+  const nowMs = Date.now();
+  const filtered = mergeItems([], incoming).filter((it) => acceptNewsItem(it, nowMs));
+  return { items: selectItems(filtered, MAX_ITEMS), errors };
 }
 
 async function main() {

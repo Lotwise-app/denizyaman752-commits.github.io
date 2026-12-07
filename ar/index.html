@@ -234,7 +234,7 @@ footer a{color:var(--ink)}
 <footer>
   <div class="wrap">
     <div data-i18n="disclaimer">حساب فقط. لا إشارات ولا تداول آلي ولا نصائح استثمارية. الهامش والتكاليف تقديرات؛ مع فجوات السعر قد يكون الخسارة أكبر. التصفية تقدير فقط (انظر الدرس 6) – كل منصة تحسبها بشكل مختلف.</div>
-    <div>Lotwise v1.6.2 · <span data-i18n="free">مجاني ومفتوح المصدر</span> (MIT) · <a href="https://github.com/denizyaman752-commits/trading-companion">GitHub</a> · <a href="https://github.com/denizyaman752-commits/trading-companion/issues" data-i18n="bug">الإبلاغ عن خلل</a> · <a href="https://github.com/Lotwise-app/lotwise-app.github.io/blob/main/CHANGELOG.md" data-i18n="changes">سجل التغييرات</a> · <a href="kontakt/" data-i18n="navContact">اتصل بنا</a> · <a href="datenschutz/" data-i18n="navPrivacy">الخصوصية</a> · <a href="https://github.com/Lotwise-app/lotwise-app.github.io/issues/new?template=translation.yml" data-i18n="reportTranslation">الإبلاغ عن مشكلة في الترجمة</a></div>
+    <div>Lotwise v1.6.3 · <span data-i18n="free">مجاني ومفتوح المصدر</span> (MIT) · <a href="https://github.com/denizyaman752-commits/trading-companion">GitHub</a> · <a href="https://github.com/denizyaman752-commits/trading-companion/issues" data-i18n="bug">الإبلاغ عن خلل</a> · <a href="https://github.com/Lotwise-app/lotwise-app.github.io/blob/main/CHANGELOG.md" data-i18n="changes">سجل التغييرات</a> · <a href="kontakt/" data-i18n="navContact">اتصل بنا</a> · <a href="datenschutz/" data-i18n="navPrivacy">الخصوصية</a> · <a href="https://github.com/Lotwise-app/lotwise-app.github.io/issues/new?template=translation.yml" data-i18n="reportTranslation">الإبلاغ عن مشكلة في الترجمة</a></div>
   </div>
 </footer>
 <script src="../engine.js?v=c8d100cb"></script>
@@ -260,7 +260,22 @@ var __spreadValues = (a, b) => {
 };
 var __spreadProps = (a, b) => __defProps(a, __getOwnPropDescs(b));
 {
-  let fmt2 = function(d, places) {
+  let exchangesForPair2 = function(p) {
+    if (typeof Paper !== "undefined" && Paper.marketById) {
+      const m = Paper.marketById(p);
+      if (m && m.exchanges && m.exchanges.length) return m.exchanges.slice();
+    }
+    return typeof Paper !== "undefined" && Paper.EXCHANGE_ORDER ? Paper.EXCHANGE_ORDER.slice() : ["binance", "okx"];
+  }, ensureExchangeForPair2 = function(p) {
+    const allowed = exchangesForPair2(p);
+    if (allowed.indexOf(calcEx) < 0) {
+      calcEx = allowed[0] || "okx";
+      values.ps.exchange = calcEx;
+      applyExchangeFeeDefaults2(calcEx);
+      marketDataEx = calcEx;
+    }
+    return calcEx;
+  }, fmt2 = function(d, places) {
     let s = d.toFixed(places);
     let neg = s.startsWith("-");
     if (neg) s = s.slice(1);
@@ -333,18 +348,22 @@ var __spreadProps = (a, b) => __defProps(a, __getOwnPropDescs(b));
       const hintKey = hintFor2(key);
       const showV = key === "entry" || key === "stop" || key === "tp" || key === "exit" ? toInputNum2(fromInputNum2(v)) : v;
       if (tab === "ps" && key === "exchange") {
-        const ids = typeof Paper !== "undefined" && Paper.EXCHANGE_ORDER ? Paper.EXCHANGE_ORDER : ["binance", "okx"];
+        const ids = exchangesForPair2(pair);
+        ensureExchangeForPair2(pair);
         if (v === void 0 || ids.indexOf(v) < 0) v = calcEx;
         calcEx = v;
         values.ps.exchange = v;
         const opts = ids.map((id) => {
-          const n = Paper.EXCHANGES[id] ? Paper.EXCHANGES[id].name : id;
+          const n = typeof Paper !== "undefined" && Paper.EXCHANGES[id] ? Paper.EXCHANGES[id].name : id;
           return '<option value="'.concat(id, '"').concat(id === calcEx ? " selected" : "", ">").concat(n, "</option>");
         }).join("");
         return fieldShell2(key, esc(t("exchange")) + optMark, '<select id="i_exchange">'.concat(opts, "</select>"), "h_exchange", hidden);
       }
       if (tab === "ps" && key === "pair") {
-        const opts = PAIRS.map((p) => '<option value="'.concat(p, '"').concat(p === pair ? " selected" : "", ">").concat(p, "/USDT</option>")).join("");
+        const opts = PAIRS.map((p) => {
+          const label2 = p === "XAU" || p === "XAG" ? p + "/USDT" : p + "/USDT";
+          return '<option value="'.concat(p, '"').concat(p === pair ? " selected" : "", ">").concat(label2, "</option>");
+        }).join("");
         return fieldShell2(key, esc(t("pair")) + optMark, '<select id="i_pair">'.concat(opts, "</select>"), hintKey, hidden);
       }
       if (tab === "ps" && (key === "feeIn" || key === "feeOut")) {
@@ -388,6 +407,8 @@ var __spreadProps = (a, b) => __defProps(a, __getOwnPropDescs(b));
         localStorage.setItem("lw_pair", pair);
       } catch (e) {
       }
+      ensureExchangeForPair2(pair);
+      renderFields2();
       loadPairSpec(pair);
       if (!userEditedPs) seedExamplePrices(pair);
       else compute2();
@@ -687,7 +708,7 @@ var __spreadProps = (a, b) => __defProps(a, __getOwnPropDescs(b));
     renderFields2();
     compute2();
   };
-  var fmt = fmt2, fromInputNum = fromInputNum2, stripTrailZeros = stripTrailZeros2, toInputNum = toInputNum2, fmtQty = fmtQty2, riskPercentFromAmount = riskPercentFromAmount2, groupSummary = groupSummary2, labelFor = labelFor2, hintFor = hintFor2, fieldShell = fieldShell2, renderFields = renderFields2, isValidStopNumber = isValidStopNumber2, syncStopCoachFromInput = syncStopCoachFromInput2, showNetNote = showNetNote2, httpErrFromRes = httpErrFromRes2, applySpecToPs = applySpecToPs2, levelsMatchAuto = levelsMatchAuto2, shouldClearStopsAfterLivePrice = shouldClearStopsAfterLivePrice2, writePsLevels = writePsLevels2, applyFallbackLevels = applyFallbackLevels2, setRiskUnit = setRiskUnit2, applyExchangeFeeDefaults = applyExchangeFeeDefaults2, calcExchange = calcExchange2, decimalsFromTick = decimalsFromTick2, val = val2, riskPercentForPs = riskPercentForPs2, compute = compute2, applyLang = applyLang2;
+  var exchangesForPair = exchangesForPair2, ensureExchangeForPair = ensureExchangeForPair2, fmt = fmt2, fromInputNum = fromInputNum2, stripTrailZeros = stripTrailZeros2, toInputNum = toInputNum2, fmtQty = fmtQty2, riskPercentFromAmount = riskPercentFromAmount2, groupSummary = groupSummary2, labelFor = labelFor2, hintFor = hintFor2, fieldShell = fieldShell2, renderFields = renderFields2, isValidStopNumber = isValidStopNumber2, syncStopCoachFromInput = syncStopCoachFromInput2, showNetNote = showNetNote2, httpErrFromRes = httpErrFromRes2, applySpecToPs = applySpecToPs2, levelsMatchAuto = levelsMatchAuto2, shouldClearStopsAfterLivePrice = shouldClearStopsAfterLivePrice2, writePsLevels = writePsLevels2, applyFallbackLevels = applyFallbackLevels2, setRiskUnit = setRiskUnit2, applyExchangeFeeDefaults = applyExchangeFeeDefaults2, calcExchange = calcExchange2, decimalsFromTick = decimalsFromTick2, val = val2, riskPercentForPs = riskPercentForPs2, compute = compute2, applyLang = applyLang2;
   const T = {
     en: {
       navNews: "News",
@@ -2107,7 +2128,7 @@ var __spreadProps = (a, b) => __defProps(a, __getOwnPropDescs(b));
       refuse: "O Lotwise n\xE3o d\xE1 recomenda\xE7\xF5es nem sinais de trading. Posso explicar como calcular seu risco."
     }
   };
-  const PAIRS = typeof Paper !== "undefined" && Paper.SYMBOLS ? Paper.SYMBOLS.slice() : ["BTC", "ETH", "SOL", "XRP", "BNB", "DOGE", "ADA", "LINK"];
+  const PAIRS = typeof Paper !== "undefined" && Paper.MARKETS ? Paper.MARKETS.map((m) => m.id) : ["BTC", "ETH", "SOL", "XRP", "BNB", "DOGE", "ADA", "LINK", "XAU", "XAG"];
   const FIELDS = {
     ps: [
       ["exchange", "exchange", "binance"],
@@ -2141,8 +2162,8 @@ var __spreadProps = (a, b) => __defProps(a, __getOwnPropDescs(b));
     ],
     be: [["entry", "entry", "100"], "#gCosts", ["feeIn", "feeIn", "0.05", 1], ["feeOut", "feeOut", "0.05", 1]]
   };
-  const FALLBACK_ENTRY = { BTC: "47000", ETH: "3500", SOL: "150", XRP: "0.60", BNB: "600", DOGE: "0.15", ADA: "0.45", LINK: "15" };
-  const FALLBACK_TICK = { BTC: "0.10", ETH: "0.01", SOL: "0.01", XRP: "0.0001", BNB: "0.01", DOGE: "0.00001", ADA: "0.0001", LINK: "0.001" };
+  const FALLBACK_ENTRY = { BTC: "47000", ETH: "3500", SOL: "150", XRP: "0.60", BNB: "600", DOGE: "0.15", ADA: "0.45", LINK: "15", XAU: "2650", XAG: "31" };
+  const FALLBACK_TICK = { BTC: "0.10", ETH: "0.01", SOL: "0.01", XRP: "0.0001", BNB: "0.01", DOGE: "0.00001", ADA: "0.0001", LINK: "0.001", XAU: "0.01", XAG: "0.001" };
   let lang = "en", tab = "ps", side = "LONG", riskUnit = "%", pair = "BTC", calcEx = "binance", detailsOpen = false, netNote = "";
   let stopCoach = false;
   let userEditedPs = false;
@@ -2186,6 +2207,12 @@ var __spreadProps = (a, b) => __defProps(a, __getOwnPropDescs(b));
           localStorage.setItem("lw_pair", qp);
         } catch (e) {
         }
+        const allowed = exchangesForPair2(qp);
+        if (allowed.indexOf(calcEx) < 0 || qp === "XAU" || qp === "XAG") {
+          calcEx = allowed.indexOf("okx") >= 0 ? "okx" : allowed[0] || "okx";
+          values.ps.exchange = calcEx;
+          marketDataEx = calcEx;
+        }
       }
       if (qe) marketsEntryOverride = String(qe).trim().replace(",", ".");
       else {
@@ -2201,6 +2228,10 @@ var __spreadProps = (a, b) => __defProps(a, __getOwnPropDescs(b));
     } catch (e) {
     }
   })();
+  try {
+    ensureExchangeForPair2(pair);
+  } catch (e) {
+  }
   const $ = (s) => document.querySelector(s);
   const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
   const t = (k) => {
@@ -2283,7 +2314,7 @@ var __spreadProps = (a, b) => __defProps(a, __getOwnPropDescs(b));
       }
       return { price: String(parsed.price), tick, exId };
     }
-    let preferred = calcEx || marketDataEx || "binance";
+    let preferred = (typeof ensureExchangeForPair2 === "function" ? ensureExchangeForPair2(base) : null) || calcEx || marketDataEx || "binance";
     if (typeof Paper !== "undefined" && Paper.isExchangeBlocked && Paper.isExchangeBlocked(preferred)) {
       preferred = Paper.FALLBACK_EX || "okx";
     }
@@ -2430,14 +2461,16 @@ var __spreadProps = (a, b) => __defProps(a, __getOwnPropDescs(b));
       };
     });
   }
-  async function adoptOkxSpec(base) {
+  async function adoptOkxSpec(base, opts) {
     const spec = await loadOkxSpec(base);
     marketDataEx = "okx";
-    Paper.setBinanceBlocked(true);
+    const metal = typeof Paper !== "undefined" && Paper.marketById && Paper.marketById(base) && Paper.marketById(base).category === "metals";
+    if (!(opts && opts.skipBlock) && !metal) Paper.setBinanceBlocked(true);
     applySpecToPs2(spec);
   }
   async function loadPairSpec(base) {
     if (typeof Paper === "undefined") return;
+    ensureExchangeForPair2(base);
     async function tryEx(exId) {
       const E = Paper.EXCHANGES[exId];
       if (!E) throw new Error("NO_EX");
@@ -2458,7 +2491,8 @@ var __spreadProps = (a, b) => __defProps(a, __getOwnPropDescs(b));
         return;
       }
       if (exId === "okx") {
-        await adoptOkxSpec(base);
+        const m = Paper.marketById(base);
+        await adoptOkxSpec(base, { skipBlock: !!(m && m.category === "metals") });
         return;
       }
       const req = E.specUrl(base);
@@ -2475,7 +2509,7 @@ var __spreadProps = (a, b) => __defProps(a, __getOwnPropDescs(b));
       applySpecToPs2(E.parseSpec(json, base));
       marketDataEx = exId;
     }
-    const preferred = calcEx || "binance";
+    const preferred = ensureExchangeForPair2(base) || calcEx || "binance";
     if (Paper.isExchangeBlocked(preferred) && preferred !== "okx") {
       try {
         await tryEx("okx");
@@ -2496,7 +2530,7 @@ var __spreadProps = (a, b) => __defProps(a, __getOwnPropDescs(b));
         }
         return;
       }
-      if (preferred !== "binance") {
+      if (preferred !== "binance" && exchangesForPair2(base).indexOf("binance") >= 0) {
         try {
           await tryEx("binance");
           return;
@@ -2740,7 +2774,8 @@ var __spreadProps = (a, b) => __defProps(a, __getOwnPropDescs(b));
 </script>
 
 <script src="../lotwise-lang.js?v=0469064a"></script>
-<script src="../lotwise-pwa.js?v=240f1f73"></script>
+<script src="../migrate.js?v=76c3bda3"></script>
+<script src="../lotwise-pwa.js?v=71dd0cda"></script>
 <script src="../lotwise-native.js?v=476421c7"></script>
 <script src="../lotwise-config.js?v=c2f7352c"></script>
 <script src="../help-data.js?v=57526aa5"></script>

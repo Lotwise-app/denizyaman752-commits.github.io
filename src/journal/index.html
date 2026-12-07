@@ -255,12 +255,13 @@ footer a{color:var(--ink)}
 <footer>
   <div class="wrap">
     <div data-i18n="disclaimer">Journal data stays in this browser (localStorage). Export backups regularly. Safari may delete unused site data after 7 days – add Lotwise to your Home Screen.</div>
-    <div>Lotwise v1.6.2 · <a href="../" data-i18n="navCalc">Calculator</a> · <a href="../trade/" data-i18n="navTrade">Practice</a> · <a href="../kontakt/" data-i18n="navContact">Contact</a> · <a href="../datenschutz/" data-i18n="navPrivacy">Privacy</a> · <a href="https://github.com/Lotwise-app/lotwise-app.github.io/issues/new?template=translation.yml" data-i18n="reportTranslation">Report a translation issue</a></div>
+    <div>Lotwise v1.6.3 · <a href="../" data-i18n="navCalc">Calculator</a> · <a href="../trade/" data-i18n="navTrade">Practice</a> · <a href="../kontakt/" data-i18n="navContact">Contact</a> · <a href="../datenschutz/" data-i18n="navPrivacy">Privacy</a> · <a href="https://github.com/Lotwise-app/lotwise-app.github.io/issues/new?template=translation.yml" data-i18n="reportTranslation">Report a translation issue</a></div>
   </div>
 </footer>
 
 <script src="../engine.js"></script>
 <script src="../paper.js"></script>
+<script src="../migrate.js"></script>
 <script src="../journal.js"></script>
 <script>
 {
@@ -1688,21 +1689,21 @@ $("#importFile").onchange = () => {
   r.onload = () => {
     try {
       const j = JSON.parse(r.result);
-      let payload = j;
-      if (j.lotwise === "migrate-bundle" && j.journal) {
-        payload = j.journal;
-        try {
-          if (j.accounts && j.accounts.lotwise === "accounts") {
-            if (j.accounts.live) localStorage.setItem("lw_acc_live", JSON.stringify(j.accounts.live));
-            if (j.accounts.replay) localStorage.setItem("lw_acc_replay", JSON.stringify(j.accounts.replay));
-          }
-          if (j.settings) {
-            if (j.settings.tc_lang) localStorage.setItem("tc_lang", j.settings.tc_lang);
-            if (j.settings.lw_pair) localStorage.setItem("lw_pair", j.settings.lw_pair);
-          }
-        } catch (e) {}
+      if (typeof LotwiseMigrate !== "undefined" && LotwiseMigrate.isMigrateBundle(j)) {
+        const jp = LotwiseMigrate.journalPayload(j);
+        LotwiseMigrate.applyImport(j, localStorage);
+        if (jp && jp.data) {
+          store = jp.data;
+          if (!store.version) store.version = Journal.VERSION;
+          Journal.markBackup(store); persist();
+        }
+        applyLang();
+        return;
       }
-      if (payload.lotwise !== "journal" || !payload.data || !Array.isArray(payload.data.trades)) throw new Error("bad");
+      const payload = (typeof LotwiseMigrate !== "undefined") ? LotwiseMigrate.journalPayload(j) : (
+        (j.lotwise === "journal" && j.data && Array.isArray(j.data.trades)) ? j : null
+      );
+      if (!payload || !payload.data || !Array.isArray(payload.data.trades)) throw new Error("bad");
       store = payload.data; if (!store.version) store.version = Journal.VERSION;
       Journal.markBackup(store); persist(); applyLang();
     } catch (e) { alert(t("importBad")); }

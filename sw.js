@@ -1,5 +1,5 @@
 /* Generated from src/ – do not edit, run npm run build */
-var CACHE = "lotwise-v1.6.2";
+var CACHE = "lotwise-v1.6.3";
 var PRECACHE = [
   "/",
   "/index.html",
@@ -9,7 +9,7 @@ var PRECACHE = [
   "/journal/index.html",
   "/markets/",
   "/markets/index.html",
-  "/news.js?v=0062a8b3",
+  "/news.js?v=6f60661d",
   "/news/index.html",
   "/news/",
   "/kontakt/",
@@ -18,13 +18,14 @@ var PRECACHE = [
   "/datenschutz/index.html",
   "/engine.js?v=c8d100cb",
   "/paper.js?v=e92fc704",
+  "/migrate.js?v=76c3bda3",
   "/journal.js?v=9e6e2c1b",
   "/markets-math.js?v=a016d97c",
   "/calendar-data.js?v=5ced9074",
-  "/markets.js?v=7cb3aa12",
+  "/markets.js?v=63fbfb9e",
   "/lotwise-config.js?v=c2f7352c",
   "/lotwise-chat.js?v=9811aaa3",
-  "/lotwise-pwa.js?v=240f1f73",
+  "/lotwise-pwa.js?v=71dd0cda",
   "/help-data.js?v=57526aa5",
   "/lotwise-help.js?v=b1e51ee3",
   "/lotwise-lang.js?v=0469064a",
