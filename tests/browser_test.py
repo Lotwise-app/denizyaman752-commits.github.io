@@ -321,7 +321,7 @@ def run_live_price_clears_examples():
         check("Stop-Loss" in out or "stop" in out.lower(), "liveprice: neutral stop hint in result")
         coach = pg.inner_text("#net_stop") if pg.query_selector("#net_stop") else ""
         check("Stop-Loss" in coach or "Jetzt" in coach, "liveprice: coach under stop field")
-        # Entry button stacked full-width on 375px
+        # Entry button stacked full-width under 640px
         layout = pg.evaluate("""() => {
           const row = document.querySelector('.entryrow');
           const btn = document.getElementById('livePriceBtn');
@@ -344,8 +344,54 @@ def run_live_price_clears_examples():
         check(layout_tr, "liveprice: entry stacked in TR 375px")
         pg.screenshot(path=str(SHOT_DIR / "calc_liveprice_375_tr.png"), full_page=True)
         ctx.close()
+
+        # Same stacking at 430 / 500 / 600 px (all < 640)
+        for w in (430, 500, 600):
+            c = b.new_context(viewport={"width": w, "height": 812})
+            route_apis(c)
+            p = c.new_page()
+            p.goto(CALC)
+            p.wait_for_selector("#livePriceBtn")
+            col = p.evaluate("""() => {
+              const row = document.querySelector('.entryrow');
+              return row && getComputedStyle(row).flexDirection === 'column';
+            }""")
+            check(col, f"entry: button stacked at {w}px")
+            c.close()
         b.close()
     FORCE_CLOSE = None
+
+def run_binance_manual_reselect():
+    """Marker set → user picks Binance → Binance works → data from Binance, marker cleared."""
+    global FORCE_CLOSE, BINANCE_BLOCKED
+    FORCE_CLOSE = None; BINANCE_BLOCKED = False
+    with sync_playwright() as pw:
+        b = pw.chromium.launch()
+        ctx = b.new_context(viewport={"width": 1366, "height": 900})
+        route_apis(ctx)
+        ctx.add_init_script(FAKE_WS)
+        # Seed as if a previous session blocked Binance
+        ctx.add_init_script("try { localStorage.setItem('lw_binance_blocked','1'); } catch (e) {}")
+        pg = ctx.new_page()
+        pg.on("dialog", lambda d: d.accept())
+        pg.goto(SITE)
+        # Auto-start should prefer OKX because marker is set
+        pg.wait_for_function(
+            "document.getElementById('ex').value === 'okx' && document.getElementById('status').textContent.indexOf('Live') === 0",
+            timeout=15000)
+        check(pg.input_value("#ex") == "okx", "reselect: auto-start used OKX while marked")
+        check(pg.evaluate("localStorage.getItem('lw_binance_blocked')") == "1", "reselect: marker still set before manual pick")
+        # Conscious Binance selection while Binance API works again
+        pg.select_option("#ex", "binance")
+        pg.wait_for_function(
+            "document.getElementById('ex').value === 'binance' && /Live · Binance/.test(document.getElementById('status').textContent)",
+            timeout=15000)
+        check(pg.input_value("#ex") == "binance", "reselect: stayed on Binance after manual pick")
+        check("Binance" in pg.inner_text("#status"), "reselect: Binance live data loaded")
+        check(pg.evaluate("chart.data.length") == 500, "reselect: Binance candle count (500)")
+        check(pg.evaluate("localStorage.getItem('lw_binance_blocked')") in (None, ""), "reselect: marker cleared")
+        ctx.close()
+        b.close()
 
 def run_tab_shots_375():
     """Screenshots at 375px DE: calculator, practice (live), journal. Also check tab overflow."""
@@ -400,5 +446,6 @@ print("=== ws throw → REST poll + SL"); run_ws_fallback()
 print("=== binance network abort → OKX"); run_binance_network_fail()
 print("=== binance+okx abort → error, no remember"); run_both_exchanges_fail()
 print("=== live price clears example SL/TP"); run_live_price_clears_examples()
+print("=== binance manual reselect clears marker"); run_binance_manual_reselect()
 print("=== 375px screenshots + tabs"); run_tab_shots_375()
 print("FAILED:", check.failed); sys.exit(1 if check.failed else 0)
