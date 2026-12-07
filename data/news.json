@@ -1,7 +1,159 @@
 {
-  "fetchedAt": "2026-12-07T16:03:08.766Z",
+  "fetchedAt": "2026-12-07T16:52:18.657Z",
   "count": 100,
   "items": [
+    {
+      "title": "Wall Street’in 2027 Blok Zinciri Gündemi: Dijital Hisseler, Fonlar ve Teminat",
+      "source": "Koin Bülteni",
+      "sourceId": "koinbulteni",
+      "link": "https://koinbulteni.com/wall-streetin-2027-blok-zinciri-gundemi-dijital-hisseler-fonlar-ve-teminat-294304.html",
+      "publishedAt": "2026-12-07T16:50:54.000Z",
+      "lang": "tr",
+      "topics": []
+    },
+    {
+      "title": "Bitcoin selloff triggers biggest liquidations since 2021 as losses hit records",
+      "source": "CoinDesk",
+      "sourceId": "coindesk",
+      "link": "https://www.coindesk.com/markets/2026/12/07/bitcoin-selloff-triggers-biggest-liquidations-since-2021-as-losses-hit-records",
+      "publishedAt": "2026-12-07T16:47:27.000Z",
+      "lang": "en",
+      "topics": [
+        "btc"
+      ]
+    },
+    {
+      "title": "رغم خسارة تقارب 25 مليار دولار على الورق: شركة ستراتيجي تواصل شراء البيتكوين",
+      "source": "Arab BTC",
+      "sourceId": "arab-btc",
+      "link": "https://arab-btc.net/strategy-buys-dip-500-btc-853k",
+      "publishedAt": "2026-12-07T16:47:03.000Z",
+      "lang": "ar",
+      "topics": []
+    },
+    {
+      "title": "DTCC, Broadridge to bring onchain proxy voting to tokenized stocks in 2027",
+      "source": "The Block",
+      "sourceId": "theblock",
+      "link": "https://www.theblock.co/news/business/2026-12-07-dtcc-broadridge-onchain-proxy-voting-tokenized-equities-451118",
+      "publishedAt": "2026-12-07T16:46:42.000Z",
+      "lang": "en",
+      "topics": []
+    },
+    {
+      "title": "Bitcoin Bounces as Crypto Market Fear Hits All-Time High: Is the Worst Over?",
+      "source": "Decrypt",
+      "sourceId": "decrypt",
+      "link": "https://decrypt.co/384686/bitcoin-price-bounces-crypto-market-fear-all-time-high",
+      "publishedAt": "2026-12-07T16:46:02.000Z",
+      "lang": "en",
+      "topics": [
+        "btc"
+      ]
+    },
+    {
+      "title": "Moore Threads поставила 20 000 GPU для одного ИИ-кластера",
+      "source": "ForkLog",
+      "sourceId": "forklog",
+      "link": "https://forklog.com/moore-threads-postavila-20-000-gpu-dlya-odnogo-ii-klastera",
+      "publishedAt": "2026-12-07T16:45:00.000Z",
+      "lang": "ru",
+      "topics": []
+    },
+    {
+      "title": "BlackRock, Strategy y otros 7 gigantes respaldan el plan poscuántico de Bitcoin",
+      "source": "CriptoNoticias",
+      "sourceId": "criptonoticias",
+      "link": "https://www.criptonoticias.com/tecnologia/blackrock-strategy-gigantes-poscuantico-bitcoin",
+      "publishedAt": "2026-12-07T16:39:15.000Z",
+      "lang": "es",
+      "topics": [
+        "btc"
+      ]
+    },
+    {
+      "title": "From Wall Street's trading floors to collateral: 3 tokenization trends for 2027",
+      "source": "CoinDesk",
+      "sourceId": "coindesk",
+      "link": "https://www.coindesk.com/business/2026/12/07/from-wall-street-s-trading-floors-to-collateral-3-tokenization-trends-for-2027",
+      "publishedAt": "2026-12-07T16:37:24.000Z",
+      "lang": "en",
+      "topics": []
+    },
+    {
+      "title": "Chainalysis acquires AI-agent crypto payments startup Gen Labs in $100 million deal",
+      "source": "CoinDesk",
+      "sourceId": "coindesk",
+      "link": "https://www.coindesk.com/business/2026/12/07/chainalysis-acquires-ai-agent-crypto-payments-startup-gen-labs-in-usd100-million-deal",
+      "publishedAt": "2026-12-07T16:32:51.000Z",
+      "lang": "en",
+      "topics": []
+    },
+    {
+      "title": "Uzun Vadeli Bitcoin Sahiplerinden Borsalara 5 Milyar Dolar: Üç Günde Rekor Transfer",
+      "source": "Koin Bülteni",
+      "sourceId": "koinbulteni",
+      "link": "https://koinbulteni.com/uzun-vadeli-bitcoin-sahiplerinden-borsalara-5-milyar-dolar-uc-gunde-rekor-transfer-294300.html",
+      "publishedAt": "2026-12-07T16:31:43.000Z",
+      "lang": "tr",
+      "topics": [
+        "btc"
+      ]
+    },
+    {
+      "title": "Strive scoops up another 758 BTC for $35 million, becomes largest public company bitcoin holder after Strategy",
+      "source": "The Block",
+      "sourceId": "theblock",
+      "link": "https://www.theblock.co/news/business/2026-12-07-strive-scoops-up-758-btc-35-million-largest-public-company-bitcoin-holder-after-strategy-451115",
+      "publishedAt": "2026-12-07T16:30:15.000Z",
+      "lang": "en",
+      "topics": [
+        "btc"
+      ]
+    },
+    {
+      "title": "'Fire, Ready, Aim': Tom Lee Buys the Ethereum Dip Through the Quantum Crash",
+      "source": "Decrypt",
+      "sourceId": "decrypt",
+      "link": "https://decrypt.co/384712/fire-ready-aim-tom-lee-buys-ethereum-dip-quantum-crash",
+      "publishedAt": "2026-12-07T16:25:06.000Z",
+      "lang": "en",
+      "topics": [
+        "eth"
+      ]
+    },
+    {
+      "title": "BlackRock, Coinbase and Strategy back Bitcoin developers’ quantum security push",
+      "source": "The Block",
+      "sourceId": "theblock",
+      "link": "https://www.theblock.co/news/ecosystems/2026-12-07-bitcoin-security-consortium-blackrock-coinbase-strategy-post-quantum-signatures-451113",
+      "publishedAt": "2026-12-07T16:17:54.000Z",
+      "lang": "en",
+      "topics": [
+        "btc",
+        "exchanges"
+      ]
+    },
+    {
+      "title": "Глава Microsoft призвал бизнес оценивать отдачу от расходов на ИИ",
+      "source": "ForkLog",
+      "sourceId": "forklog",
+      "link": "https://forklog.com/news/ai/glava-microsoft-prizval-biznes-otsenivat-otdachu-ot-rashodov-na-ii",
+      "publishedAt": "2026-12-07T16:14:59.000Z",
+      "lang": "ru",
+      "topics": []
+    },
+    {
+      "title": "Bitcoin’s extreme moves probably aren't going away. Here's why it matters",
+      "source": "CoinDesk",
+      "sourceId": "coindesk",
+      "link": "https://www.coindesk.com/markets/2026/12/07/bitcoin-s-volatility-is-down-but-tail-risk-isn-t-going-away-here-s-why-it-matters",
+      "publishedAt": "2026-12-07T16:04:35.000Z",
+      "lang": "en",
+      "topics": [
+        "btc"
+      ]
+    },
     {
       "title": "DTCC's tokenized stocks are getting shareholder voting, with Broadridge's help",
       "source": "CoinDesk",
@@ -10,6 +162,18 @@
       "publishedAt": "2026-12-07T16:00:01.000Z",
       "lang": "en",
       "topics": []
+    },
+    {
+      "title": "Bitcoin aus der Satoshi-Ära: 648 Millionen US-Dollar in Bewegung",
+      "source": "BTC-ECHO",
+      "sourceId": "btc-echo",
+      "link": "https://www.btc-echo.de/news/bitcoin-aus-der-satoshi-aera-648-millionen-us-dollar-in-bewegung-242163",
+      "publishedAt": "2026-12-07T16:00:00.000Z",
+      "lang": "de",
+      "topics": [
+        "btc",
+        "macro"
+      ]
     },
     {
       "title": "Bitcoin y criptomonedas en Argentina: ¿qué propone la nueva reforma financiera de Milei?",
@@ -462,15 +626,14 @@
       "topics": []
     },
     {
-      "title": "Live updates: Modest bounce for bitcoin as markets brace for Fed rate hike",
+      "title": "Live updates: Bitcoin buoyed by hopes for quantum-resistant plan",
       "source": "CoinDesk",
       "sourceId": "coindesk",
       "link": "https://www.coindesk.com/tech/2026/12/07/live-news-bitcoin-recovers-from-weekend-rout-as-tech-futures-slip",
       "publishedAt": "2026-12-07T11:49:40.000Z",
       "lang": "en",
       "topics": [
-        "btc",
-        "macro"
+        "btc"
       ]
     },
     {
@@ -594,15 +757,6 @@
       "topics": []
     },
     {
-      "title": "Lloyds Kripto Siciline Girdikten Sonra Yeni Cüzdanını Duyurdu: Mevduat ve Fonlar Aynı Cüzdanda",
-      "source": "Koin Bülteni",
-      "sourceId": "koinbulteni",
-      "link": "https://koinbulteni.com/lloyds-kripto-siciline-girdikten-sonra-yeni-cuzdanini-duyurdu-mevduat-ve-fonlar-ayni-cuzdanda-294256.html",
-      "publishedAt": "2026-12-07T10:44:03.000Z",
-      "lang": "tr",
-      "topics": []
-    },
-    {
       "title": "NSA Weighs Security Clearances for AI Cryptography Research: Report",
       "source": "Decrypt",
       "sourceId": "decrypt",
@@ -632,32 +786,12 @@
       ]
     },
     {
-      "title": "Hernández de Cos ante la Eurocámara: qué piensa de bitcoin el próximo jefe del BCE",
-      "source": "CriptoNoticias",
-      "sourceId": "criptonoticias",
-      "link": "https://www.criptonoticias.com/regulacion/hernandez-cos-eurocamara-bitcoin-proximo-jefe-bce",
-      "publishedAt": "2026-12-07T10:32:34.000Z",
-      "lang": "es",
-      "topics": [
-        "btc"
-      ]
-    },
-    {
       "title": "Japan’s SBI joins Nasdaq Ventures-led funding round for European tokenized settlement platform Seturion",
       "source": "The Block",
       "sourceId": "theblock",
       "link": "https://www.theblock.co/news/business/2026-12-07-japans-sbi-seturion-450877",
       "publishedAt": "2026-12-07T10:32:16.000Z",
       "lang": "en",
-      "topics": []
-    },
-    {
-      "title": "İngiltere Hisse ve Tahviller İçin Blok Zinciri Takvimini Açıkladı: İlk Adım Devlet Tahvili",
-      "source": "Koin Bülteni",
-      "sourceId": "koinbulteni",
-      "link": "https://koinbulteni.com/ingiltere-hisse-ve-tahviller-icin-blok-zinciri-takvimini-acikladi-ilk-adim-devlet-tahvili-294252.html",
-      "publishedAt": "2026-12-07T10:29:03.000Z",
-      "lang": "tr",
       "topics": []
     },
     {
@@ -891,137 +1025,6 @@
       "topics": [
         "btc",
         "exchanges"
-      ]
-    },
-    {
-      "title": "Was für Bitcoin und Krypto diese Woche wichtig wird",
-      "source": "BTC-ECHO",
-      "sourceId": "btc-echo",
-      "link": "https://www.btc-echo.de/news/was-wird-fuer-bitcoin-und-krypto-diese-woche-wichtig-72-242023",
-      "publishedAt": "2026-12-07T03:00:00.000Z",
-      "lang": "de",
-      "topics": [
-        "btc"
-      ]
-    },
-    {
-      "title": "NSA mulls restrictions on AI-powered cryptography research: Reuters",
-      "source": "Cointelegraph",
-      "sourceId": "cointelegraph",
-      "link": "https://cointelegraph.com/news/nsa-mulls-restrictions-on-ai-powered-cryptography-research-reuters?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-      "publishedAt": "2026-12-07T00:57:00.000Z",
-      "lang": "en",
-      "topics": []
-    },
-    {
-      "title": "Cryptography behind Tornado Cash can ‘no longer be trusted,’ EF says",
-      "source": "Cointelegraph",
-      "sourceId": "cointelegraph",
-      "link": "https://cointelegraph.com/news/cryptography-behind-tornado-cash-can-no-longer-be-trusted-ef-says?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-      "publishedAt": "2026-12-06T23:49:31.000Z",
-      "lang": "en",
-      "topics": []
-    },
-    {
-      "title": "Crypto fights back! Did AI find a secret NSA backdoor? Hodler’s Digest",
-      "source": "Cointelegraph",
-      "sourceId": "cointelegraph",
-      "link": "https://cointelegraph.com/magazine/crypto-fights-back-did-ai-find-a-secret-nsa-backdoor-hodlers-digest?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-      "publishedAt": "2026-12-06T23:18:18.000Z",
-      "lang": "en",
-      "topics": []
-    },
-    {
-      "title": "Saylor says Bitcoin remains secure against quantum threats, hints at Strategy BTC purchase",
-      "source": "The Block",
-      "sourceId": "theblock",
-      "link": "https://www.theblock.co/news/business/2026-12-06-michael-saylor-strategy-bitcoin-purchase-quantum-transition-450824",
-      "publishedAt": "2026-12-06T22:39:01.000Z",
-      "lang": "en",
-      "topics": [
-        "btc"
-      ]
-    },
-    {
-      "title": "NSA weighs restrictions on AI-powered cryptography research as Google, OpenAI and Anthropic pause work: Reuters",
-      "source": "The Block",
-      "sourceId": "theblock",
-      "link": "https://www.theblock.co/news/regulation/2026-12-06-nsa-weighs-restrictions-on-ai-powered-cryptography-research-as-google-openai-and-anthropic-pause-work-reuters-450823",
-      "publishedAt": "2026-12-06T21:53:21.000Z",
-      "lang": "en",
-      "topics": []
-    },
-    {
-      "title": "Vitalik Buterin says cryptography behind Ethereum’s validators is ‘no longer comfortably safe’",
-      "source": "The Block",
-      "sourceId": "theblock",
-      "link": "https://www.theblock.co/news/defi/2026-12-06-vitalik-buterin-says-cryptography-behind-ethereums-validators-is-no-longer-comfortably-safe-450816",
-      "publishedAt": "2026-12-06T20:13:40.000Z",
-      "lang": "en",
-      "topics": [
-        "eth"
-      ]
-    },
-    {
-      "title": "Unpacking the way AI threats to cryptography were disclosed: State of Crypto",
-      "source": "CoinDesk",
-      "sourceId": "coindesk",
-      "link": "https://www.coindesk.com/policy/2026/12/06/unpacking-the-way-ai-threats-to-cryptography-were-disclosed-state-of-crypto",
-      "publishedAt": "2026-12-06T19:30:00.000Z",
-      "lang": "en",
-      "topics": []
-    },
-    {
-      "title": "Wird Bitcoin die KI-Gefahr überstehen? Das sagt die BTC-ECHO Redaktion",
-      "source": "BTC-ECHO",
-      "sourceId": "btc-echo",
-      "link": "https://www.btc-echo.de/news/wird-bitcoin-die-ki-gefahr-ueberstehen-242031",
-      "publishedAt": "2026-12-06T18:00:00.000Z",
-      "lang": "de",
-      "topics": [
-        "btc"
-      ]
-    },
-    {
-      "title": "“Saí 100% do mercado de criptomoedas”, diz Robert Kiyosaki, citando preocupação com IA",
-      "source": "Livecoins",
-      "sourceId": "livecoins",
-      "link": "https://livecoins.com.br/sai-100-do-mercado-de-criptomoedas-diz-robert-kiyosaki-citando-preocupacao-com-ia",
-      "publishedAt": "2026-12-06T17:44:54.000Z",
-      "lang": "pt",
-      "topics": []
-    },
-    {
-      "title": "Ethereum Foundation says widely used cryptography is weak, urges Tornado Cash users to withdraw funds",
-      "source": "The Block",
-      "sourceId": "theblock",
-      "link": "https://www.theblock.co/news/ecosystems/2026-12-06-ethereum-foundation-says-widely-used-cryptography-is-weak-urges-tornado-cash-users-to-withdraw-funds-450811",
-      "publishedAt": "2026-12-06T17:14:44.000Z",
-      "lang": "en",
-      "topics": [
-        "eth"
-      ]
-    },
-    {
-      "title": "Peak fear: Bitcoin VIX surged way past its peak during the FTX collapse",
-      "source": "CoinDesk",
-      "sourceId": "coindesk",
-      "link": "https://www.coindesk.com/markets/2026/12/06/peak-fear-bitcoin-vix-surged-way-past-its-peak-during-the-ftx-collapse-this-week",
-      "publishedAt": "2026-12-06T16:31:23.000Z",
-      "lang": "en",
-      "topics": [
-        "btc"
-      ]
-    },
-    {
-      "title": "This a16z-Backed Project Says It Can Shield Bitcoin From Quantum Attacks Today—With a Laptop",
-      "source": "Decrypt",
-      "sourceId": "decrypt",
-      "link": "https://decrypt.co/384650/a16z-espresso-shield-bitcoin-quantum-attacks",
-      "publishedAt": "2026-12-06T16:01:03.000Z",
-      "lang": "en",
-      "topics": [
-        "btc"
       ]
     }
   ]
