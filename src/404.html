@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lotwise – Page not found</title>
+<meta name="robots" content="noindex">
+<style>
+:root{--bg:#0B1220;--panel:#111A2E;--ink:#E6ECF7;--muted:#93A2C0;--line:#24314F;--accent:#3B82F6}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:720px;margin:0 auto;padding:48px 20px 64px}
+.brand{font-weight:800;font-size:28px;letter-spacing:.02em;margin:0 0 24px}
+.brand a{color:var(--ink);text-decoration:none}
+h1{font-size:22px;margin:0 0 10px}
+p{color:var(--muted);margin:0 0 22px}
+nav{display:flex;flex-wrap:wrap;gap:10px 14px}
+nav a{color:var(--accent);text-decoration:none;font-weight:600}
+nav a:hover{text-decoration:underline}
+footer{margin-top:40px;color:var(--muted);font-size:14px;border-top:1px solid var(--line);padding-top:16px}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <p class="brand"><a href="/">Lotwise</a></p>
+  <h1 id="title">Page not found</h1>
+  <p id="lead">This address does not exist. Pick a page below.</p>
+  <nav id="nav">
+    <a data-path="/" id="aCalc">Calculator</a>
+    <a data-path="/trade/" id="aTrade">Practice</a>
+    <a data-path="/journal/" id="aJournal">Journal</a>
+    <a data-path="/markets/" id="aMarkets">Markets today</a>
+  </nav>
+  <footer>Lotwise v1.6.4</footer>
+</main>
+<script>
+(function () {
+  var I18N = {
+    en: { title: "Page not found", lead: "This address does not exist. Pick a page below.", calc: "Calculator", trade: "Practice", journal: "Journal", markets: "Markets today" },
+    de: { title: "Seite nicht gefunden", lead: "Diese Adresse gibt es nicht. Wähle unten eine Seite.", calc: "Rechner", trade: "Üben", journal: "Journal", markets: "Markt heute" },
+    tr: { title: "Sayfa bulunamadı", lead: "Bu adres yok. Aşağıdan bir sayfa seçin.", calc: "Hesaplayıcı", trade: "Pratik", journal: "Günlük", markets: "Piyasa bugün" },
+    ar: { title: "الصفحة غير موجودة", lead: "هذا العنوان غير موجود. اختر صفحة أدناه.", calc: "الحاسبة", trade: "التدريب", journal: "اليومية", markets: "الأسواق اليوم" },
+    es: { title: "Página no encontrada", lead: "Esta dirección no existe. Elige una página abajo.", calc: "Calculadora", trade: "Práctica", journal: "Diario", markets: "Mercados hoy" },
+    ru: { title: "Страница не найдена", lead: "Этого адреса нет. Выберите страницу ниже.", calc: "Калькулятор", trade: "Практика", journal: "Журнал", markets: "Рынки сегодня" },
+    pt: { title: "Página não encontrada", lead: "Este endereço não existe. Escolha uma página abaixo.", calc: "Calculadora", trade: "Prática", journal: "Diário", markets: "Mercados hoje" }
+  };
+  var n = (navigator.language || "en").toLowerCase();
+  var lang = n.indexOf("pt") === 0 ? "pt" : n.slice(0, 2);
+  if (!I18N[lang]) lang = "en";
+  var t = I18N[lang];
+  document.documentElement.lang = lang === "pt" ? "pt-BR" : lang;
+  if (lang === "ar") document.documentElement.dir = "rtl";
+  document.getElementById("title").textContent = t.title;
+  document.getElementById("lead").textContent = t.lead;
+  document.getElementById("aCalc").textContent = t.calc;
+  document.getElementById("aTrade").textContent = t.trade;
+  document.getElementById("aJournal").textContent = t.journal;
+  document.getElementById("aMarkets").textContent = t.markets;
+  var prefix = lang === "en" ? "" : "/" + lang;
+  document.querySelectorAll("#nav a").forEach(function (a) {
+    a.href = prefix + a.getAttribute("data-path");
+  });
+  document.querySelector(".brand a").href = (prefix || "") + "/";
+})();
+</script>
+</body>
+</html>

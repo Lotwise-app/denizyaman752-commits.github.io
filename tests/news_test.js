@@ -123,6 +123,29 @@ check(cfg.sources.some((s) => s.id === "world-gold-council"), "World Gold Counci
 check(cfg.sources.some((s) => /gold\.org\/rss\.xml/i.test(s.url)), "WGC RSS URL present");
 check(assignTopics("Quarterly update", ["gold", "macro"]).includes("gold"), "empty-title hints apply gold");
 check(assignTopics("Bitcoin hits ATH", ["gold"]).includes("btc") && !assignTopics("Bitcoin hits ATH", ["gold"]).includes("gold"), "hints do not override title hits");
+check(!assignTopics("fiyatın altında kaldı").includes("gold"), "TR altında is not gold");
+check(!assignTopics("altına baskı").includes("gold"), "TR altına is not gold");
+check(assignTopics("ons altın rekor").includes("gold"), "TR ons altın is gold");
+check(assignTopics("Goldpreis steigt").includes("gold"), "DE Goldpreis is gold");
+check(assignTopics("XAU/USD").includes("gold"), "XAU/USD is gold");
+{
+  const fork = assignTopics("Tesla merger", ["btc", "eth", "exchanges", "regulation"]);
+  check(!fork.includes("btc") && !fork.includes("eth"), "crypto hints ignored without title hits");
+  check(fork.length === 0, "ForkLog-style Tesla merger → empty topics");
+}
+check(cfg.sources.some((s) => s.id === "goldreporter"), "Goldreporter source present");
+check(cfg.sources.some((s) => s.id === "investing-commodities"), "Investing commodities source present");
+check(cfg.sources.some((s) => s.id === "yahoo-gcf"), "Yahoo GC=F source present");
+check(
+  !acceptNewsItem({
+    title: "Company picnic photos",
+    link: "https://ex.com/picnic",
+    publishedAt: "2026-12-07T12:00:00.000Z",
+    topics: [],
+    sourceId: "forklog",
+  }, Date.parse("2026-12-07T16:00:00.000Z")),
+  "item without topics filtered out"
+);
 
 {
   const flood = [];

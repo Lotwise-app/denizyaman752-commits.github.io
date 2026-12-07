@@ -234,7 +234,7 @@ footer a{color:var(--ink)}
 <footer>
   <div class="wrap">
     <p data-i18n="disclaimer">Simulation for learning. No signals, no investment advice. Real fills, fees and liquidation rules differ by exchange. Public market data from Binance, OKX, Bybit and other exchanges.</p>
-    <p>Lotwise v1.6.3 · <a href="../" data-i18n="navCalc">Calculator</a> · <a href="../journal/" data-i18n="navJournal">Journal</a> · <a href="https://github.com/denizyaman752-commits/trading-companion">GitHub</a> · <a href="https://github.com/denizyaman752-commits/trading-companion/issues" data-i18n="bug">Report a bug</a> · <a href="../kontakt/" data-i18n="navContact">Contact</a> · <a href="../datenschutz/" data-i18n="navPrivacy">Privacy</a> · <a href="https://github.com/Lotwise-app/lotwise-app.github.io/issues/new?template=translation.yml" data-i18n="reportTranslation">Report a translation issue</a></p>
+    <p>Lotwise v1.6.4 · <a href="../" data-i18n="navCalc">Calculator</a> · <a href="../trade/" data-i18n="navTrade">Practice</a> · <a href="../journal/" data-i18n="navJournal">Journal</a> · <a href="../markets/" data-i18n="navMarkets">Markets today</a> · <a href="../news/" data-i18n="navNews">News</a> · <a href="../kontakt/" data-i18n="navContact">Contact</a> · <a href="../datenschutz/" data-i18n="navPrivacy">Privacy</a> · <a href="https://github.com/denizyaman752-commits/trading-companion">GitHub</a> · <a href="https://github.com/denizyaman752-commits/trading-companion/issues" data-i18n="bug">Report a bug</a> · <a href="https://github.com/Lotwise-app/lotwise-app.github.io/issues/new?template=translation.yml" data-i18n="reportTranslation">Report a translation issue</a></p>
   </div>
 </footer>
 
@@ -586,7 +586,7 @@ const T = {
     navContact: "İletişim",
     navPrivacy: "Gizlilik",
     title: "Sanal parayla trading pratiği",
-    lead: "Binance, OKX, Bybit ve diğerleri'ten canlı grafikler, komisyon, kayma ve funding dahil kâğıt üzerinde işlem ve geçmiş piyasaların tekrarı – gerçek para riske atmadan.",
+    lead: "Binance, OKX, Bybit ve diğer borsalardan canlı grafikler, komisyon, kayma ve funding dahil kâğıt üzerinde işlem ve geçmiş piyasaların tekrarı – gerçek para riske atmadan.",
     notice: "Sadece sanal para. Bu sayfa gerçek emir gönderemez: hiçbir borsa hesabına erişimi yoktur ve API anahtarı gerekmez.",
     live: "Canlı",
     replay: "Tekrar",
@@ -2174,7 +2174,7 @@ function onLiveTick(k) {
   }
   maybeLiveFunding();
   refreshHistBoundary();
-  renderPosition(); renderAccount(); renderSummary();
+  renderPosition(false); renderAccount(); renderSummary();
 }
 function sameMarket(a) { const p = a.position || a.orders[0]; return !!p && p.exchange === $("#ex").value && p.symbol === base(); }
 async function refreshFunding() {
@@ -2383,24 +2383,79 @@ function ENGrr(o, entry, q) {
 const row = (a, b, cls) => `<div class="row ${cls || ""}"><span>${esc(a)}</span><span>${b}</span></div>`;
 
 /* ================================================================ rendering ===== */
-function renderPosition() {
+let posUiKey = null;
+function positionUiKey(a) {
+  const p = a.position;
+  const orderIds = (a.orders || []).map(o => o.id).join(",");
+  if (!p) return "none|" + orderIds;
+  return [p.side, p.symbol, p.exchange || "", String(p.qty), String(p.entry), String(p.lev), orderIds].join("|");
+}
+function updatePositionLive(a, p) {
+  const mark = $("#posMark"), upnlEl = $("#posUpnl"), fund = $("#posFund");
+  if (mark) mark.textContent = lastPrice ? fmt(lastPrice, pd()) : "–";
+  if (upnlEl) {
+    const u = lastPrice && (mode !== "live" || sameMarket(a)) ? Paper.unrealized(a, lastPrice) : null;
+    if (u === null) {
+      upnlEl.textContent = "–";
+      upnlEl.className = "";
+    } else {
+      upnlEl.textContent = fmt(u, 2) + " " + quoteCcy();
+      upnlEl.className = u.lt("0") ? "pnl-neg" : "pnl-pos";
+    }
+  }
+  if (fund) fund.textContent = fmt(p.funding, 4);
+}
+function wirePositionControls(a) {
+  const box = $("#posCard");
+  const bc = $("#pclose");
+  if (bc) bc.onclick = () => {
+    if (!lastPrice) return;
+    const tr = Paper.closePosition(a, lastPrice, lastTime || Date.now(), "MANUAL");
+    save();
+    handleEvents([{ type: "CLOSE", trade: tr }]);
+    renderAll();
+  };
+  const bs = $("#pstops");
+  if (bs) bs.onclick = () => {
+    try {
+      const v = id => $(id).value.trim().replace(",", ".") || null;
+      Paper.setStops(a, v("#psl"), v("#ptp"), lastPrice);
+      save();
+      message(t("saved"), true);
+    } catch (e) { message(errText(e)); }
+    renderAll();
+  };
+  box.querySelectorAll("[data-cancel]").forEach(b => {
+    b.onclick = () => { Paper.cancelOrder(a, Number(b.dataset.cancel)); save(); renderAll(); };
+  });
+}
+function renderPosition(force) {
   const a = A(), p = a.position, box = $("#posCard");
+  const key = positionUiKey(a);
+  if (!force && key === posUiKey && box.querySelector("#posMark, #posEmpty")) {
+    if (p) updatePositionLive(a, p);
+    return;
+  }
+  posUiKey = key;
   let html = `<h2>${esc(t("position"))}</h2>`;
   if (p) {
     const u = lastPrice && (mode !== "live" || sameMarket(a)) ? Paper.unrealized(a, lastPrice) : null;
+    const upnlHtml = u === null
+      ? `<b id="posUpnl">–</b>`
+      : `<b id="posUpnl" class="${u.lt("0") ? "pnl-neg" : "pnl-pos"}">${fmt(u, 2)} ${quoteCcy()}</b>`;
     html += `<div class="big ${p.side === "LONG" ? "pnl-pos" : "pnl-neg"}">${p.side} ${esc(p.symbol)} · ${fmt(p.qty, qd())} · ${fmt(p.lev, 0)}×</div><div class="num">` +
-      row(t("entry"), fmt(p.entry, pd())) + row(t("mark"), lastPrice ? fmt(lastPrice, pd()) : "–") +
-      row(t("upnl"), u === null ? "–" : `<b class="${u.lt("0") ? "pnl-neg" : "pnl-pos"}">${fmt(u, 2)} ${quoteCcy()}</b>`) +
-      row(t("margin"), fmt(p.margin, 2)) + row(t("liq"), fmt(p.liq, pd())) + row(t("fundingPaid"), fmt(p.funding, 4)) + `</div>
+      row(t("entry"), fmt(p.entry, pd())) +
+      row(t("mark"), `<span id="posMark">${lastPrice ? fmt(lastPrice, pd()) : "–"}</span>`) +
+      row(t("upnl"), upnlHtml) +
+      row(t("margin"), fmt(p.margin, 2)) + row(t("liq"), fmt(p.liq, pd())) +
+      row(t("fundingPaid"), `<span id="posFund">${fmt(p.funding, 4)}</span>`) + `</div>
       <div class="grid2" style="margin-top:8px"><label class="f"><span>${esc(t("sl"))}</span><input id="psl" inputmode="decimal" value="${esc(p.sl || "")}"></label>
       <label class="f"><span>${esc(t("tp"))}</span><input id="ptp" inputmode="decimal" value="${esc(p.tp || "")}"></label></div>
       <div class="tools"><button class="btn" id="pstops" type="button">${esc(t("saveStops"))}</button><button class="btn" id="pclose" type="button">${esc(t("close"))}</button></div>`;
-  } else html += `<p style="color:var(--muted);margin:0">${esc(t("none"))}</p>`;
+  } else html += `<p id="posEmpty" style="color:var(--muted);margin:0">${esc(t("none"))}</p>`;
   a.orders.forEach(o => { html += `<div class="row num" style="margin-top:8px"><span>${esc(t("order"))}: ${o.side} ${fmt(o.qty, qd())} @ ${fmt(o.price, pd())}</span><span><button class="btn" data-cancel="${o.id}" type="button">${esc(t("cancel"))}</button></span></div>`; });
   box.innerHTML = html;
-  const bc = $("#pclose"); if (bc) bc.onclick = () => { if (!lastPrice) return; const tr = Paper.closePosition(a, lastPrice, lastTime || Date.now(), "MANUAL"); save(); handleEvents([{ type: "CLOSE", trade: tr }]); renderAll(); };
-  const bs = $("#pstops"); if (bs) bs.onclick = () => { try { const v = id => $(id).value.trim().replace(",", ".") || null; Paper.setStops(a, v("#psl"), v("#ptp"), lastPrice); save(); message(t("saved"), true); } catch (e) { message(errText(e)); } renderAll(); };
-  box.querySelectorAll("[data-cancel]").forEach(b => { b.onclick = () => { Paper.cancelOrder(a, Number(b.dataset.cancel)); save(); renderAll(); }; });
+  wirePositionControls(a);
 }
 function renderAccount() {
   const a = A(), eq = lastPrice && (mode !== "live" || !a.position || sameMarket(a)) ? Paper.equity(a, lastPrice) : null;
@@ -2521,7 +2576,12 @@ function setMode(m) {
   document.querySelectorAll(".modes button").forEach(b => b.setAttribute("aria-selected", String(b.dataset.mode === m)));
   document.querySelectorAll(".ronly").forEach(el => { el.hidden = m !== "replay"; });
   message(""); lastPrice = null;
-  if (m === "live") startLive(); else { stopLive(); showReplay(); if (!replay) setStatus(t("pickStart")); renderAll(); }
+  if (m === "live") {
+    renderTexts();
+    startLive();
+  } else {
+    stopLive(); showReplay(); if (!replay) setStatus(t("pickStart")); renderAll();
+  }
 }
 document.querySelectorAll(".modes button").forEach(b => b.addEventListener("click", () => {
   if (b.dataset.mode === "replay" && ex().capabilities && !ex().capabilities.replay) return;
@@ -2592,8 +2652,9 @@ if (location.hash === "#replay") setMode("replay"); else setMode("live");
 <script src="../lotwise-pwa.js"></script>
 <script src="../lotwise-native.js"></script>
 
+<script src="../lotwise-config.js"></script>
 <script src="../help-data.js"></script>
-<script src="../lotwise-help.js"></script>
 <script src="../lotwise-chat.js"></script>
+<script src="../lotwise-help.js"></script>
 </body>
 </html>

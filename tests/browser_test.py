@@ -1644,4 +1644,69 @@ def run_calc_metal_pair_query():
         b.close()
 
 print("=== calc metal pair query"); run_calc_metal_pair_query()
+
+
+def run_v164_position_panel_and_rtl():
+    """A1: SL input survives live ticks; Close works. A3: ar pages no horizontal overflow at 390px."""
+    with sync_playwright() as pw:
+        b = pw.chromium.launch()
+        ctx = b.new_context(viewport={"width": 1100, "height": 800})
+        route_apis(ctx)
+        # Continuous mock ticks ~200ms via Binance kline pushes
+        ctx.add_init_script(FAKE_WS + """
+        setInterval(function () {
+          if (!window.__ws || !window.__ws.length) return;
+          var now = Date.now() - (Date.now() % 300000);
+          var px = (100 + (Date.now() % 700) / 100).toFixed(2);
+          window.__push({e:'kline',k:{t:now,o:px,h:px,l:px,c:px,v:'1',x:false}});
+        }, 200);
+        """)
+        pg = ctx.new_page()
+        pg.goto(SITE)
+        pg.wait_for_function("document.getElementById('status') && document.getElementById('status').textContent.indexOf('Live') === 0", timeout=12000)
+        last = pg.evaluate("chart.data[chart.data.length-1].c")
+        sl = f"{float(last)*0.97:.2f}"; tp = f"{float(last)*1.06:.2f}"
+        pg.fill("#osl", sl); pg.fill("#otp", tp); pg.click("#osize"); pg.click("#oplace")
+        pg.wait_for_selector("#psl")
+        check("LONG" in pg.inner_text("#posCard"), "v164: position opened")
+        typed = f"{float(last)*0.95:.2f}"
+        pg.fill("#psl", typed)
+        pg.wait_for_timeout(900)  # several live ticks
+        kept = pg.input_value("#psl")
+        check(kept.replace(",", ".") == typed, f"v164: #psl kept typed value across ticks (got {kept!r})")
+        check(pg.query_selector("#pclose") is not None, "v164: #pclose still present")
+        pg.click("#pclose")
+        pg.wait_for_timeout(400)
+        check(pg.evaluate("!acc.live.position"), "v164: position closed via #pclose")
+        check(pg.evaluate("acc.live.trades.length >= 1"), "v164: closed trade in practice journal")
+        check(pg.evaluate("acc.live.trades[0].reason") == "MANUAL" and ("Closed" in pg.inner_text("#jt") or len(pg.inner_text("#jt")) > 10),
+              "v164: journal shows closed trade")
+        ctx.close()
+
+        # A3 RTL overflow at 390px
+        ar_pages = [
+            f"{BASE}/ar/",
+            f"{BASE}/ar/trade/",
+            f"{BASE}/ar/journal/",
+            f"{BASE}/ar/markets/",
+            f"{BASE}/ar/news/",
+            f"{BASE}/ar/kontakt/",
+            f"{BASE}/ar/datenschutz/",
+        ]
+        for url in ar_pages:
+            ctx = b.new_context(viewport={"width": 390, "height": 844})
+            route_apis(ctx)
+            pg = ctx.new_page()
+            pg.goto(url)
+            pg.wait_for_timeout(500)
+            overflow = pg.evaluate("""() => {
+              const de = document.documentElement;
+              return { sw: de.scrollWidth, cw: de.clientWidth, over: de.scrollWidth - de.clientWidth };
+            }""")
+            check(overflow["sw"] <= overflow["cw"] + 1,
+                  f"v164 ar overflow {url} scrollWidth={overflow['sw']} clientWidth={overflow['cw']}")
+            ctx.close()
+        b.close()
+
+print("=== v1.6.4 position panel + ar RTL"); run_v164_position_panel_and_rtl()
 print("FAILED:", check.failed); sys.exit(1 if check.failed else 0)

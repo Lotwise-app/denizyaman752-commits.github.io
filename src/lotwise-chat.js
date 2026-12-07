@@ -1,83 +1,95 @@
 /**
  * Consent-gated tawk.to chat. No network to tawk.to until the visitor confirms.
+ * Exposed as window.LotwiseChat for Help / Contact pages. No floating button.
  */
 (function () {
   var PLACEHOLDER = "BITTE_EINTRAGEN";
   var cfg = typeof LOTWISE_CONFIG !== "undefined" ? LOTWISE_CONFIG : null;
   var prop = cfg && cfg.TAWK_PROPERTY_ID ? String(cfg.TAWK_PROPERTY_ID).trim() : "";
-  if (!prop || prop === PLACEHOLDER) return;
+  var configured = !!(prop && prop !== PLACEHOLDER);
 
-  var lang = (document.documentElement.getAttribute("lang") || "en").slice(0, 2);
-  if (lang !== "de" && lang !== "tr") lang = "en";
+  var lang = (document.documentElement.getAttribute("lang") || "en").toLowerCase();
+  if (lang.indexOf("pt") === 0) lang = "pt"; else lang = lang.slice(0, 2);
+  if (["en", "de", "tr", "ar", "es", "ru", "pt"].indexOf(lang) < 0) lang = "en";
+
   var I18N = {
     en: {
-      chat: "Chat",
       title: "Live chat",
       notice: "Chat is provided by tawk.to. Clicking “Start chat” connects to tawk.to.",
       start: "Start chat",
-      close: "Close"
+      close: "Close",
+      helpBtn: "Start live chat"
     },
     de: {
-      chat: "Chat",
       title: "Live-Chat",
       notice: "Der Chat wird von tawk.to bereitgestellt. Mit Klick auf „Chat starten“ wird eine Verbindung zu tawk.to aufgebaut.",
       start: "Chat starten",
-      close: "Schließen"
+      close: "Schließen",
+      helpBtn: "Live-Chat starten"
     },
     tr: {
-      chat: "Sohbet",
       title: "Canlı sohbet",
       notice: "Sohbet tawk.to tarafından sağlanır. “Sohbeti başlat”a basınca tawk.to’ya bağlantı kurulur.",
       start: "Sohbeti başlat",
-      close: "Kapat"
+      close: "Kapat",
+      helpBtn: "Canlı sohbeti başlat"
+    },
+    ar: {
+      title: "محادثة مباشرة",
+      notice: "المحادثة عبر tawk.to. بالضغط على «بدء المحادثة» يتم الاتصال بـ tawk.to.",
+      start: "بدء المحادثة",
+      close: "إغلاق",
+      helpBtn: "بدء المحادثة المباشرة"
+    },
+    es: {
+      title: "Chat en vivo",
+      notice: "El chat lo proporciona tawk.to. Al pulsar «Iniciar chat» se conecta con tawk.to.",
+      start: "Iniciar chat",
+      close: "Cerrar",
+      helpBtn: "Iniciar chat en vivo"
+    },
+    ru: {
+      title: "Онлайн-чат",
+      notice: "Чат предоставляет tawk.to. Нажатие «Начать чат» подключает к tawk.to.",
+      start: "Начать чат",
+      close: "Закрыть",
+      helpBtn: "Начать онлайн-чат"
+    },
+    pt: {
+      title: "Chat ao vivo",
+      notice: "O chat é fornecido pelo tawk.to. Ao clicar em «Iniciar chat» você se conecta ao tawk.to.",
+      start: "Iniciar chat",
+      close: "Fechar",
+      helpBtn: "Iniciar chat ao vivo"
     }
   };
   var t = I18N[lang] || I18N.en;
 
-  var style = document.createElement("style");
-  style.textContent = [
-    "#lwChatBtn{position:fixed;right:16px;bottom:16px;z-index:9998;min-height:44px;padding:10px 16px;",
-    "border-radius:999px;border:1px solid #24314F;background:#16213A;color:#E6ECF7;font:600 14px/1.2 Inter,system-ui,sans-serif;",
-    "cursor:pointer;box-shadow:0 8px 24px rgba(0,0,0,.35)}",
-    "#lwChatBtn:hover{background:#1A2744}",
-    "#lwChatPanel{position:fixed;right:16px;bottom:68px;z-index:9999;width:min(320px,calc(100vw - 32px));",
-    "background:#111A2E;color:#E6ECF7;border:1px solid #24314F;border-radius:14px;padding:16px;box-shadow:0 12px 32px rgba(0,0,0,.45);",
-    "font:14px/1.45 Inter,system-ui,sans-serif}",
-    "#lwChatPanel[hidden]{display:none!important}",
-    "#lwChatPanel h2{margin:0 0 8px;font-size:16px}",
-    "#lwChatPanel p{margin:0 0 14px;color:#93A2C0}",
-    "#lwChatPanel .row{display:flex;gap:8px;flex-wrap:wrap}",
-    "#lwChatPanel button{min-height:40px;padding:8px 14px;border-radius:10px;border:1px solid #24314F;font:600 14px Inter,system-ui,sans-serif;cursor:pointer}",
-    "#lwChatPanel .go{background:#3B82F6;border-color:#3B82F6;color:#fff}",
-    "#lwChatPanel .no{background:transparent;color:#E6ECF7}"
-  ].join("");
-  document.head.appendChild(style);
-
-  var btn = document.createElement("button");
-  btn.type = "button";
-  btn.id = "lwChatBtn";
-  btn.textContent = t.chat;
-  btn.setAttribute("aria-haspopup", "dialog");
-
-  var panel = document.createElement("div");
-  panel.id = "lwChatPanel";
-  panel.hidden = true;
-  panel.setAttribute("role", "dialog");
-  panel.setAttribute("aria-label", t.title);
-  panel.innerHTML = "<h2>" + t.title + "</h2><p>" + t.notice + "</p>" +
-    '<div class="row"><button type="button" class="go" id="lwChatStart">' + t.start +
-    '</button><button type="button" class="no" id="lwChatClose">' + t.close + "</button></div>";
-
-  function mount() {
-    document.body.appendChild(btn);
-    document.body.appendChild(panel);
-  }
-  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", mount);
-  else mount();
-
   var loaded = false;
+  var panel = null;
+
+  function ensureStyles() {
+    if (document.getElementById("lwChatStyle")) return;
+    var style = document.createElement("style");
+    style.id = "lwChatStyle";
+    style.textContent = [
+      "#lwChatPanel{position:fixed;right:16px;bottom:66px;z-index:10000;width:min(320px,calc(100vw - 32px));",
+      "background:#111A2E;color:#E6ECF7;border:1px solid #24314F;border-radius:14px;padding:16px;box-shadow:0 12px 32px rgba(0,0,0,.45);",
+      "font:14px/1.45 Inter,system-ui,sans-serif}",
+      "#lwChatPanel[hidden]{display:none!important}",
+      "#lwChatPanel h2{margin:0 0 8px;font-size:16px}",
+      "#lwChatPanel p{margin:0 0 14px;color:#93A2C0}",
+      "#lwChatPanel .row{display:flex;gap:8px;flex-wrap:wrap}",
+      "#lwChatPanel button{min-height:40px;padding:8px 14px;border-radius:10px;border:1px solid #24314F;font:600 14px Inter,system-ui,sans-serif;cursor:pointer}",
+      "#lwChatPanel .go{background:#3B82F6;border-color:#3B82F6;color:#fff}",
+      "#lwChatPanel .no{background:transparent;color:#E6ECF7}",
+      "html[dir=rtl] #lwChatPanel{right:auto;left:16px}"
+    ].join("");
+    document.head.appendChild(style);
+  }
+
   function loadTawk() {
-    if (loaded) return;
+    if (loaded || !configured) return;
     loaded = true;
     window.Tawk_API = window.Tawk_API || {};
     window.Tawk_LoadStart = new Date();
@@ -87,19 +99,49 @@
     s1.charset = "UTF-8";
     s1.setAttribute("crossorigin", "*");
     var s0 = document.getElementsByTagName("script")[0];
-    s0.parentNode.insertBefore(s1, s0);
+    if (s0 && s0.parentNode) s0.parentNode.insertBefore(s1, s0);
+    else document.head.appendChild(s1);
   }
 
-  btn.addEventListener("click", function () {
-    if (loaded) {
-      try { if (window.Tawk_API && typeof window.Tawk_API.maximize === "function") window.Tawk_API.maximize(); } catch (e) {}
-      return;
-    }
-    panel.hidden = !panel.hidden;
-  });
-  panel.querySelector("#lwChatClose").addEventListener("click", function () { panel.hidden = true; });
-  panel.querySelector("#lwChatStart").addEventListener("click", function () {
+  function ensurePanel() {
+    if (panel) return panel;
+    ensureStyles();
+    panel = document.createElement("div");
+    panel.id = "lwChatPanel";
     panel.hidden = true;
-    loadTawk();
-  });
+    panel.setAttribute("role", "dialog");
+    panel.setAttribute("aria-label", t.title);
+    panel.innerHTML = "<h2>" + t.title + "</h2><p>" + t.notice + "</p>" +
+      '<div class="row"><button type="button" class="go" id="lwChatStart">' + t.start +
+      '</button><button type="button" class="no" id="lwChatClose">' + t.close + "</button></div>";
+    document.body.appendChild(panel);
+    panel.querySelector("#lwChatClose").addEventListener("click", function () { panel.hidden = true; });
+    panel.querySelector("#lwChatStart").addEventListener("click", function () {
+      panel.hidden = true;
+      loadTawk();
+      try {
+        if (window.Tawk_API && typeof window.Tawk_API.maximize === "function") window.Tawk_API.maximize();
+      } catch (e) {}
+    });
+    return panel;
+  }
+
+  function openConfirm() {
+    if (!configured) return false;
+    if (loaded) {
+      try {
+        if (window.Tawk_API && typeof window.Tawk_API.maximize === "function") window.Tawk_API.maximize();
+      } catch (e) {}
+      return true;
+    }
+    ensurePanel().hidden = false;
+    return true;
+  }
+
+  window.LotwiseChat = {
+    available: function () { return configured; },
+    openConfirm: openConfirm,
+    load: loadTawk,
+    helpLabel: function () { return t.helpBtn; }
+  };
 })();

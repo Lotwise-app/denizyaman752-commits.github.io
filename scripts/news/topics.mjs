@@ -13,6 +13,13 @@ export const TOPICS = [
   "exchanges",
 ];
 
+/** Hints that may fill when the title matched nothing (never crypto). */
+const HINT_ALLOW = new Set(["gold", "macro", "regulation"]);
+
+/** Turkish forms of “altın” that mean “under / to under”, not gold metal. */
+const GOLD_DENY_RE =
+  /\b(altına|altında|altını|altından|fiyatın\s+altında|under\s+the\s+price)\b/i;
+
 const RULES = [
   {
     id: "btc",
@@ -32,7 +39,8 @@ const RULES = [
   },
   {
     id: "gold",
-    re: /\b(gold|xau\b|bullion|silve?r|xag\b|ذهب|золото|altın|oro\b|ouro)\b/i,
+    // Unambiguous metal terms only; Turkish altın handled separately with deny list.
+    re: /\b(gold|xau(?:\/usd)?|xag(?:\/usd)?|bullion|goldpreis|ذهب|золото|(?:ons|gram)\s+altın|\baltın\b|\boro\b|\bouro\b)\b/i,
   },
   {
     id: "macro",
@@ -48,20 +56,35 @@ const RULES = [
   },
 ];
 
+function titleHitsGold(text) {
+  if (GOLD_DENY_RE.test(text)) {
+    // Deny ambiguous Turkish “under” forms even if “altın” stem appears nearby.
+    // Still allow clear metal phrases like “ons altın”.
+    if (!/\b(ons|gram)\s+altın\b/i.test(text) && !/\b(gold|xau|xag|bullion|goldpreis|ذهب|золото|\boro\b|\bouro\b)\b/i.test(text)) {
+      return false;
+    }
+  }
+  return RULES.find((r) => r.id === "gold").re.test(text);
+}
+
 /** Return ordered unique topic ids matched in title (and optional source hints). */
 export function assignTopics(title, hints = []) {
   const text = String(title || "");
   const out = [];
   const seen = new Set();
   for (const rule of RULES) {
-    if (rule.re.test(text) && !seen.has(rule.id)) {
+    let hit = false;
+    if (rule.id === "gold") hit = titleHitsGold(text);
+    else hit = rule.re.test(text);
+    if (hit && !seen.has(rule.id)) {
       seen.add(rule.id);
       out.push(rule.id);
     }
   }
-  // Source hints fill only when the title matched nothing (avoids tagging every CoinDesk item as btc).
+  // Source hints only when the title matched nothing — and never apply crypto hints.
   if (out.length === 0) {
     for (const h of hints || []) {
+      if (!HINT_ALLOW.has(h)) continue;
       if (TOPICS.includes(h) && !seen.has(h)) {
         seen.add(h);
         out.push(h);

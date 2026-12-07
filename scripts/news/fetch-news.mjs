@@ -43,6 +43,8 @@ export function isAcceptableWgcItem(it) {
 export function acceptNewsItem(it, nowMs = Date.now()) {
   if (!isFreshItem(it, nowMs)) return false;
   if (it.sourceId === "world-gold-council" && !isAcceptableWgcItem(it)) return false;
+  // Drop items that got no topic tags after assignTopics (noise / unrelated headlines).
+  if (!it.topics || !it.topics.length) return false;
   return true;
 }
 

@@ -5,14 +5,24 @@
     "Kitco News: https://www.kitco.com/news/category/news/rss (and feedburner) still return HTML or empty as of 2026-12-07 – fetch skips non-XML. Kept for when Kitco restores RSS.",
     "World Gold Council official RSS https://www.gold.org/rss.xml added as the working gold industry source (plus Fed/BBC for macro).",
     "Cointelegraph locale subdomains (de/tr/es/ru/br/ar) return 410 Gone → omitted; use local outlets instead.",
-    "Federal Reserve monetary press RSS used for EN macro coverage (public domain US government)."
+    "Federal Reserve monetary press RSS used for EN macro coverage (public domain US government).",
+    "GoldReporter.de feed https://www.goldreporter.de/feed/ (de, gold) added 2026-12-07.",
+    "Investing.com commodities RSS https://www.investing.com/rss/commodities.rss (en); gold tag only when title matches.",
+    "Yahoo Finance GC=F headline RSS for gold futures (en).",
+    "Crypto topicsHint never applied when the title has no keyword hits; gold/macro/regulation hints still allowed for dedicated sources."
   ],
   "sources": [
     {
       "id": "coindesk",
       "name": "CoinDesk",
       "lang": "en",
-      "topicsHint": ["btc", "eth", "altcoins", "regulation", "exchanges"],
+      "topicsHint": [
+        "btc",
+        "eth",
+        "altcoins",
+        "regulation",
+        "exchanges"
+      ],
       "url": "https://www.coindesk.com/arc/outboundfeeds/rss/",
       "terms": "Public RSS; headlines/links only."
     },
@@ -20,7 +30,13 @@
       "id": "cointelegraph",
       "name": "Cointelegraph",
       "lang": "en",
-      "topicsHint": ["btc", "eth", "altcoins", "memecoins", "regulation"],
+      "topicsHint": [
+        "btc",
+        "eth",
+        "altcoins",
+        "memecoins",
+        "regulation"
+      ],
       "url": "https://cointelegraph.com/rss",
       "terms": "Public RSS; headlines/links only."
     },
@@ -28,7 +44,12 @@
       "id": "theblock",
       "name": "The Block",
       "lang": "en",
-      "topicsHint": ["btc", "eth", "exchanges", "regulation"],
+      "topicsHint": [
+        "btc",
+        "eth",
+        "exchanges",
+        "regulation"
+      ],
       "url": "https://www.theblock.co/rss.xml",
       "terms": "Public RSS; headlines/links only."
     },
@@ -36,7 +57,12 @@
       "id": "decrypt",
       "name": "Decrypt",
       "lang": "en",
-      "topicsHint": ["btc", "eth", "altcoins", "memecoins"],
+      "topicsHint": [
+        "btc",
+        "eth",
+        "altcoins",
+        "memecoins"
+      ],
       "url": "https://decrypt.co/feed",
       "terms": "Public RSS; headlines/links only."
     },
@@ -44,7 +70,9 @@
       "id": "fed-monetary",
       "name": "Federal Reserve (monetary)",
       "lang": "en",
-      "topicsHint": ["macro"],
+      "topicsHint": [
+        "macro"
+      ],
       "url": "https://www.federalreserve.gov/feeds/press_monetary.xml",
       "terms": "US government public RSS."
     },
@@ -52,7 +80,10 @@
       "id": "kitco-news",
       "name": "Kitco News",
       "lang": "en",
-      "topicsHint": ["gold", "macro"],
+      "topicsHint": [
+        "gold",
+        "macro"
+      ],
       "url": "https://www.kitco.com/news/category/news/rss",
       "terms": "Official Kitco category RSS URL; currently serves HTML – skipped when not valid XML."
     },
@@ -60,15 +91,53 @@
       "id": "world-gold-council",
       "name": "World Gold Council",
       "lang": "en",
-      "topicsHint": ["gold", "macro"],
+      "topicsHint": [
+        "gold",
+        "macro"
+      ],
       "url": "https://www.gold.org/rss.xml",
       "terms": "Official World Gold Council RSS (gold.org)."
+    },
+    {
+      "id": "yahoo-gcf",
+      "name": "Yahoo Finance GC=F",
+      "lang": "en",
+      "topicsHint": [
+        "gold",
+        "macro"
+      ],
+      "url": "https://feeds.finance.yahoo.com/rss/2.0/headline?s=GC=F&region=US&lang=en-US",
+      "terms": "Yahoo Finance headline RSS for gold futures GC=F."
+    },
+    {
+      "id": "investing-commodities",
+      "name": "Investing.com Commodities",
+      "lang": "en",
+      "topicsHint": [
+        "gold",
+        "macro"
+      ],
+      "url": "https://www.investing.com/rss/commodities.rss",
+      "terms": "Public commodities RSS; gold tag only when title matches keywords."
+    },
+    {
+      "id": "goldreporter",
+      "name": "Goldreporter",
+      "lang": "de",
+      "topicsHint": [
+        "gold",
+        "macro"
+      ],
+      "url": "https://www.goldreporter.de/feed/",
+      "terms": "Official WordPress/RSS; gold & commodities (DE)."
     },
     {
       "id": "bbc-economy",
       "name": "BBC News (Economy)",
       "lang": "en",
-      "topicsHint": ["macro"],
+      "topicsHint": [
+        "macro"
+      ],
       "url": "https://feeds.bbci.co.uk/news/business/economy/rss.xml",
       "terms": "Public BBC News RSS; macro/economy headlines."
     },
@@ -76,7 +145,11 @@
       "id": "btc-echo",
       "name": "BTC-ECHO",
       "lang": "de",
-      "topicsHint": ["btc", "eth", "altcoins"],
+      "topicsHint": [
+        "btc",
+        "eth",
+        "altcoins"
+      ],
       "url": "https://www.btc-echo.de/feed/",
       "terms": "Official WordPress RSS."
     },
@@ -84,7 +157,10 @@
       "id": "bitcoinblog-de",
       "name": "BitcoinBlog.de",
       "lang": "de",
-      "topicsHint": ["btc", "regulation"],
+      "topicsHint": [
+        "btc",
+        "regulation"
+      ],
       "url": "https://bitcoinblog.de/feed/",
       "terms": "Official WordPress RSS."
     },
@@ -92,7 +168,11 @@
       "id": "btchaber",
       "name": "BTC Haber",
       "lang": "tr",
-      "topicsHint": ["btc", "eth", "altcoins"],
+      "topicsHint": [
+        "btc",
+        "eth",
+        "altcoins"
+      ],
       "url": "https://www.btchaber.com/feed/",
       "terms": "Official WordPress RSS."
     },
@@ -100,7 +180,11 @@
       "id": "koinbulteni",
       "name": "Koin Bülteni",
       "lang": "tr",
-      "topicsHint": ["btc", "eth", "altcoins"],
+      "topicsHint": [
+        "btc",
+        "eth",
+        "altcoins"
+      ],
       "url": "https://koinbulteni.com/feed/",
       "terms": "Official WordPress RSS."
     },
@@ -108,7 +192,12 @@
       "id": "criptonoticias",
       "name": "CriptoNoticias",
       "lang": "es",
-      "topicsHint": ["btc", "eth", "altcoins", "regulation"],
+      "topicsHint": [
+        "btc",
+        "eth",
+        "altcoins",
+        "regulation"
+      ],
       "url": "https://www.criptonoticias.com/feed/",
       "terms": "Official WordPress RSS."
     },
@@ -116,7 +205,12 @@
       "id": "forklog",
       "name": "ForkLog",
       "lang": "ru",
-      "topicsHint": ["btc", "eth", "exchanges", "regulation"],
+      "topicsHint": [
+        "btc",
+        "eth",
+        "exchanges",
+        "regulation"
+      ],
       "url": "https://forklog.com/feed/",
       "terms": "Official WordPress RSS."
     },
@@ -124,7 +218,11 @@
       "id": "livecoins",
       "name": "Livecoins",
       "lang": "pt",
-      "topicsHint": ["btc", "eth", "altcoins"],
+      "topicsHint": [
+        "btc",
+        "eth",
+        "altcoins"
+      ],
       "url": "https://livecoins.com.br/feed/",
       "terms": "Official WordPress RSS."
     },
@@ -132,7 +230,11 @@
       "id": "criptofacil",
       "name": "CriptoFácil",
       "lang": "pt",
-      "topicsHint": ["btc", "eth", "altcoins"],
+      "topicsHint": [
+        "btc",
+        "eth",
+        "altcoins"
+      ],
       "url": "https://criptofacil.com/feed/",
       "terms": "Official WordPress RSS."
     },
@@ -140,7 +242,11 @@
       "id": "arab-btc",
       "name": "Arab BTC",
       "lang": "ar",
-      "topicsHint": ["btc", "eth", "altcoins"],
+      "topicsHint": [
+        "btc",
+        "eth",
+        "altcoins"
+      ],
       "url": "https://arab-btc.net/feed/",
       "terms": "Official WordPress RSS."
     }

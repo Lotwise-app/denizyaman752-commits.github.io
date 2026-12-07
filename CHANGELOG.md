@@ -1,5 +1,39 @@
 # Changelog
 
+## v1.6.4
+
+### Practice (live position panel)
+- Open-position panel no longer rebuilds SL/TP inputs and Close/Save on every live tick; mark / uPnL / funding update in place so typed values and clicks are kept.
+- Browser test: type into `#psl` under continuous mock ticks, close via `#pclose`, assert journal trade.
+
+### Help & chat
+- Live chat is offered from the Help “?” dialog only (no floating chat button). `LotwiseChat.available() / openConfirm() / load()` for all 7 languages.
+- Contact / Privacy hide Live-Chat sections while `TAWK_PROPERTY_ID` is unset; copy points to Help.
+
+### Calculator
+- Deep link `?pair=` shows “Price is loading…” and does not inject BTC/fallback example levels before the live price returns; failure clears fields with `priceFailed`.
+
+### News
+- Gold tagger: word-boundary / unambiguous terms; Turkish `altın` with deny list for `altına|altında|…`.
+- Source `topicsHint` never applies crypto tags without title keyword hits; items with no topics are dropped.
+- Added Goldreporter, Investing.com commodities, and Yahoo GC=F feeds (WGC + Kitco kept).
+
+### Journal
+- Empty rule-break stats use `noRuleBreaks` when trades exist; weekday labels via `Intl`; equity persists in `lw_journal_equity` across save/reset.
+- Checklist stat rows keep a clear space before the number cell.
+
+### Markets today
+- Funding rows for XAU/XAG when OKX returns data; session labels show local-time ranges + “(your time)” (UTC in tooltip).
+
+### RTL / mobile
+- Arabic layout uses logical `padding-inline-end` instead of a left padding hack; 390px overflow checks for all ar pages.
+
+### Site chrome
+- Unified footer links (Calculator · Practice · Journal · Markets · News · Contact · Privacy · GitHub · bug · translation) on all pages.
+- Dark scrollbar styling for journal/help panels; custom `404.html`; redirect-old meta refresh delayed so query/hash survive.
+- Help lesson 11 link uses `path || href` → `/#lesson-11`.
+- Service worker cache `lotwise-v1.6.4`.
+
 ## v1.6.3
 
 ### Markets dates & funding
