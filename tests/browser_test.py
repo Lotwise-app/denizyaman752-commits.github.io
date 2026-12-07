@@ -1078,5 +1078,49 @@ def run_v14_c_chat():
 
 print("=== v1.4 B small"); run_v14_b_small()
 print("=== v1.4 C chat"); run_v14_c_chat()
+
+def run_v14_d_pwa():
+    """Manifest, SW registration, install UI, market hosts never cached."""
+    sw = (ROOT / "sw.js").read_text()
+    check("lotwise-v1.4" in sw, "SW cache name v1.4")
+    check("fapi.binance.com" in sw and "api.bybit.com" in sw, "SW lists market hosts")
+    check("MARKET_HOSTS" in sw and "isMarket" in sw, "SW market bypass present")
+    check("if (isMarket(req.url)) return" in sw or "if(isMarket(req.url))return" in sw.replace(" ", ""),
+          "SW short-circuits market hosts")
+    man = json.loads((ROOT / "manifest.webmanifest").read_text())
+    check(man.get("name") == "Lotwise" and man.get("short_name") == "Lotwise", "manifest name")
+    check(man.get("start_url") == "/" and man.get("display") == "standalone", "manifest start/display")
+    for icon in ("img/icon-192.png", "img/icon-512.png", "img/icon-512-maskable.png", "img/apple-touch-icon.png"):
+        check((ROOT / icon).is_file(), "icon exists %s" % icon)
+    with sync_playwright() as pw:
+        b = pw.chromium.launch()
+        ctx = b.new_context(viewport={"width": 390, "height": 844})
+        pg = ctx.new_page()
+        pg.goto(CALC)
+        check(pg.query_selector('link[rel="manifest"]') is not None, "manifest link on home")
+        check(pg.query_selector('link[rel="apple-touch-icon"]') is not None, "apple-touch-icon link")
+        check(pg.evaluate("!!document.getElementById('lwPwaBar')"), "PWA bar mounted")
+        check(pg.evaluate("!!document.getElementById('lwInstallBtn')"), "install button in DOM")
+        check("lotwise-pwa.js" in pg.content(), "pwa script referenced")
+        # SW registers at /sw.js (may take a tick)
+        pg.wait_for_timeout(800)
+        reg = pg.evaluate("""async () => {
+          if (!('serviceWorker' in navigator)) return { ok:false, reason:'no sw' };
+          const r = await navigator.serviceWorker.getRegistration('/');
+          return { ok: !!r, scope: r && r.scope, script: r && r.active && r.active.scriptURL };
+        }""")
+        check(reg.get("ok"), "service worker registered (%r)" % reg)
+        # DE install label when on /de/
+        pg.goto(CALC_DE)
+        pg.wait_for_timeout(400)
+        # force-show button text check via iOS path override
+        label = pg.evaluate("""() => {
+          const b = document.getElementById('lwInstallBtn');
+          return b ? b.textContent : '';
+        }""")
+        check(label == "App installieren", "DE install label (%r)" % label)
+        ctx.close(); b.close()
+
+print("=== v1.4 D PWA"); run_v14_d_pwa()
 print("=== 375px screenshots + tabs"); run_tab_shots_375()
 print("FAILED:", check.failed); sys.exit(1 if check.failed else 0)

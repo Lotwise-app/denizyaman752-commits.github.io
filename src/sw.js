@@ -1,0 +1,109 @@
+/* Lotwise service worker – cache app shell; never cache market-data APIs. */
+var CACHE = "lotwise-v1.4";
+var PRECACHE = [
+  "/",
+  "/index.html",
+  "/trade/",
+  "/trade/index.html",
+  "/journal/",
+  "/journal/index.html",
+  "/kontakt/",
+  "/kontakt/index.html",
+  "/datenschutz/",
+  "/datenschutz/index.html",
+  "/engine.js",
+  "/paper.js",
+  "/journal.js",
+  "/lotwise-config.js",
+  "/lotwise-chat.js",
+  "/lotwise-pwa.js",
+  "/manifest.webmanifest",
+  "/img/lotwise.png",
+  "/img/icon-192.png",
+  "/img/icon-512.png",
+  "/img/icon-512-maskable.png",
+  "/img/apple-touch-icon.png"
+];
+
+var MARKET_HOSTS = [
+  "fapi.binance.com",
+  "fstream.binance.com",
+  "www.okx.com",
+  "ws.okx.com",
+  "api.bybit.com",
+  "stream.bybit.com",
+  "api.bitget.com",
+  "ws.bitget.com",
+  "api.gateio.ws",
+  "fx-ws.gateio.ws",
+  "contract.mexc.com",
+  "open-api.bingx.com",
+  "open-api-swap.bingx.com",
+  "api.hyperliquid.xyz",
+  "embed.tawk.to",
+  "cdn.jsdelivr.net"
+];
+
+function isMarket(url) {
+  try {
+    var u = new URL(url);
+    return MARKET_HOSTS.some(function (h) { return u.hostname === h || u.hostname.endsWith("." + h); });
+  } catch (e) { return false; }
+}
+
+self.addEventListener("install", function (event) {
+  event.waitUntil(
+    caches.open(CACHE).then(function (cache) {
+      return cache.addAll(PRECACHE.map(function (p) { return new Request(p, { cache: "reload" }); })).catch(function () {
+        return Promise.all(PRECACHE.map(function (p) {
+          return cache.add(p).catch(function () { return null; });
+        }));
+      });
+    }).then(function () { return self.skipWaiting(); })
+  );
+});
+
+self.addEventListener("activate", function (event) {
+  event.waitUntil(
+    caches.keys().then(function (keys) {
+      return Promise.all(keys.filter(function (k) { return k !== CACHE; }).map(function (k) { return caches.delete(k); }));
+    }).then(function () { return self.clients.claim(); })
+  );
+});
+
+self.addEventListener("message", function (event) {
+  if (event.data && event.data.type === "SKIP_WAITING") self.skipWaiting();
+});
+
+self.addEventListener("fetch", function (event) {
+  var req = event.request;
+  if (req.method !== "GET") return;
+  if (isMarket(req.url)) return; // network only – never cache market data
+
+  event.respondWith(
+    caches.match(req).then(function (cached) {
+      function network() {
+        return fetch(req).then(function (res) {
+          if (res && res.ok && req.url.indexOf(self.location.origin) === 0) {
+            var copy = res.clone();
+            caches.open(CACHE).then(function (cache) { cache.put(req, copy); });
+          }
+          return res;
+        }).catch(function () {
+          return cached || caches.match(req, { ignoreSearch: true });
+        });
+      }
+      if (cached) {
+        network(); // refresh in background
+        return cached;
+      }
+      return caches.match(req, { ignoreSearch: true }).then(function (loose) {
+        if (loose) {
+          network();
+          return loose;
+        }
+        return network();
+      });
+    })
+  );
+});
