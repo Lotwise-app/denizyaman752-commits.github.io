@@ -8,7 +8,7 @@ var Journal = (function () {
   var PaperLib = (typeof module !== "undefined" && typeof require === "function")
     ? require("./paper.js")
     : (typeof Paper !== "undefined" ? Paper : null);
-  var D = ENG.D, ZERO = D("0"), HUNDRED = D("100");
+  var Dd = ENG.D, ZERO = Dd("0"), HUNDRED = Dd("100");
 
   var STORAGE_KEY = "lw_journal";
   var VERSION = 1;
@@ -85,7 +85,7 @@ var Journal = (function () {
 
   function pctToRate(pct) {
     if (pct === null || pct === undefined || String(pct).trim() === "") return null;
-    return D(pct).div(HUNDRED).toPlain();
+    return Dd(pct).div(HUNDRED).toPlain();
   }
 
   /**
@@ -95,11 +95,11 @@ var Journal = (function () {
    */
   function computeMetrics(input) {
     var side = input.side;
-    var entry = D(input.entry);
-    var stop = D(input.stop);
-    var qty = D(input.qty);
-    var equity = input.equity != null && String(input.equity).trim() !== "" ? D(input.equity) : null;
-    var lev = input.lev != null && String(input.lev).trim() !== "" ? D(input.lev) : null;
+    var entry = Dd(input.entry);
+    var stop = Dd(input.stop);
+    var qty = Dd(input.qty);
+    var equity = input.equity != null && String(input.equity).trim() !== "" ? Dd(input.equity) : null;
+    var lev = input.lev != null && String(input.lev).trim() !== "" ? Dd(input.lev) : null;
     var feeIn = pctToRate(input.feeIn);
     var feeOut = pctToRate(input.feeOut);
     var mmr = input.mmr != null && String(input.mmr).trim() !== "" ? String(input.mmr) : "0.5";
@@ -111,7 +111,7 @@ var Journal = (function () {
     if (side === "LONG" && !stop.lt(entry)) throw new ENG.CalcError("INVALID_STOP_DIRECTION", "STOP_LONG");
     if (side === "SHORT" && !stop.gt(entry)) throw new ENG.CalcError("INVALID_STOP_DIRECTION", "STOP_SHORT");
     if (tp) {
-      var T = D(tp);
+      var T = Dd(tp);
       if (side === "LONG" && !T.gt(entry)) throw new ENG.CalcError("INVALID_TAKE_PROFIT_DIRECTION", "TP_LONG");
       if (side === "SHORT" && !T.lt(entry)) throw new ENG.CalcError("INVALID_TAKE_PROFIT_DIRECTION", "TP_SHORT");
     }
@@ -119,8 +119,8 @@ var Journal = (function () {
     var stopDist = entry.sub(stop).abs();
     var grossRisk = stopDist.mul(qty);
     // fees on entry+stop notionals (same basis as tradePnl at the stop)
-    var fe = feeIn != null ? D(feeIn) : ZERO;
-    var fx = feeOut != null ? D(feeOut) : ZERO;
+    var fe = feeIn != null ? Dd(feeIn) : ZERO;
+    var fx = feeOut != null ? Dd(feeOut) : ZERO;
     var feeRisk = entry.mul(qty).mul(fe).add(stop.mul(qty).mul(fx));
     var riskUsdt = grossRisk.add(feeRisk);
     var riskPercent = equity && equity.gt(ZERO) ? riskUsdt.div(equity).mul(HUNDRED) : null;
@@ -160,8 +160,8 @@ var Journal = (function () {
       // Liquidation before SL: LONG → liq above SL (closer to entry from below = higher than SL means SL is beyond liq)
       // LONG: liq is below entry; SL should be above liq. Warn if SL <= liq.
       // SHORT: liq is above entry; SL should be below liq. Warn if SL >= liq.
-      if (side === "LONG") liqBeforeSl = stop.le(D(liq));
-      else liqBeforeSl = stop.ge(D(liq));
+      if (side === "LONG") liqBeforeSl = stop.le(Dd(liq));
+      else liqBeforeSl = stop.ge(Dd(liq));
     }
 
     return {
@@ -235,11 +235,11 @@ var Journal = (function () {
     });
     return Object.keys(map).sort().map(function (k) {
       var g = map[k];
-      var wins = g.filter(function (t) { return t.resultUsdt != null && D(t.resultUsdt).gt(ZERO); }).length;
+      var wins = g.filter(function (t) { return t.resultUsdt != null && Dd(t.resultUsdt).gt(ZERO); }).length;
       return {
         key: k,
         count: g.length,
-        winRate: g.length ? D(String(wins)).div(String(g.length)).mul(HUNDRED).toPlain() : null,
+        winRate: g.length ? Dd(String(wins)).div(String(g.length)).mul(HUNDRED).toPlain() : null,
         total: sumPlain(g, "resultUsdt").toPlain(),
         avgR: avgR(g)
       };
@@ -248,8 +248,8 @@ var Journal = (function () {
 
   function overallStats(trades) {
     var closed = trades.filter(function (t) { return t.resultUsdt != null && t.resultUsdt !== ""; });
-    var wins = closed.filter(function (t) { return D(t.resultUsdt).gt(ZERO); });
-    var losses = closed.filter(function (t) { return D(t.resultUsdt).lt(ZERO); });
+    var wins = closed.filter(function (t) { return Dd(t.resultUsdt).gt(ZERO); });
+    var losses = closed.filter(function (t) { return Dd(t.resultUsdt).lt(ZERO); });
     var grossWin = sumPlain(wins, "resultUsdt");
     var grossLoss = sumPlain(losses, "resultUsdt").neg();
     var total = sumPlain(closed, "resultUsdt");
@@ -271,7 +271,7 @@ var Journal = (function () {
     return {
       trades: n,
       wins: wins.length,
-      winRate: n ? D(String(wins.length)).div(String(n)).mul(HUNDRED).toPlain() : null,
+      winRate: n ? Dd(String(wins.length)).div(String(n)).mul(HUNDRED).toPlain() : null,
       avgR: avgR(closed),
       expectancy: n ? total.div(String(n)).toPlain() : null,
       profitFactor: grossLoss.gt(ZERO) ? grossWin.div(grossLoss).toPlain() : null,
