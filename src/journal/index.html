@@ -53,7 +53,11 @@ header{border-bottom:1px solid var(--line);background:linear-gradient(180deg,#0E
 .metrics .row span:first-child,.statgrid .row span:first-child{color:var(--muted)}
 .warn{color:#FCD34D;font-size:13px;margin-top:8px}
 .err{background:rgba(239,68,68,.12);border:1px solid var(--short);color:#FCA5A5;border-radius:10px;padding:10px 12px}
-.ok{color:#BBF7D0}
+.ok{background:rgba(34,197,94,.12);border:1px solid var(--long);color:#BBF7D0;border-radius:10px;padding:10px 12px}
+.equity-empty{margin:0;padding:28px 16px;text-align:center;color:var(--muted);font-size:14px;background:var(--bg);border-radius:10px;border:1px solid var(--line)}
+.setup-settings{margin-top:14px;padding-top:12px;border-top:1px solid var(--line)}
+.setup-settings ul{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:6px}
+.setup-settings li{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:14px}
 .checks{display:grid;gap:8px;margin:8px 0}
 .checks label{display:flex;gap:10px;align-items:flex-start;font-size:14px;color:var(--ink)}
 .chips{display:flex;flex-wrap:wrap;gap:6px}
@@ -67,7 +71,7 @@ header{border-bottom:1px solid var(--line);background:linear-gradient(180deg,#0E
 .statcards{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin-bottom:14px}
 .statcards .card{padding:12px}
 .statcards .v{font-size:20px;font-weight:700;margin-top:4px}
-#equity{width:100%;height:220px;display:block;background:var(--bg);border-radius:10px;border:1px solid var(--line)}
+#equityCurve{width:100%;height:220px;display:block;background:var(--bg);border-radius:10px;border:1px solid var(--line)}
 .section{margin-top:18px}
 .section h2{font-size:17px;margin:0 0 8px}
 .guide h2{margin-top:22px}
@@ -174,7 +178,14 @@ footer a{color:var(--ink)}
     <div class="statcards" id="statCards"></div>
     <div class="card section">
       <h2 data-i18n="equityTitle">Equity curve</h2>
-      <canvas id="equity" width="1000" height="220" aria-label="Equity curve"></canvas>
+      <canvas id="equityCurve" width="1000" height="220" aria-label="Equity curve"></canvas>
+      <p class="equity-empty" id="equityEmpty" hidden data-i18n="equityNeed2">The curve appears from 2 trades onward</p>
+    </div>
+    <div class="card section setup-settings" id="setupSettingsCard">
+      <h2 data-i18n="customSetupsTitle">Custom setups</h2>
+      <p style="color:var(--muted);font-size:14px;margin:0 0 8px" data-i18n="customSetupsLead">Delete custom setups that no trade uses.</p>
+      <ul id="customSetupList"></ul>
+      <p id="customSetupMsg" class="err" hidden style="margin-top:8px"></p>
     </div>
     <div class="card section">
       <h2 data-i18n="breakTitle">Cost of rule breaks</h2>
@@ -230,7 +241,11 @@ const T = {
     entry:"Entry", stop:"Stop-loss", tp:"Take-profit", exit:"Exit", qty:"Quantity", lev:"Leverage",
     feeIn:"Entry fee (%)", feeOut:"Exit fee (%)", equity:"Account size (USDT)", screenshot:"Screenshot URL",
     psychTitle:"Psychology", chkLead:"Before the trade", feeling:"Feeling beforehand", rbLead:"Rule breaks",
-    note:"What did I learn?", save:"Save trade", reset:"Reset form", saved:"Trade saved.",
+    note:"What did I learn?", save:"Save trade", reset:"Reset form", saved:"Trade saved ✓",
+    setupCustom:"+ Custom setup…", setupCustomPrompt:"Name of your setup", setupCustomEmpty:"Please enter a name.",
+    customSetupsTitle:"Custom setups", customSetupsLead:"Delete custom setups that no trade uses.",
+    setupInUse:"This setup is used by a trade – cannot delete.", setupDeleted:"Setup deleted.",
+    equityNeed2:"The curve appears from 2 trades onward",
     autoTitle:"Calculated", fillHint:"Fill entry, stop and quantity to see risk and R.",
     riskUsdt:"Risk (USDT)", riskPct:"Risk (%)", plannedRR:"Planned R:R (gross)", plannedNetRR:"Planned R:R (net)",
     resultUsdt:"Result (USDT)", resultR:"Result (R)", liq:"Liquidation (est.)",
@@ -272,7 +287,11 @@ const T = {
     entry:"Einstieg", stop:"Stop-Loss", tp:"Take-Profit", exit:"Ausstieg", qty:"Menge", lev:"Hebel",
     feeIn:"Gebühr Entry (%)", feeOut:"Gebühr Exit (%)", equity:"Kontogröße (USDT)", screenshot:"Screenshot-URL",
     psychTitle:"Psychologie", chkLead:"Vor dem Trade", feeling:"Gefühl vorher", rbLead:"Regelbrüche",
-    note:"Was habe ich gelernt?", save:"Trade speichern", reset:"Formular leeren", saved:"Trade gespeichert.",
+    note:"Was habe ich gelernt?", save:"Trade speichern", reset:"Formular leeren", saved:"Trade gespeichert ✓",
+    setupCustom:"+ Eigenes Setup…", setupCustomPrompt:"Name deines Setups", setupCustomEmpty:"Bitte einen Namen eingeben.",
+    customSetupsTitle:"Eigene Setups", customSetupsLead:"Eigene Setups löschen, die kein Trade nutzt.",
+    setupInUse:"Dieses Setup wird von einem Trade genutzt – löschen nicht möglich.", setupDeleted:"Setup gelöscht.",
+    equityNeed2:"Die Kurve erscheint ab 2 Trades",
     autoTitle:"Berechnet", fillHint:"Entry, Stop und Menge ausfüllen, um Risiko und R zu sehen.",
     riskUsdt:"Risiko (USDT)", riskPct:"Risiko (%)", plannedRR:"Geplantes CRV (brutto)", plannedNetRR:"Geplantes CRV (netto)",
     resultUsdt:"Ergebnis (USDT)", resultR:"Ergebnis (R)", liq:"Liquidation (geschätzt)",
@@ -314,7 +333,11 @@ const T = {
     entry:"Giriş", stop:"Zarar durdur", tp:"Kâr al", exit:"Çıkış", qty:"Miktar", lev:"Kaldıraç",
     feeIn:"Giriş komisyonu (%)", feeOut:"Çıkış komisyonu (%)", equity:"Hesap büyüklüğü (USDT)", screenshot:"Ekran görüntüsü URL",
     psychTitle:"Psikoloji", chkLead:"İşlemden önce", feeling:"Önceki duygu", rbLead:"Kural ihlalleri",
-    note:"Ne öğrendim?", save:"İşlemi kaydet", reset:"Formu temizle", saved:"İşlem kaydedildi.",
+    note:"Ne öğrendim?", save:"İşlemi kaydet", reset:"Formu temizle", saved:"İşlem kaydedildi ✓",
+    setupCustom:"+ Kendi kurulum…", setupCustomPrompt:"Kurulum adı", setupCustomEmpty:"Lütfen bir ad girin.",
+    customSetupsTitle:"Kendi kurulumlar", customSetupsLead:"Hiçbir işlemde kullanılmayan özel kurulumları silin.",
+    setupInUse:"Bu kurulum bir işlemde kullanılıyor – silinemez.", setupDeleted:"Kurulum silindi.",
+    equityNeed2:"Eğri 2 işlemden itibaren görünür",
     autoTitle:"Hesaplanan", fillHint:"Risk ve R için giriş, stop ve miktar girin.",
     riskUsdt:"Risk (USDT)", riskPct:"Risk (%)", plannedRR:"Planlanan R:R (brüt)", plannedNetRR:"Planlanan R:R (net)",
     resultUsdt:"Sonuç (USDT)", resultR:"Sonuç (R)", liq:"Tasfiye (tahmini)",
@@ -366,10 +389,29 @@ function fmt(x, p) {
   return (neg ? "−" : "") + i + (f ? dp + f : "");
 }
 function v(id) { return ($(id).value || "").trim().replace(",", "."); }
+let saveMsgTimer = null, setupPrev = "sweep_choch";
+const SETUP_NEW = "__custom_new__";
+
+function setupLabel(id) {
+  return Journal.setupName(store, id, t);
+}
+
+function fillSetupSelect(prefer) {
+  const keep = prefer || $("#setup").value || "sweep_choch";
+  let html = Journal.SETUPS.map(s => `<option value="${s.id}">${esc(t(s.key))}</option>`).join("");
+  (store.customSetups || []).forEach(s => {
+    html += `<option value="${esc(s.id)}">${esc(s.name)}</option>`;
+  });
+  html += `<option value="${SETUP_NEW}">${esc(t("setupCustom"))}</option>`;
+  $("#setup").innerHTML = html;
+  const ids = Journal.SETUPS.map(s => s.id).concat((store.customSetups || []).map(s => s.id));
+  $("#setup").value = ids.indexOf(keep) >= 0 ? keep : "sweep_choch";
+  setupPrev = $("#setup").value;
+}
 
 function fillStatic() {
   const dl = $("#mktList"); dl.innerHTML = Journal.MARKET_SUGGESTIONS.map(m => `<option value="${m}">`).join("");
-  $("#setup").innerHTML = Journal.SETUPS.map(s => `<option value="${s.id}">${esc(t(s.key))}</option>`).join("");
+  fillSetupSelect($("#setup").value);
   $("#feeling").innerHTML = Journal.FEELINGS.map(f => `<option value="${f}">${esc(t("feel_"+f))}</option>`).join("");
   $("#checklist").innerHTML = store.checklist.map(c =>
     `<label><input type="checkbox" data-chk="${c.id}"> <span>${esc(t(c.key))}</span></label>`).join("");
@@ -379,6 +421,55 @@ function fillStatic() {
     const d = new Date(); d.setMinutes(d.getMinutes()-d.getTimezoneOffset());
     $("#openedAt").value = d.toISOString().slice(0,16);
   }
+  renderCustomSetupSettings();
+}
+
+function renderCustomSetupSettings() {
+  const ul = $("#customSetupList");
+  const msg = $("#customSetupMsg");
+  if (msg) { msg.hidden = true; msg.textContent = ""; }
+  const list = store.customSetups || [];
+  if (!list.length) {
+    ul.innerHTML = `<li style="color:var(--muted)">–</li>`;
+    return;
+  }
+  ul.innerHTML = list.map(s =>
+    `<li><span>${esc(s.name)}</span><button type="button" class="btn danger" data-del-setup="${esc(s.id)}">${esc(t("del"))}</button></li>`
+  ).join("");
+  ul.querySelectorAll("[data-del-setup]").forEach(btn => {
+    btn.onclick = () => {
+      const res = Journal.removeCustomSetup(store, btn.dataset.delSetup);
+      if (!res.ok) {
+        msg.hidden = false; msg.className = "err"; msg.textContent = t("setupInUse");
+        return;
+      }
+      persist();
+      fillSetupSelect(setupPrev === btn.dataset.delSetup ? "sweep_choch" : setupPrev);
+      renderCustomSetupSettings();
+      renderStats();
+      msg.hidden = false; msg.className = "ok"; msg.textContent = t("setupDeleted");
+      setTimeout(() => { msg.hidden = true; }, 2500);
+    };
+  });
+}
+
+function onSetupChange() {
+  const sel = $("#setup");
+  if (sel.value !== SETUP_NEW) { setupPrev = sel.value; return; }
+  const name = window.prompt(t("setupCustomPrompt"), "");
+  if (name == null || !String(name).trim()) {
+    sel.value = setupPrev;
+    if (name !== null && !String(name).trim()) {
+      const msg = $("#formMsg");
+      msg.hidden = false; msg.className = "err"; msg.textContent = t("setupCustomEmpty");
+      setTimeout(() => { if (msg.className === "err") msg.hidden = true; }, 2500);
+    }
+    return;
+  }
+  const row = Journal.addCustomSetup(store, name);
+  persist();
+  fillSetupSelect(row.id);
+  renderCustomSetupSettings();
 }
 
 function applyLang() {
@@ -394,12 +485,17 @@ function collectForm() {
   document.querySelectorAll("[data-chk]").forEach(c => { checklist[c.dataset.chk] = c.checked; });
   const ruleBreaks = [];
   document.querySelectorAll("[data-rb]").forEach(c => { if (c.checked) ruleBreaks.push(c.dataset.rb); });
+  const exRaw = v("#exchange");
+  const mktRaw = v("#market");
   return {
     openedAt: $("#openedAt").value ? new Date($("#openedAt").value).toISOString() : new Date().toISOString(),
-    exchange: v("#exchange"), market: v("#market").toUpperCase(), side,
+    exchange: exRaw || "–",
+    market: mktRaw ? mktRaw.toUpperCase() : "–",
+    side,
     entry: v("#entry"), stop: v("#stop"), tp: v("#tp") || null, exit: v("#exit") || null,
     qty: v("#qty"), lev: v("#lev") || null, feeIn: v("#feeIn") || null, feeOut: v("#feeOut") || null,
-    equity: v("#equity") || null, setup: $("#setup").value, feeling: $("#feeling").value,
+    equity: v("#equity") || null, setup: $("#setup").value === SETUP_NEW ? setupPrev : $("#setup").value,
+    feeling: $("#feeling").value,
     checklist, ruleBreaks, note: $("#note").value.trim().slice(0,2000),
     screenshot: v("#screenshot"), closedAt: v("#exit") ? new Date().toISOString() : null
   };
@@ -432,6 +528,17 @@ function renderMetrics() {
 
 function persist() { Journal.save(store); updateBackupBanner(); }
 
+function showSaveOk() {
+  const msg = $("#formMsg");
+  clearTimeout(saveMsgTimer);
+  msg.hidden = false;
+  msg.className = "ok";
+  msg.textContent = t("saved");
+  saveMsgTimer = setTimeout(() => {
+    if (msg.className === "ok" && msg.textContent === t("saved")) msg.hidden = true;
+  }, 3000);
+}
+
 function saveTrade() {
   const msg = $("#formMsg");
   try {
@@ -450,9 +557,11 @@ function saveTrade() {
       editingId = null;
     } else store.trades.push(trade);
     persist();
-    msg.hidden = false; msg.className = "ok"; msg.textContent = t("saved");
-    resetForm(false); renderList(); renderStats();
+    resetForm(false);
+    showSaveOk();
+    renderList(); renderStats();
   } catch (e) {
+    clearTimeout(saveMsgTimer);
     msg.hidden = false; msg.className = "err"; msg.textContent = t("invalid");
   }
 }
@@ -462,10 +571,12 @@ function resetForm(clearMsg) {
   $("#feeIn").value = "0.05"; $("#feeOut").value = "0.05"; $("#lev").value = "10";
   document.querySelectorAll("[data-chk],[data-rb]").forEach(c => { c.checked = false; });
   editingId = null;
-  if (clearMsg !== false) { $("#formMsg").hidden = true; }
+  if (clearMsg !== false) { clearTimeout(saveMsgTimer); $("#formMsg").hidden = true; $("#formMsg").textContent = ""; }
   const d = new Date(); d.setMinutes(d.getMinutes()-d.getTimezoneOffset());
   $("#openedAt").value = d.toISOString().slice(0,16);
-  renderMetrics();
+  fillSetupSelect("sweep_choch");
+  // Soft hint only – no validation error until next save or typing
+  $("#metricsBody").innerHTML = `<p style="color:var(--muted);margin:0">${esc(t("fillHint"))}</p>`;
 }
 
 function loadTrade(tr) {
@@ -493,7 +604,7 @@ function renderList() {
     const cls = tr.resultUsdt != null ? (D(tr.resultUsdt).lt("0") ? "color:#FCA5A5" : "color:#BBF7D0") : "";
     return `<article class="item" data-id="${tr.id}">
       <h3>${esc(tr.side)} ${esc(tr.market||"?")} · ${esc(tr.exchange||"")}</h3>
-      <div class="meta">${esc((tr.openedAt||"").slice(0,16).replace("T"," "))} · ${esc(t(Journal.SETUPS.filter(s=>s.id===tr.setup)[0]?Journal.SETUPS.filter(s=>s.id===tr.setup)[0].key:"setupOther"))}
+      <div class="meta">${esc((tr.openedAt||"").slice(0,16).replace("T"," "))} · ${esc(setupLabel(tr.setup))}
       · <span class="num" style="${cls}">${esc(res)}${tr.resultR!=null?" · "+esc(fmt(tr.resultR,2))+" R":""}</span></div>
       <div class="actions"><button class="btn" data-edit="${tr.id}" type="button">${esc(t("edit"))}</button>
       <button class="btn danger" data-del="${tr.id}" type="button">${esc(t("del"))}</button></div></article>`;
@@ -507,9 +618,17 @@ function renderList() {
 }
 
 function drawEquity(curve) {
-  const cv = $("#equity"); const g = cv.getContext("2d");
+  const cv = $("#equityCurve"); const empty = $("#equityEmpty");
+  if (!curve || curve.length < 2) {
+    cv.hidden = true;
+    empty.hidden = false;
+    empty.textContent = t("equityNeed2");
+    return;
+  }
+  cv.hidden = false;
+  empty.hidden = true;
+  const g = cv.getContext("2d");
   const W = cv.width, H = cv.height; g.clearRect(0,0,W,H);
-  if (!curve.length) return;
   const vals = curve.map(c => Number(c.bal));
   let lo = Math.min(0, ...vals), hi = Math.max(0, ...vals);
   if (lo === hi) { hi += 1; lo -= 1; }
@@ -562,18 +681,18 @@ function renderStats() {
 
   const wd = ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
   $("#breakdowns").innerHTML =
-    tableHTML(t("bySetup"), Journal.groupStats(store.trades, tr => t((Journal.SETUPS.filter(s=>s.id===tr.setup)[0]||{key:"setupOther"}).key))) +
+    tableHTML(t("bySetup"), Journal.groupStats(store.trades, tr => setupLabel(tr.setup))) +
     tableHTML(t("byMarket"), Journal.groupStats(store.trades, tr => tr.market || "–")) +
     tableHTML(t("bySide"), Journal.groupStats(store.trades, tr => tr.side)) +
     tableHTML(t("byWeekday"), Journal.groupStats(store.trades, tr => { const d=tr.openedAt?new Date(tr.openedAt):null; return d?wd[d.getDay()]:"–"; })) +
     tableHTML(t("byHour"), Journal.groupStats(store.trades, tr => { const d=tr.openedAt?new Date(tr.openedAt):null; return d?String(d.getHours()).padStart(2,"0")+":00":"–"; })) +
     tableHTML(t("byFeeling"), Journal.groupStats(store.trades, tr => t("feel_"+(tr.feeling||"calm"))));
+  renderCustomSetupSettings();
 }
 
 function updateBackupBanner() {
   const el = $("#backupBanner");
-  const days = Journal.daysSinceBackup(store);
-  if (days > 7) { el.hidden = false; el.textContent = t("backupBanner"); }
+  if (Journal.needsBackupReminder(store)) { el.hidden = false; el.textContent = t("backupBanner"); }
   else el.hidden = true;
 }
 
@@ -599,8 +718,13 @@ document.querySelectorAll(".tabs button").forEach(b => b.addEventListener("click
   if (b.dataset.tab === "list") renderList();
 }));
 ["#entry","#stop","#tp","#exit","#qty","#lev","#feeIn","#feeOut","#equity"].forEach(id => {
-  $(id).addEventListener("input", renderMetrics);
+  $(id).addEventListener("input", () => {
+    const msg = $("#formMsg");
+    if (msg && msg.className === "err") { msg.hidden = true; msg.textContent = ""; }
+    renderMetrics();
+  });
 });
+$("#setup").addEventListener("change", onSetupChange);
 $("#saveBtn").onclick = saveTrade;
 $("#resetBtn").onclick = () => resetForm(true);
 $("#exportJson").onclick = () => download("lotwise-journal.json", JSON.stringify({lotwise:"journal", version:Journal.VERSION, exported:new Date().toISOString(), data:store}, null, 2), "application/json");

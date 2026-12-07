@@ -87,5 +87,32 @@ function is(actual, expected, msg) {
   is(f.full.count, 1, "one full checklist trade");
 }
 
+/* Backup reminder: ≥5 trades AND backup missing/old */
+{
+  const store = J.emptyStore();
+  is(J.needsBackupReminder(store), false, "backup: 0 trades → no banner");
+  store.trades = [{}, {}, {}, {}];
+  is(J.needsBackupReminder(store), false, "backup: 4 trades → no banner");
+  store.trades.push({});
+  is(J.needsBackupReminder(store), true, "backup: 5 trades, no backup → banner");
+  J.markBackup(store, Date.now());
+  is(J.needsBackupReminder(store, Date.now()), false, "backup: fresh backup → no banner");
+  store.lastBackupAt = Date.now() - 8 * 86400000;
+  is(J.needsBackupReminder(store, Date.now()), true, "backup: 8 days old → banner");
+}
+
+/* Custom setups */
+{
+  const store = J.emptyStore();
+  const row = J.addCustomSetup(store, "  My Sweep  ");
+  is(!!row && row.name === "My Sweep", true, "custom setup created");
+  is(J.setupName(store, row.id), "My Sweep", "custom setup name lookup");
+  store.trades.push({ setup: row.id, resultUsdt: "1" });
+  is(J.removeCustomSetup(store, row.id).ok, false, "custom setup in use → cannot delete");
+  store.trades = [];
+  is(J.removeCustomSetup(store, row.id).ok, true, "custom setup unused → deleted");
+  is((store.customSetups || []).length, 0, "custom setups empty after delete");
+}
+
 console.log(passed + " passed, " + failed + " failed");
 process.exit(failed ? 1 : 0);

@@ -440,6 +440,57 @@ def run_tab_shots_375():
         ctx.close()
         b.close()
 
+def run_journal_ux():
+    """Journal: save success message, custom setup, equity hint with 1 trade."""
+    with sync_playwright() as pw:
+        b = pw.chromium.launch()
+        ctx = b.new_context(viewport={"width": 375, "height": 812}, device_scale_factor=2)
+        pg = ctx.new_page()
+        pg.on("dialog", lambda d: d.accept("Liquidity grab"))
+        pg.goto(JOURNAL)
+        pg.click("[data-lang=de]")
+        pg.wait_for_selector("#saveBtn")
+        # No backup banner with 0 trades
+        check(pg.is_hidden("#backupBanner"), "journal: backup banner hidden with 0 trades")
+        # Fill a minimal valid trade (leave exchange/market empty → "–")
+        pg.fill("#entry", "100")
+        pg.fill("#stop", "95")
+        pg.fill("#qty", "1")
+        pg.fill("#exit", "110")
+        # Custom setup via dropdown
+        pg.select_option("#setup", "__custom_new__")
+        pg.wait_for_timeout(200)
+        opts = pg.evaluate("""() => [...document.querySelector('#setup').options].map(o => o.textContent)""")
+        check(any("Liquidity" in o for o in opts), "journal: custom setup appears in dropdown")
+        custom_val = pg.evaluate("""() => {
+          const o = [...document.querySelector('#setup').options].find(x => /Liquidity/.test(x.textContent));
+          return o ? o.value : null;
+        }""")
+        check(bool(custom_val) and custom_val.startswith("custom_"), "journal: custom setup selected")
+        pg.click("#saveBtn")
+        pg.wait_for_function(
+            "(() => { const m = document.getElementById('formMsg'); return m && !m.hidden && m.className === 'ok'; })()",
+            timeout=5000)
+        msg = pg.inner_text("#formMsg")
+        check("gespeichert" in msg and "✓" in msg, "journal: green save message with checkmark")
+        check(pg.evaluate("!document.querySelector('#formMsg.err') && !document.querySelector('#metricsBody .err')"),
+              "journal: no error message after save")
+        check(pg.input_value("#entry") == "", "journal: form cleared after save")
+        # Stats: 1 trade → equity empty hint
+        pg.click("[data-tab=stats]")
+        pg.wait_for_timeout(200)
+        check(pg.is_visible("#equityEmpty"), "journal: equity hint visible with 1 trade")
+        check("2 Trades" in pg.inner_text("#equityEmpty"), "journal: equity need-2 text")
+        check(pg.is_hidden("#equityCurve"), "journal: equity canvas hidden with 1 trade")
+        # Breakdown shows custom setup name
+        br = pg.inner_text("#breakdowns")
+        check("Liquidity" in br, "journal: custom setup in stats breakdown")
+        # Market dash for empty market
+        check("–" in br or "–" in pg.inner_text("#breakdowns"), "journal: empty market stored as dash")
+        pg.screenshot(path=str(SHOT_DIR / "journal_saved_375_de.png"), full_page=True)
+        ctx.close()
+        b.close()
+
 print("=== normal browser"); run(shots=True)
 print("=== old browser (no BigInt)"); run(old=True)
 print("=== ws throw → REST poll + SL"); run_ws_fallback()
@@ -447,5 +498,6 @@ print("=== binance network abort → OKX"); run_binance_network_fail()
 print("=== binance+okx abort → error, no remember"); run_both_exchanges_fail()
 print("=== live price clears example SL/TP"); run_live_price_clears_examples()
 print("=== binance manual reselect clears marker"); run_binance_manual_reselect()
+print("=== journal UX"); run_journal_ux()
 print("=== 375px screenshots + tabs"); run_tab_shots_375()
 print("FAILED:", check.failed); sys.exit(1 if check.failed else 0)
