@@ -524,12 +524,20 @@
       cards.forEach(function (card, idx) {
         var s30 = card.s30;
         var s90 = card.s90;
+        var strength = MathH.betaStrength ? MathH.betaStrength(s30.beta) : "na";
+        var betaCopy = strength === "stronger" ? t("betaStronger")
+          : strength === "weaker" ? t("betaWeaker")
+          : strength === "similar" ? t("betaSimilar")
+          : "—";
+        var upLine = "BTC Ø " + fmtPct(s30.avgUpBtc) + " · " + card.id + " Ø " + fmtPct(s30.avgUp);
+        var downLine = "BTC Ø " + fmtPct(s30.avgDownBtc) + " · " + card.id + " Ø " + fmtPct(s30.avgDown);
         html += "<article class=\"ccard\" data-corr=\"" + card.id + "\"><h3>" + card.id + "/USDT</h3>" +
           "<div class=\"row\"><span>" + t("corr30") + "</span><span>" + corrWordLabel(s30.corrWord) + " (" + fmtCorr(s30.corr) + ")</span></div>" +
           "<div class=\"row\"><span>" + t("corr90") + "</span><span>" + corrWordLabel(s90.corrWord) + " (" + fmtCorr(s90.corr) + ")</span></div>" +
-          "<div class=\"row\"><span>" + t("beta30") + "</span><span>" + t("betaMoved").replace("%s", fmtBeta(s30.beta)) + "</span></div>" +
-          "<div class=\"row\"><span>" + t("onBtcUp") + "</span><span class=\"num\">" + fmtPct(s30.avgUp) + "</span></div>" +
-          "<div class=\"row\"><span>" + t("onBtcDown") + "</span><span class=\"num\">" + fmtPct(s30.avgDown) + "</span></div>" +
+          "<div class=\"row\"><span>" + t("beta30") + "</span><span>" + (s30.beta == null ? "—" : fmtBeta(s30.beta)) + "</span></div>" +
+          "<p class=\"muted\" style=\"margin:4px 0 8px;font-size:13px\">" + betaCopy + "</p>" +
+          "<div class=\"row\"><span>" + t("onBtcUp") + "</span><span class=\"num\">" + upLine + "</span></div>" +
+          "<div class=\"row\"><span>" + t("onBtcDown") + "</span><span class=\"num\">" + downLine + "</span></div>" +
           "<div class=\"corr-charts\">" +
           "<canvas class=\"sc\" aria-label=\"scatter\"></canvas>" +
           "<canvas class=\"bd\" aria-label=\"up down bars\"></canvas>" +
@@ -553,14 +561,21 @@
   function renderHeadlines(mkt, items, newsApi) {
     var el = document.querySelector('[data-market="' + mkt.id + '"] .m-body');
     if (!el || !newsApi) return;
-    var list = newsApi.headlinesForMarket(items, mkt.id, 3);
-    if (!list.length) return;
-    var html = "<div class=\"m-news\"><h3>" + t("headlines") + "</h3><ul>";
-    list.forEach(function (it) {
-      html += "<li><a href=\"" + it.link + "\" target=\"_blank\" rel=\"noopener\">" + newsApi.esc(it.title) + "</a>" +
-        "<div class=\"nmeta\">" + newsApi.esc(it.source) + " · " + newsApi.esc(newsApi.relTime(it.publishedAt)) + "</div></li>";
-    });
-    html += "</ul><a class=\"more\" href=\"" + newsPath() + "\">" + t("moreNews") + "</a></div>";
+    var langs = [lang, "en"].filter(function (x, i, a) { return a.indexOf(x) === i; });
+    var list = newsApi.headlinesForMarket(items, mkt.id, 3, { langs: langs });
+    var emptyMsg = (mkt.id === "XAU" || mkt.id === "XAG") ? t("noGoldNews") : t("noCryptoNews");
+    var html = "<div class=\"m-news\"><h3>" + t("headlines") + "</h3>";
+    if (!list.length) {
+      html += "<p class=\"muted\">" + emptyMsg + "</p>";
+    } else {
+      html += "<ul>";
+      list.forEach(function (it) {
+        html += "<li><a href=\"" + it.link + "\" target=\"_blank\" rel=\"noopener\">" + newsApi.esc(it.title) + "</a>" +
+          "<div class=\"nmeta\">" + newsApi.esc(it.source) + " · " + newsApi.esc(newsApi.relTime(it.publishedAt)) + "</div></li>";
+      });
+      html += "</ul>";
+    }
+    html += "<a class=\"more\" href=\"" + newsPath() + "\">" + t("moreNews") + "</a></div>";
     el.insertAdjacentHTML("beforeend", html);
   }
 

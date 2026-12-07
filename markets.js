@@ -481,7 +481,11 @@
       cards.forEach(function(card, idx) {
         var s302 = card.s30;
         var s902 = card.s90;
-        html += '<article class="ccard" data-corr="' + card.id + '"><h3>' + card.id + '/USDT</h3><div class="row"><span>' + t("corr30") + "</span><span>" + corrWordLabel(s302.corrWord) + " (" + fmtCorr(s302.corr) + ')</span></div><div class="row"><span>' + t("corr90") + "</span><span>" + corrWordLabel(s902.corrWord) + " (" + fmtCorr(s902.corr) + ')</span></div><div class="row"><span>' + t("beta30") + "</span><span>" + t("betaMoved").replace("%s", fmtBeta(s302.beta)) + '</span></div><div class="row"><span>' + t("onBtcUp") + '</span><span class="num">' + fmtPct(s302.avgUp) + '</span></div><div class="row"><span>' + t("onBtcDown") + '</span><span class="num">' + fmtPct(s302.avgDown) + '</span></div><div class="corr-charts"><canvas class="sc" aria-label="scatter"></canvas><canvas class="bd" aria-label="up down bars"></canvas></div><p class="muted" style="margin:6px 0 0;font-size:12px">' + t("scatterCaption") + " \xB7 " + t("barsCaption") + "</p></article>";
+        var strength = MathH.betaStrength ? MathH.betaStrength(s302.beta) : "na";
+        var betaCopy = strength === "stronger" ? t("betaStronger") : strength === "weaker" ? t("betaWeaker") : strength === "similar" ? t("betaSimilar") : "\u2014";
+        var upLine = "BTC \xD8 " + fmtPct(s302.avgUpBtc) + " \xB7 " + card.id + " \xD8 " + fmtPct(s302.avgUp);
+        var downLine = "BTC \xD8 " + fmtPct(s302.avgDownBtc) + " \xB7 " + card.id + " \xD8 " + fmtPct(s302.avgDown);
+        html += '<article class="ccard" data-corr="' + card.id + '"><h3>' + card.id + '/USDT</h3><div class="row"><span>' + t("corr30") + "</span><span>" + corrWordLabel(s302.corrWord) + " (" + fmtCorr(s302.corr) + ')</span></div><div class="row"><span>' + t("corr90") + "</span><span>" + corrWordLabel(s902.corrWord) + " (" + fmtCorr(s902.corr) + ')</span></div><div class="row"><span>' + t("beta30") + "</span><span>" + (s302.beta == null ? "\u2014" : fmtBeta(s302.beta)) + '</span></div><p class="muted" style="margin:4px 0 8px;font-size:13px">' + betaCopy + '</p><div class="row"><span>' + t("onBtcUp") + '</span><span class="num">' + upLine + '</span></div><div class="row"><span>' + t("onBtcDown") + '</span><span class="num">' + downLine + '</span></div><div class="corr-charts"><canvas class="sc" aria-label="scatter"></canvas><canvas class="bd" aria-label="up down bars"></canvas></div><p class="muted" style="margin:6px 0 0;font-size:12px">' + t("scatterCaption") + " \xB7 " + t("barsCaption") + "</p></article>";
       });
       html += "</div>";
       box.innerHTML = html;
@@ -498,13 +502,22 @@
   function renderHeadlines(mkt, items, newsApi) {
     var el = document.querySelector('[data-market="' + mkt.id + '"] .m-body');
     if (!el || !newsApi) return;
-    var list = newsApi.headlinesForMarket(items, mkt.id, 3);
-    if (!list.length) return;
-    var html = '<div class="m-news"><h3>' + t("headlines") + "</h3><ul>";
-    list.forEach(function(it) {
-      html += '<li><a href="' + it.link + '" target="_blank" rel="noopener">' + newsApi.esc(it.title) + '</a><div class="nmeta">' + newsApi.esc(it.source) + " \xB7 " + newsApi.esc(newsApi.relTime(it.publishedAt)) + "</div></li>";
+    var langs = [lang, "en"].filter(function(x, i, a) {
+      return a.indexOf(x) === i;
     });
-    html += '</ul><a class="more" href="' + newsPath() + '">' + t("moreNews") + "</a></div>";
+    var list = newsApi.headlinesForMarket(items, mkt.id, 3, { langs });
+    var emptyMsg = mkt.id === "XAU" || mkt.id === "XAG" ? t("noGoldNews") : t("noCryptoNews");
+    var html = '<div class="m-news"><h3>' + t("headlines") + "</h3>";
+    if (!list.length) {
+      html += '<p class="muted">' + emptyMsg + "</p>";
+    } else {
+      html += "<ul>";
+      list.forEach(function(it) {
+        html += '<li><a href="' + it.link + '" target="_blank" rel="noopener">' + newsApi.esc(it.title) + '</a><div class="nmeta">' + newsApi.esc(it.source) + " \xB7 " + newsApi.esc(newsApi.relTime(it.publishedAt)) + "</div></li>";
+      });
+      html += "</ul>";
+    }
+    html += '<a class="more" href="' + newsPath() + '">' + t("moreNews") + "</a></div>";
     el.insertAdjacentHTML("beforeend", html);
   }
   async function boot() {

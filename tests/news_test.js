@@ -17,7 +17,7 @@ function check(cond, msg) {
 const { parseFeed, normalizeLink } = await import(
   pathToFileURL(path.join(ROOT, "scripts/news/parse-rss.mjs")).href
 );
-const { assignTopics } = await import(
+const { assignTopics, itemMatchesMarket } = await import(
   pathToFileURL(path.join(ROOT, "scripts/news/topics.mjs")).href
 );
 const { mergeItems, buildItem, collectFromSources } = await import(
@@ -75,6 +75,22 @@ check(assignTopics("Gold price after CPI").includes("gold"), "topic gold");
 check(assignTopics("Gold price after CPI").includes("macro"), "topic macro");
 check(assignTopics("SEC sues exchange after hack").includes("regulation"), "topic regulation");
 check(assignTopics("SEC sues exchange after hack").includes("exchanges"), "topic exchanges");
+check(assignTopics("Dollar softens ahead of Fed").includes("macro"), "topic dollar macro");
+
+const btcDump = { title: "Smarter Web sells 805 BTC", topics: assignTopics("Smarter Web sells 805 BTC"), lang: "en" };
+check(btcDump.topics.includes("btc"), "btc dump tagged btc");
+check(!itemMatchesMarket(btcDump, "XAU"), "BTC dump must not appear on gold");
+check(!itemMatchesMarket(btcDump, "XAG"), "BTC dump must not appear on silver");
+check(itemMatchesMarket(btcDump, "BTC"), "BTC dump ok on BTC card");
+
+const goldOnly = { topics: ["gold"], lang: "en" };
+check(itemMatchesMarket(goldOnly, "XAU"), "gold topic on gold card");
+const macroCrypto = { topics: ["macro", "btc"], lang: "en" };
+check(!itemMatchesMarket(macroCrypto, "XAU"), "macro+btc excluded from gold");
+const macroOnly = { topics: ["macro"], lang: "en" };
+check(itemMatchesMarket(macroOnly, "XAU"), "pure macro ok on gold");
+check(itemMatchesMarket({ topics: ["eth"] }, "ETH"), "eth on eth card");
+check(!itemMatchesMarket({ topics: ["btc"] }, "ETH"), "btc not on eth card");
 
 const src = { id: "t", name: "Test", lang: "en", topicsHint: ["btc"] };
 const a = buildItem(parsed[0], src);
@@ -100,7 +116,9 @@ const sourcesFile = path.join(ROOT, "data", "news-sources.json");
 check(fs.existsSync(sourcesFile), "news-sources.json present");
 const cfg = JSON.parse(fs.readFileSync(sourcesFile, "utf8"));
 check(Array.isArray(cfg.sources) && cfg.sources.length >= 8, "enough sources");
-check(cfg.notes.some((n) => /Kitco/i.test(n)), "Kitco omission documented");
+check(cfg.notes.some((n) => /Kitco/i.test(n)), "Kitco status documented");
+check(cfg.sources.some((s) => s.id === "kitco-news"), "Kitco source entry present");
+check(cfg.sources.some((s) => /kitco\.com/i.test(s.url)), "Kitco URL present");
 for (const s of cfg.sources) {
   check(s.id && s.name && s.lang && s.url, `source fields ${s.id}`);
   check(/^https:\/\//.test(s.url), `https url ${s.id}`);

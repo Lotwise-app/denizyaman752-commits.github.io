@@ -136,9 +136,16 @@ is(C.etToUtcIso(2026, 12, 10, 8, 30), "2026-12-10T13:30:00Z", "CPI 08:30 EST→1
   ok(ud.avgDown != null && ud.avgDown < 0, "avg on BTC-down days negative");
   ok(Math.abs(ud.avgUp - 2) < 0.05, "up-day ≈ +2%");
   ok(Math.abs(ud.avgDown + 3) < 0.1, "down-day ≈ −3%");
+  ok(ud.avgUpBtc != null && ud.avgUpBtc > 0, "BTC avg on up days present");
+  ok(ud.avgDownBtc != null && ud.avgDownBtc < 0, "BTC avg on down days present");
+  ok(Math.abs(ud.avgUpBtc - 1) < 0.05, "BTC up-day ≈ +1%");
   is(M.corrWord(0.8), "strong", "corrWord strong");
   is(M.corrWord(0.5), "medium", "corrWord medium");
   is(M.corrWord(0.2), "weak", "corrWord weak");
+  is(M.betaStrength(1.5), "stronger", "beta > 1.1 → stronger");
+  is(M.betaStrength(1.0), "similar", "beta ~1 → similar");
+  is(M.betaStrength(0.5), "weaker", "beta < 0.9 → weaker");
+  is(M.betaStrength(null), "na", "beta null → na");
 }
 
 console.log(passed + " passed, " + failed + " failed");

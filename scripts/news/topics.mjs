@@ -36,7 +36,7 @@ const RULES = [
   },
   {
     id: "macro",
-    re: /\b(fed\b|fomc|federal reserve|interest rate|rate decision|cpi\b|inflation|pce\b|nfp\b|ecb|powell|treasury|yield|макро|фаед|faiz|enflasyon|inflaci[oó]n|tipos de inter[eé]s)\b/i,
+    re: /\b(fed\b|fomc|federal reserve|interest rate|rate decision|cpi\b|inflation|pce\b|nfp\b|ecb|powell|treasury|yield|us\s*dollar|\bdxy\b|\bdollar\b|макро|фаед|faiz|enflasyon|inflaci[oó]n|tipos de inter[eé]s|dólar|доллар)\b/i,
   },
   {
     id: "regulation",
@@ -68,6 +68,8 @@ export function assignTopics(title, hints = []) {
   return out;
 }
 
+const CRYPTO_TOPICS = ["btc", "eth", "altcoins", "memecoins"];
+
 /** Map market card id → preferred topic filters */
 export function topicsForMarket(marketId) {
   const id = String(marketId || "").toUpperCase();
@@ -76,4 +78,29 @@ export function topicsForMarket(marketId) {
   if (id === "XAU") return ["gold", "macro"];
   if (id === "XAG") return ["gold", "macro"];
   return [];
+}
+
+/**
+ * Whether a headline belongs on a markets card.
+ * Gold/silver: gold topic, or macro without crypto topics (no BTC dump headlines).
+ * BTC/ETH: matching crypto topic only.
+ */
+export function itemMatchesMarket(item, marketId) {
+  const topics = (item && item.topics) || [];
+  const id = String(marketId || "").toUpperCase();
+  if (id === "XAU" || id === "XAG") {
+    if (topics.indexOf("gold") >= 0) return true;
+    if (topics.indexOf("macro") >= 0) {
+      for (let i = 0; i < CRYPTO_TOPICS.length; i++) {
+        if (topics.indexOf(CRYPTO_TOPICS[i]) >= 0) return false;
+      }
+      return true;
+    }
+    return false;
+  }
+  const want = topicsForMarket(id);
+  for (let i = 0; i < want.length; i++) {
+    if (topics.indexOf(want[i]) >= 0) return true;
+  }
+  return false;
 }
