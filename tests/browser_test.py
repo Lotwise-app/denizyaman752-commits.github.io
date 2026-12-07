@@ -1083,7 +1083,7 @@ print("=== v1.4 C chat"); run_v14_c_chat()
 def run_v14_d_pwa():
     """Manifest, SW registration, install UI, market hosts never cached."""
     sw = (ROOT / "sw.js").read_text()
-    check("lotwise-v1.4" in sw, "SW cache name v1.4")
+    check("lotwise-v1.4.1" in sw, "SW cache name v1.4.1")
     check("fapi.binance.com" in sw and "api.bybit.com" in sw, "SW lists market hosts")
     check("MARKET_HOSTS" in sw and "isMarket" in sw, "SW market bypass present")
     check("if (isMarket(req.url)) return" in sw or "if(isMarket(req.url))return" in sw.replace(" ", ""),
@@ -1221,15 +1221,18 @@ def run_v14_0_live_fixes():
           const banner = document.getElementById('lwInstallBanner');
           const foot = document.getElementById('lwFooterInstall');
           const hs = help ? getComputedStyle(help) : null;
-          const inputs = [...document.querySelectorAll('#fields input')].map(el => {
+          function box(el) {
             const r = el.getBoundingClientRect();
-            return { id: el.id, top: r.top, bottom: r.bottom, left: r.left, right: r.right, y: r.y };
-          });
-          const hr = help ? help.getBoundingClientRect() : null;
+            return { id: el.id || el.getAttribute('data-key') || el.tagName, top: r.top, bottom: r.bottom, left: r.left, right: r.right };
+          }
           function overlaps(a, b) {
             return a && b && !(a.right <= b.left || a.left >= b.right || a.bottom <= b.top || a.top >= b.bottom);
           }
-          const covered = inputs.filter(inp => overlaps(inp, hr)).map(i => i.id);
+          const targets = [
+            ...document.querySelectorAll('#fields input, #fields select, #fields button, #livePriceBtn, .tabs button, #sideLong, #sideShort')
+          ].map(box);
+          const hr = help ? help.getBoundingClientRect() : null;
+          const covered = targets.filter(t => overlaps(t, hr)).map(i => i.id);
           return {
             helpText: help && help.textContent.trim(),
             helpFixed: hs && hs.position === 'fixed',
@@ -1247,24 +1250,41 @@ def run_v14_0_live_fixes():
         check(layout.get("bannerPos") in ("relative", "static"), "install banner not floating fixed")
         check(layout.get("footInFooter") is True, "footer install in footer")
         check(layout.get("bodyPad") >= 56, "body padding-bottom for floating ?")
-        check(layout.get("covered") == [], "no input covered by ? at 390px (%r)" % layout.get("covered"))
+        check(layout.get("covered") == [], "no input/button covered by ? at 390px (%r)" % layout.get("covered"))
 
-        # Force-show install banner and ensure it does not cover inputs (top, not bottom float)
+        # Scroll form into the FAB zone (entry / live price near bottom) – still no overlap
+        pg.evaluate("document.getElementById('i_entry').scrollIntoView({block:'end'})")
+        pg.wait_for_timeout(150)
+        covered_scroll = pg.evaluate("""() => {
+          const help = document.getElementById('lwHelpBtn').getBoundingClientRect();
+          function hit(el) {
+            const r = el.getBoundingClientRect();
+            if (r.width < 2 || r.height < 2) return false;
+            if (r.bottom < 0 || r.top > innerHeight) return false;
+            return !(r.right <= help.left || r.left >= help.right || r.bottom <= help.top || r.top >= help.bottom);
+          }
+          return [...document.querySelectorAll('#fields input, #fields select, #fields button, #livePriceBtn, .tabs button, .side button')]
+            .filter(hit).map(el => el.id || el.textContent.trim().slice(0, 20));
+        }""")
+        check(covered_scroll == [], "scrolled form not covered by ? (%r)" % covered_scroll)
+
+        # Force-show install banner and ensure it does not cover inputs/buttons (top, not bottom float)
         pg.evaluate("""() => {
           const b = document.getElementById('lwInstallBanner');
           if (b) b.hidden = false;
           const f = document.getElementById('lwFooterInstall');
           if (f) f.hidden = false;
+          window.scrollTo(0, 0);
         }""")
         covered2 = pg.evaluate("""() => {
           const banner = document.getElementById('lwInstallBanner');
           const br = banner.getBoundingClientRect();
-          return [...document.querySelectorAll('#fields input')].filter(el => {
+          return [...document.querySelectorAll('#fields input, #fields select, #fields button, #livePriceBtn')].filter(el => {
             const r = el.getBoundingClientRect();
             return !(r.right <= br.left || r.left >= br.right || r.bottom <= br.top || r.top >= br.bottom);
-          }).map(el => el.id);
+          }).map(el => el.id || el.tagName);
         }""")
-        check(covered2 == [], "visible install banner does not cover inputs (%r)" % covered2)
+        check(covered2 == [], "visible install banner does not cover inputs/buttons (%r)" % covered2)
 
         # Later dismiss writes 30-day key
         pg.evaluate("localStorage.removeItem('lw_install_dismiss_until')")
@@ -1324,7 +1344,7 @@ def run_v14_0_live_fixes():
         check(dot_ok, "dot entry accepted")
         ctx.close(); b.close()
 
-print("=== v1.4.0 live-test fixes"); run_v14_0_live_fixes()
+print("=== v1.4.1 live-test fixes"); run_v14_0_live_fixes()
 
 def run_v14_e_store():
     """Store prep artifacts present; assetlinks placeholder; .nojekyll."""
@@ -1334,10 +1354,17 @@ def run_v14_e_store():
     check(asset.is_file(), "assetlinks.json present")
     data = json.loads(asset.read_text())
     check(isinstance(data, list) and data and "target" in data[0], "assetlinks shape")
+    check(data[0]["target"].get("package_name") == "io.github.denizyaman752.lotwise",
+          "assetlinks package id")
     fps = data[0]["target"].get("sha256_cert_fingerprints") or []
     check(any("BITTE_SHA256" in str(x) for x in fps), "assetlinks SHA placeholder")
     shots = list((ROOT / "store" / "screenshots").glob("*.png"))
     check(len(shots) >= 5, "store screenshots (>=5) got %s" % len(shots))
+    check((ROOT / "store" / "icon-1024.png").is_file(), "Apple 1024 icon")
+    check((ROOT / "apps" / "android" / "app-release-bundle.aab").is_file(), "Android test AAB present")
+    check((ROOT / "apps" / "ios" / "capacitor.config.json").is_file(), "Capacitor iOS config present")
+    check((ROOT / "STORE.md").is_file() and "Bubblewrap" in (ROOT / "STORE.md").read_text(),
+          "STORE.md covers Bubblewrap")
 
 print("=== v1.4 E store"); run_v14_e_store()
 print("=== 375px screenshots + tabs"); run_tab_shots_375()

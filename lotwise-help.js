@@ -259,6 +259,14 @@
     "border-radius:999px;border:1px solid #24314F;background:#16213A;color:#E6ECF7;font:700 20px/1 Inter,system-ui,sans-serif;",
     "cursor:pointer;box-shadow:0 8px 24px rgba(0,0,0,.35);display:grid;place-items:center}",
     "#lwHelpBtn:hover{background:#1A2744}",
+    /* Keep form controls clear of the floating ? on narrow screens (Börse/Paar/entry/tabs). */
+    "@media(max-width:760px){",
+    "body{padding-bottom:96px !important}",
+    "main.wrap{padding-right:64px !important}",
+    /* Wrap tab row so the last tab is not trapped under the floating ? */
+    ".tabs{flex-wrap:wrap;overflow-x:visible;gap:4px 6px;padding-right:0}",
+    ".tabs button{padding:10px 10px;font-size:13px}",
+    "}",
     "#lwHelpPanel{position:fixed;right:14px;bottom:66px;z-index:9999;width:min(360px,calc(100vw - 28px));height:min(480px,calc(100vh - 100px));",
     "display:flex;flex-direction:column;background:#111A2E;color:#E6ECF7;border:1px solid #24314F;border-radius:14px;",
     "box-shadow:0 12px 32px rgba(0,0,0,.45);font:14px/1.45 Inter,system-ui,sans-serif;overflow:hidden}",
