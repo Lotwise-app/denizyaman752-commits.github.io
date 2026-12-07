@@ -1,7 +1,52 @@
 {
-  "fetchedAt": "2026-12-07T22:54:22.132Z",
+  "fetchedAt": "2026-12-07T23:50:07.113Z",
   "count": 100,
   "items": [
+    {
+      "title": "ABD’de Kripto Kurallarını Yazan İki Kuruma Dört Yeni Üye: CFTC’de Tek Üyeli Dönem Bitiyor",
+      "source": "Koin Bülteni",
+      "sourceId": "koinbulteni",
+      "link": "https://koinbulteni.com/abdde-kripto-kurallarini-yazan-iki-kuruma-dort-yeni-uye-cftcde-tek-uyeli-donem-bitiyor-294326.html",
+      "publishedAt": "2026-12-07T23:49:42.000Z",
+      "lang": "tr",
+      "topics": [
+        "regulation"
+      ]
+    },
+    {
+      "title": "La decisión de la Fed podría cambiar el rumbo de bitcoin: esto espera el mercado",
+      "source": "CriptoNoticias",
+      "sourceId": "criptonoticias",
+      "link": "https://www.criptonoticias.com/mercados/decision-fed-podria-cambiar-rumbo-bitcoin-mercado",
+      "publishedAt": "2026-12-07T23:38:49.000Z",
+      "lang": "es",
+      "topics": [
+        "btc",
+        "macro"
+      ]
+    },
+    {
+      "title": "U.S. Senate confirms new SEC, CFTC commissioners, including one Democrat each",
+      "source": "CoinDesk",
+      "sourceId": "coindesk",
+      "link": "https://www.coindesk.com/policy/2026/12/07/u-s-senate-confirms-new-sec-cftc-commissioners-including-one-democrat-each",
+      "publishedAt": "2026-12-07T23:21:40.000Z",
+      "lang": "en",
+      "topics": [
+        "regulation"
+      ]
+    },
+    {
+      "title": "Strive supera a Twenty One y se convierte en la segunda mayor tesorería de bitcoin",
+      "source": "CriptoNoticias",
+      "sourceId": "criptonoticias",
+      "link": "https://www.criptonoticias.com/mercados/strive-supera-twenty-one-convierte-segunda-tesoreria-bitcoin",
+      "publishedAt": "2026-12-07T23:06:23.000Z",
+      "lang": "es",
+      "topics": [
+        "btc"
+      ]
+    },
     {
       "title": "Centerra Gold: 3 Key Takeaways for Long-Term Investors",
       "source": "Yahoo Finance GC=F",
@@ -1077,51 +1122,6 @@
       "topics": [
         "btc",
         "macro"
-      ]
-    },
-    {
-      "title": "В Ethereum Foundation назвали небезопасной криптографию Tornado Cash",
-      "source": "ForkLog",
-      "sourceId": "forklog",
-      "link": "https://forklog.com/news/v-ethereum-foundation-nazvali-nebezopasnoj-kriptografiyu-tornado-cash",
-      "publishedAt": "2026-12-07T07:40:40.000Z",
-      "lang": "ru",
-      "topics": [
-        "eth"
-      ]
-    },
-    {
-      "title": "Goldpreis bei 3.766 USD: Jetzt richtet sich der Blick auf die Fed",
-      "source": "Goldreporter",
-      "sourceId": "goldreporter",
-      "link": "https://www.goldreporter.de/goldpreis-aktuell-fed-zinsentscheidung-dezember-2026/marktbericht-gold/263595",
-      "publishedAt": "2026-12-07T07:33:22.000Z",
-      "lang": "de",
-      "topics": [
-        "gold",
-        "macro"
-      ]
-    },
-    {
-      "title": "Ethereum ETF’lerindeki Fon Çıkışı 10 Haftaya Ulaşarak Rekor Kırdı",
-      "source": "BTC Haber",
-      "sourceId": "btchaber",
-      "link": "https://www.btchaber.com/ethereum-etflerindeki-fon-cikisi-10-haftaya-ulasarak-rekor-kirdi",
-      "publishedAt": "2026-12-07T07:10:01.000Z",
-      "lang": "tr",
-      "topics": [
-        "eth"
-      ]
-    },
-    {
-      "title": "Spot bitcoin ETFs shed $1.8 billion in second-largest weekly outflow on record",
-      "source": "The Block",
-      "sourceId": "theblock",
-      "link": "https://www.theblock.co/news/markets/2026-12-07-spot-bitcoin-etfs-second-largest-weekly-outflow-450864",
-      "publishedAt": "2026-12-07T06:11:51.000Z",
-      "lang": "en",
-      "topics": [
-        "btc"
       ]
     }
   ]
