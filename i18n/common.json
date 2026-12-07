@@ -80,7 +80,20 @@
     "justNow": "الآن",
     "minsAgo": "منذ %s د",
     "hoursAgo": "منذ %s س",
-    "daysAgo": "منذ %s ي"
+    "daysAgo": "منذ %s ي",
+    "corrTitle": "كيف تتبع العملات BTC؟",
+    "corrExplain": "قيم سابقة وليست تنبؤًا. غالبًا تتحرك الميمكوين أكثر من BTC — صعودًا وهبوطًا. قد تتغيّر الارتباطات في أي وقت.",
+    "corr30": "الارتباط مع BTC (30 يومًا)",
+    "corr90": "الارتباط مع BTC (90 يومًا)",
+    "corrStrong": "قوي",
+    "corrMedium": "متوسط",
+    "corrWeak": "ضعيف",
+    "beta30": "بيتا مقابل BTC (30 يومًا)",
+    "betaMoved": "تحرّك في المتوسط %s× بقدر BTC",
+    "onBtcUp": "في أيام صعود BTC: متوسط العملة",
+    "onBtcDown": "في أيام هبوط BTC: متوسط العملة",
+    "scatterCaption": "تغيّر BTC اليومي (x) مقابل العملة (y)",
+    "barsCaption": "المتوسط في أيام صعود/هبوط BTC"
   },
   "es": {
     "navCalc": "Calculadora",
@@ -163,7 +176,20 @@
     "justNow": "ahora mismo",
     "minsAgo": "hace %s min",
     "hoursAgo": "hace %s h",
-    "daysAgo": "hace %s d"
+    "daysAgo": "hace %s d",
+    "corrTitle": "¿Cómo siguen las monedas a BTC?",
+    "corrExplain": "Valores pasados, no un pronóstico. Los memecoins suelen moverse más que BTC – al alza Y a la baja. Las correlaciones pueden cambiar en cualquier momento.",
+    "corr30": "Correlación vs BTC (30 d)",
+    "corr90": "Correlación vs BTC (90 d)",
+    "corrStrong": "fuerte",
+    "corrMedium": "media",
+    "corrWeak": "débil",
+    "beta30": "Beta vs BTC (30 d)",
+    "betaMoved": "se movió de media %s× tanto como BTC",
+    "onBtcUp": "En días con BTC al alza: media del coin",
+    "onBtcDown": "En días con BTC a la baja: media del coin",
+    "scatterCaption": "Cambio diario BTC (x) vs coin (y)",
+    "barsCaption": "Media en días BTC+ vs BTC−"
   },
   "ru": {
     "navCalc": "Калькулятор",
@@ -246,7 +272,20 @@
     "justNow": "только что",
     "minsAgo": "%s мин назад",
     "hoursAgo": "%s ч назад",
-    "daysAgo": "%s д назад"
+    "daysAgo": "%s д назад",
+    "corrTitle": "Как монеты следуют за BTC?",
+    "corrExplain": "Прошлые значения, не прогноз. Мемкоины часто двигаются сильнее BTC — вверх И вниз. Корреляции могут меняться в любой момент.",
+    "corr30": "Корреляция с BTC (30 д)",
+    "corr90": "Корреляция с BTC (90 д)",
+    "corrStrong": "сильная",
+    "corrMedium": "средняя",
+    "corrWeak": "слабая",
+    "beta30": "Бета к BTC (30 д)",
+    "betaMoved": "в среднем двигалась в %s× сильнее BTC",
+    "onBtcUp": "В дни роста BTC: среднее по монете",
+    "onBtcDown": "В дни падения BTC: среднее по монете",
+    "scatterCaption": "Дневное изменение BTC (x) против монеты (y)",
+    "barsCaption": "Среднее в дни BTC+ vs BTC−"
   },
   "pt": {
     "navCalc": "Calculadora",
@@ -329,6 +368,19 @@
     "justNow": "agora mesmo",
     "minsAgo": "há %s min",
     "hoursAgo": "há %s h",
-    "daysAgo": "há %s d"
+    "daysAgo": "há %s d",
+    "corrTitle": "Como as moedas seguem o BTC?",
+    "corrExplain": "Valores passados, não previsão. Memecoins costumam se mover mais que o BTC – para cima E para baixo. Correlações podem mudar a qualquer momento.",
+    "corr30": "Correlação vs BTC (30 d)",
+    "corr90": "Correlação vs BTC (90 d)",
+    "corrStrong": "forte",
+    "corrMedium": "média",
+    "corrWeak": "fraca",
+    "beta30": "Beta vs BTC (30 d)",
+    "betaMoved": "moveu-se em média %s× tanto quanto o BTC",
+    "onBtcUp": "Em dias de alta do BTC: média da moeda",
+    "onBtcDown": "Em dias de queda do BTC: média da moeda",
+    "scatterCaption": "Variação diária BTC (x) vs moeda (y)",
+    "barsCaption": "Média em dias BTC+ vs BTC−"
   }
 }

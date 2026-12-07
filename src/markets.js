@@ -387,8 +387,167 @@
     }).join("") + "</ul>";
   }
 
+  var FOLLOW_COINS = [
+    { id: "ETH", okx: "ETH" },
+    { id: "SOL", okx: "SOL" },
+    { id: "XRP", okx: "XRP" },
+    { id: "BNB", okx: "BNB" },
+    { id: "DOGE", okx: "DOGE" },
+    { id: "ADA", okx: "ADA" },
+    { id: "LINK", okx: "LINK" },
+    { id: "PEPE", okx: "PEPE" },
+    { id: "SHIB", okx: "SHIB" },
+    { id: "WIF", okx: "WIF" },
+    { id: "BONK", okx: "BONK" }
+  ];
+
   function newsPath() {
     return lang === "en" ? "/news/" : "/" + lang + "/news/";
+  }
+
+  function corrWordLabel(word) {
+    if (word === "strong") return t("corrStrong");
+    if (word === "medium") return t("corrMedium");
+    if (word === "weak") return t("corrWeak");
+    return "—";
+  }
+
+  function fmtCorr(r) {
+    if (r == null || !isFinite(r)) return "—";
+    return fmtNumber(r, 2);
+  }
+
+  function fmtBeta(b) {
+    if (b == null || !isFinite(b)) return "—";
+    return fmtNumber(b, 2);
+  }
+
+  function drawScatter(canvas, points, betaVal) {
+    if (!canvas || !points || !points.length) return;
+    var ctx = canvas.getContext("2d");
+    var w = canvas.width = canvas.clientWidth || 280;
+    var h = canvas.height = 160;
+    ctx.clearRect(0, 0, w, h);
+    var pad = 18;
+    var xs = points.map(function (p) { return p.x; });
+    var ys = points.map(function (p) { return p.y; });
+    var minX = Math.min.apply(null, xs.concat([0]));
+    var maxX = Math.max.apply(null, xs.concat([0]));
+    var minY = Math.min.apply(null, ys.concat([0]));
+    var maxY = Math.max.apply(null, ys.concat([0]));
+    if (minX === maxX) { minX -= 1; maxX += 1; }
+    if (minY === maxY) { minY -= 1; maxY += 1; }
+    function X(v) { return pad + ((v - minX) / (maxX - minX)) * (w - pad * 2); }
+    function Y(v) { return h - pad - ((v - minY) / (maxY - minY)) * (h - pad * 2); }
+    ctx.strokeStyle = "#24314F";
+    ctx.beginPath();
+    ctx.moveTo(pad, Y(0)); ctx.lineTo(w - pad, Y(0));
+    ctx.moveTo(X(0), pad); ctx.lineTo(X(0), h - pad);
+    ctx.stroke();
+    ctx.fillStyle = "#93C5FD";
+    points.forEach(function (p) {
+      ctx.beginPath();
+      ctx.arc(X(p.x), Y(p.y), 2.5, 0, Math.PI * 2);
+      ctx.fill();
+    });
+    if (betaVal != null && isFinite(betaVal)) {
+      ctx.strokeStyle = "#F59E0B";
+      ctx.beginPath();
+      ctx.moveTo(X(minX), Y(betaVal * minX));
+      ctx.lineTo(X(maxX), Y(betaVal * maxX));
+      ctx.stroke();
+    }
+  }
+
+  function drawUpDownBars(canvas, avgUp, avgDown) {
+    if (!canvas) return;
+    var ctx = canvas.getContext("2d");
+    var w = canvas.width = canvas.clientWidth || 280;
+    var h = canvas.height = 160;
+    ctx.clearRect(0, 0, w, h);
+    var vals = [avgUp == null ? 0 : avgUp, avgDown == null ? 0 : avgDown];
+    var maxAbs = Math.max(1, Math.abs(vals[0]), Math.abs(vals[1]));
+    var mid = h / 2;
+    var bw = Math.min(64, w * 0.28);
+    var gap = bw * 1.4;
+    var cx = w / 2 - gap / 2;
+    [[vals[0], "#22C55E"], [vals[1], "#EF4444"]].forEach(function (pair, i) {
+      var v = pair[0];
+      var color = pair[1];
+      var barH = (Math.abs(v) / maxAbs) * (h * 0.38);
+      var x = cx + i * gap - bw / 2;
+      ctx.fillStyle = color;
+      if (v >= 0) ctx.fillRect(x, mid - barH, bw, Math.max(2, barH));
+      else ctx.fillRect(x, mid, bw, Math.max(2, barH));
+      ctx.fillStyle = "#E6ECF7";
+      ctx.font = "11px Inter,system-ui,sans-serif";
+      ctx.textAlign = "center";
+      ctx.fillText(fmtPct(v), x + bw / 2, v >= 0 ? mid - barH - 6 : mid + barH + 14);
+    });
+    ctx.strokeStyle = "#24314F";
+    ctx.beginPath();
+    ctx.moveTo(16, mid); ctx.lineTo(w - 16, mid); ctx.stroke();
+  }
+
+  async function loadDailySeries(okxId) {
+    var mkt = { id: okxId, okx: okxId, binance: null, kind: "crypto" };
+    var daily = await fetchCandles(mkt, "1D", 100);
+    var candles = daily.candles || [];
+    if (candles.length && candles[0].t > Date.now() - 100 * 86400000) {
+      candles = await fetchMoreHistory(mkt, "1D", candles[0].t, candles);
+    }
+    return candles;
+  }
+
+  async function renderCorrelation() {
+    var box = document.getElementById("corrBox");
+    if (!box || !MathH || !MathH.btcFollowStats) return;
+    try {
+      var btc = await loadDailySeries("BTC");
+      var html = "<div class=\"corr-grid\">";
+      var cards = [];
+      for (var i = 0; i < FOLLOW_COINS.length; i++) {
+        var c = FOLLOW_COINS[i];
+        try {
+          var series = await loadDailySeries(c.okx);
+          var s30 = MathH.btcFollowStats(btc, series, 30);
+          var s90 = MathH.btcFollowStats(btc, series, 90);
+          cards.push({ id: c.id, s30: s30, s90: s90 });
+        } catch (e) {
+          /* skip unavailable */
+        }
+      }
+      if (!cards.length) {
+        box.innerHTML = "<p class=\"err\">" + t("loadFail") + "</p>";
+        return;
+      }
+      cards.forEach(function (card, idx) {
+        var s30 = card.s30;
+        var s90 = card.s90;
+        html += "<article class=\"ccard\" data-corr=\"" + card.id + "\"><h3>" + card.id + "/USDT</h3>" +
+          "<div class=\"row\"><span>" + t("corr30") + "</span><span>" + corrWordLabel(s30.corrWord) + " (" + fmtCorr(s30.corr) + ")</span></div>" +
+          "<div class=\"row\"><span>" + t("corr90") + "</span><span>" + corrWordLabel(s90.corrWord) + " (" + fmtCorr(s90.corr) + ")</span></div>" +
+          "<div class=\"row\"><span>" + t("beta30") + "</span><span>" + t("betaMoved").replace("%s", fmtBeta(s30.beta)) + "</span></div>" +
+          "<div class=\"row\"><span>" + t("onBtcUp") + "</span><span class=\"num\">" + fmtPct(s30.avgUp) + "</span></div>" +
+          "<div class=\"row\"><span>" + t("onBtcDown") + "</span><span class=\"num\">" + fmtPct(s30.avgDown) + "</span></div>" +
+          "<div class=\"corr-charts\">" +
+          "<canvas class=\"sc\" aria-label=\"scatter\"></canvas>" +
+          "<canvas class=\"bd\" aria-label=\"up down bars\"></canvas>" +
+          "</div>" +
+          "<p class=\"muted\" style=\"margin:6px 0 0;font-size:12px\">" + t("scatterCaption") + " · " + t("barsCaption") + "</p>" +
+          "</article>";
+      });
+      html += "</div>";
+      box.innerHTML = html;
+      cards.forEach(function (card) {
+        var el = box.querySelector('[data-corr="' + card.id + '"]');
+        if (!el) return;
+        drawScatter(el.querySelector("canvas.sc"), card.s30.points, card.s30.beta);
+        drawUpDownBars(el.querySelector("canvas.bd"), card.s30.avgUp, card.s30.avgDown);
+      });
+    } catch (e) {
+      box.innerHTML = "<p class=\"err\">" + t("loadFail") + "</p>";
+    }
   }
 
   function renderHeadlines(mkt, items, newsApi) {
@@ -415,6 +574,7 @@
       if (card) card.textContent = marketTitle(MARKETS[j]);
     }
     renderCalendar();
+    renderCorrelation();
     var newsApi = typeof LotwiseNews !== "undefined" ? LotwiseNews : null;
     var newsItems = [];
     if (newsApi) {

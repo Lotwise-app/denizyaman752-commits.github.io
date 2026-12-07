@@ -2,6 +2,12 @@
 
 ## v1.6
 
+### Correlation & Beta
+- Markets today: “How do coins follow BTC?” for ETH, SOL, XRP, BNB, DOGE, ADA, LINK, PEPE, SHIB, WIF, BONK (OKX daily candles, 30/90d). Correlation (word + number), beta (30d), separate averages on BTC-up vs BTC-down days, scatter + up/down bar charts. Fixed past-values disclaimer.
+- Lesson 11 “Correlation and Beta” (all 7 languages) with a simple scatter sketch and calculator link.
+- Help assistant: four new Q&As (correlation, beta, memecoins vs BTC, why alts fall harder) — both sides, no recommendations.
+- Unit tests for correlation/beta on fixed series (identical → corr 1 / beta 1; doubled → beta 2; up/down days split).
+
 ### Crypto & gold news
 - GitHub Action (every 30 min) pulls public RSS feeds into `data/news.json` (title, source, link, time, language, topics only — no article text/images). Sources documented in `data/news-sources.json` (Kitco RSS unavailable → omitted; Fed monetary RSS for EN macro).
 - New `/news/` page in all 7 languages with topic + source-language filters (default: page language + English), relative times, and external links (`rel="noopener"`).

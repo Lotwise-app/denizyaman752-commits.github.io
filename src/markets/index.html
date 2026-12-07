@@ -64,6 +64,14 @@ h1{font-size:clamp(28px,4vw,40px);margin:0 0 10px;letter-spacing:-.01em}
 .m-news .more{font-size:13px;font-weight:600;color:var(--accent);text-decoration:none}
 .news-note{background:rgba(59,130,246,.1);border:1px solid var(--accent);color:#BFDBFE;border-radius:12px;padding:12px 14px;margin:0 0 12px;font-size:14px}
 .news-stale{background:rgba(239,68,68,.12);border:1px solid #EF4444;color:#FCA5A5;border-radius:12px;padding:10px 14px;margin:0 0 16px;font-size:14px}
+.corr-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:14px}
+@media(max-width:860px){.corr-grid{grid-template-columns:1fr}}
+.ccard{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.ccard h3{margin:0 0 8px;font-size:16px}
+.ccard .row{border-bottom:0;padding:4px 0}
+.corr-charts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+@media(max-width:520px){.corr-charts{grid-template-columns:1fr}}
+.corr-charts canvas{width:100%;height:160px;border:1px solid var(--line);border-radius:8px;background:#0B1220;display:block}
 .err{color:#FCA5A5}
 .cal{margin-top:28px;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px}
 .cal h2{margin:0 0 8px;font-size:20px}
@@ -125,6 +133,12 @@ footer a{color:var(--ink)}
     <article class="mcard" data-market="XAG"><h2>XAG/USDT</h2><div class="m-body"><p class="muted" data-i18n="loading">Loading…</p></div></article>
   </div>
 
+  <section class="cal" aria-labelledby="corrHeading">
+    <h2 id="corrHeading" data-i18n="corrTitle">How do coins follow BTC?</h2>
+    <p class="cal-note" data-i18n="corrExplain">Past values, not a forecast. Memecoins often move more than BTC – up AND down. Correlations can change at any time.</p>
+    <div id="corrBox"><p class="muted" data-i18n="loading">Loading…</p></div>
+  </section>
+
   <section class="cal" aria-labelledby="calHeading">
     <h2 id="calHeading" data-i18n="calTitle">Important US dates</h2>
     <div id="calBox"><p class="muted" data-i18n="loading">Loading…</p></div>
@@ -138,6 +152,19 @@ footer a{color:var(--ink)}
 <script>
 const T = {
   en: {
+    barsCaption: "Avg on BTC-up vs BTC-down days",
+    scatterCaption: "BTC daily change (x) vs coin (y)",
+    onBtcDown: "On days BTC fell: coin avg",
+    onBtcUp: "On days BTC rose: coin avg",
+    betaMoved: "moved on average %s× as much as BTC",
+    beta30: "Beta vs BTC (30d)",
+    corrWeak: "weak",
+    corrMedium: "medium",
+    corrStrong: "strong",
+    corr90: "Correlation vs BTC (90d)",
+    corr30: "Correlation vs BTC (30d)",
+    corrExplain: "Past values, not a forecast. Memecoins often move more than BTC – up AND down. Correlations can change at any time.",
+    corrTitle: "How do coins follow BTC?",
     navNews: "News",
     daysAgo: "%s d ago",
     hoursAgo: "%s h ago",
@@ -198,6 +225,19 @@ const T = {
     langAria: "Language"
   },
   de: {
+    barsCaption: "Ø an BTC-Plus- vs. BTC-Minus-Tagen",
+    scatterCaption: "BTC-Tagesänderung (x) gegen Coin (y)",
+    onBtcDown: "An Tagen mit BTC-Minus: Coin Ø",
+    onBtcUp: "An Tagen mit BTC-Plus: Coin Ø",
+    betaMoved: "bewegte sich im Schnitt %s-mal so stark wie BTC",
+    beta30: "Beta zu BTC (30 T)",
+    corrWeak: "schwach",
+    corrMedium: "mittel",
+    corrStrong: "stark",
+    corr90: "Korrelation zu BTC (90 T)",
+    corr30: "Korrelation zu BTC (30 T)",
+    corrExplain: "Vergangene Werte, keine Vorhersage. Memecoins bewegen sich oft stärker als BTC – nach oben UND nach unten. Korrelationen können sich jederzeit ändern.",
+    corrTitle: "Wie folgen Coins BTC?",
     navNews: "News",
     daysAgo: "vor %s T.",
     hoursAgo: "vor %s Std.",
@@ -258,6 +298,19 @@ const T = {
     langAria: "Sprache"
   },
   tr: {
+    barsCaption: "BTC+ günleri vs BTC− günleri ort.",
+    scatterCaption: "BTC günlük değişim (x) / coin (y)",
+    onBtcDown: "BTC düştüğü günlerde: coin ort.",
+    onBtcUp: "BTC yükseldiği günlerde: coin ort.",
+    betaMoved: "ortalama BTC’nin %s katı kadar hareket etti",
+    beta30: "BTC’ye beta (30g)",
+    corrWeak: "zayıf",
+    corrMedium: "orta",
+    corrStrong: "güçlü",
+    corr90: "BTC ile korelasyon (90g)",
+    corr30: "BTC ile korelasyon (30g)",
+    corrExplain: "Geçmiş değerler, tahmin değil. Memecoinler BTC’den sıkça daha çok hareket eder – yukarı VE aşağı. Korelasyonlar her an değişebilir.",
+    corrTitle: "Coinler BTC’yi nasıl takip eder?",
     navNews: "Haberler",
     daysAgo: "%s g önce",
     hoursAgo: "%s sa önce",
@@ -318,6 +371,19 @@ const T = {
     langAria: "Dil"
   },
   ar: {
+    barsCaption: "المتوسط في أيام صعود/هبوط BTC",
+    scatterCaption: "تغيّر BTC اليومي (x) مقابل العملة (y)",
+    onBtcDown: "في أيام هبوط BTC: متوسط العملة",
+    onBtcUp: "في أيام صعود BTC: متوسط العملة",
+    betaMoved: "تحرّك في المتوسط %s× بقدر BTC",
+    beta30: "بيتا مقابل BTC (30 يومًا)",
+    corrWeak: "ضعيف",
+    corrMedium: "متوسط",
+    corrStrong: "قوي",
+    corr90: "الارتباط مع BTC (90 يومًا)",
+    corr30: "الارتباط مع BTC (30 يومًا)",
+    corrExplain: "قيم سابقة وليست تنبؤًا. غالبًا تتحرك الميمكوين أكثر من BTC — صعودًا وهبوطًا. قد تتغيّر الارتباطات في أي وقت.",
+    corrTitle: "كيف تتبع العملات BTC؟",
     navNews: "الأخبار",
     daysAgo: "منذ %s ي",
     hoursAgo: "منذ %s س",
@@ -401,6 +467,19 @@ const T = {
     refuse: "لا يقدّم Lotwise توصيات تداول أو إشارات. يمكنني أن أشرح كيف تحسب مخاطرتك بدلًا من ذلك."
   },
   es: {
+    barsCaption: "Media en días BTC+ vs BTC−",
+    scatterCaption: "Cambio diario BTC (x) vs coin (y)",
+    onBtcDown: "En días con BTC a la baja: media del coin",
+    onBtcUp: "En días con BTC al alza: media del coin",
+    betaMoved: "se movió de media %s× tanto como BTC",
+    beta30: "Beta vs BTC (30 d)",
+    corrWeak: "débil",
+    corrMedium: "media",
+    corrStrong: "fuerte",
+    corr90: "Correlación vs BTC (90 d)",
+    corr30: "Correlación vs BTC (30 d)",
+    corrExplain: "Valores pasados, no un pronóstico. Los memecoins suelen moverse más que BTC – al alza Y a la baja. Las correlaciones pueden cambiar en cualquier momento.",
+    corrTitle: "¿Cómo siguen las monedas a BTC?",
     navNews: "Noticias",
     daysAgo: "hace %s d",
     hoursAgo: "hace %s h",
@@ -484,6 +563,19 @@ const T = {
     refuse: "Lotwise no da recomendaciones ni señales de trading. Puedo explicarte cómo calcular tu riesgo."
   },
   ru: {
+    barsCaption: "Среднее в дни BTC+ vs BTC−",
+    scatterCaption: "Дневное изменение BTC (x) против монеты (y)",
+    onBtcDown: "В дни падения BTC: среднее по монете",
+    onBtcUp: "В дни роста BTC: среднее по монете",
+    betaMoved: "в среднем двигалась в %s× сильнее BTC",
+    beta30: "Бета к BTC (30 д)",
+    corrWeak: "слабая",
+    corrMedium: "средняя",
+    corrStrong: "сильная",
+    corr90: "Корреляция с BTC (90 д)",
+    corr30: "Корреляция с BTC (30 д)",
+    corrExplain: "Прошлые значения, не прогноз. Мемкоины часто двигаются сильнее BTC — вверх И вниз. Корреляции могут меняться в любой момент.",
+    corrTitle: "Как монеты следуют за BTC?",
     navNews: "Новости",
     daysAgo: "%s д назад",
     hoursAgo: "%s ч назад",
@@ -567,6 +659,19 @@ const T = {
     refuse: "Lotwise не даёт торговых рекомендаций и сигналов. Могу объяснить, как рассчитать риск."
   },
   pt: {
+    barsCaption: "Média em dias BTC+ vs BTC−",
+    scatterCaption: "Variação diária BTC (x) vs moeda (y)",
+    onBtcDown: "Em dias de queda do BTC: média da moeda",
+    onBtcUp: "Em dias de alta do BTC: média da moeda",
+    betaMoved: "moveu-se em média %s× tanto quanto o BTC",
+    beta30: "Beta vs BTC (30 d)",
+    corrWeak: "fraca",
+    corrMedium: "média",
+    corrStrong: "forte",
+    corr90: "Correlação vs BTC (90 d)",
+    corr30: "Correlação vs BTC (30 d)",
+    corrExplain: "Valores passados, não previsão. Memecoins costumam se mover mais que o BTC – para cima E para baixo. Correlações podem mudar a qualquer momento.",
+    corrTitle: "Como as moedas seguem o BTC?",
     navNews: "Notícias",
     daysAgo: "há %s d",
     hoursAgo: "há %s h",

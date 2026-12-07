@@ -700,5 +700,77 @@
       "q": "O que é Mercados hoje?",
       "a": "Mostra fatos de máx./mín., faixas de sessão e calendário fixo dos EUA para BTC, ETH, ouro e prata. Sem sinais nem recomendações. Preços precisam de rede; o calendário funciona offline."
     }
+  },
+  "what-is-correlation": {
+    "ar": {
+      "q": "ما هو الارتباط؟",
+      "a": "الارتباط (حوالي −1 إلى +1) يصف مدى تشابه حركتين تاريخيًا. قرب +1: غالبًا صعدتا وهبطتا في نفس الأيام. قرب 0: نمط مشترك ضعيف. قرب −1: غالبًا متعاكستان. علاقة سابقة وليست تنبؤًا وقد تتغيّر. Lotwise لا يعطي توصيات شراء/بيع."
+    },
+    "es": {
+      "q": "¿Qué es la correlación?",
+      "a": "La correlación (aprox. −1 a +1) describe cuán parecido se movieron dos series en el pasado. Cerca de +1: suelen subir/bajar los mismos días. Cerca de 0: poco patrón común. Cerca de −1: a menudo opuestas. Es una relación pasada, no un pronóstico, y puede cambiar. Lotwise no da consejos de compra/venta."
+    },
+    "ru": {
+      "q": "Что такое корреляция?",
+      "a": "Корреляция (примерно −1…+1) описывает, насколько похоже две серии двигались в прошлом. Около +1: часто росли и падали в одни дни. Около 0: мало общего. Около −1: часто наоборот. Это прошлое соотношение, не прогноз; оно может меняться. Lotwise не даёт советов купить/продать."
+    },
+    "pt": {
+      "q": "O que é correlação?",
+      "a": "Correlação (cerca de −1 a +1) descreve o quão parecido duas séries se moveram no passado. Perto de +1: costumam subir/descer nos mesmos dias. Perto de 0: pouco padrão comum. Perto de −1: muitas vezes opostas. É relação passada, não previsão, e pode mudar. A Lotwise não dá dica de compra/venda."
+    }
+  },
+  "what-is-beta": {
+    "ar": {
+      "q": "ما هي البيتا؟",
+      "a": "بيتا مقابل BTC تقدّر مدى تضخّم تحركات العملة اليومية مع تحركات Bitcoin في العينة. بيتا ≈ 2 تعني في المتوسط ضعف حركة BTC بالنسبة المئوية (في الاتجاهين). بيتا أعلى قد تعني تقلبات أكبر — ومع مخاطرة USDT ثابتة مركزًا أصغر. البيتا السابقة ليست وعدًا للمستقبل. بلا توصية."
+    },
+    "es": {
+      "q": "¿Qué es la beta?",
+      "a": "La beta vs BTC estima cuánto se escalaron los movimientos diarios del coin con los de Bitcoin en la muestra. Beta ≈ 2 ≈ el doble del movimiento % de BTC de media (en ambos sentidos). Mayor beta puede implicar más vaivenes; con riesgo fijo en USDT, una posición más pequeña. La beta pasada no promete el futuro. Sin recomendación."
+    },
+    "ru": {
+      "q": "Что такое бета?",
+      "a": "Бета к BTC оценивает, насколько дневные движения монеты в выборке масштабировались с Bitcoin. Бета ≈ 2 ≈ в среднем вдвое больший % ход BTC (в обе стороны). Более высокая бета может означать большие качели; при фиксированном риске в USDT — меньшую позицию. Прошлая бета не обещание будущего. Без рекомендаций."
+    },
+    "pt": {
+      "q": "O que é beta?",
+      "a": "Beta vs BTC estima o quanto os movimentos diários do coin escalaram com o Bitcoin na amostra. Beta ≈ 2 ≈ em média o dobro do movimento % do BTC (nos dois sentidos). Beta maior pode significar mais oscilação; com risco fixo em USDT, posição menor. Beta passada não promete o futuro. Sem recomendação."
+    }
+  },
+  "memecoins-follow-btc": {
+    "ar": {
+      "q": "هل ترتفع الميمكوين عندما يرتفع BTC؟",
+      "a": "أحيانًا كان متوسط حركتها في أيام صعود BTC موجبًا في نافذة سابقة — وفي أيام هبوط BTC غالبًا أكثر سلبية. هذا لا يعني أنها سترتفع في المرة القادمة. قد تنفصل الميمكوين أو تفتح فجوات أو تسير عكسًا. Lotwise يعرض الجانبين من التاريخ فقط. بلا إشارة."
+    },
+    "es": {
+      "q": "¿Suben los memecoins cuando sube BTC?",
+      "a": "A veces su media en días BTC+ fue positiva en una ventana pasada — y en días BTC− a menudo más negativa. Eso no significa “subirán la próxima vez”. Pueden desacoplarse, hacer gaps o ir al revés. Lotwise solo muestra ambos lados del historial. Sin señal."
+    },
+    "ru": {
+      "q": "Растут ли мемкоины, когда растёт BTC?",
+      "a": "Иногда среднее в дни роста BTC в прошлом окне было плюсом — а в дни падения BTC чаще сильнее минус. Это не значит «в следующий раз вырастут». Мемкоины могут отвязаться, дать гэп или идти против. Lotwise показывает только обе стороны истории. Без сигнала."
+    },
+    "pt": {
+      "q": "Memecoins sobem quando o BTC sobe?",
+      "a": "Às vezes a média em dias BTC+ foi positiva numa janela passada — e em dias BTC− muitas vezes mais negativa. Isso não quer dizer “vão subir na próxima”. Podem desacoplar, abrir gap ou ir ao contrário. A Lotwise só mostra os dois lados do histórico. Sem sinal."
+    }
+  },
+  "why-alts-fall-harder": {
+    "ar": {
+      "q": "لماذا تهبط العملات البديلة بقوة أكبر؟",
+      "a": "كثير من العملات البديلة أظهرت بيتا أعلى مقابل BTC في عينات سابقة: عندما هبط BTC كان متوسط هبوطها اليومي أكبر — وفي أيام صعود BTC غالبًا متوسط صعودها أكبر أيضًا. السيولة والسرد والرافعة قد تضخّم الاتجاهين. التاريخ ليس قدرًا؛ مخاطرة USDT لكل صفقة تحدّد الحجم. بلا نصيحة عن أي عملة تتداول."
+    },
+    "es": {
+      "q": "¿Por qué caen más fuerte los altcoins?",
+      "a": "Muchos alts han mostrado beta más alta vs BTC en muestras pasadas: cuando BTC caía, su media diaria bajaba más — y en días BTC+ a menudo subían más. Liquidez, narrativa y apalancamiento pueden amplificar ambos lados. La historia no es destino; el riesgo en USDT por trade sigue fijando el tamaño. Sin consejo sobre qué coin operar."
+    },
+    "ru": {
+      "q": "Почему альткоины падают сильнее?",
+      "a": "У многих альтов в прошлых выборках бета к BTC выше: когда BTC падал, средний дневной минус был больше — и в дни роста BTC средний плюс тоже часто больше. Ликвидность, нарратив и плечо усиливают обе стороны. История не судьба; риск в USDT на сделку по-прежнему задаёт размер. Без совета, какой монетой торговать."
+    },
+    "pt": {
+      "q": "Por que altcoins caem mais forte?",
+      "a": "Muitos alts tiveram beta maior vs BTC em amostras passadas: quando o BTC caía, a média diária caía mais — e em dias BTC+ a alta média também costumava ser maior. Liquidez, narrativa e alavancagem amplificam os dois lados. História não é destino; o risco em USDT por trade ainda define o tamanho. Sem conselho sobre qual coin operar."
+    }
   }
 }

@@ -93,5 +93,53 @@ is(C.etToUtcIso(2026, 12, 9, 14, 0), "2026-12-09T19:00:00Z", "Dec FOMC 14:00 EST
 is(C.etToUtcIso(2026, 6, 17, 14, 0), "2026-06-17T18:00:00Z", "Jun FOMC 14:00 EDT→18Z");
 is(C.etToUtcIso(2026, 12, 10, 8, 30), "2026-12-10T13:30:00Z", "CPI 08:30 EST→13:30Z");
 
+// Correlation / beta with fixed return series
+{
+  const btc = [];
+  const twin = [];
+  const double = [];
+  let px = 100;
+  let py = 100;
+  let pz = 100;
+  // 10 synthetic daily candles with known moves
+  const moves = [1, -2, 3, -1, 2, 0.5, -0.5, 1.5, -3, 2];
+  for (let i = 0; i < moves.length; i++) {
+    const t = Date.UTC(2026, 0, i + 1);
+    const m = moves[i];
+    px = px * (1 + m / 100);
+    py = py * (1 + m / 100); // identical → corr 1, beta 1
+    pz = pz * (1 + (2 * m) / 100); // double → beta 2
+    btc.push({ t: t, o: px, h: px, l: px, c: px });
+    twin.push({ t: t, o: py, h: py, l: py, c: py });
+    double.push({ t: t, o: pz, h: pz, l: pz, c: pz });
+  }
+  const same = M.btcFollowStats(btc, twin, 30);
+  close(same.corr, 1, "identical series corr≈1");
+  close(same.beta, 1, "identical series beta≈1");
+  is(same.corrWord, "strong", "identical → strong");
+  const dbl = M.btcFollowStats(btc, double, 30);
+  close(dbl.beta, 2, "double series beta≈2");
+  close(dbl.corr, 1, "double series still corr≈1");
+  // Upside / downside separation: BTC +1 then coin +2; BTC −1 then coin −3
+  const b2 = [
+    { t: 1, o: 100, h: 100, l: 100, c: 100 },
+    { t: 2, o: 101, h: 101, l: 101, c: 101 },
+    { t: 3, o: 99.99, h: 99.99, l: 99.99, c: 99.99 }
+  ];
+  const c2 = [
+    { t: 1, o: 50, h: 50, l: 50, c: 50 },
+    { t: 2, o: 51, h: 51, l: 51, c: 51 }, // +2%
+    { t: 3, o: 49.47, h: 49.47, l: 49.47, c: 49.47 } // ≈ -3% from 51
+  ];
+  const ud = M.btcFollowStats(b2, c2, 30);
+  ok(ud.avgUp != null && ud.avgUp > 0, "avg on BTC-up days positive");
+  ok(ud.avgDown != null && ud.avgDown < 0, "avg on BTC-down days negative");
+  ok(Math.abs(ud.avgUp - 2) < 0.05, "up-day ≈ +2%");
+  ok(Math.abs(ud.avgDown + 3) < 0.1, "down-day ≈ −3%");
+  is(M.corrWord(0.8), "strong", "corrWord strong");
+  is(M.corrWord(0.5), "medium", "corrWord medium");
+  is(M.corrWord(0.2), "weak", "corrWord weak");
+}
+
 console.log(passed + " passed, " + failed + " failed");
 if (failed) process.exit(1);

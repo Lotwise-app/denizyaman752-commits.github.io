@@ -146,6 +146,114 @@
     return candles.filter(function (c) { return Number(c.t) >= from && Number(c.t) <= nowMs; });
   }
 
+  /** Daily close-to-close returns (%) aligned by candle open time. */
+  function dailyReturns(candles) {
+    var out = [];
+    if (!candles || candles.length < 2) return out;
+    var sorted = candles.slice().sort(function (a, b) { return a.t - b.t; });
+    for (var i = 1; i < sorted.length; i++) {
+      var prev = sorted[i - 1].c;
+      var cur = sorted[i].c;
+      if (!(prev > 0) || !(cur > 0)) continue;
+      out.push({ t: sorted[i].t, r: ((cur - prev) / prev) * 100 });
+    }
+    return out;
+  }
+
+  function alignReturns(a, b) {
+    var mapB = {};
+    for (var i = 0; i < b.length; i++) mapB[b[i].t] = b[i].r;
+    var xs = [];
+    var ys = [];
+    for (var j = 0; j < a.length; j++) {
+      if (mapB[a[j].t] == null) continue;
+      xs.push(a[j].r);
+      ys.push(mapB[a[j].t]);
+    }
+    return { x: xs, y: ys };
+  }
+
+  function mean(arr) {
+    if (!arr.length) return null;
+    var s = 0;
+    for (var i = 0; i < arr.length; i++) s += arr[i];
+    return s / arr.length;
+  }
+
+  function pearson(xs, ys) {
+    var n = Math.min(xs.length, ys.length);
+    if (n < 2) return null;
+    var mx = mean(xs.slice(0, n));
+    var my = mean(ys.slice(0, n));
+    var num = 0, dx = 0, dy = 0;
+    for (var i = 0; i < n; i++) {
+      var a = xs[i] - mx;
+      var b = ys[i] - my;
+      num += a * b;
+      dx += a * a;
+      dy += b * b;
+    }
+    if (dx <= 0 || dy <= 0) return null;
+    return num / Math.sqrt(dx * dy);
+  }
+
+  /** OLS beta of y on x (no intercept constraint beyond standard β = cov/varx). */
+  function beta(xs, ys) {
+    var n = Math.min(xs.length, ys.length);
+    if (n < 2) return null;
+    var mx = mean(xs.slice(0, n));
+    var my = mean(ys.slice(0, n));
+    var cov = 0, vx = 0;
+    for (var i = 0; i < n; i++) {
+      var a = xs[i] - mx;
+      cov += a * (ys[i] - my);
+      vx += a * a;
+    }
+    if (vx <= 0) return null;
+    return cov / vx;
+  }
+
+  function corrWord(r) {
+    if (r == null || !isFinite(r)) return "na";
+    var a = Math.abs(r);
+    if (a >= 0.7) return "strong";
+    if (a >= 0.4) return "medium";
+    return "weak";
+  }
+
+  /**
+   * BTC vs coin daily return stats for last `days` returns (approx days+1 candles).
+   * Returns correlation, beta, up/down day averages, and scatter points.
+   */
+  function btcFollowStats(btcCandles, coinCandles, days) {
+    var btcR = dailyReturns(btcCandles);
+    var coinR = dailyReturns(coinCandles);
+    var aligned = alignReturns(btcR, coinR);
+    var nWant = days || 30;
+    var xs = aligned.x;
+    var ys = aligned.y;
+    if (xs.length > nWant) {
+      xs = xs.slice(xs.length - nWant);
+      ys = ys.slice(ys.length - nWant);
+    }
+    var upY = [];
+    var downY = [];
+    for (var i = 0; i < xs.length; i++) {
+      if (xs[i] > 0) upY.push(ys[i]);
+      else if (xs[i] < 0) downY.push(ys[i]);
+    }
+    var r = pearson(xs, ys);
+    return {
+      n: xs.length,
+      corr: r,
+      corrWord: corrWord(r),
+      beta: beta(xs, ys),
+      avgUp: mean(upY),
+      avgDown: mean(downY),
+      points: xs.map(function (x, idx) { return { x: x, y: ys[idx] }; })
+    };
+  }
+
   var api = {
     SESSIONS: SESSIONS,
     utcParts: utcParts,
@@ -161,7 +269,14 @@
     sessionBounds: sessionBounds,
     activeSessionIds: activeSessionIds,
     sessionStats: sessionStats,
-    chartWindow: chartWindow
+    chartWindow: chartWindow,
+    dailyReturns: dailyReturns,
+    alignReturns: alignReturns,
+    pearson: pearson,
+    beta: beta,
+    corrWord: corrWord,
+    btcFollowStats: btcFollowStats,
+    mean: mean
   };
 
   if (typeof module !== "undefined" && module.exports) module.exports = api;
