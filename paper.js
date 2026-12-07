@@ -1,3 +1,4 @@
+/* Generated from src/ – do not edit, run npm run build */
 var Paper = (function() {
   "use strict";
   var ENG = typeof module !== "undefined" && typeof require === "function" ? require("./engine.js") : { D, CalcError, positionSize, tradePnl };

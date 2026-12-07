@@ -1,3 +1,4 @@
+/* Generated from src/ – do not edit, run npm run build */
 const BIG = typeof BigInt === "function";
 const I = BIG ? (function() {
   const Z = BigInt(0);
