@@ -3399,5 +3399,337 @@ var LOTWISE_HELP_DATA = [
       "prior-day-high",
       "which-session"
     ]
+  },
+  {
+    "id": "what-is-correlation",
+    "q": {
+      "en": "What is correlation?",
+      "de": "Was ist Korrelation?",
+      "tr": "Korelasyon nedir?",
+      "ar": "ما هو الارتباط؟",
+      "es": "¿Qué es la correlación?",
+      "ru": "Что такое корреляция?",
+      "pt": "O que é correlação?"
+    },
+    "a": {
+      "en": "Correlation (about −1 to +1) describes how similarly two series move together historically. Near +1: they often rose and fell on the same days. Near 0: little shared pattern. Near −1: they often moved opposite. It is a past relationship, not a forecast, and it can change. Lotwise shows no buy/sell advice.",
+      "de": "Korrelation (etwa −1 bis +1) beschreibt, wie ähnlich sich zwei Reihen historisch gemeinsam bewegt haben. Nahe +1: oft an denselben Tagen rauf/runter. Nahe 0: wenig gemeinsames Muster. Nahe −1: oft gegenläufig. Das ist eine vergangene Beziehung, keine Vorhersage, und sie kann sich ändern. Lotwise gibt keine Kauf-/Verkaufstipps.",
+      "tr": "Korelasyon (yaklaşık −1 ile +1) iki serinin geçmişte ne kadar benzer hareket ettiğini anlatır. +1’e yakın: çoğu aynı gün yükselip düşmüş. 0’a yakın: ortak desen zayıf. −1’e yakın: sıkça ters. Bu geçmiş bir ilişki, tahmin değil; değişebilir. Lotwise alım-satım önerisi vermez.",
+      "ar": "الارتباط (حوالي −1 إلى +1) يصف مدى تشابه حركتين تاريخيًا. قرب +1: غالبًا صعدتا وهبطتا في نفس الأيام. قرب 0: نمط مشترك ضعيف. قرب −1: غالبًا متعاكستان. علاقة سابقة وليست تنبؤًا وقد تتغيّر. Lotwise لا يعطي توصيات شراء/بيع.",
+      "es": "La correlación (aprox. −1 a +1) describe cuán parecido se movieron dos series en el pasado. Cerca de +1: suelen subir/bajar los mismos días. Cerca de 0: poco patrón común. Cerca de −1: a menudo opuestas. Es una relación pasada, no un pronóstico, y puede cambiar. Lotwise no da consejos de compra/venta.",
+      "ru": "Корреляция (примерно −1…+1) описывает, насколько похоже две серии двигались в прошлом. Около +1: часто росли и падали в одни дни. Около 0: мало общего. Около −1: часто наоборот. Это прошлое соотношение, не прогноз; оно может меняться. Lotwise не даёт советов купить/продать.",
+      "pt": "Correlação (cerca de −1 a +1) descreve o quão parecido duas séries se moveram no passado. Perto de +1: costumam subir/descer nos mesmos dias. Perto de 0: pouco padrão comum. Perto de −1: muitas vezes opostas. É relação passada, não previsão, e pode mudar. A Lotwise não dá dica de compra/venda."
+    },
+    "keywords": {
+      "en": [
+        "what",
+        "is",
+        "correlation"
+      ],
+      "de": [
+        "was",
+        "ist",
+        "korrelation"
+      ],
+      "tr": [
+        "korelasyon",
+        "nedir"
+      ],
+      "ar": [
+        "ما",
+        "هو",
+        "الارتباط"
+      ],
+      "es": [
+        "qué",
+        "es",
+        "la",
+        "correlación"
+      ],
+      "ru": [
+        "что",
+        "такое",
+        "корреляция"
+      ],
+      "pt": [
+        "que",
+        "correlação"
+      ]
+    },
+    "link": {
+      "href": "markets/",
+      "label": {
+        "en": "Markets today",
+        "de": "Markt heute",
+        "tr": "Piyasa bugün",
+        "ar": "الأسواق اليوم",
+        "es": "Mercados hoy",
+        "ru": "Рынки сегодня",
+        "pt": "Mercados hoje"
+      }
+    },
+    "related": [
+      "what-is-beta",
+      "memecoins-follow-btc",
+      "why-alts-fall-harder"
+    ]
+  },
+  {
+    "id": "what-is-beta",
+    "q": {
+      "en": "What is Beta?",
+      "de": "Was ist Beta?",
+      "tr": "Beta nedir?",
+      "ar": "ما هي البيتا؟",
+      "es": "¿Qué es la beta?",
+      "ru": "Что такое бета?",
+      "pt": "O que é beta?"
+    },
+    "a": {
+      "en": "Beta vs BTC estimates how strongly a coin’s daily moves scaled with Bitcoin’s moves in the sample. Beta ≈ 2 means on average about twice the percentage move of BTC (both ways). Higher beta can mean larger swings for the same idea — and with a fixed USDT risk, a smaller position. Past beta is not a promise for the future. No recommendation.",
+      "de": "Beta zu BTC schätzt, wie stark sich die Tagesbewegungen eines Coins im Sample mit Bitcoin skaliert haben. Beta ≈ 2 heißt im Schnitt etwa doppelt so große %-Bewegung wie BTC (in beide Richtungen). Höheres Beta kann größere Schwankungen bedeuten – bei festem USDT-Risiko eine kleinere Position. Vergangenes Beta ist keine Zusage für die Zukunft. Keine Empfehlung.",
+      "tr": "BTC’ye beta, örneklemde coinin günlük hareketlerinin Bitcoin ile ne kadar ölçeklendiğini tahmin eder. Beta ≈ 2 ≈ ortalama BTC’nin yüzde hareketinin iki katı (her iki yönde). Yüksek beta aynı fikirde daha büyük salınım demek olabilir — sabit USDT riskinde daha küçük pozisyon. Geçmiş beta gelecek garantisi değildir. Tavsiye yok.",
+      "ar": "بيتا مقابل BTC تقدّر مدى تضخّم تحركات العملة اليومية مع تحركات Bitcoin في العينة. بيتا ≈ 2 تعني في المتوسط ضعف حركة BTC بالنسبة المئوية (في الاتجاهين). بيتا أعلى قد تعني تقلبات أكبر — ومع مخاطرة USDT ثابتة مركزًا أصغر. البيتا السابقة ليست وعدًا للمستقبل. بلا توصية.",
+      "es": "La beta vs BTC estima cuánto se escalaron los movimientos diarios del coin con los de Bitcoin en la muestra. Beta ≈ 2 ≈ el doble del movimiento % de BTC de media (en ambos sentidos). Mayor beta puede implicar más vaivenes; con riesgo fijo en USDT, una posición más pequeña. La beta pasada no promete el futuro. Sin recomendación.",
+      "ru": "Бета к BTC оценивает, насколько дневные движения монеты в выборке масштабировались с Bitcoin. Бета ≈ 2 ≈ в среднем вдвое больший % ход BTC (в обе стороны). Более высокая бета может означать большие качели; при фиксированном риске в USDT — меньшую позицию. Прошлая бета не обещание будущего. Без рекомендаций.",
+      "pt": "Beta vs BTC estima o quanto os movimentos diários do coin escalaram com o Bitcoin na amostra. Beta ≈ 2 ≈ em média o dobro do movimento % do BTC (nos dois sentidos). Beta maior pode significar mais oscilação; com risco fixo em USDT, posição menor. Beta passada não promete o futuro. Sem recomendação."
+    },
+    "keywords": {
+      "en": [
+        "what",
+        "is",
+        "beta"
+      ],
+      "de": [
+        "was",
+        "ist",
+        "beta"
+      ],
+      "tr": [
+        "beta",
+        "nedir"
+      ],
+      "ar": [
+        "ما",
+        "هي",
+        "البيتا"
+      ],
+      "es": [
+        "qué",
+        "es",
+        "la",
+        "beta"
+      ],
+      "ru": [
+        "что",
+        "такое",
+        "бета"
+      ],
+      "pt": [
+        "que",
+        "beta"
+      ]
+    },
+    "link": {
+      "href": "#lesson11",
+      "label": {
+        "en": "Lesson 11",
+        "de": "Lektion 11",
+        "tr": "Ders 11",
+        "ar": "الدرس 11",
+        "es": "Lección 11",
+        "ru": "Урок 11",
+        "pt": "Lição 11"
+      }
+    },
+    "related": [
+      "what-is-correlation",
+      "memecoins-follow-btc",
+      "why-alts-fall-harder"
+    ]
+  },
+  {
+    "id": "memecoins-follow-btc",
+    "q": {
+      "en": "Do memecoins rise when BTC rises?",
+      "de": "Steigen Memecoins, wenn BTC steigt?",
+      "tr": "BTC yükselince memecoinler yükselir mi?",
+      "ar": "هل ترتفع الميمكوين عندما يرتفع BTC؟",
+      "es": "¿Suben los memecoins cuando sube BTC?",
+      "ru": "Растут ли мемкоины, когда растёт BTC?",
+      "pt": "Memecoins sobem quando o BTC sobe?"
+    },
+    "a": {
+      "en": "Sometimes their average move on BTC-up days was positive in a past window — and on BTC-down days it was often more negative. That is not “they will rise next time.” Memecoins can decouple, gap, or trend opposite. Lotwise shows both sides from history only. No signal.",
+      "de": "Manchmal war ihre Ø-Bewegung an BTC-Plus-Tagen in einem vergangenen Fenster positiv – und an BTC-Minus-Tagen oft stärker negativ. Das heißt nicht „nächstes Mal steigen sie“. Memecoins können entkoppeln, gappen oder gegenläufig laufen. Lotwise zeigt nur beide Seiten aus der Historie. Kein Signal.",
+      "tr": "Bazen geçmiş bir pencerede BTC+ günlerinde ortalama hareket pozitif, BTC− günlerinde daha negatif olmuştur. Bu “bir dahaki sefere yükselir” demek değildir. Memecoinler kopabilir, boşluk açabilir veya ters gidebilir. Lotwise yalnızca tarihten iki tarafı gösterir. Sinyal yok.",
+      "ar": "أحيانًا كان متوسط حركتها في أيام صعود BTC موجبًا في نافذة سابقة — وفي أيام هبوط BTC غالبًا أكثر سلبية. هذا لا يعني أنها سترتفع في المرة القادمة. قد تنفصل الميمكوين أو تفتح فجوات أو تسير عكسًا. Lotwise يعرض الجانبين من التاريخ فقط. بلا إشارة.",
+      "es": "A veces su media en días BTC+ fue positiva en una ventana pasada — y en días BTC− a menudo más negativa. Eso no significa “subirán la próxima vez”. Pueden desacoplarse, hacer gaps o ir al revés. Lotwise solo muestra ambos lados del historial. Sin señal.",
+      "ru": "Иногда среднее в дни роста BTC в прошлом окне было плюсом — а в дни падения BTC чаще сильнее минус. Это не значит «в следующий раз вырастут». Мемкоины могут отвязаться, дать гэп или идти против. Lotwise показывает только обе стороны истории. Без сигнала.",
+      "pt": "Às vezes a média em dias BTC+ foi positiva numa janela passada — e em dias BTC− muitas vezes mais negativa. Isso não quer dizer “vão subir na próxima”. Podem desacoplar, abrir gap ou ir ao contrário. A Lotwise só mostra os dois lados do histórico. Sem sinal."
+    },
+    "keywords": {
+      "en": [
+        "do",
+        "memecoins",
+        "rise",
+        "when",
+        "btc",
+        "rises"
+      ],
+      "de": [
+        "steigen",
+        "memecoins",
+        "wenn",
+        "btc",
+        "steigt"
+      ],
+      "tr": [
+        "btc",
+        "yükselince",
+        "memecoinler",
+        "yükselir",
+        "mi"
+      ],
+      "ar": [
+        "هل",
+        "ترتفع",
+        "الميمكوين",
+        "عندما",
+        "يرتفع",
+        "btc"
+      ],
+      "es": [
+        "suben",
+        "los",
+        "memecoins",
+        "cuando",
+        "sube",
+        "btc"
+      ],
+      "ru": [
+        "растут",
+        "ли",
+        "мемкоины",
+        "когда",
+        "растёт",
+        "btc"
+      ],
+      "pt": [
+        "memecoins",
+        "sobem",
+        "quando",
+        "btc",
+        "sobe"
+      ]
+    },
+    "link": {
+      "href": "markets/",
+      "label": {
+        "en": "Markets today",
+        "de": "Markt heute",
+        "tr": "Piyasa bugün",
+        "ar": "الأسواق اليوم",
+        "es": "Mercados hoy",
+        "ru": "Рынки сегодня",
+        "pt": "Mercados hoje"
+      }
+    },
+    "related": [
+      "what-is-correlation",
+      "what-is-beta",
+      "why-alts-fall-harder"
+    ]
+  },
+  {
+    "id": "why-alts-fall-harder",
+    "q": {
+      "en": "Why do altcoins fall harder?",
+      "de": "Warum fallen Altcoins stärker?",
+      "tr": "Altcoinler neden daha sert düşer?",
+      "ar": "لماذا تهبط العملات البديلة بقوة أكبر؟",
+      "es": "¿Por qué caen más fuerte los altcoins?",
+      "ru": "Почему альткоины падают сильнее?",
+      "pt": "Por que altcoins caem mais forte?"
+    },
+    "a": {
+      "en": "Many alts have shown higher beta vs BTC in past samples: when BTC fell, their average daily drop was larger — and on BTC-up days their average rise was often larger too. Liquidity, narrative and leverage can amplify both directions. History is not destiny; risk per trade in USDT still sets size. No advice on which coin to trade.",
+      "de": "Viele Alts hatten in vergangenen Samples höheres Beta zu BTC: Fiel BTC, war ihr Ø-Tagesverlust größer – an BTC-Plus-Tagen oft auch der Ø-Anstieg. Liquidität, Narrative und Hebel können beide Richtungen verstärken. Historie ist keine Garantie; das USDT-Risiko pro Trade setzt weiter die Größe. Kein Rat, welchen Coin man handeln soll.",
+      "tr": "Birçok alt, geçmiş örneklemlerde BTC’ye daha yüksek beta göstermiştir: BTC düşünce ortalama günlük düşüşleri daha büyük — BTC+ günlerinde yükselişleri de sıkça daha büyük. Likidite, narratif ve kaldıraç iki yönü de büyütebilir. Tarih kader değildir; işlem başına USDT riski boyutu belirler. Hangi coinin işlemeyeceği konusunda tavsiye yok.",
+      "ar": "كثير من العملات البديلة أظهرت بيتا أعلى مقابل BTC في عينات سابقة: عندما هبط BTC كان متوسط هبوطها اليومي أكبر — وفي أيام صعود BTC غالبًا متوسط صعودها أكبر أيضًا. السيولة والسرد والرافعة قد تضخّم الاتجاهين. التاريخ ليس قدرًا؛ مخاطرة USDT لكل صفقة تحدّد الحجم. بلا نصيحة عن أي عملة تتداول.",
+      "es": "Muchos alts han mostrado beta más alta vs BTC en muestras pasadas: cuando BTC caía, su media diaria bajaba más — y en días BTC+ a menudo subían más. Liquidez, narrativa y apalancamiento pueden amplificar ambos lados. La historia no es destino; el riesgo en USDT por trade sigue fijando el tamaño. Sin consejo sobre qué coin operar.",
+      "ru": "У многих альтов в прошлых выборках бета к BTC выше: когда BTC падал, средний дневной минус был больше — и в дни роста BTC средний плюс тоже часто больше. Ликвидность, нарратив и плечо усиливают обе стороны. История не судьба; риск в USDT на сделку по-прежнему задаёт размер. Без совета, какой монетой торговать.",
+      "pt": "Muitos alts tiveram beta maior vs BTC em amostras passadas: quando o BTC caía, a média diária caía mais — e em dias BTC+ a alta média também costumava ser maior. Liquidez, narrativa e alavancagem amplificam os dois lados. História não é destino; o risco em USDT por trade ainda define o tamanho. Sem conselho sobre qual coin operar."
+    },
+    "keywords": {
+      "en": [
+        "why",
+        "do",
+        "altcoins",
+        "fall",
+        "harder"
+      ],
+      "de": [
+        "warum",
+        "fallen",
+        "altcoins",
+        "stärker"
+      ],
+      "tr": [
+        "altcoinler",
+        "neden",
+        "daha",
+        "sert",
+        "düşer"
+      ],
+      "ar": [
+        "لماذا",
+        "تهبط",
+        "العملات",
+        "البديلة",
+        "بقوة",
+        "أكبر"
+      ],
+      "es": [
+        "por",
+        "qué",
+        "caen",
+        "más",
+        "fuerte",
+        "los",
+        "altcoins"
+      ],
+      "ru": [
+        "почему",
+        "альткоины",
+        "падают",
+        "сильнее"
+      ],
+      "pt": [
+        "por",
+        "que",
+        "altcoins",
+        "caem",
+        "mais",
+        "forte"
+      ]
+    },
+    "link": {
+      "href": "#lesson11",
+      "label": {
+        "en": "Lesson 11",
+        "de": "Lektion 11",
+        "tr": "Ders 11",
+        "ar": "الدرس 11",
+        "es": "Lección 11",
+        "ru": "Урок 11",
+        "pt": "Lição 11"
+      }
+    },
+    "related": [
+      "what-is-beta",
+      "what-is-correlation",
+      "memecoins-follow-btc"
+    ]
   }
 ];

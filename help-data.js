@@ -3396,5 +3396,337 @@ var LOTWISE_HELP_DATA = [
       "prior-day-high",
       "which-session"
     ]
+  },
+  {
+    "id": "what-is-correlation",
+    "q": {
+      "en": "What is correlation?",
+      "de": "Was ist Korrelation?",
+      "tr": "Korelasyon nedir?",
+      "ar": "\u0645\u0627 \u0647\u0648 \u0627\u0644\u0627\u0631\u062A\u0628\u0627\u0637\u061F",
+      "es": "\xBFQu\xE9 es la correlaci\xF3n?",
+      "ru": "\u0427\u0442\u043E \u0442\u0430\u043A\u043E\u0435 \u043A\u043E\u0440\u0440\u0435\u043B\u044F\u0446\u0438\u044F?",
+      "pt": "O que \xE9 correla\xE7\xE3o?"
+    },
+    "a": {
+      "en": "Correlation (about \u22121 to +1) describes how similarly two series move together historically. Near +1: they often rose and fell on the same days. Near 0: little shared pattern. Near \u22121: they often moved opposite. It is a past relationship, not a forecast, and it can change. Lotwise shows no buy/sell advice.",
+      "de": "Korrelation (etwa \u22121 bis +1) beschreibt, wie \xE4hnlich sich zwei Reihen historisch gemeinsam bewegt haben. Nahe +1: oft an denselben Tagen rauf/runter. Nahe 0: wenig gemeinsames Muster. Nahe \u22121: oft gegenl\xE4ufig. Das ist eine vergangene Beziehung, keine Vorhersage, und sie kann sich \xE4ndern. Lotwise gibt keine Kauf-/Verkaufstipps.",
+      "tr": "Korelasyon (yakla\u015F\u0131k \u22121 ile +1) iki serinin ge\xE7mi\u015Fte ne kadar benzer hareket etti\u011Fini anlat\u0131r. +1\u2019e yak\u0131n: \xE7o\u011Fu ayn\u0131 g\xFCn y\xFCkselip d\xFC\u015Fm\xFC\u015F. 0\u2019a yak\u0131n: ortak desen zay\u0131f. \u22121\u2019e yak\u0131n: s\u0131k\xE7a ters. Bu ge\xE7mi\u015F bir ili\u015Fki, tahmin de\u011Fil; de\u011Fi\u015Febilir. Lotwise al\u0131m-sat\u0131m \xF6nerisi vermez.",
+      "ar": "\u0627\u0644\u0627\u0631\u062A\u0628\u0627\u0637 (\u062D\u0648\u0627\u0644\u064A \u22121 \u0625\u0644\u0649 +1) \u064A\u0635\u0641 \u0645\u062F\u0649 \u062A\u0634\u0627\u0628\u0647 \u062D\u0631\u0643\u062A\u064A\u0646 \u062A\u0627\u0631\u064A\u062E\u064A\u064B\u0627. \u0642\u0631\u0628 +1: \u063A\u0627\u0644\u0628\u064B\u0627 \u0635\u0639\u062F\u062A\u0627 \u0648\u0647\u0628\u0637\u062A\u0627 \u0641\u064A \u0646\u0641\u0633 \u0627\u0644\u0623\u064A\u0627\u0645. \u0642\u0631\u0628 0: \u0646\u0645\u0637 \u0645\u0634\u062A\u0631\u0643 \u0636\u0639\u064A\u0641. \u0642\u0631\u0628 \u22121: \u063A\u0627\u0644\u0628\u064B\u0627 \u0645\u062A\u0639\u0627\u0643\u0633\u062A\u0627\u0646. \u0639\u0644\u0627\u0642\u0629 \u0633\u0627\u0628\u0642\u0629 \u0648\u0644\u064A\u0633\u062A \u062A\u0646\u0628\u0624\u064B\u0627 \u0648\u0642\u062F \u062A\u062A\u063A\u064A\u0651\u0631. Lotwise \u0644\u0627 \u064A\u0639\u0637\u064A \u062A\u0648\u0635\u064A\u0627\u062A \u0634\u0631\u0627\u0621/\u0628\u064A\u0639.",
+      "es": "La correlaci\xF3n (aprox. \u22121 a +1) describe cu\xE1n parecido se movieron dos series en el pasado. Cerca de +1: suelen subir/bajar los mismos d\xEDas. Cerca de 0: poco patr\xF3n com\xFAn. Cerca de \u22121: a menudo opuestas. Es una relaci\xF3n pasada, no un pron\xF3stico, y puede cambiar. Lotwise no da consejos de compra/venta.",
+      "ru": "\u041A\u043E\u0440\u0440\u0435\u043B\u044F\u0446\u0438\u044F (\u043F\u0440\u0438\u043C\u0435\u0440\u043D\u043E \u22121\u2026+1) \u043E\u043F\u0438\u0441\u044B\u0432\u0430\u0435\u0442, \u043D\u0430\u0441\u043A\u043E\u043B\u044C\u043A\u043E \u043F\u043E\u0445\u043E\u0436\u0435 \u0434\u0432\u0435 \u0441\u0435\u0440\u0438\u0438 \u0434\u0432\u0438\u0433\u0430\u043B\u0438\u0441\u044C \u0432 \u043F\u0440\u043E\u0448\u043B\u043E\u043C. \u041E\u043A\u043E\u043B\u043E +1: \u0447\u0430\u0441\u0442\u043E \u0440\u043E\u0441\u043B\u0438 \u0438 \u043F\u0430\u0434\u0430\u043B\u0438 \u0432 \u043E\u0434\u043D\u0438 \u0434\u043D\u0438. \u041E\u043A\u043E\u043B\u043E 0: \u043C\u0430\u043B\u043E \u043E\u0431\u0449\u0435\u0433\u043E. \u041E\u043A\u043E\u043B\u043E \u22121: \u0447\u0430\u0441\u0442\u043E \u043D\u0430\u043E\u0431\u043E\u0440\u043E\u0442. \u042D\u0442\u043E \u043F\u0440\u043E\u0448\u043B\u043E\u0435 \u0441\u043E\u043E\u0442\u043D\u043E\u0448\u0435\u043D\u0438\u0435, \u043D\u0435 \u043F\u0440\u043E\u0433\u043D\u043E\u0437; \u043E\u043D\u043E \u043C\u043E\u0436\u0435\u0442 \u043C\u0435\u043D\u044F\u0442\u044C\u0441\u044F. Lotwise \u043D\u0435 \u0434\u0430\u0451\u0442 \u0441\u043E\u0432\u0435\u0442\u043E\u0432 \u043A\u0443\u043F\u0438\u0442\u044C/\u043F\u0440\u043E\u0434\u0430\u0442\u044C.",
+      "pt": "Correla\xE7\xE3o (cerca de \u22121 a +1) descreve o qu\xE3o parecido duas s\xE9ries se moveram no passado. Perto de +1: costumam subir/descer nos mesmos dias. Perto de 0: pouco padr\xE3o comum. Perto de \u22121: muitas vezes opostas. \xC9 rela\xE7\xE3o passada, n\xE3o previs\xE3o, e pode mudar. A Lotwise n\xE3o d\xE1 dica de compra/venda."
+    },
+    "keywords": {
+      "en": [
+        "what",
+        "is",
+        "correlation"
+      ],
+      "de": [
+        "was",
+        "ist",
+        "korrelation"
+      ],
+      "tr": [
+        "korelasyon",
+        "nedir"
+      ],
+      "ar": [
+        "\u0645\u0627",
+        "\u0647\u0648",
+        "\u0627\u0644\u0627\u0631\u062A\u0628\u0627\u0637"
+      ],
+      "es": [
+        "qu\xE9",
+        "es",
+        "la",
+        "correlaci\xF3n"
+      ],
+      "ru": [
+        "\u0447\u0442\u043E",
+        "\u0442\u0430\u043A\u043E\u0435",
+        "\u043A\u043E\u0440\u0440\u0435\u043B\u044F\u0446\u0438\u044F"
+      ],
+      "pt": [
+        "que",
+        "correla\xE7\xE3o"
+      ]
+    },
+    "link": {
+      "href": "markets/",
+      "label": {
+        "en": "Markets today",
+        "de": "Markt heute",
+        "tr": "Piyasa bug\xFCn",
+        "ar": "\u0627\u0644\u0623\u0633\u0648\u0627\u0642 \u0627\u0644\u064A\u0648\u0645",
+        "es": "Mercados hoy",
+        "ru": "\u0420\u044B\u043D\u043A\u0438 \u0441\u0435\u0433\u043E\u0434\u043D\u044F",
+        "pt": "Mercados hoje"
+      }
+    },
+    "related": [
+      "what-is-beta",
+      "memecoins-follow-btc",
+      "why-alts-fall-harder"
+    ]
+  },
+  {
+    "id": "what-is-beta",
+    "q": {
+      "en": "What is Beta?",
+      "de": "Was ist Beta?",
+      "tr": "Beta nedir?",
+      "ar": "\u0645\u0627 \u0647\u064A \u0627\u0644\u0628\u064A\u062A\u0627\u061F",
+      "es": "\xBFQu\xE9 es la beta?",
+      "ru": "\u0427\u0442\u043E \u0442\u0430\u043A\u043E\u0435 \u0431\u0435\u0442\u0430?",
+      "pt": "O que \xE9 beta?"
+    },
+    "a": {
+      "en": "Beta vs BTC estimates how strongly a coin\u2019s daily moves scaled with Bitcoin\u2019s moves in the sample. Beta \u2248 2 means on average about twice the percentage move of BTC (both ways). Higher beta can mean larger swings for the same idea \u2014 and with a fixed USDT risk, a smaller position. Past beta is not a promise for the future. No recommendation.",
+      "de": "Beta zu BTC sch\xE4tzt, wie stark sich die Tagesbewegungen eines Coins im Sample mit Bitcoin skaliert haben. Beta \u2248 2 hei\xDFt im Schnitt etwa doppelt so gro\xDFe %-Bewegung wie BTC (in beide Richtungen). H\xF6heres Beta kann gr\xF6\xDFere Schwankungen bedeuten \u2013 bei festem USDT-Risiko eine kleinere Position. Vergangenes Beta ist keine Zusage f\xFCr die Zukunft. Keine Empfehlung.",
+      "tr": "BTC\u2019ye beta, \xF6rneklemde coinin g\xFCnl\xFCk hareketlerinin Bitcoin ile ne kadar \xF6l\xE7eklendi\u011Fini tahmin eder. Beta \u2248 2 \u2248 ortalama BTC\u2019nin y\xFCzde hareketinin iki kat\u0131 (her iki y\xF6nde). Y\xFCksek beta ayn\u0131 fikirde daha b\xFCy\xFCk sal\u0131n\u0131m demek olabilir \u2014 sabit USDT riskinde daha k\xFC\xE7\xFCk pozisyon. Ge\xE7mi\u015F beta gelecek garantisi de\u011Fildir. Tavsiye yok.",
+      "ar": "\u0628\u064A\u062A\u0627 \u0645\u0642\u0627\u0628\u0644 BTC \u062A\u0642\u062F\u0651\u0631 \u0645\u062F\u0649 \u062A\u0636\u062E\u0651\u0645 \u062A\u062D\u0631\u0643\u0627\u062A \u0627\u0644\u0639\u0645\u0644\u0629 \u0627\u0644\u064A\u0648\u0645\u064A\u0629 \u0645\u0639 \u062A\u062D\u0631\u0643\u0627\u062A Bitcoin \u0641\u064A \u0627\u0644\u0639\u064A\u0646\u0629. \u0628\u064A\u062A\u0627 \u2248 2 \u062A\u0639\u0646\u064A \u0641\u064A \u0627\u0644\u0645\u062A\u0648\u0633\u0637 \u0636\u0639\u0641 \u062D\u0631\u0643\u0629 BTC \u0628\u0627\u0644\u0646\u0633\u0628\u0629 \u0627\u0644\u0645\u0626\u0648\u064A\u0629 (\u0641\u064A \u0627\u0644\u0627\u062A\u062C\u0627\u0647\u064A\u0646). \u0628\u064A\u062A\u0627 \u0623\u0639\u0644\u0649 \u0642\u062F \u062A\u0639\u0646\u064A \u062A\u0642\u0644\u0628\u0627\u062A \u0623\u0643\u0628\u0631 \u2014 \u0648\u0645\u0639 \u0645\u062E\u0627\u0637\u0631\u0629 USDT \u062B\u0627\u0628\u062A\u0629 \u0645\u0631\u0643\u0632\u064B\u0627 \u0623\u0635\u063A\u0631. \u0627\u0644\u0628\u064A\u062A\u0627 \u0627\u0644\u0633\u0627\u0628\u0642\u0629 \u0644\u064A\u0633\u062A \u0648\u0639\u062F\u064B\u0627 \u0644\u0644\u0645\u0633\u062A\u0642\u0628\u0644. \u0628\u0644\u0627 \u062A\u0648\u0635\u064A\u0629.",
+      "es": "La beta vs BTC estima cu\xE1nto se escalaron los movimientos diarios del coin con los de Bitcoin en la muestra. Beta \u2248 2 \u2248 el doble del movimiento % de BTC de media (en ambos sentidos). Mayor beta puede implicar m\xE1s vaivenes; con riesgo fijo en USDT, una posici\xF3n m\xE1s peque\xF1a. La beta pasada no promete el futuro. Sin recomendaci\xF3n.",
+      "ru": "\u0411\u0435\u0442\u0430 \u043A BTC \u043E\u0446\u0435\u043D\u0438\u0432\u0430\u0435\u0442, \u043D\u0430\u0441\u043A\u043E\u043B\u044C\u043A\u043E \u0434\u043D\u0435\u0432\u043D\u044B\u0435 \u0434\u0432\u0438\u0436\u0435\u043D\u0438\u044F \u043C\u043E\u043D\u0435\u0442\u044B \u0432 \u0432\u044B\u0431\u043E\u0440\u043A\u0435 \u043C\u0430\u0441\u0448\u0442\u0430\u0431\u0438\u0440\u043E\u0432\u0430\u043B\u0438\u0441\u044C \u0441 Bitcoin. \u0411\u0435\u0442\u0430 \u2248 2 \u2248 \u0432 \u0441\u0440\u0435\u0434\u043D\u0435\u043C \u0432\u0434\u0432\u043E\u0435 \u0431\u043E\u043B\u044C\u0448\u0438\u0439 % \u0445\u043E\u0434 BTC (\u0432 \u043E\u0431\u0435 \u0441\u0442\u043E\u0440\u043E\u043D\u044B). \u0411\u043E\u043B\u0435\u0435 \u0432\u044B\u0441\u043E\u043A\u0430\u044F \u0431\u0435\u0442\u0430 \u043C\u043E\u0436\u0435\u0442 \u043E\u0437\u043D\u0430\u0447\u0430\u0442\u044C \u0431\u043E\u043B\u044C\u0448\u0438\u0435 \u043A\u0430\u0447\u0435\u043B\u0438; \u043F\u0440\u0438 \u0444\u0438\u043A\u0441\u0438\u0440\u043E\u0432\u0430\u043D\u043D\u043E\u043C \u0440\u0438\u0441\u043A\u0435 \u0432 USDT \u2014 \u043C\u0435\u043D\u044C\u0448\u0443\u044E \u043F\u043E\u0437\u0438\u0446\u0438\u044E. \u041F\u0440\u043E\u0448\u043B\u0430\u044F \u0431\u0435\u0442\u0430 \u043D\u0435 \u043E\u0431\u0435\u0449\u0430\u043D\u0438\u0435 \u0431\u0443\u0434\u0443\u0449\u0435\u0433\u043E. \u0411\u0435\u0437 \u0440\u0435\u043A\u043E\u043C\u0435\u043D\u0434\u0430\u0446\u0438\u0439.",
+      "pt": "Beta vs BTC estima o quanto os movimentos di\xE1rios do coin escalaram com o Bitcoin na amostra. Beta \u2248 2 \u2248 em m\xE9dia o dobro do movimento % do BTC (nos dois sentidos). Beta maior pode significar mais oscila\xE7\xE3o; com risco fixo em USDT, posi\xE7\xE3o menor. Beta passada n\xE3o promete o futuro. Sem recomenda\xE7\xE3o."
+    },
+    "keywords": {
+      "en": [
+        "what",
+        "is",
+        "beta"
+      ],
+      "de": [
+        "was",
+        "ist",
+        "beta"
+      ],
+      "tr": [
+        "beta",
+        "nedir"
+      ],
+      "ar": [
+        "\u0645\u0627",
+        "\u0647\u064A",
+        "\u0627\u0644\u0628\u064A\u062A\u0627"
+      ],
+      "es": [
+        "qu\xE9",
+        "es",
+        "la",
+        "beta"
+      ],
+      "ru": [
+        "\u0447\u0442\u043E",
+        "\u0442\u0430\u043A\u043E\u0435",
+        "\u0431\u0435\u0442\u0430"
+      ],
+      "pt": [
+        "que",
+        "beta"
+      ]
+    },
+    "link": {
+      "href": "#lesson11",
+      "label": {
+        "en": "Lesson 11",
+        "de": "Lektion 11",
+        "tr": "Ders 11",
+        "ar": "\u0627\u0644\u062F\u0631\u0633 11",
+        "es": "Lecci\xF3n 11",
+        "ru": "\u0423\u0440\u043E\u043A 11",
+        "pt": "Li\xE7\xE3o 11"
+      }
+    },
+    "related": [
+      "what-is-correlation",
+      "memecoins-follow-btc",
+      "why-alts-fall-harder"
+    ]
+  },
+  {
+    "id": "memecoins-follow-btc",
+    "q": {
+      "en": "Do memecoins rise when BTC rises?",
+      "de": "Steigen Memecoins, wenn BTC steigt?",
+      "tr": "BTC y\xFCkselince memecoinler y\xFCkselir mi?",
+      "ar": "\u0647\u0644 \u062A\u0631\u062A\u0641\u0639 \u0627\u0644\u0645\u064A\u0645\u0643\u0648\u064A\u0646 \u0639\u0646\u062F\u0645\u0627 \u064A\u0631\u062A\u0641\u0639 BTC\u061F",
+      "es": "\xBFSuben los memecoins cuando sube BTC?",
+      "ru": "\u0420\u0430\u0441\u0442\u0443\u0442 \u043B\u0438 \u043C\u0435\u043C\u043A\u043E\u0438\u043D\u044B, \u043A\u043E\u0433\u0434\u0430 \u0440\u0430\u0441\u0442\u0451\u0442 BTC?",
+      "pt": "Memecoins sobem quando o BTC sobe?"
+    },
+    "a": {
+      "en": "Sometimes their average move on BTC-up days was positive in a past window \u2014 and on BTC-down days it was often more negative. That is not \u201Cthey will rise next time.\u201D Memecoins can decouple, gap, or trend opposite. Lotwise shows both sides from history only. No signal.",
+      "de": "Manchmal war ihre \xD8-Bewegung an BTC-Plus-Tagen in einem vergangenen Fenster positiv \u2013 und an BTC-Minus-Tagen oft st\xE4rker negativ. Das hei\xDFt nicht \u201En\xE4chstes Mal steigen sie\u201C. Memecoins k\xF6nnen entkoppeln, gappen oder gegenl\xE4ufig laufen. Lotwise zeigt nur beide Seiten aus der Historie. Kein Signal.",
+      "tr": "Bazen ge\xE7mi\u015F bir pencerede BTC+ g\xFCnlerinde ortalama hareket pozitif, BTC\u2212 g\xFCnlerinde daha negatif olmu\u015Ftur. Bu \u201Cbir dahaki sefere y\xFCkselir\u201D demek de\u011Fildir. Memecoinler kopabilir, bo\u015Fluk a\xE7abilir veya ters gidebilir. Lotwise yaln\u0131zca tarihten iki taraf\u0131 g\xF6sterir. Sinyal yok.",
+      "ar": "\u0623\u062D\u064A\u0627\u0646\u064B\u0627 \u0643\u0627\u0646 \u0645\u062A\u0648\u0633\u0637 \u062D\u0631\u0643\u062A\u0647\u0627 \u0641\u064A \u0623\u064A\u0627\u0645 \u0635\u0639\u0648\u062F BTC \u0645\u0648\u062C\u0628\u064B\u0627 \u0641\u064A \u0646\u0627\u0641\u0630\u0629 \u0633\u0627\u0628\u0642\u0629 \u2014 \u0648\u0641\u064A \u0623\u064A\u0627\u0645 \u0647\u0628\u0648\u0637 BTC \u063A\u0627\u0644\u0628\u064B\u0627 \u0623\u0643\u062B\u0631 \u0633\u0644\u0628\u064A\u0629. \u0647\u0630\u0627 \u0644\u0627 \u064A\u0639\u0646\u064A \u0623\u0646\u0647\u0627 \u0633\u062A\u0631\u062A\u0641\u0639 \u0641\u064A \u0627\u0644\u0645\u0631\u0629 \u0627\u0644\u0642\u0627\u062F\u0645\u0629. \u0642\u062F \u062A\u0646\u0641\u0635\u0644 \u0627\u0644\u0645\u064A\u0645\u0643\u0648\u064A\u0646 \u0623\u0648 \u062A\u0641\u062A\u062D \u0641\u062C\u0648\u0627\u062A \u0623\u0648 \u062A\u0633\u064A\u0631 \u0639\u0643\u0633\u064B\u0627. Lotwise \u064A\u0639\u0631\u0636 \u0627\u0644\u062C\u0627\u0646\u0628\u064A\u0646 \u0645\u0646 \u0627\u0644\u062A\u0627\u0631\u064A\u062E \u0641\u0642\u0637. \u0628\u0644\u0627 \u0625\u0634\u0627\u0631\u0629.",
+      "es": "A veces su media en d\xEDas BTC+ fue positiva en una ventana pasada \u2014 y en d\xEDas BTC\u2212 a menudo m\xE1s negativa. Eso no significa \u201Csubir\xE1n la pr\xF3xima vez\u201D. Pueden desacoplarse, hacer gaps o ir al rev\xE9s. Lotwise solo muestra ambos lados del historial. Sin se\xF1al.",
+      "ru": "\u0418\u043D\u043E\u0433\u0434\u0430 \u0441\u0440\u0435\u0434\u043D\u0435\u0435 \u0432 \u0434\u043D\u0438 \u0440\u043E\u0441\u0442\u0430 BTC \u0432 \u043F\u0440\u043E\u0448\u043B\u043E\u043C \u043E\u043A\u043D\u0435 \u0431\u044B\u043B\u043E \u043F\u043B\u044E\u0441\u043E\u043C \u2014 \u0430 \u0432 \u0434\u043D\u0438 \u043F\u0430\u0434\u0435\u043D\u0438\u044F BTC \u0447\u0430\u0449\u0435 \u0441\u0438\u043B\u044C\u043D\u0435\u0435 \u043C\u0438\u043D\u0443\u0441. \u042D\u0442\u043E \u043D\u0435 \u0437\u043D\u0430\u0447\u0438\u0442 \xAB\u0432 \u0441\u043B\u0435\u0434\u0443\u044E\u0449\u0438\u0439 \u0440\u0430\u0437 \u0432\u044B\u0440\u0430\u0441\u0442\u0443\u0442\xBB. \u041C\u0435\u043C\u043A\u043E\u0438\u043D\u044B \u043C\u043E\u0433\u0443\u0442 \u043E\u0442\u0432\u044F\u0437\u0430\u0442\u044C\u0441\u044F, \u0434\u0430\u0442\u044C \u0433\u044D\u043F \u0438\u043B\u0438 \u0438\u0434\u0442\u0438 \u043F\u0440\u043E\u0442\u0438\u0432. Lotwise \u043F\u043E\u043A\u0430\u0437\u044B\u0432\u0430\u0435\u0442 \u0442\u043E\u043B\u044C\u043A\u043E \u043E\u0431\u0435 \u0441\u0442\u043E\u0440\u043E\u043D\u044B \u0438\u0441\u0442\u043E\u0440\u0438\u0438. \u0411\u0435\u0437 \u0441\u0438\u0433\u043D\u0430\u043B\u0430.",
+      "pt": "\xC0s vezes a m\xE9dia em dias BTC+ foi positiva numa janela passada \u2014 e em dias BTC\u2212 muitas vezes mais negativa. Isso n\xE3o quer dizer \u201Cv\xE3o subir na pr\xF3xima\u201D. Podem desacoplar, abrir gap ou ir ao contr\xE1rio. A Lotwise s\xF3 mostra os dois lados do hist\xF3rico. Sem sinal."
+    },
+    "keywords": {
+      "en": [
+        "do",
+        "memecoins",
+        "rise",
+        "when",
+        "btc",
+        "rises"
+      ],
+      "de": [
+        "steigen",
+        "memecoins",
+        "wenn",
+        "btc",
+        "steigt"
+      ],
+      "tr": [
+        "btc",
+        "y\xFCkselince",
+        "memecoinler",
+        "y\xFCkselir",
+        "mi"
+      ],
+      "ar": [
+        "\u0647\u0644",
+        "\u062A\u0631\u062A\u0641\u0639",
+        "\u0627\u0644\u0645\u064A\u0645\u0643\u0648\u064A\u0646",
+        "\u0639\u0646\u062F\u0645\u0627",
+        "\u064A\u0631\u062A\u0641\u0639",
+        "btc"
+      ],
+      "es": [
+        "suben",
+        "los",
+        "memecoins",
+        "cuando",
+        "sube",
+        "btc"
+      ],
+      "ru": [
+        "\u0440\u0430\u0441\u0442\u0443\u0442",
+        "\u043B\u0438",
+        "\u043C\u0435\u043C\u043A\u043E\u0438\u043D\u044B",
+        "\u043A\u043E\u0433\u0434\u0430",
+        "\u0440\u0430\u0441\u0442\u0451\u0442",
+        "btc"
+      ],
+      "pt": [
+        "memecoins",
+        "sobem",
+        "quando",
+        "btc",
+        "sobe"
+      ]
+    },
+    "link": {
+      "href": "markets/",
+      "label": {
+        "en": "Markets today",
+        "de": "Markt heute",
+        "tr": "Piyasa bug\xFCn",
+        "ar": "\u0627\u0644\u0623\u0633\u0648\u0627\u0642 \u0627\u0644\u064A\u0648\u0645",
+        "es": "Mercados hoy",
+        "ru": "\u0420\u044B\u043D\u043A\u0438 \u0441\u0435\u0433\u043E\u0434\u043D\u044F",
+        "pt": "Mercados hoje"
+      }
+    },
+    "related": [
+      "what-is-correlation",
+      "what-is-beta",
+      "why-alts-fall-harder"
+    ]
+  },
+  {
+    "id": "why-alts-fall-harder",
+    "q": {
+      "en": "Why do altcoins fall harder?",
+      "de": "Warum fallen Altcoins st\xE4rker?",
+      "tr": "Altcoinler neden daha sert d\xFC\u015Fer?",
+      "ar": "\u0644\u0645\u0627\u0630\u0627 \u062A\u0647\u0628\u0637 \u0627\u0644\u0639\u0645\u0644\u0627\u062A \u0627\u0644\u0628\u062F\u064A\u0644\u0629 \u0628\u0642\u0648\u0629 \u0623\u0643\u0628\u0631\u061F",
+      "es": "\xBFPor qu\xE9 caen m\xE1s fuerte los altcoins?",
+      "ru": "\u041F\u043E\u0447\u0435\u043C\u0443 \u0430\u043B\u044C\u0442\u043A\u043E\u0438\u043D\u044B \u043F\u0430\u0434\u0430\u044E\u0442 \u0441\u0438\u043B\u044C\u043D\u0435\u0435?",
+      "pt": "Por que altcoins caem mais forte?"
+    },
+    "a": {
+      "en": "Many alts have shown higher beta vs BTC in past samples: when BTC fell, their average daily drop was larger \u2014 and on BTC-up days their average rise was often larger too. Liquidity, narrative and leverage can amplify both directions. History is not destiny; risk per trade in USDT still sets size. No advice on which coin to trade.",
+      "de": "Viele Alts hatten in vergangenen Samples h\xF6heres Beta zu BTC: Fiel BTC, war ihr \xD8-Tagesverlust gr\xF6\xDFer \u2013 an BTC-Plus-Tagen oft auch der \xD8-Anstieg. Liquidit\xE4t, Narrative und Hebel k\xF6nnen beide Richtungen verst\xE4rken. Historie ist keine Garantie; das USDT-Risiko pro Trade setzt weiter die Gr\xF6\xDFe. Kein Rat, welchen Coin man handeln soll.",
+      "tr": "Bir\xE7ok alt, ge\xE7mi\u015F \xF6rneklemlerde BTC\u2019ye daha y\xFCksek beta g\xF6stermi\u015Ftir: BTC d\xFC\u015F\xFCnce ortalama g\xFCnl\xFCk d\xFC\u015F\xFC\u015Fleri daha b\xFCy\xFCk \u2014 BTC+ g\xFCnlerinde y\xFCkseli\u015Fleri de s\u0131k\xE7a daha b\xFCy\xFCk. Likidite, narratif ve kald\u0131ra\xE7 iki y\xF6n\xFC de b\xFCy\xFCtebilir. Tarih kader de\u011Fildir; i\u015Flem ba\u015F\u0131na USDT riski boyutu belirler. Hangi coinin i\u015Flemeyece\u011Fi konusunda tavsiye yok.",
+      "ar": "\u0643\u062B\u064A\u0631 \u0645\u0646 \u0627\u0644\u0639\u0645\u0644\u0627\u062A \u0627\u0644\u0628\u062F\u064A\u0644\u0629 \u0623\u0638\u0647\u0631\u062A \u0628\u064A\u062A\u0627 \u0623\u0639\u0644\u0649 \u0645\u0642\u0627\u0628\u0644 BTC \u0641\u064A \u0639\u064A\u0646\u0627\u062A \u0633\u0627\u0628\u0642\u0629: \u0639\u0646\u062F\u0645\u0627 \u0647\u0628\u0637 BTC \u0643\u0627\u0646 \u0645\u062A\u0648\u0633\u0637 \u0647\u0628\u0648\u0637\u0647\u0627 \u0627\u0644\u064A\u0648\u0645\u064A \u0623\u0643\u0628\u0631 \u2014 \u0648\u0641\u064A \u0623\u064A\u0627\u0645 \u0635\u0639\u0648\u062F BTC \u063A\u0627\u0644\u0628\u064B\u0627 \u0645\u062A\u0648\u0633\u0637 \u0635\u0639\u0648\u062F\u0647\u0627 \u0623\u0643\u0628\u0631 \u0623\u064A\u0636\u064B\u0627. \u0627\u0644\u0633\u064A\u0648\u0644\u0629 \u0648\u0627\u0644\u0633\u0631\u062F \u0648\u0627\u0644\u0631\u0627\u0641\u0639\u0629 \u0642\u062F \u062A\u0636\u062E\u0651\u0645 \u0627\u0644\u0627\u062A\u062C\u0627\u0647\u064A\u0646. \u0627\u0644\u062A\u0627\u0631\u064A\u062E \u0644\u064A\u0633 \u0642\u062F\u0631\u064B\u0627\u061B \u0645\u062E\u0627\u0637\u0631\u0629 USDT \u0644\u0643\u0644 \u0635\u0641\u0642\u0629 \u062A\u062D\u062F\u0651\u062F \u0627\u0644\u062D\u062C\u0645. \u0628\u0644\u0627 \u0646\u0635\u064A\u062D\u0629 \u0639\u0646 \u0623\u064A \u0639\u0645\u0644\u0629 \u062A\u062A\u062F\u0627\u0648\u0644.",
+      "es": "Muchos alts han mostrado beta m\xE1s alta vs BTC en muestras pasadas: cuando BTC ca\xEDa, su media diaria bajaba m\xE1s \u2014 y en d\xEDas BTC+ a menudo sub\xEDan m\xE1s. Liquidez, narrativa y apalancamiento pueden amplificar ambos lados. La historia no es destino; el riesgo en USDT por trade sigue fijando el tama\xF1o. Sin consejo sobre qu\xE9 coin operar.",
+      "ru": "\u0423 \u043C\u043D\u043E\u0433\u0438\u0445 \u0430\u043B\u044C\u0442\u043E\u0432 \u0432 \u043F\u0440\u043E\u0448\u043B\u044B\u0445 \u0432\u044B\u0431\u043E\u0440\u043A\u0430\u0445 \u0431\u0435\u0442\u0430 \u043A BTC \u0432\u044B\u0448\u0435: \u043A\u043E\u0433\u0434\u0430 BTC \u043F\u0430\u0434\u0430\u043B, \u0441\u0440\u0435\u0434\u043D\u0438\u0439 \u0434\u043D\u0435\u0432\u043D\u043E\u0439 \u043C\u0438\u043D\u0443\u0441 \u0431\u044B\u043B \u0431\u043E\u043B\u044C\u0448\u0435 \u2014 \u0438 \u0432 \u0434\u043D\u0438 \u0440\u043E\u0441\u0442\u0430 BTC \u0441\u0440\u0435\u0434\u043D\u0438\u0439 \u043F\u043B\u044E\u0441 \u0442\u043E\u0436\u0435 \u0447\u0430\u0441\u0442\u043E \u0431\u043E\u043B\u044C\u0448\u0435. \u041B\u0438\u043A\u0432\u0438\u0434\u043D\u043E\u0441\u0442\u044C, \u043D\u0430\u0440\u0440\u0430\u0442\u0438\u0432 \u0438 \u043F\u043B\u0435\u0447\u043E \u0443\u0441\u0438\u043B\u0438\u0432\u0430\u044E\u0442 \u043E\u0431\u0435 \u0441\u0442\u043E\u0440\u043E\u043D\u044B. \u0418\u0441\u0442\u043E\u0440\u0438\u044F \u043D\u0435 \u0441\u0443\u0434\u044C\u0431\u0430; \u0440\u0438\u0441\u043A \u0432 USDT \u043D\u0430 \u0441\u0434\u0435\u043B\u043A\u0443 \u043F\u043E-\u043F\u0440\u0435\u0436\u043D\u0435\u043C\u0443 \u0437\u0430\u0434\u0430\u0451\u0442 \u0440\u0430\u0437\u043C\u0435\u0440. \u0411\u0435\u0437 \u0441\u043E\u0432\u0435\u0442\u0430, \u043A\u0430\u043A\u043E\u0439 \u043C\u043E\u043D\u0435\u0442\u043E\u0439 \u0442\u043E\u0440\u0433\u043E\u0432\u0430\u0442\u044C.",
+      "pt": "Muitos alts tiveram beta maior vs BTC em amostras passadas: quando o BTC ca\xEDa, a m\xE9dia di\xE1ria ca\xEDa mais \u2014 e em dias BTC+ a alta m\xE9dia tamb\xE9m costumava ser maior. Liquidez, narrativa e alavancagem amplificam os dois lados. Hist\xF3ria n\xE3o \xE9 destino; o risco em USDT por trade ainda define o tamanho. Sem conselho sobre qual coin operar."
+    },
+    "keywords": {
+      "en": [
+        "why",
+        "do",
+        "altcoins",
+        "fall",
+        "harder"
+      ],
+      "de": [
+        "warum",
+        "fallen",
+        "altcoins",
+        "st\xE4rker"
+      ],
+      "tr": [
+        "altcoinler",
+        "neden",
+        "daha",
+        "sert",
+        "d\xFC\u015Fer"
+      ],
+      "ar": [
+        "\u0644\u0645\u0627\u0630\u0627",
+        "\u062A\u0647\u0628\u0637",
+        "\u0627\u0644\u0639\u0645\u0644\u0627\u062A",
+        "\u0627\u0644\u0628\u062F\u064A\u0644\u0629",
+        "\u0628\u0642\u0648\u0629",
+        "\u0623\u0643\u0628\u0631"
+      ],
+      "es": [
+        "por",
+        "qu\xE9",
+        "caen",
+        "m\xE1s",
+        "fuerte",
+        "los",
+        "altcoins"
+      ],
+      "ru": [
+        "\u043F\u043E\u0447\u0435\u043C\u0443",
+        "\u0430\u043B\u044C\u0442\u043A\u043E\u0438\u043D\u044B",
+        "\u043F\u0430\u0434\u0430\u044E\u0442",
+        "\u0441\u0438\u043B\u044C\u043D\u0435\u0435"
+      ],
+      "pt": [
+        "por",
+        "que",
+        "altcoins",
+        "caem",
+        "mais",
+        "forte"
+      ]
+    },
+    "link": {
+      "href": "#lesson11",
+      "label": {
+        "en": "Lesson 11",
+        "de": "Lektion 11",
+        "tr": "Ders 11",
+        "ar": "\u0627\u0644\u062F\u0631\u0633 11",
+        "es": "Lecci\xF3n 11",
+        "ru": "\u0423\u0440\u043E\u043A 11",
+        "pt": "Li\xE7\xE3o 11"
+      }
+    },
+    "related": [
+      "what-is-beta",
+      "what-is-correlation",
+      "memecoins-follow-btc"
+    ]
   }
 ];
