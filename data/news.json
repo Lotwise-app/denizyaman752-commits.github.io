@@ -1,7 +1,66 @@
 {
-  "fetchedAt": "2026-12-07T16:52:18.657Z",
+  "fetchedAt": "2026-12-07T17:12:31.958Z",
   "count": 100,
   "items": [
+    {
+      "title": "Bitcoin 41 Bin Doların Altını Gördü: Vadeli İşlemlerde 5,6 Milyar Dolarlık Tasfiye",
+      "source": "Koin Bülteni",
+      "sourceId": "koinbulteni",
+      "link": "https://koinbulteni.com/bitcoin-41-bin-dolarin-altini-gordu-vadeli-islemlerde-56-milyar-dolarlik-tasfiye-294309.html",
+      "publishedAt": "2026-12-07T17:05:54.000Z",
+      "lang": "tr",
+      "topics": [
+        "btc",
+        "gold"
+      ]
+    },
+    {
+      "title": "Seguridad poscuántica: llegó la próxima narrativa del mercado",
+      "source": "CriptoNoticias",
+      "sourceId": "criptonoticias",
+      "link": "https://www.criptonoticias.com/mercados/seguridad-poscuantica-llego-proxima-narrativa-mercado",
+      "publishedAt": "2026-12-07T17:02:54.000Z",
+      "lang": "es",
+      "topics": [
+        "btc",
+        "eth"
+      ]
+    },
+    {
+      "title": "NYSE owner ICE turns to Circle’s USDC for futures collateral as Wall Street embraces longer hours",
+      "source": "CoinDesk",
+      "sourceId": "coindesk",
+      "link": "https://www.coindesk.com/markets/2026/12/07/nyse-owner-ice-turns-to-circle-s-usdc-for-futures-collateral-as-wall-street-embraces-longer-hours",
+      "publishedAt": "2026-12-07T17:02:30.000Z",
+      "lang": "en",
+      "topics": [
+        "btc",
+        "eth"
+      ]
+    },
+    {
+      "title": "Esconderán 10.000 dólares en bitcoin entre 1.000 bolsas de basura",
+      "source": "CriptoNoticias",
+      "sourceId": "criptonoticias",
+      "link": "https://www.criptonoticias.com/comunidad/esconderan-10000-dolares-bitcoin-1000-basura",
+      "publishedAt": "2026-12-07T16:56:41.000Z",
+      "lang": "es",
+      "topics": [
+        "btc"
+      ]
+    },
+    {
+      "title": "NYSE parent ICE to allow USDC as collateral for crypto futures",
+      "source": "Cointelegraph",
+      "sourceId": "cointelegraph",
+      "link": "https://cointelegraph.com/news/nyse-parent-ice-usdc-as-collateral-crypto-futures?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "publishedAt": "2026-12-07T16:52:29.000Z",
+      "lang": "en",
+      "topics": [
+        "btc",
+        "eth"
+      ]
+    },
     {
       "title": "Wall Street’in 2027 Blok Zinciri Gündemi: Dijital Hisseler, Fonlar ve Teminat",
       "source": "Koin Bülteni",
@@ -9,7 +68,10 @@
       "link": "https://koinbulteni.com/wall-streetin-2027-blok-zinciri-gundemi-dijital-hisseler-fonlar-ve-teminat-294304.html",
       "publishedAt": "2026-12-07T16:50:54.000Z",
       "lang": "tr",
-      "topics": []
+      "topics": [
+        "btc",
+        "eth"
+      ]
     },
     {
       "title": "Bitcoin selloff triggers biggest liquidations since 2021 as losses hit records",
@@ -29,7 +91,10 @@
       "link": "https://arab-btc.net/strategy-buys-dip-500-btc-853k",
       "publishedAt": "2026-12-07T16:47:03.000Z",
       "lang": "ar",
-      "topics": []
+      "topics": [
+        "btc",
+        "eth"
+      ]
     },
     {
       "title": "DTCC, Broadridge to bring onchain proxy voting to tokenized stocks in 2027",
@@ -38,7 +103,10 @@
       "link": "https://www.theblock.co/news/business/2026-12-07-dtcc-broadridge-onchain-proxy-voting-tokenized-equities-451118",
       "publishedAt": "2026-12-07T16:46:42.000Z",
       "lang": "en",
-      "topics": []
+      "topics": [
+        "btc",
+        "eth"
+      ]
     },
     {
       "title": "Bitcoin Bounces as Crypto Market Fear Hits All-Time High: Is the Worst Over?",
@@ -58,7 +126,10 @@
       "link": "https://forklog.com/moore-threads-postavila-20-000-gpu-dlya-odnogo-ii-klastera",
       "publishedAt": "2026-12-07T16:45:00.000Z",
       "lang": "ru",
-      "topics": []
+      "topics": [
+        "btc",
+        "eth"
+      ]
     },
     {
       "title": "BlackRock, Strategy y otros 7 gigantes respaldan el plan poscuántico de Bitcoin",
@@ -78,7 +149,10 @@
       "link": "https://www.coindesk.com/business/2026/12/07/from-wall-street-s-trading-floors-to-collateral-3-tokenization-trends-for-2027",
       "publishedAt": "2026-12-07T16:37:24.000Z",
       "lang": "en",
-      "topics": []
+      "topics": [
+        "btc",
+        "eth"
+      ]
     },
     {
       "title": "Chainalysis acquires AI-agent crypto payments startup Gen Labs in $100 million deal",
@@ -87,7 +161,10 @@
       "link": "https://www.coindesk.com/business/2026/12/07/chainalysis-acquires-ai-agent-crypto-payments-startup-gen-labs-in-usd100-million-deal",
       "publishedAt": "2026-12-07T16:32:51.000Z",
       "lang": "en",
-      "topics": []
+      "topics": [
+        "btc",
+        "eth"
+      ]
     },
     {
       "title": "Uzun Vadeli Bitcoin Sahiplerinden Borsalara 5 Milyar Dolar: Üç Günde Rekor Transfer",
@@ -141,7 +218,10 @@
       "link": "https://forklog.com/news/ai/glava-microsoft-prizval-biznes-otsenivat-otdachu-ot-rashodov-na-ii",
       "publishedAt": "2026-12-07T16:14:59.000Z",
       "lang": "ru",
-      "topics": []
+      "topics": [
+        "btc",
+        "eth"
+      ]
     },
     {
       "title": "Bitcoin’s extreme moves probably aren't going away. Here's why it matters",
@@ -161,7 +241,10 @@
       "link": "https://www.coindesk.com/business/2026/12/07/dtcc-s-tokenized-stocks-are-getting-shareholder-voting-with-broadridge-s-help",
       "publishedAt": "2026-12-07T16:00:01.000Z",
       "lang": "en",
-      "topics": []
+      "topics": [
+        "btc",
+        "eth"
+      ]
     },
     {
       "title": "Bitcoin aus der Satoshi-Ära: 648 Millionen US-Dollar in Bewegung",
@@ -259,7 +342,10 @@
       "link": "https://www.btc-echo.de/news/neun-finanzhaeuser-investieren-in-die-settlement-plattform-der-boerse-stuttgart-242196",
       "publishedAt": "2026-12-07T15:14:24.000Z",
       "lang": "de",
-      "topics": []
+      "topics": [
+        "btc",
+        "eth"
+      ]
     },
     {
       "title": "Congelar bitcoin antiguo solo es válido con evidencia, no por miedo",
@@ -279,7 +365,10 @@
       "link": "https://www.criptonoticias.com/mercados/no-cripto-salvador-redefine-apuesta-activos-digitales",
       "publishedAt": "2026-12-07T15:12:09.000Z",
       "lang": "es",
-      "topics": []
+      "topics": [
+        "btc",
+        "eth"
+      ]
     },
     {
       "title": "MiniMax ограничила доступ к ИИ-модели из-за опасений за криптографию",
@@ -288,7 +377,10 @@
       "link": "https://forklog.com/news/ai/minimax-ogranichila-dostup-k-ii-modeli-iz-za-opasenij-za-kriptografiyu",
       "publishedAt": "2026-12-07T15:02:25.000Z",
       "lang": "ru",
-      "topics": []
+      "topics": [
+        "btc",
+        "eth"
+      ]
     },
     {
       "title": "Tom Lee calls crypto selloff over AI and quantum fears a ‘fire, ready, aim’ reaction as Bitmine adds 8,623 ETH",
@@ -308,7 +400,10 @@
       "link": "https://decrypt.co/384674/morning-minute-the-nsa-wants-clearances-for-ai-cryptography-research",
       "publishedAt": "2026-12-07T14:37:02.000Z",
       "lang": "en",
-      "topics": []
+      "topics": [
+        "btc",
+        "eth"
+      ]
     },
     {
       "title": "IOTA приостановила работу EVM после инцидента с переводами USDT на $300 000",
@@ -317,7 +412,10 @@
       "link": "https://forklog.com/iota-priostanovila-rabotu-evm-posle-intsidenta-s-perevodami-usdt-na-300-000",
       "publishedAt": "2026-12-07T14:30:00.000Z",
       "lang": "ru",
-      "topics": []
+      "topics": [
+        "btc",
+        "eth"
+      ]
     },
     {
       "title": "ABD’de Dijital Hisseler İçin Yeni Adım: Hissedar Oyları Blok Zincirinde Doğrulanacak",
@@ -326,7 +424,10 @@
       "link": "https://koinbulteni.com/abdde-dijital-hisseler-icin-yeni-adim-hissedar-oylari-blok-zincirinde-dogrulanacak-294288.html",
       "publishedAt": "2026-12-07T14:20:45.000Z",
       "lang": "tr",
-      "topics": []
+      "topics": [
+        "btc",
+        "eth"
+      ]
     },
     {
       "title": "Кибератаки затронули поставщиков Tesla и Apple",
@@ -335,7 +436,10 @@
       "link": "https://forklog.com/news/kiberataki-zatronuli-postavshhikov-tesla-i-apple",
       "publishedAt": "2026-12-07T14:15:43.000Z",
       "lang": "ru",
-      "topics": []
+      "topics": [
+        "btc",
+        "eth"
+      ]
     },
     {
       "title": "Miedo y fragilidad en el mercado: lo que nos deja la caída de bitcoin",
@@ -355,7 +459,10 @@
       "link": "https://cointelegraph.com/news/what-happened-in-crypto-today?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
       "publishedAt": "2026-12-07T14:10:09.000Z",
       "lang": "en",
-      "topics": []
+      "topics": [
+        "btc",
+        "eth"
+      ]
     },
     {
       "title": "Strategy пополнила резерв на 500 BTC и выкупила STRC на $293 млн",
@@ -386,7 +493,10 @@
       "link": "https://livecoins.com.br/strategy-compra-500-bitcoins-apos-michael-saylor-afirmar-que-criptomoeda-esta-segura",
       "publishedAt": "2026-12-07T13:56:59.000Z",
       "lang": "pt",
-      "topics": []
+      "topics": [
+        "btc",
+        "eth"
+      ]
     },
     {
       "title": "Milliardenpotenzial: Britische Zentralbank setzt auf Blockchain-Technologie",
@@ -395,7 +505,10 @@
       "link": "https://www.btc-echo.de/news/milliardenpotenzial-britische-zentralbank-setzt-auf-blockchain-technologie-242173",
       "publishedAt": "2026-12-07T13:52:06.000Z",
       "lang": "de",
-      "topics": []
+      "topics": [
+        "btc",
+        "eth"
+      ]
     },
     {
       "title": "Strategy Buys $24M in Bitcoin, Says the 'Fear Is Louder Than the Threat'",
@@ -415,7 +528,10 @@
       "link": "https://cointelegraph.com/news/uk-project-athena-accelerate-financial-markets-tokenization?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
       "publishedAt": "2026-12-07T13:51:07.000Z",
       "lang": "en",
-      "topics": []
+      "topics": [
+        "btc",
+        "eth"
+      ]
     },
     {
       "title": "BitMine Ethereum Arzının Yüzde 5’ine Dayandı: Staking Hesabı 259 Milyon Dolar",
@@ -468,7 +584,10 @@
       "link": "https://forklog.com/news/tesla-i-spacex-prekratili-peregovory-ob-obedinenii",
       "publishedAt": "2026-12-07T13:20:29.000Z",
       "lang": "ru",
-      "topics": []
+      "topics": [
+        "btc",
+        "eth"
+      ]
     },
     {
       "title": "Strategy Düşüşte 500 Bitcoin Daha Aldı: Hisse Satışında Aslan Payı BTC’ye Gitmedi",
@@ -543,7 +662,10 @@
       "link": "https://forklog.com/news/v-velikobritanii-podgotovyat-pravila-dlya-tokenizirovannyh-tsennyh-bumag-k-2028-godu",
       "publishedAt": "2026-12-07T12:46:51.000Z",
       "lang": "ru",
-      "topics": []
+      "topics": [
+        "btc",
+        "eth"
+      ]
     },
     {
       "title": "Coinbase to move European cash accounts to Luxembourg, uniting fiat and crypto arms",
@@ -563,7 +685,10 @@
       "link": "https://www.btchaber.com/vitalik-buterinden-yapay-zeka-ve-kriptografi-aciklamasi-kripto-paralar-tehlikede-mi",
       "publishedAt": "2026-12-07T12:37:08.000Z",
       "lang": "tr",
-      "topics": []
+      "topics": [
+        "btc",
+        "eth"
+      ]
     },
     {
       "title": "Fidelity setzt auf Altcoins: Vermögensverwalter beantragt zwei neue Krypto-ETFs",
@@ -572,7 +697,10 @@
       "link": "https://www.btc-echo.de/news/fidelity-setzt-auf-altcoins-vermoegensverwalter-beantragt-zwei-neue-krypto-etfs-242168",
       "publishedAt": "2026-12-07T12:32:15.000Z",
       "lang": "de",
-      "topics": []
+      "topics": [
+        "btc",
+        "eth"
+      ]
     },
     {
       "title": "С ранних адресов переместили 15 800 BTC",
@@ -597,24 +725,16 @@
       ]
     },
     {
-      "title": "¿Quién gana con el miedo a que se rompa la criptografía de Bitcoin?",
-      "source": "CriptoNoticias",
-      "sourceId": "criptonoticias",
-      "link": "https://www.criptonoticias.com/tecnologia/quien-gana-miedo-rompa-criptografia-bitcoin",
-      "publishedAt": "2026-12-07T12:10:23.000Z",
-      "lang": "es",
-      "topics": [
-        "btc"
-      ]
-    },
-    {
       "title": "Tesla ends SpaceX merger talks after failing to agree on valuation; Hyperliquid TSLA perp drops 9%",
       "source": "CoinDesk",
       "sourceId": "coindesk",
       "link": "https://www.coindesk.com/markets/2026/12/07/tesla-ends-spacex-merger-talks-after-failing-to-agree-on-valuation-hyperliquid-tsla-perp-drops-9",
       "publishedAt": "2026-12-07T12:00:36.000Z",
       "lang": "en",
-      "topics": []
+      "topics": [
+        "btc",
+        "eth"
+      ]
     },
     {
       "title": "Chainflip отложил перезапуск сети после ноябрьского взлома на $12 млн",
@@ -623,7 +743,10 @@
       "link": "https://forklog.com/chainflip-otlozhil-perezapusk-seti-posle-noyabrskogo-vzloma-na-12-mln",
       "publishedAt": "2026-12-07T12:00:00.000Z",
       "lang": "ru",
-      "topics": []
+      "topics": [
+        "btc",
+        "eth"
+      ]
     },
     {
       "title": "Live updates: Bitcoin buoyed by hopes for quantum-resistant plan",
@@ -654,7 +777,10 @@
       "link": "https://decrypt.co/384672/uk-regulators-target-2028-for-permanent-tokenized-securities-regime",
       "publishedAt": "2026-12-07T11:40:49.000Z",
       "lang": "en",
-      "topics": []
+      "topics": [
+        "btc",
+        "eth"
+      ]
     },
     {
       "title": "Quantum-exposed Bitcoin supply falls 3.7% as early miner moves $714M",
@@ -715,17 +841,6 @@
       ]
     },
     {
-      "title": "Vitalik Buterin critica los rumores, pero acelera la transformación de Ethereum por ellos",
-      "source": "CriptoNoticias",
-      "sourceId": "criptonoticias",
-      "link": "https://www.criptonoticias.com/tecnologia/vitalik-buterin-rumores-transformacion-ethereum",
-      "publishedAt": "2026-12-07T11:05:12.000Z",
-      "lang": "es",
-      "topics": [
-        "eth"
-      ]
-    },
-    {
       "title": "Smarter Web sells 805 BTC, cutting bitcoin treasury by 28% to clear Coinbase debt",
       "source": "The Block",
       "sourceId": "theblock",
@@ -745,16 +860,10 @@
       "link": "https://forklog.com/news/bitkoin-otskochil-pochti-na-17-ot-lokalnogo-minimuma-posle-rekordnoj-kapitulyatsii",
       "publishedAt": "2026-12-07T11:00:00.000Z",
       "lang": "ru",
-      "topics": []
-    },
-    {
-      "title": "Nasdaq Öncülük Etti, Japon Finans Devi Katıldı: Avrupa’da Menkul Kıymet Takasına Blok Zinciri Hamlesi",
-      "source": "Koin Bülteni",
-      "sourceId": "koinbulteni",
-      "link": "https://koinbulteni.com/nasdaq-onculuk-etti-japon-finans-devi-katildi-avrupada-menkul-kiymet-takasina-blok-zinciri-hamlesi-294258.html",
-      "publishedAt": "2026-12-07T10:59:03.000Z",
-      "lang": "tr",
-      "topics": []
+      "topics": [
+        "btc",
+        "eth"
+      ]
     },
     {
       "title": "NSA Weighs Security Clearances for AI Cryptography Research: Report",
@@ -763,7 +872,10 @@
       "link": "https://decrypt.co/384661/nsa-weighs-security-clearances-for-ai-cryptography-research-report",
       "publishedAt": "2026-12-07T10:40:03.000Z",
       "lang": "en",
-      "topics": []
+      "topics": [
+        "btc",
+        "eth"
+      ]
     },
     {
       "title": "Генпрокурор США заявил об отсутствии доказательств вины главы Nvidia",
@@ -772,7 +884,10 @@
       "link": "https://forklog.com/news/genprokuror-ssha-zayavil-ob-otsutstvii-dokazatelstv-viny-glavy-nvidia",
       "publishedAt": "2026-12-07T10:38:54.000Z",
       "lang": "ru",
-      "topics": []
+      "topics": [
+        "btc",
+        "eth"
+      ]
     },
     {
       "title": "BTC price rebounds 19% from $40.8K low: Three things to know in Bitcoin this week",
@@ -792,7 +907,10 @@
       "link": "https://www.theblock.co/news/business/2026-12-07-japans-sbi-seturion-450877",
       "publishedAt": "2026-12-07T10:32:16.000Z",
       "lang": "en",
-      "topics": []
+      "topics": [
+        "btc",
+        "eth"
+      ]
     },
     {
       "title": "Lloyds launches blockchain wallet for tokenized deposits and money market funds",
@@ -801,7 +919,10 @@
       "link": "https://www.theblock.co/news/business/2026-12-07-lloyds-launches-blockchain-wallet-for-tokenized-deposits-and-money-market-funds-450872",
       "publishedAt": "2026-12-07T10:21:59.000Z",
       "lang": "en",
-      "topics": []
+      "topics": [
+        "btc",
+        "eth"
+      ]
     },
     {
       "title": "UK regulators set mid-2028 target for tokenized securities rules as digital gilt nears",
@@ -810,7 +931,10 @@
       "link": "https://www.coindesk.com/policy/2026/12/07/uk-regulators-set-mid-2028-target-for-tokenized-securities-rules-as-digital-gilt-nears",
       "publishedAt": "2026-12-07T10:09:20.000Z",
       "lang": "en",
-      "topics": []
+      "topics": [
+        "btc",
+        "eth"
+      ]
     },
     {
       "title": "UK targets near-final tokenized securities framework by mid-2028",
@@ -819,7 +943,10 @@
       "link": "https://cointelegraph.com/news/uk-plans-tokenized-securities-framework-mid-2028?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
       "publishedAt": "2026-12-07T10:08:30.000Z",
       "lang": "en",
-      "topics": []
+      "topics": [
+        "btc",
+        "eth"
+      ]
     },
     {
       "title": "“Man wird gläserner”: Steuerberater über unversteuerte Krypto-Gewinne",
@@ -828,7 +955,10 @@
       "link": "https://www.btc-echo.de/news/krypto-steuerexperte-ueber-selbstanzeige-haltefrist-242134",
       "publishedAt": "2026-12-07T10:00:00.000Z",
       "lang": "de",
-      "topics": []
+      "topics": [
+        "btc",
+        "eth"
+      ]
     },
     {
       "title": "Fed and Bank of Canada rate decisions, U.S. inflation data: Crypto Week Ahead",
@@ -859,7 +989,10 @@
       "link": "https://forklog.com/news/kvantovyj-nalog-rynok-otsenil-bitkoin-po-gotovnosti-k-budushhemu",
       "publishedAt": "2026-12-07T08:58:50.000Z",
       "lang": "ru",
-      "topics": []
+      "topics": [
+        "btc",
+        "eth"
+      ]
     },
     {
       "title": "Bitcoin, Jim Cramer’ın kuantum uyarısından bu yana %31 değer kaybetti",
@@ -890,7 +1023,10 @@
       "link": "https://forklog.com/nyse-i-nasdaq-zapustili-pochti-kruglosutochnuyu-torgovlyu-aktsiyami",
       "publishedAt": "2026-12-07T08:36:36.000Z",
       "lang": "ru",
-      "topics": []
+      "topics": [
+        "btc",
+        "eth"
+      ]
     },
     {
       "title": "Bitcoin erholt sich nach historischem Crash: Jetzt entscheidet die Fed",
@@ -933,7 +1069,10 @@
       "link": "https://forklog.com/lg-energy-solution-ostanovila-vse-zavody-iz-za-kiberataki",
       "publishedAt": "2026-12-07T07:00:00.000Z",
       "lang": "ru",
-      "topics": []
+      "topics": [
+        "btc",
+        "eth"
+      ]
     },
     {
       "title": "Spot bitcoin ETFs shed $1.8 billion in second-largest weekly outflow on record",
@@ -953,7 +1092,10 @@
       "link": "https://forklog.com/news/ai/smi-google-openai-i-anthropic-priostanovili-kriptograficheskie-issledovaniya-po-prosbe-anb",
       "publishedAt": "2026-12-07T06:03:22.000Z",
       "lang": "ru",
-      "topics": []
+      "topics": [
+        "btc",
+        "eth"
+      ]
     },
     {
       "title": "BN254 explained: What Ethereum’s warning means for crypto",
@@ -973,7 +1115,10 @@
       "link": "https://forklog.com/ton-nachnet-podgotovku-koshelkov-k-kvantovoj-ugroze-s-rezervnyh-klyuchej",
       "publishedAt": "2026-12-07T05:36:26.000Z",
       "lang": "ru",
-      "topics": []
+      "topics": [
+        "btc",
+        "eth"
+      ]
     },
     {
       "title": "Bitcoin jumps 2% after steepest weekly slide since Three Arrows' collapse",
@@ -993,7 +1138,10 @@
       "link": "https://www.coindesk.com/business/2026/12/07/u-k-highstreet-lender-lloyds-bank-joins-the-fca-s-crypto-asset-register",
       "publishedAt": "2026-12-07T05:15:43.000Z",
       "lang": "en",
-      "topics": []
+      "topics": [
+        "btc",
+        "eth"
+      ]
     },
     {
       "title": "XRP Ledger tests quantum-safe security without restarting its network",
@@ -1004,27 +1152,6 @@
       "lang": "en",
       "topics": [
         "altcoins"
-      ]
-    },
-    {
-      "title": "Google, OpenAI and Anthropic reportedly froze AI encryption research at the NSA's request",
-      "source": "CoinDesk",
-      "sourceId": "coindesk",
-      "link": "https://www.coindesk.com/tech/2026/12/07/google-openai-and-anthropic-reportedly-froze-ai-encryption-research-at-the-nsa-s-request",
-      "publishedAt": "2026-12-07T04:54:08.000Z",
-      "lang": "en",
-      "topics": []
-    },
-    {
-      "title": "Binance moves 248,600 bitcoin, worth $11 billion, to new wallets after AI warnings",
-      "source": "CoinDesk",
-      "sourceId": "coindesk",
-      "link": "https://www.coindesk.com/markets/2026/12/07/binance-moves-248-600-bitcoin-worth-usd11-billion-to-new-wallets-after-ai-warnings",
-      "publishedAt": "2026-12-07T04:39:32.000Z",
-      "lang": "en",
-      "topics": [
-        "btc",
-        "exchanges"
       ]
     }
   ]
