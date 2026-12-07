@@ -3731,5 +3731,660 @@ var LOTWISE_HELP_DATA = [
       "what-is-correlation",
       "memecoins-follow-btc"
     ]
+  },
+  {
+    "id": "learn-fvg",
+    "q": {
+      "en": "What is an FVG?",
+      "de": "Was ist ein FVG?",
+      "tr": "FVG nedir?",
+      "ar": "ما هو FVG؟",
+      "es": "¿Qué es un FVG?",
+      "ru": "Что такое FVG?",
+      "pt": "O que é um FVG?"
+    },
+    "a": {
+      "en": "An FVG (Fair Value Gap) is a 3-candle imbalance: bull when High(c1) < Low(c3), bear when Low(c1) > High(c3). Price often retests or fills the zone; filled means the entire zone was traversed. See Learn chapter 7 – this is not a signal.",
+      "de": "Ein FVG (Fair Value Gap) ist eine 3-Kerzen-Imbalance: bullisch bei High(c1) < Low(c3), bärisch bei Low(c1) > High(c3). Preis testet die Zone oft erneut oder füllt sie; gefüllt = gesamte Zone durchlaufen. Siehe Lernen Kapitel 7 – kein Signal.",
+      "tr": "FVG (Fair Value Gap) 3 mumluk bir dengesizliktir: bull için High(c1) < Low(c3), bear için Low(c1) > High(c3). Fiyat sıkça retest eder veya doldurur; dolu = tüm bölge geçilmiştir. Öğren bölüm 7 – sinyal değil.",
+      "ar": "FVG (Fair Value Gap) عدم توازن من 3 شموع: صاعد عندما High(c1) < Low(c3)، وهابط عندما Low(c1) > High(c3). السعر غالبًا يعيد الاختبار أو يملأ؛ ممتلئ = اجتياز المنطقة بالكامل. انظر تعلّم الفصل 7 – ليست إشارة.",
+      "es": "Un FVG (Fair Value Gap) es un desequilibrio de 3 velas: alcista si High(c1) < Low(c3), bajista si Low(c1) > High(c3). El precio suele retestear o llenar; lleno = se atravesó toda la zona. Ver Aprender capítulo 7 – no es una señal.",
+      "ru": "FVG (Fair Value Gap) — 3-свечной дисбаланс: бычий при High(c1) < Low(c3), медвежий при Low(c1) > High(c3). Цена часто ретестит или заполняет; заполнено = пройдена вся зона. См. Обучение, глава 7 – не сигнал.",
+      "pt": "Um FVG (Fair Value Gap) é um desequilíbrio de 3 candles: alta quando High(c1) < Low(c3), baixa quando Low(c1) > High(c3). O preço costuma retestar ou preencher; preenchido = zona inteira atravessada. Ver Aprender capítulo 7 – não é sinal."
+    },
+    "keywords": {
+      "en": [
+        "fvg",
+        "fair value gap",
+        "imbalance",
+        "gap"
+      ],
+      "de": [
+        "fvg",
+        "fair value gap",
+        "imbalance",
+        "lücke"
+      ],
+      "tr": [
+        "fvg",
+        "fair value gap",
+        "boşluk"
+      ],
+      "ar": [
+        "fvg",
+        "فجوة"
+      ],
+      "es": [
+        "fvg",
+        "fair value gap",
+        "hueco"
+      ],
+      "ru": [
+        "fvg",
+        "гэп",
+        "дисбаланс"
+      ],
+      "pt": [
+        "fvg",
+        "fair value gap",
+        "gap"
+      ]
+    },
+    "link": {
+      "path": "/learn/#ch-7",
+      "label": {
+        "en": "Learn · FVG",
+        "de": "Lernen · FVG",
+        "tr": "Öğren · FVG",
+        "ar": "تعلّم · FVG",
+        "es": "Aprender · FVG",
+        "ru": "Обучение · FVG",
+        "pt": "Aprender · FVG"
+      }
+    },
+    "related": [
+      "learn-bos",
+      "no-signals"
+    ]
+  },
+  {
+    "id": "learn-bos",
+    "q": {
+      "en": "What is BOS?",
+      "de": "Was ist BOS?",
+      "tr": "BOS nedir?",
+      "ar": "ما هو BOS؟",
+      "es": "¿Qué es BOS?",
+      "ru": "Что такое BOS?",
+      "pt": "O que é BOS?"
+    },
+    "a": {
+      "en": "BOS (Break of Structure) is a candle Close beyond the last swing high (uptrend) or last swing low (downtrend). A wick alone is not BOS. It means a trend-continuation idea – not a trade signal. Learn chapter 4.",
+      "de": "BOS (Break of Structure) ist ein Kerzen-Close jenseits des letzten Swing High (Aufwärtstrend) bzw. Swing Low (Abwärtstrend). Ein Docht allein ist kein BOS. Es ist eine Trendfortsetzungs-Idee – kein Signal. Lernen Kapitel 4.",
+      "tr": "BOS (Break of Structure), yükselişte son swing high veya düşüşte son swing low ötesinde kapanıştır. Fitil tek başına BOS değildir. Trend devamı fikridir – sinyal değil. Öğren bölüm 4.",
+      "ar": "BOS (Break of Structure) هو إغلاق شمعة بعد آخر Swing high (صاعد) أو Swing low (هابط). الذيل وحده ليس BOS. يعني فكرة استمرار الاتجاه – ليست إشارة. تعلّم الفصل 4.",
+      "es": "BOS (Break of Structure) es un Close más allá del último swing high (alcista) o swing low (bajista). Una mecha sola no es BOS. Es idea de continuación – no una señal. Aprender capítulo 4.",
+      "ru": "BOS (Break of Structure) — Close за последним swing high (рост) или swing low (падение). Одна тень — не BOS. Идея продолжения тренда – не сигнал. Обучение, глава 4.",
+      "pt": "BOS (Break of Structure) é um Close além do último swing high (alta) ou swing low (baixa). Pavio sozinho não é BOS. É ideia de continuação – não sinal. Aprender capítulo 4."
+    },
+    "keywords": {
+      "en": [
+        "bos",
+        "break of structure",
+        "structure break"
+      ],
+      "de": [
+        "bos",
+        "break of structure",
+        "struktur"
+      ],
+      "tr": [
+        "bos",
+        "break of structure"
+      ],
+      "ar": [
+        "bos",
+        "هيكل"
+      ],
+      "es": [
+        "bos",
+        "break of structure"
+      ],
+      "ru": [
+        "bos",
+        "структура"
+      ],
+      "pt": [
+        "bos",
+        "break of structure"
+      ]
+    },
+    "link": {
+      "path": "/learn/#ch-4",
+      "label": {
+        "en": "Learn · BOS",
+        "de": "Lernen · BOS",
+        "tr": "Öğren · BOS",
+        "ar": "تعلّم · BOS",
+        "es": "Aprender · BOS",
+        "ru": "Обучение · BOS",
+        "pt": "Aprender · BOS"
+      }
+    },
+    "related": [
+      "learn-choch",
+      "no-signals"
+    ]
+  },
+  {
+    "id": "learn-choch",
+    "q": {
+      "en": "What is CHoCH?",
+      "de": "Was ist CHoCH?",
+      "tr": "CHoCH nedir?",
+      "ar": "ما هو CHoCH؟",
+      "es": "¿Qué es CHoCH?",
+      "ru": "Что такое CHoCH?",
+      "pt": "O que é CHoCH?"
+    },
+    "a": {
+      "en": "CHoCH (Change of Character) is the first Close against the trend: in an uptrend, Close below the last HL; in a downtrend, Close above the last LH. It is the first sign the trend may reverse – not confirmation. Learn chapter 5.",
+      "de": "CHoCH (Change of Character) ist der erste Close gegen den Trend: im Aufwärtstrend Close unter dem letzten HL; im Abwärtstrend Close über dem letzten LH. Erstes Zeichen möglicher Umkehr – keine Bestätigung. Lernen Kapitel 5.",
+      "tr": "CHoCH (Change of Character), trende karşı ilk Close’tur: yükselişte son HL altı; düşüşte son LH üstü. Trend dönebilir uyarısı – onay değil. Öğren bölüm 5.",
+      "ar": "CHoCH (Change of Character) هو أول إغلاق ضد الاتجاه: في الصاعد تحت آخر HL؛ وفي الهابط فوق آخر LH. أول علامة أن الاتجاه قد ينعكس – ليست تأكيدًا. تعلّم الفصل 5.",
+      "es": "CHoCH (Change of Character) es el primer Close contra la tendencia: en alcista bajo el último HL; en bajista sobre el último LH. Primera señal de posible giro – no confirmación. Aprender capítulo 5.",
+      "ru": "CHoCH (Change of Character) — первый Close против тренда: в росте ниже последнего HL; в падении выше последнего LH. Первый признак возможного разворота – не подтверждение. Обучение, глава 5.",
+      "pt": "CHoCH (Change of Character) é o primeiro Close contra a tendência: na alta abaixo do último HL; na baixa acima do último LH. Primeiro sinal de possível inversão – não confirmação. Aprender capítulo 5."
+    },
+    "keywords": {
+      "en": [
+        "choch",
+        "change of character"
+      ],
+      "de": [
+        "choch",
+        "change of character"
+      ],
+      "tr": [
+        "choch",
+        "change of character"
+      ],
+      "ar": [
+        "choch"
+      ],
+      "es": [
+        "choch",
+        "change of character"
+      ],
+      "ru": [
+        "choch"
+      ],
+      "pt": [
+        "choch",
+        "change of character"
+      ]
+    },
+    "link": {
+      "path": "/learn/#ch-5",
+      "label": {
+        "en": "Learn · CHoCH",
+        "de": "Lernen · CHoCH",
+        "tr": "Öğren · CHoCH",
+        "ar": "تعلّم · CHoCH",
+        "es": "Aprender · CHoCH",
+        "ru": "Обучение · CHoCH",
+        "pt": "Aprender · CHoCH"
+      }
+    },
+    "related": [
+      "learn-bos",
+      "no-signals"
+    ]
+  },
+  {
+    "id": "learn-order-block",
+    "q": {
+      "en": "What is an Order Block?",
+      "de": "Was ist ein Order Block?",
+      "tr": "Order Block nedir?",
+      "ar": "ما هو Order Block؟",
+      "es": "¿Qué es un Order Block?",
+      "ru": "Что такое Order Block?",
+      "pt": "O que é um Order Block?"
+    },
+    "a": {
+      "en": "An Order Block is the last opposite-color candle before a strong move that caused BOS (often the last red before a bullish BOS). The zone is that candle’s High–Low. It maps a possible area – not a buy/sell call. Learn chapter 8.",
+      "de": "Ein Order Block ist die letzte Gegenfarbe vor der starken Bewegung mit BOS (oft die letzte rote vor bullischem BOS). Zone = High–Low dieser Kerze. Mögliche Zone – kein Kauf-/Verkaufsruf. Lernen Kapitel 8.",
+      "tr": "Order Block, BOS yaratan güçlü hareketten önceki son zıt renk mumdur (sıkça bull BOS öncesi son kırmızı). Bölge = High–Low. Olası alan haritası – al/sat değil. Öğren bölüm 8.",
+      "ar": "Order Block هو آخر شمعة بلون معاكس قبل الحركة القوية التي سببت BOS (غالبًا آخر حمراء قبل BOS صاعد). المنطقة = High–Low. خريطة منطقة محتملة – ليست توصية. تعلّم الفصل 8.",
+      "es": "Un Order Block es la última vela de color opuesto antes del movimiento fuerte con BOS (a menudo la última roja antes de un BOS alcista). Zona = High–Low. Mapa de zona posible – no compra/venta. Aprender capítulo 8.",
+      "ru": "Order Block — последняя свеча противоположного цвета перед сильным ходом с BOS (часто последняя красная перед бычьим BOS). Зона = High–Low. Карта возможной зоны – не призыв купить/продать. Обучение, глава 8.",
+      "pt": "Order Block é o último candle de cor oposta antes do movimento forte com BOS (muitas vezes o último vermelho antes de um BOS de alta). Zona = High–Low. Mapa de zona possível – não compra/venda. Aprender capítulo 8."
+    },
+    "keywords": {
+      "en": [
+        "order block",
+        "ob",
+        "block"
+      ],
+      "de": [
+        "order block",
+        "ob"
+      ],
+      "tr": [
+        "order block",
+        "ob"
+      ],
+      "ar": [
+        "order block",
+        "ob"
+      ],
+      "es": [
+        "order block",
+        "ob"
+      ],
+      "ru": [
+        "order block",
+        "ob"
+      ],
+      "pt": [
+        "order block",
+        "ob"
+      ]
+    },
+    "link": {
+      "path": "/learn/#ch-8",
+      "label": {
+        "en": "Learn · Order Block",
+        "de": "Lernen · Order Block",
+        "tr": "Öğren · Order Block",
+        "ar": "تعلّم · Order Block",
+        "es": "Aprender · Order Block",
+        "ru": "Обучение · Order Block",
+        "pt": "Aprender · Order Block"
+      }
+    },
+    "related": [
+      "learn-fvg",
+      "no-signals"
+    ]
+  },
+  {
+    "id": "learn-sweep",
+    "q": {
+      "en": "What is a Sweep?",
+      "de": "Was ist ein Sweep?",
+      "tr": "Sweep nedir?",
+      "ar": "ما هو Sweep؟",
+      "es": "¿Qué es un Sweep?",
+      "ru": "Что такое Sweep?",
+      "pt": "O que é um Sweep?"
+    },
+    "a": {
+      "en": "A Sweep is a wick beyond liquidity (equal highs/lows or swing highs/lows) that then closes back inside. Lesson: don’t put your stop exactly on those obvious highs and lows. Learn chapter 6 – not a signal.",
+      "de": "Ein Sweep ist ein Docht jenseits der Liquidität (Equal Highs/Lows oder Swing Highs/Lows), der dann wieder innen schließt. Lehre: Stop nicht genau auf diese offensichtlichen Extreme setzen. Lernen Kapitel 6 – kein Signal.",
+      "tr": "Sweep, likidite (equal high/low veya swing high/low) ötesine fitil atıp içeri kapanmaktır. Ders: stop’u tam o bariz uçlara koymayın. Öğren bölüm 6 – sinyal değil.",
+      "ar": "الـ Sweep ذيل يتجاوز السيولة (القمم/القيعان المتساوية أو الـ Swings) ثم يغلق داخلاً. الدرس: لا تضع الستوب تمامًا على تلك الأطراف الواضحة. تعلّم الفصل 6 – ليست إشارة.",
+      "es": "Un Sweep es una mecha más allá de la liquidez (equal highs/lows o swings) que luego cierra dentro. Lección: no pongas el stop justo en esos extremos obvios. Aprender capítulo 6 – no es una señal.",
+      "ru": "Sweep — тень за ликвидностью (equal highs/lows или swings) с закрытием обратно внутрь. Урок: не ставьте стоп ровно на эти очевидные экстремумы. Обучение, глава 6 – не сигнал.",
+      "pt": "Sweep é um pavio além da liquidez (equal highs/lows ou swings) que depois fecha por dentro. Lição: não coloque o stop exatamente nesses extremos óbvios. Aprender capítulo 6 – não é sinal."
+    },
+    "keywords": {
+      "en": [
+        "sweep",
+        "liquidity grab",
+        "stop hunt"
+      ],
+      "de": [
+        "sweep",
+        "liquidität"
+      ],
+      "tr": [
+        "sweep",
+        "likidite"
+      ],
+      "ar": [
+        "sweep",
+        "سيولة"
+      ],
+      "es": [
+        "sweep",
+        "liquidez"
+      ],
+      "ru": [
+        "sweep",
+        "ликвидность"
+      ],
+      "pt": [
+        "sweep",
+        "liquidez"
+      ]
+    },
+    "link": {
+      "path": "/learn/#ch-6",
+      "label": {
+        "en": "Learn · Sweep",
+        "de": "Lernen · Sweep",
+        "tr": "Öğren · Sweep",
+        "ar": "تعلّم · Sweep",
+        "es": "Aprender · Sweep",
+        "ru": "Обучение · Sweep",
+        "pt": "Aprender · Sweep"
+      }
+    },
+    "related": [
+      "learn-liquidity",
+      "no-signals"
+    ]
+  },
+  {
+    "id": "learn-liquidity",
+    "q": {
+      "en": "What is liquidity in this Learn sense?",
+      "de": "Was bedeutet Liquidität in Lernen?",
+      "tr": "Öğren’de likidite ne demek?",
+      "ar": "ماذا تعني السيولة في تعلّم؟",
+      "es": "¿Qué es liquidez en Aprender?",
+      "ru": "Что такое ликвидность в Обучении?",
+      "pt": "O que é liquidez em Aprender?"
+    },
+    "a": {
+      "en": "Here liquidity means stops resting above equal highs / swing highs and below equal lows / swing lows. Sweeps often take that pool. Learn chapter 6 – informational only.",
+      "de": "Hier meint Liquidität Stops oberhalb Equal Highs / Swing Highs und unterhalb Equal Lows / Swing Lows. Sweeps nehmen diesen Pool oft. Lernen Kapitel 6 – nur Information.",
+      "tr": "Burada likidite, equal high / swing high üstünde ve equal low / swing low altında duran stop’lardır. Sweep’ler bu havuzu sık alır. Öğren bölüm 6 – yalnızca bilgi.",
+      "ar": "هنا السيولة تعني الستوبات فوق القمم المتساوية / Swing highs وتحت القيعان المتساوية / Swing lows. الـ Sweeps غالبًا تأخذ هذا التجمع. تعلّم الفصل 6 – للمعلومات فقط.",
+      "es": "Aquí liquidez son stops sobre equal highs / swing highs y bajo equal lows / swing lows. Los sweeps suelen tomar ese pool. Aprender capítulo 6 – solo información.",
+      "ru": "Здесь ликвидность — стопы выше equal highs / swing highs и ниже equal lows / swing lows. Sweep часто забирает этот пул. Обучение, глава 6 – только информация.",
+      "pt": "Aqui liquidez são stops acima de equal highs / swing highs e abaixo de equal lows / swing lows. Sweeps costumam tomar esse pool. Aprender capítulo 6 – só informação."
+    },
+    "keywords": {
+      "en": [
+        "liquidity",
+        "equal highs",
+        "equal lows"
+      ],
+      "de": [
+        "liquidität",
+        "equal highs",
+        "equal lows"
+      ],
+      "tr": [
+        "likidite",
+        "equal highs",
+        "equal lows"
+      ],
+      "ar": [
+        "سيولة",
+        "liquidity"
+      ],
+      "es": [
+        "liquidez",
+        "equal highs"
+      ],
+      "ru": [
+        "ликвидность",
+        "equal highs"
+      ],
+      "pt": [
+        "liquidez",
+        "equal highs"
+      ]
+    },
+    "link": {
+      "path": "/learn/#ch-6",
+      "label": {
+        "en": "Learn · Liquidity",
+        "de": "Lernen · Liquidität",
+        "tr": "Öğren · Likidite",
+        "ar": "تعلّم · السيولة",
+        "es": "Aprender · Liquidez",
+        "ru": "Обучение · Ликвидность",
+        "pt": "Aprender · Liquidez"
+      }
+    },
+    "related": [
+      "learn-sweep",
+      "no-signals"
+    ]
+  },
+  {
+    "id": "learn-hh-hl",
+    "q": {
+      "en": "What are HH, HL, LH and LL?",
+      "de": "Was bedeuten HH, HL, LH und LL?",
+      "tr": "HH, HL, LH ve LL nedir?",
+      "ar": "ماذا تعني HH وHL وLH وLL؟",
+      "es": "¿Qué son HH, HL, LH y LL?",
+      "ru": "Что такое HH, HL, LH и LL?",
+      "pt": "O que são HH, HL, LH e LL?"
+    },
+    "a": {
+      "en": "They label swings: higher high (HH), higher low (HL), lower high (LH), lower low (LL). Uptrend = HH + HL; downtrend = LH + LL; otherwise sideways. Learn chapter 3.",
+      "de": "Sie labeln Swings: higher high (HH), higher low (HL), lower high (LH), lower low (LL). Aufwärtstrend = HH + HL; Abwärtstrend = LH + LL; sonst seitwärts. Lernen Kapitel 3.",
+      "tr": "Swing etiketleridir: higher high (HH), higher low (HL), lower high (LH), lower low (LL). Yükseliş = HH + HL; düşüş = LH + LL; aksi yatay. Öğren bölüm 3.",
+      "ar": "تسميات للـ Swings: higher high (HH) وhigher low (HL) وlower high (LH) وlower low (LL). الصاعد = HH + HL؛ الهابط = LH + LL؛ وإلا عرضي. تعلّم الفصل 3.",
+      "es": "Etiquetan swings: higher high (HH), higher low (HL), lower high (LH), lower low (LL). Alcista = HH + HL; bajista = LH + LL; si no, lateral. Aprender capítulo 3.",
+      "ru": "Метки swing: higher high (HH), higher low (HL), lower high (LH), lower low (LL). Рост = HH + HL; падение = LH + LL; иначе боковик. Обучение, глава 3.",
+      "pt": "Rotulam swings: higher high (HH), higher low (HL), lower high (LH), lower low (LL). Alta = HH + HL; baixa = LH + LL; senão, lateral. Aprender capítulo 3."
+    },
+    "keywords": {
+      "en": [
+        "hh",
+        "hl",
+        "lh",
+        "ll",
+        "higher high",
+        "structure"
+      ],
+      "de": [
+        "hh",
+        "hl",
+        "lh",
+        "ll",
+        "marktstruktur"
+      ],
+      "tr": [
+        "hh",
+        "hl",
+        "lh",
+        "ll",
+        "yapı"
+      ],
+      "ar": [
+        "hh",
+        "hl",
+        "lh",
+        "ll"
+      ],
+      "es": [
+        "hh",
+        "hl",
+        "lh",
+        "ll",
+        "estructura"
+      ],
+      "ru": [
+        "hh",
+        "hl",
+        "lh",
+        "ll",
+        "структура"
+      ],
+      "pt": [
+        "hh",
+        "hl",
+        "lh",
+        "ll",
+        "estrutura"
+      ]
+    },
+    "link": {
+      "path": "/learn/#ch-3",
+      "label": {
+        "en": "Learn · Structure",
+        "de": "Lernen · Struktur",
+        "tr": "Öğren · Yapı",
+        "ar": "تعلّم · الهيكل",
+        "es": "Aprender · Estructura",
+        "ru": "Обучение · Структура",
+        "pt": "Aprender · Estrutura"
+      }
+    },
+    "related": [
+      "learn-bos",
+      "no-signals"
+    ]
+  },
+  {
+    "id": "learn-buy-fvg-refuse",
+    "q": {
+      "en": "Should I buy the FVG?",
+      "de": "Soll ich das FVG kaufen?",
+      "tr": "FVG’yi almalı mıyım?",
+      "ar": "هل أشتري الـ FVG؟",
+      "es": "¿Debo comprar el FVG?",
+      "ru": "Стоит ли покупать FVG?",
+      "pt": "Devo comprar o FVG?"
+    },
+    "a": {
+      "en": "No. Lotwise does not give buy or sell recommendations or trading signals. Learn explains chart concepts only. Use the calculator to size risk if you already have your own plan.",
+      "de": "Nein. Lotwise gibt keine Kauf-/Verkaufsempfehlungen und keine Trading-Signale. Lernen erklärt nur Chart-Konzepte. Nutze den Rechner für die Risikogröße, wenn du schon einen eigenen Plan hast.",
+      "tr": "Hayır. Lotwise alım-satım önerisi veya sinyal vermez. Öğren yalnızca grafik kavramlarını açıklar. Kendi planınız varsa risk boyutu için hesaplayıcıyı kullanın.",
+      "ar": "لا. لا يقدّم Lotwise توصيات شراء أو بيع ولا إشارات تداول. تعلّم يشرح مفاهيم الرسم فقط. استخدم الحاسبة لتحديد المخاطرة إن كان لديك خطتك الخاصة.",
+      "es": "No. Lotwise no da recomendaciones de compra/venta ni señales. Aprender solo explica conceptos de gráfico. Usa la calculadora para dimensionar riesgo si ya tienes tu propio plan.",
+      "ru": "Нет. Lotwise не даёт рекомендаций купить/продать и не даёт сигналов. Обучение объясняет только понятия графика. Используйте калькулятор для размера риска, если у вас уже есть свой план.",
+      "pt": "Não. O Lotwise não dá recomendações de compra/venda nem sinais. Aprender só explica conceitos de gráfico. Use a calculadora para dimensionar risco se você já tem o próprio plano."
+    },
+    "keywords": {
+      "en": [
+        "buy the fvg",
+        "should i buy",
+        "buy fvg",
+        "sell fvg",
+        "signal"
+      ],
+      "de": [
+        "fvg kaufen",
+        "soll ich kaufen",
+        "signal"
+      ],
+      "tr": [
+        "fvg al",
+        "almalı mıyım",
+        "sinyal"
+      ],
+      "ar": [
+        "أشتري",
+        "fvg",
+        "إشارة"
+      ],
+      "es": [
+        "comprar fvg",
+        "debo comprar",
+        "señal"
+      ],
+      "ru": [
+        "купить fvg",
+        "покупать",
+        "сигнал"
+      ],
+      "pt": [
+        "comprar fvg",
+        "devo comprar",
+        "sinal"
+      ]
+    },
+    "link": {
+      "path": "/learn/#ch-7",
+      "label": {
+        "en": "Learn · FVG",
+        "de": "Lernen · FVG",
+        "tr": "Öğren · FVG",
+        "ar": "تعلّم · FVG",
+        "es": "Aprender · FVG",
+        "ru": "Обучение · FVG",
+        "pt": "Aprender · FVG"
+      }
+    },
+    "related": [
+      "no-signals",
+      "learn-fvg"
+    ]
+  },
+  {
+    "id": "lesson-12",
+    "q": {
+      "en": "Where can I learn market structure terms?",
+      "de": "Wo lerne ich Marktstruktur-Begriffe?",
+      "tr": "Piyasa yapısı terimlerini nerede öğrenebilirim?",
+      "ar": "أين أتعلّم مصطلحات هيكل السوق؟",
+      "es": "¿Dónde aprendo términos de estructura?",
+      "ru": "Где изучить термины структуры рынка?",
+      "pt": "Onde aprender termos de estrutura?"
+    },
+    "a": {
+      "en": "Open the Learn page for chapters on candles, swings, BOS, CHoCH, FVG and more, plus Replay practice. Homepage lesson 12 points there too.",
+      "de": "Öffne die Lernen-Seite mit Kapiteln zu Kerzen, Swings, BOS, CHoCH, FVG und mehr plus Replay-Übung. Lektion 12 auf der Startseite verweist ebenfalls dorthin.",
+      "tr": "Mumlar, swing, BOS, CHoCH, FVG ve daha fazlası için Öğren sayfasını açın; Replay pratiği de var. Ana sayfa ders 12 de oraya yönlendirir.",
+      "ar": "افتح صفحة تعلّم لفصول عن الشموع والـ Swings وBOS وCHoCH وFVG وغيرها مع تمرين Replay. الدرس 12 في الصفحة الرئيسية يشير إليها أيضًا.",
+      "es": "Abre Aprender para capítulos sobre velas, swings, BOS, CHoCH, FVG y más, con práctica en Replay. La lección 12 de la home también enlaza allí.",
+      "ru": "Откройте Обучение: главы о свечах, swings, BOS, CHoCH, FVG и практике в Replay. Урок 12 на главной тоже ведёт туда.",
+      "pt": "Abra Aprender para capítulos sobre candles, swings, BOS, CHoCH, FVG e mais, com prática no Replay. A lição 12 da home também aponta para lá."
+    },
+    "keywords": {
+      "en": [
+        "lesson 12",
+        "market structure",
+        "smart money",
+        "learn"
+      ],
+      "de": [
+        "lektion 12",
+        "marktstruktur",
+        "smart money",
+        "lernen"
+      ],
+      "tr": [
+        "ders 12",
+        "piyasa yapısı",
+        "öğren"
+      ],
+      "ar": [
+        "درس 12",
+        "هيكل",
+        "تعلّم"
+      ],
+      "es": [
+        "lección 12",
+        "estructura",
+        "aprender"
+      ],
+      "ru": [
+        "урок 12",
+        "структура",
+        "обучение"
+      ],
+      "pt": [
+        "lição 12",
+        "estrutura",
+        "aprender"
+      ]
+    },
+    "link": {
+      "path": "/learn/",
+      "label": {
+        "en": "Learn",
+        "de": "Lernen",
+        "tr": "Öğren",
+        "ar": "تعلّم",
+        "es": "Aprender",
+        "ru": "Обучение",
+        "pt": "Aprender"
+      }
+    },
+    "related": [
+      "learn-fvg",
+      "no-signals"
+    ]
   }
 ];

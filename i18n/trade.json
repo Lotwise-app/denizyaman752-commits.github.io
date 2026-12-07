@@ -161,7 +161,11 @@
     "metalGold": "ذهب (XAU/USDT)",
     "metalSilver": "فضة (XAG/USDT)",
     "metalNote": "عقد دائم على OKX (السعر بـ USDT) — ليس مطابقًا لسعر الذهب الفوري XAU/USD.",
-    "langAria": "اللغة"
+    "langAria": "اللغة",
+    "learnAid": "مساعدة التعلّم: الهيكل · FVG",
+    "learnAidNote": "يُكتشف تلقائيًا – مساعدة تعلّم وليست إشارة.",
+    "learnMore": "تعلّم →",
+    "navLearn": "تعلّم"
   },
   "es": {
     "navCalc": "Calculadora",
@@ -325,7 +329,11 @@
     "metalGold": "Oro (XAU/USDT)",
     "metalSilver": "Plata (XAG/USDT)",
     "metalNote": "Contrato perpetuo en OKX (precio en USDT) — no es idéntico al spot XAU/USD.",
-    "langAria": "Idioma"
+    "langAria": "Idioma",
+    "learnAid": "Ayuda de aprendizaje: Estructura · FVG",
+    "learnAidNote": "Detectado automáticamente – ayuda de aprendizaje, no una señal.",
+    "learnMore": "Aprender →",
+    "navLearn": "Aprender"
   },
   "ru": {
     "navCalc": "Калькулятор",
@@ -489,7 +497,11 @@
     "metalGold": "Золото (XAU/USDT)",
     "metalSilver": "Серебро (XAG/USDT)",
     "metalNote": "Бессрочный контракт на OKX (цена в USDT) — не совпадает со спотом XAU/USD.",
-    "langAria": "Язык"
+    "langAria": "Язык",
+    "learnAid": "Подсказка обучения: Структура · FVG",
+    "learnAidNote": "Определяется автоматически – подсказка обучения, не сигнал.",
+    "learnMore": "Обучение →",
+    "navLearn": "Обучение"
   },
   "pt": {
     "navCalc": "Calculadora",
@@ -653,6 +665,10 @@
     "metalGold": "Ouro (XAU/USDT)",
     "metalSilver": "Prata (XAG/USDT)",
     "metalNote": "Contrato perpétuo na OKX (preço em USDT) — não é igual ao spot XAU/USD.",
-    "langAria": "Idioma"
+    "langAria": "Idioma",
+    "learnAid": "Ajuda de aprendizado: Estrutura · FVG",
+    "learnAidNote": "Detectado automaticamente – ajuda de aprendizado, não um sinal.",
+    "learnMore": "Aprender →",
+    "navLearn": "Aprender"
   }
 }

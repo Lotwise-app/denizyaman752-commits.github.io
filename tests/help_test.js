@@ -154,5 +154,18 @@ function loadHelp(lang, opts) {
     "EN unavailable sentence exact");
 }
 
+{
+  const ctx = loadHelp("en");
+  const fvg = ctx.LotwiseHelp.ask("What is an FVG?");
+  ok(fvg.type === "hit" && /Fair Value Gap|3-candle/i.test(fvg.answer || ""), "FVG help hit");
+  ok(fvg.link && /learn|#ch-7/i.test(fvg.link.href || ""), "FVG help links to learn ch-7");
+  const buy = ctx.LotwiseHelp.ask("Should I buy the FVG?");
+  ok((buy.type === "hit" || buy.type === "refuse") &&
+    /does not give|no.*signal|not.*recommend|recommendations or signals/i.test(buy.answer || ""),
+    "refuses buy-the-FVG as signals");
+  const bos = ctx.LotwiseHelp.ask("What is BOS?");
+  ok(bos.type === "hit" && /Close/i.test(bos.answer || ""), "BOS help mentions Close");
+}
+
 console.log(passed + " passed, " + failed + " failed");
 process.exit(failed ? 1 : 0);
