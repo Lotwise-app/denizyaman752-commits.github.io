@@ -64,6 +64,7 @@ header{border-bottom:1px solid var(--line);background:linear-gradient(180deg,#0E
         <a href="./" aria-current="page" data-i18n="navCalc">Hesaplayıcı</a>
         <a href="trade/" data-i18n="navTrade">Pratik</a>
         <a href="journal/" data-i18n="navJournal">Günlük</a>
+        <a href="markets/" data-i18n="navMarkets">Piyasa bugün</a>
       </nav>
       <div class="lang" role="group" aria-label="Language">
         <a href="/" hreflang="en" data-lang="en" >EN</a>
@@ -227,7 +228,7 @@ footer a{color:var(--ink)}
 <footer>
   <div class="wrap">
     <div data-i18n="disclaimer">Sadece hesaplama. Sinyal yok, otomatik işlem yok, yatırım tavsiyesi değildir. Teminat ve maliyetler tahminidir; fiyat boşluklarında zarar daha büyük olabilir. Tasfiye yalnızca bir tahmindir (6. derse bakın) – her borsa farklı hesaplar.</div>
-    <div>Lotwise v1.4.1 · <span data-i18n="free">ücretsiz ve açık kaynak</span> (MIT) · <a href="https://github.com/denizyaman752-commits/trading-companion">GitHub</a> · <a href="https://github.com/denizyaman752-commits/trading-companion/issues" data-i18n="bug">Hata bildir</a> · <a href="https://github.com/denizyaman752-commits/denizyaman752-commits.github.io/blob/main/CHANGELOG.md" data-i18n="changes">Değişiklikler</a> · <a href="kontakt/" data-i18n="navContact">İletişim</a> · <a href="datenschutz/" data-i18n="navPrivacy">Gizlilik</a></div>
+    <div>Lotwise v1.5 · <span data-i18n="free">ücretsiz ve açık kaynak</span> (MIT) · <a href="https://github.com/denizyaman752-commits/trading-companion">GitHub</a> · <a href="https://github.com/denizyaman752-commits/trading-companion/issues" data-i18n="bug">Hata bildir</a> · <a href="https://github.com/denizyaman752-commits/denizyaman752-commits.github.io/blob/main/CHANGELOG.md" data-i18n="changes">Değişiklikler</a> · <a href="kontakt/" data-i18n="navContact">İletişim</a> · <a href="datenschutz/" data-i18n="navPrivacy">Gizlilik</a></div>
   </div>
 </footer>
 <script src="../engine.js?v=c8d100cb"></script>
@@ -783,6 +784,7 @@ var __spreadProps = (a, b) => __defProps(a, __getOwnPropDescs(b));
       navCalc: "Calculator",
       navTrade: "Practice",
       navJournal: "Journal",
+      navMarkets: "Markets today",
       tabPs: "Position size + R:R",
       tabPnl: "Trade PnL",
       tabBe: "Break-even",
@@ -964,6 +966,7 @@ var __spreadProps = (a, b) => __defProps(a, __getOwnPropDescs(b));
       navCalc: "Rechner",
       navTrade: "\xDCben",
       navJournal: "Journal",
+      navMarkets: "Markt heute",
       tabPs: "Positionsgr\xF6\xDFe + R:R",
       tabPnl: "Gewinn/Verlust",
       tabBe: "Break-even",
@@ -1145,6 +1148,7 @@ var __spreadProps = (a, b) => __defProps(a, __getOwnPropDescs(b));
       navCalc: "Hesaplay\u0131c\u0131",
       navTrade: "Pratik",
       navJournal: "G\xFCnl\xFCk",
+      navMarkets: "Piyasa bug\xFCn",
       tabPs: "Pozisyon + R:R",
       tabPnl: "K\xE2r/Zarar",
       tabBe: "Ba\u015Faba\u015F",
@@ -1287,6 +1291,33 @@ var __spreadProps = (a, b) => __defProps(a, __getOwnPropDescs(b));
     if (savedUnit === "%" || savedUnit === "USDT") riskUnit = savedUnit;
   } catch (e) {
   }
+  let marketsEntryOverride = null;
+  (function readMarketsDeepLink() {
+    try {
+      const q = new URLSearchParams(location.search);
+      const qp = q.get("pair");
+      const qe = q.get("entry");
+      if (qp && PAIRS.indexOf(qp) >= 0) {
+        pair = qp;
+        try {
+          localStorage.setItem("lw_pair", qp);
+        } catch (e) {
+        }
+      }
+      if (qe) marketsEntryOverride = String(qe).trim().replace(",", ".");
+      else {
+        const se = localStorage.getItem("lw_markets_entry");
+        if (se) {
+          marketsEntryOverride = String(se).trim().replace(",", ".");
+          try {
+            localStorage.removeItem("lw_markets_entry");
+          } catch (e) {
+          }
+        }
+      }
+    } catch (e) {
+    }
+  })();
   const $ = (s) => document.querySelector(s);
   const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
   const t = (k) => {
@@ -1394,6 +1425,23 @@ var __spreadProps = (a, b) => __defProps(a, __getOwnPropDescs(b));
   async function seedExamplePrices(base) {
     if (userEditedPs) return;
     const my = ++seedSeq;
+    if (marketsEntryOverride) {
+      try {
+        const entry = stripTrailZeros2(marketsEntryOverride);
+        if (D(entry).gt("0")) {
+          marketsEntryOverride = null;
+          const tick = FALLBACK_TICK[base] || null;
+          if (my !== seedSeq || userEditedPs) return;
+          writePsLevels2(exampleTradeLevels({ side, entry, tick }));
+          stopCoach = false;
+          showNetNote2();
+          compute2();
+          return;
+        }
+      } catch (e) {
+        marketsEntryOverride = null;
+      }
+    }
     try {
       const got = await fetchTickerPriceOnly(base);
       if (my !== seedSeq || userEditedPs) return;
@@ -1808,10 +1856,10 @@ var __spreadProps = (a, b) => __defProps(a, __getOwnPropDescs(b));
 }
 </script>
 
-<script src="../lotwise-pwa.js?v=5bda737a"></script>
+<script src="../lotwise-pwa.js?v=4c2a0dcc"></script>
 <script src="../lotwise-native.js?v=476421c7"></script>
 <script src="../lotwise-config.js?v=c2f7352c"></script>
-<script src="../help-data.js?v=12cf4a37"></script>
+<script src="../help-data.js?v=e57556fa"></script>
 <script src="../lotwise-help.js?v=f5dc773e"></script>
 <script src="../lotwise-chat.js?v=9811aaa3"></script>
 </body></html>

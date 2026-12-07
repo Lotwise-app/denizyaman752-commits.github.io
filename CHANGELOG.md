@@ -1,5 +1,13 @@
 # Changelog
 
+## v1.5
+
+### Markets today
+- New `/markets/` page (EN/DE/TR): BTC, ETH, gold (XAU), silver (XAG) with price, change since 00:00 UTC, prior-day / week / month highs–lows, UTC session ranges, crypto funding, mini 1h chart, and “Open in calculator”.
+- Static US calendar (FOMC, CPI, NFP, PCE) from federalreserve.gov / bls.gov / bea.gov only; offline-capable explanations; prices stay online-only.
+- Help assistant: CPI, NFP, FOMC, prior-day high, active session (+ Markets today overview).
+- Service worker cache `lotwise-v1.5`; update bar still prompts reload after a new version activates.
+
 ## v1.4.1
 
 ### Live-test fixes (mobile / help / prices)

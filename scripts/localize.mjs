@@ -77,6 +77,28 @@ export const PAGE_SPECS = [
     },
   },
   {
+    src: path.join("markets", "index.html"),
+    key: "markets",
+    enPath: "/markets/",
+    meta: {
+      en: {
+        title: "Lotwise – Markets today (Gold & Crypto)",
+        description:
+          "Daily facts for BTC, ETH, gold and silver: price, prior-day and session highs/lows, US calendar. Information only – no signals.",
+      },
+      de: {
+        title: "Lotwise – Markt heute (Gold & Krypto)",
+        description:
+          "Tägliche Fakten zu BTC, ETH, Gold und Silber: Preis, Vortag- und Session-Hoch/Tief, US-Kalender. Nur Information – keine Signale.",
+      },
+      tr: {
+        title: "Lotwise – Piyasa bugün (Altın & Kripto)",
+        description:
+          "BTC, ETH, altın ve gümüş için günlük bilgiler: fiyat, önceki gün ve seans yüksek/düşük, ABD takvimi. Yalnızca bilgi – sinyal yok.",
+      },
+    },
+  },
+  {
     src: path.join("kontakt", "index.html"),
     key: "kontakt",
     enPath: "/kontakt/",

@@ -103,6 +103,7 @@ footer a{color:var(--ink)}
         <a href="../" data-i18n="navCalc">Calculator</a>
         <a href="../trade/" data-i18n="navTrade">Practice</a>
         <a href="./" aria-current="page" data-i18n="navJournal">Journal</a>
+        <a href="../markets/" data-i18n="navMarkets">Markets today</a>
       </nav>
       <div class="lang" role="group" aria-label="Language">
         <a href="/journal/" hreflang="en" data-lang="en" aria-current="page">EN</a>
@@ -240,7 +241,7 @@ footer a{color:var(--ink)}
 <footer>
   <div class="wrap">
     <div data-i18n="disclaimer">Journal data stays in this browser (localStorage). Export backups regularly. Safari may delete unused site data after 7 days – add Lotwise to your Home Screen.</div>
-    <div>Lotwise v1.4.1 · <a href="../" data-i18n="navCalc">Calculator</a> · <a href="../trade/" data-i18n="navTrade">Practice</a> · <a href="../kontakt/" data-i18n="navContact">Contact</a> · <a href="../datenschutz/" data-i18n="navPrivacy">Privacy</a></div>
+    <div>Lotwise v1.5 · <a href="../" data-i18n="navCalc">Calculator</a> · <a href="../trade/" data-i18n="navTrade">Practice</a> · <a href="../kontakt/" data-i18n="navContact">Contact</a> · <a href="../datenschutz/" data-i18n="navPrivacy">Privacy</a></div>
   </div>
 </footer>
 
@@ -251,7 +252,7 @@ footer a{color:var(--ink)}
 {
 const T = {
   en: {
-    navCalc:"Calculator", navTrade:"Practice", navJournal:"Journal", navContact:"Contact", navPrivacy:"Privacy", exOther:"Other",
+    navCalc:"Calculator", navTrade:"Practice", navJournal:"Journal", navMarkets:"Markets today", navContact:"Contact", navPrivacy:"Privacy", exOther:"Other",
     title:"Real-trade journal & psychology",
     lead:"Log your real trades on this device only. Checklists, rule-break costs and stats – no login, no server.",
     tabNew:"New trade", tabList:"Trades", tabStats:"Statistics", tabGuide:"Psychology guide",
@@ -297,7 +298,7 @@ const T = {
     invalid:"Please enter valid numbers.", importBad:"This file is not a Lotwise journal export."
   },
   de: {
-    navCalc:"Rechner", navTrade:"Üben", navJournal:"Journal", navContact:"Kontakt", navPrivacy:"Datenschutz", exOther:"Andere",
+    navCalc:"Rechner", navTrade:"Üben", navJournal:"Journal", navMarkets:"Markt heute", navContact:"Kontakt", navPrivacy:"Datenschutz", exOther:"Andere",
     title:"Echte Trades & Psychologie",
     lead:"Logge echte Trades nur auf diesem Gerät. Checklisten, Kosten der Regelbrüche und Statistik – kein Login, kein Server.",
     tabNew:"Neuer Trade", tabList:"Trades", tabStats:"Statistik", tabGuide:"Psychologie-Guide",
@@ -343,7 +344,7 @@ const T = {
     invalid:"Bitte gültige Zahlen eingeben.", importBad:"Diese Datei ist kein Lotwise-Journal-Export."
   },
   tr: {
-    navCalc:"Hesaplayıcı", navTrade:"Pratik", navJournal:"Günlük", navContact:"İletişim", navPrivacy:"Gizlilik", exOther:"Diğer",
+    navCalc:"Hesaplayıcı", navTrade:"Pratik", navJournal:"Günlük", navMarkets:"Piyasa bugün", navContact:"İletişim", navPrivacy:"Gizlilik", exOther:"Diğer",
     title:"Gerçek işlem günlüğü & psikoloji",
     lead:"Gerçek işlemleri yalnızca bu cihazda kaydet. Kontrol listeleri, kural ihlali maliyeti ve istatistik – giriş yok, sunucu yok.",
     tabNew:"Yeni işlem", tabList:"İşlemler", tabStats:"İstatistik", tabGuide:"Psikoloji rehberi",

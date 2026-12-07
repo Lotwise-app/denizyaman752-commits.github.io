@@ -662,5 +662,127 @@ var LOTWISE_HELP_DATA = [
     },
     link: { path: "/trade/", label: { en: "Practice", de: "Üben", tr: "Pratik" } },
     related: ["paper-vs-real", "replay-practice", "journal-why"]
-  }
+  },
+
+  {
+    id: "what-is-cpi",
+    q: {
+      en: "What is CPI?",
+      de: "Was ist CPI?",
+      tr: "CPI nedir?"
+    },
+    a: {
+      en: "CPI (Consumer Price Index) measures US consumer inflation. Lotwise lists official BLS release times on Markets today. Large moves in gold and crypto are possible on the release – that is information, not a signal.",
+      de: "CPI (Consumer Price Index) misst die Inflation in den USA. Lotwise listet die offiziellen BLS-Termine unter Markt heute. Am Termin sind große Kursbewegungen bei Gold und Krypto möglich – das ist Information, kein Signal.",
+      tr: "CPI (Consumer Price Index) ABD tüketici enflasyonunu ölçer. Lotwise resmi BLS saatlerini Piyasa bugün’de listeler. Açıklamada altın ve kripto’da büyük hareketler olabilir – bu bilgi, sinyal değildir."
+    },
+    keywords: {
+      en: ["cpi", "inflation", "consumer price", "bls"],
+      de: ["cpi", "inflation", "verbraucherpreise"],
+      tr: ["cpi", "enflasyon", "tüketici"]
+    },
+    link: { path: "/markets/", label: { en: "Markets today", de: "Markt heute", tr: "Piyasa bugün" } },
+    related: ["what-is-nfp", "what-is-fomc", "markets-today"]
+  },
+  {
+    id: "what-is-nfp",
+    q: {
+      en: "What is NFP?",
+      de: "Was ist NFP?",
+      tr: "NFP nedir?"
+    },
+    a: {
+      en: "NFP usually means the US Employment Situation report (nonfarm payrolls) from BLS. Official dates are on Markets today. It often moves the US dollar, gold and crypto – still not a trade signal.",
+      de: "NFP meint meist den US-Arbeitsmarktbericht (Employment Situation) von BLS. Offizielle Termine stehen unter Markt heute. Er bewegt oft US-Dollar, Gold und Krypto – trotzdem kein Handelssignal.",
+      tr: "NFP genellikle BLS’nin ABD istihdam raporunu (Employment Situation) kasteder. Resmi tarihler Piyasa bugün’de. Dolar, altın ve kriptoyu sık hareket ettirir – yine de işlem sinyali değildir."
+    },
+    keywords: {
+      en: ["nfp", "payrolls", "employment", "jobs"],
+      de: ["nfp", "arbeitsmarkt", "beschäftigung", "payroll"],
+      tr: ["nfp", "istihdam", "istihdam raporu", "işsizlik"]
+    },
+    link: { path: "/markets/", label: { en: "Markets today", de: "Markt heute", tr: "Piyasa bugün" } },
+    related: ["what-is-cpi", "what-is-fomc"]
+  },
+  {
+    id: "what-is-fomc",
+    q: {
+      en: "What is FOMC?",
+      de: "Was ist FOMC?",
+      tr: "FOMC nedir?"
+    },
+    a: {
+      en: "The FOMC is the Federal Reserve committee that sets US interest rates. Lotwise shows official meeting/decision times from federalreserve.gov on Markets today. Moves can be large; Lotwise never recommends a direction.",
+      de: "Das FOMC ist der Zinssausschuss der US-Notenbank. Lotwise zeigt offizielle Termine von federalreserve.gov unter Markt heute. Bewegungen können groß sein; Lotwise empfiehlt keine Richtung.",
+      tr: "FOMC, ABD Merkez Bankası’nın faiz kararını alan komitedir. Lotwise federalreserve.gov’daki resmi saatleri Piyasa bugün’de gösterir. Hareketler büyük olabilir; Lotwise yön önermez."
+    },
+    keywords: {
+      en: ["fomc", "fed", "rate decision", "interest rate"],
+      de: ["fomc", "fed", "zinsentscheid", "notenbank"],
+      tr: ["fomc", "fed", "faiz", "merkez bankası"]
+    },
+    link: { path: "/markets/", label: { en: "Markets today", de: "Markt heute", tr: "Piyasa bugün" } },
+    related: ["what-is-cpi", "what-is-nfp"]
+  },
+  {
+    id: "prior-day-high",
+    q: {
+      en: "What does prior-day high mean?",
+      de: "Was bedeutet Vortag-Hoch?",
+      tr: "Önceki gün yüksek ne demek?"
+    },
+    a: {
+      en: "Prior-day high/low are the highest and lowest traded prices of the previous UTC day (00:00–24:00 UTC). They are past facts on Markets today, not a forecast or signal.",
+      de: "Vortag-Hoch/-Tief sind der höchste und tiefste gehandelte Preis des vorherigen UTC-Tages (00:00–24:00 UTC). Auf Markt heute sind das vergangene Fakten, keine Vorhersage und kein Signal.",
+      tr: "Önceki gün yüksek/düşük, bir önceki UTC gününün (00:00–24:00 UTC) en yüksek ve en düşük işlem fiyatıdır. Piyasa bugün’de geçmiş bilgidir; tahmin veya sinyal değildir."
+    },
+    keywords: {
+      en: ["prior day", "yesterday high", "previous day", "high low"],
+      de: ["vortag", "vortag-hoch", "gestern", "hoch tief"],
+      tr: ["önceki gün", "dün", "yüksek", "düşük"]
+    },
+    link: { path: "/markets/", label: { en: "Markets today", de: "Markt heute", tr: "Piyasa bugün" } },
+    related: ["which-session", "markets-today"]
+  },
+  {
+    id: "which-session",
+    q: {
+      en: "Which session is active now?",
+      de: "Welche Session ist gerade?",
+      tr: "Şu an hangi seans?"
+    },
+    a: {
+      en: "On Markets today, sessions are in UTC: Asia 00–08, London 07–16, New York 13–22. Overlaps are possible (e.g. London and New York). The live session(s) are marked on each market card.",
+      de: "Unter Markt heute gelten Sessions in UTC: Asien 00–08, London 07–16, New York 13–22. Überlappungen sind möglich. Die laufende(n) Session(s) sind auf jeder Marktkarte markiert.",
+      tr: "Piyasa bugün’de seanslar UTC’dir: Asya 00–08, Londra 07–16, New York 13–22. Çakışmalar olabilir. Canlı seans(lar) her piyasa kartında işaretlenir."
+    },
+    keywords: {
+      en: ["session", "asia", "london", "new york", "utc", "which session"],
+      de: ["session", "asien", "london", "new york", "sitzung"],
+      tr: ["seans", "asya", "londra", "new york", "oturum"]
+    },
+    link: { path: "/markets/", label: { en: "Markets today", de: "Markt heute", tr: "Piyasa bugün" } },
+    related: ["prior-day-high", "markets-today"]
+  },
+  {
+    id: "markets-today",
+    q: {
+      en: "What is Markets today?",
+      de: "Was ist Markt heute?",
+      tr: "Piyasa bugün nedir?"
+    },
+    a: {
+      en: "Markets today shows factual highs/lows, session ranges and a static US calendar for BTC, ETH, gold and silver. No signals and no recommendations. Prices need a network; the calendar works offline.",
+      de: "Markt heute zeigt Fakten zu Hoch/Tief, Sessions und einen statischen US-Kalender für BTC, ETH, Gold und Silber. Keine Signale und keine Empfehlungen. Preise brauchen Netz; der Kalender funktioniert offline.",
+      tr: "Piyasa bugün; BTC, ETH, altın ve gümüş için yüksek/düşük, seans aralıkları ve sabit ABD takvimini gösterir. Sinyal ve öneri yoktur. Fiyatlar ağ ister; takvim çevrimdışı çalışır."
+    },
+    keywords: {
+      en: ["markets today", "gold", "silver", "calendar", "session"],
+      de: ["markt heute", "gold", "silber", "kalender", "session"],
+      tr: ["piyasa bugün", "altın", "gümüş", "takvim", "seans"]
+    },
+    link: { path: "/markets/", label: { en: "Markets today", de: "Markt heute", tr: "Piyasa bugün" } },
+    related: ["what-is-cpi", "prior-day-high", "which-session"]
+  },
+
 ];
