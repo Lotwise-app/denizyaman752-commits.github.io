@@ -29,6 +29,7 @@ const MARKETS_EXTRA = new Set([
   "title", "lead", "disclaimer", "loading", "loadFail", "sinceUtc", "dataFrom",
   "prevDay", "thisWeek", "thisMonth", "sessions", "sess_asia", "sess_london", "sess_newyork",
   "liveSession", "funding", "nextFunding", "openCalc",
+  "lblHigh", "lblLow", "lblClose", "lblCurrent",
   "linePrevH", "linePrevL", "lineWeekH", "lineWeekL",
   "calTitle", "calDisclaimer", "nextEvent", "today", "thisWeekCal",
   "noneToday", "noneWeek", "now"

@@ -8,8 +8,10 @@
 
   var MathH = typeof LotwiseMarketsMath !== "undefined" ? LotwiseMarketsMath : null;
   var Cal = typeof LotwiseCalendar !== "undefined" ? LotwiseCalendar : null;
-  var lang = (document.documentElement.getAttribute("lang") || "en").slice(0, 2);
-  if (lang !== "de" && lang !== "tr") lang = "en";
+  var lang = (document.documentElement.getAttribute("lang") || "en").toLowerCase();
+  if (lang.indexOf("pt") === 0) lang = "pt";
+  else lang = lang.slice(0, 2);
+  if (["en", "de", "tr", "ar", "es", "ru", "pt"].indexOf(lang) < 0) lang = "en";
 
   var MARKETS = [
     { id: "BTC", label: "BTC/USDT", kind: "crypto", okx: "BTC", binance: "BTC" },
@@ -23,33 +25,53 @@
     return dict[key] != null ? dict[key] : key;
   }
 
+  function fmtNumber(n, digits) {
+    if (n == null || !isFinite(n)) return "—";
+    var d = digits != null ? digits : 2;
+    var s = Number(n).toFixed(d);
+    var neg = s.charAt(0) === "-";
+    if (neg) s = s.slice(1);
+    var parts = s.split(".");
+    var i = parts[0];
+    var f = parts[1] || "";
+    f = f.replace(/0+$/, "");
+    var th = (lang === "en" || lang === "ar") ? "," : (lang === "ru" ? "\u00a0" : ".");
+    var dp = (lang === "en" || lang === "ar") ? "." : ",";
+    i = i.replace(/\B(?=(\d{3})+(?!\d))/g, th);
+    return (neg ? "−" : "") + i + (f ? dp + f : "");
+  }
+
   function fmtPrice(n, digits) {
     if (n == null || !isFinite(n)) return "—";
     var d = digits != null ? digits : (Math.abs(n) >= 1000 ? 2 : Math.abs(n) >= 1 ? 4 : 6);
-    var s = Number(n).toFixed(d).replace(/\.?0+$/, "");
-    if (lang === "de" || lang === "tr") s = s.replace(".", ",");
-    return s;
+    // Trim trailing zeros after locale formatting by choosing digits, then fmtNumber
+    var raw = Number(n).toFixed(d).replace(/\.?0+$/, "");
+    var frac = raw.indexOf(".") >= 0 ? raw.split(".")[1].length : 0;
+    return fmtNumber(n, frac);
   }
 
   function fmtPct(n) {
     if (n == null || !isFinite(n)) return "—";
     var sign = n > 0 ? "+" : "";
-    var s = sign + n.toFixed(2);
-    if (lang === "de" || lang === "tr") s = s.replace(".", ",");
-    return s + " %";
+    return sign + fmtNumber(n, 2) + " %";
   }
 
   function fmtFunding(n) {
     if (n == null || !isFinite(n)) return "—";
-    var s = (n * 100).toFixed(4);
-    if (lang === "de" || lang === "tr") s = s.replace(".", ",");
-    return s + " %";
+    return fmtNumber(n * 100, 4) + " %";
   }
 
   function fmtLocal(isoOrMs) {
     var d = new Date(typeof isoOrMs === "number" ? isoOrMs : Date.parse(isoOrMs));
+    var locale =
+      lang === "tr" ? "tr-TR" :
+      lang === "de" ? "de-DE" :
+      lang === "es" ? "es-ES" :
+      lang === "ru" ? "ru-RU" :
+      lang === "pt" ? "pt-BR" :
+      lang === "ar" ? "ar" : "en-GB";
     try {
-      return new Intl.DateTimeFormat(lang === "tr" ? "tr-TR" : lang === "de" ? "de-DE" : "en-GB", {
+      return new Intl.DateTimeFormat(locale, {
         dateStyle: "medium", timeStyle: "short"
       }).format(d);
     } catch (e) {
@@ -213,11 +235,15 @@
     });
   }
 
-  function hlRow(label, stats) {
+  function hlRow(label, stats, thirdKind) {
+    // thirdKind: "close" (prior day) or "current" (week/month ongoing)
     if (!stats) return "<div class=\"row\"><span>" + label + "</span><span>—</span></div>";
+    var thirdLbl = thirdKind === "close" ? t("lblClose") : t("lblCurrent");
+    var thirdVal = stats.close != null ? fmtPrice(stats.close) : "—";
     return "<div class=\"row\"><span>" + label + "</span><span class=\"num\">" +
-      fmtPrice(stats.high) + " / " + fmtPrice(stats.low) +
-      (stats.close != null ? " · " + fmtPrice(stats.close) : "") +
+      t("lblHigh") + " " + fmtPrice(stats.high) +
+      " · " + t("lblLow") + " " + fmtPrice(stats.low) +
+      " · " + thirdLbl + " " + thirdVal +
       "</span></div>";
   }
 
@@ -235,7 +261,9 @@
     var sessions = (data.sessions || []).map(function (s) {
       var name = t("sess_" + s.id);
       var act = s.active ? " active" : "";
-      var hl = (s.high != null) ? (fmtPrice(s.high) + " / " + fmtPrice(s.low)) : "—";
+      var hl = (s.high != null)
+        ? (t("lblHigh") + " " + fmtPrice(s.high) + " · " + t("lblLow") + " " + fmtPrice(s.low))
+        : "—";
       return "<div class=\"sess" + act + "\"><strong>" + name + "</strong><span class=\"num\">" + hl + "</span>" +
         (s.active ? "<em>" + t("liveSession") + "</em>" : "") + "</div>";
     }).join("");
@@ -255,9 +283,9 @@
       "<div class=\"price-line\"><span class=\"big num\">" + fmtPrice(last) + "</span>" +
       "<span class=\"chg " + chgCls + "\">" + fmtPct(chg) + " <small>" + t("sinceUtc") + "</small></span></div>" +
       "<p class=\"src\">" + t("dataFrom") + " " + (data.source || "") + "</p>" +
-      hlRow(t("prevDay"), data.prevDay) +
-      hlRow(t("thisWeek"), data.week) +
-      hlRow(t("thisMonth"), data.month) +
+      hlRow(t("prevDay"), data.prevDay, "close") +
+      hlRow(t("thisWeek"), data.week, "current") +
+      hlRow(t("thisMonth"), data.month, "current") +
       "<div class=\"sess-wrap\"><div class=\"sess-title\">" + t("sessions") + "</div>" + sessions + "</div>" +
       fundHtml +
       "<canvas class=\"mini\" height=\"140\" aria-label=\"" + mkt.label + " chart\"></canvas>" +

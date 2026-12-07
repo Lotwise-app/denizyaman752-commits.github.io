@@ -1,0 +1,69 @@
+/* Shared chrome: mobile header/nav – no page-wide horizontal scroll */
+@media (max-width: 760px) {
+  html, body {
+    overflow-x: clip;
+    max-width: 100%;
+  }
+  .wrap {
+    padding-left: max(4vw, 16px);
+    padding-right: max(4vw, 16px);
+    max-width: 100%;
+  }
+  header .top,
+  .top {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    column-gap: 12px;
+    row-gap: 10px;
+    width: 100%;
+    max-width: 100%;
+  }
+  header .brand,
+  .top > .brand {
+    grid-column: 1;
+    grid-row: 1;
+    min-width: 0;
+  }
+  header .lang,
+  .top > .lang {
+    grid-column: 2;
+    grid-row: 1;
+    justify-self: end;
+    max-width: 100%;
+  }
+  header .nav,
+  .top > .nav {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    display: flex;
+    flex-wrap: nowrap;
+    gap: 4px;
+    overflow-x: auto;
+    overflow-y: hidden;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    max-width: 100%;
+    width: 100%;
+    min-width: 0;
+    padding-bottom: 2px;
+  }
+  header .nav::-webkit-scrollbar,
+  .top > .nav::-webkit-scrollbar {
+    display: none;
+  }
+  header .nav a,
+  .top > .nav a {
+    flex: 0 0 auto;
+    white-space: nowrap;
+  }
+  .lang-select {
+    max-width: min(46vw, 180px);
+  }
+}
+@media (max-width: 760px) {
+  html[dir="rtl"] header .nav,
+  html[dir="rtl"] .top > .nav {
+    flex-direction: row-reverse;
+  }
+}

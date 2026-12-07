@@ -113,6 +113,7 @@ footer a{color:var(--ink)}
 <link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
 <link rel="stylesheet" href="../../lotwise-fonts.css">
 <link rel="stylesheet" href="../../lotwise-rtl.css">
+<link rel="stylesheet" href="../../lotwise-chrome.css">
 <style>.lang-select{appearance:none;background:var(--panel2,#16213A);border:1px solid var(--line,#24314F);border-radius:8px;color:var(--ink,#E6ECF7);padding:6px 28px 6px 10px;font:600 13px/1.2 Inter,system-ui,sans-serif;min-height:36px;cursor:pointer}.lang{background:transparent;border:0;padding:0}.visually-hidden{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);border:0}</style>
 </head>
 <body>
@@ -224,7 +225,7 @@ footer a{color:var(--ink)}
 <footer>
   <div class="wrap">
     <p data-i18n="disclaimer">محاكاة للتعلم. لا إشارات ولا نصائح استثمارية. التنفيذ والرسوم وقواعد التصفية الفعلية تختلف حسب المنصة. بيانات سوق عامة من Binance وOKX وBybit ومنصات أخرى.</p>
-    <p>Lotwise v1.5 · <a href="../" data-i18n="navCalc">الحاسبة</a> · <a href="../journal/" data-i18n="navJournal">اليومية</a> · <a href="https://github.com/denizyaman752-commits/trading-companion">GitHub</a> · <a href="https://github.com/denizyaman752-commits/trading-companion/issues" data-i18n="bug">الإبلاغ عن خلل</a> · <a href="../kontakt/" data-i18n="navContact">اتصل بنا</a> · <a href="../datenschutz/" data-i18n="navPrivacy">الخصوصية</a> · <a href="https://github.com/denizyaman752-commits/denizyaman752-commits.github.io/issues/new?template=translation.yml" data-i18n="reportTranslation">الإبلاغ عن مشكلة في الترجمة</a></p>
+    <p>Lotwise v1.5.1 · <a href="../" data-i18n="navCalc">الحاسبة</a> · <a href="../journal/" data-i18n="navJournal">اليومية</a> · <a href="https://github.com/denizyaman752-commits/trading-companion">GitHub</a> · <a href="https://github.com/denizyaman752-commits/trading-companion/issues" data-i18n="bug">الإبلاغ عن خلل</a> · <a href="../kontakt/" data-i18n="navContact">اتصل بنا</a> · <a href="../datenschutz/" data-i18n="navPrivacy">الخصوصية</a> · <a href="https://github.com/denizyaman752-commits/denizyaman752-commits.github.io/issues/new?template=translation.yml" data-i18n="reportTranslation">الإبلاغ عن مشكلة في الترجمة</a></p>
   </div>
 </footer>
 
@@ -1499,7 +1500,7 @@ function fmt(x, places) {
   if (neg) s = s.slice(1);
   const parts = s.split(".");
   let i = parts[0];
-  const th = lang === "en" ? "," : lang === "ru" ? "\xA0" : lang === "ar" ? "" : ".";
+  const th = lang === "en" || lang === "ar" ? "," : lang === "ru" ? "\xA0" : ".";
   const dp = lang === "en" || lang === "ar" ? "." : ",";
   if (th) i = i.replace(/\B(?=(\d{3})+(?!\d))/g, th);
   return (neg ? "\u2212" : "") + i + (parts[1] ? dp + parts[1] : "");

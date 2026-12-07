@@ -1,5 +1,15 @@
 # Changelog
 
+## v1.5.1
+
+### Live-test fixes (Markets today / mobile / prices)
+- Mobile (&lt;760px): header nav is a horizontal scroll strip so long labels (AR/RU) no longer force a page-wide scrollbar; logo keeps normal side padding.
+- Markets cards: every prior-day / week / month value is labeled (High / Low / Close or High / Low / Current); sessions show labeled High / Low.
+- Single disclaimer only (“Information only…”) – lead no longer repeats the prediction warning.
+- Prices use locale thousand separators (markets, calculator ticket, practice).
+- “Open in calculator” keeps the current language path (`/de/…`, `/ar/…`, …).
+- Service worker cache `lotwise-v1.5.1`.
+
 ## v1.5
 
 ### Languages (ar / es / ru / pt-BR)
