@@ -226,6 +226,48 @@ export const PAGE_SPECS = [
     },
   },
   {
+    src: path.join("news", "index.html"),
+    key: "news",
+    enPath: "/news/",
+    meta: {
+      en: {
+        title: "Lotwise – Crypto & gold news",
+        description:
+          "Headlines and links to external crypto and gold news sources. Lotwise does not verify content. No signals, no investment advice.",
+      },
+      de: {
+        title: "Lotwise – Krypto- & Gold-News",
+        description:
+          "Überschriften und Links zu externen Krypto- und Gold-Quellen. Lotwise prüft Inhalte nicht. Keine Signale, keine Anlageberatung.",
+      },
+      tr: {
+        title: "Lotwise – Kripto ve altın haberleri",
+        description:
+          "Harici kripto ve altın haber kaynaklarına başlıklar ve bağlantılar. Lotwise içerikleri doğrulamaz. Sinyal yok, yatırım tavsiyesi yok.",
+      },
+      ar: {
+        title: "Lotwise – أخبار العملات المشفرة والذهب",
+        description:
+          "عناوين وروابط لمصادر أخبار خارجية عن العملات المشفرة والذهب. Lotwise لا يتحقق من المحتوى. لا إشارات ولا نصائح استثمارية.",
+      },
+      es: {
+        title: "Lotwise – Noticias de cripto y oro",
+        description:
+          "Titulares y enlaces a fuentes externas de cripto y oro. Lotwise no verifica el contenido. Sin señales ni asesoramiento de inversión.",
+      },
+      ru: {
+        title: "Lotwise – Новости крипто и золота",
+        description:
+          "Заголовки и ссылки на внешние источники о крипто и золоте. Lotwise не проверяет содержание. Без сигналов и инвестиционных советов.",
+      },
+      pt: {
+        title: "Lotwise – Notícias de cripto e ouro",
+        description:
+          "Manchetes e links para fontes externas de cripto e ouro. A Lotwise não verifica o conteúdo. Sem sinais nem recomendação de investimento.",
+      },
+    },
+  },
+  {
     src: path.join("kontakt", "index.html"),
     key: "kontakt",
     enPath: "/kontakt/",

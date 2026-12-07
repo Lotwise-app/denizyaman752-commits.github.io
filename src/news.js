@@ -1,0 +1,162 @@
+/**
+ * Lotwise /news/ list + shared helpers for markets headlines.
+ */
+(function (root) {
+  "use strict";
+
+  var TOPICS = ["btc", "eth", "altcoins", "memecoins", "gold", "macro", "regulation", "exchanges"];
+
+  function pageLang() {
+    var lang = (document.documentElement.getAttribute("lang") || "en").toLowerCase();
+    if (lang.indexOf("pt") === 0) return "pt";
+    lang = lang.slice(0, 2);
+    return ["en", "de", "tr", "ar", "es", "ru", "pt"].indexOf(lang) >= 0 ? lang : "en";
+  }
+
+  function tNews(key) {
+    var lang = pageLang();
+    var dict = (root.LOTWISE_NEWS_I18N && root.LOTWISE_NEWS_I18N[lang]) || {};
+    return dict[key] != null ? dict[key] : key;
+  }
+
+  function relTime(iso, nowMs) {
+    if (!iso) return "";
+    var t = Date.parse(iso);
+    if (!Number.isFinite(t)) return "";
+    var mins = Math.max(0, Math.floor(((nowMs || Date.now()) - t) / 60000));
+    if (mins < 1) return tNews("justNow");
+    if (mins < 60) return tNews("minsAgo").replace("%s", String(mins));
+    var hrs = Math.floor(mins / 60);
+    if (hrs < 48) return tNews("hoursAgo").replace("%s", String(hrs));
+    var days = Math.floor(hrs / 24);
+    return tNews("daysAgo").replace("%s", String(days));
+  }
+
+  function isStale(fetchedAt, nowMs) {
+    if (!fetchedAt) return true;
+    var t = Date.parse(fetchedAt);
+    if (!Number.isFinite(t)) return true;
+    return ((nowMs || Date.now()) - t) > 2 * 60 * 60 * 1000;
+  }
+
+  function filterItems(items, opts) {
+    opts = opts || {};
+    var langs = opts.langs || [];
+    var topic = opts.topic || "";
+    return (items || []).filter(function (it) {
+      if (langs.length && langs.indexOf(it.lang) < 0) return false;
+      if (topic && (!it.topics || it.topics.indexOf(topic) < 0)) return false;
+      return true;
+    });
+  }
+
+  function topicsForMarket(marketId) {
+    var id = String(marketId || "").toUpperCase();
+    if (id === "BTC") return ["btc"];
+    if (id === "ETH") return ["eth"];
+    if (id === "XAU" || id === "XAG") return ["gold", "macro"];
+    return [];
+  }
+
+  function headlinesForMarket(items, marketId, limit) {
+    var want = topicsForMarket(marketId);
+    var scored = (items || []).filter(function (it) {
+      if (!it.topics || !it.topics.length) return false;
+      for (var i = 0; i < want.length; i++) {
+        if (it.topics.indexOf(want[i]) >= 0) return true;
+      }
+      return false;
+    });
+    return scored.slice(0, limit || 3);
+  }
+
+  function esc(s) {
+    return String(s || "")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  function renderList(el, items, nowMs) {
+    if (!el) return;
+    if (!items.length) {
+      el.innerHTML = "<p class=\"muted\">" + esc(tNews("empty")) + "</p>";
+      return;
+    }
+    el.innerHTML = "<ul class=\"news-list\">" + items.map(function (it) {
+      var topics = (it.topics || []).map(function (tp) {
+        return "<span class=\"ntag\">" + esc(tNews("topic_" + tp) || tp) + "</span>";
+      }).join(" ");
+      return "<li><a href=\"" + esc(it.link) + "\" target=\"_blank\" rel=\"noopener\">" + esc(it.title) + "</a>" +
+        "<div class=\"meta\">" + esc(it.source) + " · " + esc(relTime(it.publishedAt, nowMs)) +
+        (topics ? " · " + topics : "") + "</div></li>";
+    }).join("") + "</ul>";
+  }
+
+  async function loadNews() {
+    var res = await fetch("/data/news.json", { cache: "no-store" });
+    if (!res.ok) throw new Error("news fetch " + res.status);
+    return res.json();
+  }
+
+  async function bootPage() {
+    var listEl = document.getElementById("newsList");
+    var staleEl = document.getElementById("newsStale");
+    var errEl = document.getElementById("newsErr");
+    if (!listEl) return;
+    var lang = pageLang();
+    var topicSel = document.getElementById("newsTopic");
+    var langSel = document.getElementById("newsLangFilter");
+    var payload = null;
+    try {
+      payload = await loadNews();
+    } catch (e) {
+      if (errEl) {
+        errEl.hidden = false;
+        errEl.textContent = tNews("loadFail");
+      }
+      listEl.innerHTML = "";
+      return;
+    }
+    if (staleEl) {
+      staleEl.hidden = !isStale(payload.fetchedAt);
+    }
+    function refresh() {
+      var topic = topicSel ? topicSel.value : "";
+      var langs = [];
+      if (langSel) {
+        var v = langSel.value;
+        if (v === "page_en") langs = [lang, "en"].filter(function (x, i, a) { return a.indexOf(x) === i; });
+        else if (v === "all") langs = [];
+        else langs = [v];
+      } else {
+        langs = [lang, "en"].filter(function (x, i, a) { return a.indexOf(x) === i; });
+      }
+      var items = filterItems(payload.items || [], { langs: langs, topic: topic });
+      renderList(listEl, items, Date.now());
+    }
+    if (topicSel) topicSel.addEventListener("change", refresh);
+    if (langSel) langSel.addEventListener("change", refresh);
+    refresh();
+  }
+
+  root.LotwiseNews = {
+    TOPICS: TOPICS,
+    pageLang: pageLang,
+    relTime: relTime,
+    isStale: isStale,
+    filterItems: filterItems,
+    topicsForMarket: topicsForMarket,
+    headlinesForMarket: headlinesForMarket,
+    loadNews: loadNews,
+    tNews: tNews,
+    esc: esc,
+    bootPage: bootPage
+  };
+
+  if (document.getElementById("newsList")) {
+    if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", bootPage);
+    else bootPage();
+  }
+})(typeof globalThis !== "undefined" ? globalThis : this);

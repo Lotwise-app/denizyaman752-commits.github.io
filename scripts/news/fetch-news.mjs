@@ -1,0 +1,134 @@
+#!/usr/bin/env node
+/**
+ * Fetch configured RSS feeds → data/news.json (headlines only).
+ * Broken/empty feeds are skipped; process exits 0 unless sources file is missing.
+ *
+ * Usage: node scripts/news/fetch-news.mjs [--dry-run]
+ */
+import fs from "node:fs";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+import { parseFeed, normalizeLink } from "./parse-rss.mjs";
+import { assignTopics } from "./topics.mjs";
+
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const ROOT = path.resolve(__dirname, "../..");
+const SOURCES_PATH = path.join(ROOT, "data", "news-sources.json");
+const OUT_PATH = path.join(ROOT, "data", "news.json");
+const MAX_ITEMS = 100;
+const UA = "LotwiseNewsBot/1.0 (+https://denizyaman752-commits.github.io; headlines only)";
+
+export function mergeItems(existing, incoming) {
+  const map = new Map();
+  for (const row of [...existing, ...incoming]) {
+    if (!row || !row.link || !row.title) continue;
+    const key = normalizeLink(row.link);
+    if (!key) continue;
+    const prev = map.get(key);
+    if (!prev) {
+      map.set(key, { ...row, link: key });
+      continue;
+    }
+    // Keep newer publishedAt when both have dates
+    const a = prev.publishedAt ? Date.parse(prev.publishedAt) : 0;
+    const b = row.publishedAt ? Date.parse(row.publishedAt) : 0;
+    if (b >= a) map.set(key, { ...prev, ...row, link: key });
+  }
+  return [...map.values()].sort((x, y) => {
+    const tx = x.publishedAt ? Date.parse(x.publishedAt) : 0;
+    const ty = y.publishedAt ? Date.parse(y.publishedAt) : 0;
+    return ty - tx;
+  });
+}
+
+export function buildItem(raw, source) {
+  return {
+    title: raw.title,
+    source: source.name,
+    sourceId: source.id,
+    link: normalizeLink(raw.link),
+    publishedAt: raw.publishedAt,
+    lang: source.lang,
+    topics: assignTopics(raw.title, source.topicsHint || []),
+  };
+}
+
+async function fetchText(url) {
+  const ctrl = new AbortController();
+  const t = setTimeout(() => ctrl.abort(), 20000);
+  try {
+    const res = await fetch(url, {
+      signal: ctrl.signal,
+      headers: { "User-Agent": UA, Accept: "application/rss+xml, application/atom+xml, application/xml, text/xml, */*" },
+      redirect: "follow",
+    });
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    return await res.text();
+  } finally {
+    clearTimeout(t);
+  }
+}
+
+export async function collectFromSources(sources, fetchFn = fetchText) {
+  const errors = [];
+  const incoming = [];
+  for (const source of sources) {
+    try {
+      const xml = await fetchFn(source.url);
+      const parsed = parseFeed(xml);
+      if (!parsed.length) {
+        errors.push({ id: source.id, error: "empty or unparsable feed" });
+        continue;
+      }
+      for (const raw of parsed) incoming.push(buildItem(raw, source));
+    } catch (e) {
+      errors.push({ id: source.id, error: String(e && e.message ? e.message : e) });
+    }
+  }
+  return { items: mergeItems([], incoming).slice(0, MAX_ITEMS), errors };
+}
+
+async function main() {
+  const dry = process.argv.includes("--dry-run");
+  if (!fs.existsSync(SOURCES_PATH)) {
+    console.error("Missing", SOURCES_PATH);
+    process.exit(1);
+  }
+  const cfg = JSON.parse(fs.readFileSync(SOURCES_PATH, "utf8"));
+  const sources = cfg.sources || [];
+  const { items, errors } = await collectFromSources(sources);
+  for (const err of errors) {
+    console.warn(`skip ${err.id}: ${err.error}`);
+  }
+  const payload = {
+    fetchedAt: new Date().toISOString(),
+    count: items.length,
+    items,
+  };
+  if (dry) {
+    console.log(JSON.stringify({ fetchedAt: payload.fetchedAt, count: payload.count, errors }, null, 2));
+    return;
+  }
+  fs.mkdirSync(path.dirname(OUT_PATH), { recursive: true });
+  fs.writeFileSync(OUT_PATH, JSON.stringify(payload, null, 2) + "\n");
+  console.log(`Wrote ${items.length} items to data/news.json (${errors.length} feed errors skipped)`);
+}
+
+const isMain = process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url);
+if (isMain) {
+  main().catch((e) => {
+    console.error(e);
+    // Still exit 0 so cron does not fail the whole Action on unexpected errors
+    // after sources file was readable — write empty shell if needed.
+    try {
+      if (!fs.existsSync(OUT_PATH)) {
+        fs.mkdirSync(path.dirname(OUT_PATH), { recursive: true });
+        fs.writeFileSync(
+          OUT_PATH,
+          JSON.stringify({ fetchedAt: new Date().toISOString(), count: 0, items: [] }, null, 2) + "\n"
+        );
+      }
+    } catch (_) {}
+    process.exit(0);
+  });
+}
