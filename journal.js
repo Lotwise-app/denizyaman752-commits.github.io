@@ -41,6 +41,7 @@ var Journal = (function() {
       checklist: DEFAULT_CHECKLIST.map(function(c) {
         return { id: c.id, key: c.key };
       }),
+      customSetups: [],
       lastBackupAt: null,
       seq: 0
     };
@@ -54,11 +55,50 @@ var Journal = (function() {
       var data = JSON.parse(raw);
       if (!data || data.version !== VERSION || !Array.isArray(data.trades)) return emptyStore();
       if (!Array.isArray(data.checklist) || !data.checklist.length) data.checklist = emptyStore().checklist;
+      if (!Array.isArray(data.customSetups)) data.customSetups = [];
       if (typeof data.seq !== "number") data.seq = data.trades.length;
       return data;
     } catch (e) {
       return emptyStore();
     }
+  }
+  function builtinSetup(id) {
+    for (var i = 0; i < SETUPS.length; i++) if (SETUPS[i].id === id) return SETUPS[i];
+    return null;
+  }
+  function findCustomSetup(data, id) {
+    var list = data && data.customSetups || [];
+    for (var i = 0; i < list.length; i++) if (list[i].id === id) return list[i];
+    return null;
+  }
+  function setupName(data, id, translateFn) {
+    var b = builtinSetup(id);
+    if (b) return translateFn ? translateFn(b.key) : b.key;
+    var c = findCustomSetup(data, id);
+    return c ? c.name : id || "\u2013";
+  }
+  function addCustomSetup(data, name) {
+    var n = String(name || "").trim().slice(0, 80);
+    if (!n) return null;
+    data.customSetups = data.customSetups || [];
+    var id = "custom_" + Date.now().toString(36) + "_" + Math.floor(Math.random() * 1e4).toString(36);
+    var row = { id, name: n };
+    data.customSetups.push(row);
+    return row;
+  }
+  function removeCustomSetup(data, id) {
+    var used = (data.trades || []).some(function(t) {
+      return t.setup === id;
+    });
+    if (used) return { ok: false, reason: "IN_USE" };
+    data.customSetups = (data.customSetups || []).filter(function(s) {
+      return s.id !== id;
+    });
+    return { ok: true };
+  }
+  function needsBackupReminder(data, nowMs) {
+    if (!data || !Array.isArray(data.trades) || data.trades.length < 5) return false;
+    return daysSinceBackup(data, nowMs) > 7;
   }
   function saveRaw(data, storage) {
     storage = storage || (typeof localStorage !== "undefined" ? localStorage : null);
@@ -342,7 +382,13 @@ var Journal = (function() {
     checklistFidelity,
     toCSV,
     daysSinceBackup,
-    markBackup
+    markBackup,
+    needsBackupReminder,
+    setupName,
+    addCustomSetup,
+    removeCustomSetup,
+    findCustomSetup,
+    builtinSetup
   };
 })();
 if (typeof module !== "undefined") module.exports = Journal;
