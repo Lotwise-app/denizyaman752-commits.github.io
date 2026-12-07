@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Lotwise Practice – Paper Trading with Live Charts and Replay</title>
-<meta name="description" content="Practice crypto futures trading with virtual money: live charts from Binance and OKX, paper trading with fees, slippage and funding, and chart replay of past markets. No login, no real orders.">
+<meta name="description" content="Practice crypto futures trading with virtual money: live charts from Binance, OKX, Bybit and others, paper trading with fees, slippage and funding, and chart replay of past markets. No login, no real orders.">
 <link rel="canonical" href="https://denizyaman752-commits.github.io/trade/">
 <link rel="alternate" hreflang="en" href="https://denizyaman752-commits.github.io/trade/">
 <link rel="alternate" hreflang="de" href="https://denizyaman752-commits.github.io/de/trade/">
@@ -118,16 +118,17 @@ footer a{color:var(--ink)}
 
 <main class="wrap">
   <h1 data-i18n="title">Practice trading with virtual money</h1>
-  <p class="lead" data-i18n="lead">Live charts from Binance and OKX, paper trading with fees, slippage and funding, and replay of past markets – without risking real money.</p>
+  <p class="lead" data-i18n="lead">Live charts from Binance, OKX, Bybit and others, paper trading with fees, slippage and funding, and replay of past markets – without risking real money.</p>
   <div class="notice" data-i18n="notice">Virtual money only. This page cannot place real orders: it has no access to any exchange account and needs no API key.</div>
 
   <div class="modes" role="tablist">
     <button role="tab" id="mode_live" data-mode="live" aria-selected="true" data-i18n="live">Live</button>
     <button role="tab" id="mode_replay" data-mode="replay" aria-selected="false" data-i18n="replay">Replay</button>
   </div>
+  <p class="notice" id="replayNote" hidden data-i18n="replayUnavailable">Replay is not available for this exchange (no public candle history from the browser).</p>
 
   <div class="bar">
-    <label><span data-i18n="exchange">Exchange</span><select id="ex"><option value="binance">Binance</option><option value="okx">OKX</option></select></label>
+    <label><span data-i18n="exchange">Exchange</span><select id="ex"></select></label>
     <label><span data-i18n="symbol">Market</span><select id="sym"></select></label>
     <label><span data-i18n="tf">Timeframe</span><select id="tf"><option>1m</option><option selected>5m</option><option>15m</option><option>1h</option><option>4h</option><option>1d</option></select></label>
     <label class="ronly" hidden><span data-i18n="start">Start time</span><input id="rstart" type="datetime-local"></label>
@@ -213,7 +214,7 @@ footer a{color:var(--ink)}
 
 <footer>
   <div class="wrap">
-    <p data-i18n="disclaimer">Simulation for learning. No signals, no investment advice. Real fills, fees and liquidation rules differ by exchange. Data: Binance and OKX public market data.</p>
+    <p data-i18n="disclaimer">Simulation for learning. No signals, no investment advice. Real fills, fees and liquidation rules differ by exchange. Data: Binance, OKX, Bybit and other public market data.</p>
     <p>Lotwise v1.2 · <a href="../" data-i18n="navCalc">Calculator</a> · <a href="../journal/" data-i18n="navJournal">Journal</a> · <a href="https://github.com/denizyaman752-commits/trading-companion">GitHub</a> · <a href="https://github.com/denizyaman752-commits/trading-companion/issues" data-i18n="bug">Report a bug</a> · <a href="../kontakt/" data-i18n="navContact">Contact</a> · <a href="../datenschutz/" data-i18n="navPrivacy">Privacy</a></p>
   </div>
 </footer>
@@ -225,7 +226,7 @@ footer a{color:var(--ink)}
 const T = {
   en: {
     navCalc: "Calculator", navTrade: "Practice", navJournal: "Journal", navContact: "Contact", navPrivacy: "Privacy", title: "Practice trading with virtual money",
-    lead: "Live charts from Binance and OKX, paper trading with fees, slippage and funding, and replay of past markets – without risking real money.",
+    lead: "Live charts from Binance, OKX, Bybit and others, paper trading with fees, slippage and funding, and replay of past markets – without risking real money.",
     notice: "Virtual money only. This page cannot place real orders: it has no access to any exchange account and needs no API key.",
     live: "Live", replay: "Replay", exchange: "Exchange", symbol: "Market", tf: "Timeframe", start: "Start time", load: "Load",
     back: "◀ Back", play: "▶ Play", pause: "❚❚ Pause", step: "Next candle ▶|", speed: "Speed",
@@ -247,6 +248,11 @@ const T = {
     stLoading: "Loading data…", stLive: "Live · {ex} {mkt}", stLivePoll: "Live (poll every 3 s)",
     stReconnect: "Connection lost – reconnecting…",
     binanceBlocked: "Binance is not available in your location – using OKX",
+    exBlocked: "{ex} is not available in your location – using {fallback}",
+    replayUnavailable: "Replay is not available for this exchange (no public candle history from the browser).",
+    feeHint: "Standard fee; your account tier may differ.",
+    stLiveWait: "Live · waiting for first candle…",
+    dataSrcMulti: "Charts and prices: Binance, OKX, Bybit and others (public market data).",
     stError: "Could not load data from {ex}. Try the other exchange or check your internet.",
     stReplay: "Replay · {ex} · data up to {date}", stEnd: "End of the available data.", lockNote: "Market is locked while a position or order is open.",
     confirmReset: "Reset this virtual account? All its trades are deleted.",
@@ -273,7 +279,7 @@ const T = {
       CASH: "Not enough free virtual money for margin and fee.", NO_POSITION: "No open position.",
       QTY_ZERO: "With this risk the size rounds down to 0.", STOP_LONG: "For LONG the stop-loss must be below the price.",
       STOP_SHORT: "For SHORT the stop-loss must be above the price.", INVALID: "Please enter valid numbers." },
-    disclaimer: "Simulation for learning. No signals, no investment advice. Real fills, fees and liquidation rules differ by exchange. Data: Binance and OKX public market data.",
+    disclaimer: "Simulation for learning. No signals, no investment advice. Real fills, fees and liquidation rules differ by exchange. Data: Binance, OKX, Bybit and others public market data.",
     bug: "Report a bug",
     catCrypto: "Crypto", catMetals: "Precious metals",
     metalGold: "Gold (XAU/USDT)", metalSilver: "Silver (XAG/USDT)",
@@ -281,7 +287,7 @@ const T = {
   },
   de: {
     navCalc: "Rechner", navTrade: "Üben", navJournal: "Journal", navContact: "Kontakt", navPrivacy: "Datenschutz", title: "Trading üben mit virtuellem Geld",
-    lead: "Live-Charts von Binance und OKX, Paper Trading mit Gebühren, Slippage und Funding und Replay vergangener Märkte – ohne echtes Geld zu riskieren.",
+    lead: "Live-Charts von Binance, OKX, Bybit und weitere, Paper Trading mit Gebühren, Slippage und Funding und Replay vergangener Märkte – ohne echtes Geld zu riskieren.",
     notice: "Nur virtuelles Geld. Diese Seite kann keine echten Orders senden: Sie hat keinen Zugriff auf ein Börsenkonto und braucht keinen API-Schlüssel.",
     live: "Live", replay: "Replay", exchange: "Börse", symbol: "Markt", tf: "Zeitrahmen", start: "Startzeit", load: "Laden",
     back: "◀ Zurück", play: "▶ Abspielen", pause: "❚❚ Pause", step: "Nächste Kerze ▶|", speed: "Tempo",
@@ -303,6 +309,11 @@ const T = {
     stLoading: "Lade Daten…", stLive: "Live · {ex} {mkt}", stLivePoll: "Live (Abfrage alle 3 s)",
     stReconnect: "Verbindung weg – verbinde neu…",
     binanceBlocked: "Binance ist an deinem Standort nicht verfügbar – OKX wird genutzt",
+    exBlocked: "{ex} ist an deinem Standort nicht verfügbar – {fallback} wird genutzt",
+    replayUnavailable: "Replay ist für diese Börse nicht verfügbar (keine öffentlichen Kerzen-Historie aus dem Browser).",
+    feeHint: "Standardgebühr; je nach Konto kann sie abweichen.",
+    stLiveWait: "Live · warte auf erste Kerze…",
+    dataSrcMulti: "Charts und Preise: Binance, OKX, Bybit und weitere (öffentliche Marktdaten).",
     stError: "Daten von {ex} konnten nicht geladen werden. Andere Börse versuchen oder Internet prüfen.",
     stReplay: "Replay · {ex} · Daten bis {date}", stEnd: "Ende der verfügbaren Daten.", lockNote: "Markt ist gesperrt, solange eine Position oder Order offen ist.",
     confirmReset: "Dieses virtuelle Konto zurücksetzen? Alle Trades darin werden gelöscht.",
@@ -329,7 +340,7 @@ const T = {
       CASH: "Nicht genug freies virtuelles Geld für Margin und Gebühr.", NO_POSITION: "Keine offene Position.",
       QTY_ZERO: "Mit diesem Risiko wird die Größe auf 0 abgerundet.", STOP_LONG: "Bei LONG muss der Stop-Loss unter dem Preis liegen.",
       STOP_SHORT: "Bei SHORT muss der Stop-Loss über dem Preis liegen.", INVALID: "Bitte gültige Zahlen eingeben." },
-    disclaimer: "Simulation zum Lernen. Keine Signale, keine Anlageberatung. Echte Ausführungen, Gebühren und Liquidationsregeln sind je nach Börse anders. Daten: öffentliche Marktdaten von Binance und OKX.",
+    disclaimer: "Simulation zum Lernen. Keine Signale, keine Anlageberatung. Echte Ausführungen, Gebühren und Liquidationsregeln sind je nach Börse anders. Daten: öffentliche Marktdaten von Binance, OKX, Bybit und weitere.",
     bug: "Fehler melden",
     catCrypto: "Krypto", catMetals: "Edelmetalle",
     metalGold: "Gold (XAU/USDT)", metalSilver: "Silber (XAG/USDT)",
@@ -337,7 +348,7 @@ const T = {
   },
   tr: {
     navCalc: "Hesaplayıcı", navTrade: "Pratik", navJournal: "Günlük", navContact: "İletişim", navPrivacy: "Gizlilik", title: "Sanal parayla trading pratiği",
-    lead: "Binance ve OKX'ten canlı grafikler, komisyon, kayma ve funding dahil kâğıt üzerinde işlem ve geçmiş piyasaların tekrarı – gerçek para riske atmadan.",
+    lead: "Binance, OKX, Bybit ve diğerleri'ten canlı grafikler, komisyon, kayma ve funding dahil kâğıt üzerinde işlem ve geçmiş piyasaların tekrarı – gerçek para riske atmadan.",
     notice: "Sadece sanal para. Bu sayfa gerçek emir gönderemez: hiçbir borsa hesabına erişimi yoktur ve API anahtarı gerekmez.",
     live: "Canlı", replay: "Tekrar", exchange: "Borsa", symbol: "Piyasa", tf: "Zaman dilimi", start: "Başlangıç", load: "Yükle",
     back: "◀ Geri", play: "▶ Oynat", pause: "❚❚ Duraklat", step: "Sonraki mum ▶|", speed: "Hız",
@@ -359,6 +370,11 @@ const T = {
     stLoading: "Veriler yükleniyor…", stLive: "Canlı · {ex} {mkt}", stLivePoll: "Canlı (3 sn'de bir sorgu)",
     stReconnect: "Bağlantı koptu – yeniden bağlanıyor…",
     binanceBlocked: "Binance konumunuzda kullanılamıyor – OKX kullanılıyor",
+    exBlocked: "{ex} konumunuzda kullanılamıyor – {fallback} kullanılıyor",
+    replayUnavailable: "Bu borsa için Replay yok (tarayıcıdan genel mum geçmişi alınamıyor).",
+    feeHint: "Standart komisyon; hesabınıza göre değişebilir.",
+    stLiveWait: "Canlı · ilk mum bekleniyor…",
+    dataSrcMulti: "Grafik ve fiyatlar: Binance, OKX, Bybit ve diğerleri (genel piyasa verisi).",
     stError: "{ex} verileri yüklenemedi. Diğer borsayı deneyin veya internetinizi kontrol edin.",
     stReplay: "Tekrar · {ex} · {date} tarihine kadar veri", stEnd: "Mevcut verilerin sonu.", lockNote: "Açık pozisyon veya emir varken piyasa kilitlidir.",
     confirmReset: "Bu sanal hesap sıfırlansın mı? Tüm işlemleri silinir.",
@@ -385,7 +401,7 @@ const T = {
       CASH: "Teminat ve komisyon için yeterli serbest sanal para yok.", NO_POSITION: "Açık pozisyon yok.",
       QTY_ZERO: "Bu riskle büyüklük 0'a yuvarlanıyor.", STOP_LONG: "LONG'da zarar durdur fiyatın altında olmalı.",
       STOP_SHORT: "SHORT'ta zarar durdur fiyatın üstünde olmalı.", INVALID: "Lütfen geçerli sayılar girin." },
-    disclaimer: "Öğrenmek için simülasyon. Sinyal yok, yatırım tavsiyesi değildir. Gerçek gerçekleşmeler, komisyonlar ve tasfiye kuralları borsaya göre değişir. Veri: Binance ve OKX herkese açık piyasa verileri.",
+    disclaimer: "Öğrenmek için simülasyon. Sinyal yok, yatırım tavsiyesi değildir. Gerçek gerçekleşmeler, komisyonlar ve tasfiye kuralları borsaya göre değişir. Veri: Binance, OKX, Bybit ve diğer herkese açık piyasa verileri.",
     bug: "Hata bildir",
     catCrypto: "Kripto", catMetals: "Değerli metaller",
     metalGold: "Altın (XAU/USDT)", metalSilver: "Gümüş (XAG/USDT)",
@@ -554,11 +570,36 @@ const ex = () => Paper.EXCHANGES[$("#ex").value];
 const base = () => $("#sym").value;
 const tf = () => $("#tf").value;
 const tfMs = () => Paper.TF_MS[tf()];
-function getJSON(url) {
+function fillExchangeSelect() {
+  const sel = $("#ex");
+  const cur = sel.value;
+  sel.innerHTML = Paper.EXCHANGE_ORDER.map(id => {
+    const e = Paper.EXCHANGES[id];
+    const tag = e.capabilities && !e.capabilities.replay ? " · live" : "";
+    return `<option value="${id}">${e.name}${tag}</option>`;
+  }).join("");
+  if (cur && Paper.EXCHANGES[cur]) sel.value = cur;
+}
+function updateReplayAvailability() {
+  const can = !!(ex().capabilities && ex().capabilities.replay);
+  const btn = $("#mode_replay");
+  const note = $("#replayNote");
+  if (btn) { btn.disabled = !can; btn.hidden = false; btn.style.opacity = can ? "" : "0.45"; }
+  if (note) note.hidden = can;
+  if (!can && mode === "replay") {
+    mode = "live";
+    document.querySelectorAll("[data-mode]").forEach(b => b.setAttribute("aria-selected", String(b.dataset.mode === "live")));
+  }
+}
+function getJSON(req) {
   return new Promise((resolve, reject) => {
+    if (req == null) return reject(new Error("NO_REST"));
+    const url = typeof req === "string" ? req : req.url;
+    const opts = typeof req === "string" ? {} : { method: req.method || "GET", headers: req.headers || {}, body: req.body || undefined };
     const ctrl = typeof AbortController !== "undefined" ? new AbortController() : null;
     const timer = setTimeout(() => { if (ctrl) ctrl.abort(); reject(new Error("TIMEOUT")); }, 15000);
-    fetch(url, ctrl ? { signal: ctrl.signal } : {}).then(r => {
+    if (ctrl) opts.signal = ctrl.signal;
+    fetch(url, opts).then(r => {
       if (!r.ok) {
         return r.text().then(body => {
           const err = new Error("HTTP " + r.status);
@@ -577,6 +618,12 @@ function getJSON(url) {
     }).then(j => { clearTimeout(timer); resolve(j); }, e => { clearTimeout(timer); reject(e); });
   });
 }
+async function gunzipText(buf) {
+  if (typeof DecompressionStream === "undefined") throw new Error("NO_GZIP");
+  const ds = new DecompressionStream("gzip");
+  const stream = new Blob([buf]).stream().pipeThrough(ds);
+  return await new Response(stream).text();
+}
 function showExNote(text) {
   const el = $("#exNote");
   if (!el) return;
@@ -585,13 +632,18 @@ function showExNote(text) {
   clearTimeout(exNoteTimer);
   if (text) exNoteTimer = setTimeout(() => { el.hidden = true; el.textContent = ""; }, 8000);
 }
-/** Switch UI to OKX and remember only after caller confirms OKX works. */
-function adoptOkxAfterBinanceFail() {
-  $("#ex").value = "okx";
+/** Switch UI to fallback exchange and remember the failed one. */
+function adoptFallbackAfterFail(failedId) {
+  const fb = Paper.FALLBACK_EX || "okx";
+  $("#ex").value = fb;
   fillSymbols($("#sym").value);
-  Paper.setBinanceBlocked(true);
-  showExNote(t("binanceBlocked"));
+  updateReplayAvailability();
+  Paper.setExchangeBlocked(failedId, true);
+  const name = (Paper.EXCHANGES[failedId] && Paper.EXCHANGES[failedId].name) || failedId;
+  const fbName = (Paper.EXCHANGES[fb] && Paper.EXCHANGES[fb].name) || fb;
+  showExNote(failedId === "binance" ? t("binanceBlocked") : t("exBlocked", { ex: name, fallback: fbName }));
 }
+function adoptOkxAfterBinanceFail() { adoptFallbackAfterFail("binance"); }
 async function loadLiveSnapshot() {
   await loadSpec();
   const recent = await fetchRecent();
@@ -601,32 +653,58 @@ function toNum(c) { return { t: c.t, o: Number(c.o), h: Number(c.h), l: Number(c
 function setStatus(text, isErr) { const el = $("#status"); el.textContent = text; el.className = "status" + (isErr ? " err" : ""); }
 async function loadSpec() {
   spec = null;
-  try { spec = ex().parseSpec(await getJSON(ex().specUrl(base())), base()); } catch (e) { spec = null; }
+  const E = ex();
+  try {
+    if (E.specUrl && E.specUrl(base())) {
+      const raw = await getJSON(E.specUrl(base()));
+      spec = E.parseSpec(raw, base());
+    } else {
+      spec = E.parseSpec(null, base());
+    }
+  } catch (e) {
+    try { spec = E.parseSpec(null, base()); } catch (e2) { spec = null; }
+  }
   applySpecInputs();
 }
 /* recent candles for live */
 async function fetchRecent() {
   const E = ex();
-  if ($("#ex").value === "binance") return E.parseKlines(await getJSON(E.klinesUrl(base(), tf(), { limit: 500 })));
-  let out = E.parseKlines(await getJSON(E.klinesUrl(base(), tf(), { limit: 300 })));
-  return out;
+  if (!E.capabilities || !E.capabilities.rest || !E.klinesUrl(base(), tf(), { limit: 10 })) return [];
+  const lim = ($("#ex").value === "binance") ? 500 : 300;
+  return E.parseKlines(await getJSON(E.klinesUrl(base(), tf(), { limit: lim })));
 }
 /* candles in [from, to) for replay, oldest first */
 async function fetchRange(from, to, m) {
   const E = Paper.EXCHANGES[m.ex], ms = Paper.TF_MS[m.tf], out = [];
   const base = () => m.base, tf = () => m.tf;
-  if (m.ex === "binance") {
+  const style = E.rangeStyle || (m.ex === "binance" ? "forward" : "backward");
+  if (!E.capabilities || !E.capabilities.replay) return [];
+  if (style === "forward") {
     let s = from;
     while (s < to) {
-      const part = E.parseKlines(await getJSON(E.klinesUrl(base(), tf(), { start: s, end: to - 1, limit: 1500 })));
+      const part = E.parseKlines(await getJSON(E.klinesUrl(base(), tf(), { start: s, end: to - 1, limit: E.maxPerRequest || 1500 })));
       if (!part.length) break;
       part.forEach(c => out.push(c)); s = part[part.length - 1].t + ms;
-      if (part.length < 1500) break;
+      if (part.length < (E.maxPerRequest || 1500)) break;
     }
+  } else if (style === "hl_snapshot") {
+    const part = E.parseKlines(await getJSON(E.klinesUrl(base(), tf(), { start: from, end: to, limit: 5000 })));
+    part.forEach(c => { if (c.t >= from && c.t < to) out.push(c); });
+  } else if (style === "end_limit") {
+    let end = to;
+    let guard = 0;
+    while (end > from && guard++ < 40) {
+      const part = E.parseKlines(await getJSON(E.klinesUrl(base(), tf(), { end: end - 1, limit: 200 })));
+      if (!part.length) break;
+      part.forEach(c => { if (c.t >= from && c.t < to) out.push(c); });
+      end = part[0].t;
+      if (part.length < 50) break;
+    }
+    out.sort((a, b2) => a.t - b2.t);
   } else {
     let b = Math.min(to, Date.now());
     let guard = 0;
-    while (b > from && guard++ < 40) {      // OKX: 100 candles per request, walking backwards
+    while (b > from && guard++ < 40) {
       const part = E.parseKlines(await getJSON(E.klinesUrl(base(), tf(), { history: true, before: b, limit: 100 })));
       if (!part.length) break;
       part.forEach(c => { if (c.t >= from && c.t < to) out.push(c); });
@@ -638,19 +716,28 @@ async function fetchRange(from, to, m) {
 }
 async function fetchFunding(from, to, m) {
   const E = Paper.EXCHANGES[m.ex];
-  try { return E.parseFundingHist(await getJSON(E.fundingHistUrl(m.base, from, to))).filter(f => f.t >= from && f.t < to); } catch (e) { return []; }
+  try {
+    const req = E.fundingHistUrl && E.fundingHistUrl(m.base, from, to);
+    if (!req) return [];
+    return E.parseFundingHist(await getJSON(req)).filter(f => f.t >= from && f.t < to);
+  } catch (e) { return []; }
 }
 
 /* ================================================================= live mode ===== */
+function contractLabel() {
+  try { return ex().symbol(base()); } catch (e) { return base() + "USDT"; }
+}
 function applyLiveSnapshot(token, recent) {
   if (token !== loadToken) return;
-  liveCandles = recent.map(toNum);
-  const lastC = recent[recent.length - 1];
-  lastPrice = lastC.c; lastTime = Date.now();
-  catchUpLive(recent);
-  chart.title = ex().name + " " + base() + "USDT · " + tf();
+  liveCandles = (recent || []).map(toNum);
+  if (recent && recent.length) {
+    const lastC = recent[recent.length - 1];
+    lastPrice = lastC.c; lastTime = Date.now();
+    catchUpLive(recent);
+  }
+  chart.title = ex().name + " " + contractLabel() + " · " + tf();
   chart.setData(liveCandles, tfMs());
-  setStatus(t("stLive", { ex: ex().name, mkt: base() + "USDT" }));
+  setStatus(recent && recent.length ? t("stLive", { ex: ex().name, mkt: contractLabel() }) : t("stLiveWait"));
   connectWs(token);
   refreshFunding();
 }
@@ -658,23 +745,25 @@ async function startLive() {
   stopLive(); const token = ++loadToken;
   const open = acc.live.position || acc.live.orders[0];
   if (open) { $("#ex").value = open.exchange; $("#sym").value = open.symbol; }
-  else if (Paper.preferOkxStored() && $("#ex").value === "binance") { $("#ex").value = "okx"; fillSymbols(); }
+  else if (Paper.isExchangeBlocked($("#ex").value)) { $("#ex").value = Paper.FALLBACK_EX || "okx"; fillSymbols(); }
+  updateReplayAvailability();
   setStatus(t("stLoading"));
+  const failedId = $("#ex").value;
   try {
     const recent = await loadLiveSnapshot();
     applyLiveSnapshot(token, recent);
   } catch (e) {
     if (token !== loadToken) return;
-    if ($("#ex").value === "binance" && Paper.isBinanceUnavailable(e)) {
-      $("#ex").value = "okx";
+    if (Paper.isExchangeUnavailable(e) && failedId !== (Paper.FALLBACK_EX || "okx")) {
+      $("#ex").value = Paper.FALLBACK_EX || "okx";
       fillSymbols($("#sym").value);
+      updateReplayAvailability();
       try {
         const recent = await loadLiveSnapshot();
         if (token !== loadToken) return;
-        adoptOkxAfterBinanceFail();
+        adoptFallbackAfterFail(failedId);
         applyLiveSnapshot(token, recent);
       } catch (e2) {
-        // OKX also failed → normal error, do NOT remember Binance block
         setStatus(t("stError", { ex: ex().name }), true);
       }
     } else {
@@ -701,10 +790,15 @@ function armSilenceWatch(token) {
 }
 function liveStatusText() {
   if (liveFeed === "rest") return t("stLivePoll");
-  return t("stLive", { ex: ex().name, mkt: base() + "USDT" });
+  return t("stLive", { ex: ex().name, mkt: contractLabel() });
 }
 function startRestFallback(token, keepTryingWs) {
   if (token !== loadToken) return;
+  if (!ex().capabilities || !ex().capabilities.rest) {
+    setStatus(t("stLiveWait"));
+    if (keepTryingWs) scheduleWsRetry(token);
+    return;
+  }
   liveFeed = "rest";
   stopSilenceWatch();
   clearInterval(pingTimer); pingTimer = null;
@@ -724,22 +818,25 @@ function scheduleWsRetry(token) {
 }
 async function pollLiveCandle(token) {
   if (token !== loadToken || liveFeed !== "rest") return;
+  const failedId = $("#ex").value;
   try {
     const E = ex();
-    const raw = await getJSON(E.klinesUrl(base(), tf(), { limit: 2 }));
+    const req = E.klinesUrl(base(), tf(), { limit: 2 });
+    if (!req) return;
+    const raw = await getJSON(req);
     if (token !== loadToken || liveFeed !== "rest") return;
     const ks = E.parseKlines(raw);
     if (!ks.length) return;
     onLiveTick(ks[ks.length - 1]);
   } catch (e) {
     if (token !== loadToken) return;
-    if ($("#ex").value !== "binance" || !Paper.isBinanceUnavailable(e)) return;
-    // Probe OKX once; only switch + remember if it works
+    if (!Paper.isExchangeUnavailable(e) || failedId === (Paper.FALLBACK_EX || "okx")) return;
     try {
-      const raw = await getJSON(Paper.EXCHANGES.okx.klinesUrl(base(), tf(), { limit: 2 }));
-      Paper.EXCHANGES.okx.parseKlines(raw);
+      const fb = Paper.EXCHANGES[Paper.FALLBACK_EX || "okx"];
+      const raw = await getJSON(fb.klinesUrl(base(), tf(), { limit: 2 }));
+      fb.parseKlines(raw);
       if (token !== loadToken) return;
-      adoptOkxAfterBinanceFail();
+      adoptFallbackAfterFail(failedId);
       startLive();
     } catch (e2) { /* both failed – keep polling / do not remember */ }
   }
@@ -755,6 +852,7 @@ function connectWs(token, background) {
     return;
   }
   ws = sock;
+  try { sock.binaryType = "arraybuffer"; } catch (e) {}
   if (!background) {
     liveFeed = "ws";
     armSilenceWatch(token);
@@ -762,14 +860,24 @@ function connectWs(token, background) {
   sock.onopen = () => {
     if (token !== loadToken || ws !== sock) return;
     if (E.wsSubscribe) try { sock.send(E.wsSubscribe(base(), tf())); } catch (e) {}
-    if ($("#ex").value === "okx") pingTimer = setInterval(() => { try { sock.send("ping"); } catch (e) {} }, 25000);
+    if (E.wsPing) pingTimer = setInterval(() => { try { sock.send(E.wsPing()); } catch (e) {} }, 25000);
     if (!background) armSilenceWatch(token);
   };
-  sock.onmessage = ev => {
+  sock.onmessage = async ev => {
     if (token !== loadToken || ws !== sock || ev.data === "pong") return;
-    let msg; try { msg = JSON.parse(ev.data); } catch (e) { return; }
+    let text;
+    try {
+      if (typeof ev.data === "string") text = ev.data;
+      else if (E.wsBinary === "gzip") text = await gunzipText(ev.data);
+      else return;
+    } catch (e) { return; }
+    if (text === "pong" || text === "ping") {
+      if (text === "ping") try { sock.send("pong"); } catch (e) {}
+      return;
+    }
+    let msg; try { msg = JSON.parse(text); } catch (e) { return; }
+    // Bitget / Gate may send string "pong"
     const k = E.parseWs(msg); if (!k) return;
-    // Exclusive feed: WS wins → stop REST before processing
     if (liveFeed !== "ws") {
       stopRestPoll();
       liveFeed = "ws";
@@ -813,7 +921,12 @@ function onLiveTick(k) {
 }
 function sameMarket(a) { const p = a.position || a.orders[0]; return !!p && p.exchange === $("#ex").value && p.symbol === base(); }
 async function refreshFunding() {
-  try { fundingNow = ex().parseFundingNow(await getJSON(ex().fundingNowUrl(base()))); } catch (e) { fundingNow = null; }
+  try {
+    const E = ex();
+    const req = E.fundingNowUrl && E.fundingNowUrl(base());
+    if (!req) { fundingNow = null; renderAccount(); return; }
+    fundingNow = E.parseFundingNow.length >= 2 ? E.parseFundingNow(await getJSON(req), base()) : E.parseFundingNow(await getJSON(req));
+  } catch (e) { fundingNow = null; }
   renderAccount();
 }
 function maybeLiveFunding() {
@@ -844,6 +957,10 @@ async function finishReplayLoad(token, startMs, ms) {
   return true;
 }
 async function loadReplay() {
+  if (ex().capabilities && !ex().capabilities.replay) {
+    setStatus(t("replayUnavailable"), true);
+    return;
+  }
   const a = acc.replay;
   if ((a.position || a.orders.length) && !confirm(t("confirmLoad"))) return;
   stopPlay();
@@ -854,18 +971,20 @@ async function loadReplay() {
   const startMs = mm ? new Date(+mm[1], +mm[2] - 1, +mm[3], +mm[4], +mm[5]).getTime() : NaN;
   if (!isFinite(startMs)) { setStatus(t("pickStart"), true); return; }
   const ms = tfMs(), token = ++loadToken;
+  const failedId = $("#ex").value;
   setStatus(t("stLoading"));
   try {
     await finishReplayLoad(token, startMs, ms);
   } catch (e) {
     if (token !== loadToken) return;
-    if ($("#ex").value === "binance" && Paper.isBinanceUnavailable(e)) {
-      $("#ex").value = "okx";
+    if (Paper.isExchangeUnavailable(e) && failedId !== (Paper.FALLBACK_EX || "okx")) {
+      $("#ex").value = Paper.FALLBACK_EX || "okx";
       fillSymbols($("#sym").value);
+      updateReplayAvailability();
       try {
         await finishReplayLoad(token, startMs, ms);
         if (token !== loadToken) return;
-        adoptOkxAfterBinanceFail();
+        adoptFallbackAfterFail(failedId);
       } catch (e2) {
         if (token === loadToken) setStatus(t("stError", { ex: ex().name }), true);
       }
@@ -1120,7 +1239,9 @@ function renderTexts() {
 function renderAll() { renderTexts(); renderSummary(); renderPosition(); renderAccount(); renderJournal(); if (mode === "replay") renderReplayInfo(); }
 
 /* =================================================================== wiring ===== */
+fillExchangeSelect();
 fillSymbols();
+updateReplayAvailability();
 $("#rstart").value = toLocalInput(defaultStart());
 document.querySelectorAll(".side button").forEach(b => b.addEventListener("click", () => {
   side = b.dataset.side; document.querySelectorAll(".side button").forEach(x => x.setAttribute("aria-pressed", String(x === b))); renderSummary(); }));
@@ -1137,11 +1258,15 @@ function setMode(m) {
   message(""); lastPrice = null;
   if (m === "live") startLive(); else { stopLive(); showReplay(); if (!replay) setStatus(t("pickStart")); renderAll(); }
 }
-document.querySelectorAll(".modes button").forEach(b => b.addEventListener("click", () => setMode(b.dataset.mode)));
+document.querySelectorAll(".modes button").forEach(b => b.addEventListener("click", () => {
+  if (b.dataset.mode === "replay" && ex().capabilities && !ex().capabilities.replay) return;
+  setMode(b.dataset.mode);
+}));
 $("#ex").addEventListener("change", () => {
   // Conscious Binance pick: clear the geo-block marker and retry Binance.
-  // preferOkxStored only affects automatic start, not a manual selection.
-  if ($("#ex").value === "binance") Paper.setBinanceBlocked(false);
+  // Blocked markers only affect automatic start, not a manual selection.
+  Paper.setExchangeBlocked($("#ex").value, false);
+  updateReplayAvailability();
   fillSymbols();
   renderTexts();
   if (mode === "live") startLive();

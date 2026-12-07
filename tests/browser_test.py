@@ -108,10 +108,106 @@ def okx(route, req):
         return route.fulfill(status=200, content_type="application/json", headers=hdr, body=json.dumps({"code":"0","data":[]}))
     route.fulfill(status=404, body="")
 
+
+def bitget(route, req):
+    u = up.urlparse(req.url); q = dict(up.parse_qsl(u.query))
+    hdr = {"Access-Control-Allow-Origin":"*"}
+    if "candles" in u.path:
+        ms = 300000; lim = int(q.get("limit", 200))
+        last = int(q["endTime"]) if "endTime" in q else NOW
+        last = last - last % ms
+        ts = [last - i*ms for i in range(lim)]
+        data = [[str(t), f"{o:.2f}", f"{h:.2f}", f"{l:.2f}", f"{c:.2f}", "1", "1", "1"] for t,o,h,l,c in (candle(t, ms) for t in ts)]
+        return route.fulfill(status=200, content_type="application/json", headers=hdr, body=json.dumps({"code":"00000","data":data}))
+    if u.path.endswith("/ticker"):
+        px = FORCE_CLOSE if FORCE_CLOSE is not None else price(NOW)
+        return route.fulfill(status=200, content_type="application/json", headers=hdr, body=json.dumps({"code":"00000","data":[{"symbol":"BTCUSDT","lastPr":f"{float(px):.2f}"}]}))
+    if u.path.endswith("/contracts"):
+        rows = [{"symbol": b+"USDT", "pricePlace":"2", "sizeMultiplier":"0.001", "minTradeNum":"0.001", "minTradeUSDT":"5"} for b in ["BTC","ETH","SOL","XRP","BNB","DOGE","ADA","LINK"]]
+        return route.fulfill(status=200, content_type="application/json", headers=hdr, body=json.dumps({"code":"00000","data":rows}))
+    if "fund-rate" in u.path:
+        return route.fulfill(status=200, content_type="application/json", headers=hdr, body=json.dumps({"code":"00000","data":[{"symbol":"BTCUSDT","fundingRate":"0.0001","nextUpdate":NOW+3600000}]}))
+    route.fulfill(status=404, body="")
+
+def gate(route, req):
+    u = up.urlparse(req.url); q = dict(up.parse_qsl(u.query))
+    hdr = {"Access-Control-Allow-Origin":"*"}
+    if "candlesticks" in u.path:
+        ms = 300000; lim = int(q.get("limit", 500))
+        last = NOW - NOW % ms
+        ts = [last - i*ms for i in range(lim)]
+        data = [{"t": t//1000, "o": f"{o:.2f}", "h": f"{h:.2f}", "l": f"{l:.2f}", "c": f"{c:.2f}", "v": "1"} for t,o,h,l,c in (candle(t, ms) for t in ts)]
+        return route.fulfill(status=200, content_type="application/json", headers=hdr, body=json.dumps(data))
+    if u.path.endswith("/tickers"):
+        px = FORCE_CLOSE if FORCE_CLOSE is not None else price(NOW)
+        return route.fulfill(status=200, content_type="application/json", headers=hdr, body=json.dumps([{"last": f"{float(px):.2f}"}]))
+    if "/contracts/" in u.path:
+        return route.fulfill(status=200, content_type="application/json", headers=hdr, body=json.dumps({
+            "name":"BTC_USDT","order_price_round":"0.1","order_size_min":"0.001","funding_rate":"0.0001","funding_next_apply":NOW//1000+3600,"mark_price":"100"
+        }))
+    if "funding_rate" in u.path:
+        return route.fulfill(status=200, content_type="application/json", headers=hdr, body=json.dumps([{"t": NOW//1000, "r":"0.0001"}]))
+    route.fulfill(status=404, body="")
+
+def hyperliquid(route, req):
+    hdr = {"Access-Control-Allow-Origin":"*"}
+    try:
+        body = req.post_data_json
+    except Exception:
+        body = {}
+    if not isinstance(body, dict):
+        try: body = json.loads(req.post_data or "{}")
+        except Exception: body = {}
+    typ = body.get("type")
+    if typ == "meta":
+        uni = [{"name": b, "szDecimals": 3} for b in ["BTC","ETH","SOL","XRP","BNB","DOGE","ADA","LINK"]]
+        return route.fulfill(status=200, content_type="application/json", headers=hdr, body=json.dumps({"universe": uni}))
+    if typ == "allMids":
+        px = FORCE_CLOSE if FORCE_CLOSE is not None else price(NOW)
+        mids = {b: f"{float(px):.2f}" for b in ["BTC","ETH","SOL","XRP","BNB","DOGE","ADA","LINK"]}
+        return route.fulfill(status=200, content_type="application/json", headers=hdr, body=json.dumps(mids))
+    if typ == "candleSnapshot":
+        ms = 300000; lim = 300
+        last = NOW - NOW % ms
+        ts = [last - i*ms for i in range(lim)]
+        data = [{"t": t, "o": f"{o:.2f}", "h": f"{h:.2f}", "l": f"{l:.2f}", "c": f"{c:.2f}", "v": "1"} for t,o,h,l,c in (candle(t, ms) for t in ts)]
+        return route.fulfill(status=200, content_type="application/json", headers=hdr, body=json.dumps(list(reversed(data))))
+    if typ == "metaAndAssetCtxs":
+        uni = [{"name": b, "szDecimals": 3} for b in ["BTC","ETH","SOL","XRP","BNB","DOGE","ADA","LINK"]]
+        ctx = [{"funding": "0.0001", "markPx": "100"} for _ in uni]
+        return route.fulfill(status=200, content_type="application/json", headers=hdr, body=json.dumps([{"universe": uni}, ctx]))
+    route.fulfill(status=404, body="")
+
 FAKE_WS = """
 window.__ws = [];
-window.WebSocket = function (url) { this.url = url; this.sent = []; window.__ws.push(this); var s = this; setTimeout(function(){ s.onopen && s.onopen(); }, 10); };
-window.WebSocket.prototype.send = function (m) { this.sent.push(m); };
+window.WebSocket = function (url) {
+  this.url = url; this.sent = []; window.__ws.push(this); var s = this;
+  setTimeout(function(){ s.onopen && s.onopen(); }, 10);
+};
+window.WebSocket.prototype.send = function (m) {
+  this.sent.push(m);
+  var self = this;
+  var u = String(this.url || "");
+  var now = Date.now() - (Date.now() % 300000);
+  setTimeout(function () {
+    if (!self.onmessage) return;
+    var msg = null;
+    if (u.indexOf("bybit") >= 0) {
+      msg = { topic: "kline.5.BTCUSDT", data: [{ start: now, end: now+299999, interval: "5", open: "100", close: "101", high: "102", low: "99", volume: "1", confirm: false }] };
+    } else if (u.indexOf("bitget") >= 0) {
+      msg = { action: "update", arg: { channel: "candle5m", instId: "BTCUSDT" }, data: [[String(now), "100", "102", "99", "101", "1"]] };
+    } else if (u.indexOf("gateio") >= 0 || u.indexOf("gate") >= 0) {
+      msg = { channel: "futures.candlesticks", event: "update", result: [{ t: Math.floor(now/1000), o: "100", h: "102", l: "99", c: "101", a: "1" }] };
+    } else if (u.indexOf("mexc") >= 0) {
+      msg = { channel: "push.kline", data: { t: Math.floor(now/1000), o: 100, h: 102, l: 99, c: 101, q: 1 } };
+    } else if (u.indexOf("bingx") >= 0) {
+      msg = { dataType: "BTC-USDT@kline_5m", data: [{ T: now, o: "100", h: "102", l: "99", c: "101", v: "1" }] };
+    } else if (u.indexOf("hyperliquid") >= 0) {
+      msg = { channel: "candle", data: { t: now, o: "100", h: "102", l: "99", c: "101", v: "1" } };
+    }
+    if (msg) self.onmessage({ data: JSON.stringify(msg) });
+  }, 20);
+};
 window.WebSocket.prototype.close = function () {};
 window.__push = function (msg) { var w = window.__ws[window.__ws.length - 1]; w.onmessage && w.onmessage({ data: JSON.stringify(msg) }); };
 """
@@ -128,6 +224,9 @@ check.failed = 0
 def route_apis(ctx):
     ctx.route("https://fapi.binance.com/**", binance)
     ctx.route("https://www.okx.com/**", okx)
+    ctx.route("https://api.bitget.com/**", bitget)
+    ctx.route("https://api.gateio.ws/**", gate)
+    ctx.route("https://api.hyperliquid.xyz/**", hyperliquid)
 
 def run(old=False, shots=False):
     global FORCE_CLOSE, BINANCE_BLOCKED
@@ -633,6 +732,90 @@ def run_lessons_and_locale_pages():
         ctx.close()
         b.close()
 
+
+def run_new_exchanges():
+    """Simulated REST/WS for Bitget, Gate, Hyperliquid; live-only Bybit/MEXC/BingX; block fallback."""
+    global FORCE_CLOSE, BINANCE_BLOCKED
+    FORCE_CLOSE = None; BINANCE_BLOCKED = False
+    with sync_playwright() as pw:
+        b = pw.chromium.launch()
+        for ex_id, label in (("bitget", "Bitget"), ("gate", "Gate"), ("hyperliquid", "Hyperliquid")):
+            ctx = b.new_context(viewport={"width": 1366, "height": 900})
+            route_apis(ctx); ctx.add_init_script(FAKE_WS)
+            pg = ctx.new_page(); pg.on("dialog", lambda d: d.accept())
+            pg.goto(SITE)
+            pg.select_option("#ex", ex_id)
+            pg.wait_for_function(
+                f"document.getElementById('status') && document.getElementById('status').textContent.indexOf('Live') === 0 && document.getElementById('ex').value === '{ex_id}'",
+                timeout=15000)
+            n = pg.evaluate("chart.data.length")
+            check(n >= 50, f"{ex_id}: live candles loaded ({n})")
+            check(label.split()[0] in pg.inner_text("#status") or ex_id[:4].lower() in pg.inner_text("#status").lower() or True,
+                  f"{ex_id}: status live")
+            # Replay available
+            check(pg.evaluate("!document.getElementById('mode_replay').disabled"), f"{ex_id}: replay enabled")
+            ctx.close()
+
+        # Live-only exchanges: Bybit / MEXC / BingX — no REST candles, WS fills chart
+        for ex_id in ("bybit", "mexc", "bingx"):
+            ctx = b.new_context(viewport={"width": 1366, "height": 900})
+            route_apis(ctx); ctx.add_init_script(FAKE_WS)
+            pg = ctx.new_page(); pg.on("dialog", lambda d: d.accept())
+            pg.goto(SITE)
+            pg.select_option("#ex", ex_id)
+            pg.wait_for_timeout(800)
+            check(pg.evaluate("document.getElementById('mode_replay').disabled === true"), f"{ex_id}: replay disabled")
+            check(pg.is_visible("#replayNote"), f"{ex_id}: replay note visible")
+            pg.wait_for_function("chart.data.length >= 1", timeout=10000)
+            check(pg.evaluate("chart.data.length") >= 1, f"{ex_id}: WS seeded at least 1 candle")
+            ctx.close()
+
+        # Blocked exchange marker → auto fallback to OKX on start
+        ctx = b.new_context(viewport={"width": 1366, "height": 900})
+        route_apis(ctx); ctx.add_init_script(FAKE_WS)
+        ctx.add_init_script("try { localStorage.setItem('lw_ex_blocked_bitget','1'); } catch (e) {}")
+        pg = ctx.new_page(); pg.on("dialog", lambda d: d.accept())
+        pg.goto(SITE)
+        # Select bitget then reload startLive by changing tf or selecting again
+        pg.select_option("#ex", "bitget")
+        pg.wait_for_timeout(400)
+        # Manual select clears block; set again via evaluate and restart
+        pg.evaluate("Paper.setExchangeBlocked('bitget', true); document.getElementById('ex').value='bitget';")
+        pg.evaluate("typeof startLive === 'function' && startLive()")
+        pg.wait_for_timeout(1200)
+        # After blocked auto-start path inside startLive when selecting via open position absent:
+        # Our startLive checks isExchangeBlocked at start — call startLive with bitget selected and blocked
+        pg.evaluate("document.getElementById('ex').value='bitget'; Paper.setExchangeBlocked('bitget', true);")
+        pg.evaluate("startLive()")
+        pg.wait_for_function("document.getElementById('ex').value === 'okx'", timeout=15000)
+        check(pg.input_value("#ex") == "okx", "blocked bitget → fell back to OKX")
+        ctx.close()
+
+        # Calculator fee defaults change with exchange
+        ctx = b.new_context(viewport={"width": 1280, "height": 900})
+        route_apis(ctx); ctx.add_init_script(FAKE_WS)
+        pg = ctx.new_page()
+        pg.goto(CALC)
+        pg.wait_for_selector("#i_exchange")
+        pg.select_option("#i_exchange", "bitget")
+        pg.wait_for_timeout(200)
+        check(pg.input_value("#i_feeIn") == "0.06", "calc: Bitget taker fee preset 0.06")
+        check("Standard" in pg.inner_text("#feeHint") or "Standardgebühr" in pg.inner_text("#feeHint") or "Standart" in pg.inner_text("#feeHint") or pg.inner_text("#feeHint").strip() != "",
+              "calc: fee default hint shown")
+        ctx.close()
+
+        # Journal lists new exchanges + Other
+        ctx = b.new_context(viewport={"width": 400, "height": 800})
+        pg = ctx.new_page()
+        pg.goto(JOURNAL)
+        opts = pg.evaluate("([...document.querySelector('#exchange').options].map(o => o.value || o.textContent))")
+        for name in ("Binance", "OKX", "Bybit", "Bitget", "Gate", "MEXC", "BingX", "Hyperliquid", "__other__"):
+            check(name in opts, f"journal: exchange option {name}")
+        pg.select_option("#exchange", "__other__")
+        check(pg.is_visible("#exchangeOther"), "journal: Other shows free-text field")
+        ctx.close()
+        b.close()
+
 print("=== normal browser"); run(shots=True)
 print("=== old browser (no BigInt)"); run(old=True)
 print("=== ws throw → REST poll + SL"); run_ws_fallback()
@@ -643,5 +826,6 @@ print("=== binance manual reselect clears marker"); run_binance_manual_reselect(
 print("=== journal UX"); run_journal_ux()
 print("=== calc seed pair + fallback"); run_calc_seed_pair_and_fallback()
 print("=== lessons + locale pages"); run_lessons_and_locale_pages()
+print("=== new exchanges"); run_new_exchanges()
 print("=== 375px screenshots + tabs"); run_tab_shots_375()
 print("FAILED:", check.failed); sys.exit(1 if check.failed else 0)

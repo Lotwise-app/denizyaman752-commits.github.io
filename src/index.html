@@ -298,7 +298,11 @@ const T = {
     specFailed: "Exchange limits unavailable – edit them under Advanced.",
     enterStopHint: "Enter your stop-loss now",
     enterStopResult: "Enter your stop-loss to see the position size.",
-    h_pair: "USDT-M perpetual on Binance. Changing the pair loads quantity step, minimums and price decimals.",
+    h_pair: "USDT perpetual on the selected exchange. Changing the pair loads quantity step, minimums and price decimals.",
+    h_exchange: "Public USDT perpetuals. Fees are standard taker defaults and may differ by account.",
+    exchange: "Exchange",
+    feeDefaultHint: "Standard fee; your account tier may differ.",
+    dataFromEx: "Data from {ex}",
     h_equity: "The money in your futures account that you trade with (balance or equity).",
     h_risk: "How much of the account you accept to lose if the stop is hit. Many traders use 0.5–2 %.",
     h_riskUsdt: "Fixed amount you accept to lose if the stop is hit. Converted exactly to a percentage of your account size.",
@@ -425,7 +429,11 @@ const T = {
     specFailed: "Börsen-Limits nicht verfügbar – unter Erweitert anpassen.",
     enterStopHint: "Jetzt deinen Stop-Loss eintragen",
     enterStopResult: "Stop-Loss eintragen, um die Positionsgröße zu sehen.",
-    h_pair: "USDT-M Perpetual auf Binance. Beim Wechsel werden Mengenschritt, Mindestwerte und Preis-Nachkommastellen geladen.",
+    h_pair: "USDT-Perpetual an der gewählten Börse. Beim Wechsel werden Mengenschritt, Mindestwerte und Preis-Nachkommastellen geladen.",
+    h_exchange: "Öffentliche USDT-Perpetuals. Gebühren sind Standard-Taker und können je nach Konto abweichen.",
+    exchange: "Börse",
+    feeDefaultHint: "Standardgebühr; je nach Konto kann sie abweichen.",
+    dataFromEx: "Daten von {ex}",
     h_equity: "Das Geld auf deinem Futures-Konto, mit dem du handelst (Guthaben bzw. Equity).",
     h_risk: "Wie viel vom Konto du verlieren willst, wenn der Stop erreicht wird. Viele Trader nehmen 0,5–2 %.",
     h_riskUsdt: "Fester Betrag, den du verlieren darfst, wenn der Stop erreicht wird. Wird exakt in Prozent der Kontogröße umgerechnet.",
@@ -552,7 +560,11 @@ const T = {
     specFailed: "Borsa limitleri alınamadı – Gelişmiş altında düzenleyin.",
     enterStopHint: "Şimdi stop-loss'unu gir",
     enterStopResult: "Pozisyon büyüklüğünü görmek için stop-loss girin.",
-    h_pair: "Binance USDT-M perpetual. Parite değişince miktar adımı, minimumlar ve fiyat basamakları yüklenir.",
+    h_pair: "Seçilen borsada USDT perpetual. Parite değişince miktar adımı, minimumlar ve fiyat basamakları yüklenir.",
+    h_exchange: "Herkese açık USDT perpetual. Komisyonlar standart taker değerleridir; hesabınıza göre değişebilir.",
+    exchange: "Borsa",
+    feeDefaultHint: "Standart komisyon; hesabınıza göre değişebilir.",
+    dataFromEx: "Veriler {ex}'ten",
     h_equity: "İşlem yaptığınız vadeli hesabınızdaki para (bakiye veya özkaynak).",
     h_risk: "Stop çalışırsa hesabın ne kadarını kaybetmeyi kabul ettiğiniz. Birçok trader %0,5–2 kullanır.",
     h_riskUsdt: "Stop çalışırsa kaybetmeyi kabul ettiğiniz sabit tutar. Hesap büyüklüğüne göre kesin yüzdeye çevrilir.",
@@ -617,7 +629,7 @@ const T = {
 /* field definitions per tab: [key, i18n label, default, optional?] ; strings "#group" insert a divider */
 const PAIRS = (typeof Paper !== "undefined" && Paper.SYMBOLS) ? Paper.SYMBOLS.slice() : ["BTC","ETH","SOL","XRP","BNB","DOGE","ADA","LINK"];
 const FIELDS = {
-  ps: [["pair","pair","BTC"],["equity","equity","1000"],["risk","risk","1"],["entry","entry","47000"],["stop","stop","46530"],
+  ps: [["exchange","exchange","binance"],["pair","pair","BTC"],["equity","equity","1000"],["risk","risk","1"],["entry","entry","47000"],["stop","stop","46530"],
        ["tp","tp","47940",1],
        "#gAdvanced",["lev","lev","",1],
        ["feeIn","feeIn","0.05",1],["feeOut","feeOut","0.05",1],["slip","slip","5",1],["fund","fund","",1],
@@ -630,7 +642,7 @@ const FIELDS = {
 const FALLBACK_ENTRY = { BTC:"47000", ETH:"3500", SOL:"150", XRP:"0.60", BNB:"600", DOGE:"0.15", ADA:"0.45", LINK:"15" };
 const FALLBACK_TICK = { BTC:"0.10", ETH:"0.01", SOL:"0.01", XRP:"0.0001", BNB:"0.01", DOGE:"0.00001", ADA:"0.0001", LINK:"0.001" };
 
-let lang = "en", tab = "ps", side = "LONG", riskUnit = "%", pair = "BTC", detailsOpen = false, netNote = "";
+let lang = "en", tab = "ps", side = "LONG", riskUnit = "%", pair = "BTC", calcEx = "binance", detailsOpen = false, netNote = "";
 let stopCoach = false;
 let userEditedPs = false;           // any manual edit to entry/stop/tp
 let autoLevels = null;              // last auto-filled {entry,stop,takeProfit}
@@ -730,9 +742,23 @@ function renderFields() {
     const optMark = opt ? ` <small>· ${esc(t("optional"))}</small>` : "";
     const hintKey = hintFor(key);
 
+    if (tab === "ps" && key === "exchange") {
+      const ids = (typeof Paper !== "undefined" && Paper.EXCHANGE_ORDER) ? Paper.EXCHANGE_ORDER : ["binance","okx"];
+      if (v === undefined || ids.indexOf(v) < 0) v = calcEx;
+      calcEx = v; values.ps.exchange = v;
+      const opts = ids.map(id => {
+        const n = Paper.EXCHANGES[id] ? Paper.EXCHANGES[id].name : id;
+        return `<option value="${id}"${id === calcEx ? " selected" : ""}>${n}</option>`;
+      }).join("");
+      return fieldShell(key, esc(t("exchange")) + optMark, `<select id="i_exchange">${opts}</select>`, "h_exchange", hidden);
+    }
     if (tab === "ps" && key === "pair") {
       const opts = PAIRS.map(p => `<option value="${p}"${p === pair ? " selected" : ""}>${p}/USDT</option>`).join("");
       return fieldShell(key, esc(t("pair")) + optMark, `<select id="i_pair">${opts}</select>`, hintKey, hidden);
+    }
+    if (tab === "ps" && (key === "feeIn" || key === "feeOut")) {
+      const feeNote = `<p class="unote" id="feeHint">${esc(t("feeDefaultHint"))}</p>`;
+      return fieldShell(key, esc(labelFor(key)) + optMark, `<input id="i_${key}" inputmode="decimal" value="${esc(v)}">${key === "feeIn" ? feeNote : ""}`, hintKey, hidden);
     }
     if (tab === "ps" && key === "risk") {
       const head = `<div class="riskhead"><label for="i_risk">${esc(labelFor("risk"))}${optMark} <button type="button" class="hbtn" aria-label="${esc(t("help"))}: ${esc(labelFor("risk"))}" aria-expanded="false" aria-controls="h_risk">?</button></label>
@@ -758,6 +784,15 @@ function renderFields() {
     if (key === "stop") syncStopCoachFromInput(e.target.value);
     groupSummary(); compute();
   }));
+  const exSel = box.querySelector("#i_exchange");
+  if (exSel) exSel.addEventListener("change", () => {
+    calcEx = exSel.value; values.ps.exchange = calcEx;
+    applyExchangeFeeDefaults(calcEx);
+    marketDataEx = calcEx;
+    loadPairSpec(pair);
+    if (!userEditedPs) seedExamplePrices(pair);
+    else compute();
+  });
   const pairSel = box.querySelector("#i_pair");
   if (pairSel) pairSel.addEventListener("change", () => {
     pair = pairSel.value; values.ps.pair = pair;
@@ -799,7 +834,10 @@ function showNetNote() {
   const stopEl = document.getElementById("net_stop");
   if (pairEl) {
     if (netNote === t("specFailed")) { pairEl.hidden = false; pairEl.textContent = netNote; pairEl.className = "netmsg"; }
-    else if (marketDataEx === "okx") { pairEl.hidden = false; pairEl.textContent = t("dataFromOkx"); pairEl.className = "netmsg"; }
+    else if (marketDataEx && marketDataEx !== "binance") {
+      const nm = (Paper.EXCHANGES[marketDataEx] && Paper.EXCHANGES[marketDataEx].name) || marketDataEx;
+      pairEl.hidden = false; pairEl.textContent = t("dataFromEx").replace("{ex}", nm); pairEl.className = "netmsg";
+    }
     else { pairEl.hidden = true; pairEl.textContent = ""; }
   }
   if (entryEl) {
@@ -901,29 +939,57 @@ async function fetchTickerPriceOnly(base) {
     const price = await fetchOkxTicker(base);
     let tick = null;
     try { tick = (await loadOkxSpec(base)).tick; } catch (e) {}
-    return { price: String(price), tick, fromOkx: true };
+    return { price: String(price), tick, exId: "okx" };
   }
-  if (marketDataEx === "okx" || (typeof Paper !== "undefined" && Paper.preferOkxStored())) {
-    try { return await fromOkx(); } catch (e) { /* try Binance */ }
-  }
-  try {
-    const res = await fetch("https://fapi.binance.com/fapi/v1/ticker/price?symbol=" + base + "USDT");
-    if (!res.ok) {
-      const body = await res.text().catch(() => "");
-      throw httpErrFromRes(res, body);
+  async function fromAdapter(exId) {
+    const E = Paper.EXCHANGES[exId];
+    if (!E) throw new Error("NO_EX");
+    if (E.capabilities && !E.capabilities.rest) {
+      const tk = await fetchTickerViaWs(exId, base);
+      let tick = null;
+      try { tick = E.parseSpec(null, base).tick; } catch (e) {}
+      return { price: String(tk.price), tick, exId };
     }
+    if (exId === "okx") return await fromOkx();
+    if (exId === "binance") {
+      const res = await fetch("https://fapi.binance.com/fapi/v1/ticker/price?symbol=" + base + "USDT");
+      if (!res.ok) throw httpErrFromRes(res, await res.text().catch(() => ""));
+      const json = await res.json();
+      if (!json || json.price == null) throw new Error("BAD");
+      let tick = null;
+      try { if (binanceInfo) tick = E.parseSpec(binanceInfo, base).tick; } catch (e) {}
+      return { price: String(json.price), tick, exId: "binance" };
+    }
+    if (!E.tickerUrl) throw new Error("NO_TICKER");
+    const req = E.tickerUrl(base);
+    const url = typeof req === "string" ? req : req.url;
+    const opts = typeof req === "string" ? {} : { method: req.method || "GET", headers: req.headers, body: req.body };
+    const res = await fetch(url, opts);
+    if (!res.ok) throw httpErrFromRes(res, await res.text().catch(() => ""));
     const json = await res.json();
-    if (!json || json.price == null) throw new Error("BAD");
+    const parsed = E.parseTicker.length >= 2 ? E.parseTicker(json, base) : E.parseTicker(json);
     let tick = null;
     try {
-      if (binanceInfo) tick = Paper.EXCHANGES.binance.parseSpec(binanceInfo, base).tick;
+      if (E.specUrl && E.specUrl(base)) {
+        const sreq = E.specUrl(base);
+        const surl = typeof sreq === "string" ? sreq : sreq.url;
+        const sopts = typeof sreq === "string" ? {} : { method: sreq.method || "GET", headers: sreq.headers, body: sreq.body };
+        const sres = await fetch(surl, sopts);
+        if (sres.ok) tick = E.parseSpec(await sres.json(), base).tick;
+      } else tick = E.parseSpec(null, base).tick;
     } catch (e) {}
-    return { price: String(json.price), tick, fromOkx: false };
-  } catch (e) {
-    if (typeof Paper !== "undefined" && !Paper.isBinanceUnavailable(e) && !(e && e.message === "BAD")) {
-      return await fromOkx();
+    return { price: String(parsed.price), tick, exId };
+  }
+  const preferred = calcEx || marketDataEx || "binance";
+  try { return await fromAdapter(preferred); }
+  catch (e) {
+    if (preferred !== "okx") {
+      try { return await fromOkx(); } catch (e2) {}
     }
-    return await fromOkx();
+    if (preferred !== "binance") {
+      try { return await fromAdapter("binance"); } catch (e3) {}
+    }
+    throw e;
   }
 }
 async function seedExamplePrices(base) {
@@ -932,12 +998,8 @@ async function seedExamplePrices(base) {
   try {
     const got = await fetchTickerPriceOnly(base);
     if (my !== seedSeq || userEditedPs) return;
-    if (got.fromOkx) {
-      marketDataEx = "okx";
-      if (typeof Paper !== "undefined") Paper.setBinanceBlocked(true);
-    } else {
-      marketDataEx = "binance";
-    }
+    marketDataEx = got.exId || calcEx || "binance";
+    if (got.exId === "okx" && calcEx === "binance" && typeof Paper !== "undefined") Paper.setExchangeBlocked("binance", true);
     const levels = exampleTradeLevels({ side, entry: got.price, tick: got.tick });
     writePsLevels(levels);
     stopCoach = false;
@@ -965,6 +1027,51 @@ function setRiskUnit(unit) {
   renderFields(); compute();
 }
 
+function applyExchangeFeeDefaults(exId) {
+  const E = typeof Paper !== "undefined" && Paper.EXCHANGES[exId];
+  const fees = (E && E.defaultFees) || { taker: "0.05", maker: "0.02" };
+  values.ps.feeIn = fees.taker;
+  values.ps.feeOut = fees.taker;
+  const a = document.getElementById("i_feeIn"); if (a) a.value = fees.taker;
+  const b = document.getElementById("i_feeOut"); if (b) b.value = fees.taker;
+  const hint = document.getElementById("feeHint"); if (hint) hint.textContent = t("feeDefaultHint");
+  groupSummary();
+}
+function calcExchange() {
+  return (typeof Paper !== "undefined" && Paper.EXCHANGES[calcEx]) ? Paper.EXCHANGES[calcEx] : null;
+}
+async function fetchTickerViaWs(exId, base) {
+  const E = Paper.EXCHANGES[exId];
+  if (!E || !E.wsUrl) throw new Error("NO_WS");
+  return await new Promise((resolve, reject) => {
+    let sock; let done = false;
+    const finish = (fn, v) => { if (done) return; done = true; try { sock.close(); } catch (e) {} fn(v); };
+    const timer = setTimeout(() => finish(reject, new Error("TIMEOUT")), 8000);
+    try { sock = new WebSocket(E.wsUrl(base, "5m")); } catch (e) { clearTimeout(timer); return reject(e); }
+    try { sock.binaryType = "arraybuffer"; } catch (e) {}
+    sock.onopen = () => { try { if (E.wsSubscribe) sock.send(E.wsSubscribe(base, "5m")); } catch (e) {} };
+    async function handleText(text) {
+      let msg; try { msg = JSON.parse(text); } catch (e) { return; }
+      if (E.parseWsTicker) {
+        const tk = E.parseWsTicker(msg);
+        if (tk && tk.price) { clearTimeout(timer); finish(resolve, tk); return; }
+      }
+      const k = E.parseWs(msg);
+      if (k && k.c) { clearTimeout(timer); finish(resolve, { price: k.c, tick: null }); }
+    }
+    sock.onmessage = async (ev) => {
+      try {
+        if (typeof ev.data === "string") await handleText(ev.data);
+        else if (E.wsBinary === "gzip" && typeof DecompressionStream !== "undefined") {
+          const ds = new DecompressionStream("gzip");
+          const text = await new Response(new Blob([ev.data]).stream().pipeThrough(ds)).text();
+          await handleText(text);
+        }
+      } catch (e) {}
+    };
+    sock.onerror = () => { clearTimeout(timer); finish(reject, new Error("WS")); };
+  });
+}
 function decimalsFromTick(tick) {
   if (!tick) return null;
   const s = String(tick);
@@ -980,47 +1087,87 @@ async function adoptOkxSpec(base) {
 }
 async function loadPairSpec(base) {
   if (typeof Paper === "undefined") return;
-  if (Paper.preferOkxStored() || marketDataEx === "okx") {
-    try { await adoptOkxSpec(base); return; }
-    catch (e) { /* fall through to Binance once */ }
-  }
-  const ex = Paper.EXCHANGES.binance;
-  try {
-    if (!binanceInfo) {
-      const res = await fetch(ex.specUrl());
-      if (!res.ok) {
-        const body = await res.text().catch(() => "");
-        throw httpErrFromRes(res, body);
-      }
-      binanceInfo = await res.json();
+  async function tryEx(exId) {
+    const E = Paper.EXCHANGES[exId];
+    if (!E) throw new Error("NO_EX");
+    if (E.capabilities && !E.capabilities.rest) {
+      const spec = E.parseSpec(null, base);
+      marketDataEx = exId;
+      applySpecToPs(spec);
+      return;
     }
-    const spec = ex.parseSpec(binanceInfo, base);
-    marketDataEx = "binance";
-    applySpecToPs(spec);
+    if (exId === "binance") {
+      if (!binanceInfo) {
+        const res = await fetch(E.specUrl());
+        if (!res.ok) throw httpErrFromRes(res, await res.text().catch(() => ""));
+        binanceInfo = await res.json();
+      }
+      applySpecToPs(E.parseSpec(binanceInfo, base));
+      marketDataEx = "binance";
+      return;
+    }
+    if (exId === "okx") { await adoptOkxSpec(base); return; }
+    const req = E.specUrl(base);
+    if (!req) { applySpecToPs(E.parseSpec(null, base)); marketDataEx = exId; return; }
+    const url = typeof req === "string" ? req : req.url;
+    const opts = typeof req === "string" ? {} : { method: req.method || "GET", headers: req.headers, body: req.body };
+    const res = await fetch(url, opts);
+    if (!res.ok) throw httpErrFromRes(res, await res.text().catch(() => ""));
+    const json = await res.json();
+    applySpecToPs(E.parseSpec(json, base));
+    marketDataEx = exId;
+  }
+  const preferred = calcEx || "binance";
+  if (Paper.isExchangeBlocked(preferred) && preferred !== "okx") {
+    try { await tryEx("okx"); return; } catch (e) {}
+  }
+  try {
+    await tryEx(preferred);
   } catch (e) {
-    if (!Paper.isBinanceUnavailable(e)) {
-      // Non-block failure: still try OKX once, but only remember if unavailable-class
+    if (preferred !== "okx" && Paper.isExchangeUnavailable(e)) {
       try {
-        const spec = await loadOkxSpec(base);
-        marketDataEx = "okx";
-        applySpecToPs(spec);
+        await tryEx("okx");
+        Paper.setExchangeBlocked(preferred, true);
       } catch (e2) {
         netNote = t("specFailed");
         showNetNote();
       }
       return;
     }
-    try {
-      await adoptOkxSpec(base);
-    } catch (e2) {
-      // OKX also failed → error, do NOT remember
-      netNote = t("specFailed");
-      showNetNote();
+    if (preferred !== "binance") {
+      try { await tryEx("binance"); return; } catch (e3) {}
     }
+    if (preferred !== "okx") {
+      try { await tryEx("okx"); return; } catch (e4) {}
+    }
+    netNote = t("specFailed");
+    showNetNote();
   }
 }
 
 async function fetchLivePrice(base) {
+  try {
+    const got = await fetchTickerPriceOnly(base);
+    const price = got.price; const tick = got.tick;
+    try {
+      const dp = decimalsFromTick(tick);
+      let p = price;
+      if (dp != null) p = D(price).toFixed(dp);
+      values.ps.entry = p;
+      const inp = document.getElementById("i_entry");
+      if (inp) inp.value = p;
+      if (netNote === t("priceFailed")) netNote = "";
+      if (shouldClearStopsAfterLivePrice(p, values.ps.stop, values.ps.tp, side)) {
+        values.ps.stop = ""; values.ps.tp = ""; autoLevels = null; stopCoach = true; userEditedPs = false;
+        const stopInp = document.getElementById("i_stop"); const tpInp = document.getElementById("i_tp");
+        if (stopInp) stopInp.value = ""; if (tpInp) tpInp.value = "";
+      } else { userEditedPs = true; }
+      marketDataEx = got.exId || calcEx;
+      showNetNote(); compute();
+      if (stopCoach) { const stopInp = document.getElementById("i_stop"); if (stopInp) { try { stopInp.focus(); } catch (e) {} } }
+      return;
+    } catch (e) {}
+  } catch (e) {}
   async function applyPrice(price, tick, fromOkx) {
     try {
       const dp = decimalsFromTick(tick);

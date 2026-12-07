@@ -132,7 +132,15 @@ footer a{color:var(--ink)}
         </div>
         <div class="fields" style="margin-top:12px">
           <label class="f"><span data-i18n="openedAt">Datum / Uhrzeit</span><input id="openedAt" type="datetime-local"></label>
-          <label class="f"><span data-i18n="exchange">Börse</span><input id="exchange" list="exList" placeholder="Binance / OKX"><datalist id="exList"><option>Binance</option><option>OKX</option><option>Bybit</option></datalist></label>
+          <label class="f"><span data-i18n="exchange">Börse</span>
+            <select id="exchange">
+              <option value="">–</option>
+              <option>Binance</option><option>OKX</option><option>Bybit</option><option>Bitget</option>
+              <option>Gate</option><option>MEXC</option><option>BingX</option><option>Hyperliquid</option>
+              <option value="__other__" data-i18n="exOther">Andere</option>
+            </select>
+            <input id="exchangeOther" hidden placeholder="…" autocomplete="off">
+          </label>
           <label class="f"><span data-i18n="market">Markt</span><input id="market" list="mktList" placeholder="BTC / XAU"><datalist id="mktList"></datalist></label>
           <label class="f"><span data-i18n="setup">Setup</span><select id="setup"></select></label>
           <label class="f"><span data-i18n="entry">Einstieg</span><input id="entry" inputmode="decimal"></label>
@@ -234,7 +242,7 @@ footer a{color:var(--ink)}
 </footer>
 
 <script src="../../engine.js?v=c8d100cb"></script>
-<script src="../../paper.js?v=7c5e0841"></script>
+<script src="../../paper.js?v=7df069ac"></script>
 <script src="../../journal.js?v=9e6e2c1b"></script>
 <script>
 {
@@ -358,7 +366,9 @@ footer a{color:var(--ink)}
     document.querySelectorAll("[data-rb]").forEach((c) => {
       if (c.checked) ruleBreaks.push(c.dataset.rb);
     });
-    const exRaw = v2("#exchange");
+    const exSel = $("#exchange").value;
+    const exOther = v2("#exchangeOther");
+    const exRaw = exSel === "__other__" ? exOther : (exSel || "").trim();
     const mktRaw = v2("#market");
     return {
       openedAt: $("#openedAt").value ? new Date($("#openedAt").value).toISOString() : (/* @__PURE__ */ new Date()).toISOString(),
@@ -451,9 +461,10 @@ footer a{color:var(--ink)}
       msg.textContent = t("invalid");
     }
   }, resetForm2 = function(clearMsg) {
-    ["#exchange", "#market", "#entry", "#stop", "#tp", "#exit", "#qty", "#equity", "#screenshot", "#note"].forEach((id) => {
+    ["#exchange", "#exchangeOther", "#market", "#entry", "#stop", "#tp", "#exit", "#qty", "#equity", "#screenshot", "#note"].forEach((id) => {
       $(id).value = "";
     });
+    $("#exchangeOther").hidden = true;
     $("#feeIn").value = "0.05";
     $("#feeOut").value = "0.05";
     $("#lev").value = "10";
@@ -480,7 +491,21 @@ footer a{color:var(--ink)}
       d.setMinutes(d.getMinutes() - d.getTimezoneOffset());
       $("#openedAt").value = d.toISOString().slice(0, 16);
     }
-    $("#exchange").value = tr.exchange || "";
+    (function() {
+      const names = ["Binance", "OKX", "Bybit", "Bitget", "Gate", "MEXC", "BingX", "Hyperliquid"];
+      const exv = tr.exchange || "";
+      if (!exv || exv === "\u2013") {
+        $("#exchange").value = "";
+        $("#exchangeOther").hidden = true;
+      } else if (names.indexOf(exv) >= 0) {
+        $("#exchange").value = exv;
+        $("#exchangeOther").hidden = true;
+      } else {
+        $("#exchange").value = "__other__";
+        $("#exchangeOther").hidden = false;
+        $("#exchangeOther").value = exv;
+      }
+    })();
     $("#market").value = tr.market || "";
     $("#entry").value = tr.entry || "";
     $("#stop").value = tr.stop || "";
@@ -630,6 +655,7 @@ footer a{color:var(--ink)}
       navJournal: "Journal",
       navContact: "Contact",
       navPrivacy: "Privacy",
+      exOther: "Other",
       title: "Real-trade journal & psychology",
       lead: "Log your real trades on this device only. Checklists, rule-break costs and stats \u2013 no login, no server.",
       tabNew: "New trade",
@@ -759,6 +785,7 @@ footer a{color:var(--ink)}
       navJournal: "Journal",
       navContact: "Kontakt",
       navPrivacy: "Datenschutz",
+      exOther: "Andere",
       title: "Echte Trades & Psychologie",
       lead: "Logge echte Trades nur auf diesem Ger\xE4t. Checklisten, Kosten der Regelbr\xFCche und Statistik \u2013 kein Login, kein Server.",
       tabNew: "Neuer Trade",
@@ -888,6 +915,7 @@ footer a{color:var(--ink)}
       navJournal: "G\xFCnl\xFCk",
       navContact: "\u0130leti\u015Fim",
       navPrivacy: "Gizlilik",
+      exOther: "Di\u011Fer",
       title: "Ger\xE7ek i\u015Flem g\xFCnl\xFC\u011F\xFC & psikoloji",
       lead: "Ger\xE7ek i\u015Flemleri yaln\u0131zca bu cihazda kaydet. Kontrol listeleri, kural ihlali maliyeti ve istatistik \u2013 giri\u015F yok, sunucu yok.",
       tabNew: "Yeni i\u015Flem",
@@ -1057,6 +1085,11 @@ footer a{color:var(--ink)}
     });
   });
   $("#setup").addEventListener("change", onSetupChange2);
+  $("#exchange").addEventListener("change", () => {
+    const other = $("#exchange").value === "__other__";
+    $("#exchangeOther").hidden = !other;
+    if (!other) $("#exchangeOther").value = "";
+  });
   $("#saveBtn").onclick = saveTrade2;
   $("#resetBtn").onclick = () => resetForm2(true);
   $("#exportJson").onclick = () => download2("lotwise-journal.json", JSON.stringify({ lotwise: "journal", version: Journal.VERSION, exported: (/* @__PURE__ */ new Date()).toISOString(), data: store }, null, 2), "application/json");
