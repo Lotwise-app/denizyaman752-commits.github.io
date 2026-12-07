@@ -34,6 +34,9 @@ header{border-bottom:1px solid var(--line);background:linear-gradient(180deg,#0E
 .top{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:22px 0 0;flex-wrap:wrap}
 .brand{display:flex;align-items:center;gap:12px;font-weight:700;font-size:18px}
 .logo{width:34px;height:34px;border-radius:9px;background:var(--accent);display:grid;place-items:center}
+.nav{display:flex;gap:4px;flex-wrap:wrap;align-items:center}
+.nav a{color:var(--muted);text-decoration:none;padding:6px 10px;border-radius:8px;font-weight:600;font-size:14px}
+.nav a[aria-current=page]{color:var(--ink);background:var(--panel2)}
 .lang{display:flex;gap:4px;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:4px}
 .lang button{border:0;background:none;padding:6px 12px;border-radius:7px;cursor:pointer;color:var(--muted);font-weight:600;font-size:14px;min-height:36px}
 .lang button[aria-pressed=true]{background:var(--panel2);color:var(--ink)}
@@ -48,6 +51,11 @@ header{border-bottom:1px solid var(--line);background:linear-gradient(180deg,#0E
   <div class="wrap">
     <div class="top">
       <div class="brand"><span class="logo"><svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M3 14l4-5 3 3 6-8" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Lotwise</div>
+      <nav class="nav">
+        <a href="./" aria-current="page" data-i18n="navCalc">Calculator</a>
+        <a href="trade/" data-i18n="navTrade">Practice</a>
+        <a href="journal/" data-i18n="navJournal">Journal</a>
+      </nav>
       <div class="lang" role="group" aria-label="Language">
         <button data-lang="en" aria-pressed="true">EN</button>
         <button data-lang="de" aria-pressed="false">DE</button>
@@ -275,6 +283,7 @@ const T = {
     heroTitle: "Size every futures trade to your risk",
     heroText: "Position size, risk/reward, PnL and break-even for linear USDT/USDC futures. Fees and slippage included, exact decimal math, runs fully in your browser.",
     chipFees: "Fees + slippage", chipExact: "Exact decimals", chipPrivate: "No login · inputs stay in your browser",
+    navCalc: "Calculator", navTrade: "Practice", navJournal: "Journal",
     tabPs: "Position size + R:R", tabPnl: "Trade PnL", tabBe: "Break-even",
     equity: "Account size (USDT)", risk: "Risk (%)", entry: "Entry price", stop: "Stop-loss",
     tp: "Take-profit", lev: "Leverage", step: "Quantity step", mult: "Contract multiplier",
@@ -380,6 +389,7 @@ const T = {
     heroTitle: "Jeden Futures-Trade passend zum Risiko planen",
     heroText: "Positionsgröße, Risk/Reward, Gewinn/Verlust und Break-even für lineare USDT/USDC-Futures. Mit Gebühren und Slippage, exakte Dezimalrechnung, läuft komplett im Browser.",
     chipFees: "Gebühren + Slippage", chipExact: "Exakte Dezimalzahlen", chipPrivate: "Kein Login · Eingaben bleiben im Browser",
+    navCalc: "Rechner", navTrade: "Üben", navJournal: "Journal",
     tabPs: "Positionsgröße + R:R", tabPnl: "Gewinn/Verlust", tabBe: "Break-even",
     equity: "Kontogröße (USDT)", risk: "Risiko (%)", entry: "Entry-Preis", stop: "Stop-Loss",
     tp: "Take-Profit", lev: "Hebel", step: "Mengenschritt", mult: "Contract Multiplier",
@@ -485,6 +495,7 @@ const T = {
     heroTitle: "Her vadeli işlemi riskinize göre boyutlandırın",
     heroText: "Lineer USDT/USDC vadeli işlemler için pozisyon büyüklüğü, risk/ödül, kâr/zarar ve başabaş fiyatı. Komisyon ve kayma dahil, kesin ondalık hesaplama, tamamen tarayıcıda çalışır.",
     chipFees: "Komisyon + kayma", chipExact: "Kesin ondalık", chipPrivate: "Giriş yok · girdiler tarayıcıda kalır",
+    navCalc: "Hesaplayıcı", navTrade: "Pratik", navJournal: "Günlük",
     tabPs: "Pozisyon + R:R", tabPnl: "Kâr/Zarar", tabBe: "Başabaş",
     equity: "Hesap büyüklüğü (USDT)", risk: "Risk (%)", entry: "Giriş fiyatı", stop: "Zarar durdur",
     tp: "Kâr al", lev: "Kaldıraç", step: "Miktar adımı", mult: "Kontrat çarpanı",

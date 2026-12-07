@@ -103,7 +103,7 @@ footer a{color:var(--ink)}
 <header>
   <div class="wrap top">
     <a class="brand" href="../"><span class="logo"><svg width="18" height="18" viewBox="0 0 20 20" fill="none"><path d="M3 14l4-5 3 3 6-8" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Lotwise</a>
-    <nav class="nav"><a href="../" data-i18n="navCalc">Calculator</a><a href="./" aria-current="page" data-i18n="navTrade">Practice</a></nav>
+    <nav class="nav"><a href="../" data-i18n="navCalc">Calculator</a><a href="./" aria-current="page" data-i18n="navTrade">Practice</a><a href="../journal/" data-i18n="navJournal">Journal</a></nav>
     <div class="lang" role="group" aria-label="Language">
       <button data-lang="en" aria-pressed="true">EN</button><button data-lang="de" aria-pressed="false">DE</button><button data-lang="tr" aria-pressed="false">TR</button>
     </div>
@@ -207,17 +207,18 @@ footer a{color:var(--ink)}
 <footer>
   <div class="wrap">
     <p data-i18n="disclaimer">Simulation for learning. No signals, no investment advice. Real fills, fees and liquidation rules differ by exchange. Data: Binance and OKX public market data.</p>
-    <p>Lotwise v1.2 · <a href="../" data-i18n="navCalc">Calculator</a> · <a href="https://github.com/denizyaman752-commits/trading-companion">GitHub</a> · <a href="https://github.com/denizyaman752-commits/trading-companion/issues" data-i18n="bug">Report a bug</a></p>
+    <p>Lotwise v1.2 · <a href="../" data-i18n="navCalc">Calculator</a> · <a href="../journal/" data-i18n="navJournal">Journal</a> · <a href="https://github.com/denizyaman752-commits/trading-companion">GitHub</a> · <a href="https://github.com/denizyaman752-commits/trading-companion/issues" data-i18n="bug">Report a bug</a></p>
   </div>
 </footer>
 
-<script src="../engine.js"></script>
-<script src="../paper.js"></script>
+<script src="../engine.js?v=3db26551"></script>
+<script src="../paper.js?v=102d4a43"></script>
 <script>
 const T = {
   en: {
     navCalc: "Calculator",
     navTrade: "Practice",
+    navJournal: "Journal",
     title: "Practice trading with virtual money",
     lead: "Live charts from Binance and OKX, paper trading with fees, slippage and funding, and replay of past markets \u2013 without risking real money.",
     notice: "Virtual money only. This page cannot place real orders: it has no access to any exchange account and needs no API key.",
@@ -363,6 +364,7 @@ const T = {
   de: {
     navCalc: "Rechner",
     navTrade: "\xDCben",
+    navJournal: "Journal",
     title: "Trading \xFCben mit virtuellem Geld",
     lead: "Live-Charts von Binance und OKX, Paper Trading mit Geb\xFChren, Slippage und Funding und Replay vergangener M\xE4rkte \u2013 ohne echtes Geld zu riskieren.",
     notice: "Nur virtuelles Geld. Diese Seite kann keine echten Orders senden: Sie hat keinen Zugriff auf ein B\xF6rsenkonto und braucht keinen API-Schl\xFCssel.",
@@ -508,6 +510,7 @@ const T = {
   tr: {
     navCalc: "Hesaplay\u0131c\u0131",
     navTrade: "Pratik",
+    navJournal: "G\xFCnl\xFCk",
     title: "Sanal parayla trading prati\u011Fi",
     lead: "Binance ve OKX'ten canl\u0131 grafikler, komisyon, kayma ve funding dahil k\xE2\u011F\u0131t \xFCzerinde i\u015Flem ve ge\xE7mi\u015F piyasalar\u0131n tekrar\u0131 \u2013 ger\xE7ek para riske atmadan.",
     notice: "Sadece sanal para. Bu sayfa ger\xE7ek emir g\xF6nderemez: hi\xE7bir borsa hesab\u0131na eri\u015Fimi yoktur ve API anahtar\u0131 gerekmez.",

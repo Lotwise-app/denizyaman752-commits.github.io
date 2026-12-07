@@ -16,7 +16,14 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, "..");
 const SRC = path.join(ROOT, "src");
 
-const BUILT = ["index.html", "engine.js", "paper.js", path.join("trade", "index.html")];
+const BUILT = [
+  "index.html",
+  "engine.js",
+  "paper.js",
+  "journal.js",
+  path.join("trade", "index.html"),
+  path.join("journal", "index.html"),
+];
 
 function fail(msg) {
   console.error("FAIL:", msg);
@@ -95,6 +102,27 @@ function checkNoModernSyntax() {
   console.log("OK: no ?? or ?. in built JavaScript");
 }
 
+function checkCacheBust() {
+  const htmlFiles = ["index.html", path.join("trade", "index.html"), path.join("journal", "index.html")];
+  for (const rel of htmlFiles) {
+    const text = fs.readFileSync(path.join(ROOT, rel), "utf8");
+    const re = /<script\b[^>]*\bsrc\s*=\s*(["'])([^"']+)\1/gi;
+    let m;
+    let found = 0;
+    while ((m = re.exec(text))) {
+      const src = m[2];
+      if (/^(https?:)?\/\//i.test(src) || src.startsWith("data:")) continue;
+      if (!/\.js(\?|$)/i.test(src)) continue;
+      found += 1;
+      if (!/\?v=[0-9a-f]{8,}/i.test(src)) {
+        fail(`${rel}: local script missing content-hash ?v=: ${src}`);
+      }
+    }
+    if (found === 0) fail(`${rel}: expected local <script src="…js?v=…"> tags`);
+  }
+  console.log("OK: built HTML local scripts have ?v= cache-busting");
+}
+
 // --- 1. build ---
 console.log("→ build");
 run(process.execPath, [path.join("scripts", "build.mjs")]);
@@ -109,10 +137,20 @@ if (unit.stderr) process.stderr.write(unit.stderr);
 if (!/\b0 failed\b/.test(unit.stdout)) fail('paper_engine_test.js did not report "0 failed"');
 console.log('OK: paper_engine_test.js reported "0 failed"');
 
+console.log("→ journal_test.js");
+const journal = run(process.execPath, [path.join("tests", "journal_test.js")]);
+process.stdout.write(journal.stdout);
+if (journal.stderr) process.stderr.write(journal.stderr);
+if (!/\b0 failed\b/.test(journal.stdout)) fail('journal_test.js did not report "0 failed"');
+console.log('OK: journal_test.js reported "0 failed"');
+
 // --- 3. no ?? / ?. ---
 checkNoModernSyntax();
 
-// --- 4. deterministic build ---
+// --- 4. cache-busting on local scripts ---
+checkCacheBust();
+
+// --- 5. deterministic build ---
 console.log("→ second build (determinism)");
 run(process.execPath, [path.join("scripts", "build.mjs")]);
 const second = snapshotBuilt();
