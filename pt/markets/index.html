@@ -46,8 +46,9 @@ h1{font-size:clamp(28px,4vw,40px);margin:0 0 10px;letter-spacing:-.01em}
 .big{font-size:clamp(26px,4vw,34px);font-weight:600}
 .chg{font-weight:700}.chg.up{color:var(--long)}.chg.down{color:var(--short)}.chg small{font-weight:500;color:var(--muted)}
 .src,.muted{color:var(--muted);font-size:13px;margin:0 0 10px}
-.row{display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-bottom:1px solid var(--line);font-size:14px}
+.row{display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-bottom:1px solid var(--line);font-size:14px;flex-wrap:wrap}
 .row span:first-child{color:var(--muted)}
+.row span.num{text-align:right;overflow-wrap:anywhere;max-width:100%}
 .sess-wrap{margin:12px 0 8px}
 .sess-title{font-size:13px;color:var(--muted);margin-bottom:6px;font-weight:600}
 .sess{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:8px 10px;border:1px solid var(--line);border-radius:10px;margin-bottom:6px;background:var(--bg)}
@@ -76,6 +77,7 @@ footer a{color:var(--ink)}
 <link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
 <link rel="stylesheet" href="../../lotwise-fonts.css">
 <link rel="stylesheet" href="../../lotwise-rtl.css">
+<link rel="stylesheet" href="../../lotwise-chrome.css">
 <style>.lang-select{appearance:none;background:var(--panel2,#16213A);border:1px solid var(--line,#24314F);border-radius:8px;color:var(--ink,#E6ECF7);padding:6px 28px 6px 10px;font:600 13px/1.2 Inter,system-ui,sans-serif;min-height:36px;cursor:pointer}.lang{background:transparent;border:0;padding:0}.visually-hidden{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);border:0}</style>
 </head>
 <body>
@@ -93,7 +95,7 @@ footer a{color:var(--ink)}
 </header>
 <main class="wrap" id="marketsRoot">
   <h1 data-i18n="title">Mercados hoje</h1>
-  <p class="lead" data-i18n="lead">Fatos diários de Bitcoin, Ethereum, ouro e prata. Máximas e mínimas são valores passados — não previsão.</p>
+  <p class="lead" data-i18n="lead">Fatos diários sobre Bitcoin, Ethereum, ouro e prata.</p>
   <p class="disclaimer" data-i18n="disclaimer">Somente informação. Sem sinais nem recomendação de investimento. Máx./mín. são valores passados, não previsão.</p>
 
   <div class="grid">
@@ -110,7 +112,7 @@ footer a{color:var(--ink)}
 </main>
 <footer>
   <div class="wrap">
-    <div>Lotwise v1.5 · <a href="../" data-i18n="navCalc">Calculadora</a> · <a href="./" data-i18n="navMarkets">Mercados hoje</a> · <a href="../kontakt/" data-i18n="navContact">Contato</a> · <a href="../datenschutz/" data-i18n="navPrivacy">Privacidade</a> · <a href="https://github.com/denizyaman752-commits/denizyaman752-commits.github.io/issues/new?template=translation.yml" data-i18n="reportTranslation">Reportar problema de tradução</a></div>
+    <div>Lotwise v1.5.1 · <a href="../" data-i18n="navCalc">Calculadora</a> · <a href="./" data-i18n="navMarkets">Mercados hoje</a> · <a href="../kontakt/" data-i18n="navContact">Contato</a> · <a href="../datenschutz/" data-i18n="navPrivacy">Privacidade</a> · <a href="https://github.com/denizyaman752-commits/denizyaman752-commits.github.io/issues/new?template=translation.yml" data-i18n="reportTranslation">Reportar problema de tradução</a></div>
   </div>
 </footer>
 <script>
@@ -123,15 +125,15 @@ const T = {
     navContact: "Contact",
     navPrivacy: "Privacy",
     title: "Markets today",
-    lead: "Daily facts for Bitcoin, Ethereum, gold and silver. Highs and lows are past values \u2013 not a forecast.",
+    lead: "Daily facts for Bitcoin, Ethereum, gold and silver.",
     disclaimer: "Information only. No signals, no investment advice. Highs/lows are past values, not a prediction.",
     loading: "Loading\u2026",
     loadFail: "Could not load market data. Prices need a network connection.",
     sinceUtc: "since 00:00 UTC",
     dataFrom: "Data from",
-    prevDay: "Prior day H / L / close",
-    thisWeek: "This week H / L",
-    thisMonth: "This month H / L",
+    prevDay: "Prior day",
+    thisWeek: "This week",
+    thisMonth: "This month",
     sessions: "Sessions today (UTC)",
     sess_asia: "Asia 00\u201308",
     sess_london: "London 07\u201316",
@@ -152,7 +154,11 @@ const T = {
     noneToday: "No listed US releases today.",
     noneWeek: "No listed US releases this week.",
     now: "now",
-    reportTranslation: "Report a translation issue"
+    reportTranslation: "Report a translation issue",
+    lblHigh: "High",
+    lblLow: "Low",
+    lblClose: "Close",
+    lblCurrent: "Current"
   },
   de: {
     navCalc: "Rechner",
@@ -162,15 +168,15 @@ const T = {
     navContact: "Kontakt",
     navPrivacy: "Datenschutz",
     title: "Markt heute",
-    lead: "T\xE4gliche Fakten zu Bitcoin, Ethereum, Gold und Silber. Hoch/Tief sind vergangene Werte \u2013 keine Vorhersage.",
+    lead: "T\xE4gliche Fakten zu Bitcoin, Ethereum, Gold und Silber.",
     disclaimer: "Nur Information. Keine Signale, keine Anlageberatung. Hoch/Tief sind vergangene Werte, keine Vorhersage.",
     loading: "Laden\u2026",
     loadFail: "Marktdaten nicht geladen. Preise brauchen eine Netzverbindung.",
     sinceUtc: "seit 00:00 UTC",
     dataFrom: "Daten von",
-    prevDay: "Vortag H / T / Schluss",
-    thisWeek: "Diese Woche H / T",
-    thisMonth: "Dieser Monat H / T",
+    prevDay: "Vortag",
+    thisWeek: "Diese Woche",
+    thisMonth: "Dieser Monat",
     sessions: "Sessions heute (UTC)",
     sess_asia: "Asien 00\u201308",
     sess_london: "London 07\u201316",
@@ -191,7 +197,11 @@ const T = {
     noneToday: "Heute keine gelisteten US-Termine.",
     noneWeek: "Diese Woche keine gelisteten US-Termine.",
     now: "jetzt",
-    reportTranslation: "\xDCbersetzungsfehler melden"
+    reportTranslation: "\xDCbersetzungsfehler melden",
+    lblHigh: "Hoch",
+    lblLow: "Tief",
+    lblClose: "Schluss",
+    lblCurrent: "Aktuell"
   },
   tr: {
     navCalc: "Hesaplay\u0131c\u0131",
@@ -201,15 +211,15 @@ const T = {
     navContact: "\u0130leti\u015Fim",
     navPrivacy: "Gizlilik",
     title: "Piyasa bug\xFCn",
-    lead: "Bitcoin, Ethereum, alt\u0131n ve g\xFCm\xFC\u015F i\xE7in g\xFCnl\xFCk bilgiler. Y\xFCksek/d\xFC\u015F\xFCk ge\xE7mi\u015F de\u011Ferlerdir \u2013 tahmin de\u011Fildir.",
+    lead: "Bitcoin, Ethereum, alt\u0131n ve g\xFCm\xFC\u015F i\xE7in g\xFCnl\xFCk bilgiler.",
     disclaimer: "Yaln\u0131zca bilgi. Sinyal yok, yat\u0131r\u0131m tavsiyesi yok. Y\xFCksek/d\xFC\u015F\xFCk ge\xE7mi\u015F de\u011Ferlerdir, tahmin de\u011Fildir.",
     loading: "Y\xFCkleniyor\u2026",
     loadFail: "Piyasa verisi al\u0131namad\u0131. Fiyatlar i\xE7in a\u011F gerekir.",
     sinceUtc: "00:00 UTC\u2019den beri",
     dataFrom: "Veri:",
-    prevDay: "\xD6nceki g\xFCn Y / D / kapan\u0131\u015F",
-    thisWeek: "Bu hafta Y / D",
-    thisMonth: "Bu ay Y / D",
+    prevDay: "\xD6nceki g\xFCn",
+    thisWeek: "Bu hafta",
+    thisMonth: "Bu ay",
     sessions: "Bug\xFCnk\xFC seanslar (UTC)",
     sess_asia: "Asya 00\u201308",
     sess_london: "Londra 07\u201316",
@@ -230,7 +240,11 @@ const T = {
     noneToday: "Bug\xFCn listelenmi\u015F ABD a\xE7\u0131klamas\u0131 yok.",
     noneWeek: "Bu hafta listelenmi\u015F ABD a\xE7\u0131klamas\u0131 yok.",
     now: "\u015Fimdi",
-    reportTranslation: "\xC7eviri hatas\u0131 bildir"
+    reportTranslation: "\xC7eviri hatas\u0131 bildir",
+    lblHigh: "Y\xFCksek",
+    lblLow: "D\xFC\u015F\xFCk",
+    lblClose: "Kapan\u0131\u015F",
+    lblCurrent: "G\xFCncel"
   },
   ar: {
     navCalc: "\u0627\u0644\u062D\u0627\u0633\u0628\u0629",
@@ -240,15 +254,15 @@ const T = {
     navContact: "\u0627\u062A\u0635\u0644 \u0628\u0646\u0627",
     navPrivacy: "\u0627\u0644\u062E\u0635\u0648\u0635\u064A\u0629",
     title: "\u0627\u0644\u0623\u0633\u0648\u0627\u0642 \u0627\u0644\u064A\u0648\u0645",
-    lead: "\u062D\u0642\u0627\u0626\u0642 \u064A\u0648\u0645\u064A\u0629 \u0639\u0646 Bitcoin \u0648Ethereum \u0648\u0627\u0644\u0630\u0647\u0628 \u0648\u0627\u0644\u0641\u0636\u0629. \u0623\u0639\u0644\u0649 \u0648\u0623\u062F\u0646\u0649 \u0627\u0644\u0623\u0633\u0639\u0627\u0631 \u0642\u064A\u0645 \u0633\u0627\u0628\u0642\u0629 \u0648\u0644\u064A\u0633\u062A \u062A\u0648\u0642\u0639\u064B\u0627.",
+    lead: "\u062D\u0642\u0627\u0626\u0642 \u064A\u0648\u0645\u064A\u0629 \u0639\u0646 Bitcoin \u0648Ethereum \u0648\u0627\u0644\u0630\u0647\u0628 \u0648\u0627\u0644\u0641\u0636\u0629.",
     disclaimer: "\u0644\u0644\u0645\u0639\u0644\u0648\u0645\u0627\u062A \u0641\u0642\u0637. \u0644\u0627 \u0625\u0634\u0627\u0631\u0627\u062A \u0648\u0644\u0627 \u0646\u0635\u0627\u0626\u062D \u0627\u0633\u062A\u062B\u0645\u0627\u0631\u064A\u0629. \u0623\u0639\u0644\u0649/\u0623\u062F\u0646\u0649 \u0627\u0644\u0633\u0639\u0631 \u0642\u064A\u0645 \u0633\u0627\u0628\u0642\u0629 \u0648\u0644\u064A\u0633\u062A \u062A\u0646\u0628\u0624\u064B\u0627.",
     loading: "\u062C\u0627\u0631\u064D \u0627\u0644\u062A\u062D\u0645\u064A\u0644\u2026",
     loadFail: "\u062A\u0639\u0630\u0651\u0631 \u062A\u062D\u0645\u064A\u0644 \u0628\u064A\u0627\u0646\u0627\u062A \u0627\u0644\u0633\u0648\u0642. \u0627\u0644\u0623\u0633\u0639\u0627\u0631 \u062A\u062D\u062A\u0627\u062C \u0627\u062A\u0635\u0627\u0644\u064B\u0627 \u0628\u0627\u0644\u0634\u0628\u0643\u0629.",
     sinceUtc: "\u0645\u0646\u0630 00:00 UTC",
     dataFrom: "\u0627\u0644\u0628\u064A\u0627\u0646\u0627\u062A \u0645\u0646",
-    prevDay: "\u0627\u0644\u064A\u0648\u0645 \u0627\u0644\u0633\u0627\u0628\u0642 \u0623\u0639\u0644\u0649 / \u0623\u062F\u0646\u0649 / \u0625\u063A\u0644\u0627\u0642",
-    thisWeek: "\u0647\u0630\u0627 \u0627\u0644\u0623\u0633\u0628\u0648\u0639 \u0623\u0639\u0644\u0649 / \u0623\u062F\u0646\u0649",
-    thisMonth: "\u0647\u0630\u0627 \u0627\u0644\u0634\u0647\u0631 \u0623\u0639\u0644\u0649 / \u0623\u062F\u0646\u0649",
+    prevDay: "\u0627\u0644\u064A\u0648\u0645 \u0627\u0644\u0633\u0627\u0628\u0642",
+    thisWeek: "\u0647\u0630\u0627 \u0627\u0644\u0623\u0633\u0628\u0648\u0639",
+    thisMonth: "\u0647\u0630\u0627 \u0627\u0644\u0634\u0647\u0631",
     sessions: "\u062C\u0644\u0633\u0627\u062A \u0627\u0644\u064A\u0648\u0645 (UTC)",
     sess_asia: "\u0622\u0633\u064A\u0627 00\u201308",
     sess_london: "\u0644\u0646\u062F\u0646 07\u201316",
@@ -270,6 +284,10 @@ const T = {
     noneWeek: "\u0644\u0627 \u0625\u0635\u062F\u0627\u0631\u0627\u062A \u0623\u0645\u0631\u064A\u0643\u064A\u0629 \u0645\u062F\u0631\u062C\u0629 \u0647\u0630\u0627 \u0627\u0644\u0623\u0633\u0628\u0648\u0639.",
     now: "\u0627\u0644\u0622\u0646",
     reportTranslation: "\u0627\u0644\u0625\u0628\u0644\u0627\u063A \u0639\u0646 \u0645\u0634\u0643\u0644\u0629 \u0641\u064A \u0627\u0644\u062A\u0631\u062C\u0645\u0629",
+    lblHigh: "\u0623\u0639\u0644\u0649",
+    lblLow: "\u0623\u062F\u0646\u0649",
+    lblClose: "\u0625\u063A\u0644\u0627\u0642",
+    lblCurrent: "\u062D\u0627\u0644\u064A",
     free: "\u0645\u062C\u0627\u0646\u064A \u0648\u0645\u0641\u062A\u0648\u062D \u0627\u0644\u0645\u0635\u062F\u0631",
     bug: "\u0627\u0644\u0625\u0628\u0644\u0627\u063A \u0639\u0646 \u062E\u0644\u0644",
     changes: "\u0633\u062C\u0644 \u0627\u0644\u062A\u063A\u064A\u064A\u0631\u0627\u062A",
@@ -302,15 +320,15 @@ const T = {
     navContact: "Contacto",
     navPrivacy: "Privacidad",
     title: "Mercados hoy",
-    lead: "Datos diarios de Bitcoin, Ethereum, oro y plata. M\xE1ximos y m\xEDnimos son valores pasados, no un pron\xF3stico.",
+    lead: "Datos diarios de Bitcoin, Ethereum, oro y plata.",
     disclaimer: "Solo informaci\xF3n. Sin se\xF1ales ni asesoramiento de inversi\xF3n. M\xE1x./m\xEDn. son valores pasados, no una predicci\xF3n.",
     loading: "Cargando\u2026",
     loadFail: "No se pudieron cargar los datos del mercado. Los precios requieren conexi\xF3n.",
     sinceUtc: "desde 00:00 UTC",
     dataFrom: "Datos de",
-    prevDay: "D\xEDa anterior m\xE1x. / m\xEDn. / cierre",
-    thisWeek: "Esta semana m\xE1x. / m\xEDn.",
-    thisMonth: "Este mes m\xE1x. / m\xEDn.",
+    prevDay: "D\xEDa anterior",
+    thisWeek: "Esta semana",
+    thisMonth: "Este mes",
     sessions: "Sesiones hoy (UTC)",
     sess_asia: "Asia 00\u201308",
     sess_london: "Londres 07\u201316",
@@ -332,6 +350,10 @@ const T = {
     noneWeek: "Esta semana no hay publicaciones de EE. UU. listadas.",
     now: "ahora",
     reportTranslation: "Reportar un problema de traducci\xF3n",
+    lblHigh: "M\xE1x.",
+    lblLow: "M\xEDn.",
+    lblClose: "Cierre",
+    lblCurrent: "Actual",
     free: "gratis y de c\xF3digo abierto",
     bug: "Reportar un error",
     changes: "Cambios",
@@ -364,15 +386,15 @@ const T = {
     navContact: "\u041A\u043E\u043D\u0442\u0430\u043A\u0442\u044B",
     navPrivacy: "\u041A\u043E\u043D\u0444\u0438\u0434\u0435\u043D\u0446\u0438\u0430\u043B\u044C\u043D\u043E\u0441\u0442\u044C",
     title: "\u0420\u044B\u043D\u043A\u0438 \u0441\u0435\u0433\u043E\u0434\u043D\u044F",
-    lead: "\u0415\u0436\u0435\u0434\u043D\u0435\u0432\u043D\u044B\u0435 \u0444\u0430\u043A\u0442\u044B \u043F\u043E Bitcoin, Ethereum, \u0437\u043E\u043B\u043E\u0442\u0443 \u0438 \u0441\u0435\u0440\u0435\u0431\u0440\u0443. \u041C\u0430\u043A\u0441\u0438\u043C\u0443\u043C\u044B \u0438 \u043C\u0438\u043D\u0438\u043C\u0443\u043C\u044B \u2014 \u043F\u0440\u043E\u0448\u043B\u044B\u0435 \u0437\u043D\u0430\u0447\u0435\u043D\u0438\u044F, \u043D\u0435 \u043F\u0440\u043E\u0433\u043D\u043E\u0437.",
+    lead: "\u0415\u0436\u0435\u0434\u043D\u0435\u0432\u043D\u044B\u0435 \u0444\u0430\u043A\u0442\u044B \u043F\u043E Bitcoin, Ethereum, \u0437\u043E\u043B\u043E\u0442\u0443 \u0438 \u0441\u0435\u0440\u0435\u0431\u0440\u0443.",
     disclaimer: "\u0422\u043E\u043B\u044C\u043A\u043E \u0438\u043D\u0444\u043E\u0440\u043C\u0430\u0446\u0438\u044F. \u0411\u0435\u0437 \u0441\u0438\u0433\u043D\u0430\u043B\u043E\u0432 \u0438 \u0438\u043D\u0432\u0435\u0441\u0442\u0438\u0446\u0438\u043E\u043D\u043D\u044B\u0445 \u0441\u043E\u0432\u0435\u0442\u043E\u0432. \u041C\u0430\u043A\u0441./\u043C\u0438\u043D. \u2014 \u043F\u0440\u043E\u0448\u043B\u044B\u0435 \u0437\u043D\u0430\u0447\u0435\u043D\u0438\u044F, \u043D\u0435 \u043F\u0440\u043E\u0433\u043D\u043E\u0437.",
     loading: "\u0417\u0430\u0433\u0440\u0443\u0437\u043A\u0430\u2026",
     loadFail: "\u041D\u0435 \u0443\u0434\u0430\u043B\u043E\u0441\u044C \u0437\u0430\u0433\u0440\u0443\u0437\u0438\u0442\u044C \u0440\u044B\u043D\u043E\u0447\u043D\u044B\u0435 \u0434\u0430\u043D\u043D\u044B\u0435. \u0414\u043B\u044F \u0446\u0435\u043D \u043D\u0443\u0436\u043D\u043E \u0441\u0435\u0442\u0435\u0432\u043E\u0435 \u043F\u043E\u0434\u043A\u043B\u044E\u0447\u0435\u043D\u0438\u0435.",
     sinceUtc: "\u0441 00:00 UTC",
     dataFrom: "\u0414\u0430\u043D\u043D\u044B\u0435 \u0441",
-    prevDay: "\u041F\u0440\u0435\u0434. \u0434\u0435\u043D\u044C \u043C\u0430\u043A\u0441. / \u043C\u0438\u043D. / \u0437\u0430\u043A\u0440\u044B\u0442\u0438\u0435",
-    thisWeek: "\u042D\u0442\u0430 \u043D\u0435\u0434\u0435\u043B\u044F \u043C\u0430\u043A\u0441. / \u043C\u0438\u043D.",
-    thisMonth: "\u042D\u0442\u043E\u0442 \u043C\u0435\u0441\u044F\u0446 \u043C\u0430\u043A\u0441. / \u043C\u0438\u043D.",
+    prevDay: "\u041F\u0440\u0435\u0434\u044B\u0434\u0443\u0449\u0438\u0439 \u0434\u0435\u043D\u044C",
+    thisWeek: "\u042D\u0442\u0430 \u043D\u0435\u0434\u0435\u043B\u044F",
+    thisMonth: "\u042D\u0442\u043E\u0442 \u043C\u0435\u0441\u044F\u0446",
     sessions: "\u0421\u0435\u0441\u0441\u0438\u0438 \u0441\u0435\u0433\u043E\u0434\u043D\u044F (UTC)",
     sess_asia: "\u0410\u0437\u0438\u044F 00\u201308",
     sess_london: "\u041B\u043E\u043D\u0434\u043E\u043D 07\u201316",
@@ -394,6 +416,10 @@ const T = {
     noneWeek: "\u041D\u0430 \u044D\u0442\u043E\u0439 \u043D\u0435\u0434\u0435\u043B\u0435 \u043D\u0435\u0442 \u043F\u0435\u0440\u0435\u0447\u0438\u0441\u043B\u0435\u043D\u043D\u044B\u0445 \u0440\u0435\u043B\u0438\u0437\u043E\u0432 \u0421\u0428\u0410.",
     now: "\u0441\u0435\u0439\u0447\u0430\u0441",
     reportTranslation: "\u0421\u043E\u043E\u0431\u0449\u0438\u0442\u044C \u043E \u043F\u0440\u043E\u0431\u043B\u0435\u043C\u0435 \u0441 \u043F\u0435\u0440\u0435\u0432\u043E\u0434\u043E\u043C",
+    lblHigh: "\u041C\u0430\u043A\u0441.",
+    lblLow: "\u041C\u0438\u043D.",
+    lblClose: "\u0417\u0430\u043A\u0440\u044B\u0442\u0438\u0435",
+    lblCurrent: "\u0421\u0435\u0439\u0447\u0430\u0441",
     free: "\u0431\u0435\u0441\u043F\u043B\u0430\u0442\u043D\u043E \u0438 \u0441 \u043E\u0442\u043A\u0440\u044B\u0442\u044B\u043C \u0438\u0441\u0445\u043E\u0434\u043D\u044B\u043C \u043A\u043E\u0434\u043E\u043C",
     bug: "\u0421\u043E\u043E\u0431\u0449\u0438\u0442\u044C \u043E\u0431 \u043E\u0448\u0438\u0431\u043A\u0435",
     changes: "\u0418\u0437\u043C\u0435\u043D\u0435\u043D\u0438\u044F",
@@ -426,15 +452,15 @@ const T = {
     navContact: "Contato",
     navPrivacy: "Privacidade",
     title: "Mercados hoje",
-    lead: "Fatos di\xE1rios de Bitcoin, Ethereum, ouro e prata. M\xE1ximas e m\xEDnimas s\xE3o valores passados \u2014 n\xE3o previs\xE3o.",
+    lead: "Fatos di\xE1rios sobre Bitcoin, Ethereum, ouro e prata.",
     disclaimer: "Somente informa\xE7\xE3o. Sem sinais nem recomenda\xE7\xE3o de investimento. M\xE1x./m\xEDn. s\xE3o valores passados, n\xE3o previs\xE3o.",
     loading: "Carregando\u2026",
     loadFail: "N\xE3o foi poss\xEDvel carregar os dados de mercado. Pre\xE7os precisam de rede.",
     sinceUtc: "desde 00:00 UTC",
     dataFrom: "Dados de",
-    prevDay: "Dia anterior m\xE1x. / m\xEDn. / fechamento",
-    thisWeek: "Esta semana m\xE1x. / m\xEDn.",
-    thisMonth: "Este m\xEAs m\xE1x. / m\xEDn.",
+    prevDay: "Dia anterior",
+    thisWeek: "Esta semana",
+    thisMonth: "Este m\xEAs",
     sessions: "Sess\xF5es hoje (UTC)",
     sess_asia: "\xC1sia 00\u201308",
     sess_london: "Londres 07\u201316",
@@ -456,6 +482,10 @@ const T = {
     noneWeek: "Nenhum release dos EUA listado nesta semana.",
     now: "agora",
     reportTranslation: "Reportar problema de tradu\xE7\xE3o",
+    lblHigh: "M\xE1x.",
+    lblLow: "M\xEDn.",
+    lblClose: "Fechamento",
+    lblCurrent: "Atual",
     free: "gr\xE1tis e c\xF3digo aberto",
     bug: "Reportar um bug",
     changes: "Altera\xE7\xF5es",
@@ -495,7 +525,7 @@ window.LOTWISE_MARKETS_I18N = T;
 </script>
 <script src="../../markets-math.js?v=09e6e5c9"></script>
 <script src="../../calendar-data.js?v=979c1a00"></script>
-<script src="../../markets.js?v=764fd450"></script>
+<script src="../../markets.js?v=c5b1ca2e"></script>
 <script src="../../lotwise-lang.js?v=98d246c0"></script>
 <script src="../../lotwise-pwa.js?v=29e4063d"></script>
 <script src="../../lotwise-config.js?v=c2f7352c"></script>

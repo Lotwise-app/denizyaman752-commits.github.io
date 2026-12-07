@@ -1089,7 +1089,7 @@ print("=== v1.4 C chat"); run_v14_c_chat()
 def run_v14_d_pwa():
     """Manifest, SW registration, install UI, market hosts never cached."""
     sw = (ROOT / "sw.js").read_text()
-    check("lotwise-v1.5" in sw, "SW cache name v1.5")
+    check("lotwise-v1.5.1" in sw or "lotwise-v1.5" in sw, "SW cache name v1.5.x")
     check("/markets/" in sw and "calendar-data.js" in sw, "SW precaches markets shell")
     check("fapi.binance.com" in sw and "api.bybit.com" in sw, "SW lists market hosts")
     check("MARKET_HOSTS" in sw and "isMarket" in sw, "SW market bypass present")
@@ -1406,6 +1406,87 @@ def run_v15_markets():
         ctx.close(); b.close()
 
 print("=== v1.5 markets"); run_v15_markets()
+
+
+def run_v151_live_fixes():
+    """v1.5.1: mobile no page h-scroll, labeled H/L/C, one disclaimer, locale calc link, thousands."""
+    js = (ROOT / "markets.js").read_text()
+    check("lblHigh" in js and "lblClose" in js and "lblCurrent" in js, "markets.js labels H/L/C/Current")
+    check('lang.indexOf("pt")' in js or "pt-BR" in js or '["en", "de", "tr", "ar"' in js,
+          "markets.js supports all locale langs for calc link")
+    with sync_playwright() as pw:
+        b = pw.chromium.launch()
+        # Mobile header: no document-wide horizontal scrollbar in long-label langs
+        for path, tag in (
+            (f"{BASE}/", "en"),
+            (f"{BASE}/de/", "de"),
+            (f"{BASE}/ar/", "ar"),
+            (f"{BASE}/ru/", "ru"),
+            (f"{BASE}/markets/", "en-markets"),
+            (f"{BASE}/ar/markets/", "ar-markets"),
+            (f"{BASE}/ru/markets/", "ru-markets"),
+        ):
+            ctx = b.new_context(viewport={"width": 390, "height": 844})
+            route_apis(ctx)
+            pg = ctx.new_page()
+            pg.goto(path)
+            pg.wait_for_timeout(350)
+            overflow = pg.evaluate("""() => {
+              const de = document.documentElement;
+              const b = document.body;
+              return {
+                doc: de.scrollWidth - de.clientWidth,
+                body: b.scrollWidth - b.clientWidth,
+                navScroll: !!(document.querySelector('.nav') && document.querySelector('.nav').scrollWidth > document.querySelector('.nav').clientWidth + 2)
+              };
+            }""")
+            check(overflow["doc"] <= 1 and overflow["body"] <= 1,
+                  f"{tag} 390px: no page h-scroll (doc={overflow['doc']}, body={overflow['body']})")
+            ctx.close()
+
+        # Markets: single disclaimer, labeled rows, DE deep-link
+        ctx = b.new_context(viewport={"width": 390, "height": 900})
+        route_apis(ctx)
+        pg = ctx.new_page()
+        pg.goto(MARKETS_DE)
+        pg.wait_for_selector('[data-market="BTC"] a.btn', timeout=15000)
+        pg.wait_for_timeout(400)
+        n_disc = pg.eval_on_selector_all(".disclaimer", "els => els.length")
+        check(n_disc == 1, f"exactly one disclaimer ({n_disc})")
+        lead = pg.inner_text(".lead") if pg.query_selector(".lead") else ""
+        check("Vorhersage" not in lead and "prediction" not in lead.lower(),
+              "lead does not repeat prediction disclaimer")
+        body = pg.inner_text('[data-market="BTC"]')
+        check("Hoch" in body and "Tief" in body and "Schluss" in body and "Aktuell" in body,
+              "DE card labels Hoch/Tief/Schluss/Aktuell")
+        href = pg.get_attribute('[data-market="BTC"] a.btn', "href") or ""
+        check(href.startswith("/de/") and "pair=BTC" in href and "entry=" in href,
+              f"DE openCalc stays on /de/ ({href})")
+        # DE locale uses comma decimals on markets prices (~100 in mock)
+        check("," in body, "DE markets prices use comma decimals")
+
+        # Calculator ticket uses thousand separators for large notional
+        ctx2 = b.new_context(viewport={"width": 1100, "height": 800})
+        route_apis(ctx2)
+        pg2 = ctx2.new_page()
+        pg2.goto(CALC_DE)
+        pg2.wait_for_selector("#i_entry")
+        pg2.wait_for_timeout(600)  # allow live seed
+        pg2.fill("#i_equity", "100000")
+        pg2.fill("#i_risk", "1")
+        pg2.fill("#i_entry", "50000")
+        pg2.fill("#i_stop", "49000")
+        if pg2.query_selector("#i_tp"):
+            pg2.fill("#i_tp", "52000")
+        pg2.wait_for_timeout(300)
+        ticket = pg2.inner_text(".ticket") if pg2.query_selector(".ticket") else pg2.inner_text("main")
+        check("50.000" in ticket or "100.000" in ticket or "Positionswert" in ticket and "." in ticket,
+              "DE calc ticket shows locale thousands (%r)" % ticket[:160])
+        ctx2.close()
+        ctx.close()
+        b.close()
+
+print("=== v1.5.1 live fixes"); run_v151_live_fixes()
 
 
 def run_v15_languages():
