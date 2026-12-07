@@ -329,6 +329,7 @@ const T = {
     replayUnavailable: "Replay is not available for this exchange (no public candle history from the browser).",
     feeHint: "Standard fee; your account tier may differ.",
     stLiveWait: "Live \xB7 waiting for first candle\u2026",
+    stLiveShort: "Live \xB7 {ex}",
     dataSrcMulti: "Charts and prices: Binance, OKX, Bybit and others (public market data).",
     stError: "Could not load data from {ex}. Try the other exchange or check your internet.",
     stReplay: "Replay \xB7 {ex} \xB7 data up to {date}",
@@ -490,6 +491,7 @@ const T = {
     replayUnavailable: "Replay ist f\xFCr diese B\xF6rse nicht verf\xFCgbar (keine \xF6ffentlichen Kerzen-Historie aus dem Browser).",
     feeHint: "Standardgeb\xFChr; je nach Konto kann sie abweichen.",
     stLiveWait: "Live \xB7 warte auf erste Kerze\u2026",
+    stLiveShort: "Live \xB7 {ex}",
     dataSrcMulti: "Charts und Preise: Binance, OKX, Bybit und weitere (\xF6ffentliche Marktdaten).",
     stError: "Daten von {ex} konnten nicht geladen werden. Andere B\xF6rse versuchen oder Internet pr\xFCfen.",
     stReplay: "Replay \xB7 {ex} \xB7 Daten bis {date}",
@@ -651,6 +653,7 @@ const T = {
     replayUnavailable: "Bu borsa i\xE7in Replay yok (taray\u0131c\u0131dan genel mum ge\xE7mi\u015Fi al\u0131nam\u0131yor).",
     feeHint: "Standart komisyon; hesab\u0131n\u0131za g\xF6re de\u011Fi\u015Febilir.",
     stLiveWait: "Canl\u0131 \xB7 ilk mum bekleniyor\u2026",
+    stLiveShort: "Canl\u0131 \xB7 {ex}",
     dataSrcMulti: "Grafik ve fiyatlar: Binance, OKX, Bybit ve di\u011Ferleri (genel piyasa verisi).",
     stError: "{ex} verileri y\xFCklenemedi. Di\u011Fer borsay\u0131 deneyin veya internetinizi kontrol edin.",
     stReplay: "Tekrar \xB7 {ex} \xB7 {date} tarihine kadar veri",
@@ -864,6 +867,22 @@ Chart.prototype.setData = function(arr, tf2) {
   this.data = arr;
   this.tf = tf2 || this.tf;
   if (follow) this.offset = 0;
+  this.draw();
+};
+Chart.prototype.redraw = function() {
+  this.draw();
+};
+Chart.prototype.updateFromLive = function(candle) {
+  const arr = this.data;
+  if (!arr) return;
+  const last = arr.length ? arr[arr.length - 1] : null;
+  const t0 = Number(candle.t);
+  if (last && Number(last.t) === t0) {
+    arr[arr.length - 1] = candle;
+  } else if (!last || t0 > Number(last.t)) {
+    arr.push(candle);
+    while (arr.length > 1500) arr.shift();
+  }
   this.draw();
 };
 Chart.prototype.setLines = function(lines) {
@@ -1155,19 +1174,19 @@ function adoptOkxAfterBinanceFail() {
 }
 async function loadLiveSnapshot() {
   await loadSpec();
-  histMeta = null;
   liveTickSeen = false;
   const E = ex();
   if (E.capabilities && !E.capabilities.rest) {
     const borrowed = await fetchBorrowedHistory();
     if (borrowed) {
-      histMeta = { source: borrowed.source, count: borrowed.candles.length };
-      return borrowed.candles.map((c) => Object.assign({}, c, { borrowed: true }));
+      return {
+        candles: borrowed.candles.map((c) => Object.assign({}, c, { borrowed: true })),
+        hist: { source: borrowed.source, count: borrowed.candles.length }
+      };
     }
-    showExNote(t("noHistory"));
-    return [];
+    return { candles: [], hist: null, noHistory: true };
   }
-  return fetchRecent();
+  return { candles: await fetchRecent(), hist: null };
 }
 function toNum(c) {
   const n = { t: c.t, o: Number(c.o), h: Number(c.h), l: Number(c.l), c: Number(c.c), v: Number(c.v), s: c };
@@ -1290,9 +1309,17 @@ async function fetchFunding(from, to, m) {
 function contractLabel() {
   return Paper.pairLabel ? Paper.pairLabel($("#ex").value, base()) : base() + "/USDT";
 }
+function activeHistMeta() {
+  if (histMeta) return histMeta;
+  if (mode === "live" && liveCandles.some((c) => c.borrowed)) {
+    return { source: "okx", count: liveCandles.filter((c) => c.borrowed).length };
+  }
+  return null;
+}
 function chartTitleText() {
-  if (histMeta && mode === "live") {
-    const histName = Paper.EXCHANGES[histMeta.source] && Paper.EXCHANGES[histMeta.source].name || histMeta.source;
+  const hm = activeHistMeta();
+  if (hm && mode === "live") {
+    const histName = Paper.EXCHANGES[hm.source] && Paper.EXCHANGES[hm.source].name || hm.source;
     return t("histLiveTitle", { hist: histName, live: ex().name }) + " \xB7 " + contractLabel() + " \xB7 " + tf();
   }
   return Paper.chartTitle ? Paper.chartTitle($("#ex").value, base(), tf()) : ex().name + " \xB7 " + contractLabel() + " Perpetual \xB7 " + tf();
@@ -1322,9 +1349,13 @@ function seedCandleFromPrice(price) {
   const p = String(price);
   return { t: t0, o: p, h: p, l: p, c: p, v: "0", closed: false };
 }
-function applyLiveSnapshot(token, recent) {
+function applyLiveSnapshot(token, snap) {
   if (token !== loadToken) return;
   liveTickSeen = false;
+  const recent = Array.isArray(snap) ? snap : snap && snap.candles || [];
+  const nextHist = Array.isArray(snap) ? histMeta : snap ? snap.hist : null;
+  if (snap && snap.noHistory) showExNote(t("noHistory"));
+  histMeta = nextHist || null;
   liveCandles = (recent || []).map((c) => {
     const n = toNum(c);
     if (c.borrowed) n.borrowed = true;
@@ -1341,8 +1372,8 @@ function applyLiveSnapshot(token, recent) {
   chart.title = chartTitleText();
   chart.setData(liveCandles, tfMs());
   refreshHistBoundary();
-  if (histMeta) setStatus(t("stLiveWait"));
-  else setStatus(recent && recent.length ? t("stLive", { ex: ex().name, mkt: contractLabel() }) : t("stLiveWait"));
+  if (histMeta || recent && recent.length) setStatus(t("stLiveShort", { ex: ex().name }));
+  else setStatus(t("stLiveWait"));
   connectWs(token);
   armLiveOnlyTimeout(token);
   refreshFunding();
@@ -1410,6 +1441,8 @@ function armSilenceWatch(token) {
 }
 function liveStatusText() {
   if (liveFeed === "rest") return t("stLivePoll");
+  if (liveTickSeen) return t("stLiveShort", { ex: ex().name });
+  if (activeHistMeta()) return t("stLiveShort", { ex: ex().name });
   return t("stLive", { ex: ex().name, mkt: contractLabel() });
 }
 function startRestFallback(token, keepTryingWs) {
@@ -1611,11 +1644,11 @@ function onLiveTick(k) {
   liveTickSeen = true;
   const c = toNum(k);
   c.borrowed = false;
-  const arr = liveCandles, last = arr[arr.length - 1];
-  if (last && last.t === c.t) arr[arr.length - 1] = c;
-  else if (!last || c.t > last.t) {
-    arr.push(c);
-    if (arr.length > 1500) arr.shift();
+  c.t = Number(c.t);
+  if (chart.data !== liveCandles) chart.data = liveCandles;
+  const before = liveCandles.length;
+  chart.updateFromLive(c);
+  if (before > 1 && liveCandles.length < Math.min(before, 2) && before >= 10) {
   }
   lastPrice = k.c;
   lastTime = Date.now();
@@ -1629,7 +1662,6 @@ function onLiveTick(k) {
     save();
   }
   maybeLiveFunding();
-  chart.setData(arr, tfMs());
   refreshHistBoundary();
   renderPosition();
   renderAccount();

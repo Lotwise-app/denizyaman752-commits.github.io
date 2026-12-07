@@ -1,5 +1,11 @@
 # Changelog
 
+## v1.4
+
+### Live-only history fix
+- Live ticks append/update candles in place and never replace borrowed OKX/Binance history.
+- Chart title stays `History: OKX · Live: Bybit · BTC/USDT · 5m` after the first live tick; status becomes `Live · Bybit` without a “waiting for first candle” message when history is already shown.
+
 ## v1.3
 
 ### Live-only chart history
