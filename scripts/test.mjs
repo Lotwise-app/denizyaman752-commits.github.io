@@ -212,6 +212,20 @@ if (markets.stderr) process.stderr.write(markets.stderr);
 if (!/\b0 failed\b/.test(markets.stdout)) fail('markets_math_test.js did not report "0 failed"');
 console.log('OK: markets_math_test.js reported "0 failed"');
 
+console.log("→ markets_i18n_test.js");
+const marketsI18n = run(process.execPath, [path.join("tests", "markets_i18n_test.js")]);
+process.stdout.write(marketsI18n.stdout);
+if (marketsI18n.stderr) process.stderr.write(marketsI18n.stderr);
+if (!/\b0 failed\b/.test(marketsI18n.stdout)) fail('markets_i18n_test.js did not report "0 failed"');
+console.log('OK: markets_i18n_test.js reported "0 failed"');
+
+console.log("→ no_en_ui_test.js");
+const noEn = run(process.execPath, [path.join("tests", "no_en_ui_test.js")]);
+process.stdout.write(noEn.stdout);
+if (noEn.stderr) process.stderr.write(noEn.stderr);
+if (!/\b0 failed\b/.test(noEn.stdout)) fail('no_en_ui_test.js did not report "0 failed"');
+console.log('OK: no_en_ui_test.js reported "0 failed"');
+
 console.log("→ browser_vm_test.js");
 const browserVm = run(process.execPath, [path.join("tests", "browser_vm_test.js")]);
 process.stdout.write(browserVm.stdout);

@@ -1089,7 +1089,10 @@ print("=== v1.4 C chat"); run_v14_c_chat()
 def run_v14_d_pwa():
     """Manifest, SW registration, install UI, market hosts never cached."""
     sw = (ROOT / "sw.js").read_text()
-    check("lotwise-v1.5.1" in sw or "lotwise-v1.5" in sw, "SW cache name v1.5.x")
+    check(
+        "lotwise-v1.6" in sw or "lotwise-v1.5.1" in sw or "lotwise-v1.5" in sw,
+        "SW cache name v1.5.x/v1.6",
+    )
     check("/markets/" in sw and "calendar-data.js" in sw, "SW precaches markets shell")
     check("fapi.binance.com" in sw and "api.bybit.com" in sw, "SW lists market hosts")
     check("MARKET_HOSTS" in sw and "isMarket" in sw, "SW market bypass present")

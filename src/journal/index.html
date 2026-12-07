@@ -113,8 +113,8 @@ footer a{color:var(--ink)}
         <a href="./" aria-current="page" data-i18n="navJournal">Journal</a>
         <a href="../markets/" data-i18n="navMarkets">Markets today</a>
       </nav>
-      <div class="lang"><label class="lang-label"><span class="visually-hidden">Language</span>
-        <select id="langSelect" class="lang-select" aria-label="Language" data-en-path="/journal/">
+      <div class="lang"><label class="lang-label"><span class="visually-hidden" data-i18n="langAria">Language</span>
+        <select id="langSelect" class="lang-select" aria-label="Language" data-i18n-aria="langAria" data-en-path="/journal/">
           <option value="en" lang="en" hreflang="en" selected>English</option>
           <option value="de" lang="de" hreflang="de">Deutsch</option>
           <option value="tr" lang="tr" hreflang="tr">Türkçe</option>
@@ -254,7 +254,7 @@ footer a{color:var(--ink)}
 <footer>
   <div class="wrap">
     <div data-i18n="disclaimer">Journal data stays in this browser (localStorage). Export backups regularly. Safari may delete unused site data after 7 days – add Lotwise to your Home Screen.</div>
-    <div>Lotwise v1.5.1 · <a href="../" data-i18n="navCalc">Calculator</a> · <a href="../trade/" data-i18n="navTrade">Practice</a> · <a href="../kontakt/" data-i18n="navContact">Contact</a> · <a href="../datenschutz/" data-i18n="navPrivacy">Privacy</a> · <a href="https://github.com/denizyaman752-commits/denizyaman752-commits.github.io/issues/new?template=translation.yml" data-i18n="reportTranslation">Report a translation issue</a></div>
+    <div>Lotwise v1.6 · <a href="../" data-i18n="navCalc">Calculator</a> · <a href="../trade/" data-i18n="navTrade">Practice</a> · <a href="../kontakt/" data-i18n="navContact">Contact</a> · <a href="../datenschutz/" data-i18n="navPrivacy">Privacy</a> · <a href="https://github.com/denizyaman752-commits/denizyaman752-commits.github.io/issues/new?template=translation.yml" data-i18n="reportTranslation">Report a translation issue</a></div>
   </div>
 </footer>
 
@@ -265,6 +265,7 @@ footer a{color:var(--ink)}
 {
 const T = {
   en: {
+    langAria: "Language",
     navCalc: "Calculator",
     navTrade: "Practice",
     navJournal: "Journal",
@@ -397,6 +398,7 @@ const T = {
     reportTranslation: "Report a translation issue"
   },
   de: {
+    langAria: "Sprache",
     navCalc: "Rechner",
     navTrade: "Üben",
     navJournal: "Journal",
@@ -529,6 +531,7 @@ const T = {
     reportTranslation: "Übersetzungsfehler melden"
   },
   tr: {
+    langAria: "Dil",
     navCalc: "Hesaplayıcı",
     navTrade: "Pratik",
     navJournal: "Günlük",
@@ -661,6 +664,7 @@ const T = {
     reportTranslation: "Çeviri hatası bildir"
   },
   ar: {
+    langAria: "اللغة",
     navCalc: "الحاسبة",
     navTrade: "التدريب",
     navJournal: "اليومية",
@@ -816,6 +820,7 @@ const T = {
     refuse: "لا يقدّم Lotwise توصيات تداول أو إشارات. يمكنني أن أشرح كيف تحسب مخاطرتك بدلًا من ذلك."
   },
   es: {
+    langAria: "Idioma",
     navCalc: "Calculadora",
     navTrade: "Práctica",
     navJournal: "Diario",
@@ -971,6 +976,7 @@ const T = {
     refuse: "Lotwise no da recomendaciones ni señales de trading. Puedo explicarte cómo calcular tu riesgo."
   },
   ru: {
+    langAria: "Язык",
     navCalc: "Калькулятор",
     navTrade: "Практика",
     navJournal: "Журнал",
@@ -1126,6 +1132,7 @@ const T = {
     refuse: "Lotwise не даёт торговых рекомендаций и сигналов. Могу объяснить, как рассчитать риск."
   },
   pt: {
+    langAria: "Idioma",
     navCalc: "Calculadora",
     navTrade: "Prática",
     navJournal: "Diário",
@@ -1396,6 +1403,10 @@ function applyLang() {
   if (lang === "ar") document.documentElement.dir = "rtl";
   else document.documentElement.dir = "ltr";
   document.querySelectorAll("[data-i18n]").forEach(el => { el.textContent = t(el.dataset.i18n); });
+  document.querySelectorAll("[data-i18n-aria]").forEach(el => {
+    const k = el.getAttribute("data-i18n-aria");
+    if (k && t(k)) el.setAttribute("aria-label", t(k));
+  });
   /* lang select wired by lotwise-lang.js */
   fillStatic();
   renderMetrics(); renderList(); renderStats(); updateBackupBanner();

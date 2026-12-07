@@ -16,13 +16,30 @@
   var MARKETS = [
     { id: "BTC", label: "BTC/USDT", kind: "crypto", okx: "BTC", binance: "BTC" },
     { id: "ETH", label: "ETH/USDT", kind: "crypto", okx: "ETH", binance: "ETH" },
-    { id: "XAU", label: "XAU/USDT (Gold)", kind: "metal", okx: "XAU", binance: null },
-    { id: "XAG", label: "XAG/USDT (Silver)", kind: "metal", okx: "XAG", binance: null }
+    { id: "XAU", label: "XAU/USDT", kind: "metal", okx: "XAU", binance: null },
+    { id: "XAG", label: "XAG/USDT", kind: "metal", okx: "XAG", binance: null }
   ];
 
   function t(key) {
     var dict = (window.LOTWISE_MARKETS_I18N && window.LOTWISE_MARKETS_I18N[lang]) || {};
     return dict[key] != null ? dict[key] : key;
+  }
+
+  function marketTitle(mkt) {
+    if (mkt.id === "XAU") return "XAU/USDT (" + t("metalGold") + ")";
+    if (mkt.id === "XAG") return "XAG/USDT (" + t("metalSilver") + ")";
+    return mkt.label;
+  }
+
+  function importanceLabel(imp) {
+    if (imp === "high") return t("imp_high");
+    if (imp === "medium") return t("imp_medium");
+    return imp;
+  }
+
+  function eventLabel(e) {
+    if (Cal && typeof Cal.eventName === "function") return Cal.eventName(e, lang);
+    return e.name;
   }
 
   function fmtNumber(n, digits) {
@@ -85,9 +102,12 @@
     var d = Math.floor(s / 86400); s -= d * 86400;
     var h = Math.floor(s / 3600); s -= h * 3600;
     var m = Math.floor(s / 60);
-    if (d > 0) return d + "d " + h + "h";
-    if (h > 0) return h + "h " + m + "m";
-    return m + "m";
+    var ud = t("cd_d");
+    var uh = t("cd_h");
+    var um = t("cd_m");
+    if (d > 0) return d + ud + " " + h + uh;
+    if (h > 0) return h + uh + " " + m + um;
+    return m + um;
   }
 
   async function fetchJson(url) {
@@ -346,7 +366,7 @@
     html += "<p class=\"cal-note\">" + t("calDisclaimer").replace("%s", Cal.asOf) + "</p>";
     if (next) {
       var left = Date.parse(next.utc) - now;
-      html += "<div class=\"cal-next\"><strong>" + t("nextEvent") + "</strong> " + next.name +
+      html += "<div class=\"cal-next\"><strong>" + t("nextEvent") + "</strong> " + eventLabel(next) +
         " · " + fmtLocal(next.utc) + " · " + countdown(left) +
         "<div class=\"explain\">" + (expl[next.kind] || "") + "</div></div>";
     }
@@ -360,8 +380,8 @@
   function listEvents(list, expl) {
     if (!list || !list.length) return "";
     return "<ul class=\"cal-list\">" + list.map(function (e) {
-      return "<li><span class=\"imp " + e.importance + "\">" + e.importance + "</span> " +
-        "<strong>" + e.name + "</strong> · " + fmtLocal(e.utc) +
+      return "<li><span class=\"imp " + e.importance + "\">" + importanceLabel(e.importance) + "</span> " +
+        "<strong>" + eventLabel(e) + "</strong> · " + fmtLocal(e.utc) +
         " <a href=\"" + e.sourceUrl + "\" target=\"_blank\" rel=\"noopener\">" + e.source + "</a>" +
         "<div class=\"explain\">" + (expl[e.kind] || "") + "</div></li>";
     }).join("") + "</ul>";
@@ -371,6 +391,10 @@
     if (!MathH) {
       document.getElementById("marketsRoot").innerHTML = "<p class=\"err\">math missing</p>";
       return;
+    }
+    for (var j = 0; j < MARKETS.length; j++) {
+      var card = document.querySelector('.mcard[data-market="' + MARKETS[j].id + '"] h2');
+      if (card) card.textContent = marketTitle(MARKETS[j]);
     }
     renderCalendar();
     for (var i = 0; i < MARKETS.length; i++) {

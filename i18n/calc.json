@@ -38,7 +38,7 @@
     "navPrivacy": "الخصوصية",
     "hTitle": "تريد أداة خاصة بك؟",
     "hText": "حاسبات تداول مخصصة وتقارير Excel وأتمتة بيانات بـ Python. English, Deutsch, Türkçe.",
-    "practiceCta": "جديد: تدرّب بأموال افتراضية – رسوم مباشرة، Paper trading وReplay →",
+    "practiceCta": "جديد: تدرّب بأموال افتراضية – رسوم بيانية مباشرة، Paper trading وReplay →",
     "hBtn": "اطلب على Fiverr",
     "free": "مجاني ومفتوح المصدر",
     "bug": "الإبلاغ عن خلل",
@@ -179,7 +179,10 @@
       "ESTIMATE_MARGIN": "الهامش تقدير؛ مع فجوات السعر قد يكون الخسارة أكبر.",
       "NO_POSITIVE_NET_RR": "بعد التكاليف لا ربح عند جني الأرباح.",
       "ESTIMATE_COSTS": "الرسوم والـ Funding الفعلية قد تختلف."
-    }
+    },
+    "langAria": "اللغة",
+    "tabsAria": "الحاسبة",
+    "riskUnitAria": "وحدة المخاطرة"
   },
   "es": {
     "lTitle": "Aprende gestión de riesgo en 10 minutos",
@@ -361,7 +364,10 @@
       "ESTIMATE_MARGIN": "El margen es estimado; con gaps la pérdida puede ser mayor.",
       "NO_POSITIVE_NET_RR": "Tras costos no hay ganancia en el Take-Profit.",
       "ESTIMATE_COSTS": "Comisiones y funding reales pueden diferir."
-    }
+    },
+    "langAria": "Idioma",
+    "tabsAria": "Calculadora",
+    "riskUnitAria": "Unidad de riesgo"
   },
   "ru": {
     "lTitle": "Управление риском за 10 минут",
@@ -543,7 +549,10 @@
       "ESTIMATE_MARGIN": "Маржа оценочная; при гэпах убыток может быть больше.",
       "NO_POSITIVE_NET_RR": "После издержек нет прибыли на take-profit.",
       "ESTIMATE_COSTS": "Фактические комиссии и funding могут отличаться."
-    }
+    },
+    "langAria": "Язык",
+    "tabsAria": "Калькулятор",
+    "riskUnitAria": "Единица риска"
   },
   "pt": {
     "lTitle": "Aprenda gestão de risco em 10 minutos",
@@ -725,6 +734,9 @@
       "ESTIMATE_MARGIN": "Margem é estimativa; em gaps a perda pode ser maior.",
       "NO_POSITIVE_NET_RR": "Após custos não há lucro no Take-Profit.",
       "ESTIMATE_COSTS": "Taxas e funding reais podem diferir."
-    }
+    },
+    "langAria": "Idioma",
+    "tabsAria": "Calculadora",
+    "riskUnitAria": "Unidade de risco"
   }
 }

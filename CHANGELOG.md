@@ -1,5 +1,14 @@
 # Changelog
 
+## v1.6
+
+### Translation fixes
+- Arabic: chart wording uses «رسوم بيانية» (not bare «رسوم», which also means fees) in practice CTA, trade meta, help, and glossary (`chart`).
+- Markets today: calendar event names (FOMC / CPI / NFP / PCE), importance (high/medium), countdown units, and metal labels (Gold/Silver) are localized in all 7 languages.
+- Language selector `aria-label` / visually-hidden label localized; calculator tab and risk-unit aria labels localized.
+- Install banner strings remain fully localized in `lotwise-pwa.js` (including Arabic).
+- Service worker cache `lotwise-v1.6`.
+
 ## v1.5.1
 
 ### Live-test fixes (Markets today / mobile / prices)

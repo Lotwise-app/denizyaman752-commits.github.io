@@ -74,7 +74,7 @@ header{border-bottom:1px solid var(--line);background:linear-gradient(180deg,#0E
         <a href="journal/" data-i18n="navJournal">Diário</a>
         <a href="markets/" data-i18n="navMarkets">Mercados hoje</a>
       </nav>
-      <div class="lang"><label class="lang-label"><span class="visually-hidden">Language</span><select id="langSelect" class="lang-select" aria-label="Language" data-en-path="/"><option value="en" lang="en" hreflang="en">English</option><option value="de" lang="de" hreflang="de">Deutsch</option><option value="tr" lang="tr" hreflang="tr">Türkçe</option><option value="ar" lang="ar" hreflang="ar">العربية</option><option value="es" lang="es" hreflang="es">Español</option><option value="ru" lang="ru" hreflang="ru">Русский</option><option value="pt" lang="pt-BR" hreflang="pt-BR" selected>Português (Brasil)</option></select></label></div>
+      <div class="lang"><label class="lang-label"><span class="visually-hidden">Idioma</span><select id="langSelect" class="lang-select" aria-label="Idioma" data-i18n-aria="langAria" data-en-path="/"><option value="en" lang="en" hreflang="en">English</option><option value="de" lang="de" hreflang="de">Deutsch</option><option value="tr" lang="tr" hreflang="tr">Türkçe</option><option value="ar" lang="ar" hreflang="ar">العربية</option><option value="es" lang="es" hreflang="es">Español</option><option value="ru" lang="ru" hreflang="ru">Русский</option><option value="pt" lang="pt-BR" hreflang="pt-BR" selected>Português (Brasil)</option></select></label></div>
     </div>
     <div class="hero">
       <h1 data-i18n="heroTitle">Dimensione cada futuro ao seu risco</h1>
@@ -166,7 +166,7 @@ button.group{display:flex;align-items:center;gap:8px;width:100%;background:none;
 </style>
 <main class="wrap">
   <ol class="steps"><li data-i18n="s1">Escolha o par e o tamanho da conta</li><li data-i18n="s2">Defina o risco em % ou USDT</li><li data-i18n="s3">Informe entrada e Stop-Loss</li><li data-i18n="s4">Leia o tamanho da posição</li></ol>
-  <div class="tabs" role="tablist" aria-label="Calculator">
+  <div class="tabs" role="tablist" aria-label="Calculadora" data-i18n-aria="tabsAria">
     <button role="tab" id="tab_ps" aria-controls="panel" data-tab="ps" aria-selected="true" tabindex="0" data-i18n="tabPs">Tamanho + risco/recompensa</button>
     <button role="tab" id="tab_pnl" aria-controls="panel" data-tab="pnl" aria-selected="false" tabindex="-1" data-i18n="tabPnl">PnL do trade</button>
     <button role="tab" id="tab_be" aria-controls="panel" data-tab="be" aria-selected="false" tabindex="-1" data-i18n="tabBe">Break-even</button>
@@ -232,7 +232,7 @@ footer a{color:var(--ink)}
 <footer>
   <div class="wrap">
     <div data-i18n="disclaimer">Somente cálculo. Sem sinais, sem auto-trading, sem assessoria de investimento. Margem e custos são estimativas; em gaps a perda pode ser maior. Liquidação é só estimativa (lição 6) – cada exchange calcula diferente.</div>
-    <div>Lotwise v1.5.1 · <span data-i18n="free">grátis e código aberto</span> (MIT) · <a href="https://github.com/denizyaman752-commits/trading-companion">GitHub</a> · <a href="https://github.com/denizyaman752-commits/trading-companion/issues" data-i18n="bug">Reportar um bug</a> · <a href="https://github.com/denizyaman752-commits/denizyaman752-commits.github.io/blob/main/CHANGELOG.md" data-i18n="changes">Alterações</a> · <a href="kontakt/" data-i18n="navContact">Contato</a> · <a href="datenschutz/" data-i18n="navPrivacy">Privacidade</a> · <a href="https://github.com/denizyaman752-commits/denizyaman752-commits.github.io/issues/new?template=translation.yml" data-i18n="reportTranslation">Reportar problema de tradução</a></div>
+    <div>Lotwise v1.6 · <span data-i18n="free">grátis e código aberto</span> (MIT) · <a href="https://github.com/denizyaman752-commits/trading-companion">GitHub</a> · <a href="https://github.com/denizyaman752-commits/trading-companion/issues" data-i18n="bug">Reportar um bug</a> · <a href="https://github.com/denizyaman752-commits/denizyaman752-commits.github.io/blob/main/CHANGELOG.md" data-i18n="changes">Alterações</a> · <a href="kontakt/" data-i18n="navContact">Contato</a> · <a href="datenschutz/" data-i18n="navPrivacy">Privacidade</a> · <a href="https://github.com/denizyaman752-commits/denizyaman752-commits.github.io/issues/new?template=translation.yml" data-i18n="reportTranslation">Reportar problema de tradução</a></div>
   </div>
 </footer>
 <script src="../engine.js?v=c8d100cb"></script>
@@ -350,7 +350,7 @@ var __spreadProps = (a, b) => __defProps(a, __getOwnPropDescs(b));
         return fieldShell2(key, esc(labelFor2(key)) + optMark, '<input id="i_'.concat(key, '" inputmode="decimal" value="').concat(esc(showV), '">').concat(key === "feeIn" ? feeNote : ""), hintKey, hidden);
       }
       if (tab === "ps" && key === "risk") {
-        const head = '<div class="riskhead"><label for="i_risk">'.concat(esc(labelFor2("risk"))).concat(optMark, ' <button type="button" class="hbtn" aria-label="').concat(esc(t("help")), ": ").concat(esc(labelFor2("risk")), '" aria-expanded="false" aria-controls="h_risk">?</button></label>\n        <div class="riskunit" role="group" aria-label="Risk unit">\n          <button type="button" data-risk-unit="%" aria-pressed="').concat(riskUnit === "%", '">%</button>\n          <button type="button" data-risk-unit="USDT" aria-pressed="').concat(riskUnit === "USDT", '">USDT</button>\n        </div></div>');
+        const head = '<div class="riskhead"><label for="i_risk">'.concat(esc(labelFor2("risk"))).concat(optMark, ' <button type="button" class="hbtn" aria-label="').concat(esc(t("help")), ": ").concat(esc(labelFor2("risk")), '" aria-expanded="false" aria-controls="h_risk">?</button></label>\n        <div class="riskunit" role="group" aria-label="Unidade de risco" data-i18n-aria="riskUnitAria">\n          <button type="button" data-risk-unit="%" aria-pressed="').concat(riskUnit === "%", '">%</button>\n          <button type="button" data-risk-unit="USDT" aria-pressed="').concat(riskUnit === "USDT", '">USDT</button>\n        </div></div>');
         return '<div class="f" data-key="risk"'.concat(hidden ? " hidden" : "", ">").concat(head, '\n        <input id="i_risk" inputmode="decimal" value="').concat(esc(showV), '" aria-describedby="h_risk">\n        <p class="hint" id="h_risk" hidden>').concat(esc(t(hintKey)), "</p></div>");
       }
       if (tab === "ps" && key === "entry") {
@@ -678,12 +678,19 @@ var __spreadProps = (a, b) => __defProps(a, __getOwnPropDescs(b));
     document.querySelectorAll("[data-i18n]").forEach((el) => {
       el.textContent = t(el.dataset.i18n);
     });
+    document.querySelectorAll("[data-i18n-aria]").forEach((el) => {
+      const k = el.getAttribute("data-i18n-aria");
+      if (k && t(k)) el.setAttribute("aria-label", t(k));
+    });
     renderFields2();
     compute2();
   };
   var fmt = fmt2, fromInputNum = fromInputNum2, stripTrailZeros = stripTrailZeros2, toInputNum = toInputNum2, fmtQty = fmtQty2, riskPercentFromAmount = riskPercentFromAmount2, groupSummary = groupSummary2, labelFor = labelFor2, hintFor = hintFor2, fieldShell = fieldShell2, renderFields = renderFields2, isValidStopNumber = isValidStopNumber2, syncStopCoachFromInput = syncStopCoachFromInput2, showNetNote = showNetNote2, httpErrFromRes = httpErrFromRes2, applySpecToPs = applySpecToPs2, levelsMatchAuto = levelsMatchAuto2, shouldClearStopsAfterLivePrice = shouldClearStopsAfterLivePrice2, writePsLevels = writePsLevels2, applyFallbackLevels = applyFallbackLevels2, setRiskUnit = setRiskUnit2, applyExchangeFeeDefaults = applyExchangeFeeDefaults2, calcExchange = calcExchange2, decimalsFromTick = decimalsFromTick2, val = val2, riskPercentForPs = riskPercentForPs2, compute = compute2, applyLang = applyLang2;
   const T = {
     en: {
+      riskUnitAria: "Risk unit",
+      tabsAria: "Calculator",
+      langAria: "Language",
       lTitle: "Learn risk management in 10 minutes",
       lLead: "Ten short lessons. Try every example in the calculator above.",
       l1h: "Risk first, size second",
@@ -867,6 +874,9 @@ var __spreadProps = (a, b) => __defProps(a, __getOwnPropDescs(b));
       reportTranslation: "Report a translation issue"
     },
     de: {
+      riskUnitAria: "Risiko-Einheit",
+      tabsAria: "Rechner",
+      langAria: "Sprache",
       lTitle: "Risikomanagement in 10 Minuten lernen",
       lLead: "Zehn kurze Lektionen. Probier jedes Beispiel oben im Rechner aus.",
       l1h: "Erst das Risiko, dann die Gr\xF6\xDFe",
@@ -1050,6 +1060,9 @@ var __spreadProps = (a, b) => __defProps(a, __getOwnPropDescs(b));
       reportTranslation: "\xDCbersetzungsfehler melden"
     },
     tr: {
+      riskUnitAria: "Risk birimi",
+      tabsAria: "Hesaplay\u0131c\u0131",
+      langAria: "Dil",
       lTitle: "10 dakikada risk y\xF6netimi \xF6\u011Fren",
       lLead: "On k\u0131sa ders. Her \xF6rne\u011Fi yukar\u0131daki hesaplay\u0131c\u0131da dene.",
       l1h: "\xD6nce risk, sonra b\xFCy\xFCkl\xFCk",
@@ -1233,6 +1246,9 @@ var __spreadProps = (a, b) => __defProps(a, __getOwnPropDescs(b));
       reportTranslation: "\xC7eviri hatas\u0131 bildir"
     },
     ar: {
+      riskUnitAria: "\u0648\u062D\u062F\u0629 \u0627\u0644\u0645\u062E\u0627\u0637\u0631\u0629",
+      tabsAria: "\u0627\u0644\u062D\u0627\u0633\u0628\u0629",
+      langAria: "\u0627\u0644\u0644\u063A\u0629",
       lTitle: "\u062A\u0639\u0644\u0651\u0645 \u0625\u062F\u0627\u0631\u0629 \u0627\u0644\u0645\u062E\u0627\u0637\u0631 \u0641\u064A 10 \u062F\u0642\u0627\u0626\u0642",
       lLead: "\u0639\u0634\u0631 \u062F\u0631\u0648\u0633 \u0642\u0635\u064A\u0631\u0629. \u062C\u0631\u0651\u0628 \u0643\u0644 \u0645\u062B\u0627\u0644 \u0641\u064A \u0627\u0644\u062D\u0627\u0633\u0628\u0629 \u0623\u0639\u0644\u0627\u0647.",
       l1h: "\u0627\u0644\u0645\u062E\u0627\u0637\u0631\u0629 \u0623\u0648\u0644\u064B\u0627\u060C \u062B\u0645 \u0627\u0644\u062D\u062C\u0645",
@@ -1271,7 +1287,7 @@ var __spreadProps = (a, b) => __defProps(a, __getOwnPropDescs(b));
       navPrivacy: "\u0627\u0644\u062E\u0635\u0648\u0635\u064A\u0629",
       hTitle: "\u062A\u0631\u064A\u062F \u0623\u062F\u0627\u0629 \u062E\u0627\u0635\u0629 \u0628\u0643\u061F",
       hText: "\u062D\u0627\u0633\u0628\u0627\u062A \u062A\u062F\u0627\u0648\u0644 \u0645\u062E\u0635\u0635\u0629 \u0648\u062A\u0642\u0627\u0631\u064A\u0631 Excel \u0648\u0623\u062A\u0645\u062A\u0629 \u0628\u064A\u0627\u0646\u0627\u062A \u0628\u0640 Python. English, Deutsch, T\xFCrk\xE7e.",
-      practiceCta: "\u062C\u062F\u064A\u062F: \u062A\u062F\u0631\u0651\u0628 \u0628\u0623\u0645\u0648\u0627\u0644 \u0627\u0641\u062A\u0631\u0627\u0636\u064A\u0629 \u2013 \u0631\u0633\u0648\u0645 \u0645\u0628\u0627\u0634\u0631\u0629\u060C Paper trading \u0648Replay \u2192",
+      practiceCta: "\u062C\u062F\u064A\u062F: \u062A\u062F\u0631\u0651\u0628 \u0628\u0623\u0645\u0648\u0627\u0644 \u0627\u0641\u062A\u0631\u0627\u0636\u064A\u0629 \u2013 \u0631\u0633\u0648\u0645 \u0628\u064A\u0627\u0646\u064A\u0629 \u0645\u0628\u0627\u0634\u0631\u0629\u060C Paper trading \u0648Replay \u2192",
       hBtn: "\u0627\u0637\u0644\u0628 \u0639\u0644\u0649 Fiverr",
       free: "\u0645\u062C\u0627\u0646\u064A \u0648\u0645\u0641\u062A\u0648\u062D \u0627\u0644\u0645\u0635\u062F\u0631",
       bug: "\u0627\u0644\u0625\u0628\u0644\u0627\u063A \u0639\u0646 \u062E\u0644\u0644",
@@ -1436,6 +1452,9 @@ var __spreadProps = (a, b) => __defProps(a, __getOwnPropDescs(b));
       refuse: "\u0644\u0627 \u064A\u0642\u062F\u0651\u0645 Lotwise \u062A\u0648\u0635\u064A\u0627\u062A \u062A\u062F\u0627\u0648\u0644 \u0623\u0648 \u0625\u0634\u0627\u0631\u0627\u062A. \u064A\u0645\u0643\u0646\u0646\u064A \u0623\u0646 \u0623\u0634\u0631\u062D \u0643\u064A\u0641 \u062A\u062D\u0633\u0628 \u0645\u062E\u0627\u0637\u0631\u062A\u0643 \u0628\u062F\u0644\u064B\u0627 \u0645\u0646 \u0630\u0644\u0643."
     },
     es: {
+      riskUnitAria: "Unidad de riesgo",
+      tabsAria: "Calculadora",
+      langAria: "Idioma",
       lTitle: "Aprende gesti\xF3n de riesgo en 10 minutos",
       lLead: "Diez lecciones breves. Prueba cada ejemplo en la calculadora de arriba.",
       l1h: "Primero el riesgo, luego el tama\xF1o",
@@ -1639,6 +1658,9 @@ var __spreadProps = (a, b) => __defProps(a, __getOwnPropDescs(b));
       refuse: "Lotwise no da recomendaciones ni se\xF1ales de trading. Puedo explicarte c\xF3mo calcular tu riesgo."
     },
     ru: {
+      riskUnitAria: "\u0415\u0434\u0438\u043D\u0438\u0446\u0430 \u0440\u0438\u0441\u043A\u0430",
+      tabsAria: "\u041A\u0430\u043B\u044C\u043A\u0443\u043B\u044F\u0442\u043E\u0440",
+      langAria: "\u042F\u0437\u044B\u043A",
       lTitle: "\u0423\u043F\u0440\u0430\u0432\u043B\u0435\u043D\u0438\u0435 \u0440\u0438\u0441\u043A\u043E\u043C \u0437\u0430 10 \u043C\u0438\u043D\u0443\u0442",
       lLead: "\u0414\u0435\u0441\u044F\u0442\u044C \u043A\u043E\u0440\u043E\u0442\u043A\u0438\u0445 \u0443\u0440\u043E\u043A\u043E\u0432. \u041F\u0440\u043E\u0432\u0435\u0440\u044C\u0442\u0435 \u043A\u0430\u0436\u0434\u044B\u0439 \u043F\u0440\u0438\u043C\u0435\u0440 \u0432 \u043A\u0430\u043B\u044C\u043A\u0443\u043B\u044F\u0442\u043E\u0440\u0435 \u0432\u044B\u0448\u0435.",
       l1h: "\u0421\u043D\u0430\u0447\u0430\u043B\u0430 \u0440\u0438\u0441\u043A, \u043F\u043E\u0442\u043E\u043C \u0440\u0430\u0437\u043C\u0435\u0440",
@@ -1842,6 +1864,9 @@ var __spreadProps = (a, b) => __defProps(a, __getOwnPropDescs(b));
       refuse: "Lotwise \u043D\u0435 \u0434\u0430\u0451\u0442 \u0442\u043E\u0440\u0433\u043E\u0432\u044B\u0445 \u0440\u0435\u043A\u043E\u043C\u0435\u043D\u0434\u0430\u0446\u0438\u0439 \u0438 \u0441\u0438\u0433\u043D\u0430\u043B\u043E\u0432. \u041C\u043E\u0433\u0443 \u043E\u0431\u044A\u044F\u0441\u043D\u0438\u0442\u044C, \u043A\u0430\u043A \u0440\u0430\u0441\u0441\u0447\u0438\u0442\u0430\u0442\u044C \u0440\u0438\u0441\u043A."
     },
     pt: {
+      riskUnitAria: "Unidade de risco",
+      tabsAria: "Calculadora",
+      langAria: "Idioma",
       lTitle: "Aprenda gest\xE3o de risco em 10 minutos",
       lLead: "Dez li\xE7\xF5es curtas. Teste cada exemplo na calculadora acima.",
       l1h: "Risco primeiro, tamanho depois",
@@ -2681,7 +2706,7 @@ var __spreadProps = (a, b) => __defProps(a, __getOwnPropDescs(b));
 <script src="../lotwise-pwa.js?v=29e4063d"></script>
 <script src="../lotwise-native.js?v=476421c7"></script>
 <script src="../lotwise-config.js?v=c2f7352c"></script>
-<script src="../help-data.js?v=3e8df896"></script>
+<script src="../help-data.js?v=19516952"></script>
 <script src="../lotwise-help.js?v=b1e51ee3"></script>
 <script src="../lotwise-chat.js?v=9811aaa3"></script>
 </body></html>

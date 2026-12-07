@@ -2510,7 +2510,7 @@ var LOTWISE_HELP_DATA = [
       "en": "Public market data from venues such as Binance, OKX, Bybit and others – for charts and examples only. That is not order placement.",
       "de": "Öffentliche Marktdaten von Börsen wie Binance, OKX, Bybit u. a. – nur für Charts und Beispiele. Das ist keine Orderausführung.",
       "tr": "Binance, OKX, Bybit ve diğerlerinden herkese açık piyasa verisi – yalnızca grafik ve örnekler için. Emir gönderimi değildir.",
-      "ar": "بيانات سوق عامة من منصات مثل Binance وOKX وBybit وغيرها — للرسوم والأمثلة فقط. ليس تنفيذ أوامر.",
+      "ar": "بيانات سوق عامة من منصات مثل Binance وOKX وBybit وغيرها — للرسوم البيانية والأمثلة فقط. ليس تنفيذ أوامر.",
       "es": "Datos de mercado públicos de Binance, OKX, Bybit y otros — solo para gráficos y ejemplos. No es colocación de órdenes.",
       "ru": "Публичные рыночные данные Binance, OKX, Bybit и др. — только для графиков и примеров. Это не выставление ордеров.",
       "pt": "Dados de mercado públicos de Binance, OKX, Bybit e outros — só para gráficos e exemplos. Não é envio de ordens."
