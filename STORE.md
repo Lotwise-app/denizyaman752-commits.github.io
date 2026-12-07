@@ -4,7 +4,7 @@
 
 Fertig vorbereitet sind Projekte, Texte, Screenshots, Asset Links und ein signiertes **Test**-`.aab`. Später reichen im Wesentlichen: Konto anlegen → Paket/Archive hochladen → Listing ausfüllen.
 
-Live-Website: https://denizyaman752-commits.github.io/  
+Live-Website: https://lotwise-app.github.io/  
 Paket- / Bundle-ID: `io.github.denizyaman752.lotwise`  
 App-Name: **Lotwise**
 
@@ -15,8 +15,8 @@ App-Name: **Lotwise**
 ### Allgemein
 - [ ] Fertige Store-Texte (unten) und Screenshots unter `store/screenshots/`
 - [ ] App-Icon `store/icon-1024.png` (1024×1024, **ohne Transparenz**, für Apple)
-- [ ] Datenschutz-URL: https://denizyaman752-commits.github.io/datenschutz/
-- [ ] Support-URL: https://denizyaman752-commits.github.io/kontakt/
+- [ ] Datenschutz-URL: https://lotwise-app.github.io/datenschutz/
+- [ ] Support-URL: https://lotwise-app.github.io/kontakt/
 - [ ] Klarstellung: Lern-/Simulations-App, virtuelles Geld, keine echten Orders, keine Signale, keine Anlageberatung
 
 ### Google Play *(erst wenn du veröffentlichen willst – kostet Geld)*
@@ -44,7 +44,7 @@ App-Name: **Lotwise**
 | `apps/android/app-release-bundle.aab` | Signiertes **Test**-App-Bundle |
 | `apps/android-signing/` | **Lokal**, gitignored: Keystore + SHA – **nie committen** |
 
-Die Android-App öffnet die PWA unter `https://denizyaman752-commits.github.io/` in einer Trusted Web Activity (Chrome Custom Tabs / TWA). Icons, Splash und Farben kommen aus dem Web-Manifest (`#0B1220`).
+Die Android-App öffnet die PWA unter `https://lotwise-app.github.io/` in einer Trusted Web Activity (Chrome Custom Tabs / TWA). Icons, Splash und Farben kommen aus dem Web-Manifest (`#0B1220`).
 
 ### 1.2 Signaturschlüssel selbst erzeugen (und sicher aufbewahren)
 
@@ -77,7 +77,7 @@ Datei: `.well-known/assetlinks.json`
 - `package_name`: `io.github.denizyaman752.lotwise`  
 - Ein Fingerprint ist der **Test**-Upload-Key aus der lokalen Erzeugung (falls vorhanden).  
 - Platzhalter `BITTE_SHA256_PLAY_APP_SIGNING_ODER_EIGENEN_UPLOAD_SCHLUESSEL_EINTRAGEN` durch den SHA-256 aus der **Play Console → App-Signatur** (und/oder deinen Upload-Key) ersetzen.  
-Nach dem Deploy: https://denizyaman752-commits.github.io/.well-known/assetlinks.json im Browser öffnen (HTTP 200).
+Nach dem Deploy: https://lotwise-app.github.io/.well-known/assetlinks.json im Browser öffnen (HTTP 200).
 
 ### 1.4 Projekt neu bauen (optional)
 
@@ -291,7 +291,7 @@ Vor dem Upload: Texte und UI-Sprache je Store-Listing prüfen.
 - Hilfe-Assistent und FAQ laufen **offline** im Paket; kein Chat-Server.  
 - Wenn später tawk.to oder ähnliche Dienste aktiviert werden: gesondert in Datenschutz und Store-Angaben deklarieren (nur nach Nutzerklick).
 
-Datenschutz-Seite: https://denizyaman752-commits.github.io/datenschutz/
+Datenschutz-Seite: https://lotwise-app.github.io/datenschutz/
 
 ---
 

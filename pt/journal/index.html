@@ -6,15 +6,15 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Lotwise Diário – registro de trades reais e psicologia</title>
 <meta name="description" content="Registre trades reais só neste dispositivo. Checklists, custo de quebrar regras e estatísticas. Sem login e sem servidor.">
-<link rel="canonical" href="https://denizyaman752-commits.github.io/pt/journal/">
-<link rel="alternate" hreflang="en" href="https://denizyaman752-commits.github.io/journal/">
-<link rel="alternate" hreflang="de" href="https://denizyaman752-commits.github.io/de/journal/">
-<link rel="alternate" hreflang="tr" href="https://denizyaman752-commits.github.io/tr/journal/">
-<link rel="alternate" hreflang="ar" href="https://denizyaman752-commits.github.io/ar/journal/">
-<link rel="alternate" hreflang="es" href="https://denizyaman752-commits.github.io/es/journal/">
-<link rel="alternate" hreflang="ru" href="https://denizyaman752-commits.github.io/ru/journal/">
-<link rel="alternate" hreflang="pt-BR" href="https://denizyaman752-commits.github.io/pt/journal/">
-<link rel="alternate" hreflang="x-default" href="https://denizyaman752-commits.github.io/journal/">
+<link rel="canonical" href="https://lotwise-app.github.io/pt/journal/">
+<link rel="alternate" hreflang="en" href="https://lotwise-app.github.io/journal/">
+<link rel="alternate" hreflang="de" href="https://lotwise-app.github.io/de/journal/">
+<link rel="alternate" hreflang="tr" href="https://lotwise-app.github.io/tr/journal/">
+<link rel="alternate" hreflang="ar" href="https://lotwise-app.github.io/ar/journal/">
+<link rel="alternate" hreflang="es" href="https://lotwise-app.github.io/es/journal/">
+<link rel="alternate" hreflang="ru" href="https://lotwise-app.github.io/ru/journal/">
+<link rel="alternate" hreflang="pt-BR" href="https://lotwise-app.github.io/pt/journal/">
+<link rel="alternate" hreflang="x-default" href="https://lotwise-app.github.io/journal/">
 <style>
 :root{--bg:#0B1220;--panel:#111A2E;--panel2:#16213A;--line:#24314F;--ink:#E6ECF7;--muted:#93A2C0;--accent:#3B82F6;--long:#22C55E;--short:#EF4444;--warn:#F59E0B}
 *{box-sizing:border-box;min-width:0}
@@ -247,7 +247,7 @@ footer a{color:var(--ink)}
 <footer>
   <div class="wrap">
     <div data-i18n="disclaimer">Os dados do diário ficam neste navegador (localStorage). Exporte backups com frequência. O Safari pode apagar dados após 7 dias — adicione o Lotwise à Tela de Início.</div>
-    <div>Lotwise v1.6 · <a href="../" data-i18n="navCalc">Calculadora</a> · <a href="../trade/" data-i18n="navTrade">Prática</a> · <a href="../kontakt/" data-i18n="navContact">Contato</a> · <a href="../datenschutz/" data-i18n="navPrivacy">Privacidade</a> · <a href="https://github.com/denizyaman752-commits/denizyaman752-commits.github.io/issues/new?template=translation.yml" data-i18n="reportTranslation">Reportar problema de tradução</a></div>
+    <div>Lotwise v1.6.1 · <a href="../" data-i18n="navCalc">Calculadora</a> · <a href="../trade/" data-i18n="navTrade">Prática</a> · <a href="../kontakt/" data-i18n="navContact">Contato</a> · <a href="../datenschutz/" data-i18n="navPrivacy">Privacidade</a> · <a href="https://github.com/Lotwise-app/lotwise-app.github.io/issues/new?template=translation.yml" data-i18n="reportTranslation">Reportar problema de tradução</a></div>
   </div>
 </footer>
 
@@ -1757,8 +1757,23 @@ footer a{color:var(--ink)}
     r.onload = () => {
       try {
         const j = JSON.parse(r.result);
-        if (j.lotwise !== "journal" || !j.data || !Array.isArray(j.data.trades)) throw new Error("bad");
-        store = j.data;
+        let payload = j;
+        if (j.lotwise === "migrate-bundle" && j.journal) {
+          payload = j.journal;
+          try {
+            if (j.accounts && j.accounts.lotwise === "accounts") {
+              if (j.accounts.live) localStorage.setItem("lw_acc_live", JSON.stringify(j.accounts.live));
+              if (j.accounts.replay) localStorage.setItem("lw_acc_replay", JSON.stringify(j.accounts.replay));
+            }
+            if (j.settings) {
+              if (j.settings.tc_lang) localStorage.setItem("tc_lang", j.settings.tc_lang);
+              if (j.settings.lw_pair) localStorage.setItem("lw_pair", j.settings.lw_pair);
+            }
+          } catch (e) {
+          }
+        }
+        if (payload.lotwise !== "journal" || !payload.data || !Array.isArray(payload.data.trades)) throw new Error("bad");
+        store = payload.data;
         if (!store.version) store.version = Journal.VERSION;
         Journal.markBackup(store);
         persist2();
@@ -1780,8 +1795,8 @@ footer a{color:var(--ink)}
 }
 </script>
 
-<script src="../../lotwise-lang.js?v=98d246c0"></script>
-<script src="../../lotwise-pwa.js?v=29e4063d"></script>
+<script src="../../lotwise-lang.js?v=2045e03e"></script>
+<script src="../../lotwise-pwa.js?v=82424da7"></script>
 <script src="../../lotwise-native.js?v=476421c7"></script>
 
 <script src="../../help-data.js?v=57526aa5"></script>

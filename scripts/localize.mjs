@@ -4,7 +4,7 @@
 import vm from "node:vm";
 import path from "node:path";
 
-const SITE = "https://denizyaman752-commits.github.io";
+const SITE = "https://lotwise-app.github.io";
 
 export const LOCALES = ["de", "tr", "ar", "es", "ru", "pt"];
 

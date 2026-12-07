@@ -1,7 +1,7 @@
 /* Generated from src/ – do not edit, run npm run build */
 (function() {
   if (typeof document === "undefined") return;
-  var SITE = "https://denizyaman752-commits.github.io";
+  var SITE = "https://lotwise-app.github.io";
   var LANGS = [
     { id: "en", hreflang: "en", native: "English" },
     { id: "de", hreflang: "de", native: "Deutsch" },

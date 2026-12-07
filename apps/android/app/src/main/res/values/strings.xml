@@ -34,7 +34,7 @@
         \"relation\": [\"delegate_permission/common.handle_all_urls\"],
         \"target\": {
             \"namespace\": \"web\",
-            \"site\": \"https://denizyaman752-commits.github.io\"
+            \"site\": \"https://lotwise-app.github.io\"
         }
     }]
     

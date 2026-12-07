@@ -1,5 +1,14 @@
 # Changelog
 
+## v1.6.1
+
+### Site move to lotwise-app.github.io
+- Absolute URLs (canonical, hreflang, Open Graph, sitemap, robots, manifest `id`/`start_url`/`scope`, service worker, Digital Asset Links references, STORE.md / store copy) now point to `https://lotwise-app.github.io`.
+- Footer “Changes” and “Report a translation issue” link to `Lotwise-app/lotwise-app.github.io`; GitHub / bug links stay on `trading-companion`.
+- `redirect-old/` pack for the personal `denizyaman752-commits.github.io` host: per-page redirects (7 languages × calculator/trade/journal/markets/news/kontakt/datenschutz), `404.html`, cache-clearing `sw.js`, Google verification file, and a data-export gate when Journal/Paper data is still in `localStorage`.
+- First visit on the new host with empty Journal + Paper: dismissible migrate hint (7 languages) plus JSON import (`lotwise-migrate.json` / journal / accounts). Journal and Practice import also accept the migrate bundle.
+- Service worker cache `lotwise-v1.6.1`.
+
 ## v1.6
 
 ### Correlation & Beta
