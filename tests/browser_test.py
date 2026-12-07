@@ -826,6 +826,118 @@ print("=== binance manual reselect clears marker"); run_binance_manual_reselect(
 print("=== journal UX"); run_journal_ux()
 print("=== calc seed pair + fallback"); run_calc_seed_pair_and_fallback()
 print("=== lessons + locale pages"); run_lessons_and_locale_pages()
+
+def run_polish_v13():
+    """Mobile form-first order, live-only labels/timeout, chart title, geo vs unreachable copy."""
+    global FORCE_CLOSE, BINANCE_BLOCKED
+    FORCE_CLOSE = None; BINANCE_BLOCKED = False
+    with sync_playwright() as pw:
+        b = pw.chromium.launch()
+
+        # Calculator: form above ticket at 390px
+        ctx = b.new_context(viewport={"width": 390, "height": 844})
+        route_apis(ctx); ctx.add_init_script(FAKE_WS)
+        pg = ctx.new_page()
+        pg.goto(CALC)
+        pg.wait_for_selector("#form")
+        order = pg.evaluate("""() => {
+          const grid = document.querySelector('.grid');
+          const kids = [...grid.children];
+          return kids.map(el => el.id || el.className);
+        }""")
+        check(order[0] == "form" or (isinstance(order[0], str) and "card" in order[0] and order[0].startswith("card")),
+              "calc 390: first child is form (got %s)" % order)
+        # more reliable: compare document positions
+        tops = pg.evaluate("""() => {
+          const f = document.getElementById('form').getBoundingClientRect().top;
+          const r = document.querySelector('.ticket').getBoundingClientRect().top;
+          return {f, r};
+        }""")
+        check(tops["f"] < tops["r"], "calc 390: form above result ticket (%s < %s)" % (tops["f"], tops["r"]))
+        ctx.close()
+
+        # Live-only menu label
+        ctx = b.new_context(viewport={"width": 1366, "height": 900})
+        route_apis(ctx); ctx.add_init_script(FAKE_WS)
+        pg = ctx.new_page(); pg.on("dialog", lambda d: d.accept())
+        pg.goto(SITE)
+        label = pg.evaluate("document.querySelector('#ex option[value=bybit]').textContent")
+        check("live only" in label.lower() or "nur live" in label.lower() or "sadece" in label.lower() or "(" in label,
+              "bybit menu shows live-only tag (%r)" % label)
+
+        # Chart title format after Bitget load
+        pg.select_option("#ex", "bitget")
+        pg.wait_for_function("chart.title && chart.title.indexOf('Bitget') === 0 && chart.title.indexOf('Perpetual') >= 0", timeout=15000)
+        title = pg.evaluate("chart.title")
+        check(" · " in title and "Perpetual" in title and "/USDT" in title and title.startswith("Bitget"),
+              "chart title readable format (%r)" % title)
+
+        # Live-only timeout → OKX (WS never sends)
+        ctx2 = b.new_context(viewport={"width": 1366, "height": 900})
+        route_apis(ctx2)
+        ctx2.add_init_script("""
+window.__ws = [];
+window.WebSocket = function (url) {
+  this.url = url; this.sent = []; window.__ws.push(this);
+  var s = this; setTimeout(function(){ s.onopen && s.onopen(); }, 10);
+};
+window.WebSocket.prototype.send = function (m) { this.sent.push(m); /* no messages */ };
+window.WebSocket.prototype.close = function () {};
+""")
+        pg2 = ctx2.new_page(); pg2.on("dialog", lambda d: d.accept())
+        pg2.goto(SITE)
+        pg2.select_option("#ex", "bybit")
+        pg2.wait_for_function("document.getElementById('ex').value === 'okx'", timeout=15000)
+        check(pg2.input_value("#ex") == "okx", "live-only 10s timeout falls back to OKX")
+        note = pg2.inner_text("#exNote") if pg2.is_visible("#exNote") else pg2.evaluate("document.getElementById('exNote').textContent")
+        check("not delivering" in note.lower() or "keine daten" in note.lower() or "vermiyor" in note.lower() or "OKX" in note,
+              "live-only nodata note (%r)" % note)
+        ctx2.close()
+        ctx.close()
+
+        # Hyperliquid USDC label
+        ctx = b.new_context(viewport={"width": 1366, "height": 900})
+        route_apis(ctx); ctx.add_init_script(FAKE_WS)
+        pg = ctx.new_page(); pg.on("dialog", lambda d: d.accept())
+        pg.goto(SITE)
+        pg.select_option("#ex", "hyperliquid")
+        pg.wait_for_timeout(500)
+        sym = pg.evaluate("document.querySelector('#sym option').textContent")
+        check("/USDC" in sym, "HL market label uses USDC (%r)" % sym)
+        pg.wait_for_function("chart.title && chart.title.indexOf('USDC') >= 0", timeout=15000)
+        check("USDC" in pg.evaluate("chart.title"), "HL chart title USDC")
+        # funding next hour > 0
+        fund = pg.evaluate("fundingNow && fundingNow.next")
+        check(bool(fund) and fund > 0, "HL funding next time set (%r)" % fund)
+        ctx.close()
+
+        # Unreachable copy (not geo) when TypeError
+        ctx = b.new_context(viewport={"width": 1366, "height": 900})
+        def bitget_fail(route, req):
+            route.abort("failed")
+        ctx.route("https://api.bitget.com/**", bitget_fail)
+        ctx.route("https://fapi.binance.com/**", binance)
+        ctx.route("https://www.okx.com/**", okx)
+        ctx.route("https://api.gateio.ws/**", gate)
+        ctx.route("https://api.hyperliquid.xyz/**", hyperliquid)
+        ctx.add_init_script(FAKE_WS)
+        pg = ctx.new_page(); pg.on("dialog", lambda d: d.accept())
+        pg.goto(SITE)
+        pg.select_option("#ex", "bitget")
+        pg.wait_for_function("""() => {
+          const note = (document.getElementById('exNote') && document.getElementById('exNote').textContent) || '';
+          return document.getElementById('ex').value === 'okx' && note.length > 5;
+        }""", timeout=15000)
+        note = pg.evaluate("document.getElementById('exNote').textContent")
+        low = note.lower()
+        check(("unreachable" in low) or ("nicht erreichbar" in low) or ("erişilemiyor" in low) or ("location or connection" in low) or ("standort oder verbindung" in low),
+              "unreachable wording (not geo-only) (%r)" % note)
+        check(("not available in your location" not in low) and ("standort nicht verfügbar" not in low),
+              "does not claim geo when status unknown")
+        ctx.close()
+        b.close()
+
 print("=== new exchanges"); run_new_exchanges()
+print("=== polish v1.3"); run_polish_v13()
 print("=== 375px screenshots + tabs"); run_tab_shots_375()
 print("FAILED:", check.failed); sys.exit(1 if check.failed else 0)

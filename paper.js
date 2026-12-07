@@ -558,7 +558,7 @@ var Paper = (function() {
         }
         if (idx < 0 || !ctx[idx]) throw new Error("NO_SYMBOL");
         var c = ctx[idx];
-        return { rate: num(c.funding), next: 0, mark: c.markPx != null ? num(c.markPx) : null };
+        return { rate: num(c.funding), next: nextHourMs(), mark: c.markPx != null ? num(c.markPx) : null };
       },
       fundingHistUrl: function() {
         return null;
@@ -580,33 +580,66 @@ var Paper = (function() {
   };
   var EXCHANGE_ORDER = ["binance", "okx", "bybit", "bitget", "gate", "mexc", "bingx", "hyperliquid"];
   var FALLBACK_EX = "okx";
-  EXCHANGES.binance.capabilities = { rest: true, ws: true, replay: true };
-  EXCHANGES.binance.rangeStyle = "forward";
-  EXCHANGES.binance.wsBinary = null;
-  EXCHANGES.binance.defaultFees = { taker: "0.05", maker: "0.02" };
-  EXCHANGES.binance.tickerUrl = function(base) {
-    return "https://fapi.binance.com/fapi/v1/ticker/price?symbol=" + base + "USDT";
-  };
-  EXCHANGES.binance.parseTicker = function(json) {
-    if (!json || json.price == null) throw new Error("BAD_DATA");
-    return { price: num(json.price) };
-  };
-  EXCHANGES.binance.wsPing = null;
-  EXCHANGES.okx.capabilities = { rest: true, ws: true, replay: true };
-  EXCHANGES.okx.rangeStyle = "backward";
-  EXCHANGES.okx.wsBinary = null;
-  EXCHANGES.okx.defaultFees = { taker: "0.05", maker: "0.02" };
-  EXCHANGES.okx.tickerUrl = function(base) {
-    return "https://www.okx.com/api/v5/market/ticker?instId=" + base + "-USDT-SWAP";
-  };
-  EXCHANGES.okx.parseTicker = function(json) {
-    var d = json && json.data && json.data[0];
-    if (!d || d.last == null) throw new Error("BAD_DATA");
-    return { price: num(d.last) };
-  };
-  EXCHANGES.okx.wsPing = function() {
-    return "ping";
-  };
+  function annotateExchange(id, extra) {
+    var e = EXCHANGES[id];
+    if (!e) return;
+    Object.keys(extra).forEach(function(k) {
+      e[k] = extra[k];
+    });
+  }
+  function pairLabel(exId, base) {
+    var e = EXCHANGES[exId];
+    var q = e && e.quote || "USDT";
+    return base + "/" + q;
+  }
+  function chartTitle(exId, base, tf) {
+    var e = EXCHANGES[exId];
+    var name = e && e.name || exId;
+    return name + " \xB7 " + pairLabel(exId, base) + " Perpetual \xB7 " + tf;
+  }
+  function nextHourMs(now) {
+    now = now == null ? Date.now() : now;
+    return Math.floor(now / 36e5) * 36e5 + 36e5;
+  }
+  annotateExchange("binance", {
+    capabilities: { rest: true, ws: true, replay: true },
+    rangeStyle: "forward",
+    wsBinary: null,
+    quote: "USDT",
+    defaultFees: { taker: "0.05", maker: "0.02" },
+    tickerUrl: function(base) {
+      return "https://fapi.binance.com/fapi/v1/ticker/price?symbol=" + base + "USDT";
+    },
+    parseTicker: function(json) {
+      if (!json || json.price == null) throw new Error("BAD_DATA");
+      return { price: num(json.price) };
+    },
+    wsPing: null
+  });
+  annotateExchange("okx", {
+    capabilities: { rest: true, ws: true, replay: true },
+    rangeStyle: "backward",
+    wsBinary: null,
+    quote: "USDT",
+    defaultFees: { taker: "0.05", maker: "0.02" },
+    tickerUrl: function(base) {
+      return "https://www.okx.com/api/v5/market/ticker?instId=" + base + "-USDT-SWAP";
+    },
+    parseTicker: function(json) {
+      var d = json && json.data && json.data[0];
+      if (!d || d.last == null) throw new Error("BAD_DATA");
+      return { price: num(d.last) };
+    },
+    wsPing: function() {
+      return "ping";
+    }
+  });
+  annotateExchange("bybit", { quote: "USDT" });
+  annotateExchange("bitget", { quote: "USDT" });
+  annotateExchange("gate", { quote: "USDT" });
+  annotateExchange("mexc", { quote: "USDT" });
+  annotateExchange("bingx", { quote: "USDT" });
+  annotateExchange("hyperliquid", { quote: "USDC" });
   var DEFAULT_SETTINGS = { takerFee: "0.05", makerFee: "0.02", slipBps: "5", mmr: "0.5" };
   function newAccount(start, settings) {
     var st = {
@@ -1039,6 +1072,9 @@ var Paper = (function() {
     caps,
     exchangeIds,
     exchangeNames,
+    pairLabel,
+    chartTitle,
+    nextHourMs,
     BINANCE_BLOCKED_KEY
   };
 })();

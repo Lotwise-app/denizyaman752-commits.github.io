@@ -16,4 +16,4 @@ Probed from Chromium via Playwright against public USDT-perpetual endpoints (no 
 
 ## Missing and why
 
-- **KuCoin Futures** — REST and public bullet token requests fail CORS in the browser (`TypeError: Failed to fetch`). Without REST there is no WS URL/token either, so the exchange cannot be used from a static GitHub Pages app.
+- **KuCoin Futures** — Re-checked 2026-12-07: REST (`api-futures.kucoin.com`, `futures-api.kucoin.com`) and public bullet token still fail CORS in Chromium (`TypeError: Failed to fetch`). Without REST there is no WS URL/token either, so the exchange cannot be used from a static GitHub Pages app. See CHANGELOG.md v1.3.

@@ -83,7 +83,7 @@ main{padding:28px 0 48px}
 .tabs button{flex:0 0 auto;border:0;background:none;padding:12px 16px;cursor:pointer;color:var(--muted);font-weight:600;border-bottom:2px solid transparent;white-space:nowrap;min-height:44px}
 .tabs button[aria-selected=true]{color:var(--ink);border-color:var(--accent)}
 .grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:22px;align-items:start}
-@media(max-width:760px){.grid{grid-template-columns:minmax(0,1fr)}.ticket{order:-1;position:static}}
+@media(max-width:760px){.grid{grid-template-columns:minmax(0,1fr)}.ticket{order:0;position:static}}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px}
 .side{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:16px}
 .side button{border:1px solid var(--line);background:var(--panel2);border-radius:10px;padding:10px;font-weight:700;cursor:pointer;min-height:44px;color:var(--muted)}
@@ -222,12 +222,12 @@ footer a{color:var(--ink)}
 </style>
 <footer>
   <div class="wrap">
-    <div data-i18n="disclaimer">Sadece hesaplama. Sinyal yok, otomatik işlem yok, yatırım tavsiyesi değildir. Teminat ve maliyetler tahminidir; fiyat boşluklarında zarar daha büyük olabilir. Tasfiye fiyatı her borsanın kurallarına bağlı olduğu için dahil değildir.</div>
-    <div>Lotwise v1.2 · <span data-i18n="free">ücretsiz ve açık kaynak</span> (MIT) · <a href="https://github.com/denizyaman752-commits/trading-companion">GitHub</a> · <a href="https://github.com/denizyaman752-commits/trading-companion/issues" data-i18n="bug">Hata bildir</a> · <a href="https://github.com/denizyaman752-commits/trading-companion/blob/main/CHANGELOG.md" data-i18n="changes">Değişiklikler</a> · <a href="kontakt/" data-i18n="navContact">İletişim</a> · <a href="datenschutz/" data-i18n="navPrivacy">Gizlilik</a></div>
+    <div data-i18n="disclaimer">Sadece hesaplama. Sinyal yok, otomatik işlem yok, yatırım tavsiyesi değildir. Teminat ve maliyetler tahminidir; fiyat boşluklarında zarar daha büyük olabilir. Tasfiye yalnızca bir tahmindir (6. derse bakın) – her borsa farklı hesaplar.</div>
+    <div>Lotwise v1.3 · <span data-i18n="free">ücretsiz ve açık kaynak</span> (MIT) · <a href="https://github.com/denizyaman752-commits/trading-companion">GitHub</a> · <a href="https://github.com/denizyaman752-commits/trading-companion/issues" data-i18n="bug">Hata bildir</a> · <a href="https://github.com/denizyaman752-commits/denizyaman752-commits.github.io/blob/main/CHANGELOG.md" data-i18n="changes">Değişiklikler</a> · <a href="kontakt/" data-i18n="navContact">İletişim</a> · <a href="datenschutz/" data-i18n="navPrivacy">Gizlilik</a></div>
   </div>
 </footer>
 <script src="../engine.js?v=c8d100cb"></script>
-<script src="../paper.js?v=7df069ac"></script>
+<script src="../paper.js?v=e92fc704"></script>
 <script>
 var __defProp = Object.defineProperty;
 var __defProps = Object.defineProperties;
@@ -836,7 +836,7 @@ var __spreadProps = (a, b) => __defProps(a, __getOwnPropDescs(b));
         NO_POSITIVE_NET_RR: "After costs there is no profit at the take-profit.",
         ESTIMATE_COSTS: "Actual fees and funding can differ."
       },
-      disclaimer: "Calculation only. No signals, no auto-trading, no investment advice. Margin and costs are estimates; on price gaps the loss can be larger. Liquidation price is not included because it depends on each exchange's rules.",
+      disclaimer: "Calculation only. No signals, no auto-trading, no investment advice. Margin and costs are estimates; on price gaps the loss can be larger. Liquidation is only an estimate (see lesson 6) \u2013 each exchange calculates it differently.",
       builtBy: "Built by",
       custom: "Need a custom trading or data tool? Contact me via my profiles."
     },
@@ -1017,7 +1017,7 @@ var __spreadProps = (a, b) => __defProps(a, __getOwnPropDescs(b));
         NO_POSITIVE_NET_RR: "Nach Kosten bleibt kein Gewinn am Take-Profit.",
         ESTIMATE_COSTS: "Tats\xE4chliche Geb\xFChren/Funding k\xF6nnen abweichen."
       },
-      disclaimer: "Nur Berechnung. Keine Signale, kein Auto-Trading, keine Anlageberatung. Margin und Kosten sind Sch\xE4tzungen; bei Kursl\xFCcken kann der Verlust gr\xF6\xDFer sein. Der Liquidationspreis ist nicht enthalten, weil er von den Regeln der jeweiligen B\xF6rse abh\xE4ngt.",
+      disclaimer: "Nur Berechnung. Keine Signale, kein Auto-Trading, keine Anlageberatung. Margin und Kosten sind Sch\xE4tzungen; bei Kursl\xFCcken kann der Verlust gr\xF6\xDFer sein. Die Liquidation ist nur eine Sch\xE4tzung (siehe Lektion 6) \u2013 jede B\xF6rse berechnet sie anders.",
       builtBy: "Entwickelt von",
       custom: "Eigenes Trading- oder Daten-Tool gew\xFCnscht? Schreib mir \xFCber meine Profile."
     },
@@ -1198,7 +1198,7 @@ var __spreadProps = (a, b) => __defProps(a, __getOwnPropDescs(b));
         NO_POSITIVE_NET_RR: "Maliyetlerden sonra k\xE2r al seviyesinde k\xE2r kalm\u0131yor.",
         ESTIMATE_COSTS: "Ger\xE7ek komisyon/funding farkl\u0131 olabilir."
       },
-      disclaimer: "Sadece hesaplama. Sinyal yok, otomatik i\u015Flem yok, yat\u0131r\u0131m tavsiyesi de\u011Fildir. Teminat ve maliyetler tahminidir; fiyat bo\u015Fluklar\u0131nda zarar daha b\xFCy\xFCk olabilir. Tasfiye fiyat\u0131 her borsan\u0131n kurallar\u0131na ba\u011Fl\u0131 oldu\u011Fu i\xE7in dahil de\u011Fildir.",
+      disclaimer: "Sadece hesaplama. Sinyal yok, otomatik i\u015Flem yok, yat\u0131r\u0131m tavsiyesi de\u011Fildir. Teminat ve maliyetler tahminidir; fiyat bo\u015Fluklar\u0131nda zarar daha b\xFCy\xFCk olabilir. Tasfiye yaln\u0131zca bir tahmindir (6. derse bak\u0131n) \u2013 her borsa farkl\u0131 hesaplar.",
       builtBy: "Geli\u015Ftiren",
       custom: "Size \xF6zel bir trading veya veri arac\u0131 m\u0131 laz\u0131m? Profillerimden bana ula\u015F\u0131n."
     }

@@ -1,0 +1,35 @@
+# Changelog
+
+## v1.3
+
+### Exchanges
+- Added Bitget, Gate, and Hyperliquid (Live + Replay) via public REST/WebSocket adapters.
+- Added Bybit, MEXC, and BingX as **live only** (browser CORS blocks their REST candle APIs; WebSocket works). Replay is hidden for these venues.
+- **KuCoin Futures not included:** public REST and the WS bullet-token endpoint fail CORS in the browser (`Failed to fetch`), so neither Live nor Replay can run from a static GitHub Pages origin.
+- Per-exchange unreachable / geo markers (`lw_ex_blocked_*`) with automatic OKX fallback. Live-only venues also fall back to OKX if no tick arrives within 10 seconds.
+- Honest copy when the browser cannot tell location-block from a network failure; genuine HTTP 451/403 still says the venue is unavailable in your location.
+- Calculator exchange select with standard taker fee presets and account-tier hint.
+- Journal exchange dropdown includes all integrated venues plus Other (free text).
+
+### Hyperliquid
+- Markets labeled as `BTC/USDC` (quote is USDC).
+- Funding shown with the next hourly payment time.
+- Chart titles use a shared readable format for every exchange: `OKX · BTC/USDT Perpetual · 5m`.
+
+### UX / copy
+- Calculator mobile (<760px): form first, result ticket below (desktop stays side-by-side).
+- Practice footer: public market data from Binance, OKX, Bybit and other exchanges (EN/DE/TR).
+- Calculator footer: liquidation is only an estimate (lesson 6).
+- Privacy (DE): market data wording uses “bei Binance, OKX, Bybit und weiteren Börsen”.
+- Privacy “Go to Contact” link uses page ink color (not default blue).
+
+### Tests
+- Simulated Playwright coverage for new exchanges (candles, live-only, block fallback, fees, journal).
+- Mobile layout order check at 390px width.
+
+## v1.2
+
+- Journal equity field height aligned with sibling inputs.
+- Calculator live-price seed, RR preview, lessons 6–10.
+- Static `/de/` and `/tr/` pages, contact and privacy pages.
+- Binance geo-block fallback to OKX with persistent marker and manual reselect.
