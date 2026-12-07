@@ -1188,10 +1188,17 @@ def run_v14_e_store():
     check(asset.is_file(), "assetlinks.json present")
     data = json.loads(asset.read_text())
     check(isinstance(data, list) and data and "target" in data[0], "assetlinks shape")
+    check(data[0]["target"].get("package_name") == "io.github.denizyaman752.lotwise",
+          "assetlinks package id")
     fps = data[0]["target"].get("sha256_cert_fingerprints") or []
     check(any("BITTE_SHA256" in str(x) for x in fps), "assetlinks SHA placeholder")
     shots = list((ROOT / "store" / "screenshots").glob("*.png"))
     check(len(shots) >= 5, "store screenshots (>=5) got %s" % len(shots))
+    check((ROOT / "store" / "icon-1024.png").is_file(), "Apple 1024 icon")
+    check((ROOT / "apps" / "android" / "app-release-bundle.aab").is_file(), "Android test AAB present")
+    check((ROOT / "apps" / "ios" / "capacitor.config.json").is_file(), "Capacitor iOS config present")
+    check((ROOT / "STORE.md").is_file() and "Bubblewrap" in (ROOT / "STORE.md").read_text(),
+          "STORE.md covers Bubblewrap")
 
 print("=== v1.4 E store"); run_v14_e_store()
 print("=== 375px screenshots + tabs"); run_tab_shots_375()

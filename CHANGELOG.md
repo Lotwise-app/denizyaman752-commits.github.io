@@ -6,10 +6,15 @@
 - Offline “Questions?” helper on every page: local FAQ (≥30 Q&A EN/DE/TR), fuzzy keyword search, starter chips, related questions, deep links to lessons / Practice / Journal / Privacy.
 - Refuses buy/sell, signal, coin-pick and forecast questions; points to the calculator for risk math. No network and no persistence (transcript cleared on close).
 
+### Native store apps (prepared, not submitted)
+- Android TWA in `apps/android/` (Bubblewrap, package `io.github.denizyaman752.lotwise`) with signed test `.aab`; keystore gitignored.
+- Capacitor iOS in `apps/ios/` with **local** web assets, Share / Filesystem / Haptics / StatusBar for App Store 4.2.
+- `STORE.md` beginner guide (DE), Data Safety / App Privacy notes, listings EN/DE/TR (category Education).
+- Store screenshots (iPhone 6.7" + Android) and opaque `store/icon-1024.png`.
+- `.well-known/assetlinks.json` for the new package id (+ SHA placeholder for Play App Signing).
+
 ### Store preparation
-- `STORE.md` (DE): Google Play TWA / Bubblewrap / PWABuilder, Apple via Capacitor or PWABuilder, 12-tester / 14-day closed-test note, guideline 4.2, store copy EN/DE/TR.
-- `.well-known/assetlinks.json` placeholder + `.nojekyll` so GitHub Pages serves the folder.
-- Phone screenshots in `store/screenshots/` (Playwright).
+- Earlier: `STORE.md` draft, assetlinks placeholder, `.nojekyll`, phone screenshots.
 
 ### PWA
 - `manifest.webmanifest`, icons (192/512/maskable/apple-touch), service worker caching the app shell (never market-data APIs), install button + iOS tip, update banner.

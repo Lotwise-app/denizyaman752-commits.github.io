@@ -1,0 +1,42 @@
+{
+  "packageId": "io.github.denizyaman752.lotwise",
+  "host": "denizyaman752-commits.github.io",
+  "name": "Lotwise",
+  "launcherName": "Lotwise",
+  "display": "standalone",
+  "themeColor": "#0B1220",
+  "themeColorDark": "#0B1220",
+  "navigationColor": "#0B1220",
+  "navigationColorDark": "#0B1220",
+  "navigationDividerColor": "#0B1220",
+  "navigationDividerColorDark": "#0B1220",
+  "backgroundColor": "#0B1220",
+  "enableNotifications": false,
+  "startUrl": "/",
+  "iconUrl": "https://denizyaman752-commits.github.io/img/icon-512.png",
+  "maskableIconUrl": "https://denizyaman752-commits.github.io/img/icon-512-maskable.png",
+  "splashScreenFadeOutDuration": 300,
+  "signingKey": {
+    "path": "../android-signing/lotwise-upload.jks",
+    "alias": "lotwise"
+  },
+  "appVersionName": "1.4.0",
+  "appVersionCode": 14,
+  "shortcuts": [],
+  "generatorApp": "bubblewrap-cli",
+  "webManifestUrl": "https://denizyaman752-commits.github.io/manifest.webmanifest",
+  "fallbackType": "customtabs",
+  "features": {},
+  "alphaDependencies": {
+    "enabled": false
+  },
+  "enableSiteSettingsShortcut": true,
+  "isChromeOSOnly": false,
+  "isMetaQuest": false,
+  "fullScopeUrl": "https://denizyaman752-commits.github.io/",
+  "minSdkVersion": 24,
+  "orientation": "default",
+  "fingerprints": [],
+  "additionalTrustedOrigins": [],
+  "retainedBundles": []
+}
