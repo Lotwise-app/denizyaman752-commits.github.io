@@ -321,6 +321,14 @@ def run_live_price_clears_examples():
         check("Stop-Loss" in out or "stop" in out.lower(), "liveprice: neutral stop hint in result")
         coach = pg.inner_text("#net_stop") if pg.query_selector("#net_stop") else ""
         check("Stop-Loss" in coach or "Jetzt" in coach, "liveprice: coach under stop field")
+        # Valid stop number clears the coach hint immediately
+        entry = float(pg.input_value("#i_entry"))
+        pg.fill("#i_stop", f"{entry * 0.97:.2f}")
+        pg.wait_for_timeout(150)
+        check(pg.is_hidden("#net_stop") or pg.inner_text("#net_stop").strip() == "",
+              "liveprice: coach gone after valid stop number")
+        check("Jetzt" not in pg.inner_text("#out") and "Stop-Loss eintragen" not in pg.inner_text("#out"),
+              "liveprice: result no longer shows enter-stop coach")
         # Entry button stacked full-width under 640px
         layout = pg.evaluate("""() => {
           const row = document.querySelector('.entryrow');
