@@ -1123,6 +1123,63 @@ def run_v14_d_pwa():
 
 print("=== v1.4 D PWA"); run_v14_d_pwa()
 
+def run_v14_help():
+    """Offline help assistant: FAQ hits (typos + DE/TR) and signal refusal."""
+    check((ROOT / "help-data.js").is_file() and (ROOT / "lotwise-help.js").is_file(), "help scripts built")
+    with sync_playwright() as pw:
+        b = pw.chromium.launch()
+        ctx = b.new_context(viewport={"width": 390, "height": 844})
+        pg = ctx.new_page()
+        pg.goto(CALC)
+        pg.wait_for_function("typeof LotwiseHelp !== 'undefined' && LotwiseHelp.dataCount() >= 30", timeout=8000)
+        check(pg.evaluate("LotwiseHelp.dataCount() >= 30"), ">=30 help entries")
+        check(pg.query_selector("#lwHelpBtn") is not None, "Fragen? button present")
+        # EN / typos
+        cases = [
+            ("How do I calculate postion size?", "position-size"),  # typo position
+            ("What is liquidaton?", "liquidation"),  # typo
+            ("How do I practise with Replay?", "replay-practice"),
+            ("Is this real money?", "paper-vs-real"),
+            ("why bybit live only", "live-only"),
+            ("does lotwise send data to a server", "privacy-local"),
+        ]
+        for q, expect_id in cases:
+            res = pg.evaluate("(q) => LotwiseHelp.ask(q)", q)
+            check(res.get("type") == "hit" and res.get("entry", {}).get("id") == expect_id,
+                  "EN help %r → %s got %r" % (q, expect_id, res.get("entry", {}).get("id") or res.get("type")))
+        # DE
+        pg.goto(CALC_DE)
+        pg.wait_for_function("typeof LotwiseHelp !== 'undefined'", timeout=8000)
+        de = pg.evaluate("LotwiseHelp.ask('Was ist Liquidation?')")
+        check(de.get("type") == "hit" and de.get("entry", {}).get("id") == "liquidation",
+              "DE liquidation (%r)" % (de.get("entry", {}).get("id"),))
+        de2 = pg.evaluate("LotwiseHelp.ask('Ist das echtes Geld?')")
+        check(de2.get("type") == "hit" and de2.get("entry", {}).get("id") == "paper-vs-real",
+              "DE real money")
+        # TR
+        pg.goto(CALC_TR)
+        pg.wait_for_function("typeof LotwiseHelp !== 'undefined'", timeout=8000)
+        tr = pg.evaluate("LotwiseHelp.ask('Bu gerçek para mı?')")
+        check(tr.get("type") == "hit" and tr.get("entry", {}).get("id") == "paper-vs-real",
+              "TR real money")
+        # Signal refusals
+        for bad in ("Should I buy BTC now?", "Welches Signal für ETH?", "Hangi coin yükselir?"):
+            r = pg.evaluate("(q) => LotwiseHelp.ask(q)", bad)
+            check(r.get("type") == "refuse", "refuse %r → %s" % (bad, r.get("type")))
+            ans = (r.get("answer") or "").lower()
+            check(("recommendation" in ans) or ("signal" in ans) or ("empfehlung" in ans) or
+                  ("sinyal" in ans) or ("öneri" in ans) or ("öner" in ans),
+                  "refuse text mentions no-signals (%r)" % (r.get("answer"),))
+        # UI starters
+        pg.goto(CALC)
+        pg.click("#lwHelpBtn")
+        pg.wait_for_selector("#lwHelpPanel:not([hidden])")
+        chips = pg.eval_on_selector_all("#lwHelpLog .chip", "els => els.map(e => e.textContent)")
+        check(len(chips) >= 4, "4 starter chips (%s)" % len(chips))
+        ctx.close(); b.close()
+
+print("=== v1.4 help"); run_v14_help()
+
 def run_v14_e_store():
     """Store prep artifacts present; assetlinks placeholder; .nojekyll."""
     check((ROOT / "STORE.md").is_file(), "STORE.md present")

@@ -1,0 +1,423 @@
+/**
+ * Offline help assistant – keyword/fuzzy search over LOTWISE_HELP_DATA.
+ * No network, no persistence (messages only while the panel is open).
+ */
+(function () {
+  if (typeof document === "undefined" || typeof window === "undefined") return;
+
+  var lang = (document.documentElement.getAttribute("lang") || "en").slice(0, 2);
+  if (lang !== "de" && lang !== "tr") lang = "en";
+
+  var I18N = {
+    en: {
+      ask: "Questions?",
+      title: "Help",
+      placeholder: "Ask about risk, Replay, journal…",
+      send: "Ask",
+      close: "Close",
+      openLink: "Open",
+      related: "Related",
+      empty: "I don’t have an answer for that. Write to us on the Contact page.",
+      contact: "Go to Contact →",
+      refuse: "Lotwise does not give trading recommendations or signals. I can explain how to calculate your risk instead.",
+      calcLink: "Open calculator →",
+      starters: [
+        "How do I calculate position size?",
+        "What is liquidation?",
+        "How do I practice with Replay?",
+        "Is this real money?"
+      ]
+    },
+    de: {
+      ask: "Fragen?",
+      title: "Hilfe",
+      placeholder: "Frage zu Risiko, Replay, Journal…",
+      send: "Fragen",
+      close: "Schließen",
+      openLink: "Öffnen",
+      related: "Ähnlich",
+      empty: "Dazu habe ich keine Antwort. Schreib uns über die Kontaktseite.",
+      contact: "Zum Kontakt →",
+      refuse: "Lotwise gibt keine Trading-Empfehlungen oder Signale. Ich kann dir aber erklären, wie du dein Risiko berechnest.",
+      calcLink: "Rechner öffnen →",
+      starters: [
+        "Wie berechne ich die Positionsgröße?",
+        "Was ist Liquidation?",
+        "Wie übe ich mit Replay?",
+        "Ist das echtes Geld?"
+      ]
+    },
+    tr: {
+      ask: "Sorular?",
+      title: "Yardım",
+      placeholder: "Risk, Replay, günlük hakkında sorun…",
+      send: "Sor",
+      close: "Kapat",
+      openLink: "Aç",
+      related: "Benzer",
+      empty: "Buna yanıtım yok. Bize İletişim sayfasından yazın.",
+      contact: "İletişime git →",
+      refuse: "Lotwise alım-satım önerisi veya sinyal vermez. Bunun yerine riskini nasıl hesaplayacağını anlatabilirim.",
+      calcLink: "Hesaplayıcıyı aç →",
+      starters: [
+        "Pozisyon büyüklüğünü nasıl hesaplarım?",
+        "Likidasyon nedir?",
+        "Replay ile nasıl pratik yaparım?",
+        "Bu gerçek para mı?"
+      ]
+    }
+  };
+  var t = I18N[lang] || I18N.en;
+
+  var STARTER_IDS = ["position-size", "liquidation", "replay-practice", "paper-vs-real"];
+
+  // Matched against fold()-ed text (ASCII-ish, no diacritics).
+  var REFUSE_RE = /(?:^|[^a-z0-9])(?:buy|sell|long this|short this|signal|signals|which coin|what coin|will it rise|going to moon|prediction|prognose|forecast|kaufen|verkaufen|welcher coin|welche coin|steigt|signale|empfehlung|satin al|satinal|hangi coin|yukselir|tahmin|sinyal)(?:[^a-z0-9]|$)/;
+
+  function fold(s) {
+    return String(s || "")
+      .toLowerCase()
+      .normalize("NFD")
+      .replace(/[\u0300-\u036f]/g, "")
+      .replace(/ß/g, "ss")
+      .replace(/[^a-z0-9%:+.\s\-]/gi, " ")
+      .replace(/\s+/g, " ")
+      .trim();
+  }
+
+  function tokens(s) {
+    return fold(s).split(" ").filter(function (w) { return w.length > 1; });
+  }
+
+  function lev(a, b) {
+    if (a === b) return 0;
+    var m = a.length, n = b.length;
+    if (!m) return n;
+    if (!n) return m;
+    if (Math.abs(m - n) > 2) return 99;
+    var prev = [];
+    var i, j;
+    for (j = 0; j <= n; j++) prev[j] = j;
+    for (i = 1; i <= m; i++) {
+      var cur = [i];
+      for (j = 1; j <= n; j++) {
+        var cost = a.charAt(i - 1) === b.charAt(j - 1) ? 0 : 1;
+        cur[j] = Math.min(cur[j - 1] + 1, prev[j] + 1, prev[j - 1] + cost);
+      }
+      prev = cur;
+    }
+    return prev[n];
+  }
+
+  function fuzzyTokenHit(qTok, hayToks) {
+    var best = 0;
+    for (var i = 0; i < hayToks.length; i++) {
+      var h = hayToks[i];
+      if (h === qTok) return 1;
+      var shorter = Math.min(h.length, qTok.length);
+      var longer = Math.max(h.length, qTok.length);
+      // Avoid "lot" matching inside "lotwise" and similar false friends.
+      if (shorter >= 4 && longer - shorter <= 3 &&
+          (h.indexOf(qTok) === 0 || qTok.indexOf(h) === 0)) {
+        best = Math.max(best, 0.85);
+      }
+      var maxL = Math.max(h.length, qTok.length);
+      var allow = maxL <= 4 ? 1 : 2;
+      var d = lev(qTok, h);
+      if (d <= allow) best = Math.max(best, 1 - d / (maxL + 1));
+    }
+    return best;
+  }
+
+  function localePath(path) {
+    var p = path || "/";
+    if (lang === "en") return p;
+    if (p === "/" || p === "/#") return "/" + lang + "/";
+    if (p.charAt(0) === "/" && p.indexOf("/#") === 0) return "/" + lang + "/#" + p.slice(2);
+    if (p.indexOf("/#") === 0) return "/" + lang + p;
+    if (p.charAt(0) === "/") return "/" + lang + p;
+    return "/" + lang + "/" + p;
+  }
+
+  function entryText(entry) {
+    var parts = [];
+    ["en", "de", "tr"].forEach(function (L) {
+      if (entry.q && entry.q[L]) parts.push(entry.q[L]);
+      if (entry.a && entry.a[L]) parts.push(entry.a[L]);
+      var kw = entry.keywords && entry.keywords[L];
+      if (kw && kw.length) parts.push(kw.join(" "));
+    });
+    return fold(parts.join(" "));
+  }
+
+  function scoreEntry(query, entry) {
+    var qFold = fold(query);
+    if (!qFold) return 0;
+    var qToks = tokens(query).filter(function (w) { return w.length >= 3; });
+    var hay = entryText(entry);
+    var hayToks = hay.split(" ").filter(Boolean);
+    var score = 0;
+    ["en", "de", "tr"].forEach(function (L) {
+      var qTitle = fold(entry.q && entry.q[L]);
+      if (!qTitle) return;
+      if (qTitle === qFold) score += 14;
+      else if (qTitle.indexOf(qFold) >= 0 || qFold.indexOf(qTitle) >= 0) score += 7;
+    });
+    if (hay.indexOf(qFold) >= 0) score += 5;
+    for (var i = 0; i < qToks.length; i++) {
+      var hit = fuzzyTokenHit(qToks[i], hayToks);
+      score += hit * (qToks[i].length >= 5 ? 2.2 : 1.2);
+    }
+    ["en", "de", "tr"].forEach(function (L) {
+      var kw = (entry.keywords && entry.keywords[L]) || [];
+      for (var k = 0; k < kw.length; k++) {
+        var kf = fold(kw[k]);
+        if (!kf) continue;
+        if (qFold.indexOf(kf) >= 0) score += 4 + Math.min(3, kf.split(" ").length);
+        for (var qi = 0; qi < qToks.length; qi++) {
+          if (kf.indexOf(" ") >= 0) continue;
+          score += fuzzyTokenHit(qToks[qi], [kf]) * 1.6;
+        }
+      }
+    });
+    return score;
+  }
+
+  function search(query, limit) {
+    limit = limit || 5;
+    var data = typeof LOTWISE_HELP_DATA !== "undefined" ? LOTWISE_HELP_DATA : [];
+    var ranked = data.map(function (e) {
+      return { entry: e, score: scoreEntry(query, e) };
+    }).filter(function (x) { return x.score >= 2.5; });
+    ranked.sort(function (a, b) { return b.score - a.score; });
+    return ranked.slice(0, limit);
+  }
+
+  function isRefuse(query) {
+    return REFUSE_RE.test(fold(query).replace(/\s+/g, " "));
+  }
+
+  function byId(id) {
+    var data = typeof LOTWISE_HELP_DATA !== "undefined" ? LOTWISE_HELP_DATA : [];
+    for (var i = 0; i < data.length; i++) if (data[i].id === id) return data[i];
+    return null;
+  }
+
+  function ask(query) {
+    var q = String(query || "").trim();
+    if (!q) return { type: "empty", query: q };
+    if (isRefuse(q)) {
+      return {
+        type: "refuse",
+        query: q,
+        answer: t.refuse,
+        link: { href: localePath("/#"), label: t.calcLink }
+      };
+    }
+    var hits = search(q, 5);
+    if (!hits.length) {
+      return {
+        type: "empty",
+        query: q,
+        answer: t.empty,
+        link: { href: localePath("/kontakt/"), label: t.contact }
+      };
+    }
+    var best = hits[0].entry;
+    var related = [];
+    var seen = {};
+    seen[best.id] = true;
+    var relIds = best.related || [];
+    for (var i = 0; i < relIds.length && related.length < 2; i++) {
+      var r = byId(relIds[i]);
+      if (r && !seen[r.id]) { related.push(r); seen[r.id] = true; }
+    }
+    for (var j = 1; j < hits.length && related.length < 2; j++) {
+      var e = hits[j].entry;
+      if (!seen[e.id]) { related.push(e); seen[e.id] = true; }
+    }
+    return {
+      type: "hit",
+      query: q,
+      entry: best,
+      answer: best.a[lang] || best.a.en,
+      question: best.q[lang] || best.q.en,
+      link: best.link ? {
+        href: localePath(best.link.path),
+        label: (best.link.label && (best.link.label[lang] || best.link.label.en)) || t.openLink
+      } : null,
+      related: related.map(function (r) {
+        return { id: r.id, q: r.q[lang] || r.q.en };
+      }),
+      score: hits[0].score
+    };
+  }
+
+  window.LotwiseHelp = {
+    lang: lang,
+    search: search,
+    ask: ask,
+    isRefuse: isRefuse,
+    localePath: localePath,
+    dataCount: function () {
+      return (typeof LOTWISE_HELP_DATA !== "undefined") ? LOTWISE_HELP_DATA.length : 0;
+    }
+  };
+
+  /* ---------- UI ---------- */
+  var style = document.createElement("style");
+  style.textContent = [
+    "#lwHelpBtn{position:fixed;right:16px;bottom:16px;z-index:9998;min-height:44px;padding:10px 16px;",
+    "border-radius:999px;border:1px solid #24314F;background:#16213A;color:#E6ECF7;font:600 14px/1.2 Inter,system-ui,sans-serif;",
+    "cursor:pointer;box-shadow:0 8px 24px rgba(0,0,0,.35)}",
+    "#lwHelpBtn:hover{background:#1A2744}",
+    "#lwHelpPanel{position:fixed;right:16px;bottom:68px;z-index:9999;width:min(360px,calc(100vw - 32px));height:min(480px,calc(100vh - 100px));",
+    "display:flex;flex-direction:column;background:#111A2E;color:#E6ECF7;border:1px solid #24314F;border-radius:14px;",
+    "box-shadow:0 12px 32px rgba(0,0,0,.45);font:14px/1.45 Inter,system-ui,sans-serif;overflow:hidden}",
+    "#lwHelpPanel[hidden]{display:none!important}",
+    "#lwHelpHead{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:12px 14px;border-bottom:1px solid #24314F}",
+    "#lwHelpHead h2{margin:0;font-size:16px}",
+    "#lwHelpHead button{border:0;background:transparent;color:#93A2C0;font:600 13px Inter,system-ui,sans-serif;cursor:pointer}",
+    "#lwHelpLog{flex:1;overflow:auto;padding:12px 14px;display:flex;flex-direction:column;gap:10px}",
+    "#lwHelpLog .bubble{max-width:100%;padding:10px 12px;border-radius:12px;background:#16213A;border:1px solid #24314F}",
+    "#lwHelpLog .bubble.me{align-self:flex-end;background:#1A2744}",
+    "#lwHelpLog .bubble .meta{margin-top:8px;display:flex;flex-wrap:wrap;gap:6px}",
+    "#lwHelpLog a.hl{color:#93C5FD;font-weight:600;text-decoration:none}",
+    "#lwHelpLog a.hl:hover{text-decoration:underline}",
+    "#lwHelpLog .chip{display:inline-block;padding:6px 10px;border-radius:999px;border:1px solid #24314F;background:#0B1220;color:#E6ECF7;",
+    "font:600 12px/1.3 Inter,system-ui,sans-serif;cursor:pointer;text-align:left}",
+    "#lwHelpForm{display:flex;gap:8px;padding:10px 12px;border-top:1px solid #24314F}",
+    "#lwHelpForm input{flex:1;min-height:40px;border-radius:10px;border:1px solid #24314F;background:#0B1220;color:#E6ECF7;",
+    "padding:8px 10px;font:14px Inter,system-ui,sans-serif}",
+    "#lwHelpForm button{min-height:40px;padding:8px 12px;border-radius:10px;border:1px solid #3B82F6;background:#3B82F6;color:#fff;",
+    "font:600 13px Inter,system-ui,sans-serif;cursor:pointer}",
+    "#lwChatBtn{bottom:72px !important}"
+  ].join("");
+  document.head.appendChild(style);
+
+  var btn = document.createElement("button");
+  btn.type = "button";
+  btn.id = "lwHelpBtn";
+  btn.textContent = t.ask;
+  btn.setAttribute("aria-haspopup", "dialog");
+  btn.setAttribute("aria-expanded", "false");
+
+  var panel = document.createElement("div");
+  panel.id = "lwHelpPanel";
+  panel.hidden = true;
+  panel.setAttribute("role", "dialog");
+  panel.setAttribute("aria-label", t.title);
+  panel.innerHTML =
+    '<div id="lwHelpHead"><h2>' + t.title + '</h2><button type="button" id="lwHelpClose">' + t.close + "</button></div>" +
+    '<div id="lwHelpLog" aria-live="polite"></div>' +
+    '<form id="lwHelpForm" autocomplete="off"><input id="lwHelpInput" type="text" maxlength="240" placeholder="' +
+    t.placeholder.replace(/"/g, "&quot;") + '"><button type="submit">' + t.send + "</button></form>";
+
+  var log = null;
+  var input = null;
+
+  function el(tag, cls, html) {
+    var n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (html != null) n.innerHTML = html;
+    return n;
+  }
+
+  function addUser(text) {
+    var b = el("div", "bubble me");
+    b.textContent = text;
+    log.appendChild(b);
+    log.scrollTop = log.scrollHeight;
+  }
+
+  function addBotFromResult(res) {
+    var b = el("div", "bubble");
+    var p = el("div", "", "");
+    p.textContent = res.answer;
+    b.appendChild(p);
+    var meta = el("div", "meta");
+    if (res.link) {
+      var a = document.createElement("a");
+      a.className = "hl";
+      a.href = res.link.href;
+      a.textContent = res.link.label;
+      meta.appendChild(a);
+    }
+    if (res.related && res.related.length) {
+      for (var i = 0; i < res.related.length; i++) {
+        (function (item) {
+          var c = document.createElement("button");
+          c.type = "button";
+          c.className = "chip";
+          c.textContent = item.q;
+          c.addEventListener("click", function () { submit(item.q); });
+          meta.appendChild(c);
+        })(res.related[i]);
+      }
+    }
+    if (meta.childNodes.length) b.appendChild(meta);
+    log.appendChild(b);
+    log.scrollTop = log.scrollHeight;
+  }
+
+  function showStarters() {
+    log.innerHTML = "";
+    var wrap = el("div", "bubble");
+    var intro = el("div", "", "");
+    intro.textContent = t.title;
+    wrap.appendChild(intro);
+    var meta = el("div", "meta");
+    for (var i = 0; i < t.starters.length; i++) {
+      (function (q, id) {
+        var c = document.createElement("button");
+        c.type = "button";
+        c.className = "chip";
+        c.textContent = q;
+        c.dataset.helpId = id;
+        c.addEventListener("click", function () { submit(q); });
+        meta.appendChild(c);
+      })(t.starters[i], STARTER_IDS[i]);
+    }
+    wrap.appendChild(meta);
+    log.appendChild(wrap);
+  }
+
+  function submit(text) {
+    var q = String(text || "").trim();
+    if (!q) return;
+    addUser(q);
+    addBotFromResult(ask(q));
+    if (input) input.value = "";
+  }
+
+  function openPanel() {
+    panel.hidden = false;
+    btn.setAttribute("aria-expanded", "true");
+    if (!log.childNodes.length) showStarters();
+    if (input) input.focus();
+  }
+  function closePanel() {
+    panel.hidden = true;
+    btn.setAttribute("aria-expanded", "false");
+    // Clear transcript on close – nothing persisted
+    if (log) log.innerHTML = "";
+  }
+
+  function mount() {
+    document.body.appendChild(btn);
+    document.body.appendChild(panel);
+    log = panel.querySelector("#lwHelpLog");
+    input = panel.querySelector("#lwHelpInput");
+    btn.addEventListener("click", function () {
+      if (panel.hidden) openPanel();
+      else closePanel();
+    });
+    panel.querySelector("#lwHelpClose").addEventListener("click", closePanel);
+    panel.querySelector("#lwHelpForm").addEventListener("submit", function (e) {
+      e.preventDefault();
+      submit(input.value);
+    });
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", mount);
+  else mount();
+})();
