@@ -169,7 +169,6 @@
     return have;
   }
   async function fetchFunding(mkt) {
-    if (mkt.kind !== "crypto") return null;
     try {
       var j = await fetchJson("https://www.okx.com/api/v5/public/funding-rate?instId=" + mkt.okx + "-USDT-SWAP");
       var d = j && j.data && j.data[0];
@@ -265,6 +264,24 @@
     var thirdVal = stats.close != null ? fmtPrice(stats.close) : "\u2014";
     return '<div class="row"><span>' + label + '</span><span class="num">' + t("lblHigh") + " " + fmtPrice(stats.high) + " \xB7 " + t("lblLow") + " " + fmtPrice(stats.low) + " \xB7 " + thirdLbl + " " + thirdVal + "</span></div>";
   }
+  function sessionBaseName(id) {
+    var map = { asia: t("sessAsia"), london: t("sessLondon"), newyork: t("sessNewYork") };
+    if (map[id]) return map[id];
+    var raw = t("sess_" + id);
+    return String(raw || id).replace(/\s*\d.*$/, "").trim() || id;
+  }
+  function sessionLocalLabel(startH, endH) {
+    function fmtH(utcH) {
+      var d = new Date(Date.UTC(2020, 0, 5, utcH, 0, 0));
+      var h = d.getHours();
+      return String(h).padStart(2, "0");
+    }
+    try {
+      return fmtH(startH) + "\u2013" + fmtH(endH);
+    } catch (e) {
+      return String(startH).padStart(2, "0") + "\u2013" + String(endH).padStart(2, "0");
+    }
+  }
   function renderCard(mkt, data) {
     var el = document.querySelector('[data-market="' + mkt.id + '"]');
     if (!el) return;
@@ -277,13 +294,16 @@
     var chg = data.changePct;
     var chgCls = chg > 0 ? "up" : chg < 0 ? "down" : "";
     var sessions = (data.sessions || []).map(function(s) {
-      var name = t("sess_" + s.id);
+      var localRange = sessionLocalLabel(s.startH, s.endH);
+      var name = t("sess_" + s.id + "_name") || t("sess_" + s.id);
+      var label = localRange ? sessionBaseName(s.id) + " " + localRange + " " + t("yourTime") : t("sess_" + s.id);
+      var tip = "UTC " + String(s.startH).padStart(2, "0") + ":00\u2013" + String(s.endH).padStart(2, "0") + ":00";
       var act = s.active ? " active" : "";
       var hl = s.high != null ? t("lblHigh") + " " + fmtPrice(s.high) + " \xB7 " + t("lblLow") + " " + fmtPrice(s.low) : "\u2014";
-      return '<div class="sess' + act + '"><strong>' + name + '</strong><span class="num">' + hl + "</span>" + (s.active ? "<em>" + t("liveSession") + "</em>" : "") + "</div>";
+      return '<div class="sess' + act + '" title="' + tip + '"><strong>' + label + '</strong><span class="num">' + hl + "</span>" + (s.active ? "<em>" + t("liveSession") + "</em>" : "") + "</div>";
     }).join("");
     var fundHtml = "";
-    if (mkt.kind === "crypto") {
+    if (data.funding && (data.funding.rate != null || data.funding.next)) {
       fundHtml = '<div class="row"><span>' + t("funding") + '</span><span class="num">' + fmtFunding(data.funding && data.funding.rate) + '</span></div><div class="row"><span>' + t("nextFunding") + "</span><span>" + (data.funding && data.funding.next ? fmtLocal(data.funding.next) : "\u2014") + "</span></div>";
     }
     var calcHref = (lang === "en" ? "/" : "/" + lang + "/") + "?pair=" + encodeURIComponent(mkt.id) + "&entry=" + encodeURIComponent(String(last));

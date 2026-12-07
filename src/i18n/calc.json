@@ -186,7 +186,8 @@
     "l11h": "الارتباط وبيتا",
     "l11p": "الارتباط يوضح مدى تشابه حركة العملة مع Bitcoin (من −1 إلى +1). البيتا توضح القوة: بيتا 2 تعني تقريبًا ضعف حركة BTC. الميمكوين ذات البيتا العالية تعني مخاطرة أعلى لنفس ميزانية USDT → مركز أصغر. القيمتان تتغيّران مع الوقت.",
     "l11e": "مثال: نفس مخاطرة 10 USDT. عملة تتذبذب ضعف BTC تحتاج تقريبًا نصف حجم المركز لنفس مسافة الستوب بالنسبة المئوية. افتح الحاسبة وقارن.",
-    "l11a": "افتح الحاسبة →"
+    "l11a": "افتح الحاسبة →",
+    "priceLoading": "جاري تحميل السعر…"
   },
   "es": {
     "lTitle": "Aprende gestión de riesgo en 11 lecciones breves",
@@ -375,7 +376,8 @@
     "l11h": "Correlación y Beta",
     "l11p": "La correlación muestra cuán parecido se mueve un coin con Bitcoin (−1 a +1). La beta muestra la fuerza: beta 2 ≈ el doble de movimiento que BTC. Memecoins con beta alta implican más riesgo con el mismo presupuesto en USDT → posición más pequeña. Ambas cambian con el tiempo.",
     "l11e": "Ejemplo: mismo riesgo 10 USDT. Un coin que oscila el doble que BTC necesita aproximadamente la mitad de tamaño con el mismo stop en %. Abre la calculadora y compara.",
-    "l11a": "Abrir calculadora →"
+    "l11a": "Abrir calculadora →",
+    "priceLoading": "El precio se está cargando…"
   },
   "ru": {
     "lTitle": "Управление риском за 11 коротких уроков",
@@ -564,7 +566,8 @@
     "l11h": "Корреляция и бета",
     "l11p": "Корреляция показывает, насколько похоже монета движется с Bitcoin (−1…+1). Бета — силу: бета 2 ≈ вдвое сильнее BTC. Мемкоины с высокой бетой при том же риске в USDT означают больший риск → меньшая позиция. Оба показателя меняются со временем.",
     "l11e": "Пример: тот же риск 10 USDT. Монета с вдвое большей волатильностью, чем BTC, при том же стопе в % требует примерно половину размера. Откройте калькулятор и сравните.",
-    "l11a": "Открыть калькулятор →"
+    "l11a": "Открыть калькулятор →",
+    "priceLoading": "Цена загружается…"
   },
   "pt": {
     "lTitle": "Aprenda gestão de risco em 11 lições curtas",
@@ -753,6 +756,7 @@
     "l11h": "Correlação e Beta",
     "l11p": "Correlação mostra o quão parecido um coin se move com o Bitcoin (−1 a +1). Beta mostra a força: beta 2 ≈ o dobro do movimento do BTC. Memecoins de beta alto significam mais risco com o mesmo orçamento em USDT → posição menor. Ambos mudam com o tempo.",
     "l11e": "Exemplo: mesmo risco 10 USDT. Um coin que oscila o dobro do BTC precisa de cerca de metade do tamanho com o mesmo stop em %. Abra a calculadora e compare.",
-    "l11a": "Abrir calculadora →"
+    "l11a": "Abrir calculadora →",
+    "priceLoading": "Preço carregando…"
   }
 }

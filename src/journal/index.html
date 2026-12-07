@@ -91,6 +91,10 @@ th,td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line)}
 th{color:var(--muted);font-weight:600}
 footer{border-top:1px solid var(--line);padding:22px 0 36px;color:var(--muted);font-size:14px;margin-top:28px}
 footer a{color:var(--ink)}
+#breakdowns,#chkStats,#breakStats,.tablewrap{scrollbar-color:#24314F #0B1220}
+#breakdowns::-webkit-scrollbar,.tablewrap::-webkit-scrollbar{height:8px;width:8px}
+#breakdowns::-webkit-scrollbar-track,.tablewrap::-webkit-scrollbar-track{background:#0B1220}
+#breakdowns::-webkit-scrollbar-thumb,.tablewrap::-webkit-scrollbar-thumb{background:#24314F;border-radius:8px}
 [hidden]{display:none!important}
 </style>
 
@@ -255,7 +259,7 @@ footer a{color:var(--ink)}
 <footer>
   <div class="wrap">
     <div data-i18n="disclaimer">Journal data stays in this browser (localStorage). Export backups regularly. Safari may delete unused site data after 7 days – add Lotwise to your Home Screen.</div>
-    <div>Lotwise v1.6.3 · <a href="../" data-i18n="navCalc">Calculator</a> · <a href="../trade/" data-i18n="navTrade">Practice</a> · <a href="../kontakt/" data-i18n="navContact">Contact</a> · <a href="../datenschutz/" data-i18n="navPrivacy">Privacy</a> · <a href="https://github.com/Lotwise-app/lotwise-app.github.io/issues/new?template=translation.yml" data-i18n="reportTranslation">Report a translation issue</a></div>
+    <div>Lotwise v1.6.4 · <a href="../" data-i18n="navCalc">Calculator</a> · <a href="../trade/" data-i18n="navTrade">Practice</a> · <a href="../journal/" data-i18n="navJournal">Journal</a> · <a href="../markets/" data-i18n="navMarkets">Markets today</a> · <a href="../news/" data-i18n="navNews">News</a> · <a href="../kontakt/" data-i18n="navContact">Contact</a> · <a href="../datenschutz/" data-i18n="navPrivacy">Privacy</a> · <a href="https://github.com/denizyaman752-commits/trading-companion">GitHub</a> · <a href="https://github.com/denizyaman752-commits/trading-companion/issues" data-i18n="bug">Report a bug</a> · <a href="https://github.com/Lotwise-app/lotwise-app.github.io/issues/new?template=translation.yml" data-i18n="reportTranslation">Report a translation issue</a></div>
   </div>
 </footer>
 
@@ -328,6 +332,7 @@ const T = {
     wipe: "Delete all",
     confirmWipe: "Delete ALL journal trades on this device? This cannot be undone.",
     emptyList: "No trades yet. Save your first trade in the New trade tab.",
+    noRuleBreaks: "No rule breaks recorded yet",
     edit: "Edit",
     del: "Delete",
     confirmDel: "Delete this trade?",
@@ -398,6 +403,7 @@ const T = {
     disclaimer: "Journal data stays in this browser (localStorage). Export backups regularly. Safari may delete unused site data after 7 days – add Lotwise to your Home Screen.",
     invalid: "Please enter valid numbers.",
     importBad: "This file is not a Lotwise journal export.",
+    bug: "Report a bug",
     reportTranslation: "Report a translation issue"
   },
   de: {
@@ -462,6 +468,7 @@ const T = {
     wipe: "Alles löschen",
     confirmWipe: "ALLE Journal-Trades auf diesem Gerät löschen? Das kann nicht rückgängig gemacht werden.",
     emptyList: "Noch keine Trades. Speichere den ersten unter „Neuer Trade“.",
+    noRuleBreaks: "Noch keine Regelbrüche erfasst",
     edit: "Bearbeiten",
     del: "Löschen",
     confirmDel: "Diesen Trade löschen?",
@@ -532,6 +539,7 @@ const T = {
     disclaimer: "Journal-Daten bleiben in diesem Browser (localStorage). Regelmäßig exportieren. Safari kann ungenutzte Daten nach 7 Tagen löschen – Lotwise zum Home-Bildschirm hinzufügen.",
     invalid: "Bitte gültige Zahlen eingeben.",
     importBad: "Diese Datei ist kein Lotwise-Journal-Export.",
+    bug: "Fehler melden",
     reportTranslation: "Übersetzungsfehler melden"
   },
   tr: {
@@ -596,6 +604,7 @@ const T = {
     wipe: "Tümünü sil",
     confirmWipe: "Bu cihazdaki TÜM günlük işlemleri silinsin mi? Geri alınamaz.",
     emptyList: "Henüz işlem yok. İlk işlemi Yeni işlem sekmesinde kaydedin.",
+    noRuleBreaks: "Henüz kural ihlali kaydı yok",
     edit: "Düzenle",
     del: "Sil",
     confirmDel: "Bu işlem silinsin mi?",
@@ -666,6 +675,7 @@ const T = {
     disclaimer: "Günlük verileri bu tarayıcıda kalır (localStorage). Düzenli dışa aktarın. Safari 7 gün sonra silebilir – Lotwise’ı Ana Ekrana ekleyin.",
     invalid: "Lütfen geçerli sayılar girin.",
     importBad: "Bu dosya Lotwise günlük dışa aktarımı değil.",
+    bug: "Hata bildir",
     reportTranslation: "Çeviri hatası bildir"
   },
   ar: {
@@ -730,6 +740,7 @@ const T = {
     wipe: "حذف الكل",
     confirmWipe: "حذف كل صفقات اليومية على هذا الجهاز؟ لا يمكن التراجع.",
     emptyList: "لا صفقات بعد. احفظ أول صفقة في تبويب صفقة جديدة.",
+    noRuleBreaks: "لا مخالفات قواعد مسجّلة بعد",
     edit: "تعديل",
     del: "حذف",
     confirmDel: "حذف هذه الصفقة؟",
@@ -800,9 +811,9 @@ const T = {
     disclaimer: "بيانات اليومية تبقى في هذا المتصفح (localStorage). صدّر نسخًا احتياطية بانتظام. قد يحذف Safari بيانات غير مستخدمة بعد 7 أيام — أضف Lotwise إلى الشاشة الرئيسية.",
     invalid: "يرجى إدخال أرقام صالحة.",
     importBad: "هذا الملف ليس تصديرًا ليومية Lotwise.",
+    bug: "الإبلاغ عن خلل",
     reportTranslation: "الإبلاغ عن مشكلة في الترجمة",
     free: "مجاني ومفتوح المصدر",
-    bug: "الإبلاغ عن خلل",
     changes: "سجل التغييرات",
     langSuggest: "تفضّل %s؟",
     langKeep: "البقاء على هذه اللغة",
@@ -887,6 +898,7 @@ const T = {
     wipe: "Borrar todo",
     confirmWipe: "¿Borrar TODAS las operaciones del diario en este dispositivo? No se puede deshacer.",
     emptyList: "Aún no hay operaciones. Guarda la primera en la pestaña Nueva operación.",
+    noRuleBreaks: "Aún no hay rupturas de reglas registradas",
     edit: "Editar",
     del: "Eliminar",
     confirmDel: "¿Eliminar esta operación?",
@@ -957,9 +969,9 @@ const T = {
     disclaimer: "Los datos del diario permanecen en este navegador (localStorage). Exporta respaldos con frecuencia. Safari puede borrar datos tras 7 días — añade Lotwise a la pantalla de inicio.",
     invalid: "Ingresa números válidos.",
     importBad: "Este archivo no es una exportación del diario Lotwise.",
+    bug: "Reportar un error",
     reportTranslation: "Reportar un problema de traducción",
     free: "gratis y de código abierto",
-    bug: "Reportar un error",
     changes: "Cambios",
     langSuggest: "¿Prefieres %s?",
     langKeep: "Quedarse en este idioma",
@@ -1044,6 +1056,7 @@ const T = {
     wipe: "Удалить всё",
     confirmWipe: "Удалить ВСЕ сделки журнала на этом устройстве? Это необратимо.",
     emptyList: "Сделок пока нет. Сохраните первую во вкладке «Новая сделка».",
+    noRuleBreaks: "Нарушений правил пока не зафиксировано",
     edit: "Изменить",
     del: "Удалить",
     confirmDel: "Удалить эту сделку?",
@@ -1114,9 +1127,9 @@ const T = {
     disclaimer: "Данные журнала остаются в этом браузере (localStorage). Регулярно экспортируйте бэкапы. Safari может удалить данные через 7 дней — добавьте Lotwise на главный экран.",
     invalid: "Введите корректные числа.",
     importBad: "Этот файл не экспорт журнала Lotwise.",
+    bug: "Сообщить об ошибке",
     reportTranslation: "Сообщить о проблеме с переводом",
     free: "бесплатно и с открытым исходным кодом",
-    bug: "Сообщить об ошибке",
     changes: "Изменения",
     langSuggest: "Предпочитаете %s?",
     langKeep: "Остаться на этом языке",
@@ -1201,6 +1214,7 @@ const T = {
     wipe: "Apagar tudo",
     confirmWipe: "Apagar TODOS os trades do diário neste dispositivo? Não dá para desfazer.",
     emptyList: "Ainda não há trades. Salve o primeiro na aba Novo trade.",
+    noRuleBreaks: "Ainda não há quebras de regra registradas",
     edit: "Editar",
     del: "Excluir",
     confirmDel: "Excluir este trade?",
@@ -1271,9 +1285,9 @@ const T = {
     disclaimer: "Os dados do diário ficam neste navegador (localStorage). Exporte backups com frequência. O Safari pode apagar dados após 7 dias — adicione o Lotwise à Tela de Início.",
     invalid: "Digite números válidos.",
     importBad: "Este arquivo não é uma exportação do diário Lotwise.",
+    bug: "Reportar um bug",
     reportTranslation: "Reportar problema de tradução",
     free: "grátis e código aberto",
-    bug: "Reportar um bug",
     changes: "Alterações",
     langSuggest: "Prefere %s?",
     langKeep: "Permanecer neste idioma",
@@ -1499,6 +1513,7 @@ function saveTrade() {
       if (i >= 0) store.trades[i] = trade; else store.trades.push(trade);
       editingId = null;
     } else store.trades.push(trade);
+    persistEquityField();
     persist();
     resetForm(false);
     showSaveOk();
@@ -1509,8 +1524,20 @@ function saveTrade() {
   }
 }
 
+function restoreEquityField() {
+  try {
+    const v = localStorage.getItem("lw_journal_equity");
+    if (v) $("#equity").value = v;
+  } catch (e) {}
+}
+function persistEquityField() {
+  try {
+    const v = ($("#equity").value || "").trim();
+    if (v) localStorage.setItem("lw_journal_equity", v);
+  } catch (e) {}
+}
 function resetForm(clearMsg) {
-  ["#exchange","#exchangeOther","#market","#entry","#stop","#tp","#exit","#qty","#equity","#screenshot","#note"].forEach(id => { $(id).value = ""; });
+  ["#exchange","#exchangeOther","#market","#entry","#stop","#tp","#exit","#qty","#screenshot","#note"].forEach(id => { $(id).value = ""; });
   $("#exchangeOther").hidden = true;
   $("#feeIn").value = "0.05"; $("#feeOut").value = "0.05"; $("#lev").value = "10";
   document.querySelectorAll("[data-chk],[data-rb]").forEach(c => { c.checked = false; });
@@ -1519,6 +1546,7 @@ function resetForm(clearMsg) {
   const d = new Date(); d.setMinutes(d.getMinutes()-d.getTimezoneOffset());
   $("#openedAt").value = d.toISOString().slice(0,16);
   fillSetupSelect("sweep_choch");
+  restoreEquityField();
   // Soft hint only – no validation error until next save or typing
   $("#metricsBody").innerHTML = `<p style="color:var(--muted);margin:0">${esc(t("fillHint"))}</p>`;
 }
@@ -1622,19 +1650,23 @@ function renderStats() {
       <div class="row"><span>${esc(t("withBreak"))} (${b.withCount})</span><span class="num">${esc(fmt(b.withSum,2))} · ØR ${esc(b.withAvgR==null?"–":fmt(b.withAvgR,2))}</span></div>
       <div class="row"><span>${esc(t("withoutBreak"))} (${b.withoutCount})</span><span class="num">${esc(fmt(b.withoutSum,2))} · ØR ${esc(b.withoutAvgR==null?"–":fmt(b.withoutAvgR,2))}</span></div>
       <p style="margin:6px 0 0;font-size:14px">${esc(line)}</p></div>`;
-  }).join("") : `<p style="color:var(--muted)">${esc(t("emptyList"))}</p>`;
+  }).join("") : `<p style="color:var(--muted)">${esc(store.trades.length ? t("noRuleBreaks") : t("emptyList"))}</p>`;
 
   const fid = Journal.checklistFidelity(store.trades, store.checklist);
   $("#chkStats").innerHTML = `
-    <div class="row"><span>${esc(t("fullChk"))} (${fid.full.count})</span><span class="num">${esc(fmt(fid.full.total,2))} · ØR ${esc(fid.full.avgR==null?"–":fmt(fid.full.avgR,2))}</span></div>
-    <div class="row"><span>${esc(t("partialChk"))} (${fid.partial.count})</span><span class="num">${esc(fmt(fid.partial.total,2))} · ØR ${esc(fid.partial.avgR==null?"–":fmt(fid.partial.avgR,2))}</span></div>`;
+    <div class="row"><span>${esc(t("fullChk"))} (${fid.full.count})</span><span class="num"> ${esc(fmt(fid.full.total,2))} · ØR ${esc(fid.full.avgR==null?"–":fmt(fid.full.avgR,2))}</span></div>
+    <div class="row"><span>${esc(t("partialChk"))} (${fid.partial.count})</span><span class="num"> ${esc(fmt(fid.partial.total,2))} · ØR ${esc(fid.partial.avgR==null?"–":fmt(fid.partial.avgR,2))}</span></div>`;
 
-  const wd = ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
+  const wdFmt = (() => {
+    const locale = lang === "pt" ? "pt-BR" : lang;
+    try { return new Intl.DateTimeFormat(locale, { weekday: "short" }); }
+    catch (e) { return new Intl.DateTimeFormat("en", { weekday: "short" }); }
+  })();
   $("#breakdowns").innerHTML =
     tableHTML(t("bySetup"), Journal.groupStats(store.trades, tr => setupLabel(tr.setup))) +
     tableHTML(t("byMarket"), Journal.groupStats(store.trades, tr => tr.market || "–")) +
     tableHTML(t("bySide"), Journal.groupStats(store.trades, tr => tr.side)) +
-    tableHTML(t("byWeekday"), Journal.groupStats(store.trades, tr => { const d=tr.openedAt?new Date(tr.openedAt):null; return d?wd[d.getDay()]:"–"; })) +
+    tableHTML(t("byWeekday"), Journal.groupStats(store.trades, tr => { const d=tr.openedAt?new Date(tr.openedAt):null; return d?wdFmt.format(d):"–"; })) +
     tableHTML(t("byHour"), Journal.groupStats(store.trades, tr => { const d=tr.openedAt?new Date(tr.openedAt):null; return d?String(d.getHours()).padStart(2,"0")+":00":"–"; })) +
     tableHTML(t("byFeeling"), Journal.groupStats(store.trades, tr => t("feel_"+(tr.feeling||"calm"))));
   renderCustomSetupSettings();
@@ -1717,6 +1749,7 @@ $("#wipeBtn").onclick = () => {
 };
 
 applyLang();
+restoreEquityField();
 }
 </script>
 
@@ -1724,8 +1757,9 @@ applyLang();
 <script src="../lotwise-pwa.js"></script>
 <script src="../lotwise-native.js"></script>
 
+<script src="../lotwise-config.js"></script>
 <script src="../help-data.js"></script>
-<script src="../lotwise-help.js"></script>
 <script src="../lotwise-chat.js"></script>
+<script src="../lotwise-help.js"></script>
 </body>
 </html>

@@ -16,7 +16,7 @@
 <link rel="alternate" hreflang="x-default" href="https://lotwise-app.github.io/datenschutz/">
 <style>
 :root{--bg:#0B1220;--panel:#111A2E;--panel2:#16213A;--line:#24314F;--ink:#E6ECF7;--muted:#93A2C0;--accent:#3B82F6}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
 .wrap{max-width:720px;margin:0 auto;padding:0 max(4vw,16px)}
 header{border-bottom:1px solid var(--line);padding:22px 0}
 .top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
@@ -95,7 +95,7 @@ footer a{color:var(--ink)}
 </main>
 <footer>
   <div class="wrap">
-    <div>Lotwise v1.6.3 · <a href="../" data-i18n="navCalc">Calculator</a> · <a href="../kontakt/" data-i18n="navContact">Contact</a> · <a href="./" data-i18n="navPrivacy">Privacy</a> · <a href="https://github.com/Lotwise-app/lotwise-app.github.io/issues/new?template=translation.yml" data-i18n="reportTranslation">Report a translation issue</a></div>
+    <div>Lotwise v1.6.4 · <a href="../" data-i18n="navCalc">Calculator</a> · <a href="../trade/" data-i18n="navTrade">Practice</a> · <a href="../journal/" data-i18n="navJournal">Journal</a> · <a href="../markets/" data-i18n="navMarkets">Markets today</a> · <a href="../news/" data-i18n="navNews">News</a> · <a href="../kontakt/" data-i18n="navContact">Contact</a> · <a href="../datenschutz/" data-i18n="navPrivacy">Privacy</a> · <a href="https://github.com/denizyaman752-commits/trading-companion">GitHub</a> · <a href="https://github.com/denizyaman752-commits/trading-companion/issues" data-i18n="bug">Report a bug</a> · <a href="https://github.com/Lotwise-app/lotwise-app.github.io/issues/new?template=translation.yml" data-i18n="reportTranslation">Report a translation issue</a></div>
   </div>
 </footer>
 <script>
@@ -124,8 +124,9 @@ const T = {
     h5: "Contact",
     toContact: "Go to Contact →",
     hChat: "Live chat",
-    pChat: "Optional live chat is provided by tawk.to. The chat script loads only after you click Chat and confirm. Your IP address and chat messages are then sent to tawk.to, which may set cookies.",
+    pChat: "Optional live chat is provided by tawk.to. Start it from the Help “?” dialog; the script loads only after you confirm. Your IP address and chat messages are then sent to tawk.to, which may set cookies.",
     p5: "Same channels as on the contact page: GitHub Issues, Fiverr and the optional chat. No phone number, no postal address.",
+    bug: "Report a bug",
     reportTranslation: "Report a translation issue"
   },
   de: {
@@ -152,8 +153,9 @@ const T = {
     h5: "Kontakt",
     toContact: "Zum Kontakt →",
     hChat: "Live-Chat",
-    pChat: "Optionaler Live-Chat wird von tawk.to bereitgestellt. Das Chat-Script wird erst geladen, nachdem du auf Chat klickst und bestätigst. Dabei werden deine IP-Adresse und Chat-Nachrichten an tawk.to übertragen; tawk.to kann dann Cookies setzen.",
+    pChat: "Optionaler Live-Chat wird von tawk.to bereitgestellt. Starte ihn über den Hilfe-Dialog „?“; das Script lädt erst nach deiner Bestätigung. Dabei werden deine IP-Adresse und Chat-Nachrichten an tawk.to übertragen; tawk.to kann dann Cookies setzen.",
     p5: "Wie auf der Kontaktseite: GitHub Issues, Fiverr und der optionale Chat. Keine Telefonnummer, keine Postadresse.",
+    bug: "Fehler melden",
     reportTranslation: "Übersetzungsfehler melden"
   },
   tr: {
@@ -172,7 +174,7 @@ const T = {
     h1: "Barındırma",
     p1: "Site GitHub Pages üzerinde barındırılır. GitHub, kendi politikalarına göre teknik günlükler (IP adresleri dahil) saklayabilir.",
     h2: "Piyasa verileri",
-    p2: "Fiyat ve piyasa verileri tarayıcınızdan doğrudan Binance, OKX, Bybit ve diğerleri'e istenir. Bu istekte IP adresiniz bu borsalara iletilir. Lotwise bu trafiği kendi sunucusundan geçirmez ve saklamaz.",
+    p2: "Fiyat ve piyasa verileri tarayıcınızdan doğrudan Binance, OKX, Bybit ve diğer borsalara istenir. Bu istekte IP adresiniz bu borsalara iletilir. Lotwise bu trafiği kendi sunucusundan geçirmez ve saklamaz.",
     h3: "Günlük ve kâğıt işlem",
     p3: "Günlük ve kâğıt işlem verileri yalnızca tarayıcınızda (localStorage) kalır; bize gönderilmez.",
     h4: "Çerezler, izleme, giriş",
@@ -180,8 +182,9 @@ const T = {
     h5: "İletişim",
     toContact: "İletişime git →",
     hChat: "Canlı sohbet",
-    pChat: "İsteğe bağlı canlı sohbet tawk.to tarafından sağlanır. Sohbet betiği yalnızca Sohbet’e tıklayıp onayladıktan sonra yüklenir. IP adresiniz ve sohbet mesajlarınız tawk.to’ya iletilir; tawk.to çerez koyabilir.",
+    pChat: "İsteğe bağlı canlı sohbet tawk.to tarafından sağlanır. Yardım “?” penceresinden başlatın; betik yalnızca onayınızdan sonra yüklenir. IP adresiniz ve sohbet mesajlarınız tawk.to’ya iletilir; tawk.to çerez koyabilir.",
     p5: "İletişim sayfasındaki kanallar: GitHub Issues, Fiverr ve isteğe bağlı sohbet. Telefon numarası ve posta adresi yoktur.",
+    bug: "Hata bildir",
     reportTranslation: "Çeviri hatası bildir"
   },
   ar: {
@@ -210,9 +213,9 @@ const T = {
     hChat: "محادثة مباشرة",
     pChat: "محادثة اختيارية عبر tawk.to. يُحمَّل سكربت المحادثة فقط بعد النقر على Chat والموافقة. يُرسل عنوان IP ورسائل المحادثة إلى tawk.to، وقد تضع ملفات تعريف ارتباط.",
     p5: "نفس القنوات في صفحة الاتصال: GitHub Issues وFiverr والمحادثة الاختيارية. لا هاتف ولا عنوان بريدي.",
+    bug: "الإبلاغ عن خلل",
     reportTranslation: "الإبلاغ عن مشكلة في الترجمة",
     free: "مجاني ومفتوح المصدر",
-    bug: "الإبلاغ عن خلل",
     changes: "سجل التغييرات",
     langSuggest: "تفضّل %s؟",
     langKeep: "البقاء على هذه اللغة",
@@ -261,9 +264,9 @@ const T = {
     hChat: "Chat en vivo",
     pChat: "Chat opcional con tawk.to. El script solo se carga después de pulsar Chat y confirmar. Tu IP y los mensajes se envían a tawk.to, que puede usar cookies.",
     p5: "Mismos canales que en Contacto: GitHub Issues, Fiverr y el chat opcional. Sin teléfono ni dirección postal.",
+    bug: "Reportar un error",
     reportTranslation: "Reportar un problema de traducción",
     free: "gratis y de código abierto",
-    bug: "Reportar un error",
     changes: "Cambios",
     langSuggest: "¿Prefieres %s?",
     langKeep: "Quedarse en este idioma",
@@ -312,9 +315,9 @@ const T = {
     hChat: "Онлайн-чат",
     pChat: "Опциональный чат от tawk.to. Скрипт загружается только после нажатия «Чат» и подтверждения. IP и сообщения уходят в tawk.to; там могут ставиться cookies.",
     p5: "Те же каналы, что на странице контактов: GitHub Issues, Fiverr и опциональный чат. Без телефона и почтового адреса.",
+    bug: "Сообщить об ошибке",
     reportTranslation: "Сообщить о проблеме с переводом",
     free: "бесплатно и с открытым исходным кодом",
-    bug: "Сообщить об ошибке",
     changes: "Изменения",
     langSuggest: "Предпочитаете %s?",
     langKeep: "Остаться на этом языке",
@@ -363,9 +366,9 @@ const T = {
     hChat: "Chat ao vivo",
     pChat: "Chat opcional via tawk.to. O script só carrega depois de clicar em Chat e confirmar. Seu IP e as mensagens vão para o tawk.to, que pode definir cookies.",
     p5: "Mesmos canais da página de contato: GitHub Issues, Fiverr e o chat opcional. Sem telefone nem endereço postal.",
+    bug: "Reportar um bug",
     reportTranslation: "Reportar problema de tradução",
     free: "grátis e código aberto",
-    bug: "Reportar um bug",
     changes: "Alterações",
     langSuggest: "Prefere %s?",
     langKeep: "Permanecer neste idioma",
@@ -403,8 +406,21 @@ document.querySelectorAll("[data-i18n]").forEach(el => { el.textContent = t(el.d
 <script src="../lotwise-pwa.js"></script>
 <script src="../lotwise-native.js"></script>
 
+<script src="../lotwise-config.js"></script>
+<script>
+(function () {
+  var cfg = typeof LOTWISE_CONFIG !== "undefined" ? LOTWISE_CONFIG : null;
+  var prop = cfg && cfg.TAWK_PROPERTY_ID ? String(cfg.TAWK_PROPERTY_ID).trim() : "";
+  if (!prop || prop === "BITTE_EINTRAGEN") {
+    var h = document.getElementById("hChat");
+    var p = document.getElementById("pChat");
+    if (h) h.hidden = true;
+    if (p) p.hidden = true;
+  }
+})();
+</script>
 <script src="../help-data.js"></script>
-<script src="../lotwise-help.js"></script>
 <script src="../lotwise-chat.js"></script>
+<script src="../lotwise-help.js"></script>
 </body>
 </html>

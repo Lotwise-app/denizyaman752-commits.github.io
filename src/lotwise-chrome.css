@@ -5,8 +5,7 @@
     max-width: 100%;
   }
   .wrap {
-    padding-left: max(4vw, 16px);
-    padding-right: max(4vw, 16px);
+    padding-inline: max(4vw, 16px);
     max-width: 100%;
   }
   header .top,

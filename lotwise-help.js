@@ -19,6 +19,7 @@
       contact: "Go to Contact \u2192",
       refuse: "Lotwise does not give trading recommendations or signals. I can explain how to calculate your risk instead.",
       calcLink: "Open calculator \u2192",
+      liveChat: "Start live chat",
       starters: [
         "How do I calculate position size?",
         "What is liquidation?",
@@ -39,6 +40,7 @@
       contact: "Zum Kontakt \u2192",
       refuse: "Lotwise gibt keine Trading-Empfehlungen oder Signale. Ich kann dir aber erkl\xE4ren, wie du dein Risiko berechnest.",
       calcLink: "Rechner \xF6ffnen \u2192",
+      liveChat: "Live-Chat starten",
       starters: [
         "Wie berechne ich die Positionsgr\xF6\xDFe?",
         "Was ist Liquidation?",
@@ -59,6 +61,7 @@
       contact: "\u0130leti\u015Fime git \u2192",
       refuse: "Lotwise al\u0131m-sat\u0131m \xF6nerisi veya sinyal vermez. Bunun yerine riskini nas\u0131l hesaplayaca\u011F\u0131n\u0131 anlatabilirim.",
       calcLink: "Hesaplay\u0131c\u0131y\u0131 a\xE7 \u2192",
+      liveChat: "Canl\u0131 sohbeti ba\u015Flat",
       starters: [
         "Pozisyon b\xFCy\xFCkl\xFC\u011F\xFCn\xFC nas\u0131l hesaplar\u0131m?",
         "Likidasyon nedir?",
@@ -79,6 +82,7 @@
       contact: "\u0625\u0644\u0649 \u0627\u062A\u0635\u0644 \u0628\u0646\u0627 \u2190",
       refuse: "\u0644\u0627 \u064A\u0642\u062F\u0651\u0645 Lotwise \u062A\u0648\u0635\u064A\u0627\u062A \u062A\u062F\u0627\u0648\u0644 \u0623\u0648 \u0625\u0634\u0627\u0631\u0627\u062A. \u064A\u0645\u0643\u0646\u0646\u064A \u0623\u0646 \u0623\u0634\u0631\u062D \u0643\u064A\u0641 \u062A\u062D\u0633\u0628 \u0645\u062E\u0627\u0637\u0631\u062A\u0643 \u0628\u062F\u0644\u064B\u0627 \u0645\u0646 \u0630\u0644\u0643.",
       calcLink: "\u0627\u0641\u062A\u062D \u0627\u0644\u062D\u0627\u0633\u0628\u0629 \u2190",
+      liveChat: "\u0628\u062F\u0621 \u0627\u0644\u0645\u062D\u0627\u062F\u062B\u0629 \u0627\u0644\u0645\u0628\u0627\u0634\u0631\u0629",
       starters: []
     },
     es: {
@@ -94,6 +98,7 @@
       contact: "Ir a Contacto \u2192",
       refuse: "Lotwise no da recomendaciones ni se\xF1ales de trading. Puedo explicarte c\xF3mo calcular tu riesgo.",
       calcLink: "Abrir calculadora \u2192",
+      liveChat: "Iniciar chat en vivo",
       starters: []
     },
     ru: {
@@ -109,6 +114,7 @@
       contact: "\u041A \u043A\u043E\u043D\u0442\u0430\u043A\u0442\u0430\u043C \u2192",
       refuse: "Lotwise \u043D\u0435 \u0434\u0430\u0451\u0442 \u0442\u043E\u0440\u0433\u043E\u0432\u044B\u0445 \u0440\u0435\u043A\u043E\u043C\u0435\u043D\u0434\u0430\u0446\u0438\u0439 \u0438 \u0441\u0438\u0433\u043D\u0430\u043B\u043E\u0432. \u041C\u043E\u0433\u0443 \u043E\u0431\u044A\u044F\u0441\u043D\u0438\u0442\u044C, \u043A\u0430\u043A \u0440\u0430\u0441\u0441\u0447\u0438\u0442\u0430\u0442\u044C \u0440\u0438\u0441\u043A.",
       calcLink: "\u041E\u0442\u043A\u0440\u044B\u0442\u044C \u043A\u0430\u043B\u044C\u043A\u0443\u043B\u044F\u0442\u043E\u0440 \u2192",
+      liveChat: "\u041D\u0430\u0447\u0430\u0442\u044C \u043E\u043D\u043B\u0430\u0439\u043D-\u0447\u0430\u0442",
       starters: []
     },
     pt: {
@@ -124,6 +130,7 @@
       contact: "Ir para Contato \u2192",
       refuse: "O Lotwise n\xE3o d\xE1 recomenda\xE7\xF5es nem sinais de trading. Posso explicar como calcular seu risco.",
       calcLink: "Abrir calculadora \u2192",
+      liveChat: "Iniciar chat ao vivo",
       starters: []
     }
   };
@@ -302,7 +309,7 @@
       answer: best.a[lang] || best.a.en,
       question: best.q[lang] || best.q.en,
       link: best.link ? {
-        href: localePath(best.link.path),
+        href: localePath(best.link.path || best.link.href),
         label: best.link.label && (best.link.label[lang] || best.link.label.en) || t.openLink
       } : null,
       related: related.map(function(r2) {
@@ -333,19 +340,24 @@
     /* Keep form controls clear of the floating ? on narrow screens (Börse/Paar/entry/tabs). */
     "@media(max-width:760px){",
     "body{padding-bottom:96px !important}",
-    "main.wrap{padding-right:64px !important}",
+    "main.wrap{padding-inline-end:64px !important}",
     /* Wrap tab row so the last tab is not trapped under the floating ? */
-    ".tabs{flex-wrap:wrap;overflow-x:visible;gap:4px 6px;padding-right:0}",
+    ".tabs{flex-wrap:wrap;overflow-x:visible;gap:4px 6px;padding-inline-end:0}",
     ".tabs button{padding:10px 10px;font-size:13px}",
     "}",
     "#lwHelpPanel{position:fixed;right:14px;bottom:66px;z-index:9999;width:min(360px,calc(100vw - 28px));height:min(480px,calc(100vh - 100px));",
     "display:flex;flex-direction:column;background:#111A2E;color:#E6ECF7;border:1px solid #24314F;border-radius:14px;",
-    "box-shadow:0 12px 32px rgba(0,0,0,.45);font:14px/1.45 Inter,system-ui,sans-serif;overflow:hidden}",
+    "box-shadow:0 12px 32px rgba(0,0,0,.45);font:14px/1.45 Inter,system-ui,sans-serif;overflow:hidden;",
+    "scrollbar-color:#24314F #0B1220}",
     "#lwHelpPanel[hidden]{display:none!important}",
     "#lwHelpHead{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:12px 14px;border-bottom:1px solid #24314F}",
     "#lwHelpHead h2{margin:0;font-size:16px}",
     "#lwHelpHead button{border:0;background:transparent;color:#93A2C0;font:600 13px Inter,system-ui,sans-serif;cursor:pointer}",
-    "#lwHelpLog{flex:1;overflow:auto;padding:12px 14px;display:flex;flex-direction:column;gap:10px}",
+    "#lwHelpLog{flex:1;overflow:auto;padding:12px 14px;display:flex;flex-direction:column;gap:10px;",
+    "scrollbar-color:#24314F #0B1220}",
+    "#lwHelpLog::-webkit-scrollbar,#lwHelpPanel::-webkit-scrollbar{width:8px;height:8px}",
+    "#lwHelpLog::-webkit-scrollbar-track,#lwHelpPanel::-webkit-scrollbar-track{background:#0B1220}",
+    "#lwHelpLog::-webkit-scrollbar-thumb,#lwHelpPanel::-webkit-scrollbar-thumb{background:#24314F;border-radius:8px}",
     "#lwHelpLog .bubble{max-width:100%;padding:10px 12px;border-radius:12px;background:#16213A;border:1px solid #24314F}",
     "#lwHelpLog .bubble.me{align-self:flex-end;background:#1A2744}",
     "#lwHelpLog .bubble .meta{margin-top:8px;display:flex;flex-wrap:wrap;gap:6px}",
@@ -353,16 +365,16 @@
     "#lwHelpLog a.hl:hover{text-decoration:underline}",
     "#lwHelpLog .chip{display:inline-block;padding:6px 10px;border-radius:999px;border:1px solid #24314F;background:#0B1220;color:#E6ECF7;",
     "font:600 12px/1.3 Inter,system-ui,sans-serif;cursor:pointer;text-align:left}",
+    "#lwHelpChatBtn{margin:0 14px 10px;min-height:40px;width:calc(100% - 28px);border-radius:10px;border:1px solid #24314F;",
+    "background:#16213A;color:#E6ECF7;font:600 13px Inter,system-ui,sans-serif;cursor:pointer}",
+    "#lwHelpChatBtn:hover{background:#1A2744}",
     "#lwHelpForm{display:flex;gap:8px;padding:10px 12px;border-top:1px solid #24314F}",
     "#lwHelpForm input{flex:1;min-height:40px;border-radius:10px;border:1px solid #24314F;background:#0B1220;color:#E6ECF7;",
     "padding:8px 10px;font:14px Inter,system-ui,sans-serif}",
     "#lwHelpForm button{min-height:40px;padding:8px 12px;border-radius:10px;border:1px solid #3B82F6;background:#3B82F6;color:#fff;",
     "font:600 13px Inter,system-ui,sans-serif;cursor:pointer}",
-    "#lwChatBtn{bottom:66px !important;right:14px !important}",
     "html[dir=rtl] #lwHelpBtn{right:auto!important;left:14px!important}",
-    "html[dir=rtl] #lwHelpPanel{right:auto!important;left:14px!important}",
-    "html[dir=rtl] #lwChatBtn{right:auto!important;left:14px!important}",
-    "@media(max-width:760px){html[dir=rtl] main.wrap{padding-right:0!important;padding-left:64px!important}}"
+    "html[dir=rtl] #lwHelpPanel{right:auto!important;left:14px!important}"
   ].join("");
   document.head.appendChild(style);
   var btn = document.createElement("button");
@@ -378,7 +390,9 @@
   panel.hidden = true;
   panel.setAttribute("role", "dialog");
   panel.setAttribute("aria-label", t.title);
-  panel.innerHTML = '<div id="lwHelpHead"><h2>' + t.title + '</h2><button type="button" id="lwHelpClose">' + t.close + '</button></div><div id="lwHelpLog" aria-live="polite"></div><form id="lwHelpForm" autocomplete="off"><input id="lwHelpInput" type="text" maxlength="240" placeholder="' + t.placeholder.replace(/"/g, "&quot;") + '"><button type="submit">' + t.send + "</button></form>";
+  var chatAvailable = typeof window.LotwiseChat !== "undefined" && window.LotwiseChat.available && window.LotwiseChat.available();
+  var chatLabel = window.LotwiseChat && window.LotwiseChat.helpLabel && window.LotwiseChat.helpLabel() || t.liveChat;
+  panel.innerHTML = '<div id="lwHelpHead"><h2>' + t.title + '</h2><button type="button" id="lwHelpClose">' + t.close + '</button></div><div id="lwHelpLog" aria-live="polite"></div>' + (chatAvailable ? '<button type="button" id="lwHelpChatBtn">' + chatLabel + "</button>" : "") + '<form id="lwHelpForm" autocomplete="off"><input id="lwHelpInput" type="text" maxlength="240" placeholder="' + t.placeholder.replace(/"/g, "&quot;") + '"><button type="submit">' + t.send + "</button></form>";
   var log = null;
   var input = null;
   function el(tag, cls, html) {
@@ -475,6 +489,14 @@
       else closePanel();
     });
     panel.querySelector("#lwHelpClose").addEventListener("click", closePanel);
+    var chatBtn = panel.querySelector("#lwHelpChatBtn");
+    if (chatBtn) {
+      chatBtn.addEventListener("click", function() {
+        if (window.LotwiseChat && typeof window.LotwiseChat.openConfirm === "function") {
+          window.LotwiseChat.openConfirm();
+        }
+      });
+    }
     panel.querySelector("#lwHelpForm").addEventListener("submit", function(e) {
       e.preventDefault();
       submit(input.value);
