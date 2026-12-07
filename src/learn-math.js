@@ -340,6 +340,147 @@
     return open;
   }
 
+  function isBullCandle(c) {
+    return c && isFinite(Number(c.c)) && isFinite(Number(c.o)) && Number(c.c) >= Number(c.o);
+  }
+  function isBearCandle(c) {
+    return c && isFinite(Number(c.c)) && isFinite(Number(c.o)) && Number(c.c) < Number(c.o);
+  }
+
+  /**
+   * Order Block: last opposite-color candle before a displacement that leads to BOS.
+   * Bull OB = last bearish candle before bullish impulse + BOS up.
+   * Bear OB = last bullish candle before bearish impulse + BOS down.
+   * Zone = High–Low of that candle. Invalid when a later Close trades beyond the zone
+   * (bull: Close < Low; bear: Close > High). asOf-safe; deduped by origin index.
+   */
+  function findOrderBlocks(candles, lastInclusive, maxKeep) {
+    var end = clampAsOf(candles, lastInclusive);
+    var cap = maxKeep == null ? 10 : Math.max(0, Math.floor(Number(maxKeep)) || 0);
+    var out = [];
+    if (end < 6) return out;
+
+    var breaks = findStructureBreaks(candles, end);
+    var bos = breaks.filter(function (e) { return e.type === "BOS"; });
+    var seen = {};
+
+    for (var bi = 0; bi < bos.length; bi++) {
+      var ev = bos[bi];
+      if (ev.i > end) continue;
+      var kind = ev.dir === "up" ? "bull" : "bear";
+      // Walk back from BOS bar to find start of same-direction impulse, then last opposite candle.
+      var j = ev.i - 1;
+      while (j >= 1) {
+        var cj = candles[j];
+        if (kind === "bull") {
+          if (isBullCandle(cj)) { j -= 1; continue; }
+          break;
+        }
+        if (isBearCandle(cj)) { j -= 1; continue; }
+        break;
+      }
+      // j is first non-impulse (opposite or doji-ish). Prefer a true opposite candle.
+      var obI = -1;
+      for (var k = j; k >= 0 && k >= j - 3; k--) {
+        if (kind === "bull" && isBearCandle(candles[k])) { obI = k; break; }
+        if (kind === "bear" && isBullCandle(candles[k])) { obI = k; break; }
+      }
+      if (obI < 0) continue;
+      if (seen[obI]) continue;
+      seen[obI] = true;
+
+      var ob = candles[obI];
+      var top = Number(ob.h);
+      var bottom = Number(ob.l);
+      var bodyTop = Math.max(Number(ob.o), Number(ob.c));
+      var bodyBottom = Math.min(Number(ob.o), Number(ob.c));
+      if (![top, bottom, bodyTop, bodyBottom].every(isFinite)) continue;
+
+      var valid = true;
+      var invalidAt = null;
+      for (var x = ev.i + 1; x <= end; x++) {
+        var cl = Number(candles[x].c);
+        if (!isFinite(cl)) continue;
+        if (kind === "bull" && cl < bottom) { valid = false; invalidAt = x; break; }
+        if (kind === "bear" && cl > top) { valid = false; invalidAt = x; break; }
+      }
+
+      out.push({
+        i: obI,
+        kind: kind,
+        top: top,
+        bottom: bottom,
+        bodyTop: bodyTop,
+        bodyBottom: bodyBottom,
+        bosI: ev.i,
+        bosLevel: ev.level,
+        valid: valid,
+        invalidAt: invalidAt
+      });
+    }
+
+    // Newest first, keep valid preferentially, then cap
+    out.sort(function (a, b) { return b.i - a.i; });
+    var kept = [];
+    for (var n = 0; n < out.length; n++) {
+      if (!out[n].valid) continue;
+      kept.push(out[n]);
+      if (kept.length >= cap) break;
+    }
+    // If fewer than cap valid, still expose recent invalid for tests via analyze.orderBlocksAll
+    return kept;
+  }
+
+  function findOrderBlocksAll(candles, lastInclusive) {
+    var end = clampAsOf(candles, lastInclusive);
+    if (end < 6) return [];
+    // Re-run without filtering invalid for callers that need history
+    var breaks = findStructureBreaks(candles, end);
+    var bos = breaks.filter(function (e) { return e.type === "BOS"; });
+    var seen = {};
+    var out = [];
+    for (var bi = 0; bi < bos.length; bi++) {
+      var ev = bos[bi];
+      if (ev.i > end) continue;
+      var kind = ev.dir === "up" ? "bull" : "bear";
+      var j = ev.i - 1;
+      while (j >= 1) {
+        var cj = candles[j];
+        if (kind === "bull") {
+          if (isBullCandle(cj)) { j -= 1; continue; }
+          break;
+        }
+        if (isBearCandle(cj)) { j -= 1; continue; }
+        break;
+      }
+      var obI = -1;
+      for (var k = j; k >= 0 && k >= j - 3; k--) {
+        if (kind === "bull" && isBearCandle(candles[k])) { obI = k; break; }
+        if (kind === "bear" && isBullCandle(candles[k])) { obI = k; break; }
+      }
+      if (obI < 0 || seen[obI]) continue;
+      seen[obI] = true;
+      var ob = candles[obI];
+      var top = Number(ob.h), bottom = Number(ob.l);
+      var bodyTop = Math.max(Number(ob.o), Number(ob.c));
+      var bodyBottom = Math.min(Number(ob.o), Number(ob.c));
+      var valid = true, invalidAt = null;
+      for (var x = ev.i + 1; x <= end; x++) {
+        var cl = Number(candles[x].c);
+        if (!isFinite(cl)) continue;
+        if (kind === "bull" && cl < bottom) { valid = false; invalidAt = x; break; }
+        if (kind === "bear" && cl > top) { valid = false; invalidAt = x; break; }
+      }
+      out.push({
+        i: obI, kind: kind, top: top, bottom: bottom,
+        bodyTop: bodyTop, bodyBottom: bodyBottom,
+        bosI: ev.i, bosLevel: ev.level, valid: valid, invalidAt: invalidAt
+      });
+    }
+    out.sort(function (a, b) { return b.i - a.i; });
+    return out;
+  }
+
   /**
    * Full analysis snapshot at asOf (inclusive). Never uses future bars.
    */
@@ -351,12 +492,14 @@
     var trend = inferTrend(labeled);
     var breaks = findStructureBreaks(view, end);
     var openFvgs = findOpenFvgs(view, end, 10);
+    var orderBlocks = findOrderBlocks(view, end, 10);
     return {
       asOf: end,
       swings: labeled,
       trend: trend,
       breaks: breaks,
-      openFvgs: openFvgs
+      openFvgs: openFvgs,
+      orderBlocks: orderBlocks
     };
   }
 
@@ -373,6 +516,8 @@
     fvgAt: fvgAt,
     isFvgFilled: isFvgFilled,
     findOpenFvgs: findOpenFvgs,
+    findOrderBlocks: findOrderBlocks,
+    findOrderBlocksAll: findOrderBlocksAll,
     analyze: analyze
   };
 

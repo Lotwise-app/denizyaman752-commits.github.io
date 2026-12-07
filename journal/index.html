@@ -168,7 +168,7 @@ footer a{color:var(--ink)}
             <input id="exchangeOther" hidden placeholder="…" autocomplete="off">
           </label>
           <label class="f"><span data-i18n="market">Market</span><input id="market" list="mktList" placeholder="BTC / XAU"><datalist id="mktList"></datalist></label>
-          <label class="f"><span data-i18n="setup">Setup</span> <a id="setupLearn" class="setup-learn" href="../learn/#ch-11" title="Learn" aria-label="Learn">?</a><select id="setup"></select></label>
+          <label class="f"><span data-i18n="setup">Setup</span> <a id="setupLearn" class="setup-learn" href="../learn/4/#ch-4-9" title="Learn" aria-label="Learn">?</a><select id="setup"></select></label>
           <label class="f"><span data-i18n="entry">Entry</span><input id="entry" inputmode="decimal"></label>
           <label class="f"><span data-i18n="stop">Stop-loss</span><input id="stop" inputmode="decimal"></label>
           <label class="f"><span data-i18n="tp">Take-profit</span><input id="tp" inputmode="decimal"></label>
@@ -263,7 +263,7 @@ footer a{color:var(--ink)}
 <footer>
   <div class="wrap">
     <div data-i18n="disclaimer">Journal data stays in this browser (localStorage). Export backups regularly. Safari may delete unused site data after 7 days – add Lotwise to your Home Screen.</div>
-    <div>Lotwise v1.7.0 · <a href="../" data-i18n="navCalc">Calculator</a> · <a href="../trade/" data-i18n="navTrade">Practice</a> · <a href="../journal/" data-i18n="navJournal">Journal</a> · <a href="../learn/" data-i18n="navLearn">Learn</a> · <a href="../markets/" data-i18n="navMarkets">Markets today</a> · <a href="../news/" data-i18n="navNews">News</a> · <a href="../kontakt/" data-i18n="navContact">Contact</a> · <a href="../datenschutz/" data-i18n="navPrivacy">Privacy</a> · <a href="https://github.com/denizyaman752-commits/trading-companion">GitHub</a> · <a href="https://github.com/denizyaman752-commits/trading-companion/issues" data-i18n="bug">Report a bug</a> · <a href="https://github.com/Lotwise-app/lotwise-app.github.io/issues/new?template=translation.yml" data-i18n="reportTranslation">Report a translation issue</a></div>
+    <div>Lotwise v1.8.0 · <a href="../" data-i18n="navCalc">Calculator</a> · <a href="../trade/" data-i18n="navTrade">Practice</a> · <a href="../journal/" data-i18n="navJournal">Journal</a> · <a href="../learn/" data-i18n="navLearn">Learn</a> · <a href="../markets/" data-i18n="navMarkets">Markets today</a> · <a href="../news/" data-i18n="navNews">News</a> · <a href="../kontakt/" data-i18n="navContact">Contact</a> · <a href="../datenschutz/" data-i18n="navPrivacy">Privacy</a> · <a href="https://github.com/denizyaman752-commits/trading-companion">GitHub</a> · <a href="https://github.com/denizyaman752-commits/trading-companion/issues" data-i18n="bug">Report a bug</a> · <a href="https://github.com/Lotwise-app/lotwise-app.github.io/issues/new?template=translation.yml" data-i18n="reportTranslation">Report a translation issue</a></div>
   </div>
 </footer>
 
@@ -350,11 +350,14 @@ footer a{color:var(--ink)}
     });
   }, setupLearnHref2 = function(id) {
     const s = String(id || "").toLowerCase();
-    let hash = "#ch-11";
-    if (/bos|breakout|continuation/.test(s)) hash = "#ch-4";
-    else if (/fvg|fair\s*value|imbalance/.test(s)) hash = "#ch-7";
-    else if (/sweep|choch|retest/.test(s)) hash = "#ch-11";
-    return "../learn/" + hash;
+    let path = "../learn/4/";
+    let hash = "#ch-4-9";
+    if (/order\s*block|\bob\b/.test(s)) hash = "#ch-4-7";
+    else if (/fvg|fair\s*value|imbalance/.test(s)) hash = "#ch-4-6";
+    else if (/bos|breakout|continuation/.test(s)) hash = "#ch-4-2";
+    else if (/sweep|liquidity|inducement/.test(s)) hash = "#ch-4-4";
+    else if (/choch|retest|flow/.test(s)) hash = "#ch-4-9";
+    return path + hash;
   }, syncSetupLearn2 = function() {
     const a = $("#setupLearn");
     if (!a) return;
@@ -1815,7 +1818,17 @@ footer a{color:var(--ink)}
   });
   $("#saveBtn").onclick = saveTrade2;
   $("#resetBtn").onclick = () => resetForm2(true);
-  $("#exportJson").onclick = () => download2("lotwise-journal.json", JSON.stringify({ lotwise: "journal", version: Journal.VERSION, exported: (/* @__PURE__ */ new Date()).toISOString(), data: store }, null, 2), "application/json");
+  $("#exportJson").onclick = () => {
+    let learn = null;
+    try {
+      const raw = localStorage.getItem("lw_learn_progress");
+      if (raw) learn = JSON.parse(raw);
+    } catch (e) {
+    }
+    const payload = { lotwise: "journal", version: Journal.VERSION, exported: (/* @__PURE__ */ new Date()).toISOString(), data: store };
+    if (learn) payload.learn = learn;
+    download2("lotwise-journal.json", JSON.stringify(payload, null, 2), "application/json");
+  };
   $("#exportCsv").onclick = () => download2("lotwise-journal.csv", Journal.toCSV(store.trades), "text/csv");
   $("#importBtn").onclick = () => $("#importFile").click();
   $("#importFile").onchange = () => {
@@ -1841,6 +1854,12 @@ footer a{color:var(--ink)}
         if (!payload || !payload.data || !Array.isArray(payload.data.trades)) throw new Error("bad");
         store = payload.data;
         if (!store.version) store.version = Journal.VERSION;
+        if (j.learn && typeof j.learn === "object") {
+          try {
+            localStorage.setItem("lw_learn_progress", JSON.stringify(j.learn));
+          } catch (e2) {
+          }
+        }
         Journal.markBackup(store);
         persist2();
         applyLang2();
@@ -1867,7 +1886,7 @@ footer a{color:var(--ink)}
 <script src="../lotwise-native.js?v=476421c7"></script>
 
 <script src="../lotwise-config.js?v=f416a5ed"></script>
-<script src="../help-data.js?v=0126eb00"></script>
+<script src="../help-data.js?v=3e05628c"></script>
 <script src="../lotwise-chat.js?v=849deb95"></script>
 <script src="../lotwise-help.js?v=dc5b7e21"></script>
 </body>

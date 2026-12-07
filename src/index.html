@@ -203,6 +203,9 @@ button.group{display:flex;align-items:center;gap:8px;width:100%;background:none;
 .learn{padding-top:56px;padding-bottom:8px}
 .learn h2,.hire h2{font-size:clamp(24px,3vw,32px);margin:0 0 8px;letter-spacing:-.01em}
 .learn .lead{color:var(--muted);margin:0 0 26px;max-width:640px}
+.learn-course-card{margin:0 0 18px}
+.learn-course-card a{display:inline-flex;align-items:center;min-height:44px;padding:10px 16px;border-radius:12px;border:1px solid var(--accent);background:rgba(59,130,246,.12);color:var(--ink);font-weight:700;text-decoration:none}
+.learn-course-card a:hover{background:rgba(59,130,246,.22)}
 .lessons{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:16px}
 .lesson{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px}
 .lesson .n{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:8px;background:var(--panel2);color:var(--accent);font-weight:700;font-size:14px;margin-bottom:10px}
@@ -217,6 +220,7 @@ button.group{display:flex;align-items:center;gap:8px;width:100%;background:none;
 <section class="wrap learn" id="learn">
   <h2 data-i18n="lTitle">Learn risk management in 12 short lessons</h2>
   <p class="lead" data-i18n="lLead">Twelve short lessons. Try every example in the calculator above.</p>
+  <p class="learn-course-card"><a href="learn/" data-i18n="learnCourseCard">Learn trading – beginner course →</a></p>
   <div class="lessons">
     <article class="lesson" id="lesson1"><span class="n">1</span><h3 data-i18n="l1h">Risk first, size second</h3><p data-i18n="l1p">Decide how much you may lose on one trade, then let the stop distance set the position size. Leverage changes the margin, not the risk.</p><p class="ex" data-i18n="l1e">1,000 USDT account · 1% risk = 10 USDT · stop 2% away → position 500 USDT</p></article>
     <article class="lesson" id="lesson2"><span class="n">2</span><h3 data-i18n="l2h">The stop goes where the idea is wrong</h3><p data-i18n="l2p">Place the stop-loss at the price that proves your idea wrong, not where the loss feels small. Then size the position to that stop, never the other way round.</p><p class="ex" data-i18n="l2e">Wider stop → smaller position. Same risk in USDT.</p></article>
@@ -229,7 +233,7 @@ button.group{display:flex;align-items:center;gap:8px;width:100%;background:none;
     <article class="lesson" id="lesson9"><span class="n">9</span><h3 data-i18n="l9h">Keep a journal</h3><p data-i18n="l9p">Log every trade, including losses. Measure results in R, tick rule breaks honestly, and review once a week.</p><p class="ex"><span data-i18n="l9e">Open the Journal, save one practice trade, then check Statistics.</span> <a href="journal/" data-i18n="l9a">Go to Journal →</a></p></article>
     <article class="lesson" id="lesson10"><span class="n">10</span><h3 data-i18n="l10h">Practice with Replay</h3><p data-i18n="l10p">Decide before each candle. Set stop and target first. Evaluate only after at least 20 trades – not after one lucky win.</p><p class="ex"><span data-i18n="l10e">Switch Practice to Replay, pick a past day, and take 20 trades with fixed risk.</span> <a href="trade/" data-i18n="l10a">Open Replay →</a></p></article>
     <article class="lesson" id="lesson-11"><span class="n">11</span><h3 data-i18n="l11h">Correlation and Beta</h3><p data-i18n="l11p">Correlation shows how similarly a coin moves with Bitcoin (from −1 to +1). Beta shows how strongly: beta 2 means the coin moved about twice as much as BTC on average. High-beta memecoins mean higher risk for the same USDT risk budget → use a smaller position. Correlation and beta change over time.</p><div class="ex"><svg viewBox="0 0 320 120" width="100%" height="120" role="img" aria-label="BTC vs coin scatter sketch" style="max-width:320px;background:#0B1220;border-radius:8px;border:1px solid #24314F"><line x1="20" y1="100" x2="300" y2="100" stroke="#24314F"/><line x1="20" y1="100" x2="20" y2="10" stroke="#24314F"/><line x1="30" y1="90" x2="290" y2="20" stroke="#F59E0B" stroke-width="2"/><circle cx="70" cy="78" r="3" fill="#93C5FD"/><circle cx="110" cy="70" r="3" fill="#93C5FD"/><circle cx="150" cy="55" r="3" fill="#93C5FD"/><circle cx="190" cy="48" r="3" fill="#93C5FD"/><circle cx="230" cy="35" r="3" fill="#93C5FD"/><circle cx="260" cy="28" r="3" fill="#93C5FD"/><text x="24" y="14" fill="#93A2C0" font-size="10">coin %</text><text x="250" y="114" fill="#93A2C0" font-size="10">BTC %</text></svg><p data-i18n="l11e">Example: same 10 USDT risk. A coin that swings twice as much as BTC needs roughly half the position size for the same stop distance in %. Open the calculator and compare.</p> <a href="./" data-i18n="l11a">Open calculator →</a></div></article>
-    <article class="lesson" id="lesson-12"><span class="n">12</span><h3 data-i18n="l12h">Market structure &amp; Smart Money terms</h3><p data-i18n="l12p">Candles, swings, BOS, CHoCH, FVG, Order Blocks and more – concepts for reading charts, not signals. Open Learn for short chapters, quizzes and Replay practice with the structure overlay.</p><p class="ex"><span data-i18n="l12e">Study the definitions, then practise spotting structure in Replay with fixed risk.</span> <a href="learn/" data-i18n="l12a">Open Learn →</a></p></article>
+    <article class="lesson" id="lesson-12"><span class="n">12</span><h3 data-i18n="l12h">Beginner Learn course (7 stages)</h3><p data-i18n="l12p">From exchange basics to market structure, risk and safety – concepts for reading charts, not signals. Open Learn for staged chapters, quizzes and Replay practice with Structure · FVG · Order Block overlays.</p><p class="ex"><span data-i18n="l12e">Start the course overview, then practise spotting structure in Replay with fixed risk.</span> <a href="learn/" data-i18n="l12a">Open Learn course →</a></p></article>
   </div>
   <div class="hire">
     <div><h2 data-i18n="hTitle">Want your own tool?</h2><p data-i18n="hText">Custom trading calculators, Excel reports and data automation with Python. English, Deutsch, Türkçe.</p></div>
@@ -245,7 +249,7 @@ footer a{color:var(--ink)}
 <footer>
   <div class="wrap">
     <div data-i18n="disclaimer">Calculation only. No signals, no auto-trading, no investment advice. Margin and costs are estimates; on price gaps the loss can be larger. Liquidation is only an estimate (see lesson 6) – each exchange calculates it differently.</div>
-    <div>Lotwise v1.7.0 · <a href="./" data-i18n="navCalc">Calculator</a> · <a href="trade/" data-i18n="navTrade">Practice</a> · <a href="journal/" data-i18n="navJournal">Journal</a> · <a href="learn/" data-i18n="navLearn">Learn</a> · <a href="markets/" data-i18n="navMarkets">Markets today</a> · <a href="news/" data-i18n="navNews">News</a> · <a href="kontakt/" data-i18n="navContact">Contact</a> · <a href="datenschutz/" data-i18n="navPrivacy">Privacy</a> · <a href="https://github.com/denizyaman752-commits/trading-companion">GitHub</a> · <a href="https://github.com/denizyaman752-commits/trading-companion/issues" data-i18n="bug">Report a bug</a> · <a href="https://github.com/Lotwise-app/lotwise-app.github.io/issues/new?template=translation.yml" data-i18n="reportTranslation">Report a translation issue</a></div>
+    <div>Lotwise v1.8.0 · <a href="./" data-i18n="navCalc">Calculator</a> · <a href="trade/" data-i18n="navTrade">Practice</a> · <a href="journal/" data-i18n="navJournal">Journal</a> · <a href="learn/" data-i18n="navLearn">Learn</a> · <a href="markets/" data-i18n="navMarkets">Markets today</a> · <a href="news/" data-i18n="navNews">News</a> · <a href="kontakt/" data-i18n="navContact">Contact</a> · <a href="datenschutz/" data-i18n="navPrivacy">Privacy</a> · <a href="https://github.com/denizyaman752-commits/trading-companion">GitHub</a> · <a href="https://github.com/denizyaman752-commits/trading-companion/issues" data-i18n="bug">Report a bug</a> · <a href="https://github.com/Lotwise-app/lotwise-app.github.io/issues/new?template=translation.yml" data-i18n="reportTranslation">Report a translation issue</a></div>
   </div>
 </footer>
 <script src="engine.js"></script>
@@ -294,10 +298,11 @@ const T = {
     l10e: "Switch Practice to Replay, pick a past day, and take 20 trades with fixed risk.",
     l10a: "Open Replay →",
     l11a: "Open calculator →",
-    l12h: "Market structure & Smart Money terms",
-    l12p: "Candles, swings, BOS, CHoCH, FVG, Order Blocks and more – concepts for reading charts, not signals. Open Learn for short chapters, quizzes and Replay practice with the structure overlay.",
-    l12e: "Study the definitions, then practise spotting structure in Replay with fixed risk.",
-    l12a: "Open Learn →",
+    learnCourseCard: "Learn trading – beginner course →",
+    l12h: "Beginner Learn course (7 stages)",
+    l12p: "From exchange basics to market structure, risk and safety – concepts for reading charts, not signals. Open Learn for staged chapters, quizzes and Replay practice with Structure · FVG · Order Block overlays.",
+    l12e: "Start the course overview, then practise spotting structure in Replay with fixed risk.",
+    l12a: "Open Learn course →",
     l11e: "Example: same 10 USDT risk. A coin that swings twice as much as BTC needs roughly half the position size for the same stop distance in %. Open the calculator and compare.",
     l11p: "Correlation shows how similarly a coin moves with Bitcoin (from −1 to +1). Beta shows how strongly: beta 2 means the coin moved about twice as much as BTC on average. High-beta memecoins mean higher risk for the same USDT risk budget → use a smaller position. Correlation and beta change over time.",
     l11h: "Correlation and Beta",
@@ -491,10 +496,11 @@ const T = {
     l10e: "Stelle Üben auf Replay, wähle einen vergangenen Tag und mache 20 Trades mit festem Risiko.",
     l10a: "Replay öffnen →",
     l11a: "Rechner öffnen →",
-    l12h: "Marktstruktur & Smart-Money-Begriffe",
-    l12p: "Kerzen, Swings, BOS, CHoCH, FVG, Order Blocks und mehr – Konzepte zum Chartlesen, keine Signale. Unter Lernen findest du kurze Kapitel, Quizzes und Replay-Übung mit Struktur-Overlay.",
-    l12e: "Lerne die Definitionen, dann übe Struktur im Replay mit festem Risiko.",
-    l12a: "Lernen öffnen →",
+    learnCourseCard: "Trading lernen – Kurs für Anfänger →",
+    l12h: "Lernen-Kurs für Anfänger (7 Stufen)",
+    l12p: "Von Börsen-Basics bis Marktstruktur, Risiko und Sicherheit – Konzepte zum Chartlesen, keine Signale. Lernen bietet gestufte Kapitel, Quizzes und Replay mit Struktur · FVG · Order-Block-Overlays.",
+    l12e: "Starte die Kursübersicht, dann übe Struktur im Replay mit festem Risiko.",
+    l12a: "Lernen-Kurs öffnen →",
     l11e: "Beispiel: gleiches Risiko 10 USDT. Ein Coin, der doppelt so stark schwankt wie BTC, braucht bei gleichem Stop in % etwa die halbe Positionsgröße. Öffne den Rechner und vergleiche.",
     l11p: "Korrelation zeigt, wie ähnlich sich ein Coin mit Bitcoin bewegt (−1 bis +1). Beta zeigt, wie stark: Beta 2 heißt etwa doppelt so starke Bewegung wie BTC. Memecoins mit hohem Beta bedeuten höheres Risiko bei gleichem USDT-Risiko → kleinere Position. Beides ändert sich mit der Zeit.",
     l11h: "Korrelation und Beta",
@@ -688,10 +694,11 @@ const T = {
     l10e: "Pratik'te Replay'e geç, geçmiş bir gün seç ve sabit riskle 20 işlem yap.",
     l10a: "Replay'i aç →",
     l11a: "Hesaplayıcıyı aç →",
-    l12h: "Piyasa yapısı ve Smart Money terimleri",
-    l12p: "Mumlar, swing’ler, BOS, CHoCH, FVG, Order Block ve daha fazlası – grafik okuma kavramları, sinyal değil. Öğren’de kısa bölümler, quizler ve yapı katmanıyla Replay pratiği var.",
-    l12e: "Tanımları öğrenin, sonra sabit riskle Replay’de yapıyı görün.",
-    l12a: "Öğren’i aç →",
+    learnCourseCard: "Trading öğren – başlangıç kursu →",
+    l12h: "Başlangıç Öğren kursu (7 aşama)",
+    l12p: "Borsa temellerinden piyasa yapısı, risk ve güvenliğe – grafik okuma kavramları, sinyal değil. Öğren’de aşamalı bölümler, quizler ve Yapı · FVG · Order Block katmanlarıyla Replay pratiği.",
+    l12e: "Kurs özetini açın, sonra sabit riskle Replay’de yapıyı görün.",
+    l12a: "Öğren kursunu aç →",
     l11e: "Örnek: aynı 10 USDT risk. BTC’den iki kat oynak bir coin, % stop mesafesi aynıysa kabaca yarı pozisyon ister. Hesaplayıcıyı açıp karşılaştır.",
     l11p: "Korelasyon, bir coinin Bitcoin ile ne kadar benzer hareket ettiğini gösterir (−1 ile +1). Beta gücü gösterir: beta 2 ≈ BTC’nin iki katı hareket. Yüksek betalı memecoinler aynı USDT riskinde daha yüksek risk demektir → daha küçük pozisyon. İkisi de zamanla değişir.",
     l11h: "Korelasyon ve Beta",
@@ -885,6 +892,7 @@ const T = {
     l10e: "بدّل التدريب إلى Replay، اختر يومًا ماضيًا، ونفّذ 20 صفقة بمخاطرة ثابتة.",
     l10a: "افتح Replay →",
     l11a: "افتح الحاسبة →",
+    learnCourseCard: "Learn trading – beginner course →",
     l12h: "هيكل السوق ومصطلحات Smart Money",
     l12p: "الشموع والـ Swings وBOS وCHoCH وFVG وOrder Blocks وغيرها – مفاهيم لقراءة الرسوم وليست إشارات. افتح تعلّم لفصول قصيرة واختبارات وتمارين Replay مع طبقة الهيكل.",
     l12e: "ادرس التعريفات ثم تمرّن على رصد الهيكل في Replay بمخاطرة ثابتة.",
@@ -1102,6 +1110,7 @@ const T = {
     l10e: "Cambia Práctica a Replay, elige un día pasado y haz 20 operaciones con riesgo fijo.",
     l10a: "Abrir Replay →",
     l11a: "Abrir calculadora →",
+    learnCourseCard: "Learn trading – beginner course →",
     l12h: "Estructura de mercado y términos Smart Money",
     l12p: "Velas, swings, BOS, CHoCH, FVG, Order Blocks y más – conceptos para leer gráficos, no señales. Abre Aprender para capítulos cortos, quizzes y práctica en Replay con el overlay de estructura.",
     l12e: "Estudia las definiciones y practica ver estructura en Replay con riesgo fijo.",
@@ -1319,6 +1328,7 @@ const T = {
     l10e: "Переключите Практику на Replay, выберите прошлый день и сделайте 20 сделок с фиксированным риском.",
     l10a: "Открыть Replay →",
     l11a: "Открыть калькулятор →",
+    learnCourseCard: "Learn trading – beginner course →",
     l12h: "Структура рынка и термины Smart Money",
     l12p: "Свечи, swings, BOS, CHoCH, FVG, Order Blocks и другое – понятия для чтения графиков, не сигналы. Откройте Обучение: короткие главы, тесты и Replay с оверлеем структуры.",
     l12e: "Изучите определения, затем практикуйте структуру в Replay с фиксированным риском.",
@@ -1536,6 +1546,7 @@ const T = {
     l10e: "Mude Prática para Replay, escolha um dia passado e faça 20 trades com risco fixo.",
     l10a: "Abrir Replay →",
     l11a: "Abrir calculadora →",
+    learnCourseCard: "Learn trading – beginner course →",
     l12h: "Estrutura de mercado e termos Smart Money",
     l12p: "Candles, swings, BOS, CHoCH, FVG, Order Blocks e mais – conceitos para ler gráficos, não sinais. Abra Aprender para capítulos curtos, quizzes e prática no Replay com o overlay de estrutura.",
     l12e: "Estude as definições e pratique ver estrutura no Replay com risco fixo.",

@@ -1,3 +1,18 @@
+## v1.8.0
+
+### Learn – complete beginner course
+- **/learn/** is now a **7-stage** beginner course (overview with stage cards, progress “x of y chapters”, lexicon A–Z with search, export/import of `lw_learn_progress`).
+- Subpages `/learn/1/` … `/learn/7/` (× 7 langs): chapters with SVG diagrams (Long/Short), takeaways, common mistakes, mini-quizzes, stage tests (≥80%, random order, localStorage only).
+- Stage 4 maps former v1.7 market-structure chapters (candles → 2.1); anchors e.g. `#ch-4-7` Order Block.
+- Concepts only – **no trading signals**, buy/sell advice, or profit promises.
+
+### Practice overlay
+- Three toggles: **Structure · FVG · Order Blocks** (default off; `?learn=1` enables all; persisted as JSON in `lw_learn_overlay`).
+- `learn-math.js` detects Order Blocks (displacement + BOS, last opposite candle, invalidate on close beyond, asOf-safe, deduped); `analyze()` returns `orderBlocks`.
+
+### Links & chrome
+- Homepage card “Trading lernen – Kurs für Anfänger →” (7 langs); journal Setup `?` → Stage 4 chapters; journal JSON export/import includes `learn`; help Q&As for RSI/ATR/API keys + updated chapter links; SW/sitemap precache stages; version `lotwise-v1.8.0`.
+
 ## v1.7.0
 
 ### Learn

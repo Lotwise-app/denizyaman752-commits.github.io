@@ -284,6 +284,181 @@
     }
     return open;
   }
+  function isBullCandle(c) {
+    return c && isFinite(Number(c.c)) && isFinite(Number(c.o)) && Number(c.c) >= Number(c.o);
+  }
+  function isBearCandle(c) {
+    return c && isFinite(Number(c.c)) && isFinite(Number(c.o)) && Number(c.c) < Number(c.o);
+  }
+  function findOrderBlocks(candles, lastInclusive, maxKeep) {
+    var end = clampAsOf(candles, lastInclusive);
+    var cap = maxKeep == null ? 10 : Math.max(0, Math.floor(Number(maxKeep)) || 0);
+    var out = [];
+    if (end < 6) return out;
+    var breaks = findStructureBreaks(candles, end);
+    var bos = breaks.filter(function(e) {
+      return e.type === "BOS";
+    });
+    var seen = {};
+    for (var bi = 0; bi < bos.length; bi++) {
+      var ev = bos[bi];
+      if (ev.i > end) continue;
+      var kind = ev.dir === "up" ? "bull" : "bear";
+      var j = ev.i - 1;
+      while (j >= 1) {
+        var cj = candles[j];
+        if (kind === "bull") {
+          if (isBullCandle(cj)) {
+            j -= 1;
+            continue;
+          }
+          break;
+        }
+        if (isBearCandle(cj)) {
+          j -= 1;
+          continue;
+        }
+        break;
+      }
+      var obI = -1;
+      for (var k = j; k >= 0 && k >= j - 3; k--) {
+        if (kind === "bull" && isBearCandle(candles[k])) {
+          obI = k;
+          break;
+        }
+        if (kind === "bear" && isBullCandle(candles[k])) {
+          obI = k;
+          break;
+        }
+      }
+      if (obI < 0) continue;
+      if (seen[obI]) continue;
+      seen[obI] = true;
+      var ob = candles[obI];
+      var top = Number(ob.h);
+      var bottom = Number(ob.l);
+      var bodyTop = Math.max(Number(ob.o), Number(ob.c));
+      var bodyBottom = Math.min(Number(ob.o), Number(ob.c));
+      if (![top, bottom, bodyTop, bodyBottom].every(isFinite)) continue;
+      var valid = true;
+      var invalidAt = null;
+      for (var x = ev.i + 1; x <= end; x++) {
+        var cl = Number(candles[x].c);
+        if (!isFinite(cl)) continue;
+        if (kind === "bull" && cl < bottom) {
+          valid = false;
+          invalidAt = x;
+          break;
+        }
+        if (kind === "bear" && cl > top) {
+          valid = false;
+          invalidAt = x;
+          break;
+        }
+      }
+      out.push({
+        i: obI,
+        kind,
+        top,
+        bottom,
+        bodyTop,
+        bodyBottom,
+        bosI: ev.i,
+        bosLevel: ev.level,
+        valid,
+        invalidAt
+      });
+    }
+    out.sort(function(a, b) {
+      return b.i - a.i;
+    });
+    var kept = [];
+    for (var n = 0; n < out.length; n++) {
+      if (!out[n].valid) continue;
+      kept.push(out[n]);
+      if (kept.length >= cap) break;
+    }
+    return kept;
+  }
+  function findOrderBlocksAll(candles, lastInclusive) {
+    var end = clampAsOf(candles, lastInclusive);
+    if (end < 6) return [];
+    var breaks = findStructureBreaks(candles, end);
+    var bos = breaks.filter(function(e) {
+      return e.type === "BOS";
+    });
+    var seen = {};
+    var out = [];
+    for (var bi = 0; bi < bos.length; bi++) {
+      var ev = bos[bi];
+      if (ev.i > end) continue;
+      var kind = ev.dir === "up" ? "bull" : "bear";
+      var j = ev.i - 1;
+      while (j >= 1) {
+        var cj = candles[j];
+        if (kind === "bull") {
+          if (isBullCandle(cj)) {
+            j -= 1;
+            continue;
+          }
+          break;
+        }
+        if (isBearCandle(cj)) {
+          j -= 1;
+          continue;
+        }
+        break;
+      }
+      var obI = -1;
+      for (var k = j; k >= 0 && k >= j - 3; k--) {
+        if (kind === "bull" && isBearCandle(candles[k])) {
+          obI = k;
+          break;
+        }
+        if (kind === "bear" && isBullCandle(candles[k])) {
+          obI = k;
+          break;
+        }
+      }
+      if (obI < 0 || seen[obI]) continue;
+      seen[obI] = true;
+      var ob = candles[obI];
+      var top = Number(ob.h), bottom = Number(ob.l);
+      var bodyTop = Math.max(Number(ob.o), Number(ob.c));
+      var bodyBottom = Math.min(Number(ob.o), Number(ob.c));
+      var valid = true, invalidAt = null;
+      for (var x = ev.i + 1; x <= end; x++) {
+        var cl = Number(candles[x].c);
+        if (!isFinite(cl)) continue;
+        if (kind === "bull" && cl < bottom) {
+          valid = false;
+          invalidAt = x;
+          break;
+        }
+        if (kind === "bear" && cl > top) {
+          valid = false;
+          invalidAt = x;
+          break;
+        }
+      }
+      out.push({
+        i: obI,
+        kind,
+        top,
+        bottom,
+        bodyTop,
+        bodyBottom,
+        bosI: ev.i,
+        bosLevel: ev.level,
+        valid,
+        invalidAt
+      });
+    }
+    out.sort(function(a, b) {
+      return b.i - a.i;
+    });
+    return out;
+  }
   function analyze(candles, asOf) {
     var end = clampAsOf(candles, asOf);
     var view = end < 0 ? [] : candles.slice(0, end + 1);
@@ -292,12 +467,14 @@
     var trend = inferTrend(labeled);
     var breaks = findStructureBreaks(view, end);
     var openFvgs = findOpenFvgs(view, end, 10);
+    var orderBlocks = findOrderBlocks(view, end, 10);
     return {
       asOf: end,
       swings: labeled,
       trend,
       breaks,
-      openFvgs
+      openFvgs,
+      orderBlocks
     };
   }
   var api = {
@@ -313,6 +490,8 @@
     fvgAt,
     isFvgFilled,
     findOpenFvgs,
+    findOrderBlocks,
+    findOrderBlocksAll,
     analyze
   };
   if (typeof module !== "undefined" && module.exports) module.exports = api;

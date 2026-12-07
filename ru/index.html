@@ -195,6 +195,9 @@ button.group{display:flex;align-items:center;gap:8px;width:100%;background:none;
 .learn{padding-top:56px;padding-bottom:8px}
 .learn h2,.hire h2{font-size:clamp(24px,3vw,32px);margin:0 0 8px;letter-spacing:-.01em}
 .learn .lead{color:var(--muted);margin:0 0 26px;max-width:640px}
+.learn-course-card{margin:0 0 18px}
+.learn-course-card a{display:inline-flex;align-items:center;min-height:44px;padding:10px 16px;border-radius:12px;border:1px solid var(--accent);background:rgba(59,130,246,.12);color:var(--ink);font-weight:700;text-decoration:none}
+.learn-course-card a:hover{background:rgba(59,130,246,.22)}
 .lessons{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:16px}
 .lesson{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px}
 .lesson .n{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:8px;background:var(--panel2);color:var(--accent);font-weight:700;font-size:14px;margin-bottom:10px}
@@ -209,6 +212,7 @@ button.group{display:flex;align-items:center;gap:8px;width:100%;background:none;
 <section class="wrap learn" id="learn">
   <h2 data-i18n="lTitle">Изучите управление риском в 12 коротких уроках</h2>
   <p class="lead" data-i18n="lLead">Двенадцать коротких уроков. Попробуйте каждый пример в калькуляторе выше.</p>
+  <p class="learn-course-card"><a href="learn/" data-i18n="learnCourseCard">Learn trading – beginner course →</a></p>
   <div class="lessons">
     <article class="lesson" id="lesson1"><span class="n">1</span><h3 data-i18n="l1h">Сначала риск, потом размер</h3><p data-i18n="l1p">Решите, сколько можете потерять в одной сделке; расстояние до стопа задаёт размер позиции. Кредитное плечо меняет маржу, не риск.</p><p class="ex" data-i18n="l1e">Счёт 1,000 USDT · 1% риск = 10 USDT · стоп на 2% → позиция 500 USDT (до комиссий и проскальзывания – калькулятор их учитывает и показывает чуть меньше)</p></article>
     <article class="lesson" id="lesson2"><span class="n">2</span><h3 data-i18n="l2h">Стоп там, где идея неверна</h3><p data-i18n="l2p">Поставьте стоп-лосс там, где цена опровергает идею, а не где убыток кажется малым. Затем подгоните размер к стопу, не наоборот.</p><p class="ex" data-i18n="l2e">Шире стоп → меньше позиция. Тот же риск в USDT.</p></article>
@@ -237,7 +241,7 @@ footer a{color:var(--ink)}
 <footer>
   <div class="wrap">
     <div data-i18n="disclaimer">Только расчёт. Без сигналов, авто-торговли и инвестиционных советов. Маржа и издержки — оценки; при гэпах убыток может быть больше. Ликвидация — только оценка (урок 6) – каждая биржа считает по-своему.</div>
-    <div>Lotwise v1.7.0 · <a href="./" data-i18n="navCalc">Калькулятор</a> · <a href="trade/" data-i18n="navTrade">Практика</a> · <a href="journal/" data-i18n="navJournal">Журнал</a> · <a href="learn/" data-i18n="navLearn">Обучение</a> · <a href="markets/" data-i18n="navMarkets">Рынки сегодня</a> · <a href="news/" data-i18n="navNews">Новости</a> · <a href="kontakt/" data-i18n="navContact">Контакты</a> · <a href="datenschutz/" data-i18n="navPrivacy">Конфиденциальность</a> · <a href="https://github.com/denizyaman752-commits/trading-companion">GitHub</a> · <a href="https://github.com/denizyaman752-commits/trading-companion/issues" data-i18n="bug">Сообщить об ошибке</a> · <a href="https://github.com/Lotwise-app/lotwise-app.github.io/issues/new?template=translation.yml" data-i18n="reportTranslation">Сообщить о проблеме с переводом</a></div>
+    <div>Lotwise v1.8.0 · <a href="./" data-i18n="navCalc">Калькулятор</a> · <a href="trade/" data-i18n="navTrade">Практика</a> · <a href="journal/" data-i18n="navJournal">Журнал</a> · <a href="learn/" data-i18n="navLearn">Обучение</a> · <a href="markets/" data-i18n="navMarkets">Рынки сегодня</a> · <a href="news/" data-i18n="navNews">Новости</a> · <a href="kontakt/" data-i18n="navContact">Контакты</a> · <a href="datenschutz/" data-i18n="navPrivacy">Конфиденциальность</a> · <a href="https://github.com/denizyaman752-commits/trading-companion">GitHub</a> · <a href="https://github.com/denizyaman752-commits/trading-companion/issues" data-i18n="bug">Сообщить об ошибке</a> · <a href="https://github.com/Lotwise-app/lotwise-app.github.io/issues/new?template=translation.yml" data-i18n="reportTranslation">Сообщить о проблеме с переводом</a></div>
   </div>
 </footer>
 <script src="../engine.js?v=c8d100cb"></script>
@@ -782,10 +786,11 @@ var __spreadProps = (a, b) => __defProps(a, __getOwnPropDescs(b));
       l10e: "Switch Practice to Replay, pick a past day, and take 20 trades with fixed risk.",
       l10a: "Open Replay \u2192",
       l11a: "Open calculator \u2192",
-      l12h: "Market structure & Smart Money terms",
-      l12p: "Candles, swings, BOS, CHoCH, FVG, Order Blocks and more \u2013 concepts for reading charts, not signals. Open Learn for short chapters, quizzes and Replay practice with the structure overlay.",
-      l12e: "Study the definitions, then practise spotting structure in Replay with fixed risk.",
-      l12a: "Open Learn \u2192",
+      learnCourseCard: "Learn trading \u2013 beginner course \u2192",
+      l12h: "Beginner Learn course (7 stages)",
+      l12p: "From exchange basics to market structure, risk and safety \u2013 concepts for reading charts, not signals. Open Learn for staged chapters, quizzes and Replay practice with Structure \xB7 FVG \xB7 Order Block overlays.",
+      l12e: "Start the course overview, then practise spotting structure in Replay with fixed risk.",
+      l12a: "Open Learn course \u2192",
       l11e: "Example: same 10 USDT risk. A coin that swings twice as much as BTC needs roughly half the position size for the same stop distance in %. Open the calculator and compare.",
       l11p: "Correlation shows how similarly a coin moves with Bitcoin (from \u22121 to +1). Beta shows how strongly: beta 2 means the coin moved about twice as much as BTC on average. High-beta memecoins mean higher risk for the same USDT risk budget \u2192 use a smaller position. Correlation and beta change over time.",
       l11h: "Correlation and Beta",
@@ -979,10 +984,11 @@ var __spreadProps = (a, b) => __defProps(a, __getOwnPropDescs(b));
       l10e: "Stelle \xDCben auf Replay, w\xE4hle einen vergangenen Tag und mache 20 Trades mit festem Risiko.",
       l10a: "Replay \xF6ffnen \u2192",
       l11a: "Rechner \xF6ffnen \u2192",
-      l12h: "Marktstruktur & Smart-Money-Begriffe",
-      l12p: "Kerzen, Swings, BOS, CHoCH, FVG, Order Blocks und mehr \u2013 Konzepte zum Chartlesen, keine Signale. Unter Lernen findest du kurze Kapitel, Quizzes und Replay-\xDCbung mit Struktur-Overlay.",
-      l12e: "Lerne die Definitionen, dann \xFCbe Struktur im Replay mit festem Risiko.",
-      l12a: "Lernen \xF6ffnen \u2192",
+      learnCourseCard: "Trading lernen \u2013 Kurs f\xFCr Anf\xE4nger \u2192",
+      l12h: "Lernen-Kurs f\xFCr Anf\xE4nger (7 Stufen)",
+      l12p: "Von B\xF6rsen-Basics bis Marktstruktur, Risiko und Sicherheit \u2013 Konzepte zum Chartlesen, keine Signale. Lernen bietet gestufte Kapitel, Quizzes und Replay mit Struktur \xB7 FVG \xB7 Order-Block-Overlays.",
+      l12e: "Starte die Kurs\xFCbersicht, dann \xFCbe Struktur im Replay mit festem Risiko.",
+      l12a: "Lernen-Kurs \xF6ffnen \u2192",
       l11e: "Beispiel: gleiches Risiko 10 USDT. Ein Coin, der doppelt so stark schwankt wie BTC, braucht bei gleichem Stop in % etwa die halbe Positionsgr\xF6\xDFe. \xD6ffne den Rechner und vergleiche.",
       l11p: "Korrelation zeigt, wie \xE4hnlich sich ein Coin mit Bitcoin bewegt (\u22121 bis +1). Beta zeigt, wie stark: Beta 2 hei\xDFt etwa doppelt so starke Bewegung wie BTC. Memecoins mit hohem Beta bedeuten h\xF6heres Risiko bei gleichem USDT-Risiko \u2192 kleinere Position. Beides \xE4ndert sich mit der Zeit.",
       l11h: "Korrelation und Beta",
@@ -1176,10 +1182,11 @@ var __spreadProps = (a, b) => __defProps(a, __getOwnPropDescs(b));
       l10e: "Pratik'te Replay'e ge\xE7, ge\xE7mi\u015F bir g\xFCn se\xE7 ve sabit riskle 20 i\u015Flem yap.",
       l10a: "Replay'i a\xE7 \u2192",
       l11a: "Hesaplay\u0131c\u0131y\u0131 a\xE7 \u2192",
-      l12h: "Piyasa yap\u0131s\u0131 ve Smart Money terimleri",
-      l12p: "Mumlar, swing\u2019ler, BOS, CHoCH, FVG, Order Block ve daha fazlas\u0131 \u2013 grafik okuma kavramlar\u0131, sinyal de\u011Fil. \xD6\u011Fren\u2019de k\u0131sa b\xF6l\xFCmler, quizler ve yap\u0131 katman\u0131yla Replay prati\u011Fi var.",
-      l12e: "Tan\u0131mlar\u0131 \xF6\u011Frenin, sonra sabit riskle Replay\u2019de yap\u0131y\u0131 g\xF6r\xFCn.",
-      l12a: "\xD6\u011Fren\u2019i a\xE7 \u2192",
+      learnCourseCard: "Trading \xF6\u011Fren \u2013 ba\u015Flang\u0131\xE7 kursu \u2192",
+      l12h: "Ba\u015Flang\u0131\xE7 \xD6\u011Fren kursu (7 a\u015Fama)",
+      l12p: "Borsa temellerinden piyasa yap\u0131s\u0131, risk ve g\xFCvenli\u011Fe \u2013 grafik okuma kavramlar\u0131, sinyal de\u011Fil. \xD6\u011Fren\u2019de a\u015Famal\u0131 b\xF6l\xFCmler, quizler ve Yap\u0131 \xB7 FVG \xB7 Order Block katmanlar\u0131yla Replay prati\u011Fi.",
+      l12e: "Kurs \xF6zetini a\xE7\u0131n, sonra sabit riskle Replay\u2019de yap\u0131y\u0131 g\xF6r\xFCn.",
+      l12a: "\xD6\u011Fren kursunu a\xE7 \u2192",
       l11e: "\xD6rnek: ayn\u0131 10 USDT risk. BTC\u2019den iki kat oynak bir coin, % stop mesafesi ayn\u0131ysa kabaca yar\u0131 pozisyon ister. Hesaplay\u0131c\u0131y\u0131 a\xE7\u0131p kar\u015F\u0131la\u015Ft\u0131r.",
       l11p: "Korelasyon, bir coinin Bitcoin ile ne kadar benzer hareket etti\u011Fini g\xF6sterir (\u22121 ile +1). Beta g\xFCc\xFC g\xF6sterir: beta 2 \u2248 BTC\u2019nin iki kat\u0131 hareket. Y\xFCksek betal\u0131 memecoinler ayn\u0131 USDT riskinde daha y\xFCksek risk demektir \u2192 daha k\xFC\xE7\xFCk pozisyon. \u0130kisi de zamanla de\u011Fi\u015Fir.",
       l11h: "Korelasyon ve Beta",
@@ -1373,6 +1380,7 @@ var __spreadProps = (a, b) => __defProps(a, __getOwnPropDescs(b));
       l10e: "\u0628\u062F\u0651\u0644 \u0627\u0644\u062A\u062F\u0631\u064A\u0628 \u0625\u0644\u0649 Replay\u060C \u0627\u062E\u062A\u0631 \u064A\u0648\u0645\u064B\u0627 \u0645\u0627\u0636\u064A\u064B\u0627\u060C \u0648\u0646\u0641\u0651\u0630 20 \u0635\u0641\u0642\u0629 \u0628\u0645\u062E\u0627\u0637\u0631\u0629 \u062B\u0627\u0628\u062A\u0629.",
       l10a: "\u0627\u0641\u062A\u062D Replay \u2192",
       l11a: "\u0627\u0641\u062A\u062D \u0627\u0644\u062D\u0627\u0633\u0628\u0629 \u2192",
+      learnCourseCard: "Learn trading \u2013 beginner course \u2192",
       l12h: "\u0647\u064A\u0643\u0644 \u0627\u0644\u0633\u0648\u0642 \u0648\u0645\u0635\u0637\u0644\u062D\u0627\u062A Smart Money",
       l12p: "\u0627\u0644\u0634\u0645\u0648\u0639 \u0648\u0627\u0644\u0640 Swings \u0648BOS \u0648CHoCH \u0648FVG \u0648Order Blocks \u0648\u063A\u064A\u0631\u0647\u0627 \u2013 \u0645\u0641\u0627\u0647\u064A\u0645 \u0644\u0642\u0631\u0627\u0621\u0629 \u0627\u0644\u0631\u0633\u0648\u0645 \u0648\u0644\u064A\u0633\u062A \u0625\u0634\u0627\u0631\u0627\u062A. \u0627\u0641\u062A\u062D \u062A\u0639\u0644\u0651\u0645 \u0644\u0641\u0635\u0648\u0644 \u0642\u0635\u064A\u0631\u0629 \u0648\u0627\u062E\u062A\u0628\u0627\u0631\u0627\u062A \u0648\u062A\u0645\u0627\u0631\u064A\u0646 Replay \u0645\u0639 \u0637\u0628\u0642\u0629 \u0627\u0644\u0647\u064A\u0643\u0644.",
       l12e: "\u0627\u062F\u0631\u0633 \u0627\u0644\u062A\u0639\u0631\u064A\u0641\u0627\u062A \u062B\u0645 \u062A\u0645\u0631\u0651\u0646 \u0639\u0644\u0649 \u0631\u0635\u062F \u0627\u0644\u0647\u064A\u0643\u0644 \u0641\u064A Replay \u0628\u0645\u062E\u0627\u0637\u0631\u0629 \u062B\u0627\u0628\u062A\u0629.",
@@ -1590,6 +1598,7 @@ var __spreadProps = (a, b) => __defProps(a, __getOwnPropDescs(b));
       l10e: "Cambia Pr\xE1ctica a Replay, elige un d\xEDa pasado y haz 20 operaciones con riesgo fijo.",
       l10a: "Abrir Replay \u2192",
       l11a: "Abrir calculadora \u2192",
+      learnCourseCard: "Learn trading \u2013 beginner course \u2192",
       l12h: "Estructura de mercado y t\xE9rminos Smart Money",
       l12p: "Velas, swings, BOS, CHoCH, FVG, Order Blocks y m\xE1s \u2013 conceptos para leer gr\xE1ficos, no se\xF1ales. Abre Aprender para cap\xEDtulos cortos, quizzes y pr\xE1ctica en Replay con el overlay de estructura.",
       l12e: "Estudia las definiciones y practica ver estructura en Replay con riesgo fijo.",
@@ -1807,6 +1816,7 @@ var __spreadProps = (a, b) => __defProps(a, __getOwnPropDescs(b));
       l10e: "\u041F\u0435\u0440\u0435\u043A\u043B\u044E\u0447\u0438\u0442\u0435 \u041F\u0440\u0430\u043A\u0442\u0438\u043A\u0443 \u043D\u0430 Replay, \u0432\u044B\u0431\u0435\u0440\u0438\u0442\u0435 \u043F\u0440\u043E\u0448\u043B\u044B\u0439 \u0434\u0435\u043D\u044C \u0438 \u0441\u0434\u0435\u043B\u0430\u0439\u0442\u0435 20 \u0441\u0434\u0435\u043B\u043E\u043A \u0441 \u0444\u0438\u043A\u0441\u0438\u0440\u043E\u0432\u0430\u043D\u043D\u044B\u043C \u0440\u0438\u0441\u043A\u043E\u043C.",
       l10a: "\u041E\u0442\u043A\u0440\u044B\u0442\u044C Replay \u2192",
       l11a: "\u041E\u0442\u043A\u0440\u044B\u0442\u044C \u043A\u0430\u043B\u044C\u043A\u0443\u043B\u044F\u0442\u043E\u0440 \u2192",
+      learnCourseCard: "Learn trading \u2013 beginner course \u2192",
       l12h: "\u0421\u0442\u0440\u0443\u043A\u0442\u0443\u0440\u0430 \u0440\u044B\u043D\u043A\u0430 \u0438 \u0442\u0435\u0440\u043C\u0438\u043D\u044B Smart Money",
       l12p: "\u0421\u0432\u0435\u0447\u0438, swings, BOS, CHoCH, FVG, Order Blocks \u0438 \u0434\u0440\u0443\u0433\u043E\u0435 \u2013 \u043F\u043E\u043D\u044F\u0442\u0438\u044F \u0434\u043B\u044F \u0447\u0442\u0435\u043D\u0438\u044F \u0433\u0440\u0430\u0444\u0438\u043A\u043E\u0432, \u043D\u0435 \u0441\u0438\u0433\u043D\u0430\u043B\u044B. \u041E\u0442\u043A\u0440\u043E\u0439\u0442\u0435 \u041E\u0431\u0443\u0447\u0435\u043D\u0438\u0435: \u043A\u043E\u0440\u043E\u0442\u043A\u0438\u0435 \u0433\u043B\u0430\u0432\u044B, \u0442\u0435\u0441\u0442\u044B \u0438 Replay \u0441 \u043E\u0432\u0435\u0440\u043B\u0435\u0435\u043C \u0441\u0442\u0440\u0443\u043A\u0442\u0443\u0440\u044B.",
       l12e: "\u0418\u0437\u0443\u0447\u0438\u0442\u0435 \u043E\u043F\u0440\u0435\u0434\u0435\u043B\u0435\u043D\u0438\u044F, \u0437\u0430\u0442\u0435\u043C \u043F\u0440\u0430\u043A\u0442\u0438\u043A\u0443\u0439\u0442\u0435 \u0441\u0442\u0440\u0443\u043A\u0442\u0443\u0440\u0443 \u0432 Replay \u0441 \u0444\u0438\u043A\u0441\u0438\u0440\u043E\u0432\u0430\u043D\u043D\u044B\u043C \u0440\u0438\u0441\u043A\u043E\u043C.",
@@ -2024,6 +2034,7 @@ var __spreadProps = (a, b) => __defProps(a, __getOwnPropDescs(b));
       l10e: "Mude Pr\xE1tica para Replay, escolha um dia passado e fa\xE7a 20 trades com risco fixo.",
       l10a: "Abrir Replay \u2192",
       l11a: "Abrir calculadora \u2192",
+      learnCourseCard: "Learn trading \u2013 beginner course \u2192",
       l12h: "Estrutura de mercado e termos Smart Money",
       l12p: "Candles, swings, BOS, CHoCH, FVG, Order Blocks e mais \u2013 conceitos para ler gr\xE1ficos, n\xE3o sinais. Abra Aprender para cap\xEDtulos curtos, quizzes e pr\xE1tica no Replay com o overlay de estrutura.",
       l12e: "Estude as defini\xE7\xF5es e pratique ver estrutura no Replay com risco fixo.",
@@ -2884,7 +2895,7 @@ var __spreadProps = (a, b) => __defProps(a, __getOwnPropDescs(b));
 <script src="../lotwise-pwa.js?v=71dd0cda"></script>
 <script src="../lotwise-native.js?v=476421c7"></script>
 <script src="../lotwise-config.js?v=f416a5ed"></script>
-<script src="../help-data.js?v=0126eb00"></script>
+<script src="../help-data.js?v=3e05628c"></script>
 <script src="../lotwise-chat.js?v=849deb95"></script>
 <script src="../lotwise-help.js?v=dc5b7e21"></script>
 </body></html>

@@ -180,27 +180,27 @@ function mergeHelp(extra) {
 }
 
 function mergeLearn(common) {
-  const file = path.join(SRC, "learn", "index.html");
-  if (!fs.existsSync(file)) {
-    console.log("skip learn (missing)");
-    return;
-  }
-  let html = fs.readFileSync(file, "utf8");
-  const { T } = extractT(html);
-  const pack = readJson("learn.json");
-  ensureFooterKeys(T);
+  // v1.8+ Learn shells keep chrome T only; chapter copy lives in course-data.js.
+  const files = [path.join("learn", "index.html")];
+  for (let n = 1; n <= 7; n++) files.push(path.join("learn", String(n), "index.html"));
   const allLangs = ["en", "de", "tr", "ar", "es", "ru", "pt"];
-  for (const lang of allLangs) {
-    const shared = pick(common[lang] || {}, SHARED_COMMON);
-    const learn = pack[lang] || {};
-    // Keep existing page chrome, then overlay learn pack + shared nav
-    T[lang] = Object.assign({}, T.en || {}, T[lang] || {}, learn, shared);
-    // Ensure navLearn from pack/chrome wins when present
-    if (learn.navLearn) T[lang].navLearn = learn.navLearn;
+  for (const rel of files) {
+    const file = path.join(SRC, rel);
+    if (!fs.existsSync(file)) {
+      console.log("skip", rel, "(missing)");
+      continue;
+    }
+    let html = fs.readFileSync(file, "utf8");
+    const { T } = extractT(html);
+    ensureFooterKeys(T);
+    for (const lang of allLangs) {
+      const shared = pick(common[lang] || {}, SHARED_COMMON);
+      T[lang] = Object.assign({}, T.en || {}, T[lang] || {}, shared);
+    }
+    if (!T.de || !T.tr) throw new Error(rel + " missing de/tr after merge");
+    fs.writeFileSync(file, replaceT(html, T));
+    console.log("merged", rel, "→", Object.keys(T).join(","));
   }
-  if (!T.de || !T.tr) throw new Error("learn/index.html missing de/tr after merge");
-  fs.writeFileSync(file, replaceT(html, T));
-  console.log("merged learn/index.html →", Object.keys(T).join(","));
 }
 
 const common = readJson("common.json");

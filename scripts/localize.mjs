@@ -231,42 +231,77 @@ export const PAGE_SPECS = [
     enPath: "/learn/",
     meta: {
       en: {
-        title: "Lotwise – Learn market structure & Smart Money terms",
+        title: "Lotwise – Learn trading – beginner course",
         description:
-          "Beginner guide to candles, swings, BOS, CHoCH, FVG, Order Blocks and more. Concepts for reading charts – not trading signals.",
+          "Seven-stage beginner course: basics, charts, indicators, market structure, sessions, risk and safety. Concepts for reading charts – not trading signals.",
       },
       de: {
-        title: "Lotwise – Marktstruktur & Smart-Money-Begriffe lernen",
+        title: "Lotwise – Trading lernen – Kurs für Anfänger",
         description:
-          "Einsteigerleitfaden zu Kerzen, Swings, BOS, CHoCH, FVG, Order Blocks und mehr. Konzepte zum Chartlesen – keine Trading-Signale.",
+          "Siebenstufiger Anfängerkurs: Basics, Charts, Indikatoren, Marktstruktur, Sessions, Risiko und Sicherheit. Konzepte zum Chartlesen – keine Trading-Signale.",
       },
       tr: {
-        title: "Lotwise – Piyasa yapısı ve Smart Money terimlerini öğren",
+        title: "Lotwise – Trading öğren – başlangıç kursu",
         description:
-          "Mumlar, swing’ler, BOS, CHoCH, FVG, Order Block ve daha fazlası için başlangıç rehberi. Grafik okuma kavramları – alım-satım sinyali yok.",
+          "Yedi aşamalı başlangıç kursu: temeller, grafikler, göstergeler, piyasa yapısı, seanslar, risk ve güvenlik. Grafik okuma kavramları – alım-satım sinyali yok.",
       },
       ar: {
-        title: "Lotwise – تعلّم هيكل السوق ومصطلحات Smart Money",
+        title: "Lotwise – تعلّم التداول – دورة للمبتدئين",
         description:
-          "دليل للمبتدئين عن الشموع والـ Swings وBOS وCHoCH وFVG وOrder Blocks وغيرها. مفاهيم لقراءة الرسوم – بلا إشارات تداول.",
+          "دورة من سبع مراحل للمبتدئين: الأساسيات والرسوم والمؤشرات وهيكل السوق والجلسات والمخاطر والأمان. مفاهيم لقراءة الرسوم – بلا إشارات تداول.",
       },
       es: {
-        title: "Lotwise – Aprende estructura de mercado y términos Smart Money",
+        title: "Lotwise – Aprender trading – curso para principiantes",
         description:
-          "Guía para principiantes sobre velas, swings, BOS, CHoCH, FVG, Order Blocks y más. Conceptos para leer gráficos – sin señales de trading.",
+          "Curso de siete etapas para principiantes: bases, gráficos, indicadores, estructura, sesiones, riesgo y seguridad. Conceptos para leer gráficos – sin señales de trading.",
       },
       ru: {
-        title: "Lotwise – Структура рынка и термины Smart Money",
+        title: "Lotwise – Обучение трейдингу – курс для начинающих",
         description:
-          "Гид для начинающих: свечи, swings, BOS, CHoCH, FVG, Order Blocks и другое. Понятия для чтения графиков – без торговых сигналов.",
+          "Семиступенчатый курс: основы, графики, индикаторы, структура рынка, сессии, риск и безопасность. Понятия для чтения графиков – без торговых сигналов.",
       },
       pt: {
-        title: "Lotwise – Aprenda estrutura de mercado e termos Smart Money",
+        title: "Lotwise – Aprender trading – curso para iniciantes",
         description:
-          "Guia para iniciantes sobre candles, swings, BOS, CHoCH, FVG, Order Blocks e mais. Conceitos para ler gráficos – sem sinais de trading.",
+          "Curso de sete etapas para iniciantes: bases, gráficos, indicadores, estrutura, sessões, risco e segurança. Conceitos para ler gráficos – sem sinais de trading.",
       },
     },
   },
+  ...[1, 2, 3, 4, 5, 6, 7].map((n) => ({
+    src: path.join("learn", String(n), "index.html"),
+    key: "learn",
+    enPath: `/learn/${n}/`,
+    meta: {
+      en: {
+        title: `Lotwise – Learn stage ${n}`,
+        description: `Lotwise Learn beginner course – stage ${n}. Concepts for reading charts – not trading signals.`,
+      },
+      de: {
+        title: `Lotwise – Lernen Stufe ${n}`,
+        description: `Lotwise Lernen Anfängerkurs – Stufe ${n}. Konzepte zum Chartlesen – keine Trading-Signale.`,
+      },
+      tr: {
+        title: `Lotwise – Öğren aşama ${n}`,
+        description: `Lotwise Öğren başlangıç kursu – aşama ${n}. Grafik okuma kavramları – alım-satım sinyali yok.`,
+      },
+      ar: {
+        title: `Lotwise – تعلّم المرحلة ${n}`,
+        description: `دورة Lotwise للمبتدئين – المرحلة ${n}. مفاهيم لقراءة الرسوم – بلا إشارات تداول.`,
+      },
+      es: {
+        title: `Lotwise – Aprender etapa ${n}`,
+        description: `Curso Lotwise para principiantes – etapa ${n}. Conceptos para leer gráficos – sin señales de trading.`,
+      },
+      ru: {
+        title: `Lotwise – Обучение ступень ${n}`,
+        description: `Курс Lotwise для начинающих – ступень ${n}. Понятия для чтения графиков – без торговых сигналов.`,
+      },
+      pt: {
+        title: `Lotwise – Aprender etapa ${n}`,
+        description: `Curso Lotwise para iniciantes – etapa ${n}. Conceitos para ler gráficos – sem sinais de trading.`,
+      },
+    },
+  })),
   {
     src: path.join("news", "index.html"),
     key: "news",

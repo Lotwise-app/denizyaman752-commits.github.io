@@ -2,6 +2,16 @@
 
 Honest flags for human review before shipping ar / es / ru / pt locales.
 
+## v1.8.0 Learn course
+
+| Language | Key / area | Note |
+|----------|------------|------|
+| tr/ar/es/ru/pt | Stage 1–7 chapter bodies | Full EN+DE authored; other langs fall back to EN for many new chapter bodies (spot/futures, indicators, sessions, risk, safety). Prefer native review before calling translations “final”. |
+| all | Technical terms | FVG, BOS, CHoCH, Order Block, RSI, MACD, VWAP, ATR, OTE intentionally stay English with local explanations. |
+| ar | SVG / charts | Page is RTL; SVG candle diagrams force `direction:ltr` so candles are not mirrored. |
+| de | `homeCard` / `learnCourseCard` | “Trading lernen – Kurs für Anfänger →” is the product phrasing for the homepage card. |
+| all | Stage tests | Question banks reuse chapter mini-quiz copy; pass threshold 80% is UI copy only. |
+
 | Language | Key | Original (DE or EN) | Translation | Back-to-DE | Reason |
 |----------|-----|---------------------|-------------|------------|--------|
 | all | `title` vs `helpTitle` | EN Help: "Help" / Markets: "Markets today" | `title` = markets headline; `helpTitle` = help panel | — | Single flat `common.json` cannot hold two different `title` values; integrator should map `helpTitle` → help widget `title`. |

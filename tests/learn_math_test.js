@@ -201,5 +201,57 @@ function C(o, h, l, c) {
   is(L.inferTrend(lab), "down", "LH+LL → downtrend");
 }
 
+// ── Order Blocks: last opposite candle before displacement + BOS; invalidate on close beyond
+{
+  const candles = [];
+  function push(o, h, l, c) { candles.push(C(o, h, l, c)); }
+  // Build uptrend with swing high, then bearish OB candle, bullish displacement, BOS
+  push(10, 11, 9.5, 10.5);   // 0
+  push(10.5, 12, 10, 11.5);  // 1
+  push(11.5, 18, 11, 17);    // 2 swing high ~18
+  push(17, 17.5, 15, 15.5);  // 3
+  push(15.5, 16, 14, 14.5);  // 4
+  push(14.5, 15, 13, 13.5);  // 5 swing low
+  push(13.5, 14.5, 13.1, 14); // 6
+  push(14, 14.8, 13.5, 14.2); // 7
+  push(14.2, 14.5, 12, 12.5); // 8 bearish OB candidate (last red before impulse)
+  push(12.5, 16, 12.4, 15.5); // 9 bullish impulse
+  push(15.5, 19, 15, 18.5);   // 10 continue
+  push(18.5, 21, 18, 20.5);   // 11 close beyond prior swing high → BOS up
+  const a = L.analyze(candles, candles.length - 1);
+  ok(Array.isArray(a.orderBlocks), "analyze returns orderBlocks array");
+  const bullObs = (a.orderBlocks || []).filter(function (o) { return o.kind === "bull" && o.valid; });
+  ok(bullObs.length >= 1, "at least one valid bull Order Block after BOS up");
+  if (bullObs.length) {
+    const ob = bullObs[0];
+    ok(ob.i === 8 || ob.bottom <= 14, "bull OB near last bearish candle before impulse");
+    ok(ob.top >= ob.bottom, "OB zone High≥Low");
+    ok(ob.bosI >= ob.i, "BOS index after OB");
+  }
+  // Invalidate: close below OB low
+  const low = bullObs.length ? bullObs[0].bottom : 12;
+  candles.push(C(20, 20.5, low - 1, low - 0.5)); // close beyond OB
+  const a2 = L.analyze(candles, candles.length - 1);
+  const still = (a2.orderBlocks || []).filter(function (o) { return o.i === (bullObs[0] && bullObs[0].i) && o.valid; });
+  ok(still.length === 0, "OB hidden/invalid after close beyond zone");
+  const all = L.findOrderBlocksAll(candles, candles.length - 1);
+  ok(all.some(function (o) { return o.kind === "bull" && o.valid === false; }),
+    "findOrderBlocksAll keeps invalidated OB marked valid:false");
+  // asOf safety: early asOf cannot see later OB
+  const early = L.analyze(candles, 7);
+  ok(!(early.orderBlocks || []).some(function (o) { return o.bosI > 7; }),
+    "asOf 7: no OB whose BOS is in the future");
+}
+
+// ── Order Block dedupe by origin index
+{
+  const candles = [];
+  for (let i = 0; i < 8; i++) candles.push(C(10 + i, 11 + i, 9 + i, 10.5 + i));
+  // Force a clear pattern twice should still dedupe same OB index
+  const obs = L.findOrderBlocks(candles, candles.length - 1, 10);
+  const ids = obs.map(function (o) { return o.i; });
+  ok(ids.length === new Set(ids).size, "orderBlocks deduped by origin index");
+}
+
 console.log(passed + " passed, " + failed + " failed");
 process.exit(failed ? 1 : 0);

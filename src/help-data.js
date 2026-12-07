@@ -3744,7 +3744,7 @@ var LOTWISE_HELP_DATA = [
       "pt": "O que é um FVG?"
     },
     "a": {
-      "en": "An FVG (Fair Value Gap) is a 3-candle imbalance: bull when High(c1) < Low(c3), bear when Low(c1) > High(c3). Price often retests or fills the zone; filled means the entire zone was traversed. See Learn chapter 7 – this is not a signal.",
+      "en": "An FVG (Fair Value Gap) is a 3-candle imbalance: bull when High(c1) < Low(c3), bear when Low(c1) > High(c3). Price often retests or fills the zone; filled means the entire zone was traversed. See Learn stage 4 · FVG – this is not a signal.",
       "de": "Ein FVG (Fair Value Gap) ist eine 3-Kerzen-Imbalance: bullisch bei High(c1) < Low(c3), bärisch bei Low(c1) > High(c3). Preis testet die Zone oft erneut oder füllt sie; gefüllt = gesamte Zone durchlaufen. Siehe Lernen Kapitel 7 – kein Signal.",
       "tr": "FVG (Fair Value Gap) 3 mumluk bir dengesizliktir: bull için High(c1) < Low(c3), bear için Low(c1) > High(c3). Fiyat sıkça retest eder veya doldurur; dolu = tüm bölge geçilmiştir. Öğren bölüm 7 – sinyal değil.",
       "ar": "FVG (Fair Value Gap) عدم توازن من 3 شموع: صاعد عندما High(c1) < Low(c3)، وهابط عندما Low(c1) > High(c3). السعر غالبًا يعيد الاختبار أو يملأ؛ ممتلئ = اجتياز المنطقة بالكامل. انظر تعلّم الفصل 7 – ليست إشارة.",
@@ -3791,7 +3791,7 @@ var LOTWISE_HELP_DATA = [
       ]
     },
     "link": {
-      "path": "/learn/#ch-7",
+      "path": "/learn/4/#ch-4-6",
       "label": {
         "en": "Learn · FVG",
         "de": "Lernen · FVG",
@@ -3819,7 +3819,7 @@ var LOTWISE_HELP_DATA = [
       "pt": "O que é BOS?"
     },
     "a": {
-      "en": "BOS (Break of Structure) is a candle Close beyond the last swing high (uptrend) or last swing low (downtrend). A wick alone is not BOS. It means a trend-continuation idea – not a trade signal. Learn chapter 4.",
+      "en": "BOS (Break of Structure) is a candle Close beyond the last swing high (uptrend) or last swing low (downtrend). A wick alone is not BOS. It means a trend-continuation idea – not a trade signal. Learn stage 4 · BOS.",
       "de": "BOS (Break of Structure) ist ein Kerzen-Close jenseits des letzten Swing High (Aufwärtstrend) bzw. Swing Low (Abwärtstrend). Ein Docht allein ist kein BOS. Es ist eine Trendfortsetzungs-Idee – kein Signal. Lernen Kapitel 4.",
       "tr": "BOS (Break of Structure), yükselişte son swing high veya düşüşte son swing low ötesinde kapanıştır. Fitil tek başına BOS değildir. Trend devamı fikridir – sinyal değil. Öğren bölüm 4.",
       "ar": "BOS (Break of Structure) هو إغلاق شمعة بعد آخر Swing high (صاعد) أو Swing low (هابط). الذيل وحده ليس BOS. يعني فكرة استمرار الاتجاه – ليست إشارة. تعلّم الفصل 4.",
@@ -3860,7 +3860,7 @@ var LOTWISE_HELP_DATA = [
       ]
     },
     "link": {
-      "path": "/learn/#ch-4",
+      "path": "/learn/4/#ch-4-2",
       "label": {
         "en": "Learn · BOS",
         "de": "Lernen · BOS",
@@ -3888,7 +3888,7 @@ var LOTWISE_HELP_DATA = [
       "pt": "O que é CHoCH?"
     },
     "a": {
-      "en": "CHoCH (Change of Character) is the first Close against the trend: in an uptrend, Close below the last HL; in a downtrend, Close above the last LH. It is the first sign the trend may reverse – not confirmation. Learn chapter 5.",
+      "en": "CHoCH (Change of Character) is the first Close against the trend: in an uptrend, Close below the last HL; in a downtrend, Close above the last LH. It is the first sign the trend may reverse – not confirmation. Learn stage 4 · CHoCH.",
       "de": "CHoCH (Change of Character) ist der erste Close gegen den Trend: im Aufwärtstrend Close unter dem letzten HL; im Abwärtstrend Close über dem letzten LH. Erstes Zeichen möglicher Umkehr – keine Bestätigung. Lernen Kapitel 5.",
       "tr": "CHoCH (Change of Character), trende karşı ilk Close’tur: yükselişte son HL altı; düşüşte son LH üstü. Trend dönebilir uyarısı – onay değil. Öğren bölüm 5.",
       "ar": "CHoCH (Change of Character) هو أول إغلاق ضد الاتجاه: في الصاعد تحت آخر HL؛ وفي الهابط فوق آخر LH. أول علامة أن الاتجاه قد ينعكس – ليست تأكيدًا. تعلّم الفصل 5.",
@@ -3925,7 +3925,7 @@ var LOTWISE_HELP_DATA = [
       ]
     },
     "link": {
-      "path": "/learn/#ch-5",
+      "path": "/learn/4/#ch-4-3",
       "label": {
         "en": "Learn · CHoCH",
         "de": "Lernen · CHoCH",
@@ -3953,7 +3953,7 @@ var LOTWISE_HELP_DATA = [
       "pt": "O que é um Order Block?"
     },
     "a": {
-      "en": "An Order Block is the last opposite-color candle before a strong move that caused BOS (often the last red before a bullish BOS). The zone is that candle’s High–Low. It maps a possible area – not a buy/sell call. Learn chapter 8.",
+      "en": "An Order Block is the last opposite-color candle before a strong move that caused BOS (often the last red before a bullish BOS). The zone is that candle’s High–Low. It maps a possible area – not a buy/sell call. Learn stage 4 · Order Block.",
       "de": "Ein Order Block ist die letzte Gegenfarbe vor der starken Bewegung mit BOS (oft die letzte rote vor bullischem BOS). Zone = High–Low dieser Kerze. Mögliche Zone – kein Kauf-/Verkaufsruf. Lernen Kapitel 8.",
       "tr": "Order Block, BOS yaratan güçlü hareketten önceki son zıt renk mumdur (sıkça bull BOS öncesi son kırmızı). Bölge = High–Low. Olası alan haritası – al/sat değil. Öğren bölüm 8.",
       "ar": "Order Block هو آخر شمعة بلون معاكس قبل الحركة القوية التي سببت BOS (غالبًا آخر حمراء قبل BOS صاعد). المنطقة = High–Low. خريطة منطقة محتملة – ليست توصية. تعلّم الفصل 8.",
@@ -3993,7 +3993,7 @@ var LOTWISE_HELP_DATA = [
       ]
     },
     "link": {
-      "path": "/learn/#ch-8",
+      "path": "/learn/4/#ch-4-7",
       "label": {
         "en": "Learn · Order Block",
         "de": "Lernen · Order Block",
@@ -4021,7 +4021,7 @@ var LOTWISE_HELP_DATA = [
       "pt": "O que é um Sweep?"
     },
     "a": {
-      "en": "A Sweep is a wick beyond liquidity (equal highs/lows or swing highs/lows) that then closes back inside. Lesson: don’t put your stop exactly on those obvious highs and lows. Learn chapter 6 – not a signal.",
+      "en": "A Sweep is a wick beyond liquidity (equal highs/lows or swing highs/lows) that then closes back inside. Lesson: don’t put your stop exactly on those obvious highs and lows. Learn stage 4 · Sweep – not a signal.",
       "de": "Ein Sweep ist ein Docht jenseits der Liquidität (Equal Highs/Lows oder Swing Highs/Lows), der dann wieder innen schließt. Lehre: Stop nicht genau auf diese offensichtlichen Extreme setzen. Lernen Kapitel 6 – kein Signal.",
       "tr": "Sweep, likidite (equal high/low veya swing high/low) ötesine fitil atıp içeri kapanmaktır. Ders: stop’u tam o bariz uçlara koymayın. Öğren bölüm 6 – sinyal değil.",
       "ar": "الـ Sweep ذيل يتجاوز السيولة (القمم/القيعان المتساوية أو الـ Swings) ثم يغلق داخلاً. الدرس: لا تضع الستوب تمامًا على تلك الأطراف الواضحة. تعلّم الفصل 6 – ليست إشارة.",
@@ -4061,7 +4061,7 @@ var LOTWISE_HELP_DATA = [
       ]
     },
     "link": {
-      "path": "/learn/#ch-6",
+      "path": "/learn/4/#ch-4-4",
       "label": {
         "en": "Learn · Sweep",
         "de": "Lernen · Sweep",
@@ -4089,7 +4089,7 @@ var LOTWISE_HELP_DATA = [
       "pt": "O que é liquidez em Aprender?"
     },
     "a": {
-      "en": "Here liquidity means stops resting above equal highs / swing highs and below equal lows / swing lows. Sweeps often take that pool. Learn chapter 6 – informational only.",
+      "en": "Here liquidity means stops resting above equal highs / swing highs and below equal lows / swing lows. Sweeps often take that pool. Learn stage 4 · Liquidity – informational only.",
       "de": "Hier meint Liquidität Stops oberhalb Equal Highs / Swing Highs und unterhalb Equal Lows / Swing Lows. Sweeps nehmen diesen Pool oft. Lernen Kapitel 6 – nur Information.",
       "tr": "Burada likidite, equal high / swing high üstünde ve equal low / swing low altında duran stop’lardır. Sweep’ler bu havuzu sık alır. Öğren bölüm 6 – yalnızca bilgi.",
       "ar": "هنا السيولة تعني الستوبات فوق القمم المتساوية / Swing highs وتحت القيعان المتساوية / Swing lows. الـ Sweeps غالبًا تأخذ هذا التجمع. تعلّم الفصل 6 – للمعلومات فقط.",
@@ -4131,7 +4131,7 @@ var LOTWISE_HELP_DATA = [
       ]
     },
     "link": {
-      "path": "/learn/#ch-6",
+      "path": "/learn/4/#ch-4-4",
       "label": {
         "en": "Learn · Liquidity",
         "de": "Lernen · Liquidität",
@@ -4159,7 +4159,7 @@ var LOTWISE_HELP_DATA = [
       "pt": "O que são HH, HL, LH e LL?"
     },
     "a": {
-      "en": "They label swings: higher high (HH), higher low (HL), lower high (LH), lower low (LL). Uptrend = HH + HL; downtrend = LH + LL; otherwise sideways. Learn chapter 3.",
+      "en": "They label swings: higher high (HH), higher low (HL), lower high (LH), lower low (LL). Uptrend = HH + HL; downtrend = LH + LL; otherwise sideways. Learn stage 4 · Swings.",
       "de": "Sie labeln Swings: higher high (HH), higher low (HL), lower high (LH), lower low (LL). Aufwärtstrend = HH + HL; Abwärtstrend = LH + LL; sonst seitwärts. Lernen Kapitel 3.",
       "tr": "Swing etiketleridir: higher high (HH), higher low (HL), lower high (LH), lower low (LL). Yükseliş = HH + HL; düşüş = LH + LL; aksi yatay. Öğren bölüm 3.",
       "ar": "تسميات للـ Swings: higher high (HH) وhigher low (HL) وlower high (LH) وlower low (LL). الصاعد = HH + HL؛ الهابط = LH + LL؛ وإلا عرضي. تعلّم الفصل 3.",
@@ -4219,7 +4219,7 @@ var LOTWISE_HELP_DATA = [
       ]
     },
     "link": {
-      "path": "/learn/#ch-3",
+      "path": "/learn/4/#ch-4-1",
       "label": {
         "en": "Learn · Structure",
         "de": "Lernen · Struktur",
@@ -4295,7 +4295,7 @@ var LOTWISE_HELP_DATA = [
       ]
     },
     "link": {
-      "path": "/learn/#ch-7",
+      "path": "/learn/4/#ch-4-6",
       "label": {
         "en": "Learn · FVG",
         "de": "Lernen · FVG",
@@ -4323,13 +4323,13 @@ var LOTWISE_HELP_DATA = [
       "pt": "Onde aprender termos de estrutura?"
     },
     "a": {
-      "en": "Open the Learn page for chapters on candles, swings, BOS, CHoCH, FVG and more, plus Replay practice. Homepage lesson 12 points there too.",
-      "de": "Öffne die Lernen-Seite mit Kapiteln zu Kerzen, Swings, BOS, CHoCH, FVG und mehr plus Replay-Übung. Lektion 12 auf der Startseite verweist ebenfalls dorthin.",
-      "tr": "Mumlar, swing, BOS, CHoCH, FVG ve daha fazlası için Öğren sayfasını açın; Replay pratiği de var. Ana sayfa ders 12 de oraya yönlendirir.",
-      "ar": "افتح صفحة تعلّم لفصول عن الشموع والـ Swings وBOS وCHoCH وFVG وغيرها مع تمرين Replay. الدرس 12 في الصفحة الرئيسية يشير إليها أيضًا.",
-      "es": "Abre Aprender para capítulos sobre velas, swings, BOS, CHoCH, FVG y más, con práctica en Replay. La lección 12 de la home también enlaza allí.",
-      "ru": "Откройте Обучение: главы о свечах, swings, BOS, CHoCH, FVG и практике в Replay. Урок 12 на главной тоже ведёт туда.",
-      "pt": "Abra Aprender para capítulos sobre candles, swings, BOS, CHoCH, FVG e mais, com prática no Replay. A lição 12 da home também aponta para lá."
+      "en": "Open the Learn course (7 stages): basics, charts, indicators, market structure, sessions, risk and safety, plus Replay practice. Homepage lesson 12 points there too.",
+      "de": "Öffne den Lernen-Kurs (7 Stufen): Basics, Charts, Indikatoren, Marktstruktur, Sessions, Risiko und Sicherheit plus Replay-Übung. Lektion 12 auf der Startseite verweist ebenfalls dorthin.",
+      "tr": "Öğren kursunu açın (7 aşama): temeller, grafikler, göstergeler, piyasa yapısı, seanslar, risk ve güvenlik; Replay pratiği de var. Ana sayfa ders 12 de oraya yönlendirir.",
+      "ar": "افتح دورة تعلّم (7 مراحل): الأساسيات والرسوم والمؤشرات وهيكل السوق والجلسات والمخاطر والأمان مع تمرين Replay. الدرس 12 في الصفحة الرئيسية يشير إليها أيضًا.",
+      "es": "Abre el curso Aprender (7 etapas): bases, gráficos, indicadores, estructura, sesiones, riesgo y seguridad, con práctica en Replay. La lección 12 de la home también enlaza allí.",
+      "ru": "Откройте курс Обучение (7 ступеней): основы, графики, индикаторы, структура, сессии, риск и безопасность плюс Replay. Урок 12 на главной тоже ведёт туда.",
+      "pt": "Abra o curso Aprender (7 etapas): bases, gráficos, indicadores, estrutura, sessões, risco e segurança, com prática no Replay. A lição 12 da home também aponta para lá."
     },
     "keywords": {
       "en": [
@@ -4384,6 +4384,248 @@ var LOTWISE_HELP_DATA = [
     },
     "related": [
       "learn-fvg",
+      "no-signals"
+    ]
+  },
+  {
+    "id": "learn-rsi",
+    "q": {
+      "en": "What is RSI?",
+      "de": "Was ist RSI?",
+      "tr": "RSI nedir?",
+      "ar": "ما هو RSI؟",
+      "es": "¿Qué es el RSI?",
+      "ru": "Что такое RSI?",
+      "pt": "O que é o RSI?"
+    },
+    "a": {
+      "en": "RSI(14) measures recent gains vs losses on a 0–100 scale. Classic labels use >70 / <30, but trends can keep RSI extreme. See Learn stage 3 – not a signal.",
+      "de": "RSI(14) misst jüngste Gewinne vs Verluste auf 0–100. Klassisch >70 / <30, aber Trends können RSI extrem halten. Siehe Lernen Stufe 3 – kein Signal.",
+      "tr": "RSI(14) son kazanç/kayıpları 0–100 ölçeğinde ölçer. Klasik >70 / <30; trendler RSI’yi ekstrem tutabilir. Öğren aşama 3 – sinyal değil.",
+      "ar": "RSI(14) يقيس المكاسب/الخسائر الأخيرة على مقياس 0–100. التصنيفات الكلاسيكية >70 / <30 وقد يبقى متطرفًا في الاتجاهات. انظر تعلّم المرحلة 3 – ليست إشارة.",
+      "es": "RSI(14) mide ganancias vs pérdidas recientes en 0–100. Clásico >70 / <30; en tendencias puede quedarse extremo. Ver Aprender etapa 3 – no es señal.",
+      "ru": "RSI(14) сравнивает недавние рост/падения на шкале 0–100. Классика >70 / <30; в тренде может долго оставаться экстремальным. См. Обучение ступень 3 – не сигнал.",
+      "pt": "RSI(14) mede ganhos vs perdas recentes em 0–100. Clássico >70 / <30; em tendências pode ficar extremo. Ver Aprender etapa 3 – não é sinal."
+    },
+    "keywords": {
+      "en": [
+        "rsi",
+        "overbought",
+        "oversold"
+      ],
+      "de": [
+        "rsi",
+        "overbought",
+        "oversold"
+      ],
+      "tr": [
+        "rsi"
+      ],
+      "ar": [
+        "rsi"
+      ],
+      "es": [
+        "rsi"
+      ],
+      "ru": [
+        "rsi"
+      ],
+      "pt": [
+        "rsi"
+      ]
+    },
+    "link": {
+      "path": "/learn/3/#ch-3-2",
+      "label": {
+        "en": "Learn · RSI",
+        "de": "Lernen · RSI",
+        "tr": "Öğren · RSI",
+        "ar": "تعلّم · RSI",
+        "es": "Aprender · RSI",
+        "ru": "Обучение · RSI",
+        "pt": "Aprender · RSI"
+      }
+    }
+  },
+  {
+    "id": "learn-atr",
+    "q": {
+      "en": "What is ATR?",
+      "de": "Was ist ATR?",
+      "tr": "ATR nedir?",
+      "ar": "ما هو ATR؟",
+      "es": "¿Qué es el ATR?",
+      "ru": "Что такое ATR?",
+      "pt": "O que é o ATR?"
+    },
+    "a": {
+      "en": "ATR(14) measures typical range / volatility. Mentions of 1–2×ATR stops in Learn are examples for study only – not advice. Stage 3.",
+      "de": "ATR(14) misst typische Range / Volatilität. 1–2×ATR-Stops in Lernen sind nur Lernbeispiele – keine Empfehlung. Stufe 3.",
+      "tr": "ATR(14) tipik range / volatilite ölçer. Öğren’deki 1–2×ATR stop örnekleri yalnızca çalışma içindir – tavsiye değil. Aşama 3.",
+      "ar": "ATR(14) يقيس المدى النموذجي / التقلب. إشارات 1–2×ATR في تعلّم أمثلة للدراسة فقط – ليست نصيحة. المرحلة 3.",
+      "es": "ATR(14) mide el rango típico / volatilidad. Las menciones de stops 1–2×ATR en Aprender son solo ejemplos de estudio – no consejo. Etapa 3.",
+      "ru": "ATR(14) измеряет типичный диапазон / волатильность. Упоминания стопов 1–2×ATR в Обучении — только учебные примеры. Ступень 3.",
+      "pt": "ATR(14) mede o range típico / volatilidade. Menções a stops 1–2×ATR em Aprender são só exemplos de estudo – não conselho. Etapa 3."
+    },
+    "keywords": {
+      "en": [
+        "atr",
+        "volatility",
+        "average true range"
+      ],
+      "de": [
+        "atr",
+        "volatilität"
+      ],
+      "tr": [
+        "atr"
+      ],
+      "ar": [
+        "atr"
+      ],
+      "es": [
+        "atr"
+      ],
+      "ru": [
+        "atr"
+      ],
+      "pt": [
+        "atr"
+      ]
+    },
+    "link": {
+      "path": "/learn/3/#ch-3-5",
+      "label": {
+        "en": "Learn · ATR",
+        "de": "Lernen · ATR",
+        "tr": "Öğren · ATR",
+        "ar": "تعلّم · ATR",
+        "es": "Aprender · ATR",
+        "ru": "Обучение · ATR",
+        "pt": "Aprender · ATR"
+      }
+    }
+  },
+  {
+    "id": "learn-api-keys",
+    "q": {
+      "en": "Does Lotwise need API keys?",
+      "de": "Braucht Lotwise API-Keys?",
+      "tr": "Lotwise API anahtarı ister mi?",
+      "ar": "هل يحتاج Lotwise مفاتيح API؟",
+      "es": "¿Lotwise necesita claves API?",
+      "ru": "Нужны ли Lotwise API-ключи?",
+      "pt": "O Lotwise precisa de chaves API?"
+    },
+    "a": {
+      "en": "No. Lotwise runs in your browser without exchange API access. If you create keys elsewhere, use least privilege and avoid withdraw unless you understand the risk. See Learn stage 7.",
+      "de": "Nein. Lotwise läuft im Browser ohne Exchange-API. Keys woanders: Least Privilege, kein Withdraw wenn unsicher. Siehe Lernen Stufe 7.",
+      "tr": "Hayır. Lotwise tarayıcıda exchange API’siz çalışır. Başka yerde key: en az yetki, emin değilseniz withdraw açmayın. Öğren aşama 7.",
+      "ar": "لا. Lotwise يعمل في المتصفح بلا وصول API للمنصة. إن أنشأت مفاتيح elsewhere فبأقل صلاحيات وتجنّب السحب إن لم تفهم المخاطر. انظر تعلّم المرحلة 7.",
+      "es": "No. Lotwise corre en el navegador sin API del exchange. Si creas claves en otro sitio, mínimo privilegio y evita withdraw si no entiendes el riesgo. Ver Aprender etapa 7.",
+      "ru": "Нет. Lotwise работает в браузере без API биржи. Ключи в другом месте — least privilege, без withdraw если не уверены. См. Обучение ступень 7.",
+      "pt": "Não. Lotwise roda no navegador sem API da exchange. Se criar chaves noutro sítio, least privilege e evite withdraw se não entender o risco. Ver Aprender etapa 7."
+    },
+    "keywords": {
+      "en": [
+        "api",
+        "api key",
+        "keys"
+      ],
+      "de": [
+        "api",
+        "api-key",
+        "schlüssel"
+      ],
+      "tr": [
+        "api",
+        "anahtar"
+      ],
+      "ar": [
+        "api",
+        "مفتاح"
+      ],
+      "es": [
+        "api",
+        "clave"
+      ],
+      "ru": [
+        "api",
+        "ключ"
+      ],
+      "pt": [
+        "api",
+        "chave"
+      ]
+    },
+    "link": {
+      "path": "/learn/7/#ch-7-3",
+      "label": {
+        "en": "Learn · API keys",
+        "de": "Lernen · API-Keys",
+        "tr": "Öğren · API",
+        "ar": "تعلّم · API",
+        "es": "Aprender · API",
+        "ru": "Обучение · API",
+        "pt": "Aprender · API"
+      }
+    }
+  },
+  {
+    "id": "learn-buy-sell-refuse",
+    "q": {
+      "en": "Should I buy or sell this setup?",
+      "de": "Soll ich dieses Setup kaufen oder verkaufen?",
+      "tr": "Bu kurulumu almalı mı satmalı mıyım?",
+      "ar": "هل أشتري أو أبيع هذا الإعداد؟",
+      "es": "¿Debo comprar o vender este setup?",
+      "ru": "Стоит ли покупать или продавать этот сетап?",
+      "pt": "Devo comprar ou vender este setup?"
+    },
+    "a": {
+      "en": "Lotwise does not give buy/sell recommendations or trading signals. Use Learn for concepts and Practice with a stop and fixed risk.",
+      "de": "Lotwise gibt keine Kauf-/Verkaufsempfehlungen oder Trading-Signale. Nutzen Lernen für Konzepte und Üben mit Stop und festem Risiko.",
+      "tr": "Lotwise al/sat tavsiyesi veya sinyal vermez. Kavramlar için Öğren; stop ve sabit riskle Pratik kullanın.",
+      "ar": "Lotwise لا يعطي توصيات شراء/بيع أو إشارات. استخدم تعلّم للمفاهيم والتدريب بوقف ومخاطرة ثابتة.",
+      "es": "Lotwise no da recomendaciones de compra/venta ni señales. Usa Aprender para conceptos y Práctica con stop y riesgo fijo.",
+      "ru": "Lotwise не даёт рекомендаций купить/продать и не сигналы. Используйте Обучение для понятий и Практику со стопом и фиксированным риском.",
+      "pt": "Lotwise não dá recomendações de compra/venda nem sinais. Use Aprender para conceitos e Prática com stop e risco fixo."
+    },
+    "keywords": {
+      "en": [
+        "buy",
+        "sell",
+        "should i buy",
+        "entry signal"
+      ],
+      "de": [
+        "kaufen",
+        "verkaufen",
+        "soll ich"
+      ],
+      "tr": [
+        "almalı",
+        "satmalı",
+        "sinyal"
+      ],
+      "ar": [
+        "أشتري",
+        "أبيع"
+      ],
+      "es": [
+        "comprar",
+        "vender"
+      ],
+      "ru": [
+        "купить",
+        "продать"
+      ],
+      "pt": [
+        "comprar",
+        "vender"
+      ]
+    },
+    "related": [
       "no-signals"
     ]
   }

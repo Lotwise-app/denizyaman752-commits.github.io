@@ -69,7 +69,24 @@ function snapshotBuilt() {
   }
   // Locale mirrors are generated at build time (not authored under src/)
   for (const lang of ["de", "tr", "ar", "es", "ru", "pt"]) {
-    for (const sub of ["index.html", path.join("trade", "index.html"), path.join("journal", "index.html"), path.join("learn", "index.html"), path.join("markets", "index.html"), path.join("news", "index.html"), path.join("kontakt", "index.html"), path.join("datenschutz", "index.html")]) {
+    const subs = [
+      "index.html",
+      path.join("trade", "index.html"),
+      path.join("journal", "index.html"),
+      path.join("learn", "index.html"),
+      path.join("learn", "1", "index.html"),
+      path.join("learn", "2", "index.html"),
+      path.join("learn", "3", "index.html"),
+      path.join("learn", "4", "index.html"),
+      path.join("learn", "5", "index.html"),
+      path.join("learn", "6", "index.html"),
+      path.join("learn", "7", "index.html"),
+      path.join("markets", "index.html"),
+      path.join("news", "index.html"),
+      path.join("kontakt", "index.html"),
+      path.join("datenschutz", "index.html"),
+    ];
+    for (const sub of subs) {
       const rel = path.join(lang, sub);
       const out = path.join(ROOT, rel);
       if (!fs.existsSync(out)) fail(`built locale missing: ${rel}`);

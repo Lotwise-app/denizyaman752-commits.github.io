@@ -3741,7 +3741,7 @@ var LOTWISE_HELP_DATA = [
       "pt": "O que \xE9 um FVG?"
     },
     "a": {
-      "en": "An FVG (Fair Value Gap) is a 3-candle imbalance: bull when High(c1) < Low(c3), bear when Low(c1) > High(c3). Price often retests or fills the zone; filled means the entire zone was traversed. See Learn chapter 7 \u2013 this is not a signal.",
+      "en": "An FVG (Fair Value Gap) is a 3-candle imbalance: bull when High(c1) < Low(c3), bear when Low(c1) > High(c3). Price often retests or fills the zone; filled means the entire zone was traversed. See Learn stage 4 \xB7 FVG \u2013 this is not a signal.",
       "de": "Ein FVG (Fair Value Gap) ist eine 3-Kerzen-Imbalance: bullisch bei High(c1) < Low(c3), b\xE4risch bei Low(c1) > High(c3). Preis testet die Zone oft erneut oder f\xFCllt sie; gef\xFCllt = gesamte Zone durchlaufen. Siehe Lernen Kapitel 7 \u2013 kein Signal.",
       "tr": "FVG (Fair Value Gap) 3 mumluk bir dengesizliktir: bull i\xE7in High(c1) < Low(c3), bear i\xE7in Low(c1) > High(c3). Fiyat s\u0131k\xE7a retest eder veya doldurur; dolu = t\xFCm b\xF6lge ge\xE7ilmi\u015Ftir. \xD6\u011Fren b\xF6l\xFCm 7 \u2013 sinyal de\u011Fil.",
       "ar": "FVG (Fair Value Gap) \u0639\u062F\u0645 \u062A\u0648\u0627\u0632\u0646 \u0645\u0646 3 \u0634\u0645\u0648\u0639: \u0635\u0627\u0639\u062F \u0639\u0646\u062F\u0645\u0627 High(c1) < Low(c3)\u060C \u0648\u0647\u0627\u0628\u0637 \u0639\u0646\u062F\u0645\u0627 Low(c1) > High(c3). \u0627\u0644\u0633\u0639\u0631 \u063A\u0627\u0644\u0628\u064B\u0627 \u064A\u0639\u064A\u062F \u0627\u0644\u0627\u062E\u062A\u0628\u0627\u0631 \u0623\u0648 \u064A\u0645\u0644\u0623\u061B \u0645\u0645\u062A\u0644\u0626 = \u0627\u062C\u062A\u064A\u0627\u0632 \u0627\u0644\u0645\u0646\u0637\u0642\u0629 \u0628\u0627\u0644\u0643\u0627\u0645\u0644. \u0627\u0646\u0638\u0631 \u062A\u0639\u0644\u0651\u0645 \u0627\u0644\u0641\u0635\u0644 7 \u2013 \u0644\u064A\u0633\u062A \u0625\u0634\u0627\u0631\u0629.",
@@ -3788,7 +3788,7 @@ var LOTWISE_HELP_DATA = [
       ]
     },
     "link": {
-      "path": "/learn/#ch-7",
+      "path": "/learn/4/#ch-4-6",
       "label": {
         "en": "Learn \xB7 FVG",
         "de": "Lernen \xB7 FVG",
@@ -3816,7 +3816,7 @@ var LOTWISE_HELP_DATA = [
       "pt": "O que \xE9 BOS?"
     },
     "a": {
-      "en": "BOS (Break of Structure) is a candle Close beyond the last swing high (uptrend) or last swing low (downtrend). A wick alone is not BOS. It means a trend-continuation idea \u2013 not a trade signal. Learn chapter 4.",
+      "en": "BOS (Break of Structure) is a candle Close beyond the last swing high (uptrend) or last swing low (downtrend). A wick alone is not BOS. It means a trend-continuation idea \u2013 not a trade signal. Learn stage 4 \xB7 BOS.",
       "de": "BOS (Break of Structure) ist ein Kerzen-Close jenseits des letzten Swing High (Aufw\xE4rtstrend) bzw. Swing Low (Abw\xE4rtstrend). Ein Docht allein ist kein BOS. Es ist eine Trendfortsetzungs-Idee \u2013 kein Signal. Lernen Kapitel 4.",
       "tr": "BOS (Break of Structure), y\xFCkseli\u015Fte son swing high veya d\xFC\u015F\xFC\u015Fte son swing low \xF6tesinde kapan\u0131\u015Ft\u0131r. Fitil tek ba\u015F\u0131na BOS de\u011Fildir. Trend devam\u0131 fikridir \u2013 sinyal de\u011Fil. \xD6\u011Fren b\xF6l\xFCm 4.",
       "ar": "BOS (Break of Structure) \u0647\u0648 \u0625\u063A\u0644\u0627\u0642 \u0634\u0645\u0639\u0629 \u0628\u0639\u062F \u0622\u062E\u0631 Swing high (\u0635\u0627\u0639\u062F) \u0623\u0648 Swing low (\u0647\u0627\u0628\u0637). \u0627\u0644\u0630\u064A\u0644 \u0648\u062D\u062F\u0647 \u0644\u064A\u0633 BOS. \u064A\u0639\u0646\u064A \u0641\u0643\u0631\u0629 \u0627\u0633\u062A\u0645\u0631\u0627\u0631 \u0627\u0644\u0627\u062A\u062C\u0627\u0647 \u2013 \u0644\u064A\u0633\u062A \u0625\u0634\u0627\u0631\u0629. \u062A\u0639\u0644\u0651\u0645 \u0627\u0644\u0641\u0635\u0644 4.",
@@ -3857,7 +3857,7 @@ var LOTWISE_HELP_DATA = [
       ]
     },
     "link": {
-      "path": "/learn/#ch-4",
+      "path": "/learn/4/#ch-4-2",
       "label": {
         "en": "Learn \xB7 BOS",
         "de": "Lernen \xB7 BOS",
@@ -3885,7 +3885,7 @@ var LOTWISE_HELP_DATA = [
       "pt": "O que \xE9 CHoCH?"
     },
     "a": {
-      "en": "CHoCH (Change of Character) is the first Close against the trend: in an uptrend, Close below the last HL; in a downtrend, Close above the last LH. It is the first sign the trend may reverse \u2013 not confirmation. Learn chapter 5.",
+      "en": "CHoCH (Change of Character) is the first Close against the trend: in an uptrend, Close below the last HL; in a downtrend, Close above the last LH. It is the first sign the trend may reverse \u2013 not confirmation. Learn stage 4 \xB7 CHoCH.",
       "de": "CHoCH (Change of Character) ist der erste Close gegen den Trend: im Aufw\xE4rtstrend Close unter dem letzten HL; im Abw\xE4rtstrend Close \xFCber dem letzten LH. Erstes Zeichen m\xF6glicher Umkehr \u2013 keine Best\xE4tigung. Lernen Kapitel 5.",
       "tr": "CHoCH (Change of Character), trende kar\u015F\u0131 ilk Close\u2019tur: y\xFCkseli\u015Fte son HL alt\u0131; d\xFC\u015F\xFC\u015Fte son LH \xFCst\xFC. Trend d\xF6nebilir uyar\u0131s\u0131 \u2013 onay de\u011Fil. \xD6\u011Fren b\xF6l\xFCm 5.",
       "ar": "CHoCH (Change of Character) \u0647\u0648 \u0623\u0648\u0644 \u0625\u063A\u0644\u0627\u0642 \u0636\u062F \u0627\u0644\u0627\u062A\u062C\u0627\u0647: \u0641\u064A \u0627\u0644\u0635\u0627\u0639\u062F \u062A\u062D\u062A \u0622\u062E\u0631 HL\u061B \u0648\u0641\u064A \u0627\u0644\u0647\u0627\u0628\u0637 \u0641\u0648\u0642 \u0622\u062E\u0631 LH. \u0623\u0648\u0644 \u0639\u0644\u0627\u0645\u0629 \u0623\u0646 \u0627\u0644\u0627\u062A\u062C\u0627\u0647 \u0642\u062F \u064A\u0646\u0639\u0643\u0633 \u2013 \u0644\u064A\u0633\u062A \u062A\u0623\u0643\u064A\u062F\u064B\u0627. \u062A\u0639\u0644\u0651\u0645 \u0627\u0644\u0641\u0635\u0644 5.",
@@ -3922,7 +3922,7 @@ var LOTWISE_HELP_DATA = [
       ]
     },
     "link": {
-      "path": "/learn/#ch-5",
+      "path": "/learn/4/#ch-4-3",
       "label": {
         "en": "Learn \xB7 CHoCH",
         "de": "Lernen \xB7 CHoCH",
@@ -3950,7 +3950,7 @@ var LOTWISE_HELP_DATA = [
       "pt": "O que \xE9 um Order Block?"
     },
     "a": {
-      "en": "An Order Block is the last opposite-color candle before a strong move that caused BOS (often the last red before a bullish BOS). The zone is that candle\u2019s High\u2013Low. It maps a possible area \u2013 not a buy/sell call. Learn chapter 8.",
+      "en": "An Order Block is the last opposite-color candle before a strong move that caused BOS (often the last red before a bullish BOS). The zone is that candle\u2019s High\u2013Low. It maps a possible area \u2013 not a buy/sell call. Learn stage 4 \xB7 Order Block.",
       "de": "Ein Order Block ist die letzte Gegenfarbe vor der starken Bewegung mit BOS (oft die letzte rote vor bullischem BOS). Zone = High\u2013Low dieser Kerze. M\xF6gliche Zone \u2013 kein Kauf-/Verkaufsruf. Lernen Kapitel 8.",
       "tr": "Order Block, BOS yaratan g\xFC\xE7l\xFC hareketten \xF6nceki son z\u0131t renk mumdur (s\u0131k\xE7a bull BOS \xF6ncesi son k\u0131rm\u0131z\u0131). B\xF6lge = High\u2013Low. Olas\u0131 alan haritas\u0131 \u2013 al/sat de\u011Fil. \xD6\u011Fren b\xF6l\xFCm 8.",
       "ar": "Order Block \u0647\u0648 \u0622\u062E\u0631 \u0634\u0645\u0639\u0629 \u0628\u0644\u0648\u0646 \u0645\u0639\u0627\u0643\u0633 \u0642\u0628\u0644 \u0627\u0644\u062D\u0631\u0643\u0629 \u0627\u0644\u0642\u0648\u064A\u0629 \u0627\u0644\u062A\u064A \u0633\u0628\u0628\u062A BOS (\u063A\u0627\u0644\u0628\u064B\u0627 \u0622\u062E\u0631 \u062D\u0645\u0631\u0627\u0621 \u0642\u0628\u0644 BOS \u0635\u0627\u0639\u062F). \u0627\u0644\u0645\u0646\u0637\u0642\u0629 = High\u2013Low. \u062E\u0631\u064A\u0637\u0629 \u0645\u0646\u0637\u0642\u0629 \u0645\u062D\u062A\u0645\u0644\u0629 \u2013 \u0644\u064A\u0633\u062A \u062A\u0648\u0635\u064A\u0629. \u062A\u0639\u0644\u0651\u0645 \u0627\u0644\u0641\u0635\u0644 8.",
@@ -3990,7 +3990,7 @@ var LOTWISE_HELP_DATA = [
       ]
     },
     "link": {
-      "path": "/learn/#ch-8",
+      "path": "/learn/4/#ch-4-7",
       "label": {
         "en": "Learn \xB7 Order Block",
         "de": "Lernen \xB7 Order Block",
@@ -4018,7 +4018,7 @@ var LOTWISE_HELP_DATA = [
       "pt": "O que \xE9 um Sweep?"
     },
     "a": {
-      "en": "A Sweep is a wick beyond liquidity (equal highs/lows or swing highs/lows) that then closes back inside. Lesson: don\u2019t put your stop exactly on those obvious highs and lows. Learn chapter 6 \u2013 not a signal.",
+      "en": "A Sweep is a wick beyond liquidity (equal highs/lows or swing highs/lows) that then closes back inside. Lesson: don\u2019t put your stop exactly on those obvious highs and lows. Learn stage 4 \xB7 Sweep \u2013 not a signal.",
       "de": "Ein Sweep ist ein Docht jenseits der Liquidit\xE4t (Equal Highs/Lows oder Swing Highs/Lows), der dann wieder innen schlie\xDFt. Lehre: Stop nicht genau auf diese offensichtlichen Extreme setzen. Lernen Kapitel 6 \u2013 kein Signal.",
       "tr": "Sweep, likidite (equal high/low veya swing high/low) \xF6tesine fitil at\u0131p i\xE7eri kapanmakt\u0131r. Ders: stop\u2019u tam o bariz u\xE7lara koymay\u0131n. \xD6\u011Fren b\xF6l\xFCm 6 \u2013 sinyal de\u011Fil.",
       "ar": "\u0627\u0644\u0640 Sweep \u0630\u064A\u0644 \u064A\u062A\u062C\u0627\u0648\u0632 \u0627\u0644\u0633\u064A\u0648\u0644\u0629 (\u0627\u0644\u0642\u0645\u0645/\u0627\u0644\u0642\u064A\u0639\u0627\u0646 \u0627\u0644\u0645\u062A\u0633\u0627\u0648\u064A\u0629 \u0623\u0648 \u0627\u0644\u0640 Swings) \u062B\u0645 \u064A\u063A\u0644\u0642 \u062F\u0627\u062E\u0644\u0627\u064B. \u0627\u0644\u062F\u0631\u0633: \u0644\u0627 \u062A\u0636\u0639 \u0627\u0644\u0633\u062A\u0648\u0628 \u062A\u0645\u0627\u0645\u064B\u0627 \u0639\u0644\u0649 \u062A\u0644\u0643 \u0627\u0644\u0623\u0637\u0631\u0627\u0641 \u0627\u0644\u0648\u0627\u0636\u062D\u0629. \u062A\u0639\u0644\u0651\u0645 \u0627\u0644\u0641\u0635\u0644 6 \u2013 \u0644\u064A\u0633\u062A \u0625\u0634\u0627\u0631\u0629.",
@@ -4058,7 +4058,7 @@ var LOTWISE_HELP_DATA = [
       ]
     },
     "link": {
-      "path": "/learn/#ch-6",
+      "path": "/learn/4/#ch-4-4",
       "label": {
         "en": "Learn \xB7 Sweep",
         "de": "Lernen \xB7 Sweep",
@@ -4086,7 +4086,7 @@ var LOTWISE_HELP_DATA = [
       "pt": "O que \xE9 liquidez em Aprender?"
     },
     "a": {
-      "en": "Here liquidity means stops resting above equal highs / swing highs and below equal lows / swing lows. Sweeps often take that pool. Learn chapter 6 \u2013 informational only.",
+      "en": "Here liquidity means stops resting above equal highs / swing highs and below equal lows / swing lows. Sweeps often take that pool. Learn stage 4 \xB7 Liquidity \u2013 informational only.",
       "de": "Hier meint Liquidit\xE4t Stops oberhalb Equal Highs / Swing Highs und unterhalb Equal Lows / Swing Lows. Sweeps nehmen diesen Pool oft. Lernen Kapitel 6 \u2013 nur Information.",
       "tr": "Burada likidite, equal high / swing high \xFCst\xFCnde ve equal low / swing low alt\u0131nda duran stop\u2019lard\u0131r. Sweep\u2019ler bu havuzu s\u0131k al\u0131r. \xD6\u011Fren b\xF6l\xFCm 6 \u2013 yaln\u0131zca bilgi.",
       "ar": "\u0647\u0646\u0627 \u0627\u0644\u0633\u064A\u0648\u0644\u0629 \u062A\u0639\u0646\u064A \u0627\u0644\u0633\u062A\u0648\u0628\u0627\u062A \u0641\u0648\u0642 \u0627\u0644\u0642\u0645\u0645 \u0627\u0644\u0645\u062A\u0633\u0627\u0648\u064A\u0629 / Swing highs \u0648\u062A\u062D\u062A \u0627\u0644\u0642\u064A\u0639\u0627\u0646 \u0627\u0644\u0645\u062A\u0633\u0627\u0648\u064A\u0629 / Swing lows. \u0627\u0644\u0640 Sweeps \u063A\u0627\u0644\u0628\u064B\u0627 \u062A\u0623\u062E\u0630 \u0647\u0630\u0627 \u0627\u0644\u062A\u062C\u0645\u0639. \u062A\u0639\u0644\u0651\u0645 \u0627\u0644\u0641\u0635\u0644 6 \u2013 \u0644\u0644\u0645\u0639\u0644\u0648\u0645\u0627\u062A \u0641\u0642\u0637.",
@@ -4128,7 +4128,7 @@ var LOTWISE_HELP_DATA = [
       ]
     },
     "link": {
-      "path": "/learn/#ch-6",
+      "path": "/learn/4/#ch-4-4",
       "label": {
         "en": "Learn \xB7 Liquidity",
         "de": "Lernen \xB7 Liquidit\xE4t",
@@ -4156,7 +4156,7 @@ var LOTWISE_HELP_DATA = [
       "pt": "O que s\xE3o HH, HL, LH e LL?"
     },
     "a": {
-      "en": "They label swings: higher high (HH), higher low (HL), lower high (LH), lower low (LL). Uptrend = HH + HL; downtrend = LH + LL; otherwise sideways. Learn chapter 3.",
+      "en": "They label swings: higher high (HH), higher low (HL), lower high (LH), lower low (LL). Uptrend = HH + HL; downtrend = LH + LL; otherwise sideways. Learn stage 4 \xB7 Swings.",
       "de": "Sie labeln Swings: higher high (HH), higher low (HL), lower high (LH), lower low (LL). Aufw\xE4rtstrend = HH + HL; Abw\xE4rtstrend = LH + LL; sonst seitw\xE4rts. Lernen Kapitel 3.",
       "tr": "Swing etiketleridir: higher high (HH), higher low (HL), lower high (LH), lower low (LL). Y\xFCkseli\u015F = HH + HL; d\xFC\u015F\xFC\u015F = LH + LL; aksi yatay. \xD6\u011Fren b\xF6l\xFCm 3.",
       "ar": "\u062A\u0633\u0645\u064A\u0627\u062A \u0644\u0644\u0640 Swings: higher high (HH) \u0648higher low (HL) \u0648lower high (LH) \u0648lower low (LL). \u0627\u0644\u0635\u0627\u0639\u062F = HH + HL\u061B \u0627\u0644\u0647\u0627\u0628\u0637 = LH + LL\u061B \u0648\u0625\u0644\u0627 \u0639\u0631\u0636\u064A. \u062A\u0639\u0644\u0651\u0645 \u0627\u0644\u0641\u0635\u0644 3.",
@@ -4216,7 +4216,7 @@ var LOTWISE_HELP_DATA = [
       ]
     },
     "link": {
-      "path": "/learn/#ch-3",
+      "path": "/learn/4/#ch-4-1",
       "label": {
         "en": "Learn \xB7 Structure",
         "de": "Lernen \xB7 Struktur",
@@ -4292,7 +4292,7 @@ var LOTWISE_HELP_DATA = [
       ]
     },
     "link": {
-      "path": "/learn/#ch-7",
+      "path": "/learn/4/#ch-4-6",
       "label": {
         "en": "Learn \xB7 FVG",
         "de": "Lernen \xB7 FVG",
@@ -4320,13 +4320,13 @@ var LOTWISE_HELP_DATA = [
       "pt": "Onde aprender termos de estrutura?"
     },
     "a": {
-      "en": "Open the Learn page for chapters on candles, swings, BOS, CHoCH, FVG and more, plus Replay practice. Homepage lesson 12 points there too.",
-      "de": "\xD6ffne die Lernen-Seite mit Kapiteln zu Kerzen, Swings, BOS, CHoCH, FVG und mehr plus Replay-\xDCbung. Lektion 12 auf der Startseite verweist ebenfalls dorthin.",
-      "tr": "Mumlar, swing, BOS, CHoCH, FVG ve daha fazlas\u0131 i\xE7in \xD6\u011Fren sayfas\u0131n\u0131 a\xE7\u0131n; Replay prati\u011Fi de var. Ana sayfa ders 12 de oraya y\xF6nlendirir.",
-      "ar": "\u0627\u0641\u062A\u062D \u0635\u0641\u062D\u0629 \u062A\u0639\u0644\u0651\u0645 \u0644\u0641\u0635\u0648\u0644 \u0639\u0646 \u0627\u0644\u0634\u0645\u0648\u0639 \u0648\u0627\u0644\u0640 Swings \u0648BOS \u0648CHoCH \u0648FVG \u0648\u063A\u064A\u0631\u0647\u0627 \u0645\u0639 \u062A\u0645\u0631\u064A\u0646 Replay. \u0627\u0644\u062F\u0631\u0633 12 \u0641\u064A \u0627\u0644\u0635\u0641\u062D\u0629 \u0627\u0644\u0631\u0626\u064A\u0633\u064A\u0629 \u064A\u0634\u064A\u0631 \u0625\u0644\u064A\u0647\u0627 \u0623\u064A\u0636\u064B\u0627.",
-      "es": "Abre Aprender para cap\xEDtulos sobre velas, swings, BOS, CHoCH, FVG y m\xE1s, con pr\xE1ctica en Replay. La lecci\xF3n 12 de la home tambi\xE9n enlaza all\xED.",
-      "ru": "\u041E\u0442\u043A\u0440\u043E\u0439\u0442\u0435 \u041E\u0431\u0443\u0447\u0435\u043D\u0438\u0435: \u0433\u043B\u0430\u0432\u044B \u043E \u0441\u0432\u0435\u0447\u0430\u0445, swings, BOS, CHoCH, FVG \u0438 \u043F\u0440\u0430\u043A\u0442\u0438\u043A\u0435 \u0432 Replay. \u0423\u0440\u043E\u043A 12 \u043D\u0430 \u0433\u043B\u0430\u0432\u043D\u043E\u0439 \u0442\u043E\u0436\u0435 \u0432\u0435\u0434\u0451\u0442 \u0442\u0443\u0434\u0430.",
-      "pt": "Abra Aprender para cap\xEDtulos sobre candles, swings, BOS, CHoCH, FVG e mais, com pr\xE1tica no Replay. A li\xE7\xE3o 12 da home tamb\xE9m aponta para l\xE1."
+      "en": "Open the Learn course (7 stages): basics, charts, indicators, market structure, sessions, risk and safety, plus Replay practice. Homepage lesson 12 points there too.",
+      "de": "\xD6ffne den Lernen-Kurs (7 Stufen): Basics, Charts, Indikatoren, Marktstruktur, Sessions, Risiko und Sicherheit plus Replay-\xDCbung. Lektion 12 auf der Startseite verweist ebenfalls dorthin.",
+      "tr": "\xD6\u011Fren kursunu a\xE7\u0131n (7 a\u015Fama): temeller, grafikler, g\xF6stergeler, piyasa yap\u0131s\u0131, seanslar, risk ve g\xFCvenlik; Replay prati\u011Fi de var. Ana sayfa ders 12 de oraya y\xF6nlendirir.",
+      "ar": "\u0627\u0641\u062A\u062D \u062F\u0648\u0631\u0629 \u062A\u0639\u0644\u0651\u0645 (7 \u0645\u0631\u0627\u062D\u0644): \u0627\u0644\u0623\u0633\u0627\u0633\u064A\u0627\u062A \u0648\u0627\u0644\u0631\u0633\u0648\u0645 \u0648\u0627\u0644\u0645\u0624\u0634\u0631\u0627\u062A \u0648\u0647\u064A\u0643\u0644 \u0627\u0644\u0633\u0648\u0642 \u0648\u0627\u0644\u062C\u0644\u0633\u0627\u062A \u0648\u0627\u0644\u0645\u062E\u0627\u0637\u0631 \u0648\u0627\u0644\u0623\u0645\u0627\u0646 \u0645\u0639 \u062A\u0645\u0631\u064A\u0646 Replay. \u0627\u0644\u062F\u0631\u0633 12 \u0641\u064A \u0627\u0644\u0635\u0641\u062D\u0629 \u0627\u0644\u0631\u0626\u064A\u0633\u064A\u0629 \u064A\u0634\u064A\u0631 \u0625\u0644\u064A\u0647\u0627 \u0623\u064A\u0636\u064B\u0627.",
+      "es": "Abre el curso Aprender (7 etapas): bases, gr\xE1ficos, indicadores, estructura, sesiones, riesgo y seguridad, con pr\xE1ctica en Replay. La lecci\xF3n 12 de la home tambi\xE9n enlaza all\xED.",
+      "ru": "\u041E\u0442\u043A\u0440\u043E\u0439\u0442\u0435 \u043A\u0443\u0440\u0441 \u041E\u0431\u0443\u0447\u0435\u043D\u0438\u0435 (7 \u0441\u0442\u0443\u043F\u0435\u043D\u0435\u0439): \u043E\u0441\u043D\u043E\u0432\u044B, \u0433\u0440\u0430\u0444\u0438\u043A\u0438, \u0438\u043D\u0434\u0438\u043A\u0430\u0442\u043E\u0440\u044B, \u0441\u0442\u0440\u0443\u043A\u0442\u0443\u0440\u0430, \u0441\u0435\u0441\u0441\u0438\u0438, \u0440\u0438\u0441\u043A \u0438 \u0431\u0435\u0437\u043E\u043F\u0430\u0441\u043D\u043E\u0441\u0442\u044C \u043F\u043B\u044E\u0441 Replay. \u0423\u0440\u043E\u043A 12 \u043D\u0430 \u0433\u043B\u0430\u0432\u043D\u043E\u0439 \u0442\u043E\u0436\u0435 \u0432\u0435\u0434\u0451\u0442 \u0442\u0443\u0434\u0430.",
+      "pt": "Abra o curso Aprender (7 etapas): bases, gr\xE1ficos, indicadores, estrutura, sess\xF5es, risco e seguran\xE7a, com pr\xE1tica no Replay. A li\xE7\xE3o 12 da home tamb\xE9m aponta para l\xE1."
     },
     "keywords": {
       "en": [
@@ -4381,6 +4381,248 @@ var LOTWISE_HELP_DATA = [
     },
     "related": [
       "learn-fvg",
+      "no-signals"
+    ]
+  },
+  {
+    "id": "learn-rsi",
+    "q": {
+      "en": "What is RSI?",
+      "de": "Was ist RSI?",
+      "tr": "RSI nedir?",
+      "ar": "\u0645\u0627 \u0647\u0648 RSI\u061F",
+      "es": "\xBFQu\xE9 es el RSI?",
+      "ru": "\u0427\u0442\u043E \u0442\u0430\u043A\u043E\u0435 RSI?",
+      "pt": "O que \xE9 o RSI?"
+    },
+    "a": {
+      "en": "RSI(14) measures recent gains vs losses on a 0\u2013100 scale. Classic labels use >70 / <30, but trends can keep RSI extreme. See Learn stage 3 \u2013 not a signal.",
+      "de": "RSI(14) misst j\xFCngste Gewinne vs Verluste auf 0\u2013100. Klassisch >70 / <30, aber Trends k\xF6nnen RSI extrem halten. Siehe Lernen Stufe 3 \u2013 kein Signal.",
+      "tr": "RSI(14) son kazan\xE7/kay\u0131plar\u0131 0\u2013100 \xF6l\xE7e\u011Finde \xF6l\xE7er. Klasik >70 / <30; trendler RSI\u2019yi ekstrem tutabilir. \xD6\u011Fren a\u015Fama 3 \u2013 sinyal de\u011Fil.",
+      "ar": "RSI(14) \u064A\u0642\u064A\u0633 \u0627\u0644\u0645\u0643\u0627\u0633\u0628/\u0627\u0644\u062E\u0633\u0627\u0626\u0631 \u0627\u0644\u0623\u062E\u064A\u0631\u0629 \u0639\u0644\u0649 \u0645\u0642\u064A\u0627\u0633 0\u2013100. \u0627\u0644\u062A\u0635\u0646\u064A\u0641\u0627\u062A \u0627\u0644\u0643\u0644\u0627\u0633\u064A\u0643\u064A\u0629 >70 / <30 \u0648\u0642\u062F \u064A\u0628\u0642\u0649 \u0645\u062A\u0637\u0631\u0641\u064B\u0627 \u0641\u064A \u0627\u0644\u0627\u062A\u062C\u0627\u0647\u0627\u062A. \u0627\u0646\u0638\u0631 \u062A\u0639\u0644\u0651\u0645 \u0627\u0644\u0645\u0631\u062D\u0644\u0629 3 \u2013 \u0644\u064A\u0633\u062A \u0625\u0634\u0627\u0631\u0629.",
+      "es": "RSI(14) mide ganancias vs p\xE9rdidas recientes en 0\u2013100. Cl\xE1sico >70 / <30; en tendencias puede quedarse extremo. Ver Aprender etapa 3 \u2013 no es se\xF1al.",
+      "ru": "RSI(14) \u0441\u0440\u0430\u0432\u043D\u0438\u0432\u0430\u0435\u0442 \u043D\u0435\u0434\u0430\u0432\u043D\u0438\u0435 \u0440\u043E\u0441\u0442/\u043F\u0430\u0434\u0435\u043D\u0438\u044F \u043D\u0430 \u0448\u043A\u0430\u043B\u0435 0\u2013100. \u041A\u043B\u0430\u0441\u0441\u0438\u043A\u0430 >70 / <30; \u0432 \u0442\u0440\u0435\u043D\u0434\u0435 \u043C\u043E\u0436\u0435\u0442 \u0434\u043E\u043B\u0433\u043E \u043E\u0441\u0442\u0430\u0432\u0430\u0442\u044C\u0441\u044F \u044D\u043A\u0441\u0442\u0440\u0435\u043C\u0430\u043B\u044C\u043D\u044B\u043C. \u0421\u043C. \u041E\u0431\u0443\u0447\u0435\u043D\u0438\u0435 \u0441\u0442\u0443\u043F\u0435\u043D\u044C 3 \u2013 \u043D\u0435 \u0441\u0438\u0433\u043D\u0430\u043B.",
+      "pt": "RSI(14) mede ganhos vs perdas recentes em 0\u2013100. Cl\xE1ssico >70 / <30; em tend\xEAncias pode ficar extremo. Ver Aprender etapa 3 \u2013 n\xE3o \xE9 sinal."
+    },
+    "keywords": {
+      "en": [
+        "rsi",
+        "overbought",
+        "oversold"
+      ],
+      "de": [
+        "rsi",
+        "overbought",
+        "oversold"
+      ],
+      "tr": [
+        "rsi"
+      ],
+      "ar": [
+        "rsi"
+      ],
+      "es": [
+        "rsi"
+      ],
+      "ru": [
+        "rsi"
+      ],
+      "pt": [
+        "rsi"
+      ]
+    },
+    "link": {
+      "path": "/learn/3/#ch-3-2",
+      "label": {
+        "en": "Learn \xB7 RSI",
+        "de": "Lernen \xB7 RSI",
+        "tr": "\xD6\u011Fren \xB7 RSI",
+        "ar": "\u062A\u0639\u0644\u0651\u0645 \xB7 RSI",
+        "es": "Aprender \xB7 RSI",
+        "ru": "\u041E\u0431\u0443\u0447\u0435\u043D\u0438\u0435 \xB7 RSI",
+        "pt": "Aprender \xB7 RSI"
+      }
+    }
+  },
+  {
+    "id": "learn-atr",
+    "q": {
+      "en": "What is ATR?",
+      "de": "Was ist ATR?",
+      "tr": "ATR nedir?",
+      "ar": "\u0645\u0627 \u0647\u0648 ATR\u061F",
+      "es": "\xBFQu\xE9 es el ATR?",
+      "ru": "\u0427\u0442\u043E \u0442\u0430\u043A\u043E\u0435 ATR?",
+      "pt": "O que \xE9 o ATR?"
+    },
+    "a": {
+      "en": "ATR(14) measures typical range / volatility. Mentions of 1\u20132\xD7ATR stops in Learn are examples for study only \u2013 not advice. Stage 3.",
+      "de": "ATR(14) misst typische Range / Volatilit\xE4t. 1\u20132\xD7ATR-Stops in Lernen sind nur Lernbeispiele \u2013 keine Empfehlung. Stufe 3.",
+      "tr": "ATR(14) tipik range / volatilite \xF6l\xE7er. \xD6\u011Fren\u2019deki 1\u20132\xD7ATR stop \xF6rnekleri yaln\u0131zca \xE7al\u0131\u015Fma i\xE7indir \u2013 tavsiye de\u011Fil. A\u015Fama 3.",
+      "ar": "ATR(14) \u064A\u0642\u064A\u0633 \u0627\u0644\u0645\u062F\u0649 \u0627\u0644\u0646\u0645\u0648\u0630\u062C\u064A / \u0627\u0644\u062A\u0642\u0644\u0628. \u0625\u0634\u0627\u0631\u0627\u062A 1\u20132\xD7ATR \u0641\u064A \u062A\u0639\u0644\u0651\u0645 \u0623\u0645\u062B\u0644\u0629 \u0644\u0644\u062F\u0631\u0627\u0633\u0629 \u0641\u0642\u0637 \u2013 \u0644\u064A\u0633\u062A \u0646\u0635\u064A\u062D\u0629. \u0627\u0644\u0645\u0631\u062D\u0644\u0629 3.",
+      "es": "ATR(14) mide el rango t\xEDpico / volatilidad. Las menciones de stops 1\u20132\xD7ATR en Aprender son solo ejemplos de estudio \u2013 no consejo. Etapa 3.",
+      "ru": "ATR(14) \u0438\u0437\u043C\u0435\u0440\u044F\u0435\u0442 \u0442\u0438\u043F\u0438\u0447\u043D\u044B\u0439 \u0434\u0438\u0430\u043F\u0430\u0437\u043E\u043D / \u0432\u043E\u043B\u0430\u0442\u0438\u043B\u044C\u043D\u043E\u0441\u0442\u044C. \u0423\u043F\u043E\u043C\u0438\u043D\u0430\u043D\u0438\u044F \u0441\u0442\u043E\u043F\u043E\u0432 1\u20132\xD7ATR \u0432 \u041E\u0431\u0443\u0447\u0435\u043D\u0438\u0438 \u2014 \u0442\u043E\u043B\u044C\u043A\u043E \u0443\u0447\u0435\u0431\u043D\u044B\u0435 \u043F\u0440\u0438\u043C\u0435\u0440\u044B. \u0421\u0442\u0443\u043F\u0435\u043D\u044C 3.",
+      "pt": "ATR(14) mede o range t\xEDpico / volatilidade. Men\xE7\xF5es a stops 1\u20132\xD7ATR em Aprender s\xE3o s\xF3 exemplos de estudo \u2013 n\xE3o conselho. Etapa 3."
+    },
+    "keywords": {
+      "en": [
+        "atr",
+        "volatility",
+        "average true range"
+      ],
+      "de": [
+        "atr",
+        "volatilit\xE4t"
+      ],
+      "tr": [
+        "atr"
+      ],
+      "ar": [
+        "atr"
+      ],
+      "es": [
+        "atr"
+      ],
+      "ru": [
+        "atr"
+      ],
+      "pt": [
+        "atr"
+      ]
+    },
+    "link": {
+      "path": "/learn/3/#ch-3-5",
+      "label": {
+        "en": "Learn \xB7 ATR",
+        "de": "Lernen \xB7 ATR",
+        "tr": "\xD6\u011Fren \xB7 ATR",
+        "ar": "\u062A\u0639\u0644\u0651\u0645 \xB7 ATR",
+        "es": "Aprender \xB7 ATR",
+        "ru": "\u041E\u0431\u0443\u0447\u0435\u043D\u0438\u0435 \xB7 ATR",
+        "pt": "Aprender \xB7 ATR"
+      }
+    }
+  },
+  {
+    "id": "learn-api-keys",
+    "q": {
+      "en": "Does Lotwise need API keys?",
+      "de": "Braucht Lotwise API-Keys?",
+      "tr": "Lotwise API anahtar\u0131 ister mi?",
+      "ar": "\u0647\u0644 \u064A\u062D\u062A\u0627\u062C Lotwise \u0645\u0641\u0627\u062A\u064A\u062D API\u061F",
+      "es": "\xBFLotwise necesita claves API?",
+      "ru": "\u041D\u0443\u0436\u043D\u044B \u043B\u0438 Lotwise API-\u043A\u043B\u044E\u0447\u0438?",
+      "pt": "O Lotwise precisa de chaves API?"
+    },
+    "a": {
+      "en": "No. Lotwise runs in your browser without exchange API access. If you create keys elsewhere, use least privilege and avoid withdraw unless you understand the risk. See Learn stage 7.",
+      "de": "Nein. Lotwise l\xE4uft im Browser ohne Exchange-API. Keys woanders: Least Privilege, kein Withdraw wenn unsicher. Siehe Lernen Stufe 7.",
+      "tr": "Hay\u0131r. Lotwise taray\u0131c\u0131da exchange API\u2019siz \xE7al\u0131\u015F\u0131r. Ba\u015Fka yerde key: en az yetki, emin de\u011Filseniz withdraw a\xE7may\u0131n. \xD6\u011Fren a\u015Fama 7.",
+      "ar": "\u0644\u0627. Lotwise \u064A\u0639\u0645\u0644 \u0641\u064A \u0627\u0644\u0645\u062A\u0635\u0641\u062D \u0628\u0644\u0627 \u0648\u0635\u0648\u0644 API \u0644\u0644\u0645\u0646\u0635\u0629. \u0625\u0646 \u0623\u0646\u0634\u0623\u062A \u0645\u0641\u0627\u062A\u064A\u062D elsewhere \u0641\u0628\u0623\u0642\u0644 \u0635\u0644\u0627\u062D\u064A\u0627\u062A \u0648\u062A\u062C\u0646\u0651\u0628 \u0627\u0644\u0633\u062D\u0628 \u0625\u0646 \u0644\u0645 \u062A\u0641\u0647\u0645 \u0627\u0644\u0645\u062E\u0627\u0637\u0631. \u0627\u0646\u0638\u0631 \u062A\u0639\u0644\u0651\u0645 \u0627\u0644\u0645\u0631\u062D\u0644\u0629 7.",
+      "es": "No. Lotwise corre en el navegador sin API del exchange. Si creas claves en otro sitio, m\xEDnimo privilegio y evita withdraw si no entiendes el riesgo. Ver Aprender etapa 7.",
+      "ru": "\u041D\u0435\u0442. Lotwise \u0440\u0430\u0431\u043E\u0442\u0430\u0435\u0442 \u0432 \u0431\u0440\u0430\u0443\u0437\u0435\u0440\u0435 \u0431\u0435\u0437 API \u0431\u0438\u0440\u0436\u0438. \u041A\u043B\u044E\u0447\u0438 \u0432 \u0434\u0440\u0443\u0433\u043E\u043C \u043C\u0435\u0441\u0442\u0435 \u2014 least privilege, \u0431\u0435\u0437 withdraw \u0435\u0441\u043B\u0438 \u043D\u0435 \u0443\u0432\u0435\u0440\u0435\u043D\u044B. \u0421\u043C. \u041E\u0431\u0443\u0447\u0435\u043D\u0438\u0435 \u0441\u0442\u0443\u043F\u0435\u043D\u044C 7.",
+      "pt": "N\xE3o. Lotwise roda no navegador sem API da exchange. Se criar chaves noutro s\xEDtio, least privilege e evite withdraw se n\xE3o entender o risco. Ver Aprender etapa 7."
+    },
+    "keywords": {
+      "en": [
+        "api",
+        "api key",
+        "keys"
+      ],
+      "de": [
+        "api",
+        "api-key",
+        "schl\xFCssel"
+      ],
+      "tr": [
+        "api",
+        "anahtar"
+      ],
+      "ar": [
+        "api",
+        "\u0645\u0641\u062A\u0627\u062D"
+      ],
+      "es": [
+        "api",
+        "clave"
+      ],
+      "ru": [
+        "api",
+        "\u043A\u043B\u044E\u0447"
+      ],
+      "pt": [
+        "api",
+        "chave"
+      ]
+    },
+    "link": {
+      "path": "/learn/7/#ch-7-3",
+      "label": {
+        "en": "Learn \xB7 API keys",
+        "de": "Lernen \xB7 API-Keys",
+        "tr": "\xD6\u011Fren \xB7 API",
+        "ar": "\u062A\u0639\u0644\u0651\u0645 \xB7 API",
+        "es": "Aprender \xB7 API",
+        "ru": "\u041E\u0431\u0443\u0447\u0435\u043D\u0438\u0435 \xB7 API",
+        "pt": "Aprender \xB7 API"
+      }
+    }
+  },
+  {
+    "id": "learn-buy-sell-refuse",
+    "q": {
+      "en": "Should I buy or sell this setup?",
+      "de": "Soll ich dieses Setup kaufen oder verkaufen?",
+      "tr": "Bu kurulumu almal\u0131 m\u0131 satmal\u0131 m\u0131y\u0131m?",
+      "ar": "\u0647\u0644 \u0623\u0634\u062A\u0631\u064A \u0623\u0648 \u0623\u0628\u064A\u0639 \u0647\u0630\u0627 \u0627\u0644\u0625\u0639\u062F\u0627\u062F\u061F",
+      "es": "\xBFDebo comprar o vender este setup?",
+      "ru": "\u0421\u0442\u043E\u0438\u0442 \u043B\u0438 \u043F\u043E\u043A\u0443\u043F\u0430\u0442\u044C \u0438\u043B\u0438 \u043F\u0440\u043E\u0434\u0430\u0432\u0430\u0442\u044C \u044D\u0442\u043E\u0442 \u0441\u0435\u0442\u0430\u043F?",
+      "pt": "Devo comprar ou vender este setup?"
+    },
+    "a": {
+      "en": "Lotwise does not give buy/sell recommendations or trading signals. Use Learn for concepts and Practice with a stop and fixed risk.",
+      "de": "Lotwise gibt keine Kauf-/Verkaufsempfehlungen oder Trading-Signale. Nutzen Lernen f\xFCr Konzepte und \xDCben mit Stop und festem Risiko.",
+      "tr": "Lotwise al/sat tavsiyesi veya sinyal vermez. Kavramlar i\xE7in \xD6\u011Fren; stop ve sabit riskle Pratik kullan\u0131n.",
+      "ar": "Lotwise \u0644\u0627 \u064A\u0639\u0637\u064A \u062A\u0648\u0635\u064A\u0627\u062A \u0634\u0631\u0627\u0621/\u0628\u064A\u0639 \u0623\u0648 \u0625\u0634\u0627\u0631\u0627\u062A. \u0627\u0633\u062A\u062E\u062F\u0645 \u062A\u0639\u0644\u0651\u0645 \u0644\u0644\u0645\u0641\u0627\u0647\u064A\u0645 \u0648\u0627\u0644\u062A\u062F\u0631\u064A\u0628 \u0628\u0648\u0642\u0641 \u0648\u0645\u062E\u0627\u0637\u0631\u0629 \u062B\u0627\u0628\u062A\u0629.",
+      "es": "Lotwise no da recomendaciones de compra/venta ni se\xF1ales. Usa Aprender para conceptos y Pr\xE1ctica con stop y riesgo fijo.",
+      "ru": "Lotwise \u043D\u0435 \u0434\u0430\u0451\u0442 \u0440\u0435\u043A\u043E\u043C\u0435\u043D\u0434\u0430\u0446\u0438\u0439 \u043A\u0443\u043F\u0438\u0442\u044C/\u043F\u0440\u043E\u0434\u0430\u0442\u044C \u0438 \u043D\u0435 \u0441\u0438\u0433\u043D\u0430\u043B\u044B. \u0418\u0441\u043F\u043E\u043B\u044C\u0437\u0443\u0439\u0442\u0435 \u041E\u0431\u0443\u0447\u0435\u043D\u0438\u0435 \u0434\u043B\u044F \u043F\u043E\u043D\u044F\u0442\u0438\u0439 \u0438 \u041F\u0440\u0430\u043A\u0442\u0438\u043A\u0443 \u0441\u043E \u0441\u0442\u043E\u043F\u043E\u043C \u0438 \u0444\u0438\u043A\u0441\u0438\u0440\u043E\u0432\u0430\u043D\u043D\u044B\u043C \u0440\u0438\u0441\u043A\u043E\u043C.",
+      "pt": "Lotwise n\xE3o d\xE1 recomenda\xE7\xF5es de compra/venda nem sinais. Use Aprender para conceitos e Pr\xE1tica com stop e risco fixo."
+    },
+    "keywords": {
+      "en": [
+        "buy",
+        "sell",
+        "should i buy",
+        "entry signal"
+      ],
+      "de": [
+        "kaufen",
+        "verkaufen",
+        "soll ich"
+      ],
+      "tr": [
+        "almal\u0131",
+        "satmal\u0131",
+        "sinyal"
+      ],
+      "ar": [
+        "\u0623\u0634\u062A\u0631\u064A",
+        "\u0623\u0628\u064A\u0639"
+      ],
+      "es": [
+        "comprar",
+        "vender"
+      ],
+      "ru": [
+        "\u043A\u0443\u043F\u0438\u0442\u044C",
+        "\u043F\u0440\u043E\u0434\u0430\u0442\u044C"
+      ],
+      "pt": [
+        "comprar",
+        "vender"
+      ]
+    },
+    "related": [
       "no-signals"
     ]
   }

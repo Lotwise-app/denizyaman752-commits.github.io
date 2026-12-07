@@ -1,0 +1,558 @@
+/**
+ * Lotwise Learn course renderer – overview + stage pages.
+ * Expects LotwiseLearnCourse (course-data.js) and body[data-learn-page].
+ */
+(function () {
+  "use strict";
+
+  var COURSE = typeof LotwiseLearnCourse !== "undefined" ? LotwiseLearnCourse : null;
+  var PROGRESS_KEY = "lw_learn_progress";
+  var PLAN_KEY = "lw_learn_plan";
+
+  function pageLang() {
+    var l = (document.documentElement.getAttribute("lang") || "en").toLowerCase();
+    if (l.indexOf("pt") === 0) return "pt";
+    l = l.slice(0, 2);
+    return l || "en";
+  }
+
+  function tt(obj) {
+    if (!obj) return "";
+    if (typeof obj === "string") return obj;
+    var lang = pageLang();
+    return obj[lang] != null ? obj[lang] : (obj.en != null ? obj.en : "");
+  }
+
+  function ui(key) {
+    if (!COURSE || !COURSE.ui) return key;
+    var pack = COURSE.ui[pageLang()] || COURSE.ui.en;
+    return (pack && pack[key] != null) ? pack[key] : ((COURSE.ui.en && COURSE.ui.en[key]) || key);
+  }
+
+  function esc(s) {
+    return String(s == null ? "" : s)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  function fmt(tpl, map) {
+    return String(tpl).replace(/\{(\w+)\}/g, function (_, k) {
+      return map[k] != null ? map[k] : "";
+    });
+  }
+
+  function loadProgress() {
+    try {
+      var raw = localStorage.getItem(PROGRESS_KEY);
+      if (!raw) return { completed: {}, stageTests: {} };
+      var j = JSON.parse(raw);
+      if (!j || typeof j !== "object") return { completed: {}, stageTests: {} };
+      return {
+        completed: j.completed && typeof j.completed === "object" ? j.completed : {},
+        stageTests: j.stageTests && typeof j.stageTests === "object" ? j.stageTests : {}
+      };
+    } catch (e) {
+      return { completed: {}, stageTests: {} };
+    }
+  }
+
+  function saveProgress(p) {
+    try {
+      localStorage.setItem(PROGRESS_KEY, JSON.stringify(p));
+    } catch (e) {}
+  }
+
+  function allChapterIds() {
+    var ids = [];
+    if (!COURSE) return ids;
+    COURSE.stages.forEach(function (st) {
+      (st.chapters || []).forEach(function (id) { ids.push(id); });
+    });
+    return ids;
+  }
+
+  function progressCounts(p) {
+    var ids = allChapterIds();
+    var done = 0;
+    ids.forEach(function (id) { if (p.completed[id]) done += 1; });
+    return { x: done, y: ids.length };
+  }
+
+  function basePrefix() {
+    // overview: ../  or  stage: ../../ (en) ; locale adds one more via rewritten script paths
+    var page = document.body.getAttribute("data-learn-page");
+    if (page === "stage") return "../../";
+    return "../";
+  }
+
+  function learnRoot() {
+    var page = document.body.getAttribute("data-learn-page");
+    return page === "stage" ? "../" : "./";
+  }
+
+  function tradeHref() {
+    return basePrefix() + "trade/?mode=replay&learn=1";
+  }
+
+  function calcHref() {
+    return basePrefix();
+  }
+
+  function candle(x, o, h, l, c, w) {
+    w = w || 10;
+    var up = c >= o;
+    var col = up ? "#22C55E" : "#EF4444";
+    var top = Math.min(o, c), bot = Math.max(o, c);
+    return '<line x1="' + x + '" y1="' + h + '" x2="' + x + '" y2="' + l + '" stroke="' + col + '" stroke-width="1.5" stroke-linecap="round"/>' +
+      '<rect x="' + (x - w / 2) + '" y="' + top + '" width="' + w + '" height="' + Math.max(2, bot - top) + '" fill="' + col + '" rx="1"/>';
+  }
+
+  function svgFrame(inner, aria) {
+    // dir=ltr keeps candle geometry LTR even on Arabic pages
+    return '<svg viewBox="0 0 280 140" role="img" aria-label="' + esc(aria || "") + '" direction="ltr" style="direction:ltr">' +
+      '<rect width="280" height="140" fill="#0B1220"/>' +
+      '<line x1="16" y1="120" x2="264" y2="120" stroke="#24314F"/>' +
+      '<line x1="16" y1="20" x2="16" y2="120" stroke="#24314F"/>' +
+      inner + "</svg>";
+  }
+
+  function figFor(fig, longL, shortL) {
+    var longInner = "";
+    var shortInner = "";
+    var f = fig || "generic";
+    if (f === "candles" || f === "spotFutures" || f === "longShort") {
+      longInner = candle(70, 80, 40, 110, 55) + '<text x="100" y="50" fill="#93A2C0" font-size="11">O H L C</text>';
+      shortInner = candle(70, 50, 35, 105, 85) + '<text x="100" y="50" fill="#93A2C0" font-size="11">O H L C</text>';
+    } else if (f === "swings") {
+      longInner = '<path d="M30 100 L70 70 L110 85 L150 45 L190 60 L230 30" fill="none" stroke="#22C55E" stroke-width="2"/>' +
+        '<text x="150" y="28" fill="#93C5FD" font-size="11">HH · HL</text>';
+      shortInner = '<path d="M30 30 L70 55 L110 40 L150 80 L190 65 L230 105" fill="none" stroke="#EF4444" stroke-width="2"/>' +
+        '<text x="150" y="122" fill="#FCA5A5" font-size="11">LH · LL</text>';
+    } else if (f === "bos") {
+      longInner = candle(50, 90, 70, 100, 80) + candle(90, 75, 40, 85, 50) + candle(130, 55, 35, 70, 45) +
+        '<line x1="90" y1="40" x2="170" y2="40" stroke="#F59E0B" stroke-dasharray="4 3"/>' +
+        '<text x="175" y="44" fill="#F59E0B" font-size="11">BOS</text>';
+      shortInner = candle(50, 50, 40, 70, 60) + candle(90, 65, 55, 100, 90) + candle(130, 85, 75, 110, 100) +
+        '<line x1="90" y1="100" x2="170" y2="100" stroke="#F59E0B" stroke-dasharray="4 3"/>' +
+        '<text x="175" y="104" fill="#F59E0B" font-size="11">BOS</text>';
+    } else if (f === "choch") {
+      longInner = '<path d="M30 100 L80 50 L120 70 L160 40" fill="none" stroke="#22C55E" stroke-width="2"/>' +
+        '<line x1="120" y1="70" x2="210" y2="70" stroke="#F59E0B" stroke-dasharray="4 3"/>' +
+        '<text x="150" y="60" fill="#F59E0B" font-size="11">CHoCH</text>';
+      shortInner = '<path d="M30 40 L80 90 L120 70 L160 100" fill="none" stroke="#EF4444" stroke-width="2"/>' +
+        '<line x1="120" y1="70" x2="210" y2="70" stroke="#F59E0B" stroke-dasharray="4 3"/>' +
+        '<text x="150" y="60" fill="#F59E0B" font-size="11">CHoCH</text>';
+    } else if (f === "liq") {
+      longInner = candle(50, 70, 55, 85, 75) + candle(90, 75, 60, 90, 80) + candle(130, 80, 50, 110, 70) +
+        '<text x="100" y="122" fill="#FCA5A5" font-size="11">Sweep</text>';
+      shortInner = candle(50, 70, 55, 85, 65) + candle(90, 60, 50, 75, 55) + candle(130, 55, 30, 90, 60) +
+        '<text x="100" y="28" fill="#FCA5A5" font-size="11">Sweep</text>';
+    } else if (f === "fvg" || f === "disp") {
+      longInner = candle(50, 95, 85, 105, 90) + candle(100, 85, 40, 90, 50) + candle(150, 55, 35, 70, 45) +
+        '<rect x="55" y="70" width="95" height="15" fill="rgba(34,197,94,.25)" stroke="#22C55E"/>' +
+        '<text x="70" y="82" fill="#86EFAC" font-size="10">FVG</text>';
+      shortInner = candle(50, 45, 35, 55, 50) + candle(100, 55, 50, 100, 90) + candle(150, 85, 75, 100, 95) +
+        '<rect x="55" y="55" width="95" height="20" fill="rgba(239,68,68,.25)" stroke="#EF4444"/>' +
+        '<text x="70" y="70" fill="#FCA5A5" font-size="10">FVG</text>';
+    } else if (f === "ob") {
+      // Bullish OB: last bearish (red) candle, then bullish displacement up
+      longInner = candle(50, 80, 55, 95, 70) + candle(100, 72, 40, 78, 48) + candle(150, 50, 28, 58, 36) +
+        '<rect x="40" y="70" width="20" height="25" fill="rgba(239,68,68,.25)" stroke="#EF4444"/>' +
+        '<text x="70" y="48" fill="#93C5FD" font-size="10">OB</text>';
+      // Bearish OB: last bullish (green) candle, then bearish displacement down
+      shortInner = candle(50, 55, 45, 70, 65) + candle(100, 68, 60, 100, 92) + candle(150, 90, 80, 110, 102) +
+        '<rect x="40" y="45" width="20" height="25" fill="rgba(34,197,94,.25)" stroke="#22C55E"/>' +
+        '<text x="70" y="40" fill="#93C5FD" font-size="10">OB</text>';
+    } else if (f === "pd") {
+      longInner = '<rect x="40" y="70" width="200" height="40" fill="rgba(34,197,94,.15)" stroke="#22C55E"/>' +
+        '<text x="100" y="95" fill="#86EFAC" font-size="12">Discount</text>';
+      shortInner = '<rect x="40" y="30" width="200" height="40" fill="rgba(239,68,68,.15)" stroke="#EF4444"/>' +
+        '<text x="105" y="55" fill="#FCA5A5" font-size="12">Premium</text>';
+    } else if (f === "flow") {
+      longInner = '<text x="30" y="40" fill="#93C5FD" font-size="11">1 Sweep</text>' +
+        '<text x="30" y="60" fill="#93C5FD" font-size="11">2 CHoCH</text>' +
+        '<text x="30" y="80" fill="#93C5FD" font-size="11">3 Retest FVG/OB</text>' +
+        '<text x="30" y="100" fill="#93A2C0" font-size="11">4 Stop · size</text>';
+      shortInner = '<text x="30" y="40" fill="#FCA5A5" font-size="11">1 Sweep</text>' +
+        '<text x="30" y="60" fill="#FCA5A5" font-size="11">2 CHoCH</text>' +
+        '<text x="30" y="80" fill="#FCA5A5" font-size="11">3 Retest FVG/OB</text>' +
+        '<text x="30" y="100" fill="#93A2C0" font-size="11">4 Stop · size</text>';
+    } else if (f === "orders" || f === "fees" || f === "book" || f === "margin" || f === "funding") {
+      longInner = '<text x="30" y="50" fill="#93C5FD" font-size="12">' + esc(longL) + "</text>" +
+        candle(200, 80, 50, 100, 60);
+      shortInner = '<text x="30" y="50" fill="#FCA5A5" font-size="12">' + esc(shortL) + "</text>" +
+        candle(200, 50, 40, 100, 85);
+    } else if (f === "patterns") {
+      longInner = candle(60, 90, 70, 100, 80) + candle(110, 85, 40, 100, 50) +
+        '<text x="140" y="50" fill="#86EFAC" font-size="11">Engulf</text>';
+      shortInner = candle(80, 70, 35, 110, 75) +
+        '<text x="140" y="50" fill="#FCA5A5" font-size="11">Pin</text>';
+    } else if (f === "rsi" || f === "macd" || f === "ma" || f === "vwap" || f === "atr" || f === "bb" || f === "lag") {
+      longInner = '<path d="M30 90 L70 70 L110 75 L150 50 L190 55 L230 40" fill="none" stroke="#3B82F6" stroke-width="2"/>' +
+        '<text x="40" y="30" fill="#93A2C0" font-size="11">' + esc(longL) + "</text>";
+      shortInner = '<path d="M30 40 L70 55 L110 50 L150 80 L190 75 L230 100" fill="none" stroke="#A78BFA" stroke-width="2"/>' +
+        '<text x="40" y="120" fill="#93A2C0" font-size="11">' + esc(shortL) + "</text>";
+    } else {
+      longInner = candle(90, 80, 45, 105, 55) + '<text x="140" y="50" fill="#93C5FD" font-size="11">' + esc(longL) + "</text>";
+      shortInner = candle(90, 55, 40, 105, 90) + '<text x="140" y="50" fill="#FCA5A5" font-size="11">' + esc(shortL) + "</text>";
+    }
+    var html = '<div class="duo">';
+    html += '<div class="fig">' + svgFrame(longInner, longL) + '<p class="fig-cap">' + esc(longL) + "</p></div>";
+    html += '<div class="fig">' + svgFrame(shortInner, shortL) + '<p class="fig-cap">' + esc(shortL) + "</p></div>";
+    html += "</div>";
+    return html;
+  }
+
+  function quizHtml(chId, quiz, prefix) {
+    if (!quiz || !quiz.length) return "";
+    var blocks = "";
+    quiz.forEach(function (item, qi) {
+      var name = (prefix || "q") + "_" + chId.replace(".", "_") + "_" + qi;
+      var opts = "";
+      (item.a || []).forEach(function (opt, ai) {
+        opts += '<label><input type="radio" name="' + name + '" value="' + ai + '"> <span>' + esc(tt(opt)) + "</span></label>";
+      });
+      blocks += '<div class="qblock" data-cid="' + esc(chId) + '" data-qi="' + qi + '"><p>' + esc(tt(item.q)) +
+        '</p><div class="qopts">' + opts + '</div><button type="button" class="btn qcheck" data-cid="' + esc(chId) +
+        '" data-qi="' + qi + '">' + esc(ui("check")) + '</button><p class="qmsg" id="qm_' + name + '"></p></div>';
+    });
+    return '<div class="quiz"><h3>' + esc(ui("quiz")) + "</h3>" + blocks + "</div>";
+  }
+
+  function wireQuizzes(root, chapterMap) {
+    root.querySelectorAll(".qcheck").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var cid = btn.getAttribute("data-cid");
+        var qi = parseInt(btn.getAttribute("data-qi"), 10);
+        var ch = chapterMap[cid];
+        if (!ch || !ch.quiz || !ch.quiz[qi]) return;
+        var item = ch.quiz[qi];
+        var name = "q_" + cid.replace(".", "_") + "_" + qi;
+        var picked = root.querySelector('input[name="' + name + '"]:checked');
+        var msg = document.getElementById("qm_" + name);
+        if (!msg) return;
+        if (!picked) {
+          msg.className = "qmsg bad";
+          msg.textContent = ui("wrong");
+          return;
+        }
+        var ok = parseInt(picked.value, 10) === item.c;
+        msg.className = "qmsg " + (ok ? "ok" : "bad");
+        msg.textContent = (ok ? ui("correct") : ui("wrong")) + " " + tt(item.x);
+      });
+    });
+  }
+
+  function chapterArticle(ch, prog) {
+    var anchor = "ch-" + ch.id.replace(".", "-");
+    var done = !!(prog.completed && prog.completed[ch.id]);
+    var html = '<article class="chapter" id="' + anchor + '" data-ch="' + esc(ch.id) + '">';
+    html += "<h2>" + esc(ch.id + " · " + tt(ch.title)) + (done ? ' <span class="done-mark" title="' + esc(ui("done")) + '">✓</span>' : "") + "</h2>";
+    html += '<p class="ch-lead">' + esc(tt(ch.lead)) + "</p>";
+    html += '<p class="ch-body">' + esc(tt(ch.body)) + "</p>";
+    html += figFor(ch.fig, tt(ch.longLbl), tt(ch.shortLbl));
+    html += '<div class="call"><strong>' + esc(ui("takeaway")) + "</strong>" + esc(tt(ch.takeaway)) + "</div>";
+    html += '<div class="call mistake"><strong>' + esc(ui("mistake")) + "</strong>" + esc(tt(ch.mistake)) + "</div>";
+    html += '<div class="actions">';
+    if (ch.practice !== false) {
+      html += '<a class="btn primary" href="' + tradeHref() + '">' + esc(ui("practice")) + "</a>";
+    }
+    if (ch.calc) {
+      html += '<a class="btn" href="' + calcHref() + '">' + esc(ui("calcPos")) + "</a>";
+    }
+    html += '<button type="button" class="btn mark-done" data-ch="' + esc(ch.id) + '">' + esc(done ? ui("done") : ui("markDone")) + "</button>";
+    html += "</div>";
+    html += '<p class="ch-lead" style="font-size:13px">' + esc(ui("overlayHint")) + "</p>";
+    html += quizHtml(ch.id, ch.quiz);
+    if (ch.id === "6.3") {
+      html += planWidget();
+    }
+    html += "</article>";
+    return html;
+  }
+
+  function planWidget() {
+    var html = '<div class="plan-box"><h3>' + esc(ui("planTitle")) + "</h3>";
+    html += '<textarea id="learnPlan" rows="8" maxlength="8000" placeholder="Markets / sessions / max risk % / setups / invalidation / review…"></textarea>';
+    html += '<div class="actions"><button type="button" class="btn" id="planSave">' + esc(ui("planSave")) +
+      '</button><button type="button" class="btn" id="planExport">' + esc(ui("planExport")) + "</button></div></div>";
+    return html;
+  }
+
+  function wirePlan() {
+    var ta = document.getElementById("learnPlan");
+    if (!ta) return;
+    try { ta.value = localStorage.getItem(PLAN_KEY) || ""; } catch (e) {}
+    var save = document.getElementById("planSave");
+    var exp = document.getElementById("planExport");
+    if (save) save.onclick = function () {
+      try { localStorage.setItem(PLAN_KEY, ta.value || ""); } catch (e) {}
+    };
+    if (exp) exp.onclick = function () {
+      var blob = new Blob([JSON.stringify({ lotwise: "learn-plan", version: "1.8.0", plan: ta.value || "" }, null, 2)], { type: "application/json" });
+      var a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "lotwise-learn-plan.json";
+      a.click();
+    };
+  }
+
+  function shuffle(arr) {
+    var a = arr.slice();
+    for (var i = a.length - 1; i > 0; i--) {
+      var j = Math.floor(Math.random() * (i + 1));
+      var t = a[i]; a[i] = a[j]; a[j] = t;
+    }
+    return a;
+  }
+
+  function stageTestHtml(stageN, prog) {
+    var qs = (COURSE.stageTests && COURSE.stageTests[stageN]) || [];
+    if (!qs.length) return "";
+    var prev = prog.stageTests[String(stageN)];
+    var html = '<section class="stage-test" id="stage-test"><h2>' + esc(ui("stageTest")) + "</h2>";
+    html += '<p class="ch-lead">' + esc(ui("shuffleHint")) + " " + esc(ui("passNeed")) + "</p>";
+    if (prev) {
+      html += '<p class="score-line ' + (prev.passed ? "ok" : "bad") + '">' +
+        esc(fmt(ui("yourScore"), { score: prev.score })) + " · " +
+        esc(prev.passed ? ui("passed") : ui("failed")) + "</p>";
+    }
+    html += '<div id="stageTestQs"></div>';
+    html += '<button type="button" class="btn primary" id="submitStageTest">' + esc(ui("submitTest")) + "</button>";
+    html += '<div id="stageTestResult" class="quiz" style="margin-top:12px"></div></section>';
+    return html;
+  }
+
+  function renderStageTest(stageN, prog) {
+    var wrap = document.getElementById("stageTestQs");
+    if (!wrap) return;
+    var qs = shuffle((COURSE.stageTests && COURSE.stageTests[stageN]) || []);
+    wrap._qs = qs;
+    var html = "";
+    qs.forEach(function (item, i) {
+      var name = "st_" + i;
+      var opts = "";
+      (item.a || []).forEach(function (opt, ai) {
+        opts += '<label><input type="radio" name="' + name + '" value="' + ai + '"> <span>' + esc(tt(opt)) + "</span></label>";
+      });
+      html += '<div class="qblock"><p>' + (i + 1) + ". " + esc(tt(item.q)) + '</p><div class="qopts">' + opts + "</div></div>";
+    });
+    wrap.innerHTML = html;
+    var btn = document.getElementById("submitStageTest");
+    if (!btn) return;
+    btn.onclick = function () {
+      var correct = 0;
+      var explain = "";
+      qs.forEach(function (item, i) {
+        var picked = wrap.querySelector('input[name="st_' + i + '"]:checked');
+        var ok = picked && parseInt(picked.value, 10) === item.c;
+        if (ok) correct += 1;
+        explain += '<div class="qblock"><p>' + esc(tt(item.q)) + '</p><p class="qmsg ' + (ok ? "ok" : "bad") + '">' +
+          esc(ok ? ui("correct") : ui("wrong")) + " " + esc(tt(item.x)) + "</p></div>";
+      });
+      var score = qs.length ? Math.round((correct / qs.length) * 100) : 0;
+      var passed = score >= 80;
+      prog.stageTests[String(stageN)] = { score: score, passed: passed, at: new Date().toISOString() };
+      saveProgress(prog);
+      var res = document.getElementById("stageTestResult");
+      res.innerHTML = '<p class="score-line ' + (passed ? "ok" : "bad") + '">' +
+        esc(fmt(ui("yourScore"), { score: score })) + " · " + esc(passed ? ui("passed") : ui("failed")) +
+        "</p>" + explain;
+    };
+  }
+
+  function updateProgressBar(prog) {
+    var el = document.getElementById("learnProgress");
+    if (!el) return;
+    var c = progressCounts(prog);
+    el.textContent = fmt(ui("progress"), c);
+    var bar = document.getElementById("learnProgressBar");
+    if (bar) {
+      var pct = c.y ? Math.round((c.x / c.y) * 100) : 0;
+      bar.style.width = pct + "%";
+    }
+  }
+
+  function wireMarkDone(root, prog) {
+    root.querySelectorAll(".mark-done").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var id = btn.getAttribute("data-ch");
+        prog.completed[id] = true;
+        saveProgress(prog);
+        btn.textContent = ui("done");
+        updateProgressBar(prog);
+        var art = root.querySelector('article[data-ch="' + id + '"] h2');
+        if (art && !art.querySelector(".done-mark")) {
+          art.insertAdjacentHTML("beforeend", ' <span class="done-mark">✓</span>');
+        }
+      });
+    });
+  }
+
+  function exportProgress(prog) {
+    var payload = {
+      lotwise: "journal",
+      version: 1,
+      exported: new Date().toISOString(),
+      learn: prog,
+      data: { trades: [], note: "learn-progress-export" }
+    };
+    try {
+      var jraw = localStorage.getItem("lw_journal");
+      if (jraw) {
+        var j = JSON.parse(jraw);
+        if (j && Array.isArray(j.trades)) payload.data = j;
+      }
+    } catch (e) {}
+    var blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+    var a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = "lotwise-learn-progress.json";
+    a.click();
+  }
+
+  function importProgressFile(file, prog, cb) {
+    var r = new FileReader();
+    r.onload = function () {
+      try {
+        var j = JSON.parse(r.result);
+        var learn = null;
+        if (j && j.learn && typeof j.learn === "object") learn = j.learn;
+        else if (j && j.completed) learn = j;
+        if (!learn) {
+          alert(ui("importBad"));
+          return;
+        }
+        prog.completed = learn.completed || {};
+        prog.stageTests = learn.stageTests || {};
+        saveProgress(prog);
+        if (cb) cb();
+        alert(ui("importOk"));
+      } catch (e) {
+        alert(ui("importBad"));
+      }
+    };
+    r.readAsText(file);
+  }
+
+  function renderOverview() {
+    var prog = loadProgress();
+    var root = document.getElementById("learnRoot");
+    if (!root || !COURSE) return;
+    var c = progressCounts(prog);
+    var html = "";
+    html += '<div class="progress-wrap"><div class="progress-label" id="learnProgress">' + esc(fmt(ui("progress"), c)) +
+      '</div><div class="progress-track"><div class="progress-bar" id="learnProgressBar" style="width:' +
+      (c.y ? Math.round((c.x / c.y) * 100) : 0) + '%"></div></div>';
+    html += '<div class="actions"><button type="button" class="btn" id="exportProg">' + esc(ui("exportProg")) +
+      '</button><button type="button" class="btn" id="importProg">' + esc(ui("importProg")) +
+      '</button><input id="importProgFile" type="file" accept="application/json,.json" hidden></div></div>';
+
+    html += "<h2>" + esc(ui("stages")) + '</h2><div class="stage-grid">';
+    COURSE.stages.forEach(function (st) {
+      var doneCh = 0;
+      (st.chapters || []).forEach(function (id) { if (prog.completed[id]) doneCh += 1; });
+      var test = prog.stageTests[String(st.n)];
+      html += '<a class="stage-card" href="' + learnRoot() + st.n + '/"><span class="stage-n">' +
+        esc(fmt(ui("stageOf"), { n: st.n })) + "</span><strong>" + esc(tt(st.title)) +
+        '</strong><span class="stage-lead">' + esc(tt(st.lead)) + '</span><span class="stage-meta">' +
+        doneCh + "/" + st.chapters.length +
+        (test && test.passed ? " · ✓" : "") + "</span></a>";
+    });
+    html += "</div>";
+
+    html += '<section class="lexicon-sec"><h2>' + esc(ui("lexicon")) + "</h2>";
+    html += '<input type="search" id="lexSearch" class="lex-search" placeholder="' + esc(ui("lexiconSearch")) + '" autocomplete="off">';
+    html += '<ul class="glossary" id="lexList">';
+    (COURSE.lexicon || []).forEach(function (row) {
+      html += '<li data-term="' + esc(row.term.toLowerCase()) + '"><b>' + esc(row.term) + "</b> — " + esc(tt(row.def)) + "</li>";
+    });
+    html += "</ul></section>";
+    root.innerHTML = html;
+
+    document.getElementById("exportProg").onclick = function () { exportProgress(prog); };
+    document.getElementById("importProg").onclick = function () { document.getElementById("importProgFile").click(); };
+    document.getElementById("importProgFile").onchange = function () {
+      var f = this.files && this.files[0];
+      if (!f) return;
+      importProgressFile(f, prog, function () { renderOverview(); });
+    };
+    document.getElementById("lexSearch").oninput = function () {
+      var q = (this.value || "").toLowerCase().trim();
+      document.querySelectorAll("#lexList li").forEach(function (li) {
+        var t = li.getAttribute("data-term") || "";
+        var text = (li.textContent || "").toLowerCase();
+        li.hidden = q && t.indexOf(q) < 0 && text.indexOf(q) < 0;
+      });
+    };
+  }
+
+  function renderStage() {
+    var stageN = parseInt(document.body.getAttribute("data-stage"), 10);
+    var prog = loadProgress();
+    var root = document.getElementById("learnRoot");
+    if (!root || !COURSE) return;
+    var st = COURSE.stages.find(function (s) { return s.n === stageN; });
+    if (!st) {
+      root.innerHTML = "<p>Stage not found.</p>";
+      return;
+    }
+    var c = progressCounts(prog);
+    var html = '<div class="progress-wrap"><div class="progress-label" id="learnProgress">' + esc(fmt(ui("progress"), c)) +
+      '</div><div class="progress-track"><div class="progress-bar" id="learnProgressBar" style="width:' +
+      (c.y ? Math.round((c.x / c.y) * 100) : 0) + '%"></div></div></div>';
+    html += '<p><a class="btn" href="' + learnRoot() + '">' + esc(ui("overview")) + "</a></p>";
+    html += "<h1>" + esc(fmt(ui("stageOf"), { n: st.n }) + " · " + tt(st.title)) + "</h1>";
+    html += '<p class="lead">' + esc(tt(st.lead)) + "</p>";
+    html += '<nav class="toc">';
+    st.chapters.forEach(function (id) {
+      var ch = COURSE.chapters[id];
+      html += '<a href="#ch-' + id.replace(".", "-") + '">' + esc(id + " " + tt(ch && ch.title)) + "</a>";
+    });
+    html += "</nav><div id=\"chapters\">";
+    var map = {};
+    st.chapters.forEach(function (id) {
+      var ch = COURSE.chapters[id];
+      if (!ch) return;
+      map[id] = ch;
+      html += chapterArticle(ch, prog);
+    });
+    html += "</div>";
+    html += stageTestHtml(stageN, prog);
+    html += '<div class="actions stage-nav">';
+    if (stageN > 1) html += '<a class="btn" href="' + learnRoot() + (stageN - 1) + '/">' + esc(ui("prevStage")) + "</a>";
+    if (stageN < 7) html += '<a class="btn primary" href="' + learnRoot() + (stageN + 1) + '/">' + esc(ui("nextStage")) + "</a>";
+    html += "</div>";
+    root.innerHTML = html;
+    wireQuizzes(root, map);
+    wireMarkDone(root, prog);
+    wirePlan();
+    renderStageTest(stageN, prog);
+  }
+
+  function applyChromeI18n() {
+    var page = document.body.getAttribute("data-learn-page");
+    document.querySelectorAll("[data-learn-ui]").forEach(function (el) {
+      var k = el.getAttribute("data-learn-ui");
+      // Stage pages render their own h1/lead inside #learnRoot
+      if (page === "stage" && (k === "title" || k === "lead")) {
+        el.hidden = true;
+        return;
+      }
+      el.textContent = ui(k);
+    });
+  }
+
+  function boot() {
+    if (!COURSE) return;
+    applyChromeI18n();
+    var page = document.body.getAttribute("data-learn-page");
+    if (page === "overview") renderOverview();
+    else if (page === "stage") renderStage();
+  }
+
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);
+  else boot();
+})();

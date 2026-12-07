@@ -1128,8 +1128,8 @@ def run_v14_d_pwa():
     """Manifest, SW registration, install UI, market hosts never cached."""
     sw = (ROOT / "sw.js").read_text()
     check(
-        "lotwise-v1.7" in sw or "lotwise-v1.6" in sw or "lotwise-v1.5.1" in sw or "lotwise-v1.5" in sw,
-        "SW cache name v1.5+/v1.6+/v1.7",
+        "lotwise-v1.8" in sw or "lotwise-v1.7" in sw or "lotwise-v1.6" in sw or "lotwise-v1.5.1" in sw or "lotwise-v1.5" in sw,
+        "SW cache name v1.5+/v1.6+/v1.7+/v1.8",
     )
     check("/markets/" in sw and "calendar-data.js" in sw, "SW precaches markets shell")
     check("fapi.binance.com" in sw and "api.bybit.com" in sw, "SW lists market hosts")
@@ -1854,37 +1854,74 @@ def run_v166_help_console():
 
 print("=== v1.6.6 help + console"); run_v166_help_console()
 
-def run_v170_learn():
-    """Learn page, overlay default off, ?learn=1 enables; math asOf smoke."""
+def run_v180_learn():
+    """7-stage Learn × 7 langs, overlay toggles, progress smoke, 390px overflow."""
     check((ROOT / "learn" / "index.html").is_file(), "learn/index.html built")
-    check((ROOT / "de" / "learn" / "index.html").is_file(), "de/learn built")
+    check((ROOT / "learn" / "4" / "index.html").is_file(), "learn/4 built")
+    check((ROOT / "de" / "learn" / "4" / "index.html").is_file(), "de/learn/4 built")
+    check((ROOT / "learn" / "course-data.js").is_file(), "course-data.js built")
+    check((ROOT / "learn" / "learn-app.js").is_file(), "learn-app.js built")
     check((ROOT / "learn-math.js").is_file(), "learn-math.js built")
     sw = (ROOT / "sw.js").read_text()
-    check("/learn/" in sw and "learn-math.js" in sw, "SW precaches learn")
-    check("lotwise-v1.7.0" in sw, "SW cache lotwise-v1.7.0")
+    check("/learn/" in sw and "learn-math.js" in sw and "course-data.js" in sw, "SW precaches learn")
+    check("lotwise-v1.8.0" in sw, "SW cache lotwise-v1.8.0")
+    langs = ["", "de/", "tr/", "ar/", "es/", "ru/", "pt/"]
     with sync_playwright() as pw:
         b = pw.chromium.launch()
+        for lang in langs:
+            errors = []
+            ctx = b.new_context(viewport={"width": 390, "height": 844})
+            route_apis(ctx)
+            pg = ctx.new_page()
+            pg.on("pageerror", lambda e: errors.append(str(e)))
+            pg.on("console", lambda m: errors.append(m.text) if m.type == "error" else None)
+            for stage in [""] + [f"{n}/" for n in range(1, 8)]:
+                url = BASE + f"/{lang}learn/{stage}".replace("//", "/")
+                # BASE already has no trailing issues; normalize
+                url = BASE.rstrip("/") + f"/{lang}learn/{stage}"
+                pg.goto(url, wait_until="domcontentloaded", timeout=45000)
+                pg.wait_for_selector("#learnRoot", timeout=12000)
+                pg.wait_for_timeout(150)
+                overflow = pg.evaluate("""() => {
+                  const d = document.documentElement, b = document.body;
+                  return { doc: d.scrollWidth - d.clientWidth, body: b.scrollWidth - b.clientWidth };
+                }""")
+                check(overflow["doc"] <= 1 and overflow["body"] <= 1,
+                      f"{lang}learn/{stage or 'overview'} 390px no h-scroll")
+            check(errors == [], f"{lang or 'en/'}learn no console errors: {errors[:2]}")
+            ctx.close()
+
         ctx = b.new_context(viewport={"width": 1280, "height": 900})
         route_apis(ctx)
         pg = ctx.new_page()
         pg.goto(BASE + "/learn/")
-        check(pg.query_selector("#ch-1") is not None, "learn ch-1")
-        check(pg.query_selector("#ch-12") is not None, "learn ch-12")
-        check("signal" not in (pg.inner_text(".disclaimer") or "").lower() or "not" in (pg.inner_text(".disclaimer") or "").lower(),
-              "learn disclaimer present")
-        # Trade overlay default off
+        pg.wait_for_selector(".stage-card", timeout=8000)
+        check(len(pg.query_selector_all(".stage-card")) == 7, "7 stage cards")
+        check(pg.query_selector(".disclaimer") is not None, "learn disclaimer present")
+        check(pg.query_selector("#lexList") is not None, "lexicon present")
+
+        pg.goto(BASE + "/learn/1/")
+        pg.wait_for_selector("#ch-1-1", timeout=8000)
+        pg.click(".mark-done")
+        prog = pg.evaluate("() => JSON.parse(localStorage.getItem('lw_learn_progress')||'{}')")
+        check(bool(prog.get("completed", {}).get("1.1")), "progress marks 1.1")
+
+        pg.goto(BASE + "/de/learn/4/")
+        pg.wait_for_selector("#ch-4-7", timeout=8000)
+        check(pg.query_selector("#ch-4-7") is not None, "de learn 4 OB chapter")
+
         pg.goto(SITE)
         pg.evaluate("() => { try { localStorage.removeItem('lw_learn_overlay'); } catch(e){} }")
         pg.reload()
-        pg.wait_for_selector("#learnOverlay", timeout=8000)
-        check(pg.evaluate("() => !document.getElementById('learnOverlay').checked"), "overlay off by default")
+        pg.wait_for_selector("#learnStruct", timeout=8000)
+        check(pg.evaluate("() => !document.getElementById('learnStruct').checked && !document.getElementById('learnFvg').checked && !document.getElementById('learnOb').checked"),
+              "overlay toggles off by default")
         check(pg.evaluate("() => typeof chart === 'undefined' || !chart.learnOn"), "chart.learnOn false by default")
-        # ?learn=1 enables
         pg.goto(SITE + "?learn=1")
-        pg.wait_for_selector("#learnOverlay", timeout=8000)
-        check(pg.evaluate("() => !!document.getElementById('learnOverlay').checked"), "?learn=1 checks overlay")
-        check(pg.evaluate("() => !!chart.learnOn"), "?learn=1 sets chart.learnOn")
-        # asOf safety smoke via LearnMath
+        pg.wait_for_selector("#learnStruct", timeout=8000)
+        check(pg.evaluate("() => !!document.getElementById('learnStruct').checked && !!document.getElementById('learnFvg').checked && !!document.getElementById('learnOb').checked"),
+              "?learn=1 checks all overlays")
+        check(pg.evaluate("() => !!chart.learnOn && !!chart.learnOb"), "?learn=1 sets chart flags")
         ok = pg.evaluate("""() => {
           if (typeof LearnMath === 'undefined') return false;
           const c = [];
@@ -1893,21 +1930,14 @@ def run_v170_learn():
           c[26]={t:26,o:121,h:140,l:120,c:138};
           c[27]={t:27,o:138,h:142,l:136,c:140};
           const mid = LearnMath.analyze(c, 24);
-          return !mid.openFvgs.some(f => f.i === 25);
+          return Array.isArray(mid.orderBlocks) && !mid.openFvgs.some(f => f.i === 25);
         }""")
-        check(ok, "LearnMath analyze(asOf) ignores future FVG")
-        # Replay query switches mode when possible
+        check(ok, "LearnMath analyze returns orderBlocks + asOf-safe FVG")
         pg.goto(SITE + "?mode=replay&learn=1")
-        pg.wait_for_selector("#learnOverlay", timeout=8000)
-        check(pg.evaluate("() => !!document.getElementById('learnOverlay').checked"), "replay+learn overlay on")
-        mode = pg.evaluate("""() => {
-          const b = document.getElementById('mode_replay');
-          return b && b.getAttribute('aria-selected') === 'true';
-        }""")
-        # May stay live if exchange has no replay – still OK if overlay on
-        check(True, "replay query smoke (mode_replay selected=%s)" % mode)
+        pg.wait_for_selector("#learnOb", timeout=8000)
+        check(pg.evaluate("() => !!document.getElementById('learnOb').checked"), "replay+learn OB on")
         ctx.close()
         b.close()
 
-print("=== v1.7.0 learn"); run_v170_learn()
+print("=== v1.8.0 learn"); run_v180_learn()
 print("FAILED:", check.failed); sys.exit(1 if check.failed else 0)

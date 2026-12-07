@@ -60,7 +60,8 @@ input:focus,select:focus{border-color:var(--accent);outline:none}
 .chartbox{padding:0;overflow:hidden;position:relative}
 #chart{display:block;width:100%;height:min(62vh,560px);touch-action:none;cursor:crosshair}
 .learn-bar{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;padding:8px 10px;border-bottom:1px solid var(--line);background:var(--panel2);font-size:13px}
-.learn-toggle{display:inline-flex;align-items:center;gap:8px;font-weight:600;color:var(--ink);cursor:pointer}
+.learn-toggles{display:inline-flex;flex-wrap:wrap;gap:8px 12px;align-items:center}
+.learn-toggle{display:inline-flex;align-items:center;gap:6px;font-weight:600;color:var(--ink);cursor:pointer}
 .learn-note{color:var(--muted);flex:1 1 180px}
 .learn-link{color:#93C5FD;font-weight:600;text-decoration:none;white-space:nowrap}
 @media(max-width:600px){#chart{height:52vh}}
@@ -159,7 +160,11 @@ footer a{color:var(--ink)}
   <div class="layout">
     <section class="card chartbox">
       <div class="learn-bar">
-        <label class="learn-toggle"><input type="checkbox" id="learnOverlay"> <span data-i18n="learnAid">Öğrenme yardımı: Yapı · FVG</span></label>
+        <span class="learn-toggles" role="group" aria-label="Learning aid">
+          <label class="learn-toggle"><input type="checkbox" id="learnStruct"> <span data-i18n="learnAidStruct">Yapı</span></label>
+          <label class="learn-toggle"><input type="checkbox" id="learnFvg"> <span data-i18n="learnAidFvg">FVG</span></label>
+          <label class="learn-toggle"><input type="checkbox" id="learnOb"> <span data-i18n="learnAidOb">Order Blocks</span></label>
+        </span>
         <span class="learn-note" data-i18n="learnAidNote">Otomatik tespit – öğrenme yardımı, sinyal değil.</span>
         <a class="learn-link" href="../learn/" data-i18n="learnMore">Öğren →</a>
       </div>
@@ -240,14 +245,14 @@ footer a{color:var(--ink)}
 <footer>
   <div class="wrap">
     <p data-i18n="disclaimer">Öğrenmek için simülasyon. Sinyal yok, yatırım tavsiyesi değildir. Gerçek gerçekleşmeler, komisyonlar ve tasfiye kuralları borsaya göre değişir. Binance, OKX, Bybit ve diğer borsalardan herkese açık piyasa verileri.</p>
-    <p>Lotwise v1.7.0 · <a href="../" data-i18n="navCalc">Hesaplayıcı</a> · <a href="../trade/" data-i18n="navTrade">Pratik</a> · <a href="../journal/" data-i18n="navJournal">Günlük</a> · <a href="../learn/" data-i18n="navLearn">Öğren</a> · <a href="../markets/" data-i18n="navMarkets">Piyasa bugün</a> · <a href="../news/" data-i18n="navNews">Haberler</a> · <a href="../kontakt/" data-i18n="navContact">İletişim</a> · <a href="../datenschutz/" data-i18n="navPrivacy">Gizlilik</a> · <a href="https://github.com/denizyaman752-commits/trading-companion">GitHub</a> · <a href="https://github.com/denizyaman752-commits/trading-companion/issues" data-i18n="bug">Hata bildir</a> · <a href="https://github.com/Lotwise-app/lotwise-app.github.io/issues/new?template=translation.yml" data-i18n="reportTranslation">Çeviri hatası bildir</a></p>
+    <p>Lotwise v1.8.0 · <a href="../" data-i18n="navCalc">Hesaplayıcı</a> · <a href="../trade/" data-i18n="navTrade">Pratik</a> · <a href="../journal/" data-i18n="navJournal">Günlük</a> · <a href="../learn/" data-i18n="navLearn">Öğren</a> · <a href="../markets/" data-i18n="navMarkets">Piyasa bugün</a> · <a href="../news/" data-i18n="navNews">Haberler</a> · <a href="../kontakt/" data-i18n="navContact">İletişim</a> · <a href="../datenschutz/" data-i18n="navPrivacy">Gizlilik</a> · <a href="https://github.com/denizyaman752-commits/trading-companion">GitHub</a> · <a href="https://github.com/denizyaman752-commits/trading-companion/issues" data-i18n="bug">Hata bildir</a> · <a href="https://github.com/Lotwise-app/lotwise-app.github.io/issues/new?template=translation.yml" data-i18n="reportTranslation">Çeviri hatası bildir</a></p>
   </div>
 </footer>
 
 <script src="../../engine.js?v=c8d100cb"></script>
 <script src="../../paper.js?v=e92fc704"></script>
 <script src="../../migrate.js?v=76c3bda3"></script>
-<script src="../../learn-math.js?v=6de1a741"></script>
+<script src="../../learn-math.js?v=76c9d5ea"></script>
 <script>
 const T = {
   en: {
@@ -260,7 +265,9 @@ const T = {
     navMarkets: "Markets today",
     navContact: "Contact",
     navPrivacy: "Privacy",
-    learnAid: "Learning aid: Structure \xB7 FVG",
+    learnAidStruct: "Structure",
+    learnAidFvg: "FVG",
+    learnAidOb: "Order Blocks",
     learnAidNote: "Detected automatically \u2013 learning aid, not a signal.",
     learnMore: "Learn \u2192",
     title: "Practice trading with virtual money",
@@ -430,7 +437,9 @@ const T = {
     navMarkets: "Markt heute",
     navContact: "Kontakt",
     navPrivacy: "Datenschutz",
-    learnAid: "Lernhilfe: Struktur \xB7 FVG",
+    learnAidStruct: "Struktur",
+    learnAidFvg: "FVG",
+    learnAidOb: "Order Blocks",
     learnAidNote: "Automatisch erkannt \u2013 Lernhilfe, kein Signal.",
     learnMore: "Lernen \u2192",
     title: "Trading \xFCben mit virtuellem Geld",
@@ -600,7 +609,9 @@ const T = {
     navMarkets: "Piyasa bug\xFCn",
     navContact: "\u0130leti\u015Fim",
     navPrivacy: "Gizlilik",
-    learnAid: "\xD6\u011Frenme yard\u0131m\u0131: Yap\u0131 \xB7 FVG",
+    learnAidStruct: "Yap\u0131",
+    learnAidFvg: "FVG",
+    learnAidOb: "Order Blocks",
     learnAidNote: "Otomatik tespit \u2013 \xF6\u011Frenme yard\u0131m\u0131, sinyal de\u011Fil.",
     learnMore: "\xD6\u011Fren \u2192",
     title: "Sanal parayla trading prati\u011Fi",
@@ -770,7 +781,9 @@ const T = {
     navMarkets: "\u0627\u0644\u0623\u0633\u0648\u0627\u0642 \u0627\u0644\u064A\u0648\u0645",
     navContact: "\u0627\u062A\u0635\u0644 \u0628\u0646\u0627",
     navPrivacy: "\u0627\u0644\u062E\u0635\u0648\u0635\u064A\u0629",
-    learnAid: "\u0645\u0633\u0627\u0639\u062F\u0629 \u0627\u0644\u062A\u0639\u0644\u0651\u0645: \u0627\u0644\u0647\u064A\u0643\u0644 \xB7 FVG",
+    learnAidStruct: "Structure",
+    learnAidFvg: "FVG",
+    learnAidOb: "Order Blocks",
     learnAidNote: "\u064A\u064F\u0643\u062A\u0634\u0641 \u062A\u0644\u0642\u0627\u0626\u064A\u064B\u0627 \u2013 \u0645\u0633\u0627\u0639\u062F\u0629 \u062A\u0639\u0644\u0651\u0645 \u0648\u0644\u064A\u0633\u062A \u0625\u0634\u0627\u0631\u0629.",
     learnMore: "\u062A\u0639\u0644\u0651\u0645 \u2192",
     title: "\u062A\u062F\u0631\u0651\u0628 \u0639\u0644\u0649 \u0627\u0644\u062A\u062F\u0627\u0648\u0644 \u0628\u0623\u0645\u0648\u0627\u0644 \u0627\u0641\u062A\u0631\u0627\u0636\u064A\u0629",
@@ -949,7 +962,8 @@ const T = {
     placeholder: "\u0627\u0633\u0623\u0644 \u0639\u0646 \u0627\u0644\u0645\u062E\u0627\u0637\u0631\u0629 \u0623\u0648 Replay \u0623\u0648 \u0627\u0644\u064A\u0648\u0645\u064A\u0629\u2026",
     send: "\u0627\u0633\u0623\u0644",
     empty: "\u0644\u064A\u0633 \u0644\u062F\u064A \u0625\u062C\u0627\u0628\u0629 \u0639\u0644\u0649 \u0630\u0644\u0643. \u0631\u0627\u0633\u0644\u0646\u0627 \u0645\u0646 \u0635\u0641\u062D\u0629 \u0627\u062A\u0635\u0644 \u0628\u0646\u0627.",
-    refuse: "\u0644\u0627 \u064A\u0642\u062F\u0651\u0645 Lotwise \u062A\u0648\u0635\u064A\u0627\u062A \u062A\u062F\u0627\u0648\u0644 \u0623\u0648 \u0625\u0634\u0627\u0631\u0627\u062A. \u064A\u0645\u0643\u0646\u0646\u064A \u0623\u0646 \u0623\u0634\u0631\u062D \u0643\u064A\u0641 \u062A\u062D\u0633\u0628 \u0645\u062E\u0627\u0637\u0631\u062A\u0643 \u0628\u062F\u0644\u064B\u0627 \u0645\u0646 \u0630\u0644\u0643."
+    refuse: "\u0644\u0627 \u064A\u0642\u062F\u0651\u0645 Lotwise \u062A\u0648\u0635\u064A\u0627\u062A \u062A\u062F\u0627\u0648\u0644 \u0623\u0648 \u0625\u0634\u0627\u0631\u0627\u062A. \u064A\u0645\u0643\u0646\u0646\u064A \u0623\u0646 \u0623\u0634\u0631\u062D \u0643\u064A\u0641 \u062A\u062D\u0633\u0628 \u0645\u062E\u0627\u0637\u0631\u062A\u0643 \u0628\u062F\u0644\u064B\u0627 \u0645\u0646 \u0630\u0644\u0643.",
+    learnAid: "\u0645\u0633\u0627\u0639\u062F\u0629 \u0627\u0644\u062A\u0639\u0644\u0651\u0645: \u0627\u0644\u0647\u064A\u0643\u0644 \xB7 FVG"
   },
   es: {
     navNews: "Noticias",
@@ -961,7 +975,9 @@ const T = {
     navMarkets: "Mercados hoy",
     navContact: "Contacto",
     navPrivacy: "Privacidad",
-    learnAid: "Ayuda de aprendizaje: Estructura \xB7 FVG",
+    learnAidStruct: "Structure",
+    learnAidFvg: "FVG",
+    learnAidOb: "Order Blocks",
     learnAidNote: "Detectado autom\xE1ticamente \u2013 ayuda de aprendizaje, no una se\xF1al.",
     learnMore: "Aprender \u2192",
     title: "Practica trading con dinero virtual",
@@ -1140,7 +1156,8 @@ const T = {
     placeholder: "Pregunta sobre riesgo, Replay, diario\u2026",
     send: "Preguntar",
     empty: "No tengo respuesta para eso. Escr\xEDbenos en la p\xE1gina de Contacto.",
-    refuse: "Lotwise no da recomendaciones ni se\xF1ales de trading. Puedo explicarte c\xF3mo calcular tu riesgo."
+    refuse: "Lotwise no da recomendaciones ni se\xF1ales de trading. Puedo explicarte c\xF3mo calcular tu riesgo.",
+    learnAid: "Ayuda de aprendizaje: Estructura \xB7 FVG"
   },
   ru: {
     navNews: "\u041D\u043E\u0432\u043E\u0441\u0442\u0438",
@@ -1152,7 +1169,9 @@ const T = {
     navMarkets: "\u0420\u044B\u043D\u043A\u0438 \u0441\u0435\u0433\u043E\u0434\u043D\u044F",
     navContact: "\u041A\u043E\u043D\u0442\u0430\u043A\u0442\u044B",
     navPrivacy: "\u041A\u043E\u043D\u0444\u0438\u0434\u0435\u043D\u0446\u0438\u0430\u043B\u044C\u043D\u043E\u0441\u0442\u044C",
-    learnAid: "\u041F\u043E\u0434\u0441\u043A\u0430\u0437\u043A\u0430 \u043E\u0431\u0443\u0447\u0435\u043D\u0438\u044F: \u0421\u0442\u0440\u0443\u043A\u0442\u0443\u0440\u0430 \xB7 FVG",
+    learnAidStruct: "Structure",
+    learnAidFvg: "FVG",
+    learnAidOb: "Order Blocks",
     learnAidNote: "\u041E\u043F\u0440\u0435\u0434\u0435\u043B\u044F\u0435\u0442\u0441\u044F \u0430\u0432\u0442\u043E\u043C\u0430\u0442\u0438\u0447\u0435\u0441\u043A\u0438 \u2013 \u043F\u043E\u0434\u0441\u043A\u0430\u0437\u043A\u0430 \u043E\u0431\u0443\u0447\u0435\u043D\u0438\u044F, \u043D\u0435 \u0441\u0438\u0433\u043D\u0430\u043B.",
     learnMore: "\u041E\u0431\u0443\u0447\u0435\u043D\u0438\u0435 \u2192",
     title: "\u041F\u0440\u0430\u043A\u0442\u0438\u043A\u0443\u0439\u0442\u0435\u0441\u044C \u0441 \u0432\u0438\u0440\u0442\u0443\u0430\u043B\u044C\u043D\u044B\u043C\u0438 \u0434\u0435\u043D\u044C\u0433\u0430\u043C\u0438",
@@ -1331,7 +1350,8 @@ const T = {
     placeholder: "\u0421\u043F\u0440\u043E\u0441\u0438\u0442\u0435 \u043E \u0440\u0438\u0441\u043A\u0435, Replay, \u0436\u0443\u0440\u043D\u0430\u043B\u0435\u2026",
     send: "\u0421\u043F\u0440\u043E\u0441\u0438\u0442\u044C",
     empty: "\u0423 \u043C\u0435\u043D\u044F \u043D\u0435\u0442 \u043E\u0442\u0432\u0435\u0442\u0430 \u043D\u0430 \u044D\u0442\u043E. \u041D\u0430\u043F\u0438\u0448\u0438\u0442\u0435 \u043D\u0430\u043C \u043D\u0430 \u0441\u0442\u0440\u0430\u043D\u0438\u0446\u0435 \xAB\u041A\u043E\u043D\u0442\u0430\u043A\u0442\u044B\xBB.",
-    refuse: "Lotwise \u043D\u0435 \u0434\u0430\u0451\u0442 \u0442\u043E\u0440\u0433\u043E\u0432\u044B\u0445 \u0440\u0435\u043A\u043E\u043C\u0435\u043D\u0434\u0430\u0446\u0438\u0439 \u0438 \u0441\u0438\u0433\u043D\u0430\u043B\u043E\u0432. \u041C\u043E\u0433\u0443 \u043E\u0431\u044A\u044F\u0441\u043D\u0438\u0442\u044C, \u043A\u0430\u043A \u0440\u0430\u0441\u0441\u0447\u0438\u0442\u0430\u0442\u044C \u0440\u0438\u0441\u043A."
+    refuse: "Lotwise \u043D\u0435 \u0434\u0430\u0451\u0442 \u0442\u043E\u0440\u0433\u043E\u0432\u044B\u0445 \u0440\u0435\u043A\u043E\u043C\u0435\u043D\u0434\u0430\u0446\u0438\u0439 \u0438 \u0441\u0438\u0433\u043D\u0430\u043B\u043E\u0432. \u041C\u043E\u0433\u0443 \u043E\u0431\u044A\u044F\u0441\u043D\u0438\u0442\u044C, \u043A\u0430\u043A \u0440\u0430\u0441\u0441\u0447\u0438\u0442\u0430\u0442\u044C \u0440\u0438\u0441\u043A.",
+    learnAid: "\u041F\u043E\u0434\u0441\u043A\u0430\u0437\u043A\u0430 \u043E\u0431\u0443\u0447\u0435\u043D\u0438\u044F: \u0421\u0442\u0440\u0443\u043A\u0442\u0443\u0440\u0430 \xB7 FVG"
   },
   pt: {
     navNews: "Not\xEDcias",
@@ -1343,7 +1363,9 @@ const T = {
     navMarkets: "Mercados hoje",
     navContact: "Contato",
     navPrivacy: "Privacidade",
-    learnAid: "Ajuda de aprendizado: Estrutura \xB7 FVG",
+    learnAidStruct: "Structure",
+    learnAidFvg: "FVG",
+    learnAidOb: "Order Blocks",
     learnAidNote: "Detectado automaticamente \u2013 ajuda de aprendizado, n\xE3o um sinal.",
     learnMore: "Aprender \u2192",
     title: "Pratique trading com dinheiro virtual",
@@ -1522,7 +1544,8 @@ const T = {
     placeholder: "Pergunte sobre risco, Replay, di\xE1rio\u2026",
     send: "Perguntar",
     empty: "N\xE3o tenho resposta para isso. Escreva na p\xE1gina de Contato.",
-    refuse: "O Lotwise n\xE3o d\xE1 recomenda\xE7\xF5es nem sinais de trading. Posso explicar como calcular seu risco."
+    refuse: "O Lotwise n\xE3o d\xE1 recomenda\xE7\xF5es nem sinais de trading. Posso explicar como calcular seu risco.",
+    learnAid: "Ajuda de aprendizado: Estrutura \xB7 FVG"
   }
 };
 let lang = "en";
@@ -1794,7 +1817,8 @@ Chart.prototype.draw = function() {
     const yo = y(c.o), yc = y(c.c);
     g.fillRect(xx - bwid / 2, Math.min(yo, yc), bwid, Math.max(1, Math.abs(yc - yo)));
   }
-  if (this.learnOn && typeof LearnMath !== "undefined" && n > 4) {
+  const learnAny = !!(this.learnStruct || this.learnFvg || this.learnOb);
+  if (learnAny && typeof LearnMath !== "undefined" && n > 4) {
     const asOf = typeof mode !== "undefined" && mode === "live" ? n - 2 : n - 1;
     if (asOf >= 4) {
       if (!this._learnCache || this._learnAsOf !== asOf) {
@@ -1802,7 +1826,7 @@ Chart.prototype.draw = function() {
         this._learnAsOf = asOf;
       }
       const an = this._learnCache;
-      (an.openFvgs || []).forEach((f) => {
+      if (this.learnFvg) (an.openFvgs || []).forEach((f) => {
         const x1 = xOf(f.c1);
         const xEnd = xOf(Math.min(asOf, n - 1));
         const topY = y(f.top), botY = y(f.bottom);
@@ -1813,46 +1837,63 @@ Chart.prototype.draw = function() {
         g.strokeStyle = f.kind === "bull" ? "rgba(34,197,94,.55)" : "rgba(239,68,68,.55)";
         g.strokeRect(left - bwid / 2, Math.min(topY, botY), width, Math.max(2, Math.abs(botY - topY)));
       });
-      g.font = "10px ui-monospace,Menlo,monospace";
-      (an.swings || []).forEach((s) => {
-        if (s.i < first - 2 || s.i > last + 2) return;
-        const xx = xOf(s.i);
-        const yy = y(s.price);
-        g.fillStyle = s.type === "high" ? "#93C5FD" : "#FCA5A5";
-        g.beginPath();
-        if (s.type === "high") {
-          g.moveTo(xx, yy - 6);
-          g.lineTo(xx - 4, yy);
-          g.lineTo(xx + 4, yy);
-        } else {
-          g.moveTo(xx, yy + 6);
-          g.lineTo(xx - 4, yy);
-          g.lineTo(xx + 4, yy);
-        }
-        g.closePath();
-        g.fill();
-        if (s.label) {
-          g.fillStyle = "#C5D0E6";
-          g.textAlign = "center";
-          g.fillText(s.label, xx, s.type === "high" ? yy - 10 : yy + 14);
-          g.textAlign = "left";
-        }
-      });
-      (an.breaks || []).forEach((ev) => {
-        if (ev.i < first - 5 || ev.swingI > last + 5) return;
-        const x0 = xOf(ev.swingI), x1 = xOf(ev.i), yy = Math.round(y(ev.level)) + 0.5;
-        g.strokeStyle = ev.type === "BOS" ? "#F59E0B" : "#A78BFA";
-        g.setLineDash([4, 3]);
-        g.lineWidth = 1;
-        g.beginPath();
-        g.moveTo(x0, yy);
-        g.lineTo(x1, yy);
-        g.stroke();
-        g.setLineDash([]);
+      if (this.learnOb) (an.orderBlocks || []).forEach((ob) => {
+        if (!ob || !ob.valid) return;
+        const x0 = xOf(ob.i);
+        const xEnd = xOf(Math.min(asOf, n - 1));
+        const topY = y(ob.top), botY = y(ob.bottom);
+        const left = Math.min(x0, xEnd);
+        const width = Math.max(this.bw, Math.abs(xEnd - x0) + this.bw);
+        g.fillStyle = ob.kind === "bull" ? "rgba(59,130,246,.2)" : "rgba(249,115,22,.2)";
+        g.fillRect(left - bwid / 2, Math.min(topY, botY), width, Math.max(2, Math.abs(botY - topY)));
+        g.strokeStyle = ob.kind === "bull" ? "rgba(59,130,246,.65)" : "rgba(249,115,22,.65)";
+        g.strokeRect(left - bwid / 2, Math.min(topY, botY), width, Math.max(2, Math.abs(botY - topY)));
         g.fillStyle = g.strokeStyle;
         g.font = "10px ui-monospace,Menlo,monospace";
-        g.fillText(ev.type, Math.min(pw - 36, Math.max(4, x1 + 4)), yy - 4);
+        g.fillText("OB", left + 2, Math.min(topY, botY) - 3);
       });
+      if (this.learnStruct) {
+        g.font = "10px ui-monospace,Menlo,monospace";
+        (an.swings || []).forEach((s) => {
+          if (s.i < first - 2 || s.i > last + 2) return;
+          const xx = xOf(s.i);
+          const yy = y(s.price);
+          g.fillStyle = s.type === "high" ? "#93C5FD" : "#FCA5A5";
+          g.beginPath();
+          if (s.type === "high") {
+            g.moveTo(xx, yy - 6);
+            g.lineTo(xx - 4, yy);
+            g.lineTo(xx + 4, yy);
+          } else {
+            g.moveTo(xx, yy + 6);
+            g.lineTo(xx - 4, yy);
+            g.lineTo(xx + 4, yy);
+          }
+          g.closePath();
+          g.fill();
+          if (s.label) {
+            g.fillStyle = "#C5D0E6";
+            g.textAlign = "center";
+            g.fillText(s.label, xx, s.type === "high" ? yy - 10 : yy + 14);
+            g.textAlign = "left";
+          }
+        });
+        (an.breaks || []).forEach((ev) => {
+          if (ev.i < first - 5 || ev.swingI > last + 5) return;
+          const x0 = xOf(ev.swingI), x1 = xOf(ev.i), yy = Math.round(y(ev.level)) + 0.5;
+          g.strokeStyle = ev.type === "BOS" ? "#F59E0B" : "#A78BFA";
+          g.setLineDash([4, 3]);
+          g.lineWidth = 1;
+          g.beginPath();
+          g.moveTo(x0, yy);
+          g.lineTo(x1, yy);
+          g.stroke();
+          g.setLineDash([]);
+          g.fillStyle = g.strokeStyle;
+          g.font = "10px ui-monospace,Menlo,monospace";
+          g.fillText(ev.type, Math.min(pw - 36, Math.max(4, x1 + 4)), yy - 4);
+        });
+      }
       g.font = "11px ui-monospace,Menlo,monospace";
     }
   }
@@ -3216,42 +3257,66 @@ document.addEventListener("keydown", (e) => {
 if (location.hash === "#replay") setMode("replay");
 else setMode("live");
 (function initLearnOverlay() {
-  const box = $("#learnOverlay");
-  if (!box) return;
-  let on = false;
-  try {
-    on = localStorage.getItem("lw_learn_overlay") === "1";
-  } catch (e) {
+  const boxS = $("#learnStruct");
+  const boxF = $("#learnFvg");
+  const boxO = $("#learnOb");
+  if (!boxS || !boxF || !boxO) return;
+  function loadFlags() {
+    let s = false, f = false, o = false;
+    try {
+      const raw = localStorage.getItem("lw_learn_overlay");
+      if (raw === "1") {
+        s = f = o = true;
+      } else if (raw && raw.charAt(0) === "{") {
+        const j = JSON.parse(raw);
+        s = !!j.struct;
+        f = !!j.fvg;
+        o = !!j.ob;
+      }
+    } catch (e) {
+    }
+    return { s, f, o };
   }
+  function saveFlags() {
+    const j = { struct: !!boxS.checked, fvg: !!boxF.checked, ob: !!boxO.checked };
+    try {
+      localStorage.setItem("lw_learn_overlay", JSON.stringify(j));
+    } catch (e) {
+    }
+  }
+  function applyToChart() {
+    chart.learnStruct = !!boxS.checked;
+    chart.learnFvg = !!boxF.checked;
+    chart.learnOb = !!boxO.checked;
+    chart.learnOn = !!(chart.learnStruct || chart.learnFvg || chart.learnOb);
+    chart._learnCache = null;
+    chart._learnAsOf = -1;
+    chart.draw();
+  }
+  let flags = loadFlags();
   let qs = {};
   try {
     qs = Object.fromEntries(new URLSearchParams(location.search));
   } catch (e) {
   }
   if (qs.learn === "1" || qs.learn === "true") {
-    on = true;
+    flags = { s: true, f: true, o: true };
     try {
-      localStorage.setItem("lw_learn_overlay", "1");
+      localStorage.setItem("lw_learn_overlay", JSON.stringify({ struct: true, fvg: true, ob: true }));
     } catch (e) {
     }
     if (qs.mode === "replay" || location.hash === "#replay") {
       if (ex().capabilities && ex().capabilities.replay) setMode("replay");
     }
   }
-  box.checked = !!on;
-  chart.learnOn = !!on;
-  chart._learnCache = null;
-  box.addEventListener("change", () => {
-    const v = !!box.checked;
-    chart.learnOn = v;
-    chart._learnCache = null;
-    chart._learnAsOf = -1;
-    try {
-      localStorage.setItem("lw_learn_overlay", v ? "1" : "0");
-    } catch (e) {
-    }
-    chart.draw();
-  });
+  boxS.checked = !!flags.s;
+  boxF.checked = !!flags.f;
+  boxO.checked = !!flags.o;
+  applyToChart();
+  [boxS, boxF, boxO].forEach((b) => b.addEventListener("change", () => {
+    saveFlags();
+    applyToChart();
+  }));
   const _setData = chart.setData.bind(chart);
   chart.setData = function(arr, tf2) {
     this._learnCache = null;
@@ -3279,7 +3344,7 @@ else setMode("live");
 <script src="../../lotwise-native.js?v=476421c7"></script>
 
 <script src="../../lotwise-config.js?v=f416a5ed"></script>
-<script src="../../help-data.js?v=0126eb00"></script>
+<script src="../../help-data.js?v=3e05628c"></script>
 <script src="../../lotwise-chat.js?v=849deb95"></script>
 <script src="../../lotwise-help.js?v=dc5b7e21"></script>
 </body>
