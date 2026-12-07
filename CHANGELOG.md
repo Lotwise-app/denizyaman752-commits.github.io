@@ -8,6 +8,7 @@
 ### Gold news sources
 - Kitco category RSS still returns HTML (not XML) → skipped by the fetcher; entry kept for when Kitco restores a real feed.
 - Added World Gold Council official RSS (`https://www.gold.org/rss.xml`) as a working gold industry source; source `topicsHint` fills gold/macro when the title has no keyword hit.
+- News merge reserves slots for gold-tagged items so slower WGC updates are not pushed out of the top 100 by high-volume crypto feeds.
 
 ## v1.6.1
 

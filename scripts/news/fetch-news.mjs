@@ -41,6 +41,31 @@ export function mergeItems(existing, incoming) {
   });
 }
 
+const GOLD_RESERVE = 12;
+
+function isGoldItem(it) {
+  if (!it) return false;
+  if (it.sourceId === "world-gold-council" || it.sourceId === "kitco-news") return true;
+  return Array.isArray(it.topics) && it.topics.indexOf("gold") >= 0;
+}
+
+/** Keep newest items but reserve slots so gold sources are not crowded out by crypto RSS. */
+export function selectItems(sorted, max = MAX_ITEMS, goldReserve = GOLD_RESERVE) {
+  const list = sorted || [];
+  if (list.length <= max) return list.slice();
+  const reserve = Math.min(goldReserve, max);
+  const gold = list.filter(isGoldItem);
+  const pickedGold = gold.slice(0, reserve);
+  const goldLinks = new Set(pickedGold.map((x) => x.link));
+  const rest = [];
+  for (const it of list) {
+    if (goldLinks.has(it.link)) continue;
+    rest.push(it);
+    if (rest.length >= max - pickedGold.length) break;
+  }
+  return mergeItems([], pickedGold.concat(rest));
+}
+
 export function buildItem(raw, source) {
   return {
     title: raw.title,
@@ -85,7 +110,7 @@ export async function collectFromSources(sources, fetchFn = fetchText) {
       errors.push({ id: source.id, error: String(e && e.message ? e.message : e) });
     }
   }
-  return { items: mergeItems([], incoming).slice(0, MAX_ITEMS), errors };
+  return { items: selectItems(mergeItems([], incoming), MAX_ITEMS), errors };
 }
 
 async function main() {
