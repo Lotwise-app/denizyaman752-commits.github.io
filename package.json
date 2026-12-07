@@ -1,0 +1,13 @@
+{
+  "name": "lotwise",
+  "private": true,
+  "description": "Lotwise – Free Position Size Calculator & Paper Trading (GitHub Pages)",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "test": "node scripts/test.mjs",
+    "test:browser": "python3 tests/browser_test.py"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2"
+  }
+}
