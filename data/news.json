@@ -1,7 +1,54 @@
 {
-  "fetchedAt": "2026-12-07T17:16:08.837Z",
+  "fetchedAt": "2026-12-07T17:28:12.763Z",
   "count": 100,
   "items": [
+    {
+      "title": "Strategy, BlackRock, Coinbase e outras gigantes declaram apoio a assinaturas pós-quânticas no Bitcoin",
+      "source": "Livecoins",
+      "sourceId": "livecoins",
+      "link": "https://livecoins.com.br/strategy-blackrock-coinbase-e-outras-gigantes-declaram-apoio-a-assinaturas-pos-quanticas-no-bitcoin",
+      "publishedAt": "2026-12-07T17:26:07.000Z",
+      "lang": "pt",
+      "topics": [
+        "btc",
+        "exchanges"
+      ]
+    },
+    {
+      "title": "New York Borsası’nın Sahibinden USDC Hamlesi: Vadeli İşlemlerde Teminat Olacak",
+      "source": "Koin Bülteni",
+      "sourceId": "koinbulteni",
+      "link": "https://koinbulteni.com/new-york-borsasinin-sahibinden-usdc-hamlesi-vadeli-islemlerde-teminat-olacak-294313.html",
+      "publishedAt": "2026-12-07T17:20:54.000Z",
+      "lang": "tr",
+      "topics": [
+        "btc",
+        "eth"
+      ]
+    },
+    {
+      "title": "NEAR, entre avances fundamentales y señal técnica que puede invalidar su rebote",
+      "source": "CriptoNoticias",
+      "sourceId": "criptonoticias",
+      "link": "https://www.criptonoticias.com/mercados/near-entre-avances-fundamentales-senal-tecnica-puede-invalidar",
+      "publishedAt": "2026-12-07T17:18:02.000Z",
+      "lang": "es",
+      "topics": [
+        "btc",
+        "eth"
+      ]
+    },
+    {
+      "title": "Bitcoin hovers below $50K as Tesla stock slides after SpaceX merger talks collapse",
+      "source": "Cointelegraph",
+      "sourceId": "cointelegraph",
+      "link": "https://cointelegraph.com/markets/bitcoin-hovers-below-50k-tesla-stock-drops-spacex-merger-breakdown?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "publishedAt": "2026-12-07T17:17:35.000Z",
+      "lang": "en",
+      "topics": [
+        "btc"
+      ]
+    },
     {
       "title": "Bitcoin 41 Bin Doların Altını Gördü: Vadeli İşlemlerde 5,6 Milyar Dolarlık Tasfiye",
       "source": "Koin Bülteni",
@@ -623,17 +670,6 @@
       ]
     },
     {
-      "title": "10 pools de minería de Bitcoin ya procesaron transacciones poscuánticas",
-      "source": "CriptoNoticias",
-      "sourceId": "criptonoticias",
-      "link": "https://www.criptonoticias.com/mineria/10-pools-mineria-bitcoin-transacciones-poscuanticas",
-      "publishedAt": "2026-12-07T13:06:36.000Z",
-      "lang": "es",
-      "topics": [
-        "btc"
-      ]
-    },
-    {
       "title": "Solana erholt sich um 19 Prozent: Ist die Trendwende in Sicht?",
       "source": "BTC-ECHO",
       "sourceId": "btc-echo",
@@ -814,18 +850,6 @@
       "lang": "en",
       "topics": [
         "btc",
-        "exchanges"
-      ]
-    },
-    {
-      "title": "Bu 2 Altcoin Binance Marjin’den Delist Edilecek: İşlem Desteği Sona Eriyor",
-      "source": "Koin Bülteni",
-      "sourceId": "koinbulteni",
-      "link": "https://koinbulteni.com/bu-2-altcoin-binance-marjinden-delist-edilecek-islem-destegi-sona-eriyor-294264.html",
-      "publishedAt": "2026-12-07T11:14:03.000Z",
-      "lang": "tr",
-      "topics": [
-        "altcoins",
         "exchanges"
       ]
     },
@@ -1014,30 +1038,6 @@
       "lang": "en",
       "topics": [
         "btc"
-      ]
-    },
-    {
-      "title": "NYSE и Nasdaq запустили почти круглосуточную торговлю акциями",
-      "source": "ForkLog",
-      "sourceId": "forklog",
-      "link": "https://forklog.com/nyse-i-nasdaq-zapustili-pochti-kruglosutochnuyu-torgovlyu-aktsiyami",
-      "publishedAt": "2026-12-07T08:36:36.000Z",
-      "lang": "ru",
-      "topics": [
-        "btc",
-        "eth"
-      ]
-    },
-    {
-      "title": "Bitcoin erholt sich nach historischem Crash: Jetzt entscheidet die Fed",
-      "source": "BTC-ECHO",
-      "sourceId": "btc-echo",
-      "link": "https://www.btc-echo.de/news/bitcoin-erholt-sich-nach-historischem-crash-jetzt-entscheidet-die-fed-242141",
-      "publishedAt": "2026-12-07T08:06:30.000Z",
-      "lang": "de",
-      "topics": [
-        "btc",
-        "macro"
       ]
     },
     {
