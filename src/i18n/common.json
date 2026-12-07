@@ -71,7 +71,16 @@
     "imp_medium": "متوسط",
     "cd_d": "ي",
     "cd_h": "س",
-    "cd_m": "د"
+    "cd_m": "د",
+    "navNews": "الأخبار",
+    "newsDisclaimer": "عناوين وروابط لمصادر خارجية. Lotwise لا يتحقق من المحتوى. لا إشارات ولا نصائح استثمارية.",
+    "newsStale": "قد لا تكون الأخبار محدّثة",
+    "headlines": "أحدث العناوين",
+    "moreNews": "المزيد من الأخبار →",
+    "justNow": "الآن",
+    "minsAgo": "منذ %s د",
+    "hoursAgo": "منذ %s س",
+    "daysAgo": "منذ %s ي"
   },
   "es": {
     "navCalc": "Calculadora",
@@ -145,7 +154,16 @@
     "imp_medium": "media",
     "cd_d": "d",
     "cd_h": "h",
-    "cd_m": "m"
+    "cd_m": "m",
+    "navNews": "Noticias",
+    "newsDisclaimer": "Titulares y enlaces a fuentes externas. Lotwise no verifica el contenido. Sin señales ni asesoramiento de inversión.",
+    "newsStale": "Las noticias pueden no estar actualizadas",
+    "headlines": "Últimos titulares",
+    "moreNews": "Más noticias →",
+    "justNow": "ahora mismo",
+    "minsAgo": "hace %s min",
+    "hoursAgo": "hace %s h",
+    "daysAgo": "hace %s d"
   },
   "ru": {
     "navCalc": "Калькулятор",
@@ -219,7 +237,16 @@
     "imp_medium": "средняя",
     "cd_d": "д",
     "cd_h": "ч",
-    "cd_m": "м"
+    "cd_m": "м",
+    "navNews": "Новости",
+    "newsDisclaimer": "Заголовки и ссылки на внешние источники. Lotwise не проверяет содержание. Без сигналов и инвестиционных советов.",
+    "newsStale": "Новости могут быть неактуальны",
+    "headlines": "Свежие заголовки",
+    "moreNews": "Ещё новости →",
+    "justNow": "только что",
+    "minsAgo": "%s мин назад",
+    "hoursAgo": "%s ч назад",
+    "daysAgo": "%s д назад"
   },
   "pt": {
     "navCalc": "Calculadora",
@@ -293,6 +320,15 @@
     "imp_medium": "média",
     "cd_d": "d",
     "cd_h": "h",
-    "cd_m": "m"
+    "cd_m": "m",
+    "navNews": "Notícias",
+    "newsDisclaimer": "Manchetes e links para fontes externas. A Lotwise não verifica o conteúdo. Sem sinais nem recomendação de investimento.",
+    "newsStale": "As notícias podem não estar atualizadas",
+    "headlines": "Últimas manchetes",
+    "moreNews": "Mais notícias →",
+    "justNow": "agora mesmo",
+    "minsAgo": "há %s min",
+    "hoursAgo": "há %s h",
+    "daysAgo": "há %s d"
   }
 }

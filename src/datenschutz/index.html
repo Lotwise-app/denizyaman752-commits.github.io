@@ -55,6 +55,7 @@ footer a{color:var(--ink)}
       <a href="../trade/" data-i18n="navTrade">Practice</a>
       <a href="../journal/" data-i18n="navJournal">Journal</a>
         <a href="../markets/" data-i18n="navMarkets">Markets today</a>
+      <a href="../news/" data-i18n="navNews">News</a>
     </nav>
     <div class="lang"><label class="lang-label"><span class="visually-hidden" data-i18n="langAria">Language</span>
         <select id="langSelect" class="lang-select" aria-label="Language" data-i18n-aria="langAria" data-en-path="/datenschutz/">
@@ -86,6 +87,8 @@ footer a{color:var(--ink)}
 
   <h2 data-i18n="hChat">Live chat</h2>
   <p data-i18n="pChat">Optional live chat is provided by tawk.to. The chat script loads only after you click Chat and confirm. Your IP address and chat messages are then sent to tawk.to, which may set cookies.</p>
+  <h2 data-i18n="hNews">News headlines</h2>
+  <p data-i18n="pNews">News headlines are loaded from a JSON file hosted with this site on GitHub (updated by a scheduled GitHub Action from public RSS feeds). Lotwise stores only titles, source names, links, times, language and topics — not article text or images. When you click a headline you leave Lotwise and visit the publisher’s website.</p>
   <h2 data-i18n="h5">Contact</h2>
   <p data-i18n="p5">Same channels as on the contact page: GitHub Issues, Fiverr and the optional chat. No phone number, no postal address.</p>
   <p><a class="ink-link" href="../kontakt/" data-i18n="toContact">Go to Contact →</a></p>
@@ -98,6 +101,9 @@ footer a{color:var(--ink)}
 <script>
 const T = {
   en: {
+    pNews: "News headlines are loaded from a JSON file hosted with this site on GitHub (updated by a scheduled GitHub Action from public RSS feeds). Lotwise stores only titles, source names, links, times, language and topics — not article text or images. When you click a headline you leave Lotwise and visit the publisher’s website.",
+    hNews: "News headlines",
+    navNews: "News",
     langAria: "Language",
     navCalc: "Calculator",
     navTrade: "Practice",
@@ -123,6 +129,9 @@ const T = {
     reportTranslation: "Report a translation issue"
   },
   de: {
+    pNews: "News-Überschriften werden aus einer JSON-Datei geladen, die mit dieser Seite auf GitHub liegt (Aktualisierung per geplanter GitHub Action aus öffentlichen RSS-Feeds). Lotwise speichert nur Titel, Quellenname, Link, Zeit, Sprache und Themen — keine Artikeltexte und keine Bilder. Beim Klick auf eine Überschrift verlassen Sie Lotwise und öffnen die Website des Herausgebers.",
+    hNews: "News-Überschriften",
+    navNews: "News",
     langAria: "Sprache",
     navCalc: "Rechner",
     navTrade: "Üben",
@@ -148,6 +157,9 @@ const T = {
     reportTranslation: "Übersetzungsfehler melden"
   },
   tr: {
+    pNews: "Haber başlıkları, bu siteyle birlikte GitHub’da barındırılan bir JSON dosyasından yüklenir (herkese açık RSS beslemelerinden zamanlanmış bir GitHub Action ile güncellenir). Lotwise yalnızca başlık, kaynak adı, bağlantı, zaman, dil ve konuları saklar — makale metni veya görsel yok. Bir başlığa tıkladığınızda Lotwise’tan çıkıp yayıncının sitesine gidersiniz.",
+    hNews: "Haber başlıkları",
+    navNews: "Haberler",
     langAria: "Dil",
     navCalc: "Hesaplayıcı",
     navTrade: "Pratik",
@@ -173,6 +185,9 @@ const T = {
     reportTranslation: "Çeviri hatası bildir"
   },
   ar: {
+    pNews: "تُحمَّل عناوين الأخبار من ملف JSON يُستضاف مع هذا الموقع على GitHub (يُحدَّث عبر GitHub Action مجدولة من موجزات RSS العامة). يخزّن Lotwise العناوين واسم المصدر والرابط والوقت واللغة والمواضيع فقط — دون نص المقال أو صور. عند النقر على عنوان تغادر Lotwise وتزور موقع الناشر.",
+    hNews: "عناوين الأخبار",
+    navNews: "الأخبار",
     langAria: "اللغة",
     navCalc: "الحاسبة",
     navTrade: "التدريب",
@@ -221,6 +236,9 @@ const T = {
     refuse: "لا يقدّم Lotwise توصيات تداول أو إشارات. يمكنني أن أشرح كيف تحسب مخاطرتك بدلًا من ذلك."
   },
   es: {
+    pNews: "Los titulares se cargan desde un JSON alojado con este sitio en GitHub (actualizado por una GitHub Action programada desde feeds RSS públicos). Lotwise solo guarda títulos, fuente, enlace, hora, idioma y temas — no el texto del artículo ni imágenes. Al hacer clic en un titular sales de Lotwise y visitas el sitio del editor.",
+    hNews: "Titulares de noticias",
+    navNews: "Noticias",
     langAria: "Idioma",
     navCalc: "Calculadora",
     navTrade: "Práctica",
@@ -269,6 +287,9 @@ const T = {
     refuse: "Lotwise no da recomendaciones ni señales de trading. Puedo explicarte cómo calcular tu riesgo."
   },
   ru: {
+    pNews: "Заголовки загружаются из JSON-файла на GitHub вместе с этим сайтом (обновляется по расписанию GitHub Action из публичных RSS). Lotwise хранит только заголовки, источник, ссылку, время, язык и темы — без текста статей и изображений. По клику на заголовок вы покидаете Lotwise и открываете сайт издателя.",
+    hNews: "Заголовки новостей",
+    navNews: "Новости",
     langAria: "Язык",
     navCalc: "Калькулятор",
     navTrade: "Практика",
@@ -317,6 +338,9 @@ const T = {
     refuse: "Lotwise не даёт торговых рекомендаций и сигналов. Могу объяснить, как рассчитать риск."
   },
   pt: {
+    pNews: "As manchetes são carregadas de um JSON hospedado com este site no GitHub (atualizado por uma GitHub Action agendada a partir de feeds RSS públicos). A Lotwise guarda só títulos, fonte, link, horário, idioma e temas — sem texto do artigo nem imagens. Ao clicar numa manchete você sai da Lotwise e visita o site do editor.",
+    hNews: "Manchetes",
+    navNews: "Notícias",
     langAria: "Idioma",
     navCalc: "Calculadora",
     navTrade: "Prática",

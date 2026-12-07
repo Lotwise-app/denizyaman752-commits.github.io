@@ -335,6 +335,21 @@
       return '<li><span class="imp ' + e.importance + '">' + importanceLabel(e.importance) + "</span> <strong>" + eventLabel(e) + "</strong> \xB7 " + fmtLocal(e.utc) + ' <a href="' + e.sourceUrl + '" target="_blank" rel="noopener">' + e.source + '</a><div class="explain">' + (expl[e.kind] || "") + "</div></li>";
     }).join("") + "</ul>";
   }
+  function newsPath() {
+    return lang === "en" ? "/news/" : "/" + lang + "/news/";
+  }
+  function renderHeadlines(mkt, items, newsApi) {
+    var el = document.querySelector('[data-market="' + mkt.id + '"] .m-body');
+    if (!el || !newsApi) return;
+    var list = newsApi.headlinesForMarket(items, mkt.id, 3);
+    if (!list.length) return;
+    var html = '<div class="m-news"><h3>' + t("headlines") + "</h3><ul>";
+    list.forEach(function(it) {
+      html += '<li><a href="' + it.link + '" target="_blank" rel="noopener">' + newsApi.esc(it.title) + '</a><div class="nmeta">' + newsApi.esc(it.source) + " \xB7 " + newsApi.esc(newsApi.relTime(it.publishedAt)) + "</div></li>";
+    });
+    html += '</ul><a class="more" href="' + newsPath() + '">' + t("moreNews") + "</a></div>";
+    el.insertAdjacentHTML("beforeend", html);
+  }
   async function boot() {
     if (!MathH) {
       document.getElementById("marketsRoot").innerHTML = '<p class="err">math missing</p>';
@@ -345,11 +360,33 @@
       if (card) card.textContent = marketTitle(MARKETS[j]);
     }
     renderCalendar();
+    var newsApi = typeof LotwiseNews !== "undefined" ? LotwiseNews : null;
+    var newsItems = [];
+    if (newsApi) {
+      try {
+        var payload = await newsApi.loadNews();
+        newsItems = payload.items || [];
+        var staleEl = document.getElementById("newsStale");
+        if (staleEl) staleEl.hidden = !newsApi.isStale(payload.fetchedAt);
+        if (window.LOTWISE_MARKETS_I18N && window.LOTWISE_MARKETS_I18N[lang]) {
+          window.LOTWISE_NEWS_I18N = window.LOTWISE_NEWS_I18N || {};
+          window.LOTWISE_NEWS_I18N[lang] = Object.assign({}, window.LOTWISE_NEWS_I18N[lang] || {}, {
+            justNow: t("justNow"),
+            minsAgo: t("minsAgo"),
+            hoursAgo: t("hoursAgo"),
+            daysAgo: t("daysAgo")
+          });
+        }
+      } catch (e) {
+        newsItems = [];
+      }
+    }
     for (var i = 0; i < MARKETS.length; i++) {
       var m = MARKETS[i];
       try {
         var data = await loadMarket(m);
         renderCard(m, data);
+        renderHeadlines(m, newsItems, newsApi);
       } catch (e) {
         renderCard(m, { error: true });
       }

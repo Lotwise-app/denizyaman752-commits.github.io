@@ -2,6 +2,12 @@
 
 ## v1.6
 
+### Crypto & gold news
+- GitHub Action (every 30 min) pulls public RSS feeds into `data/news.json` (title, source, link, time, language, topics only — no article text/images). Sources documented in `data/news-sources.json` (Kitco RSS unavailable → omitted; Fed monetary RSS for EN macro).
+- New `/news/` page in all 7 languages with topic + source-language filters (default: page language + English), relative times, and external links (`rel="noopener"`).
+- Markets today shows up to 3 matching headlines per card; stale hint if `news.json` is older than 2 hours; fixed external-source disclaimer.
+- Privacy: news loaded from GitHub-hosted JSON; clicking a headline leaves Lotwise.
+
 ### Translation fixes
 - Arabic: chart wording uses «رسوم بيانية» (not bare «رسوم», which also means fees) in practice CTA, trade meta, help, and glossary (`chart`).
 - Markets today: calendar event names (FOMC / CPI / NFP / PCE), importance (high/medium), countdown units, and metal labels (Gold/Silver) are localized in all 7 languages.

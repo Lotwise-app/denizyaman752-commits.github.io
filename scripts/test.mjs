@@ -69,7 +69,7 @@ function snapshotBuilt() {
   }
   // Locale mirrors are generated at build time (not authored under src/)
   for (const lang of ["de", "tr", "ar", "es", "ru", "pt"]) {
-    for (const sub of ["index.html", path.join("trade", "index.html"), path.join("journal", "index.html"), path.join("markets", "index.html"), path.join("kontakt", "index.html"), path.join("datenschutz", "index.html")]) {
+    for (const sub of ["index.html", path.join("trade", "index.html"), path.join("journal", "index.html"), path.join("markets", "index.html"), path.join("news", "index.html"), path.join("kontakt", "index.html"), path.join("datenschutz", "index.html")]) {
       const rel = path.join(lang, sub);
       const out = path.join(ROOT, rel);
       if (!fs.existsSync(out)) fail(`built locale missing: ${rel}`);
@@ -145,6 +145,8 @@ function checkLocalePages() {
     path.join("de", "markets", "index.html"),
     path.join("tr", "markets", "index.html"),
     path.join("ar", "markets", "index.html"),
+    path.join("ar", "news", "index.html"),
+    path.join("de", "news", "index.html"),
     path.join("es", "index.html"),
     path.join("ru", "trade", "index.html"),
     path.join("pt", "journal", "index.html"),
@@ -218,6 +220,13 @@ process.stdout.write(marketsI18n.stdout);
 if (marketsI18n.stderr) process.stderr.write(marketsI18n.stderr);
 if (!/\b0 failed\b/.test(marketsI18n.stdout)) fail('markets_i18n_test.js did not report "0 failed"');
 console.log('OK: markets_i18n_test.js reported "0 failed"');
+
+console.log("→ news_test.js");
+const news = run(process.execPath, [path.join("tests", "news_test.js")]);
+process.stdout.write(news.stdout);
+if (news.stderr) process.stderr.write(news.stderr);
+if (!/\b0 failed\b/.test(news.stdout)) fail('news_test.js did not report "0 failed"');
+console.log('OK: news_test.js reported "0 failed"');
 
 console.log("→ no_en_ui_test.js");
 const noEn = run(process.execPath, [path.join("tests", "no_en_ui_test.js")]);

@@ -1,0 +1,110 @@
+#!/usr/bin/env node
+import fs from "node:fs";
+import path from "node:path";
+import { fileURLToPath, pathToFileURL } from "node:url";
+
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const ROOT = path.resolve(__dirname, "..");
+
+let failed = 0;
+function check(cond, msg) {
+  if (!cond) {
+    console.error("FAIL:", msg);
+    failed += 1;
+  }
+}
+
+const { parseFeed, normalizeLink } = await import(
+  pathToFileURL(path.join(ROOT, "scripts/news/parse-rss.mjs")).href
+);
+const { assignTopics } = await import(
+  pathToFileURL(path.join(ROOT, "scripts/news/topics.mjs")).href
+);
+const { mergeItems, buildItem, collectFromSources } = await import(
+  pathToFileURL(path.join(ROOT, "scripts/news/fetch-news.mjs")).href
+);
+
+const sampleRss = `<?xml version="1.0"?>
+<rss version="2.0"><channel>
+<title>Sample</title>
+<item>
+  <title>Bitcoin ETF sees inflows as Fed holds rates</title>
+  <link>https://example.com/a</link>
+  <pubDate>Mon, 07 Dec 2026 10:00:00 GMT</pubDate>
+</item>
+<item>
+  <title><![CDATA[Ethereum upgrade and SEC lawsuit update]]></title>
+  <link>https://example.com/b/</link>
+  <pubDate>Mon, 07 Dec 2026 11:00:00 GMT</pubDate>
+</item>
+<item>
+  <title>Dogecoin memecoin rally</title>
+  <guid>https://example.com/c</guid>
+  <pubDate>not-a-date</pubDate>
+</item>
+</channel></rss>`;
+
+const parsed = parseFeed(sampleRss);
+check(parsed.length === 3, "parse 3 items");
+check(parsed[0].title.includes("Bitcoin"), "title 0");
+check(parsed[0].link === "https://example.com/a", "link 0");
+check(parsed[0].publishedAt && parsed[0].publishedAt.startsWith("2026-12-07"), "pubDate");
+check(parsed[1].title.includes("Ethereum"), "cdata title");
+check(parsed[2].link === "https://example.com/c", "guid link");
+check(parsed[2].publishedAt == null, "bad date → null");
+
+check(parseFeed("").length === 0, "empty feed");
+check(parseFeed("<html>not xml").length === 0, "broken feed");
+check(parseFeed("<<<").length === 0, "garbage feed");
+
+const atom = `<?xml version="1.0"?><feed xmlns="http://www.w3.org/2005/Atom">
+<entry><title>Gold jumps on inflation data</title>
+<link href="https://example.com/gold"/>
+<updated>2026-12-07T12:00:00Z</updated></entry></feed>`;
+const atomParsed = parseFeed(atom);
+check(atomParsed.length === 1 && atomParsed[0].link.includes("gold"), "atom link href");
+
+check(normalizeLink("https://ex.com/a/#x") === "https://ex.com/a", "normalize hash");
+check(normalizeLink("https://ex.com/a/") === "https://ex.com/a", "normalize slash");
+
+check(assignTopics("Bitcoin hits ATH").includes("btc"), "topic btc");
+check(assignTopics("ETH staking yields").includes("eth"), "topic eth");
+check(assignTopics("PEPE and DOGE surge").includes("memecoins"), "topic meme");
+check(assignTopics("Solana and XRP rebound").includes("altcoins"), "topic alts");
+check(assignTopics("Gold price after CPI").includes("gold"), "topic gold");
+check(assignTopics("Gold price after CPI").includes("macro"), "topic macro");
+check(assignTopics("SEC sues exchange after hack").includes("regulation"), "topic regulation");
+check(assignTopics("SEC sues exchange after hack").includes("exchanges"), "topic exchanges");
+
+const src = { id: "t", name: "Test", lang: "en", topicsHint: ["btc"] };
+const a = buildItem(parsed[0], src);
+const dup = buildItem({ ...parsed[0], title: "Bitcoin ETF sees inflows as Fed holds rates (update)" }, src);
+const merged = mergeItems([a], [dup, buildItem(parsed[1], src)]);
+check(merged.length === 2, "dedupe by link");
+check(merged[0].link.includes("example.com"), "merged link");
+
+const brokenSources = [
+  { id: "bad", name: "Bad", lang: "en", url: "https://invalid.example" },
+  { id: "ok", name: "Ok", lang: "en", url: "https://ok.example" },
+];
+const { items, errors } = await collectFromSources(brokenSources, async (url) => {
+  if (url.includes("invalid")) throw new Error("network fail");
+  if (url.includes("ok")) return sampleRss;
+  return "";
+});
+check(errors.some((e) => e.id === "bad"), "broken feed recorded");
+check(items.length >= 1, "good feed still collected");
+check(items.every((it) => it.title && it.link && it.source && it.lang), "item shape");
+
+const sourcesFile = path.join(ROOT, "data", "news-sources.json");
+check(fs.existsSync(sourcesFile), "news-sources.json present");
+const cfg = JSON.parse(fs.readFileSync(sourcesFile, "utf8"));
+check(Array.isArray(cfg.sources) && cfg.sources.length >= 8, "enough sources");
+check(cfg.notes.some((n) => /Kitco/i.test(n)), "Kitco omission documented");
+for (const s of cfg.sources) {
+  check(s.id && s.name && s.lang && s.url, `source fields ${s.id}`);
+  check(/^https:\/\//.test(s.url), `https url ${s.id}`);
+}
+
+console.log(failed === 0 ? "0 failed" : `${failed} failed`);
+process.exit(failed === 0 ? 0 : 1);

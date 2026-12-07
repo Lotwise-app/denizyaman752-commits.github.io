@@ -1,0 +1,123 @@
+{
+  "updated": "2026-12-07",
+  "notes": [
+    "Only official RSS/Atom feeds. Headlines + links only; no article body or images are stored.",
+    "Kitco News: no working official RSS found (kitco.com /feed and feeds.feedburner.com/KitcoNews empty/HTML as of 2026-12-07) → omitted.",
+    "Cointelegraph locale subdomains (de/tr/es/ru/br/ar) return 410 Gone → omitted; use local outlets instead.",
+    "Federal Reserve monetary press RSS used for EN macro coverage (public domain US government)."
+  ],
+  "sources": [
+    {
+      "id": "coindesk",
+      "name": "CoinDesk",
+      "lang": "en",
+      "topicsHint": ["btc", "eth", "altcoins", "regulation", "exchanges"],
+      "url": "https://www.coindesk.com/arc/outboundfeeds/rss/",
+      "terms": "Public RSS; headlines/links only."
+    },
+    {
+      "id": "cointelegraph",
+      "name": "Cointelegraph",
+      "lang": "en",
+      "topicsHint": ["btc", "eth", "altcoins", "memecoins", "regulation"],
+      "url": "https://cointelegraph.com/rss",
+      "terms": "Public RSS; headlines/links only."
+    },
+    {
+      "id": "theblock",
+      "name": "The Block",
+      "lang": "en",
+      "topicsHint": ["btc", "eth", "exchanges", "regulation"],
+      "url": "https://www.theblock.co/rss.xml",
+      "terms": "Public RSS; headlines/links only."
+    },
+    {
+      "id": "decrypt",
+      "name": "Decrypt",
+      "lang": "en",
+      "topicsHint": ["btc", "eth", "altcoins", "memecoins"],
+      "url": "https://decrypt.co/feed",
+      "terms": "Public RSS; headlines/links only."
+    },
+    {
+      "id": "fed-monetary",
+      "name": "Federal Reserve (monetary)",
+      "lang": "en",
+      "topicsHint": ["macro", "gold"],
+      "url": "https://www.federalreserve.gov/feeds/press_monetary.xml",
+      "terms": "US government public RSS."
+    },
+    {
+      "id": "btc-echo",
+      "name": "BTC-ECHO",
+      "lang": "de",
+      "topicsHint": ["btc", "eth", "altcoins"],
+      "url": "https://www.btc-echo.de/feed/",
+      "terms": "Official WordPress RSS."
+    },
+    {
+      "id": "bitcoinblog-de",
+      "name": "BitcoinBlog.de",
+      "lang": "de",
+      "topicsHint": ["btc", "regulation"],
+      "url": "https://bitcoinblog.de/feed/",
+      "terms": "Official WordPress RSS."
+    },
+    {
+      "id": "btchaber",
+      "name": "BTC Haber",
+      "lang": "tr",
+      "topicsHint": ["btc", "eth", "altcoins"],
+      "url": "https://www.btchaber.com/feed/",
+      "terms": "Official WordPress RSS."
+    },
+    {
+      "id": "koinbulteni",
+      "name": "Koin Bülteni",
+      "lang": "tr",
+      "topicsHint": ["btc", "eth", "altcoins"],
+      "url": "https://koinbulteni.com/feed/",
+      "terms": "Official WordPress RSS."
+    },
+    {
+      "id": "criptonoticias",
+      "name": "CriptoNoticias",
+      "lang": "es",
+      "topicsHint": ["btc", "eth", "altcoins", "regulation"],
+      "url": "https://www.criptonoticias.com/feed/",
+      "terms": "Official WordPress RSS."
+    },
+    {
+      "id": "forklog",
+      "name": "ForkLog",
+      "lang": "ru",
+      "topicsHint": ["btc", "eth", "exchanges", "regulation"],
+      "url": "https://forklog.com/feed/",
+      "terms": "Official WordPress RSS."
+    },
+    {
+      "id": "livecoins",
+      "name": "Livecoins",
+      "lang": "pt",
+      "topicsHint": ["btc", "eth", "altcoins"],
+      "url": "https://livecoins.com.br/feed/",
+      "terms": "Official WordPress RSS."
+    },
+    {
+      "id": "criptofacil",
+      "name": "CriptoFácil",
+      "lang": "pt",
+      "topicsHint": ["btc", "eth", "altcoins"],
+      "url": "https://criptofacil.com/feed/",
+      "terms": "Official WordPress RSS."
+    },
+    {
+      "id": "arab-btc",
+      "name": "Arab BTC",
+      "lang": "ar",
+      "topicsHint": ["btc", "eth", "altcoins"],
+      "url": "https://arab-btc.net/feed/",
+      "terms": "Official WordPress RSS."
+    }
+  ]
+}

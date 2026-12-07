@@ -15,6 +15,7 @@ const PAGES = [
   path.join("trade", "index.html"),
   path.join("journal", "index.html"),
   path.join("markets", "index.html"),
+  path.join("news", "index.html"),
   path.join("kontakt", "index.html"),
   path.join("datenschutz", "index.html"),
 ];
