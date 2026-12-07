@@ -31,7 +31,8 @@ header{border-bottom:1px solid var(--line);background:linear-gradient(180deg,#0E
 h1{font-size:clamp(22px,3vw,30px);margin:18px 0 4px;letter-spacing:-.01em}
 .lead{margin:0 0 10px;color:var(--muted);max-width:820px}
 .notice{border:1px solid rgba(34,197,94,.45);background:rgba(34,197,94,.08);color:#BBF7D0;border-radius:10px;padding:8px 12px;font-size:13px;margin-bottom:12px}
-.modes{display:flex;gap:6px;border-bottom:1px solid var(--line);margin-bottom:10px;overflow-x:auto;-webkit-overflow-scrolling:touch}
+.modes{display:flex;gap:6px;border-bottom:1px solid var(--line);margin-bottom:10px;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;-ms-overflow-style:none}
+.modes::-webkit-scrollbar{display:none}
 .modes button{flex:0 0 auto;border:0;background:none;padding:10px 14px;cursor:pointer;color:var(--muted);font-weight:700;border-bottom:2px solid transparent;white-space:nowrap;min-height:44px}
 .modes button[aria-selected=true]{color:var(--ink);border-color:var(--accent)}
 .bar{display:flex;flex-wrap:wrap;gap:8px;align-items:end;margin-bottom:10px}
@@ -43,7 +44,7 @@ input:focus,select:focus{border-color:var(--accent);outline:none}
 .btn:disabled{opacity:.45;cursor:not-allowed}
 .status{font-size:13px;color:var(--muted);margin-left:auto;align-self:center}
 .status.err{color:#FCA5A5}
-.metal-note{margin:0;padding:8px 12px;font-size:12px;color:var(--muted);border-top:1px solid var(--line);background:rgba(245,158,11,.06)}
+.metal-note,.ex-note{margin:0;padding:8px 12px;font-size:12px;color:var(--muted);border-top:1px solid var(--line);background:rgba(245,158,11,.06)}
 .layout{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:12px;align-items:start}
 @media(max-width:900px){.layout{grid-template-columns:minmax(0,1fr)}}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px}
@@ -141,6 +142,7 @@ footer a{color:var(--ink)}
         <span class="info" id="rinfo"></span>
       </div>
       <p class="metal-note" id="metalNote" hidden></p>
+      <p class="ex-note" id="exNote" hidden></p>
     </section>
 
     <aside class="stack">
@@ -236,7 +238,9 @@ const T = {
     rSL: "Stop-loss", rTP: "Take-profit", rMANUAL: "Closed", rLIQ: "Liquidated", rEND: "Session ended",
     uncertain: "uncertain", uncertainTip: "Stop-loss and take-profit in the same candle – the worse case was taken",
     noTrades: "No trades yet. Open your first virtual trade above.",
-    stLoading: "Loading data…", stLive: "Live · {ex} {mkt}", stReconnect: "Connection lost – reconnecting…",
+    stLoading: "Loading data…", stLive: "Live · {ex} {mkt}", stLivePoll: "Live (poll every 3 s)",
+    stReconnect: "Connection lost – reconnecting…",
+    binanceBlocked: "Binance is not available in your location – using OKX",
     stError: "Could not load data from {ex}. Try the other exchange or check your internet.",
     stReplay: "Replay · {ex} · data up to {date}", stEnd: "End of the available data.", lockNote: "Market is locked while a position or order is open.",
     confirmReset: "Reset this virtual account? All its trades are deleted.",
@@ -290,7 +294,9 @@ const T = {
     rSL: "Stop-Loss", rTP: "Take-Profit", rMANUAL: "Geschlossen", rLIQ: "Liquidiert", rEND: "Sitzung beendet",
     uncertain: "unsicher", uncertainTip: "Stop-Loss und Take-Profit in derselben Kerze – der schlechtere Fall wurde genommen",
     noTrades: "Noch keine Trades. Eröffne oben deinen ersten virtuellen Trade.",
-    stLoading: "Lade Daten…", stLive: "Live · {ex} {mkt}", stReconnect: "Verbindung weg – verbinde neu…",
+    stLoading: "Lade Daten…", stLive: "Live · {ex} {mkt}", stLivePoll: "Live (Abfrage alle 3 s)",
+    stReconnect: "Verbindung weg – verbinde neu…",
+    binanceBlocked: "Binance ist an deinem Standort nicht verfügbar – OKX wird genutzt",
     stError: "Daten von {ex} konnten nicht geladen werden. Andere Börse versuchen oder Internet prüfen.",
     stReplay: "Replay · {ex} · Daten bis {date}", stEnd: "Ende der verfügbaren Daten.", lockNote: "Markt ist gesperrt, solange eine Position oder Order offen ist.",
     confirmReset: "Dieses virtuelle Konto zurücksetzen? Alle Trades darin werden gelöscht.",
@@ -344,7 +350,9 @@ const T = {
     rSL: "Zarar durdur", rTP: "Kâr al", rMANUAL: "Kapatıldı", rLIQ: "Tasfiye", rEND: "Oturum bitti",
     uncertain: "belirsiz", uncertainTip: "Zarar durdur ve kâr al aynı mumda – kötü olan durum alındı",
     noTrades: "Henüz işlem yok. İlk sanal işleminizi yukarıdan açın.",
-    stLoading: "Veriler yükleniyor…", stLive: "Canlı · {ex} {mkt}", stReconnect: "Bağlantı koptu – yeniden bağlanıyor…",
+    stLoading: "Veriler yükleniyor…", stLive: "Canlı · {ex} {mkt}", stLivePoll: "Canlı (3 sn'de bir sorgu)",
+    stReconnect: "Bağlantı koptu – yeniden bağlanıyor…",
+    binanceBlocked: "Binance konumunuzda kullanılamıyor – OKX kullanılıyor",
     stError: "{ex} verileri yüklenemedi. Diğer borsayı deneyin veya internetinizi kontrol edin.",
     stReplay: "Tekrar · {ex} · {date} tarihine kadar veri", stEnd: "Mevcut verilerin sonu.", lockNote: "Açık pozisyon veya emir varken piyasa kilitlidir.",
     confirmReset: "Bu sanal hesap sıfırlansın mı? Tüm işlemleri silinir.",
@@ -517,6 +525,7 @@ const chart = new Chart($("#chart"), $("#legend"));
 /* ========================================================== state & storage ===== */
 let mode = "live", side = "LONG", otype = "market", spec = null, lastPrice = null, lastTime = null;
 let liveCandles = [], ws = null, wsTimer = null, pingTimer = null, fundingNow = null, loadToken = 0;
+let liveFeed = null, restTimer = null, silenceTimer = null, wsRetryTimer = null, exNoteTimer = null;
 let replay = null, replayFunding = [], playing = null, replayMeta = null;
 const store = {
   get(k) { try { const v = JSON.parse(localStorage.getItem(k)); return v; } catch (e) { return null; } },
@@ -532,13 +541,58 @@ const ex = () => Paper.EXCHANGES[$("#ex").value];
 const base = () => $("#sym").value;
 const tf = () => $("#tf").value;
 const tfMs = () => Paper.TF_MS[tf()];
+function isRestrictedErr(err) {
+  if (!err) return false;
+  if (err.restricted) return true;
+  const st = err.status || 0;
+  if (st === 451 || st === 403) return true;
+  const msg = String(err.body || err.message || "");
+  return /restricted\s+location/i.test(msg);
+}
 function getJSON(url) {
   return new Promise((resolve, reject) => {
     const ctrl = typeof AbortController !== "undefined" ? new AbortController() : null;
     const timer = setTimeout(() => { if (ctrl) ctrl.abort(); reject(new Error("TIMEOUT")); }, 15000);
-    fetch(url, ctrl ? { signal: ctrl.signal } : {}).then(r => { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
-      .then(j => { clearTimeout(timer); resolve(j); }, e => { clearTimeout(timer); reject(e); });
+    fetch(url, ctrl ? { signal: ctrl.signal } : {}).then(r => {
+      if (!r.ok) {
+        return r.text().then(body => {
+          const err = new Error("HTTP " + r.status);
+          err.status = r.status;
+          err.body = body || "";
+          err.restricted = r.status === 451 || r.status === 403 || /restricted\s+location/i.test(err.body);
+          throw err;
+        }, () => {
+          const err = new Error("HTTP " + r.status);
+          err.status = r.status;
+          err.restricted = r.status === 451 || r.status === 403;
+          throw err;
+        });
+      }
+      return r.json();
+    }).then(j => { clearTimeout(timer); resolve(j); }, e => { clearTimeout(timer); reject(e); });
   });
+}
+function preferOkxStored() {
+  try { return localStorage.getItem("lw_binance_blocked") === "1"; } catch (e) { return false; }
+}
+function rememberBinanceBlocked() {
+  try { localStorage.setItem("lw_binance_blocked", "1"); } catch (e) {}
+}
+function showExNote(text) {
+  const el = $("#exNote");
+  if (!el) return;
+  el.hidden = !text;
+  el.textContent = text || "";
+  clearTimeout(exNoteTimer);
+  if (text) exNoteTimer = setTimeout(() => { el.hidden = true; el.textContent = ""; }, 8000);
+}
+function switchToOkxForBinanceBlock() {
+  if ($("#ex").value !== "binance") return false;
+  rememberBinanceBlocked();
+  $("#ex").value = "okx";
+  fillSymbols($("#sym").value);
+  showExNote(t("binanceBlocked"));
+  return true;
 }
 function toNum(c) { return { t: c.t, o: Number(c.o), h: Number(c.h), l: Number(c.l), c: Number(c.c), v: Number(c.v), s: c }; }
 function setStatus(text, isErr) { const el = $("#status"); el.textContent = text; el.className = "status" + (isErr ? " err" : ""); }
@@ -589,6 +643,7 @@ async function startLive() {
   stopLive(); const token = ++loadToken;
   const open = acc.live.position || acc.live.orders[0];
   if (open) { $("#ex").value = open.exchange; $("#sym").value = open.symbol; }
+  else if (preferOkxStored() && $("#ex").value === "binance") { $("#ex").value = "okx"; fillSymbols(); }
   setStatus(t("stLoading"));
   try {
     await loadSpec();
@@ -604,7 +659,12 @@ async function startLive() {
     connectWs(token);
     refreshFunding();
   } catch (e) {
-    if (token === loadToken) setStatus(t("stError", { ex: ex().name }), true);
+    if (token !== loadToken) return;
+    if (isRestrictedErr(e) && switchToOkxForBinanceBlock()) {
+      startLive();
+      return;
+    }
+    setStatus(t("stError", { ex: ex().name }), true);
   }
   renderAll();
 }
@@ -615,26 +675,111 @@ function catchUpLive(recent) {
   recent.forEach(c => { if (c.t >= a.lastTime && (a.position || a.orders.length)) Paper.onCandle(a, c, c.t + tfMs()); });
   a.lastTime = Date.now(); save();
 }
-function connectWs(token) {
+function stopRestPoll() { clearInterval(restTimer); restTimer = null; }
+function stopSilenceWatch() { clearTimeout(silenceTimer); silenceTimer = null; }
+function armSilenceWatch(token) {
+  stopSilenceWatch();
+  silenceTimer = setTimeout(() => {
+    if (token !== loadToken) return;
+    if (liveFeed === "ws") startRestFallback(token, true);
+  }, 15000);
+}
+function liveStatusText() {
+  if (liveFeed === "rest") return t("stLivePoll");
+  return t("stLive", { ex: ex().name, mkt: base() + "USDT" });
+}
+function startRestFallback(token, keepTryingWs) {
+  if (token !== loadToken) return;
+  liveFeed = "rest";
+  stopSilenceWatch();
+  clearInterval(pingTimer); pingTimer = null;
+  if (ws) { try { ws.onclose = null; ws.onmessage = null; ws.onerror = null; ws.close(); } catch (e) {} ws = null; }
+  setStatus(t("stLivePoll"));
+  stopRestPoll();
+  restTimer = setInterval(() => { pollLiveCandle(token); }, 3000);
+  pollLiveCandle(token);
+  if (keepTryingWs) scheduleWsRetry(token);
+}
+function scheduleWsRetry(token) {
+  clearTimeout(wsRetryTimer);
+  wsRetryTimer = setTimeout(() => {
+    if (token !== loadToken) return;
+    connectWs(token, true);
+  }, 3000);
+}
+async function pollLiveCandle(token) {
+  if (token !== loadToken || liveFeed !== "rest") return;
+  try {
+    const E = ex();
+    const raw = await getJSON(E.klinesUrl(base(), tf(), { limit: 2 }));
+    if (token !== loadToken || liveFeed !== "rest") return;
+    const ks = E.parseKlines(raw);
+    if (!ks.length) return;
+    onLiveTick(ks[ks.length - 1]);
+  } catch (e) {
+    if (token !== loadToken) return;
+    if (isRestrictedErr(e) && switchToOkxForBinanceBlock()) startLive();
+  }
+}
+function connectWs(token, background) {
   const E = ex();
-  try { ws = new WebSocket(E.wsUrl(base(), tf())); } catch (e) { return; }
-  ws.onopen = () => { if (E.wsSubscribe) ws.send(E.wsSubscribe(base(), tf()));
-    if ($("#ex").value === "okx") pingTimer = setInterval(() => { try { ws.send("ping"); } catch (e) {} }, 25000); };
-  ws.onmessage = ev => {
-    if (token !== loadToken || ev.data === "pong") return;
+  clearTimeout(wsTimer); clearInterval(pingTimer); pingTimer = null;
+  if (ws) { try { ws.onclose = null; ws.onmessage = null; ws.onerror = null; ws.close(); } catch (e) {} ws = null; }
+  let sock;
+  try { sock = new WebSocket(E.wsUrl(base(), tf())); } catch (e) {
+    if (!background) startRestFallback(token, true);
+    else scheduleWsRetry(token);
+    return;
+  }
+  ws = sock;
+  if (!background) {
+    liveFeed = "ws";
+    armSilenceWatch(token);
+  }
+  sock.onopen = () => {
+    if (token !== loadToken || ws !== sock) return;
+    if (E.wsSubscribe) try { sock.send(E.wsSubscribe(base(), tf())); } catch (e) {}
+    if ($("#ex").value === "okx") pingTimer = setInterval(() => { try { sock.send("ping"); } catch (e) {} }, 25000);
+    if (!background) armSilenceWatch(token);
+  };
+  sock.onmessage = ev => {
+    if (token !== loadToken || ws !== sock || ev.data === "pong") return;
     let msg; try { msg = JSON.parse(ev.data); } catch (e) { return; }
     const k = E.parseWs(msg); if (!k) return;
+    // Exclusive feed: WS wins → stop REST before processing
+    if (liveFeed !== "ws") {
+      stopRestPoll();
+      liveFeed = "ws";
+    }
+    armSilenceWatch(token);
     onLiveTick(k);
   };
-  ws.onclose = () => { if (token !== loadToken) return; setStatus(t("stReconnect"), true);
-    clearInterval(pingTimer); wsTimer = setTimeout(() => { if (token === loadToken) connectWs(token); }, 3000); };
+  sock.onerror = () => {
+    if (token !== loadToken || ws !== sock) return;
+    if (liveFeed !== "rest") startRestFallback(token, true);
+    else scheduleWsRetry(token);
+  };
+  sock.onclose = () => {
+    if (token !== loadToken || ws !== sock) return;
+    ws = null; clearInterval(pingTimer); pingTimer = null;
+    if (liveFeed !== "rest") startRestFallback(token, true);
+    else scheduleWsRetry(token);
+  };
 }
-function stopLive() { loadToken++; if (ws) { ws.onclose = null; try { ws.close(); } catch (e) {} } ws = null; clearTimeout(wsTimer); clearInterval(pingTimer); }
+function stopLive() {
+  loadToken++;
+  liveFeed = null;
+  stopRestPoll();
+  stopSilenceWatch();
+  clearTimeout(wsRetryTimer); wsRetryTimer = null;
+  if (ws) { try { ws.onclose = null; ws.onmessage = null; ws.onerror = null; ws.close(); } catch (e) {} }
+  ws = null; clearTimeout(wsTimer); clearInterval(pingTimer); pingTimer = null;
+}
 function onLiveTick(k) {
   const c = toNum(k), arr = liveCandles, last = arr[arr.length - 1];
   if (last && last.t === c.t) arr[arr.length - 1] = c; else if (!last || c.t > last.t) { arr.push(c); if (arr.length > 1500) arr.shift(); }
   lastPrice = k.c; lastTime = Date.now();
-  setStatus(t("stLive", { ex: ex().name, mkt: base() + "USDT" }));
+  setStatus(liveStatusText());
   const a = acc.live, mine = (a.position || a.orders.length) && sameMarket(a);
   if (mine) {
     const ev = Paper.onCandle(a, { o: k.c, h: k.c, l: k.c, c: k.c }, lastTime);   // only this price – never earlier prices of the candle
