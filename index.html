@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Deniz Yaman – Python Automation</title>
+<meta name="description" content="Python automation for small businesses: Excel reports, data cleaning, charts, PDF reports and trading tools. English, Deutsch, Türkçe.">
+<meta property="og:title" content="Deniz Yaman – Python Automation">
+<meta property="og:description" content="I turn manual Excel work into programs that run in seconds.">
+<meta property="og:image" content="https://denizyaman752-commits.github.io/img/report-cover.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: confident, plain, a craftsman showing finished work
+   IDEA: a freelancer's one-page portfolio — the work itself is the proof
+   PICTURE: two real project screenshots stacked like printouts on a desk
+   COLOUR and TYPE: white ground, ink #0F172A, brand blue #2563EB, Inter
+   LAYOUT: hero with picture, services, projects, process, contact band */
+:root{--bg:#fff;--soft:#F1F5FB;--ink:#0F172A;--muted:#55627A;--line:#E2E8F0;--blue:#2563EB;--blue2:#1D4ED8}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Inter,system-ui,-apple-system,Segoe UI,sans-serif;overflow-x:clip}
+.wrap{max-width:1140px;margin:0 auto;padding:0 max(5vw,18px)}
+a{color:var(--blue)}
+h2{font-size:clamp(26px,3.4vw,36px);line-height:1.15;margin:0 0 10px;letter-spacing:-.01em;text-wrap:balance}
+.lead{color:var(--muted);max-width:640px;margin:0 0 30px}
+.btn{display:inline-flex;align-items:center;gap:8px;border-radius:10px;padding:12px 20px;font-weight:600;text-decoration:none;min-height:46px}
+.btn.primary{background:var(--blue);color:#fff}.btn.primary:hover{background:var(--blue2)}
+.btn.ghost{border:1px solid var(--line);color:var(--ink);background:#fff}
+section{padding:clamp(48px,7vw,88px) 0}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+nav{position:sticky;top:0;z-index:5;background:rgba(255,255,255,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:62px;flex-wrap:wrap}
+.name{font-weight:800;font-size:18px;text-decoration:none;color:var(--ink);display:flex;align-items:center;gap:10px}
+.mono{width:32px;height:32px;border-radius:8px;background:var(--blue);color:#fff;display:grid;place-items:center;font-size:14px;font-weight:800}
+.lang{display:flex;gap:2px;background:var(--soft);border-radius:9px;padding:3px}
+.lang button{border:0;background:none;font:inherit;font-size:14px;font-weight:600;color:var(--muted);padding:6px 11px;border-radius:7px;cursor:pointer;min-height:36px}
+.lang button[aria-pressed=true]{background:#fff;color:var(--ink);box-shadow:0 1px 2px rgba(15,23,42,.12)}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,64px);align-items:center;padding:clamp(40px,6vw,80px) 0}
+@media(max-width:860px){.hero{grid-template-columns:minmax(0,1fr)}}
+.kicker{display:inline-block;background:var(--soft);color:var(--blue);font-weight:600;font-size:14px;border-radius:999px;padding:5px 12px;margin-bottom:16px}
+.hero h1{font-size:clamp(34px,5vw,52px);line-height:1.05;margin:0 0 18px;letter-spacing:-.02em;text-wrap:balance}
+.hero p{color:var(--muted);font-size:18px;margin:0 0 26px;max-width:520px}
+.ctas{display:flex;gap:12px;flex-wrap:wrap}
+.langs{margin-top:22px;color:var(--muted);font-size:14px}
+.desk{position:relative;aspect-ratio:5/4;background:linear-gradient(160deg,#DBE7FF,#F1F5FB 60%);border-radius:22px;overflow:hidden}
+.desk img{position:absolute;border-radius:10px;box-shadow:0 18px 40px rgba(15,23,42,.22),0 2px 6px rgba(15,23,42,.12)}
+.desk .a{width:44%;left:7%;top:9%;transform:rotate(-4deg)}
+.desk .b{width:72%;right:6%;bottom:9%;transform:rotate(2deg)}
+</style>
+<nav>
+  <div class="wrap">
+    <a class="name" href="#top"><span class="mono">DY</span>Deniz Yaman</a>
+    <div class="lang" role="group" aria-label="Language">
+      <button data-lang="en" aria-pressed="true">EN</button><button data-lang="de" aria-pressed="false">DE</button><button data-lang="tr" aria-pressed="false">TR</button>
+    </div>
+  </div>
+</nav>
+<header class="wrap hero" id="top">
+  <div>
+    <span class="kicker" data-i18n="kicker">Python automation developer</span>
+    <h1 data-i18n="h1">Your monthly Excel work, done in seconds</h1>
+    <p data-i18n="heroP">I write Python programs that read your files, check every row, calculate the numbers and create finished reports — plus custom tools for traders.</p>
+    <div class="ctas">
+      <a class="btn primary" href="https://www.fiverr.com/deniz10yaman/automate-your-excel-reports-and-data-cleaning-with-python" data-i18n="ctaOrder">Order on Fiverr</a>
+      <a class="btn ghost" href="#projects" data-i18n="ctaWork">See my work</a>
+    </div>
+    <div class="langs" data-i18n="langs">I work in English, Deutsch and Türkçe.</div>
+  </div>
+  <div class="desk" aria-hidden="true">
+    <img class="a" src="img/bericht.jpg" alt="">
+    <img class="b" src="img/trading.jpg" alt="">
+  </div>
+</header>
+
+<style>
+.services{background:var(--soft)}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+@media(max-width:860px){.cards{grid-template-columns:minmax(0,1fr)}}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:24px;display:flex;flex-direction:column}
+.card h3{margin:0 0 4px;font-size:20px}
+.price{font-size:28px;font-weight:800;margin:6px 0 4px;white-space:nowrap}
+.price small{font-size:14px;font-weight:500;color:var(--muted)}
+.card ul{margin:12px 0 0;padding-left:20px;color:var(--muted)}
+.card li{margin:4px 0}
+.card.featured{border:2px solid var(--blue)}
+.tag{align-self:flex-start;font-size:12px;font-weight:700;color:var(--blue);background:var(--soft);border-radius:6px;padding:3px 8px;margin-bottom:10px}
+.note{margin-top:18px;color:var(--muted);font-size:15px}
+</style>
+<section class="services">
+  <div class="wrap">
+    <h2 data-i18n="sTitle">Three clear packages</h2>
+    <p class="lead" data-i18n="sLead">Send me a sample file with dummy data. I confirm what is possible before you pay anything.</p>
+    <div class="cards">
+      <div class="card"><h3 data-i18n="p1">Data Check</h3><div class="price">$45 <small data-i18n="d3">· 3 days</small></div>
+        <ul><li data-i18n="p1a">1 Excel or CSV file checked and cleaned</li><li data-i18n="p1b">Error list with Excel row numbers</li><li data-i18n="p1c">Reusable Python program</li></ul></div>
+      <div class="card featured"><span class="tag" data-i18n="popular">Recommended</span><h3 data-i18n="p2">Monthly Report</h3><div class="price">$95 <small data-i18n="d5">· 5 days</small></div>
+        <ul><li data-i18n="p2a">Everything in Data Check</li><li data-i18n="p2b">Totals per customer, product and month</li><li data-i18n="p2c">3 charts + finished Excel summary</li></ul></div>
+      <div class="card"><h3 data-i18n="p3">Full Automation</h3><div class="price">$190 <small data-i18n="d7">· 7 days</small></div>
+        <ul><li data-i18n="p3a">Everything in Monthly Report</li><li data-i18n="p3b">PDF report with your company name</li><li data-i18n="p3c">Several files merged, sent by email or Telegram</li><li data-i18n="p3d">30 days support</li></ul></div>
+    </div>
+    <p class="note" data-i18n="sNote">Custom work, trading tools and monthly maintenance on request.</p>
+  </div>
+</section>
+
+<style>
+.proj{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(22px,4vw,48px);align-items:center;margin-bottom:clamp(40px,6vw,72px)}
+.proj:last-child{margin-bottom:0}
+.proj.rev .shot{order:2}
+@media(max-width:860px){.proj{grid-template-columns:minmax(0,1fr)}.proj.rev .shot{order:0}}
+.shot{border-radius:16px;overflow:hidden;border:1px solid var(--line);box-shadow:0 12px 30px rgba(15,23,42,.10)}
+.shot img{display:block;width:100%;height:auto}
+.proj h3{font-size:24px;margin:0 0 8px}
+.proj p{color:var(--muted);margin:0 0 14px}
+.facts{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px;padding:0;list-style:none}
+.facts li{background:var(--soft);border-radius:8px;padding:5px 10px;font-size:14px;font-weight:500}
+.links{display:flex;gap:10px;flex-wrap:wrap}
+</style>
+<section id="projects">
+  <div class="wrap">
+    <h2 data-i18n="pTitle">Real projects, open source</h2>
+    <p class="lead" data-i18n="pLead">Both projects are public on GitHub. You can read every line of code before you hire me.</p>
+
+    <div class="proj">
+      <div class="shot"><img src="img/report-cover.jpg" alt="Business Report Automation – charts and PDF report" loading="lazy" width="1280" height="769"></div>
+      <div>
+        <h3>Business Report Automation</h3>
+        <p data-i18n="r1">Reads sales data from Excel or CSV, finds empty fields, invalid dates, negative values and duplicate invoices, and reports each error with its Excel row number. Then it creates statistics, charts, an Excel summary and a PDF report.</p>
+        <ul class="facts"><li>Python</li><li>pandas</li><li>Excel</li><li>PDF</li><li data-i18n="selftest">Built-in self-test</li></ul>
+        <div class="links"><a class="btn ghost" href="https://github.com/denizyaman752-commits/business-report-automation" data-i18n="code">View code</a></div>
+      </div>
+    </div>
+
+    <div class="proj rev">
+      <div class="shot"><img src="img/trading-cover.jpg" alt="Trading Companion – futures risk calculator" loading="lazy" width="1280" height="769"></div>
+      <div>
+        <h3>Trading Companion</h3>
+        <p data-i18n="r2">A free calculator for crypto futures traders: position size from your risk budget, risk/reward, profit and loss and break-even price, with fees and slippage. Exact decimal math, tested against the Python engine on 5,000+ cases.</p>
+        <ul class="facts"><li>Python</li><li>JavaScript</li><li data-i18n="tests">56 tests</li><li>EN · DE · TR</li></ul>
+        <div class="links"><a class="btn primary" href="https://denizyaman752-commits.github.io/trading-companion/" data-i18n="try">Try it free</a><a class="btn ghost" href="https://github.com/denizyaman752-commits/trading-companion" data-i18n="code">View code</a></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+.process{background:var(--soft)}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;counter-reset:s;margin:0;padding:0;list-style:none}
+@media(max-width:860px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.steps{grid-template-columns:minmax(0,1fr)}}
+.steps li{background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px;counter-increment:s}
+.steps li::before{content:counter(s);display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--blue);color:#fff;font-weight:700;margin-bottom:12px}
+.steps b{display:block;margin-bottom:4px}
+.steps span{color:var(--muted);font-size:15px}
+</style>
+<section class="process">
+  <div class="wrap">
+    <h2 data-i18n="hTitle">How it works</h2>
+    <p class="lead" data-i18n="hLead">Simple, and you always see the result before it is final.</p>
+    <ol class="steps">
+      <li><b data-i18n="h1t">Send a sample</b><span data-i18n="h1d">A file with dummy data and the report you build by hand today.</span></li>
+      <li><b data-i18n="h2t">Get a fixed price</b><span data-i18n="h2d">I tell you what is possible, the price and the delivery date.</span></li>
+      <li><b data-i18n="h3t">I build and test</b><span data-i18n="h3d">Every program checks itself before it reaches you.</span></li>
+      <li><b data-i18n="h4t">You receive everything</b><span data-i18n="h4d">Program, source code, a short guide and an example result.</span></li>
+    </ol>
+  </div>
+</section>
+
+<style>
+.contact{background:var(--ink);color:#fff;text-align:center}
+.contact h2{color:#fff}
+.contact p{color:#B8C3D9;max-width:560px;margin:0 auto 26px}
+.contact .ctas{justify-content:center}
+.contact .btn.ghost{background:transparent;color:#fff;border-color:#334155}
+footer{background:var(--ink);color:#8391AD;font-size:14px;padding:0 0 32px;text-align:center}
+</style>
+<section class="contact">
+  <div class="wrap">
+    <h2 data-i18n="cTitle">Have an Excel task that eats your time?</h2>
+    <p data-i18n="cText">Message me on Fiverr with a sample file. Payment is handled safely by Fiverr.</p>
+    <div class="ctas">
+      <a class="btn primary" href="https://www.fiverr.com/deniz10yaman/automate-your-excel-reports-and-data-cleaning-with-python" data-i18n="ctaOrder">Order on Fiverr</a>
+      <a class="btn ghost" href="https://github.com/denizyaman752-commits">GitHub</a>
+    </div>
+  </div>
+</section>
+<footer>© 2026 Deniz Yaman · <span data-i18n="loc">Balıkesir, Türkiye · working worldwide</span></footer>
+
+<script>
+{
+const T = {
+  de: {
+    kicker:"Python-Automatisierung", h1:"Deine monatliche Excel-Arbeit, in Sekunden erledigt",
+    heroP:"Ich schreibe Python-Programme, die deine Dateien einlesen, jede Zeile prüfen, die Zahlen berechnen und fertige Berichte erstellen – dazu eigene Tools für Trader.",
+    ctaOrder:"Auf Fiverr bestellen", ctaWork:"Meine Arbeit ansehen", langs:"Ich arbeite auf Deutsch, Englisch und Türkisch.",
+    sTitle:"Drei klare Pakete", sLead:"Schick mir eine Beispieldatei mit Testdaten. Ich sage dir, was möglich ist, bevor du etwas bezahlst.",
+    p1:"Datenprüfung", p2:"Monatsbericht", p3:"Komplett-Automatisierung", d3:"· 3 Tage", d5:"· 5 Tage", d7:"· 7 Tage", popular:"Empfohlen",
+    p1a:"1 Excel- oder CSV-Datei geprüft und bereinigt", p1b:"Fehlerliste mit Excel-Zeilennummern", p1c:"Wiederverwendbares Python-Programm",
+    p2a:"Alles aus der Datenprüfung", p2b:"Summen pro Kunde, Produkt und Monat", p2c:"3 Diagramme + fertige Excel-Auswertung",
+    p3a:"Alles aus dem Monatsbericht", p3b:"PDF-Bericht mit deinem Firmennamen", p3c:"Mehrere Dateien zusammengeführt, Versand per E-Mail oder Telegram", p3d:"30 Tage Support",
+    sNote:"Individuelle Aufträge, Trading-Tools und monatliche Wartung auf Anfrage.",
+    pTitle:"Echte Projekte, offener Code", pLead:"Beide Projekte sind öffentlich auf GitHub. Du kannst jede Zeile Code lesen, bevor du mich beauftragst.",
+    r1:"Liest Verkaufsdaten aus Excel oder CSV, findet leere Felder, ungültige Daten, negative Werte und doppelte Rechnungen und meldet jeden Fehler mit Excel-Zeilennummer. Danach erstellt es Statistiken, Diagramme, eine Excel-Auswertung und einen PDF-Bericht.",
+    selftest:"Eingebauter Selbsttest", code:"Code ansehen",
+    r2:"Ein kostenloser Rechner für Krypto-Futures-Trader: Positionsgröße aus dem Risikobudget, Risk/Reward, Gewinn/Verlust und Break-even, mit Gebühren und Slippage. Exakte Dezimalrechnung, gegen die Python-Engine mit über 5.000 Fällen geprüft.",
+    tests:"56 Tests", try:"Kostenlos testen",
+    hTitle:"So läuft's ab", hLead:"Einfach, und du siehst das Ergebnis immer, bevor es fertig ist.",
+    h1t:"Beispiel schicken", h1d:"Eine Datei mit Testdaten und den Bericht, den du heute von Hand machst.",
+    h2t:"Festpreis bekommen", h2d:"Ich sage dir, was möglich ist, den Preis und den Liefertermin.",
+    h3t:"Ich baue und teste", h3d:"Jedes Programm prüft sich selbst, bevor du es bekommst.",
+    h4t:"Du bekommst alles", h4d:"Programm, Quellcode, eine kurze Anleitung und ein Beispielergebnis.",
+    cTitle:"Eine Excel-Aufgabe, die dir Zeit raubt?", cText:"Schreib mir auf Fiverr mit einer Beispieldatei. Die Bezahlung läuft sicher über Fiverr.",
+    loc:"Balıkesir, Türkei · weltweit tätig",
+  },
+  tr: {
+    kicker:"Python otomasyon geliştiricisi", h1:"Aylık Excel işleriniz saniyeler içinde hazır",
+    heroP:"Dosyalarınızı okuyan, her satırı kontrol eden, rakamları hesaplayan ve hazır raporlar oluşturan Python programları yazıyorum – ayrıca trader'lar için özel araçlar.",
+    ctaOrder:"Fiverr'da sipariş ver", ctaWork:"Çalışmalarımı gör", langs:"Türkçe, Almanca ve İngilizce çalışıyorum.",
+    sTitle:"Üç net paket", sLead:"Sahte verilerle bir örnek dosya gönderin. Ödeme yapmadan önce neyin mümkün olduğunu söylerim.",
+    p1:"Veri Kontrolü", p2:"Aylık Rapor", p3:"Tam Otomasyon", d3:"· 3 gün", d5:"· 5 gün", d7:"· 7 gün", popular:"Önerilen",
+    p1a:"1 Excel veya CSV dosyası kontrol edilir ve temizlenir", p1b:"Excel satır numaralı hata listesi", p1c:"Tekrar kullanılabilir Python programı",
+    p2a:"Veri Kontrolü'ndeki her şey", p2b:"Müşteri, ürün ve ay bazında toplamlar", p2c:"3 grafik + hazır Excel özeti",
+    p3a:"Aylık Rapor'daki her şey", p3b:"Firma adınızla PDF rapor", p3c:"Birden fazla dosya birleştirilir, e-posta veya Telegram ile gönderilir", p3d:"30 gün destek",
+    sNote:"Özel işler, trading araçları ve aylık bakım talep üzerine.",
+    pTitle:"Gerçek projeler, açık kaynak", pLead:"İki proje de GitHub'da herkese açık. Beni işe almadan önce kodun her satırını okuyabilirsiniz.",
+    r1:"Excel veya CSV'den satış verilerini okur; boş alanları, geçersiz tarihleri, negatif değerleri ve mükerrer faturaları bulur, her hatayı Excel satır numarasıyla bildirir. Ardından istatistikler, grafikler, Excel özeti ve PDF rapor oluşturur.",
+    selftest:"Dahili otomatik test", code:"Kodu incele",
+    r2:"Kripto vadeli işlem trader'ları için ücretsiz hesaplayıcı: risk bütçesine göre pozisyon büyüklüğü, risk/ödül, kâr/zarar ve başabaş fiyatı, komisyon ve kayma dahil. Kesin ondalık hesaplama, Python motoruna karşı 5.000'den fazla durumda test edildi.",
+    tests:"56 test", try:"Ücretsiz dene",
+    hTitle:"Nasıl çalışır", hLead:"Basit – ve sonucu her zaman bitmeden önce görürsünüz.",
+    h1t:"Örnek gönderin", h1d:"Sahte verili bir dosya ve bugün elle hazırladığınız rapor.",
+    h2t:"Sabit fiyat alın", h2d:"Neyin mümkün olduğunu, fiyatı ve teslim tarihini söylerim.",
+    h3t:"Geliştirir ve test ederim", h3d:"Her program size ulaşmadan önce kendini kontrol eder.",
+    h4t:"Her şeyi teslim alırsınız", h4d:"Program, kaynak kodu, kısa bir kılavuz ve örnek bir sonuç.",
+    cTitle:"Zamanınızı yiyen bir Excel işi mi var?", cText:"Fiverr'da örnek bir dosyayla bana yazın. Ödeme Fiverr üzerinden güvenle yapılır.",
+    loc:"Balıkesir, Türkiye · dünya çapında hizmet",
+  },
+};
+const EN = {};
+document.querySelectorAll("[data-i18n]").forEach(el => { EN[el.dataset.i18n] = el.textContent; });
+function apply(lang) {
+  const dict = lang === "en" ? EN : T[lang];
+  document.documentElement.lang = lang;
+  document.querySelectorAll("[data-i18n]").forEach(el => { const v = dict[el.dataset.i18n]; if (v) el.textContent = v; });
+  document.querySelectorAll(".lang button").forEach(b => b.setAttribute("aria-pressed", b.dataset.lang === lang));
+  try { localStorage.setItem("dy_lang", lang); } catch (e) {}
+}
+document.querySelectorAll(".lang button").forEach(b => b.addEventListener("click", () => apply(b.dataset.lang)));
+let start = "en";
+try { start = localStorage.getItem("dy_lang") || (navigator.language || "en").slice(0, 2); } catch (e) {}
+if (start !== "en" && T[start]) apply(start);
+}
+</script>
+</body>
+</html>
