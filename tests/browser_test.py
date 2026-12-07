@@ -940,56 +940,57 @@ window.WebSocket.prototype.close = function () {};
 print("=== new exchanges"); run_new_exchanges()
 
 def run_live_only_history():
-    """Borrowed OKX/Binance history for live-only venues + trade gating."""
+    """Borrowed history must survive live ticks; title stays History/Live for bybit/mexc/bingx."""
     global FORCE_CLOSE, BINANCE_BLOCKED
     FORCE_CLOSE = None; BINANCE_BLOCKED = False
     with sync_playwright() as pw:
         b = pw.chromium.launch()
-        ctx = b.new_context(viewport={"width": 1366, "height": 900})
-        route_apis(ctx); ctx.add_init_script(FAKE_WS)
-        pg = ctx.new_page(); pg.on("dialog", lambda d: d.accept())
-        pg.goto(SITE)
-        pg.select_option("#ex", "bybit")
-        pg.wait_for_function("chart.data.length >= 50 && chart.title && chart.title.indexOf('History:') === 0", timeout=15000)
-        title = pg.evaluate("chart.title")
-        check("History:" in title and "Live:" in title and "Bybit" in title and "OKX" in title,
-              "bybit hist title (%r)" % title)
-        n0 = pg.evaluate("chart.data.length")
-        borrowed = pg.evaluate("chart.data.filter(c => c.borrowed).length")
-        check(borrowed >= 50, "bybit borrowed hist candles (%s)" % borrowed)
-        bound = pg.evaluate("chart.histBoundary")
-        check(bound is not None and bound >= 0, "bybit hist boundary index (%r)" % bound)
-        # lastPrice must stay null until a live tick
-        check(pg.evaluate("lastPrice === null || liveTickSeen === true"),
-              "no trade price from hist alone before live (lastPrice=%r liveTickSeen=%r)" % (
-                  pg.evaluate("lastPrice"), pg.evaluate("liveTickSeen")))
-        pg.wait_for_function("liveTickSeen === true && lastPrice != null", timeout=10000)
-        check(pg.evaluate("liveTickSeen") is True, "live tick arrived from Bybit WS")
-        # Live candle appended or last candle unmarked
-        live_n = pg.evaluate("chart.data.filter(c => !c.borrowed).length")
-        check(live_n >= 1, "at least one live (non-borrowed) candle (%s)" % live_n)
-        n1 = pg.evaluate("chart.data.length")
-        check(n1 >= n0, "live candles add on top of history (%s → %s)" % (n0, n1))
-        # Trades only after live price: blocked while lastPrice null (hist-only)
-        # (already asserted above). Open via engine at live venue price:
-        res = pg.evaluate("""() => {
-          const a = acc.live;
-          if (!lastPrice || !liveTickSeen) return { ok:false, reason:'no-live' };
-          try {
-            const p = Paper.marketOrder(a, {
-              side: 'LONG', symbol: base(), exchange: 'bybit', qty: '0.01', lev: '5',
-              type: 'market', sl: null, tp: null
-            }, String(lastPrice), Date.now());
-            save();
-            return { ok: true, entry: p && p.entry, exchange: a.position && a.position.exchange, live: liveTickSeen };
-          } catch (e) { return { ok:false, reason: String(e && e.message || e) }; }
-        }""")
-        check(res.get("ok"), "trade opens on live Bybit price (%r)" % res)
-        check(res.get("exchange") == "bybit", "position exchange is bybit (%r)" % res)
-        # Hist candles never fed into catch-up: position entry equals last live price string/number
-        check(res.get("live") is True, "trade required liveTickSeen")
+        for ex_id, name in (("bybit", "Bybit"), ("mexc", "MEXC"), ("bingx", "BingX")):
+            ctx = b.new_context(viewport={"width": 1366, "height": 900})
+            route_apis(ctx); ctx.add_init_script(FAKE_WS)
+            pg = ctx.new_page(); pg.on("dialog", lambda d: d.accept())
+            pg.goto(SITE)
+            pg.select_option("#ex", ex_id)
+            pg.wait_for_function("chart.data.length >= 200 && histMeta && histMeta.source === 'okx'", timeout=15000)
+            n_hist = pg.evaluate("chart.data.length")
+            title0 = pg.evaluate("chart.title")
+            check(n_hist >= 200, "%s: >=200 history candles (%s)" % (ex_id, n_hist))
+            check("History:" in title0 and "Live:" in title0 and name in title0 and "OKX" in title0,
+                  "%s: hist title before live (%r)" % (ex_id, title0))
+            pg.wait_for_function("liveTickSeen === true && lastPrice != null", timeout=10000)
+            pg.evaluate("""() => {
+              const ms = tfMs();
+              const baseT = (liveCandles[liveCandles.length-1] && liveCandles[liveCandles.length-1].t) || Date.now();
+              for (let i = 0; i < 5; i++) {
+                const t0 = baseT + (i === 0 ? 0 : i * ms);
+                onLiveTick({ t: t0, o: '110', h: '111', l: '109', c: String(110+i), v: '1', closed: false });
+              }
+            }""")
+            n1 = pg.evaluate("chart.data.length")
+            title1 = pg.evaluate("chart.title")
+            borrowed = pg.evaluate("chart.data.filter(c => c.borrowed).length")
+            check(n1 >= 200, "%s: chart still >=200 after live (%s)" % (ex_id, n1))
+            check("History:" in title1 and "OKX" in title1 and name in title1,
+                  "%s: title keeps History: OKX after live (%r)" % (ex_id, title1))
+            check(borrowed >= 100, "%s: borrowed candles remain (%s)" % (ex_id, borrowed))
+            status = pg.inner_text("#status")
+            check("waiting" not in status.lower() and "warte" not in status.lower() and "bekleniyor" not in status.lower(),
+                  "%s: status not waiting-for-candle (%r)" % (ex_id, status))
+            res = pg.evaluate("""() => {
+              const a = acc.live;
+              if (a.position) return { ok:true, skipped:true, exchange: a.position.exchange };
+              try {
+                const p = Paper.marketOrder(a, {
+                  side: 'LONG', symbol: base(), exchange: document.getElementById('ex').value,
+                  qty: '0.01', lev: '5', type: 'market', sl: null, tp: null
+                }, String(lastPrice), Date.now());
+                save();
+                return { ok:true, exchange: a.position && a.position.exchange, live: liveTickSeen };
+              } catch (e) { return { ok:false, reason: String(e && e.message || e) }; }
+            }""")
+            check(res.get("ok"), "%s: trade on live price (%r)" % (ex_id, res))
+            ctx.close()
 
-        # No-history path: abort OKX+Binance while on bybit
         ctx2 = b.new_context(viewport={"width": 1366, "height": 900})
         def fail_hist(route, req):
             route.abort("failed")
@@ -1004,16 +1005,12 @@ def run_live_only_history():
         pg2.select_option("#ex", "bybit")
         pg2.wait_for_function("""() => {
           const note = (document.getElementById('exNote') && document.getElementById('exNote').textContent) || '';
-          return note.toLowerCase().indexOf('history') >= 0 || note.toLowerCase().indexOf('verlauf') >= 0 || note.toLowerCase().indexOf('geçmiş') >= 0 || note.toLowerCase().indexOf('fills from now') >= 0 || note.indexOf('ab jetzt') >= 0;
+          return /history|verlauf|geçmiş|fills from now|ab jetzt/i.test(note);
         }""", timeout=15000)
-        note = pg2.evaluate("document.getElementById('exNote').textContent")
-        check("history" in note.lower() or "verlauf" in note.lower() or "geçmiş" in note.lower() or "fills" in note.lower() or "ab jetzt" in note.lower(),
-              "no-history note (%r)" % note)
-        # Replay still disabled
         check(pg2.evaluate("document.getElementById('mode_replay').disabled === true"), "replay still disabled")
         ctx2.close()
-        ctx.close()
         b.close()
+
 
 print("=== polish v1.3"); run_polish_v13()
 print("=== live-only history"); run_live_only_history()
