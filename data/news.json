@@ -1,7 +1,98 @@
 {
-  "fetchedAt": "2026-12-07T19:58:38.829Z",
-  "count": 99,
+  "fetchedAt": "2026-12-07T20:53:20.543Z",
+  "count": 100,
   "items": [
+    {
+      "title": "THE WORLD IS WATCHING: Sovereign Crown Vault's Nearly $1 Million Holiday Gold & Silver Spectacular Goes Global Ahead of Tonight's Grand Finale",
+      "source": "Yahoo Finance GC=F",
+      "sourceId": "yahoo-gcf",
+      "link": "https://finance.yahoo.com/markets/commodities/articles/world-watching-sovereign-crown-vaults-204800070.html?.tsrc=rss",
+      "publishedAt": "2026-12-07T20:48:00.000Z",
+      "lang": "en",
+      "topics": [
+        "silver",
+        "gold"
+      ]
+    },
+    {
+      "title": "Ningún plan poscuántico protege los BTC inactivos sin decidir por sus dueños",
+      "source": "CriptoNoticias",
+      "sourceId": "criptonoticias",
+      "link": "https://www.criptonoticias.com/tecnologia/ningun-plan-poscuantico-protege-bitcoin-inactivos-sin-decidir-duenos",
+      "publishedAt": "2026-12-07T20:34:07.000Z",
+      "lang": "es",
+      "topics": [
+        "btc"
+      ]
+    },
+    {
+      "title": "Binance Moves $15 Billion in Bitcoin to New Wallets Amid AI, Quantum Security Fears",
+      "source": "Decrypt",
+      "sourceId": "decrypt",
+      "link": "https://decrypt.co/384764/binance-moves-15-billion-bitcoin-wallets-ai-quantum-security-fears",
+      "publishedAt": "2026-12-07T20:33:41.000Z",
+      "lang": "en",
+      "topics": [
+        "btc",
+        "exchanges"
+      ]
+    },
+    {
+      "title": "Lions Bay Resources to Start Gold Processing at Barbrook Under Agreement with Business Rescue Practitioner",
+      "source": "Yahoo Finance GC=F",
+      "sourceId": "yahoo-gcf",
+      "link": "https://finance.yahoo.com/markets/commodities/articles/lions-bay-resources-start-gold-202400603.html?.tsrc=rss",
+      "publishedAt": "2026-12-07T20:24:00.000Z",
+      "lang": "en",
+      "topics": [
+        "gold"
+      ]
+    },
+    {
+      "title": "Kalshi asks Supreme Court to hold off on sports betting case",
+      "source": "Cointelegraph",
+      "sourceId": "cointelegraph",
+      "link": "https://cointelegraph.com/news/kalshi-supreme-court-new-jersey-sports-betting-case?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "publishedAt": "2026-12-07T20:21:25.000Z",
+      "lang": "en",
+      "topics": [
+        "regulation"
+      ]
+    },
+    {
+      "title": "Ethereum tiene una prueba que no puede darse el lujo de reprobar",
+      "source": "CriptoNoticias",
+      "sourceId": "criptonoticias",
+      "link": "https://www.criptonoticias.com/opinion/ethereum-tiene-prueba-no-puede-darse-lujo-reprobar",
+      "publishedAt": "2026-12-07T20:09:20.000Z",
+      "lang": "es",
+      "topics": [
+        "eth"
+      ]
+    },
+    {
+      "title": "BC-Gold-Silver",
+      "source": "Yahoo Finance GC=F",
+      "sourceId": "yahoo-gcf",
+      "link": "https://finance.yahoo.com/markets/commodities/articles/bc-gold-silver-200013694.html?.tsrc=rss",
+      "publishedAt": "2026-12-07T20:00:13.000Z",
+      "lang": "en",
+      "topics": [
+        "silver",
+        "gold"
+      ]
+    },
+    {
+      "title": "BlackRock, Fidelity back plan to shield Bitcoin from quantum attacks",
+      "source": "Cointelegraph",
+      "sourceId": "cointelegraph",
+      "link": "https://cointelegraph.com/news/blackrock-fidelity-back-plan-bitcoin-quantum-attack?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "publishedAt": "2026-12-07T19:56:18.000Z",
+      "lang": "en",
+      "topics": [
+        "btc"
+      ]
+    },
     {
       "title": "Zcash desafía la caída de bitcoin y acumula dos años de ganancias",
       "source": "CriptoNoticias",
@@ -1030,87 +1121,6 @@
       "lang": "de",
       "topics": [
         "btc"
-      ]
-    },
-    {
-      "title": "Ethereum Foundation says widely used cryptography is weak, urges Tornado Cash users to withdraw funds",
-      "source": "The Block",
-      "sourceId": "theblock",
-      "link": "https://www.theblock.co/news/ecosystems/2026-12-06-ethereum-foundation-says-widely-used-cryptography-is-weak-urges-tornado-cash-users-to-withdraw-funds-450811",
-      "publishedAt": "2026-12-06T17:14:44.000Z",
-      "lang": "en",
-      "topics": [
-        "eth"
-      ]
-    },
-    {
-      "title": "Peak fear: Bitcoin VIX surged way past its peak during the FTX collapse",
-      "source": "CoinDesk",
-      "sourceId": "coindesk",
-      "link": "https://www.coindesk.com/markets/2026/12/06/peak-fear-bitcoin-vix-surged-way-past-its-peak-during-the-ftx-collapse-this-week",
-      "publishedAt": "2026-12-06T16:31:23.000Z",
-      "lang": "en",
-      "topics": [
-        "btc"
-      ]
-    },
-    {
-      "title": "This a16z-Backed Project Says It Can Shield Bitcoin From Quantum Attacks Today—With a Laptop",
-      "source": "Decrypt",
-      "sourceId": "decrypt",
-      "link": "https://decrypt.co/384650/a16z-espresso-shield-bitcoin-quantum-attacks",
-      "publishedAt": "2026-12-06T16:01:03.000Z",
-      "lang": "en",
-      "topics": [
-        "btc"
-      ]
-    },
-    {
-      "title": "Bitcoin über 46.000 Dollar – Ethereum wieder zweitgrößte Kryptowährung",
-      "source": "BTC-ECHO",
-      "sourceId": "btc-echo",
-      "link": "https://www.btc-echo.de/news/bitcoin-ueber-46-000-dollar-ethereum-wieder-zweitgroesste-kryptowaehrung-242135",
-      "publishedAt": "2026-12-06T16:00:50.000Z",
-      "lang": "de",
-      "topics": [
-        "btc",
-        "eth",
-        "macro"
-      ]
-    },
-    {
-      "title": "Bitcoin statt Altcoins? Mit welcher Strategie Anleger wirklich mehr verdienen",
-      "source": "BTC-ECHO",
-      "sourceId": "btc-echo",
-      "link": "https://www.btc-echo.de/news/bitcoin-statt-altcoins-wie-anleger-mehr-verdienen-242070",
-      "publishedAt": "2026-12-06T16:00:00.000Z",
-      "lang": "de",
-      "topics": [
-        "btc"
-      ]
-    },
-    {
-      "title": "Tornado Cash Users Told to 'Calmly' Withdraw Funds as Ethereum Foundation Flags BN254 Flaw",
-      "source": "Decrypt",
-      "sourceId": "decrypt",
-      "link": "https://decrypt.co/384656/tornado-cash-users-told-to-calmly-withdraw-as-ethereum-foundation-flags-bn254-flaw",
-      "publishedAt": "2026-12-06T15:18:20.000Z",
-      "lang": "en",
-      "topics": [
-        "eth"
-      ]
-    },
-    {
-      "title": "OKX promete US$ 10 milhões para Bitcoin Core e Ethereum e propõe aliança cripto contra computação quântica",
-      "source": "Livecoins",
-      "sourceId": "livecoins",
-      "link": "https://livecoins.com.br/okx-promete-us-10-milhoes-para-bitcoin-core-e-ethereum-e-propoe-alianca-cripto-contra-computacao-quantica",
-      "publishedAt": "2026-12-06T14:22:23.000Z",
-      "lang": "pt",
-      "topics": [
-        "btc",
-        "eth",
-        "exchanges"
       ]
     }
   ]
