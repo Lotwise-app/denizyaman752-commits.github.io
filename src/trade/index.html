@@ -253,6 +253,8 @@ const T = {
     exNoData: "{ex} is not delivering data right now – using {fallback}",
     exBlocked: "{ex} is currently unreachable (location or connection) – using {fallback}",
     liveOnlyTag: "live only",
+    histLiveTitle: "History: {hist} · Live: {live}",
+    noHistory: "No history available – chart fills from now",
     replayUnavailable: "Replay is not available for this exchange (no public candle history from the browser).",
     feeHint: "Standard fee; your account tier may differ.",
     stLiveWait: "Live · waiting for first candle…",
@@ -318,6 +320,8 @@ const T = {
     exNoData: "{ex} liefert gerade keine Daten – {fallback} wird genutzt",
     exBlocked: "{ex} ist gerade nicht erreichbar (Standort oder Verbindung) – {fallback} wird genutzt",
     liveOnlyTag: "nur Live",
+    histLiveTitle: "Verlauf: {hist} · Live: {live}",
+    noHistory: "Kein Verlauf verfügbar – Chart füllt sich ab jetzt",
     replayUnavailable: "Replay ist für diese Börse nicht verfügbar (keine öffentlichen Kerzen-Historie aus dem Browser).",
     feeHint: "Standardgebühr; je nach Konto kann sie abweichen.",
     stLiveWait: "Live · warte auf erste Kerze…",
@@ -383,6 +387,8 @@ const T = {
     exNoData: "{ex} şu an veri vermiyor – {fallback} kullanılıyor",
     exBlocked: "{ex} şu an erişilemiyor (konum veya bağlantı) – {fallback} kullanılıyor",
     liveOnlyTag: "sadece canlı",
+    histLiveTitle: "Geçmiş: {hist} · Canlı: {live}",
+    noHistory: "Geçmiş yok – grafik şimdiden dolacak",
     replayUnavailable: "Bu borsa için Replay yok (tarayıcıdan genel mum geçmişi alınamıyor).",
     feeHint: "Standart komisyon; hesabınıza göre değişebilir.",
     stLiveWait: "Canlı · ilk mum bekleniyor…",
@@ -468,7 +474,7 @@ function validNum(v) { try { D(v); return true; } catch (e) { return false; } }
 /* ============================================================== the chart ===== */
 function Chart(canvas, legend) {
   this.cv = canvas; this.ctx = canvas.getContext("2d"); this.legend = legend;
-  this.data = []; this.bw = 9; this.offset = 0; this.lines = []; this.hover = null; this.tf = 60000;
+  this.data = []; this.bw = 9; this.offset = 0; this.lines = []; this.hover = null; this.tf = 60000; this.histBoundary = null;
   const self = this; let drag = null, pinch = null;
   const idxAt = x => { const n = this.data.length; const k = Math.round((this.plotW() - this.rightPad() - x) / this.bw + this.offset); return n - 1 - k; };
   canvas.addEventListener("mousedown", e => { drag = { x: e.clientX, off: self.offset }; });
@@ -498,6 +504,7 @@ Chart.prototype.rightPad = function () { return this.bw * 3; };
 Chart.prototype.zoom = function (f) { this.bw = Math.max(2, Math.min(40, this.bw * f)); this.draw(); };
 Chart.prototype.setData = function (arr, tf) { const follow = this.offset <= 0.5; this.data = arr; this.tf = tf || this.tf; if (follow) this.offset = 0; this.draw(); };
 Chart.prototype.setLines = function (lines) { this.lines = lines; this.draw(); };
+Chart.prototype.setHistBoundary = function (idx) { this.histBoundary = (idx == null || idx < 0) ? null : idx; this.draw(); };
 Chart.prototype.draw = function () {
   const cv = this.cv, dpr = window.devicePixelRatio || 1, W = cv.clientWidth, H = cv.clientHeight;
   if (!W || !H) return;
@@ -539,6 +546,17 @@ Chart.prototype.draw = function () {
     g.beginPath(); g.moveTo(Math.round(xx) + .5, y(c.h)); g.lineTo(Math.round(xx) + .5, y(c.l)); g.stroke();
     const yo = y(c.o), yc = y(c.c); g.fillRect(xx - bwid / 2, Math.min(yo, yc), bwid, Math.max(1, Math.abs(yc - yo)));
   }
+  // boundary between borrowed history and live candles
+  if (this.histBoundary != null && this.histBoundary >= 0 && this.histBoundary < n) {
+    const bi = this.histBoundary;
+    let xx;
+    if (bi + 1 < n) xx = (xOf(bi) + xOf(bi + 1)) / 2;
+    else xx = xOf(bi) + this.bw * 0.55;
+    if (xx >= 0 && xx <= pw) {
+      g.strokeStyle = "rgba(230,236,247,.55)"; g.lineWidth = 1; g.setLineDash([]);
+      g.beginPath(); g.moveTo(Math.round(xx) + .5, 0); g.lineTo(Math.round(xx) + .5, ph); g.stroke();
+    }
+  }
   // horizontal lines (entry, SL, TP, liquidation, limit, last price)
   const lastC = this.data[n - 1];
   const all = this.lines.concat([{ price: lastC.c, color: lastC.c >= lastC.o ? "#22C55E" : "#EF4444", label: "", dash: [2, 3] }]);
@@ -567,6 +585,7 @@ const chart = new Chart($("#chart"), $("#legend"));
 let mode = "live", side = "LONG", otype = "market", spec = null, lastPrice = null, lastTime = null;
 let liveCandles = [], ws = null, wsTimer = null, pingTimer = null, fundingNow = null, loadToken = 0;
 let liveFeed = null, restTimer = null, silenceTimer = null, wsRetryTimer = null, exNoteTimer = null, liveOnlyTimer = null;
+let histMeta = null, liveTickSeen = false;
 let replay = null, replayFunding = [], playing = null, replayMeta = null;
 const store = {
   get(k) { try { const v = JSON.parse(localStorage.getItem(k)); return v; } catch (e) { return null; } },
@@ -668,10 +687,25 @@ function adoptFallbackAfterFail(failedId, err, reason) {
 function adoptOkxAfterBinanceFail() { adoptFallbackAfterFail("binance", { restricted: true }); }
 async function loadLiveSnapshot() {
   await loadSpec();
-  const recent = await fetchRecent();
-  return recent;
+  histMeta = null;
+  liveTickSeen = false;
+  const E = ex();
+  if (E.capabilities && !E.capabilities.rest) {
+    const borrowed = await fetchBorrowedHistory();
+    if (borrowed) {
+      histMeta = { source: borrowed.source, count: borrowed.candles.length };
+      return borrowed.candles.map(c => Object.assign({}, c, { borrowed: true }));
+    }
+    showExNote(t("noHistory"));
+    return [];
+  }
+  return fetchRecent();
 }
-function toNum(c) { return { t: c.t, o: Number(c.o), h: Number(c.h), l: Number(c.l), c: Number(c.c), v: Number(c.v), s: c }; }
+function toNum(c) {
+  const n = { t: c.t, o: Number(c.o), h: Number(c.h), l: Number(c.l), c: Number(c.c), v: Number(c.v), s: c };
+  if (c.borrowed) n.borrowed = true;
+  return n;
+}
 function setStatus(text, isErr) { const el = $("#status"); el.textContent = text; el.className = "status" + (isErr ? " err" : ""); }
 async function loadSpec() {
   spec = null;
@@ -694,6 +728,31 @@ async function fetchRecent() {
   if (!E.capabilities || !E.capabilities.rest || !E.klinesUrl(base(), tf(), { limit: 10 })) return [];
   const lim = ($("#ex").value === "binance") ? 500 : 300;
   return E.parseKlines(await getJSON(E.klinesUrl(base(), tf(), { limit: lim })));
+}
+/** Borrow REST history for live-only venues (OKX, then Binance). */
+async function fetchBorrowedHistory() {
+  const b = base(), timeframe = tf();
+  for (const id of ["okx", "binance"]) {
+    try {
+      if (!Paper.marketsForExchange(id).some(m => m.id === b)) continue;
+      const E = Paper.EXCHANGES[id];
+      const lim = id === "binance" ? 500 : 300;
+      const req = E.klinesUrl(b, timeframe, { limit: lim });
+      if (!req) continue;
+      const ks = E.parseKlines(await getJSON(req));
+      if (ks && ks.length) return { source: id, candles: ks };
+    } catch (e) { /* try next */ }
+  }
+  return null;
+}
+function histBoundaryIndex(arr) {
+  if (!arr || !arr.length) return null;
+  let last = -1;
+  for (let i = 0; i < arr.length; i++) if (arr[i].borrowed) last = i;
+  return last >= 0 ? last : null;
+}
+function refreshHistBoundary() {
+  chart.setHistBoundary(histBoundaryIndex(liveCandles));
 }
 /* candles in [from, to) for replay, oldest first */
 async function fetchRange(from, to, m) {
@@ -750,6 +809,10 @@ function contractLabel() {
   return Paper.pairLabel ? Paper.pairLabel($("#ex").value, base()) : (base() + "/USDT");
 }
 function chartTitleText() {
+  if (histMeta && mode === "live") {
+    const histName = (Paper.EXCHANGES[histMeta.source] && Paper.EXCHANGES[histMeta.source].name) || histMeta.source;
+    return t("histLiveTitle", { hist: histName, live: ex().name }) + " · " + contractLabel() + " · " + tf();
+  }
   return Paper.chartTitle ? Paper.chartTitle($("#ex").value, base(), tf()) : (ex().name + " · " + contractLabel() + " Perpetual · " + tf());
 }
 function clearLiveOnlyTimer() { clearTimeout(liveOnlyTimer); liveOnlyTimer = null; }
@@ -759,7 +822,7 @@ function armLiveOnlyTimeout(token) {
   const failedId = $("#ex").value;
   liveOnlyTimer = setTimeout(() => {
     if (token !== loadToken) return;
-    if (liveCandles.length && lastPrice) return;
+    if (liveTickSeen && lastPrice) return;
     if (failedId === (Paper.FALLBACK_EX || "okx")) {
       setStatus(t("stError", { ex: ex().name }), true);
       return;
@@ -776,15 +839,25 @@ function seedCandleFromPrice(price) {
 }
 function applyLiveSnapshot(token, recent) {
   if (token !== loadToken) return;
-  liveCandles = (recent || []).map(toNum);
-  if (recent && recent.length) {
+  liveTickSeen = false;
+  liveCandles = (recent || []).map(c => {
+    const n = toNum(c);
+    if (c.borrowed) n.borrowed = true;
+    return n;
+  });
+  if (histMeta) {
+    // Borrowed history is display-only — never seed lastPrice or catch up paper trades on it.
+    lastPrice = null;
+  } else if (recent && recent.length) {
     const lastC = recent[recent.length - 1];
     lastPrice = lastC.c; lastTime = Date.now();
     catchUpLive(recent);
   }
   chart.title = chartTitleText();
   chart.setData(liveCandles, tfMs());
-  setStatus(recent && recent.length ? t("stLive", { ex: ex().name, mkt: contractLabel() }) : t("stLiveWait"));
+  refreshHistBoundary();
+  if (histMeta) setStatus(t("stLiveWait"));
+  else setStatus(recent && recent.length ? t("stLive", { ex: ex().name, mkt: contractLabel() }) : t("stLiveWait"));
   connectWs(token);
   armLiveOnlyTimeout(token);
   refreshFunding();
@@ -930,8 +1003,7 @@ function connectWs(token, background) {
         if (liveFeed !== "ws") { stopRestPoll(); liveFeed = "ws"; }
         armSilenceWatch(token);
         clearLiveOnlyTimer();
-        if (!liveCandles.length) onLiveTick(seedCandleFromPrice(tk.price));
-        else { lastPrice = tk.price; lastTime = Date.now(); setStatus(liveStatusText()); renderPosition(); renderAccount(); renderSummary(); }
+        onLiveTick(seedCandleFromPrice(tk.price));
         if (tk.fundingRate != null) {
           fundingNow = { rate: tk.fundingRate, next: tk.nextFunding || (fundingNow && fundingNow.next) || 0, mark: tk.price };
         }
@@ -962,6 +1034,7 @@ function connectWs(token, background) {
 function stopLive() {
   loadToken++;
   liveFeed = null;
+  liveTickSeen = false;
   stopRestPoll();
   stopSilenceWatch();
   clearLiveOnlyTimer();
@@ -971,17 +1044,24 @@ function stopLive() {
 }
 function onLiveTick(k) {
   clearLiveOnlyTimer();
-  const c = toNum(k), arr = liveCandles, last = arr[arr.length - 1];
-  if (last && last.t === c.t) arr[arr.length - 1] = c; else if (!last || c.t > last.t) { arr.push(c); if (arr.length > 1500) arr.shift(); }
+  liveTickSeen = true;
+  const c = toNum(k); c.borrowed = false;
+  const arr = liveCandles, last = arr[arr.length - 1];
+  if (last && last.t === c.t) arr[arr.length - 1] = c;
+  else if (!last || c.t > last.t) { arr.push(c); if (arr.length > 1500) arr.shift(); }
+  // Drop older borrowed-only candles that fall off the left when capped
   lastPrice = k.c; lastTime = Date.now();
+  chart.title = chartTitleText();
   setStatus(liveStatusText());
   const a = acc.live, mine = (a.position || a.orders.length) && sameMarket(a);
   if (mine) {
-    const ev = Paper.onCandle(a, { o: k.c, h: k.c, l: k.c, c: k.c }, lastTime);   // only this price – never earlier prices of the candle
+    const ev = Paper.onCandle(a, { o: k.c, h: k.c, l: k.c, c: k.c }, lastTime);   // live venue price only
     a.lastTime = lastTime; handleEvents(ev); save();
   }
   maybeLiveFunding();
-  chart.setData(arr, tfMs()); renderPosition(); renderAccount(); renderSummary();
+  chart.setData(arr, tfMs());
+  refreshHistBoundary();
+  renderPosition(); renderAccount(); renderSummary();
 }
 function sameMarket(a) { const p = a.position || a.orders[0]; return !!p && p.exchange === $("#ex").value && p.symbol === base(); }
 async function refreshFunding() {

@@ -2,6 +2,11 @@
 
 ## v1.3
 
+### Live-only chart history
+- Bybit / MEXC / BingX load candle history from OKX (fallback Binance) for the same market and timeframe, then continue with live candles from the selected venue.
+- Chart title shows `History: OKX · Live: Bybit` (EN/DE/TR); a thin vertical line marks the boundary. Paper trades use live venue prices only.
+- If neither OKX nor Binance has the market: no history, note “No history available – chart fills from now”.
+
 ### Exchanges
 - Added Bitget, Gate, and Hyperliquid (Live + Replay) via public REST/WebSocket adapters.
 - Added Bybit, MEXC, and BingX as **live only** (browser CORS blocks their REST candle APIs; WebSocket works). Replay is hidden for these venues.

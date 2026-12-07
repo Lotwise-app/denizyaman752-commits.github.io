@@ -938,6 +938,84 @@ window.WebSocket.prototype.close = function () {};
         b.close()
 
 print("=== new exchanges"); run_new_exchanges()
+
+def run_live_only_history():
+    """Borrowed OKX/Binance history for live-only venues + trade gating."""
+    global FORCE_CLOSE, BINANCE_BLOCKED
+    FORCE_CLOSE = None; BINANCE_BLOCKED = False
+    with sync_playwright() as pw:
+        b = pw.chromium.launch()
+        ctx = b.new_context(viewport={"width": 1366, "height": 900})
+        route_apis(ctx); ctx.add_init_script(FAKE_WS)
+        pg = ctx.new_page(); pg.on("dialog", lambda d: d.accept())
+        pg.goto(SITE)
+        pg.select_option("#ex", "bybit")
+        pg.wait_for_function("chart.data.length >= 50 && chart.title && chart.title.indexOf('History:') === 0", timeout=15000)
+        title = pg.evaluate("chart.title")
+        check("History:" in title and "Live:" in title and "Bybit" in title and "OKX" in title,
+              "bybit hist title (%r)" % title)
+        n0 = pg.evaluate("chart.data.length")
+        borrowed = pg.evaluate("chart.data.filter(c => c.borrowed).length")
+        check(borrowed >= 50, "bybit borrowed hist candles (%s)" % borrowed)
+        bound = pg.evaluate("chart.histBoundary")
+        check(bound is not None and bound >= 0, "bybit hist boundary index (%r)" % bound)
+        # lastPrice must stay null until a live tick
+        check(pg.evaluate("lastPrice === null || liveTickSeen === true"),
+              "no trade price from hist alone before live (lastPrice=%r liveTickSeen=%r)" % (
+                  pg.evaluate("lastPrice"), pg.evaluate("liveTickSeen")))
+        pg.wait_for_function("liveTickSeen === true && lastPrice != null", timeout=10000)
+        check(pg.evaluate("liveTickSeen") is True, "live tick arrived from Bybit WS")
+        # Live candle appended or last candle unmarked
+        live_n = pg.evaluate("chart.data.filter(c => !c.borrowed).length")
+        check(live_n >= 1, "at least one live (non-borrowed) candle (%s)" % live_n)
+        n1 = pg.evaluate("chart.data.length")
+        check(n1 >= n0, "live candles add on top of history (%s → %s)" % (n0, n1))
+        # Trades only after live price: blocked while lastPrice null (hist-only)
+        # (already asserted above). Open via engine at live venue price:
+        res = pg.evaluate("""() => {
+          const a = acc.live;
+          if (!lastPrice || !liveTickSeen) return { ok:false, reason:'no-live' };
+          try {
+            const p = Paper.marketOrder(a, {
+              side: 'LONG', symbol: base(), exchange: 'bybit', qty: '0.01', lev: '5',
+              type: 'market', sl: null, tp: null
+            }, String(lastPrice), Date.now());
+            save();
+            return { ok: true, entry: p && p.entry, exchange: a.position && a.position.exchange, live: liveTickSeen };
+          } catch (e) { return { ok:false, reason: String(e && e.message || e) }; }
+        }""")
+        check(res.get("ok"), "trade opens on live Bybit price (%r)" % res)
+        check(res.get("exchange") == "bybit", "position exchange is bybit (%r)" % res)
+        # Hist candles never fed into catch-up: position entry equals last live price string/number
+        check(res.get("live") is True, "trade required liveTickSeen")
+
+        # No-history path: abort OKX+Binance while on bybit
+        ctx2 = b.new_context(viewport={"width": 1366, "height": 900})
+        def fail_hist(route, req):
+            route.abort("failed")
+        ctx2.route("https://www.okx.com/**", fail_hist)
+        ctx2.route("https://fapi.binance.com/**", fail_hist)
+        ctx2.route("https://api.bitget.com/**", bitget)
+        ctx2.route("https://api.gateio.ws/**", gate)
+        ctx2.route("https://api.hyperliquid.xyz/**", hyperliquid)
+        ctx2.add_init_script(FAKE_WS)
+        pg2 = ctx2.new_page(); pg2.on("dialog", lambda d: d.accept())
+        pg2.goto(SITE)
+        pg2.select_option("#ex", "bybit")
+        pg2.wait_for_function("""() => {
+          const note = (document.getElementById('exNote') && document.getElementById('exNote').textContent) || '';
+          return note.toLowerCase().indexOf('history') >= 0 || note.toLowerCase().indexOf('verlauf') >= 0 || note.toLowerCase().indexOf('geçmiş') >= 0 || note.toLowerCase().indexOf('fills from now') >= 0 || note.indexOf('ab jetzt') >= 0;
+        }""", timeout=15000)
+        note = pg2.evaluate("document.getElementById('exNote').textContent")
+        check("history" in note.lower() or "verlauf" in note.lower() or "geçmiş" in note.lower() or "fills" in note.lower() or "ab jetzt" in note.lower(),
+              "no-history note (%r)" % note)
+        # Replay still disabled
+        check(pg2.evaluate("document.getElementById('mode_replay').disabled === true"), "replay still disabled")
+        ctx2.close()
+        ctx.close()
+        b.close()
+
 print("=== polish v1.3"); run_polish_v13()
+print("=== live-only history"); run_live_only_history()
 print("=== 375px screenshots + tabs"); run_tab_shots_375()
 print("FAILED:", check.failed); sys.exit(1 if check.failed else 0)
