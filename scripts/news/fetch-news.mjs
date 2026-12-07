@@ -16,7 +16,7 @@ const ROOT = path.resolve(__dirname, "../..");
 const SOURCES_PATH = path.join(ROOT, "data", "news-sources.json");
 const OUT_PATH = path.join(ROOT, "data", "news.json");
 const MAX_ITEMS = 100;
-const UA = "LotwiseNewsBot/1.0 (+https://denizyaman752-commits.github.io; headlines only)";
+const UA = "LotwiseNewsBot/1.0 (+https://lotwise-app.github.io; headlines only)";
 
 export function mergeItems(existing, incoming) {
   const map = new Map();

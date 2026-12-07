@@ -74,7 +74,60 @@
   };
   var t = I18N[lang] || I18N.en;
   var DISMISS_KEY = "lw_install_dismiss_until";
+  var MIGRATE_KEY = "lw_migrate_hint_seen";
   var DAY30 = 30 * 24 * 60 * 60 * 1000;
+  var MIGRATE = {
+    en: {
+      msg: "New address! Had data on the old site? Export it there and import it here.",
+      importBtn: "Import file",
+      dismiss: "Got it",
+      bad: "Could not import that file.",
+      ok: "Import done – reload to see your data."
+    },
+    de: {
+      msg: "Neue Adresse! Hattest du Daten auf der alten Seite? Dort exportieren und hier importieren.",
+      importBtn: "Datei importieren",
+      dismiss: "Verstanden",
+      bad: "Diese Datei konnte nicht importiert werden.",
+      ok: "Import fertig – Seite neu laden, um die Daten zu sehen."
+    },
+    tr: {
+      msg: "Yeni adres! Eski sitede veriniz var mıydı? Orada dışa aktarıp burada içe aktarın.",
+      importBtn: "Dosya içe aktar",
+      dismiss: "Anladım",
+      bad: "Bu dosya içe aktarılamadı.",
+      ok: "İçe aktarma tamam – verileri görmek için yenileyin."
+    },
+    ar: {
+      msg: "عنوان جديد! هل كانت لديك بيانات على الموقع القديم؟ صدّرها هناك واستوردها هنا.",
+      importBtn: "استيراد ملف",
+      dismiss: "حسناً",
+      bad: "تعذّر استيراد هذا الملف.",
+      ok: "تم الاستيراد – أعد التحميل لرؤية بياناتك."
+    },
+    es: {
+      msg: "¡Nueva dirección! ¿Tenías datos en el sitio antiguo? Expórtalos allí e impórtalos aquí.",
+      importBtn: "Importar archivo",
+      dismiss: "Entendido",
+      bad: "No se pudo importar ese archivo.",
+      ok: "Importación lista – recarga para ver tus datos."
+    },
+    ru: {
+      msg: "Новый адрес! Были данные на старом сайте? Экспортируйте там и импортируйте здесь.",
+      importBtn: "Импорт файла",
+      dismiss: "Понятно",
+      bad: "Не удалось импортировать файл.",
+      ok: "Импорт готов – обновите страницу, чтобы увидеть данные."
+    },
+    pt: {
+      msg: "Novo endereço! Tinha dados no site antigo? Exporte lá e importe aqui.",
+      importBtn: "Importar arquivo",
+      dismiss: "Entendi",
+      bad: "Não foi possível importar esse arquivo.",
+      ok: "Importação concluída – recarregue para ver os dados."
+    }
+  };
+  var mt = MIGRATE[lang] || MIGRATE.en;
 
   function isIos() {
     return /iphone|ipad|ipod/i.test(navigator.userAgent) ||
@@ -93,19 +146,94 @@
     try { localStorage.setItem(DISMISS_KEY, String(Date.now() + DAY30)); } catch (e) {}
   }
 
+  function journalEmpty() {
+    try {
+      var raw = localStorage.getItem("lw_journal");
+      if (!raw) return true;
+      var j = JSON.parse(raw);
+      return !(j && Array.isArray(j.trades) && j.trades.length);
+    } catch (e) { return true; }
+  }
+  function accountEmpty(raw) {
+    if (!raw) return true;
+    try {
+      var a = JSON.parse(raw);
+      if (!a) return true;
+      if (a.trades && a.trades.length) return false;
+      if (a.closed && a.closed.length) return false;
+      if (a.open && ((Array.isArray(a.open) && a.open.length) ||
+          (typeof a.open === "object" && Object.keys(a.open).length))) return false;
+      if (a.position) return false;
+      if (a.orders && a.orders.length) return false;
+      if (a.equity != null && Number(a.equity) !== Number(a.startEquity || a.start || 10000)) return false;
+      return true;
+    } catch (e) { return true; }
+  }
+  function paperEmpty() {
+    try {
+      return accountEmpty(localStorage.getItem("lw_acc_live")) &&
+        accountEmpty(localStorage.getItem("lw_acc_replay"));
+    } catch (e) { return true; }
+  }
+  function applyMigrateBundle(j) {
+    if (!j || j.lotwise !== "migrate-bundle") return false;
+    var wrote = false;
+    try {
+      if (j.journal && j.journal.lotwise === "journal" && j.journal.data &&
+          Array.isArray(j.journal.data.trades)) {
+        localStorage.setItem("lw_journal", JSON.stringify(j.journal.data));
+        wrote = true;
+      }
+    } catch (e) {}
+    try {
+      if (j.accounts && j.accounts.lotwise === "accounts") {
+        if (j.accounts.live) {
+          localStorage.setItem("lw_acc_live", JSON.stringify(j.accounts.live));
+          wrote = true;
+        }
+        if (j.accounts.replay) {
+          localStorage.setItem("lw_acc_replay", JSON.stringify(j.accounts.replay));
+          wrote = true;
+        }
+      }
+    } catch (e) {}
+    try {
+      if (j.settings) {
+        if (j.settings.tc_lang) localStorage.setItem("tc_lang", j.settings.tc_lang);
+        if (j.settings.lw_lang) localStorage.setItem("lw_lang", j.settings.lw_lang);
+        if (j.settings.lw_pair) localStorage.setItem("lw_pair", j.settings.lw_pair);
+        if (j.settings.lw_risk_unit) localStorage.setItem("lw_risk_unit", j.settings.lw_risk_unit);
+      }
+    } catch (e) {}
+    return wrote;
+  }
+  function markMigrateSeen() {
+    try { localStorage.setItem(MIGRATE_KEY, "1"); } catch (e) {}
+  }
+  function shouldShowMigrateHint() {
+    try {
+      if (localStorage.getItem(MIGRATE_KEY) === "1") return false;
+    } catch (e) {}
+    var host = (location.hostname || "").toLowerCase();
+    if (host && host !== "lotwise-app.github.io" && host !== "localhost" && host !== "127.0.0.1") {
+      return false;
+    }
+    return journalEmpty() && paperEmpty();
+  }
+
   var style = document.createElement("style");
   style.textContent = [
     "body{padding-bottom:72px}",
     "footer{padding-bottom:56px !important}",
-    "#lwInstallBanner{position:relative;z-index:20;display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;",
+    "#lwInstallBanner,#lwMigrateBanner{position:relative;z-index:20;display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;",
     "padding:10px 16px;background:#16213A;border-bottom:1px solid #24314F;color:#E6ECF7;",
     "font:14px/1.4 Inter,system-ui,sans-serif}",
-    "#lwInstallBanner[hidden]{display:none!important}",
-    "#lwInstallBanner .msg{flex:1;min-width:160px;color:#C5D0E6}",
-    "#lwInstallBanner button,#lwFooterInstall,#lwPwaIos button,#lwUpdateBar button{",
+    "#lwInstallBanner[hidden],#lwMigrateBanner[hidden]{display:none!important}",
+    "#lwInstallBanner .msg,#lwMigrateBanner .msg{flex:1;min-width:160px;color:#C5D0E6}",
+    "#lwInstallBanner button,#lwMigrateBanner button,#lwFooterInstall,#lwPwaIos button,#lwUpdateBar button{",
     "min-height:36px;padding:6px 12px;border-radius:10px;border:1px solid #24314F;",
     "background:#0B1220;color:#E6ECF7;font:600 13px Inter,system-ui,sans-serif;cursor:pointer}",
-    "#lwInstallBanner .go,#lwFooterInstall.go{background:#3B82F6;border-color:#3B82F6;color:#fff}",
+    "#lwInstallBanner .go,#lwMigrateBanner .go,#lwFooterInstall.go{background:#3B82F6;border-color:#3B82F6;color:#fff}",
     "#lwFooterInstall{display:inline-block;margin:0}",
     "#lwFooterInstall[hidden]{display:none!important}",
     "#lwUpdateBar{position:relative;z-index:21;display:flex;justify-content:center;gap:8px;padding:8px 12px;",
@@ -171,9 +299,21 @@
     if (isIos()) ios.hidden = false;
   }
 
+  var migrateBanner = document.createElement("div");
+  migrateBanner.id = "lwMigrateBanner";
+  migrateBanner.hidden = true;
+  migrateBanner.innerHTML = '<span class="msg"></span>' +
+    '<button type="button" class="go" id="lwMigrateImport"></button>' +
+    '<button type="button" id="lwMigrateDismiss"></button>' +
+    '<input id="lwMigrateFile" type="file" accept="application/json,.json" hidden>';
+  migrateBanner.querySelector(".msg").textContent = mt.msg;
+  migrateBanner.querySelector("#lwMigrateImport").textContent = mt.importBtn;
+  migrateBanner.querySelector("#lwMigrateDismiss").textContent = mt.dismiss;
+
   function mount() {
     document.body.insertBefore(updateBar, document.body.firstChild);
     document.body.insertBefore(banner, document.body.firstChild);
+    document.body.insertBefore(migrateBanner, document.body.firstChild);
     document.body.appendChild(ios);
     var foot = document.querySelector("footer .wrap") || document.querySelector("footer");
     if (foot) {
@@ -191,6 +331,44 @@
       syncInstallUi();
     });
     ios.querySelector("#lwPwaIosClose").addEventListener("click", function () { ios.hidden = true; });
+    if (shouldShowMigrateHint()) {
+      migrateBanner.hidden = false;
+      migrateBanner.querySelector("#lwMigrateDismiss").addEventListener("click", function () {
+        markMigrateSeen();
+        migrateBanner.hidden = true;
+      });
+      migrateBanner.querySelector("#lwMigrateImport").addEventListener("click", function () {
+        migrateBanner.querySelector("#lwMigrateFile").click();
+      });
+      migrateBanner.querySelector("#lwMigrateFile").addEventListener("change", function () {
+        var f = migrateBanner.querySelector("#lwMigrateFile").files[0];
+        if (!f) return;
+        var reader = new FileReader();
+        reader.onload = function () {
+          try {
+            var j = JSON.parse(reader.result);
+            var ok = false;
+            if (j.lotwise === "migrate-bundle") ok = applyMigrateBundle(j);
+            else if (j.lotwise === "journal" && j.data && Array.isArray(j.data.trades)) {
+              localStorage.setItem("lw_journal", JSON.stringify(j.data));
+              ok = true;
+            } else if (j.lotwise === "accounts") {
+              if (j.live) localStorage.setItem("lw_acc_live", JSON.stringify(j.live));
+              if (j.replay) localStorage.setItem("lw_acc_replay", JSON.stringify(j.replay));
+              ok = !!(j.live || j.replay);
+            }
+            if (!ok) throw new Error("bad");
+            markMigrateSeen();
+            alert(mt.ok);
+            window.location.reload();
+          } catch (err) {
+            alert(mt.bad);
+          }
+          migrateBanner.querySelector("#lwMigrateFile").value = "";
+        };
+        reader.readAsText(f);
+      });
+    }
     syncInstallUi();
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", mount);

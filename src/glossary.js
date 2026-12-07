@@ -168,7 +168,7 @@ var LOTWISE_GLOSSARY = {
     ru: "Бумажная торговля",
     pt: "Paper trading",
     sources: [
-      { lang: "en", venue: "Lotwise product term; exchanges rarely localize demo wording", url: "https://denizyaman752-commits.github.io/trade/" }
+      { lang: "en", venue: "Lotwise product term; exchanges rarely localize demo wording", url: "https://lotwise-app.github.io/trade/" }
     ]
   },
   replay: {
@@ -178,7 +178,7 @@ var LOTWISE_GLOSSARY = {
     ru: "Replay",
     pt: "Replay",
     sources: [
-      { lang: "en", venue: "Lotwise product term (kept EN)", url: "https://denizyaman752-commits.github.io/trade/" }
+      { lang: "en", venue: "Lotwise product term (kept EN)", url: "https://lotwise-app.github.io/trade/" }
     ]
   },
   perpetual: {
@@ -240,7 +240,7 @@ var LOTWISE_GLOSSARY = {
     ru: "График",
     pt: "Gráfico",
     sources: [
-      { lang: "ar", venue: "Lotwise glossary: use رسوم بيانية for charts (not رسوم = fees)", url: "https://denizyaman752-commits.github.io/ar/trade/" },
+      { lang: "ar", venue: "Lotwise glossary: use رسوم بيانية for charts (not رسوم = fees)", url: "https://lotwise-app.github.io/ar/trade/" },
       { lang: "es", venue: "Common Binance chart UI", url: "https://www.binance.com/es/academy" }
     ]
   },
@@ -271,7 +271,7 @@ var LOTWISE_GLOSSARY = {
     ru: "Сессия",
     pt: "Sessão",
     sources: [
-      { lang: "es", venue: "Lotwise Markets (aligned with common FX wording)", url: "https://denizyaman752-commits.github.io/markets/" }
+      { lang: "es", venue: "Lotwise Markets (aligned with common FX wording)", url: "https://lotwise-app.github.io/markets/" }
     ]
   },
   priorDayHigh: {
@@ -281,7 +281,7 @@ var LOTWISE_GLOSSARY = {
     ru: "Максимум предыдущего дня",
     pt: "Máxima do dia anterior",
     sources: [
-      { lang: "en", venue: "Lotwise Markets definition (UTC day)", url: "https://denizyaman752-commits.github.io/markets/" }
+      { lang: "en", venue: "Lotwise Markets definition (UTC day)", url: "https://lotwise-app.github.io/markets/" }
     ]
   },
   priorDayLow: {
@@ -291,7 +291,7 @@ var LOTWISE_GLOSSARY = {
     ru: "Минимум предыдущего дня",
     pt: "Mínima do dia anterior",
     sources: [
-      { lang: "en", venue: "Lotwise Markets definition (UTC day)", url: "https://denizyaman752-commits.github.io/markets/" }
+      { lang: "en", venue: "Lotwise Markets definition (UTC day)", url: "https://lotwise-app.github.io/markets/" }
     ]
   }
 };

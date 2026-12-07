@@ -20,7 +20,7 @@ const PAGES = [
 ];
 
 const REPORT =
-  "https://github.com/denizyaman752-commits/denizyaman752-commits.github.io/issues/new?template=translation.yml";
+  "https://github.com/Lotwise-app/lotwise-app.github.io/issues/new?template=translation.yml";
 
 function langSelect(enPath) {
   return `<div class="lang"><label class="lang-label"><span class="visually-hidden">Language</span>
@@ -49,7 +49,7 @@ function hreflangBlock(enPath) {
   return rows
     .map(
       ([h, p]) =>
-        `<link rel="alternate" hreflang="${h}" href="https://denizyaman752-commits.github.io${p}">`
+        `<link rel="alternate" hreflang="${h}" href="https://lotwise-app.github.io${p}">`
     )
     .join("\n");
 }

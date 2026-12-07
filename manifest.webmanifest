@@ -1,6 +1,7 @@
 {
   "name": "Lotwise",
   "short_name": "Lotwise",
+  "id": "https://lotwise-app.github.io/",
   "description": "Learn futures risk with a calculator, paper trading and a journal. No real orders.",
   "start_url": "/",
   "scope": "/",

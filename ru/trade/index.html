@@ -6,18 +6,18 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Lotwise Практика – бумажная торговля с живыми графиками и Replay</title>
 <meta name="description" content="Практика криптофьючерсов на виртуальные деньги: живые графики Binance и OKX, бумажная торговля с комиссиями, проскальзыванием и funding, а также replay прошлых рынков. Без входа и без реальных ордеров.">
-<link rel="canonical" href="https://denizyaman752-commits.github.io/ru/trade/">
-<link rel="alternate" hreflang="en" href="https://denizyaman752-commits.github.io/trade/">
-<link rel="alternate" hreflang="de" href="https://denizyaman752-commits.github.io/de/trade/">
-<link rel="alternate" hreflang="tr" href="https://denizyaman752-commits.github.io/tr/trade/">
-<link rel="alternate" hreflang="ar" href="https://denizyaman752-commits.github.io/ar/trade/">
-<link rel="alternate" hreflang="es" href="https://denizyaman752-commits.github.io/es/trade/">
-<link rel="alternate" hreflang="ru" href="https://denizyaman752-commits.github.io/ru/trade/">
-<link rel="alternate" hreflang="pt-BR" href="https://denizyaman752-commits.github.io/pt/trade/">
-<link rel="alternate" hreflang="x-default" href="https://denizyaman752-commits.github.io/trade/">
+<link rel="canonical" href="https://lotwise-app.github.io/ru/trade/">
+<link rel="alternate" hreflang="en" href="https://lotwise-app.github.io/trade/">
+<link rel="alternate" hreflang="de" href="https://lotwise-app.github.io/de/trade/">
+<link rel="alternate" hreflang="tr" href="https://lotwise-app.github.io/tr/trade/">
+<link rel="alternate" hreflang="ar" href="https://lotwise-app.github.io/ar/trade/">
+<link rel="alternate" hreflang="es" href="https://lotwise-app.github.io/es/trade/">
+<link rel="alternate" hreflang="ru" href="https://lotwise-app.github.io/ru/trade/">
+<link rel="alternate" hreflang="pt-BR" href="https://lotwise-app.github.io/pt/trade/">
+<link rel="alternate" hreflang="x-default" href="https://lotwise-app.github.io/trade/">
 <meta property="og:title" content="Lotwise Практика – бумажная торговля с живыми графиками и Replay">
 <meta property="og:description" content="Практика криптофьючерсов на виртуальные деньги: живые графики Binance и OKX, бумажная торговля с комиссиями, проскальзыванием и funding, а также replay прошлых рынков. Без входа и без реальных ордеров.">
-<meta property="og:image" content="https://denizyaman752-commits.github.io/img/lotwise.png">
+<meta property="og:image" content="https://lotwise-app.github.io/img/lotwise.png">
 <style>
 :root{--bg:#0B1220;--panel:#111A2E;--panel2:#16213A;--line:#24314F;--ink:#E6ECF7;--muted:#93A2C0;--accent:#3B82F6;--long:#22C55E;--short:#EF4444;--warn:#F59E0B}
 *{box-sizing:border-box;min-width:0}
@@ -226,7 +226,7 @@ footer a{color:var(--ink)}
 <footer>
   <div class="wrap">
     <p data-i18n="disclaimer">Симуляция для обучения. Без сигналов и инвестиционных советов. Реальное исполнение, комиссии и правила ликвидации различаются по биржам. Публичные рыночные данные Binance, OKX, Bybit и других бирж.</p>
-    <p>Lotwise v1.6 · <a href="../" data-i18n="navCalc">Калькулятор</a> · <a href="../journal/" data-i18n="navJournal">Журнал</a> · <a href="https://github.com/denizyaman752-commits/trading-companion">GitHub</a> · <a href="https://github.com/denizyaman752-commits/trading-companion/issues" data-i18n="bug">Сообщить об ошибке</a> · <a href="../kontakt/" data-i18n="navContact">Контакты</a> · <a href="../datenschutz/" data-i18n="navPrivacy">Конфиденциальность</a> · <a href="https://github.com/denizyaman752-commits/denizyaman752-commits.github.io/issues/new?template=translation.yml" data-i18n="reportTranslation">Сообщить о проблеме с переводом</a></p>
+    <p>Lotwise v1.6.1 · <a href="../" data-i18n="navCalc">Калькулятор</a> · <a href="../journal/" data-i18n="navJournal">Журнал</a> · <a href="https://github.com/denizyaman752-commits/trading-companion">GitHub</a> · <a href="https://github.com/denizyaman752-commits/trading-companion/issues" data-i18n="bug">Сообщить об ошибке</a> · <a href="../kontakt/" data-i18n="navContact">Контакты</a> · <a href="../datenschutz/" data-i18n="navPrivacy">Конфиденциальность</a> · <a href="https://github.com/Lotwise-app/lotwise-app.github.io/issues/new?template=translation.yml" data-i18n="reportTranslation">Сообщить о проблеме с переводом</a></p>
   </div>
 </footer>
 
@@ -3029,7 +3029,20 @@ $("#afile").addEventListener("change", () => {
   const r = new FileReader();
   r.onload = () => {
     try {
-      const j = JSON.parse(r.result);
+      let j = JSON.parse(r.result);
+      if (j.lotwise === "migrate-bundle" && j.accounts) {
+        try {
+          if (j.journal && j.journal.lotwise === "journal" && j.journal.data) {
+            localStorage.setItem("lw_journal", JSON.stringify(j.journal.data));
+          }
+          if (j.settings) {
+            if (j.settings.tc_lang) localStorage.setItem("tc_lang", j.settings.tc_lang);
+            if (j.settings.lw_pair) localStorage.setItem("lw_pair", j.settings.lw_pair);
+          }
+        } catch (e) {
+        }
+        j = j.accounts;
+      }
       if (j.lotwise !== "accounts" || !Paper.validAccount(j.live) || !Paper.validAccount(j.replay)) throw new Error("bad");
       acc.live = j.live;
       acc.replay = j.replay;
@@ -3058,8 +3071,8 @@ if (location.hash === "#replay") setMode("replay");
 else setMode("live");
 </script>
 
-<script src="../../lotwise-lang.js?v=98d246c0"></script>
-<script src="../../lotwise-pwa.js?v=29e4063d"></script>
+<script src="../../lotwise-lang.js?v=2045e03e"></script>
+<script src="../../lotwise-pwa.js?v=82424da7"></script>
 <script src="../../lotwise-native.js?v=476421c7"></script>
 
 <script src="../../help-data.js?v=57526aa5"></script>

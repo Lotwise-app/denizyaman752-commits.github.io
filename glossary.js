@@ -163,7 +163,7 @@ var LOTWISE_GLOSSARY = {
     ru: "\u0411\u0443\u043C\u0430\u0436\u043D\u0430\u044F \u0442\u043E\u0440\u0433\u043E\u0432\u043B\u044F",
     pt: "Paper trading",
     sources: [
-      { lang: "en", venue: "Lotwise product term; exchanges rarely localize demo wording", url: "https://denizyaman752-commits.github.io/trade/" }
+      { lang: "en", venue: "Lotwise product term; exchanges rarely localize demo wording", url: "https://lotwise-app.github.io/trade/" }
     ]
   },
   replay: {
@@ -173,7 +173,7 @@ var LOTWISE_GLOSSARY = {
     ru: "Replay",
     pt: "Replay",
     sources: [
-      { lang: "en", venue: "Lotwise product term (kept EN)", url: "https://denizyaman752-commits.github.io/trade/" }
+      { lang: "en", venue: "Lotwise product term (kept EN)", url: "https://lotwise-app.github.io/trade/" }
     ]
   },
   perpetual: {
@@ -235,7 +235,7 @@ var LOTWISE_GLOSSARY = {
     ru: "\u0413\u0440\u0430\u0444\u0438\u043A",
     pt: "Gr\xE1fico",
     sources: [
-      { lang: "ar", venue: "Lotwise glossary: use \u0631\u0633\u0648\u0645 \u0628\u064A\u0627\u0646\u064A\u0629 for charts (not \u0631\u0633\u0648\u0645 = fees)", url: "https://denizyaman752-commits.github.io/ar/trade/" },
+      { lang: "ar", venue: "Lotwise glossary: use \u0631\u0633\u0648\u0645 \u0628\u064A\u0627\u0646\u064A\u0629 for charts (not \u0631\u0633\u0648\u0645 = fees)", url: "https://lotwise-app.github.io/ar/trade/" },
       { lang: "es", venue: "Common Binance chart UI", url: "https://www.binance.com/es/academy" }
     ]
   },
@@ -266,7 +266,7 @@ var LOTWISE_GLOSSARY = {
     ru: "\u0421\u0435\u0441\u0441\u0438\u044F",
     pt: "Sess\xE3o",
     sources: [
-      { lang: "es", venue: "Lotwise Markets (aligned with common FX wording)", url: "https://denizyaman752-commits.github.io/markets/" }
+      { lang: "es", venue: "Lotwise Markets (aligned with common FX wording)", url: "https://lotwise-app.github.io/markets/" }
     ]
   },
   priorDayHigh: {
@@ -276,7 +276,7 @@ var LOTWISE_GLOSSARY = {
     ru: "\u041C\u0430\u043A\u0441\u0438\u043C\u0443\u043C \u043F\u0440\u0435\u0434\u044B\u0434\u0443\u0449\u0435\u0433\u043E \u0434\u043D\u044F",
     pt: "M\xE1xima do dia anterior",
     sources: [
-      { lang: "en", venue: "Lotwise Markets definition (UTC day)", url: "https://denizyaman752-commits.github.io/markets/" }
+      { lang: "en", venue: "Lotwise Markets definition (UTC day)", url: "https://lotwise-app.github.io/markets/" }
     ]
   },
   priorDayLow: {
@@ -286,7 +286,7 @@ var LOTWISE_GLOSSARY = {
     ru: "\u041C\u0438\u043D\u0438\u043C\u0443\u043C \u043F\u0440\u0435\u0434\u044B\u0434\u0443\u0449\u0435\u0433\u043E \u0434\u043D\u044F",
     pt: "M\xEDnima do dia anterior",
     sources: [
-      { lang: "en", venue: "Lotwise Markets definition (UTC day)", url: "https://denizyaman752-commits.github.io/markets/" }
+      { lang: "en", venue: "Lotwise Markets definition (UTC day)", url: "https://lotwise-app.github.io/markets/" }
     ]
   }
 };
