@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-07T17:12:31.958Z",
+  "fetchedAt": "2026-12-07T17:14:11.533Z",
   "count": 100,
   "items": [
     {
@@ -1029,129 +1029,135 @@
       ]
     },
     {
-      "title": "Bitcoin erholt sich nach historischem Crash: Jetzt entscheidet die Fed",
-      "source": "BTC-ECHO",
-      "sourceId": "btc-echo",
-      "link": "https://www.btc-echo.de/news/bitcoin-erholt-sich-nach-historischem-crash-jetzt-entscheidet-die-fed-242141",
-      "publishedAt": "2026-12-07T08:06:30.000Z",
-      "lang": "de",
-      "topics": [
-        "btc",
-        "macro"
-      ]
-    },
-    {
-      "title": "В Ethereum Foundation назвали небезопасной криптографию Tornado Cash",
-      "source": "ForkLog",
-      "sourceId": "forklog",
-      "link": "https://forklog.com/news/v-ethereum-foundation-nazvali-nebezopasnoj-kriptografiyu-tornado-cash",
-      "publishedAt": "2026-12-07T07:40:40.000Z",
-      "lang": "ru",
-      "topics": [
-        "eth"
-      ]
-    },
-    {
-      "title": "Ethereum ETF’lerindeki Fon Çıkışı 10 Haftaya Ulaşarak Rekor Kırdı",
-      "source": "BTC Haber",
-      "sourceId": "btchaber",
-      "link": "https://www.btchaber.com/ethereum-etflerindeki-fon-cikisi-10-haftaya-ulasarak-rekor-kirdi",
-      "publishedAt": "2026-12-07T07:10:01.000Z",
-      "lang": "tr",
-      "topics": [
-        "eth"
-      ]
-    },
-    {
-      "title": "LG Energy Solution остановила все заводы из-за кибератаки",
-      "source": "ForkLog",
-      "sourceId": "forklog",
-      "link": "https://forklog.com/lg-energy-solution-ostanovila-vse-zavody-iz-za-kiberataki",
-      "publishedAt": "2026-12-07T07:00:00.000Z",
-      "lang": "ru",
-      "topics": [
-        "btc",
-        "eth"
-      ]
-    },
-    {
-      "title": "Spot bitcoin ETFs shed $1.8 billion in second-largest weekly outflow on record",
-      "source": "The Block",
-      "sourceId": "theblock",
-      "link": "https://www.theblock.co/news/markets/2026-12-07-spot-bitcoin-etfs-second-largest-weekly-outflow-450864",
-      "publishedAt": "2026-12-07T06:11:51.000Z",
+      "title": "Faisal Islam: Why Trump's new tariffs are less of a threat",
+      "source": "BBC News (Economy)",
+      "sourceId": "bbc-economy",
+      "link": "https://www.bbc.co.uk/news/articles/c6r7g4e3yep1o?at_medium=RSS&at_campaign=rss",
+      "publishedAt": "2026-11-26T19:55:58.000Z",
       "lang": "en",
       "topics": [
-        "btc"
+        "macro",
+        "gold"
       ]
     },
     {
-      "title": "СМИ: Google, OpenAI и Anthropic приостановили криптографические исследования с ИИ по просьбе АНБ",
-      "source": "ForkLog",
-      "sourceId": "forklog",
-      "link": "https://forklog.com/news/ai/smi-google-openai-i-anthropic-priostanovili-kriptograficheskie-issledovaniya-po-prosbe-anb",
-      "publishedAt": "2026-12-07T06:03:22.000Z",
-      "lang": "ru",
-      "topics": [
-        "btc",
-        "eth"
-      ]
-    },
-    {
-      "title": "BN254 explained: What Ethereum’s warning means for crypto",
-      "source": "Cointelegraph",
-      "sourceId": "cointelegraph",
-      "link": "https://cointelegraph.com/news/bn254-explained-what-ethereums-warning-means-for-crypto?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-      "publishedAt": "2026-12-07T06:00:11.000Z",
+      "title": "Millions of people to see average monthly mortgage payments rise by £100",
+      "source": "BBC News (Economy)",
+      "sourceId": "bbc-economy",
+      "link": "https://www.bbc.co.uk/news/articles/cwg5r02zel9qo?at_medium=RSS&at_campaign=rss",
+      "publishedAt": "2026-11-26T14:00:20.000Z",
       "lang": "en",
       "topics": [
-        "eth"
+        "macro",
+        "gold"
       ]
     },
     {
-      "title": "TON начнет подготовку кошельков к квантовой угрозе с резервных ключей",
-      "source": "ForkLog",
-      "sourceId": "forklog",
-      "link": "https://forklog.com/ton-nachnet-podgotovku-koshelkov-k-kvantovoj-ugroze-s-rezervnyh-klyuchej",
-      "publishedAt": "2026-12-07T05:36:26.000Z",
-      "lang": "ru",
-      "topics": [
-        "btc",
-        "eth"
-      ]
-    },
-    {
-      "title": "Bitcoin jumps 2% after steepest weekly slide since Three Arrows' collapse",
-      "source": "CoinDesk",
-      "sourceId": "coindesk",
-      "link": "https://www.coindesk.com/markets/2026/12/07/bitcoin-jumps-2-after-steepest-weekly-slide-since-three-arrows-collapse",
-      "publishedAt": "2026-12-07T05:27:16.000Z",
+      "title": "Minutes of the Board's discount rate meetings on October 19 and October 28, 2026",
+      "source": "Federal Reserve (monetary)",
+      "sourceId": "fed-monetary",
+      "link": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261124a.htm",
+      "publishedAt": "2026-11-24T19:00:00.000Z",
       "lang": "en",
       "topics": [
-        "btc"
+        "macro",
+        "gold"
       ]
     },
     {
-      "title": "U.K.'s third-largest lender, Lloyds Bank, joins the FCA’s crypto asset register",
-      "source": "CoinDesk",
-      "sourceId": "coindesk",
-      "link": "https://www.coindesk.com/business/2026/12/07/u-k-highstreet-lender-lloyds-bank-joins-the-fca-s-crypto-asset-register",
-      "publishedAt": "2026-12-07T05:15:43.000Z",
+      "title": "The Global Story",
+      "source": "BBC News (Economy)",
+      "sourceId": "bbc-economy",
+      "link": "https://www.bbc.co.uk/sounds/play/w3ct8mjk?at_medium=RSS&at_campaign=rss",
+      "publishedAt": "2026-11-24T10:00:00.000Z",
       "lang": "en",
       "topics": [
-        "btc",
-        "eth"
+        "macro",
+        "gold"
       ]
     },
     {
-      "title": "XRP Ledger tests quantum-safe security without restarting its network",
-      "source": "CoinDesk",
-      "sourceId": "coindesk",
-      "link": "https://www.coindesk.com/tech/2026/12/07/xrp-ledger-tests-quantum-safe-security-without-restarting-its-network",
-      "publishedAt": "2026-12-07T05:02:08.000Z",
+      "title": "How important are Nvidia and Jensen Huang to the US economy?",
+      "source": "BBC News (Economy)",
+      "sourceId": "bbc-economy",
+      "link": "https://www.bbc.co.uk/news/articles/c68798vdprwpo?at_medium=RSS&at_campaign=rss",
+      "publishedAt": "2026-11-23T16:12:35.000Z",
       "lang": "en",
       "topics": [
-        "altcoins"
+        "macro",
+        "gold"
+      ]
+    },
+    {
+      "title": "Catering giant to switch main share listing to US in further blow to UK",
+      "source": "BBC News (Economy)",
+      "sourceId": "bbc-economy",
+      "link": "https://www.bbc.co.uk/news/articles/ckz74098jq5po?at_medium=RSS&at_campaign=rss",
+      "publishedAt": "2026-11-23T09:54:04.000Z",
+      "lang": "en",
+      "topics": [
+        "macro",
+        "gold"
+      ]
+    },
+    {
+      "title": "San Francisco is enjoying an AI boom, but worries about a crash are growing",
+      "source": "BBC News (Economy)",
+      "sourceId": "bbc-economy",
+      "link": "https://www.bbc.co.uk/news/articles/cqe9k09j9jv4o?at_medium=RSS&at_campaign=rss",
+      "publishedAt": "2026-11-23T00:08:00.000Z",
+      "lang": "en",
+      "topics": [
+        "macro",
+        "gold"
+      ]
+    },
+    {
+      "title": "Faisal Islam: This cost-cutting UK-EU deal doesn't mean lower prices will follow",
+      "source": "BBC News (Economy)",
+      "sourceId": "bbc-economy",
+      "link": "https://www.bbc.co.uk/news/articles/cm1wr029evnqo?at_medium=RSS&at_campaign=rss",
+      "publishedAt": "2026-11-20T16:41:52.000Z",
+      "lang": "en",
+      "topics": [
+        "macro",
+        "gold"
+      ]
+    },
+    {
+      "title": "Tinned food and long-life milk boost retail sales after 'Be Ready' campaign launch",
+      "source": "BBC News (Economy)",
+      "sourceId": "bbc-economy",
+      "link": "https://www.bbc.co.uk/news/articles/ck053mzy2qqeo?at_medium=RSS&at_campaign=rss",
+      "publishedAt": "2026-11-20T09:44:56.000Z",
+      "lang": "en",
+      "topics": [
+        "macro",
+        "gold"
+      ]
+    },
+    {
+      "title": "How much money does the UK government borrow, and why does it matter?",
+      "source": "BBC News (Economy)",
+      "sourceId": "bbc-economy",
+      "link": "https://www.bbc.co.uk/news/articles/c4g2rky498wo?at_medium=RSS&at_campaign=rss",
+      "publishedAt": "2026-11-20T09:23:18.000Z",
+      "lang": "en",
+      "topics": [
+        "macro",
+        "gold"
+      ]
+    },
+    {
+      "title": "Minutes of the Federal Open Market Committee, October 27-28, 2026",
+      "source": "Federal Reserve (monetary)",
+      "sourceId": "fed-monetary",
+      "link": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261118a.htm",
+      "publishedAt": "2026-11-18T19:00:00.000Z",
+      "lang": "en",
+      "topics": [
+        "macro",
+        "gold"
       ]
     }
   ]
