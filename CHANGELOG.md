@@ -2,6 +2,10 @@
 
 ## v1.4
 
+### Help assistant
+- Offline “Questions?” helper on every page: local FAQ (≥30 Q&A EN/DE/TR), fuzzy keyword search, starter chips, related questions, deep links to lessons / Practice / Journal / Privacy.
+- Refuses buy/sell, signal, coin-pick and forecast questions; points to the calculator for risk math. No network and no persistence (transcript cleared on close).
+
 ### Store preparation
 - `STORE.md` (DE): Google Play TWA / Bubblewrap / PWABuilder, Apple via Capacitor or PWABuilder, 12-tester / 14-day closed-test note, guideline 4.2, store copy EN/DE/TR.
 - `.well-known/assetlinks.json` placeholder + `.nojekyll` so GitHub Pages serves the folder.
