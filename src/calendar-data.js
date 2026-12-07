@@ -132,6 +132,30 @@
       cpi: "CPI: ABD’deki enflasyonu ölçer. Açıklamada altın ve kripto’da büyük hareketler olabilir.",
       nfp: "NFP / Employment Situation: ABD istihdam raporu. Genelde dolar, altın ve kriptoyu hareket ettirir.",
       pce: "PCE: Fed’in tercih ettiği enflasyon ölçüsü (Personal Income and Outlays). Altın ve kriptoyu etkileyebilir."
+    },
+    ar: {
+      fomc: "FOMC: يعلن الاحتياطي الفيدرالي قرار سعر الفائدة. غالباً ما تحدث تحركات كبيرة في الذهب والعملات المشفرة حول الموعد.",
+      cpi: "CPI: يقيس التضخم الاستهلاكي في الولايات المتحدة. قد تحدث تحركات كبيرة في الذهب والعملات المشفرة عند الإصدار.",
+      nfp: "NFP / Employment Situation: تقرير الوظائف الأمريكي. غالباً ما يحرّك الدولار والذهب والعملات المشفرة.",
+      pce: "PCE: مقياس التضخم المفضّل لدى الفيدرالي ضمن Personal Income and Outlays. قد يحرّك الذهب والعملات المشفرة."
+    },
+    es: {
+      fomc: "FOMC: la Reserva Federal anuncia su decisión de tipos. Son habituales movimientos fuertes en oro y cripto en torno a la publicación.",
+      cpi: "CPI: mide la inflación al consumidor en EE. UU. Puede haber movimientos grandes en oro y cripto en la publicación.",
+      nfp: "NFP / Employment Situation: informe de empleo de EE. UU. A menudo mueve el dólar, el oro y las cripto.",
+      pce: "PCE: el indicador de inflación preferido de la Fed en Personal Income and Outlays. Puede mover oro y cripto."
+    },
+    ru: {
+      fomc: "FOMC: Федеральная резервная система объявляет решение по ставке. Вокруг публикации часто бывают сильные движения золота и крипто.",
+      cpi: "CPI: измеряет потребительскую инфляцию в США. На публикации возможны сильные движения золота и крипто.",
+      nfp: "NFP / Employment Situation: отчёт по занятости в США. Часто двигает доллар, золото и крипто.",
+      pce: "PCE: предпочитаемый ФРС индикатор инфляции в Personal Income and Outlays. Может двигать золото и крипто."
+    },
+    pt: {
+      fomc: "FOMC: o Federal Reserve anuncia a decisão de juros. Movimentos fortes em ouro e cripto são comuns em torno da publicação.",
+      cpi: "CPI: mede a inflação ao consumidor nos EUA. Podem ocorrer movimentos grandes em ouro e cripto na divulgação.",
+      nfp: "NFP / Employment Situation: relatório de emprego dos EUA. Costuma mover o dólar, o ouro e as criptos.",
+      pce: "PCE: o indicador de inflação preferido do Fed em Personal Income and Outlays. Pode mover ouro e cripto."
     }
   };
 

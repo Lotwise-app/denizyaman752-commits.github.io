@@ -2,8 +2,15 @@
 
 ## v1.5
 
+### Languages (ar / es / ru / pt-BR)
+- New locales under `/ar/`, `/es/`, `/ru/`, `/pt/` (calculator, practice, journal, markets, contact, privacy).
+- Arabic uses `dir="rtl"` with mirrored chrome; numbers, prices, charts and tickers stay LTR with Western digits. Local Noto Sans / Noto Sans Arabic fonts (no Google Fonts fetch).
+- Language select lists all 7 languages by native name; first visit may suggest the browser language (no auto-redirect); choice stored in `localStorage`.
+- Glossary terms from official Binance / OKX / Bybit help pages (with source URLs). Footer link “Report a translation issue”.
+- Übersetzungen ar/es/ru/pt: maschinell, Fachbegriffe aus offiziellen Börsen-Seiten, Rückübersetzung geprüft. Meldungen willkommen.
+
 ### Markets today
-- New `/markets/` page (EN/DE/TR): BTC, ETH, gold (XAU), silver (XAG) with price, change since 00:00 UTC, prior-day / week / month highs–lows, UTC session ranges, crypto funding, mini 1h chart, and “Open in calculator”.
+- New `/markets/` page (EN/DE/TR/AR/ES/RU/PT): BTC, ETH, gold (XAU), silver (XAG) with price, change since 00:00 UTC, prior-day / week / month highs–lows, UTC session ranges, crypto funding, mini 1h chart, and “Open in calculator”.
 - Static US calendar (FOMC, CPI, NFP, PCE) from federalreserve.gov / bls.gov / bea.gov only; offline-capable explanations; prices stay online-only.
 - Help assistant: CPI, NFP, FOMC, prior-day high, active session (+ Markets today overview).
 - Service worker cache `lotwise-v1.5`; update bar still prompts reload after a new version activates.

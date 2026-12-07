@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" dir="ltr">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -9,6 +9,10 @@
 <link rel="alternate" hreflang="en" href="https://denizyaman752-commits.github.io/kontakt/">
 <link rel="alternate" hreflang="de" href="https://denizyaman752-commits.github.io/de/kontakt/">
 <link rel="alternate" hreflang="tr" href="https://denizyaman752-commits.github.io/tr/kontakt/">
+<link rel="alternate" hreflang="ar" href="https://denizyaman752-commits.github.io/ar/kontakt/">
+<link rel="alternate" hreflang="es" href="https://denizyaman752-commits.github.io/es/kontakt/">
+<link rel="alternate" hreflang="ru" href="https://denizyaman752-commits.github.io/ru/kontakt/">
+<link rel="alternate" hreflang="pt-BR" href="https://denizyaman752-commits.github.io/pt/kontakt/">
 <link rel="alternate" hreflang="x-default" href="https://denizyaman752-commits.github.io/kontakt/">
 <style>
 :root{--bg:#0B1220;--panel:#111A2E;--panel2:#16213A;--line:#24314F;--ink:#E6ECF7;--muted:#93A2C0;--accent:#3B82F6}
@@ -37,6 +41,9 @@ footer a{color:var(--ink)}
 <link rel="manifest" href="/manifest.webmanifest">
 <meta name="theme-color" content="#0B1220">
 <link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<link rel="stylesheet" href="../lotwise-fonts.css">
+<link rel="stylesheet" href="../lotwise-rtl.css">
+<style>.lang-select{appearance:none;background:var(--panel2,#16213A);border:1px solid var(--line,#24314F);border-radius:8px;color:var(--ink,#E6ECF7);padding:6px 28px 6px 10px;font:600 13px/1.2 Inter,system-ui,sans-serif;min-height:36px;cursor:pointer}.lang{background:transparent;border:0;padding:0}.visually-hidden{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);border:0}</style>
 </head>
 <body>
 <header>
@@ -48,11 +55,16 @@ footer a{color:var(--ink)}
       <a href="../journal/" data-i18n="navJournal">Journal</a>
         <a href="../markets/" data-i18n="navMarkets">Markets today</a>
     </nav>
-    <div class="lang" role="group" aria-label="Language">
-      <a href="/kontakt/" hreflang="en" data-lang="en" aria-current="page">EN</a>
-      <a href="/de/kontakt/" hreflang="de" data-lang="de">DE</a>
-      <a href="/tr/kontakt/" hreflang="tr" data-lang="tr">TR</a>
-    </div>
+    <div class="lang"><label class="lang-label"><span class="visually-hidden">Language</span>
+        <select id="langSelect" class="lang-select" aria-label="Language" data-en-path="/kontakt/">
+          <option value="en" lang="en" hreflang="en" selected>English</option>
+          <option value="de" lang="de" hreflang="de">Deutsch</option>
+          <option value="tr" lang="tr" hreflang="tr">Türkçe</option>
+          <option value="ar" lang="ar" hreflang="ar">العربية</option>
+          <option value="es" lang="es" hreflang="es">Español</option>
+          <option value="ru" lang="ru" hreflang="ru">Русский</option>
+          <option value="pt" lang="pt-BR" hreflang="pt-BR">Português (Brasil)</option>
+        </select></label></div>
   </div>
 </header>
 <main class="wrap">
@@ -75,67 +87,247 @@ footer a{color:var(--ink)}
 </main>
 <footer>
   <div class="wrap">
-    <div>Lotwise v1.5 · <a href="../" data-i18n="navCalc">Calculator</a> · <a href="./" data-i18n="navContact">Contact</a> · <a href="../datenschutz/" data-i18n="navPrivacy">Privacy</a></div>
+    <div>Lotwise v1.5 · <a href="../" data-i18n="navCalc">Calculator</a> · <a href="./" data-i18n="navContact">Contact</a> · <a href="../datenschutz/" data-i18n="navPrivacy">Privacy</a> · <a href="https://github.com/denizyaman752-commits/denizyaman752-commits.github.io/issues/new?template=translation.yml" data-i18n="reportTranslation">Report a translation issue</a></div>
   </div>
 </footer>
 <script>
-{
 const T = {
   en: {
-    navCalc:"Calculator", navTrade:"Practice", navJournal:"Journal", navMarkets:"Markets today",
-    navContact:"Contact", navPrivacy:"Privacy",
-    title:"Contact",
-    lead:"Reach Lotwise through GitHub, Fiverr or the on-site chat. There is no phone number and no postal address.",
-    ghTitle:"GitHub Issues",
-    ghText:"Report bugs, ask questions or suggest improvements in the public issue tracker.",
-    ghBtn:"Report a bug / open an issue",
-    fvTitle:"Fiverr",
-    fvText:"Custom calculators, Excel reports and Python data automation.",
-    fvBtn:"Fiverr profile",
-    chatTitle:"Live chat",
-    chatText:"Use the Chat button at the bottom right. The connection to tawk.to starts only after you confirm.",
+    navCalc: "Calculator",
+    navTrade: "Practice",
+    navJournal: "Journal",
+    navMarkets: "Markets today",
+    navContact: "Contact",
+    navPrivacy: "Privacy",
+    title: "Contact",
+    lead: "Reach Lotwise through GitHub, Fiverr or the on-site chat. There is no phone number and no postal address.",
+    ghTitle: "GitHub Issues",
+    ghText: "Report bugs, ask questions or suggest improvements in the public issue tracker.",
+    ghBtn: "Report a bug / open an issue",
+    fvTitle: "Fiverr",
+    fvText: "Custom calculators, Excel reports and Python data automation.",
+    fvBtn: "Fiverr profile",
+    chatTitle: "Live chat",
+    chatText: "Use the Chat button at the bottom right. The connection to tawk.to starts only after you confirm.",
+    reportTranslation: "Report a translation issue"
   },
   de: {
-    navCalc:"Rechner", navTrade:"Üben", navJournal:"Journal", navMarkets:"Markt heute",
-    navContact:"Kontakt", navPrivacy:"Datenschutz",
-    title:"Kontakt",
-    lead:"Lotwise erreichst du über GitHub, Fiverr oder den Chat auf der Seite. Es gibt keine Telefonnummer und keine Postadresse.",
-    ghTitle:"GitHub Issues",
-    ghText:"Fehler melden, Fragen stellen oder Verbesserungen vorschlagen – im öffentlichen Issue-Tracker.",
-    ghBtn:"Fehler melden / Issue öffnen",
-    fvTitle:"Fiverr",
-    fvText:"Individuelle Rechner, Excel-Berichte und Datenautomatisierung mit Python.",
-    fvBtn:"Fiverr-Profil",
-    chatTitle:"Live-Chat",
-    chatText:"Nutze den Chat-Button unten rechts. Die Verbindung zu tawk.to startet erst nach deiner Bestätigung.",
+    navCalc: "Rechner",
+    navTrade: "Üben",
+    navJournal: "Journal",
+    navMarkets: "Markt heute",
+    navContact: "Kontakt",
+    navPrivacy: "Datenschutz",
+    title: "Kontakt",
+    lead: "Lotwise erreichst du über GitHub, Fiverr oder den Chat auf der Seite. Es gibt keine Telefonnummer und keine Postadresse.",
+    ghTitle: "GitHub Issues",
+    ghText: "Fehler melden, Fragen stellen oder Verbesserungen vorschlagen – im öffentlichen Issue-Tracker.",
+    ghBtn: "Fehler melden / Issue öffnen",
+    fvTitle: "Fiverr",
+    fvText: "Individuelle Rechner, Excel-Berichte und Datenautomatisierung mit Python.",
+    fvBtn: "Fiverr-Profil",
+    chatTitle: "Live-Chat",
+    chatText: "Nutze den Chat-Button unten rechts. Die Verbindung zu tawk.to startet erst nach deiner Bestätigung.",
+    reportTranslation: "Übersetzungsfehler melden"
   },
   tr: {
-    navCalc:"Hesaplayıcı", navTrade:"Pratik", navJournal:"Günlük", navMarkets:"Piyasa bugün",
-    navContact:"İletişim", navPrivacy:"Gizlilik",
-    title:"İletişim",
-    lead:"Lotwise'a GitHub, Fiverr veya sitedeki sohbet üzerinden ulaşın. Telefon numarası ve posta adresi yoktur.",
-    ghTitle:"GitHub Issues",
-    ghText:"Hata bildirin, soru sorun veya iyileştirme önerin – genel issue takipçisinde.",
-    ghBtn:"Hata bildir / issue aç",
-    fvTitle:"Fiverr",
-    fvText:"Özel hesaplayıcılar, Excel raporları ve Python ile veri otomasyonu.",
-    fvBtn:"Fiverr profili",
-    chatTitle:"Canlı sohbet",
-    chatText:"Sağ alttaki Sohbet düğmesini kullanın. tawk.to bağlantısı yalnızca onayınızdan sonra başlar.",
+    navCalc: "Hesaplayıcı",
+    navTrade: "Pratik",
+    navJournal: "Günlük",
+    navMarkets: "Piyasa bugün",
+    navContact: "İletişim",
+    navPrivacy: "Gizlilik",
+    title: "İletişim",
+    lead: "Lotwise'a GitHub, Fiverr veya sitedeki sohbet üzerinden ulaşın. Telefon numarası ve posta adresi yoktur.",
+    ghTitle: "GitHub Issues",
+    ghText: "Hata bildirin, soru sorun veya iyileştirme önerin – genel issue takipçisinde.",
+    ghBtn: "Hata bildir / issue aç",
+    fvTitle: "Fiverr",
+    fvText: "Özel hesaplayıcılar, Excel raporları ve Python ile veri otomasyonu.",
+    fvBtn: "Fiverr profili",
+    chatTitle: "Canlı sohbet",
+    chatText: "Sağ alttaki Sohbet düğmesini kullanın. tawk.to bağlantısı yalnızca onayınızdan sonra başlar.",
+    reportTranslation: "Çeviri hatası bildir"
   },
+  ar: {
+    navCalc: "الحاسبة",
+    navTrade: "التدريب",
+    navJournal: "اليومية",
+    navMarkets: "الأسواق اليوم",
+    navContact: "اتصل بنا",
+    navPrivacy: "الخصوصية",
+    title: "اتصل بنا",
+    lead: "تواصل مع Lotwise عبر GitHub أو Fiverr أو المحادثة في الموقع. لا رقم هاتف ولا عنوان بريدي.",
+    ghTitle: "GitHub Issues",
+    ghText: "أبلغ عن أخطاء أو اطرح أسئلة أو اقترح تحسينات في متتبع المشكلات العام.",
+    ghBtn: "الإبلاغ عن خلل / فتح مشكلة",
+    fvTitle: "Fiverr",
+    fvText: "حاسبات مخصصة وتقارير Excel وأتمتة بيانات بـ Python.",
+    fvBtn: "ملف Fiverr",
+    chatTitle: "محادثة مباشرة",
+    chatText: "استخدم زر المحادثة أسفل اليمين. الاتصال بـ tawk.to يبدأ فقط بعد موافقتك.",
+    reportTranslation: "الإبلاغ عن مشكلة في الترجمة",
+    free: "مجاني ومفتوح المصدر",
+    bug: "الإبلاغ عن خلل",
+    changes: "سجل التغييرات",
+    langSuggest: "تفضّل %s؟",
+    langKeep: "البقاء على هذه اللغة",
+    langSwitch: "تبديل",
+    safetyNoSignals: "لا إشارات ولا نصائح استثمارية",
+    safetyVirtual: "أموال افتراضية",
+    safetyNoOrders: "لا أوامر حقيقية",
+    install: "تثبيت التطبيق",
+    later: "لاحقًا",
+    banner: "ثبّت Lotwise كتطبيق للوصول السريع.",
+    update: "يتوفر تحديث – أعد التحميل",
+    iosTitle: "التثبيت على iPhone",
+    iosBody: "اضغط مشاركة، ثم «إضافة إلى الشاشة الرئيسية».",
+    close: "إغلاق",
+    ask: "أسئلة؟",
+    askShort: "؟",
+    helpTitle: "المساعدة",
+    placeholder: "اسأل عن المخاطرة أو Replay أو اليومية…",
+    send: "اسأل",
+    empty: "ليس لدي إجابة على ذلك. راسلنا من صفحة اتصل بنا.",
+    refuse: "لا يقدّم Lotwise توصيات تداول أو إشارات. يمكنني أن أشرح كيف تحسب مخاطرتك بدلًا من ذلك."
+  },
+  es: {
+    navCalc: "Calculadora",
+    navTrade: "Práctica",
+    navJournal: "Diario",
+    navMarkets: "Mercados hoy",
+    navContact: "Contacto",
+    navPrivacy: "Privacidad",
+    title: "Contacto",
+    lead: "Contacta a Lotwise por GitHub, Fiverr o el chat del sitio. No hay teléfono ni dirección postal.",
+    ghTitle: "GitHub Issues",
+    ghText: "Reporta errores, haz preguntas o sugiere mejoras en el rastreador público de issues.",
+    ghBtn: "Reportar un error / abrir un issue",
+    fvTitle: "Fiverr",
+    fvText: "Calculadoras a medida, informes en Excel y automatización de datos con Python.",
+    fvBtn: "Perfil en Fiverr",
+    chatTitle: "Chat en vivo",
+    chatText: "Usa el botón Chat abajo a la derecha. La conexión con tawk.to solo empieza después de que confirmes.",
+    reportTranslation: "Reportar un problema de traducción",
+    free: "gratis y de código abierto",
+    bug: "Reportar un error",
+    changes: "Cambios",
+    langSuggest: "¿Prefieres %s?",
+    langKeep: "Quedarse en este idioma",
+    langSwitch: "Cambiar",
+    safetyNoSignals: "Sin señales ni asesoramiento de inversión",
+    safetyVirtual: "dinero virtual",
+    safetyNoOrders: "sin órdenes reales",
+    install: "Instalar app",
+    later: "Más tarde",
+    banner: "Instala Lotwise como app para acceso rápido.",
+    update: "Actualización disponible – recargar",
+    iosTitle: "Instalar en iPhone",
+    iosBody: "Toca Compartir y luego «Añadir a pantalla de inicio».",
+    close: "Cerrar",
+    ask: "¿Preguntas?",
+    askShort: "?",
+    helpTitle: "Ayuda",
+    placeholder: "Pregunta sobre riesgo, Replay, diario…",
+    send: "Preguntar",
+    empty: "No tengo respuesta para eso. Escríbenos en la página de Contacto.",
+    refuse: "Lotwise no da recomendaciones ni señales de trading. Puedo explicarte cómo calcular tu riesgo."
+  },
+  ru: {
+    navCalc: "Калькулятор",
+    navTrade: "Практика",
+    navJournal: "Журнал",
+    navMarkets: "Рынки сегодня",
+    navContact: "Контакты",
+    navPrivacy: "Конфиденциальность",
+    title: "Контакты",
+    lead: "Свяжитесь с Lotwise через GitHub, Fiverr или чат на сайте. Телефона и почтового адреса нет.",
+    ghTitle: "GitHub Issues",
+    ghText: "Сообщайте об ошибках, задавайте вопросы или предлагайте улучшения в публичном трекере.",
+    ghBtn: "Сообщить об ошибке / создать issue",
+    fvTitle: "Fiverr",
+    fvText: "Индивидуальные калькуляторы, отчёты Excel и автоматизация данных на Python.",
+    fvBtn: "Профиль на Fiverr",
+    chatTitle: "Онлайн-чат",
+    chatText: "Кнопка «Чат» внизу справа. Подключение к tawk.to только после вашего подтверждения.",
+    reportTranslation: "Сообщить о проблеме с переводом",
+    free: "бесплатно и с открытым исходным кодом",
+    bug: "Сообщить об ошибке",
+    changes: "Изменения",
+    langSuggest: "Предпочитаете %s?",
+    langKeep: "Остаться на этом языке",
+    langSwitch: "Переключить",
+    safetyNoSignals: "Без сигналов и инвестиционных рекомендаций",
+    safetyVirtual: "виртуальные деньги",
+    safetyNoOrders: "без реальных ордеров",
+    install: "Установить приложение",
+    later: "Позже",
+    banner: "Установите Lotwise как приложение для быстрого доступа.",
+    update: "Доступно обновление – перезагрузить",
+    iosTitle: "Установка на iPhone",
+    iosBody: "Нажмите «Поделиться», затем «На экран „Домой“».",
+    close: "Закрыть",
+    ask: "Вопросы?",
+    askShort: "?",
+    helpTitle: "Справка",
+    placeholder: "Спросите о риске, Replay, журнале…",
+    send: "Спросить",
+    empty: "У меня нет ответа на это. Напишите нам на странице «Контакты».",
+    refuse: "Lotwise не даёт торговых рекомендаций и сигналов. Могу объяснить, как рассчитать риск."
+  },
+  pt: {
+    navCalc: "Calculadora",
+    navTrade: "Prática",
+    navJournal: "Diário",
+    navMarkets: "Mercados hoje",
+    navContact: "Contato",
+    navPrivacy: "Privacidade",
+    title: "Contato",
+    lead: "Fale com o Lotwise pelo GitHub, Fiverr ou o chat do site. Sem telefone nem endereço postal.",
+    ghTitle: "GitHub Issues",
+    ghText: "Reporte bugs, tire dúvidas ou sugira melhorias no rastreador público de issues.",
+    ghBtn: "Reportar um bug / abrir issue",
+    fvTitle: "Fiverr",
+    fvText: "Calculadoras sob medida, relatórios Excel e automação de dados com Python.",
+    fvBtn: "Perfil no Fiverr",
+    chatTitle: "Chat ao vivo",
+    chatText: "Use o botão Chat no canto inferior direito. A conexão com o tawk.to só começa depois da sua confirmação.",
+    reportTranslation: "Reportar problema de tradução",
+    free: "grátis e código aberto",
+    bug: "Reportar um bug",
+    changes: "Alterações",
+    langSuggest: "Prefere %s?",
+    langKeep: "Permanecer neste idioma",
+    langSwitch: "Trocar",
+    safetyNoSignals: "Sem sinais nem recomendação de investimento",
+    safetyVirtual: "dinheiro virtual",
+    safetyNoOrders: "sem ordens reais",
+    install: "Instalar app",
+    later: "Depois",
+    banner: "Instale o Lotwise como app para acesso rápido.",
+    update: "Atualização disponível – recarregar",
+    iosTitle: "Instalar no iPhone",
+    iosBody: "Toque em Compartilhar e depois em «Adicionar à Tela de Início».",
+    close: "Fechar",
+    ask: "Dúvidas?",
+    askShort: "?",
+    helpTitle: "Ajuda",
+    placeholder: "Pergunte sobre risco, Replay, diário…",
+    send: "Perguntar",
+    empty: "Não tenho resposta para isso. Escreva na página de Contato.",
+    refuse: "O Lotwise não dá recomendações nem sinais de trading. Posso explicar como calcular seu risco."
+  }
 };
-const pageLang = (document.documentElement.getAttribute("lang") || "en").slice(0, 2);
+let pageLang = (document.documentElement.getAttribute("lang") || "en").toLowerCase();
+  if (pageLang.indexOf("pt") === 0) pageLang = "pt"; else pageLang = pageLang.slice(0, 2);
 let lang = T[pageLang] ? pageLang : "en";
 try { localStorage.setItem("tc_lang", lang); } catch (e) {}
 const t = k => T[lang][k] || k;
 document.querySelectorAll("[data-i18n]").forEach(el => { el.textContent = t(el.dataset.i18n); });
-document.querySelectorAll(".lang [data-lang]").forEach(a => {
-  if (a.dataset.lang === lang) a.setAttribute("aria-current", "page");
-  else a.removeAttribute("aria-current");
-});
-}
+/* lang select wired by lotwise-lang.js */
 </script>
 
+<script src="../lotwise-lang.js"></script>
 <script src="../lotwise-pwa.js"></script>
 <script src="../lotwise-native.js"></script>
 

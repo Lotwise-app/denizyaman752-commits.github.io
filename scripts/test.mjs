@@ -68,7 +68,7 @@ function snapshotBuilt() {
     map[rel] = hashFile(out);
   }
   // Locale mirrors are generated at build time (not authored under src/)
-  for (const lang of ["de", "tr"]) {
+  for (const lang of ["de", "tr", "ar", "es", "ru", "pt"]) {
     for (const sub of ["index.html", path.join("trade", "index.html"), path.join("journal", "index.html"), path.join("markets", "index.html"), path.join("kontakt", "index.html"), path.join("datenschutz", "index.html")]) {
       const rel = path.join(lang, sub);
       const out = path.join(ROOT, rel);
@@ -144,6 +144,10 @@ function checkLocalePages() {
     path.join("markets", "index.html"),
     path.join("de", "markets", "index.html"),
     path.join("tr", "markets", "index.html"),
+    path.join("ar", "markets", "index.html"),
+    path.join("es", "index.html"),
+    path.join("ru", "trade", "index.html"),
+    path.join("pt", "journal", "index.html"),
     path.join("de", "index.html"),
     path.join("tr", "trade", "index.html"),
     path.join("de", "journal", "index.html"),
@@ -151,17 +155,33 @@ function checkLocalePages() {
     path.join("datenschutz", "index.html"),
     path.join("de", "kontakt", "index.html"),
     path.join("tr", "datenschutz", "index.html"),
+    path.join("ar", "datenschutz", "index.html"),
+    path.join("pt", "kontakt", "index.html"),
   ];
   for (const rel of need) {
     const full = path.join(ROOT, rel);
     if (!fs.existsSync(full)) fail(`locale/legal page missing: ${rel}`);
     const text = fs.readFileSync(full, "utf8");
     if (!/hreflang="x-default"/.test(text)) fail(`${rel}: missing hreflang x-default`);
+    if (!/hreflang="pt-BR"/.test(text)) fail(`${rel}: missing hreflang pt-BR`);
+    if (!/hreflang="ar"/.test(text)) fail(`${rel}: missing hreflang ar`);
   }
   const de = fs.readFileSync(path.join(ROOT, "de", "index.html"), "utf8");
   if (!/lang="de"/.test(de)) fail("de/index.html: html lang not de");
   if (!/Risikomanagement|Positionsgröße|Hebel/.test(de)) fail("de/index.html: expected German body text");
+  const ar = fs.readFileSync(path.join(ROOT, "ar", "index.html"), "utf8");
+  if (!/lang="ar"/.test(ar) || !/dir="rtl"/.test(ar)) fail("ar/index.html: expected lang=ar dir=rtl");
+  const pt = fs.readFileSync(path.join(ROOT, "pt", "index.html"), "utf8");
+  if (!/lang="pt-BR"/.test(pt)) fail("pt/index.html: expected lang=pt-BR");
   console.log("OK: locale and legal pages present with hreflang");
+}
+
+function checkI18nKeys() {
+  const unit = run(process.execPath, [path.join("tests", "i18n_test.js")]);
+  process.stdout.write(unit.stdout);
+  if (unit.stderr) process.stderr.write(unit.stderr);
+  if (!/\b0 failed\b/.test(unit.stdout)) fail('i18n_test.js did not report "0 failed"');
+  console.log('OK: i18n_test.js reported "0 failed"');
 }
 
 // --- 1. build ---
@@ -207,6 +227,9 @@ checkCacheBust();
 
 // --- 4b. locale / legal pages ---
 checkLocalePages();
+
+// --- 4c. translation key coverage ---
+checkI18nKeys();
 
 // --- 5. deterministic build ---
 console.log("→ second build (determinism)");

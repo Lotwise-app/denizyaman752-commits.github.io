@@ -1,8 +1,10 @@
 /* Generated from src/ – do not edit, run npm run build */
 (function() {
   if (typeof document === "undefined" || typeof window === "undefined") return;
-  var lang = (document.documentElement.getAttribute("lang") || "en").slice(0, 2);
-  if (lang !== "de" && lang !== "tr") lang = "en";
+  var lang = (document.documentElement.getAttribute("lang") || "en").toLowerCase();
+  if (lang.indexOf("pt") === 0) lang = "pt";
+  else lang = lang.slice(0, 2);
+  if (["en", "de", "tr", "ar", "es", "ru", "pt"].indexOf(lang) < 0) lang = "en";
   var I18N = {
     en: {
       ask: "Questions?",
@@ -63,13 +65,83 @@
         "Replay ile nas\u0131l pratik yapar\u0131m?",
         "Bu ger\xE7ek para m\u0131?"
       ]
+    },
+    ar: {
+      ask: "\u0623\u0633\u0626\u0644\u0629\u061F",
+      askShort: "\u061F",
+      title: "\u0627\u0644\u0645\u0633\u0627\u0639\u062F\u0629",
+      placeholder: "\u0627\u0633\u0623\u0644 \u0639\u0646 \u0627\u0644\u0645\u062E\u0627\u0637\u0631\u0629 \u0623\u0648 Replay \u0623\u0648 \u0627\u0644\u064A\u0648\u0645\u064A\u0629\u2026",
+      send: "\u0627\u0633\u0623\u0644",
+      close: "\u0625\u063A\u0644\u0627\u0642",
+      openLink: "\u0641\u062A\u062D",
+      related: "\u0630\u0627\u062A \u0635\u0644\u0629",
+      empty: "\u0644\u064A\u0633 \u0644\u062F\u064A \u0625\u062C\u0627\u0628\u0629 \u0639\u0644\u0649 \u0630\u0644\u0643. \u0631\u0627\u0633\u0644\u0646\u0627 \u0645\u0646 \u0635\u0641\u062D\u0629 \u0627\u062A\u0635\u0644 \u0628\u0646\u0627.",
+      contact: "\u0625\u0644\u0649 \u0627\u062A\u0635\u0644 \u0628\u0646\u0627 \u2190",
+      refuse: "\u0644\u0627 \u064A\u0642\u062F\u0651\u0645 Lotwise \u062A\u0648\u0635\u064A\u0627\u062A \u062A\u062F\u0627\u0648\u0644 \u0623\u0648 \u0625\u0634\u0627\u0631\u0627\u062A. \u064A\u0645\u0643\u0646\u0646\u064A \u0623\u0646 \u0623\u0634\u0631\u062D \u0643\u064A\u0641 \u062A\u062D\u0633\u0628 \u0645\u062E\u0627\u0637\u0631\u062A\u0643 \u0628\u062F\u0644\u064B\u0627 \u0645\u0646 \u0630\u0644\u0643.",
+      calcLink: "\u0627\u0641\u062A\u062D \u0627\u0644\u062D\u0627\u0633\u0628\u0629 \u2190",
+      starters: []
+    },
+    es: {
+      ask: "\xBFPreguntas?",
+      askShort: "?",
+      title: "Ayuda",
+      placeholder: "Pregunta sobre riesgo, Replay, diario\u2026",
+      send: "Preguntar",
+      close: "Cerrar",
+      openLink: "Abrir",
+      related: "Relacionado",
+      empty: "No tengo respuesta para eso. Escr\xEDbenos en la p\xE1gina de Contacto.",
+      contact: "Ir a Contacto \u2192",
+      refuse: "Lotwise no da recomendaciones ni se\xF1ales de trading. Puedo explicarte c\xF3mo calcular tu riesgo.",
+      calcLink: "Abrir calculadora \u2192",
+      starters: []
+    },
+    ru: {
+      ask: "\u0412\u043E\u043F\u0440\u043E\u0441\u044B?",
+      askShort: "?",
+      title: "\u0421\u043F\u0440\u0430\u0432\u043A\u0430",
+      placeholder: "\u0421\u043F\u0440\u043E\u0441\u0438\u0442\u0435 \u043E \u0440\u0438\u0441\u043A\u0435, Replay, \u0436\u0443\u0440\u043D\u0430\u043B\u0435\u2026",
+      send: "\u0421\u043F\u0440\u043E\u0441\u0438\u0442\u044C",
+      close: "\u0417\u0430\u043A\u0440\u044B\u0442\u044C",
+      openLink: "\u041E\u0442\u043A\u0440\u044B\u0442\u044C",
+      related: "\u041F\u043E\u0445\u043E\u0436\u0438\u0435",
+      empty: "\u0423 \u043C\u0435\u043D\u044F \u043D\u0435\u0442 \u043E\u0442\u0432\u0435\u0442\u0430 \u043D\u0430 \u044D\u0442\u043E. \u041D\u0430\u043F\u0438\u0448\u0438\u0442\u0435 \u043D\u0430\u043C \u043D\u0430 \u0441\u0442\u0440\u0430\u043D\u0438\u0446\u0435 \xAB\u041A\u043E\u043D\u0442\u0430\u043A\u0442\u044B\xBB.",
+      contact: "\u041A \u043A\u043E\u043D\u0442\u0430\u043A\u0442\u0430\u043C \u2192",
+      refuse: "Lotwise \u043D\u0435 \u0434\u0430\u0451\u0442 \u0442\u043E\u0440\u0433\u043E\u0432\u044B\u0445 \u0440\u0435\u043A\u043E\u043C\u0435\u043D\u0434\u0430\u0446\u0438\u0439 \u0438 \u0441\u0438\u0433\u043D\u0430\u043B\u043E\u0432. \u041C\u043E\u0433\u0443 \u043E\u0431\u044A\u044F\u0441\u043D\u0438\u0442\u044C, \u043A\u0430\u043A \u0440\u0430\u0441\u0441\u0447\u0438\u0442\u0430\u0442\u044C \u0440\u0438\u0441\u043A.",
+      calcLink: "\u041E\u0442\u043A\u0440\u044B\u0442\u044C \u043A\u0430\u043B\u044C\u043A\u0443\u043B\u044F\u0442\u043E\u0440 \u2192",
+      starters: []
+    },
+    pt: {
+      ask: "D\xFAvidas?",
+      askShort: "?",
+      title: "Ajuda",
+      placeholder: "Pergunte sobre risco, Replay, di\xE1rio\u2026",
+      send: "Perguntar",
+      close: "Fechar",
+      openLink: "Abrir",
+      related: "Relacionado",
+      empty: "N\xE3o tenho resposta para isso. Escreva na p\xE1gina de Contato.",
+      contact: "Ir para Contato \u2192",
+      refuse: "O Lotwise n\xE3o d\xE1 recomenda\xE7\xF5es nem sinais de trading. Posso explicar como calcular seu risco.",
+      calcLink: "Abrir calculadora \u2192",
+      starters: []
     }
   };
   var t = I18N[lang] || I18N.en;
   var STARTER_IDS = ["position-size", "liquidation", "replay-practice", "paper-vs-real"];
+  function fillStarters() {
+    var data = typeof LOTWISE_HELP_DATA !== "undefined" ? LOTWISE_HELP_DATA : [];
+    t.starters = STARTER_IDS.map(function(id) {
+      for (var i = 0; i < data.length; i++) {
+        if (data[i].id === id && data[i].q && data[i].q[lang]) return data[i].q[lang];
+      }
+      return null;
+    }).filter(Boolean);
+    if (!t.starters.length && I18N.en.starters) t.starters = I18N.en.starters.slice();
+  }
   var REFUSE_RE = /(?:^|[^a-z0-9])(?:buy|sell|long this|short this|signal|signals|which coin|what coin|will it rise|going to moon|prediction|prognose|forecast|kaufen|verkaufen|welcher coin|welche coin|steigt|signale|empfehlung|satin al|satinal|hangi coin|yukselir|tahmin|sinyal)(?:[^a-z0-9]|$)/;
   function fold(s) {
-    return String(s || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/ß/g, "ss").replace(/[^a-z0-9%:+.\s\-]/gi, " ").replace(/\s+/g, " ").trim();
+    return String(s || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/ß/g, "ss").replace(/[^\u0030-\u0039a-z\u00c0-\u024f\u0400-\u04ff\u0600-\u06ff%:+.\s\-]/gi, " ").replace(/\s+/g, " ").trim();
   }
   function tokens(s) {
     return fold(s).split(" ").filter(function(w) {
@@ -113,13 +185,11 @@
     return best;
   }
   function localePath(path) {
-    var p = path || "/";
-    if (lang === "en") return p;
-    if (p === "/" || p === "/#") return "/" + lang + "/";
-    if (p.charAt(0) === "/" && p.indexOf("/#") === 0) return "/" + lang + "/#" + p.slice(2);
-    if (p.indexOf("/#") === 0) return "/" + lang + p;
-    if (p.charAt(0) === "/") return "/" + lang + p;
-    return "/" + lang + "/" + p;
+    var p = String(path || "/");
+    if (p.charAt(0) !== "/") p = "/" + p;
+    var loc = lang === "en" ? "" : "/" + lang;
+    if (p === "/") return loc ? loc + "/" : "/";
+    return loc + p;
   }
   function entryText(entry) {
     var parts = [];
@@ -251,6 +321,7 @@
       return typeof LOTWISE_HELP_DATA !== "undefined" ? LOTWISE_HELP_DATA.length : 0;
     }
   };
+  fillStarters();
   var style = document.createElement("style");
   style.textContent = [
     "body{padding-bottom:72px}",
@@ -287,7 +358,11 @@
     "padding:8px 10px;font:14px Inter,system-ui,sans-serif}",
     "#lwHelpForm button{min-height:40px;padding:8px 12px;border-radius:10px;border:1px solid #3B82F6;background:#3B82F6;color:#fff;",
     "font:600 13px Inter,system-ui,sans-serif;cursor:pointer}",
-    "#lwChatBtn{bottom:66px !important;right:14px !important}"
+    "#lwChatBtn{bottom:66px !important;right:14px !important}",
+    "html[dir=rtl] #lwHelpBtn{right:auto!important;left:14px!important}",
+    "html[dir=rtl] #lwHelpPanel{right:auto!important;left:14px!important}",
+    "html[dir=rtl] #lwChatBtn{right:auto!important;left:14px!important}",
+    "@media(max-width:760px){html[dir=rtl] main.wrap{padding-right:0!important;padding-left:64px!important}}"
   ].join("");
   document.head.appendChild(style);
   var btn = document.createElement("button");

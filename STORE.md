@@ -158,7 +158,7 @@ In Xcode:
 
 ---
 
-## 3. Store-Einträge (EN / DE / TR)
+## 3. Store-Einträge (EN / DE / TR / AR / ES / RU / PT-BR)
 
 **Kategorie:** Bildung / Education (**nicht** Finanzen / Finance)  
 **Altersfreigabe:** in den Formularen ehrlich ausfüllen (kein Glücksspiel, Lern-/Simulationsinhalt).
@@ -173,6 +173,10 @@ Lotwise (alle Sprachen)
 | EN | Futures risk, paper trading |
 | DE | Futures-Risiko & Paper-Trading |
 | TR | Vadeli risk ve paper trading |
+| AR | مخاطر العقود والتداول الورقي |
+| ES | Riesgo futures y paper trading |
+| RU | Риск фьючерсов и paper trading |
+| PT | Risco em futuros e paper trading |
 
 ### Kurzbeschreibung
 
@@ -181,6 +185,10 @@ Lotwise (alle Sprachen)
 | EN | Learn futures risk with a calculator, paper trading and a journal. Virtual money only – no real orders. |
 | DE | Futures-Risiko lernen: Rechner, Paper-Trading und Journal. Nur virtuelles Geld – keine echten Orders. |
 | TR | Vadeli risk öğren: hesaplayıcı, paper trading ve günlük. Yalnızca sanal para – gerçek emir yok. |
+| AR | تعلّم مخاطر العقود الآجلة مع حاسبة وتداول ورقي ويومية. أموال افتراضية فقط – بلا أوامر حقيقية. |
+| ES | Aprende riesgo en futuros con calculadora, paper trading y diario. Solo dinero virtual – sin órdenes reales. |
+| RU | Учитесь риск-менеджменту фьючерсов: калькулятор, paper trading и журнал. Только виртуальные деньги – без реальных ордеров. |
+| PT | Aprenda risco em futuros com calculadora, paper trading e diário. Só dinheiro virtual – sem ordens reais. |
 
 ### Langbeschreibung
 
@@ -213,6 +221,46 @@ Lotwise, vadeli işlem risk yönetimi için bir öğrenme ve simülasyon uygulam
 - Kısa dersler ve çevrimdışı yardım  
 
 Lotwise gerçek emir göndermez, sinyal veya coin önerisi vermez, yatırım tavsiyesi sunmaz ve kâr vaat etmez. Fiyatlar yalnızca öğrenme için herkese açık borsa API’lerinden alınır.
+
+**AR**  
+Lotwise تطبيق تعلّم ومحاكاة لإدارة مخاطر العقود الآجلة.
+
+- حاسبة حجم المركز (نسبة المخاطرة، Stop-Loss، الرسوم، R:R)  
+- تداول ورقي مع الرسوم البيانية (رصيد افتراضي فقط)  
+- تدريب Replay ويومية تداول  
+- دروس قصيرة ومساعد مساعدة دون اتصال  
+
+Lotwise **لا** يرسل أوامر حقيقية، و**لا** يعطي إشارات أو توصيات عملات، و**لا** يقدم استشارات استثمارية، و**لا** يعد بأرباح. تُحمَّل الأسعار من واجهات البورصات العامة للتعلّم فقط.
+
+**ES**  
+Lotwise es una app de aprendizaje y simulación para la gestión del riesgo en futuros.
+
+- Calculadora de tamaño de posición (riesgo %, stop, comisiones, R:R)  
+- Paper trading con gráficos (solo saldo virtual)  
+- Práctica Replay y diario de trading  
+- Lecciones cortas y ayuda offline  
+
+Lotwise **no** coloca órdenes reales, **no** da señales ni tips de monedas, **no** ofrece asesoramiento de inversión y **no** promete beneficios. Los precios vienen de APIs públicas de exchanges solo para aprender.
+
+**RU**  
+Lotwise — обучающее и симуляционное приложение для риск-менеджмента фьючерсов.
+
+- Калькулятор размера позиции (риск %, стоп, комиссии, R:R)  
+- Paper trading с графиками (только виртуальный баланс)  
+- Практика Replay и торговый журнал  
+- Короткие уроки и офлайн-помощь  
+
+Lotwise **не** размещает реальные ордера, **не** даёт сигналы или советы по монетам, **не** оказывает инвестиционных консультаций и **не** обещает прибыль. Цены загружаются из публичных API бирж только для обучения.
+
+**PT**  
+Lotwise é um app de aprendizagem e simulação para gestão de risco em futuros.
+
+- Calculadora de tamanho de posição (risco %, stop, taxas, R:R)  
+- Paper trading com gráficos (apenas saldo virtual)  
+- Prática Replay e diário de trading  
+- Lições curtas e ajuda offline  
+
+A Lotwise **não** envia ordens reais, **não** dá sinais nem dicas de moedas, **não** presta assessoria de investimento e **não** promete lucros. Os preços vêm de APIs públicas de exchanges só para aprender.
 
 ### Stichwörter (Beispiele)
 `education,trading,risk,futures,calculator,journal,paper trading,learning,crypto education`  

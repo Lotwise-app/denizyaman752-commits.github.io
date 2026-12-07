@@ -1,8 +1,10 @@
 /* Generated from src/ – do not edit, run npm run build */
 (function() {
   if (typeof document === "undefined" || typeof window === "undefined") return;
-  var lang = (document.documentElement.getAttribute("lang") || "en").slice(0, 2);
-  if (lang !== "de" && lang !== "tr") lang = "en";
+  var lang = (document.documentElement.getAttribute("lang") || "en").toLowerCase();
+  if (lang.indexOf("pt") === 0) lang = "pt";
+  else lang = lang.slice(0, 2);
+  if (["en", "de", "tr", "ar", "es", "ru", "pt"].indexOf(lang) < 0) lang = "en";
   var I18N = {
     en: {
       install: "Install app",
@@ -30,6 +32,42 @@
       iosTitle: "iPhone\u2019a y\xFCkle",
       iosBody: "Payla\u015F\u2019a dokunun, sonra \u201CAna Ekrana Ekle\u201D.",
       close: "Kapat"
+    },
+    ar: {
+      install: "\u062A\u062B\u0628\u064A\u062A \u0627\u0644\u062A\u0637\u0628\u064A\u0642",
+      later: "\u0644\u0627\u062D\u0642\u064B\u0627",
+      banner: "\u062B\u0628\u0651\u062A Lotwise \u0643\u062A\u0637\u0628\u064A\u0642 \u0644\u0644\u0648\u0635\u0648\u0644 \u0627\u0644\u0633\u0631\u064A\u0639.",
+      update: "\u064A\u062A\u0648\u0641\u0631 \u062A\u062D\u062F\u064A\u062B \u2013 \u0623\u0639\u062F \u0627\u0644\u062A\u062D\u0645\u064A\u0644",
+      iosTitle: "\u0627\u0644\u062A\u062B\u0628\u064A\u062A \u0639\u0644\u0649 iPhone",
+      iosBody: "\u0627\u0636\u063A\u0637 \u0645\u0634\u0627\u0631\u0643\u0629\u060C \u062B\u0645 \xAB\u0625\u0636\u0627\u0641\u0629 \u0625\u0644\u0649 \u0627\u0644\u0634\u0627\u0634\u0629 \u0627\u0644\u0631\u0626\u064A\u0633\u064A\u0629\xBB.",
+      close: "\u0625\u063A\u0644\u0627\u0642"
+    },
+    es: {
+      install: "Instalar app",
+      later: "M\xE1s tarde",
+      banner: "Instala Lotwise como app para acceso r\xE1pido.",
+      update: "Actualizaci\xF3n disponible \u2013 recargar",
+      iosTitle: "Instalar en iPhone",
+      iosBody: "Toca Compartir y luego \xABA\xF1adir a pantalla de inicio\xBB.",
+      close: "Cerrar"
+    },
+    ru: {
+      install: "\u0423\u0441\u0442\u0430\u043D\u043E\u0432\u0438\u0442\u044C \u043F\u0440\u0438\u043B\u043E\u0436\u0435\u043D\u0438\u0435",
+      later: "\u041F\u043E\u0437\u0436\u0435",
+      banner: "\u0423\u0441\u0442\u0430\u043D\u043E\u0432\u0438\u0442\u0435 Lotwise \u043A\u0430\u043A \u043F\u0440\u0438\u043B\u043E\u0436\u0435\u043D\u0438\u0435 \u0434\u043B\u044F \u0431\u044B\u0441\u0442\u0440\u043E\u0433\u043E \u0434\u043E\u0441\u0442\u0443\u043F\u0430.",
+      update: "\u0414\u043E\u0441\u0442\u0443\u043F\u043D\u043E \u043E\u0431\u043D\u043E\u0432\u043B\u0435\u043D\u0438\u0435 \u2013 \u043F\u0435\u0440\u0435\u0437\u0430\u0433\u0440\u0443\u0437\u0438\u0442\u044C",
+      iosTitle: "\u0423\u0441\u0442\u0430\u043D\u043E\u0432\u043A\u0430 \u043D\u0430 iPhone",
+      iosBody: "\u041D\u0430\u0436\u043C\u0438\u0442\u0435 \xAB\u041F\u043E\u0434\u0435\u043B\u0438\u0442\u044C\u0441\u044F\xBB, \u0437\u0430\u0442\u0435\u043C \xAB\u041D\u0430 \u044D\u043A\u0440\u0430\u043D \u201E\u0414\u043E\u043C\u043E\u0439\u201C\xBB.",
+      close: "\u0417\u0430\u043A\u0440\u044B\u0442\u044C"
+    },
+    pt: {
+      install: "Instalar app",
+      later: "Depois",
+      banner: "Instale o Lotwise como app para acesso r\xE1pido.",
+      update: "Atualiza\xE7\xE3o dispon\xEDvel \u2013 recarregar",
+      iosTitle: "Instalar no iPhone",
+      iosBody: "Toque em Compartilhar e depois em \xABAdicionar \xE0 Tela de In\xEDcio\xBB.",
+      close: "Fechar"
     }
   };
   var t = I18N[lang] || I18N.en;

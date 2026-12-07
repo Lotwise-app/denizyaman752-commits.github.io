@@ -10,6 +10,7 @@ import * as esbuild from "esbuild";
 import crypto from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
+import { spawnSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
 import { LOCALES, PAGE_SPECS, localizeHtml, localeOutRel } from "./localize.mjs";
 
@@ -107,6 +108,21 @@ function buildCopy(srcFile) {
 if (!fs.existsSync(SRC)) {
   console.error("src/ missing – nothing to build");
   process.exit(1);
+}
+
+// Merge locale JSON into page T / help-data before transforming HTML
+{
+  const inj = path.join(__dirname, "inject-locales.mjs");
+  if (fs.existsSync(inj)) {
+    const r = spawnSync(process.execPath, [inj], { cwd: ROOT, encoding: "utf8" });
+    if (r.status !== 0) {
+      process.stdout.write(r.stdout || "");
+      process.stderr.write(r.stderr || "");
+      console.error("inject-locales failed");
+      process.exit(1);
+    }
+    if (r.stdout) process.stdout.write(r.stdout);
+  }
 }
 
 const files = walk(SRC);
