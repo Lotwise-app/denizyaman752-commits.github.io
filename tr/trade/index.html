@@ -215,13 +215,13 @@ footer a{color:var(--ink)}
 
 <footer>
   <div class="wrap">
-    <p data-i18n="disclaimer">Öğrenmek için simülasyon. Sinyal yok, yatırım tavsiyesi değildir. Gerçek gerçekleşmeler, komisyonlar ve tasfiye kuralları borsaya göre değişir. Veri: Binance, OKX, Bybit ve diğer herkese açık piyasa verileri.</p>
-    <p>Lotwise v1.2 · <a href="../" data-i18n="navCalc">Hesaplayıcı</a> · <a href="../journal/" data-i18n="navJournal">Günlük</a> · <a href="https://github.com/denizyaman752-commits/trading-companion">GitHub</a> · <a href="https://github.com/denizyaman752-commits/trading-companion/issues" data-i18n="bug">Hata bildir</a> · <a href="../kontakt/" data-i18n="navContact">İletişim</a> · <a href="../datenschutz/" data-i18n="navPrivacy">Gizlilik</a></p>
+    <p data-i18n="disclaimer">Öğrenmek için simülasyon. Sinyal yok, yatırım tavsiyesi değildir. Gerçek gerçekleşmeler, komisyonlar ve tasfiye kuralları borsaya göre değişir. Binance, OKX, Bybit ve diğer borsalardan herkese açık piyasa verileri.</p>
+    <p>Lotwise v1.3 · <a href="../" data-i18n="navCalc">Hesaplayıcı</a> · <a href="../journal/" data-i18n="navJournal">Günlük</a> · <a href="https://github.com/denizyaman752-commits/trading-companion">GitHub</a> · <a href="https://github.com/denizyaman752-commits/trading-companion/issues" data-i18n="bug">Hata bildir</a> · <a href="../kontakt/" data-i18n="navContact">İletişim</a> · <a href="../datenschutz/" data-i18n="navPrivacy">Gizlilik</a></p>
   </div>
 </footer>
 
 <script src="../../engine.js?v=c8d100cb"></script>
-<script src="../../paper.js?v=7df069ac"></script>
+<script src="../../paper.js?v=e92fc704"></script>
 <script>
 const T = {
   en: {
@@ -319,7 +319,11 @@ const T = {
     stLivePoll: "Live (poll every 3 s)",
     stReconnect: "Connection lost \u2013 reconnecting\u2026",
     binanceBlocked: "Binance is not available in your location \u2013 using OKX",
-    exBlocked: "{ex} is not available in your location \u2013 using {fallback}",
+    exGeoBlocked: "{ex} is not available in your location \u2013 using {fallback}",
+    exUnreachable: "{ex} is currently unreachable (location or connection) \u2013 using {fallback}",
+    exNoData: "{ex} is not delivering data right now \u2013 using {fallback}",
+    exBlocked: "{ex} is currently unreachable (location or connection) \u2013 using {fallback}",
+    liveOnlyTag: "live only",
     replayUnavailable: "Replay is not available for this exchange (no public candle history from the browser).",
     feeHint: "Standard fee; your account tier may differ.",
     stLiveWait: "Live \xB7 waiting for first candle\u2026",
@@ -371,7 +375,7 @@ const T = {
       STOP_SHORT: "For SHORT the stop-loss must be above the price.",
       INVALID: "Please enter valid numbers."
     },
-    disclaimer: "Simulation for learning. No signals, no investment advice. Real fills, fees and liquidation rules differ by exchange. Data: Binance, OKX, Bybit and others public market data.",
+    disclaimer: "Simulation for learning. No signals, no investment advice. Real fills, fees and liquidation rules differ by exchange. Public market data from Binance, OKX, Bybit and other exchanges.",
     bug: "Report a bug",
     catCrypto: "Crypto",
     catMetals: "Precious metals",
@@ -474,7 +478,11 @@ const T = {
     stLivePoll: "Live (Abfrage alle 3 s)",
     stReconnect: "Verbindung weg \u2013 verbinde neu\u2026",
     binanceBlocked: "Binance ist an deinem Standort nicht verf\xFCgbar \u2013 OKX wird genutzt",
-    exBlocked: "{ex} ist an deinem Standort nicht verf\xFCgbar \u2013 {fallback} wird genutzt",
+    exGeoBlocked: "{ex} ist an deinem Standort nicht verf\xFCgbar \u2013 {fallback} wird genutzt",
+    exUnreachable: "{ex} ist gerade nicht erreichbar (Standort oder Verbindung) \u2013 {fallback} wird genutzt",
+    exNoData: "{ex} liefert gerade keine Daten \u2013 {fallback} wird genutzt",
+    exBlocked: "{ex} ist gerade nicht erreichbar (Standort oder Verbindung) \u2013 {fallback} wird genutzt",
+    liveOnlyTag: "nur Live",
     replayUnavailable: "Replay ist f\xFCr diese B\xF6rse nicht verf\xFCgbar (keine \xF6ffentlichen Kerzen-Historie aus dem Browser).",
     feeHint: "Standardgeb\xFChr; je nach Konto kann sie abweichen.",
     stLiveWait: "Live \xB7 warte auf erste Kerze\u2026",
@@ -526,7 +534,7 @@ const T = {
       STOP_SHORT: "Bei SHORT muss der Stop-Loss \xFCber dem Preis liegen.",
       INVALID: "Bitte g\xFCltige Zahlen eingeben."
     },
-    disclaimer: "Simulation zum Lernen. Keine Signale, keine Anlageberatung. Echte Ausf\xFChrungen, Geb\xFChren und Liquidationsregeln sind je nach B\xF6rse anders. Daten: \xF6ffentliche Marktdaten von Binance, OKX, Bybit und weitere.",
+    disclaimer: "Simulation zum Lernen. Keine Signale, keine Anlageberatung. Echte Ausf\xFChrungen, Geb\xFChren und Liquidationsregeln sind je nach B\xF6rse anders. \xD6ffentliche Marktdaten von Binance, OKX, Bybit und weiteren B\xF6rsen.",
     bug: "Fehler melden",
     catCrypto: "Krypto",
     catMetals: "Edelmetalle",
@@ -629,7 +637,11 @@ const T = {
     stLivePoll: "Canl\u0131 (3 sn'de bir sorgu)",
     stReconnect: "Ba\u011Flant\u0131 koptu \u2013 yeniden ba\u011Flan\u0131yor\u2026",
     binanceBlocked: "Binance konumunuzda kullan\u0131lam\u0131yor \u2013 OKX kullan\u0131l\u0131yor",
-    exBlocked: "{ex} konumunuzda kullan\u0131lam\u0131yor \u2013 {fallback} kullan\u0131l\u0131yor",
+    exGeoBlocked: "{ex} konumunuzda kullan\u0131lam\u0131yor \u2013 {fallback} kullan\u0131l\u0131yor",
+    exUnreachable: "{ex} \u015Fu an eri\u015Filemiyor (konum veya ba\u011Flant\u0131) \u2013 {fallback} kullan\u0131l\u0131yor",
+    exNoData: "{ex} \u015Fu an veri vermiyor \u2013 {fallback} kullan\u0131l\u0131yor",
+    exBlocked: "{ex} \u015Fu an eri\u015Filemiyor (konum veya ba\u011Flant\u0131) \u2013 {fallback} kullan\u0131l\u0131yor",
+    liveOnlyTag: "sadece canl\u0131",
     replayUnavailable: "Bu borsa i\xE7in Replay yok (taray\u0131c\u0131dan genel mum ge\xE7mi\u015Fi al\u0131nam\u0131yor).",
     feeHint: "Standart komisyon; hesab\u0131n\u0131za g\xF6re de\u011Fi\u015Febilir.",
     stLiveWait: "Canl\u0131 \xB7 ilk mum bekleniyor\u2026",
@@ -681,7 +693,7 @@ const T = {
       STOP_SHORT: "SHORT'ta zarar durdur fiyat\u0131n \xFCst\xFCnde olmal\u0131.",
       INVALID: "L\xFCtfen ge\xE7erli say\u0131lar girin."
     },
-    disclaimer: "\xD6\u011Frenmek i\xE7in sim\xFClasyon. Sinyal yok, yat\u0131r\u0131m tavsiyesi de\u011Fildir. Ger\xE7ek ger\xE7ekle\u015Fmeler, komisyonlar ve tasfiye kurallar\u0131 borsaya g\xF6re de\u011Fi\u015Fir. Veri: Binance, OKX, Bybit ve di\u011Fer herkese a\xE7\u0131k piyasa verileri.",
+    disclaimer: "\xD6\u011Frenmek i\xE7in sim\xFClasyon. Sinyal yok, yat\u0131r\u0131m tavsiyesi de\u011Fildir. Ger\xE7ek ger\xE7ekle\u015Fmeler, komisyonlar ve tasfiye kurallar\u0131 borsaya g\xF6re de\u011Fi\u015Fir. Binance, OKX, Bybit ve di\u011Fer borsalardan herkese a\xE7\u0131k piyasa verileri.",
     bug: "Hata bildir",
     catCrypto: "Kripto",
     catMetals: "De\u011Ferli metaller",
@@ -982,7 +994,7 @@ function niceStep(x) {
 const chart = new Chart($("#chart"), $("#legend"));
 let mode = "live", side = "LONG", otype = "market", spec = null, lastPrice = null, lastTime = null;
 let liveCandles = [], ws = null, wsTimer = null, pingTimer = null, fundingNow = null, loadToken = 0;
-let liveFeed = null, restTimer = null, silenceTimer = null, wsRetryTimer = null, exNoteTimer = null;
+let liveFeed = null, restTimer = null, silenceTimer = null, wsRetryTimer = null, exNoteTimer = null, liveOnlyTimer = null;
 let replay = null, replayFunding = [], playing = null, replayMeta = null;
 const store = {
   get(k) {
@@ -1018,7 +1030,7 @@ function fillExchangeSelect() {
   const cur = sel.value;
   sel.innerHTML = Paper.EXCHANGE_ORDER.map((id) => {
     const e = Paper.EXCHANGES[id];
-    const tag = e.capabilities && !e.capabilities.replay ? " \xB7 live" : "";
+    const tag = e.capabilities && !e.capabilities.replay ? " (" + t("liveOnlyTag") + ")" : "";
     return '<option value="'.concat(id, '">').concat(e.name).concat(tag, "</option>");
   }).join("");
   if (cur && Paper.EXCHANGES[cur]) sel.value = cur;
@@ -1091,7 +1103,13 @@ function showExNote(text) {
     el.textContent = "";
   }, 8e3);
 }
-function adoptFallbackAfterFail(failedId) {
+function isGeoRestriction(err) {
+  if (!err) return false;
+  if (err.restricted) return true;
+  const st = err.status || 0;
+  return st === 451 || st === 403;
+}
+function adoptFallbackAfterFail(failedId, err, reason) {
   const fb = Paper.FALLBACK_EX || "okx";
   $("#ex").value = fb;
   fillSymbols($("#sym").value);
@@ -1099,10 +1117,14 @@ function adoptFallbackAfterFail(failedId) {
   Paper.setExchangeBlocked(failedId, true);
   const name = Paper.EXCHANGES[failedId] && Paper.EXCHANGES[failedId].name || failedId;
   const fbName = Paper.EXCHANGES[fb] && Paper.EXCHANGES[fb].name || fb;
-  showExNote(failedId === "binance" ? t("binanceBlocked") : t("exBlocked", { ex: name, fallback: fbName }));
+  let msg;
+  if (reason === "nodata") msg = t("exNoData", { ex: name, fallback: fbName });
+  else if (isGeoRestriction(err)) msg = failedId === "binance" ? t("binanceBlocked") : t("exGeoBlocked", { ex: name, fallback: fbName });
+  else msg = t("exUnreachable", { ex: name, fallback: fbName });
+  showExNote(msg);
 }
 function adoptOkxAfterBinanceFail() {
-  adoptFallbackAfterFail("binance");
+  adoptFallbackAfterFail("binance", { restricted: true });
 }
 async function loadLiveSnapshot() {
   await loadSpec();
@@ -1201,11 +1223,35 @@ async function fetchFunding(from, to, m) {
   }
 }
 function contractLabel() {
-  try {
-    return ex().symbol(base());
-  } catch (e) {
-    return base() + "USDT";
-  }
+  return Paper.pairLabel ? Paper.pairLabel($("#ex").value, base()) : base() + "/USDT";
+}
+function chartTitleText() {
+  return Paper.chartTitle ? Paper.chartTitle($("#ex").value, base(), tf()) : ex().name + " \xB7 " + contractLabel() + " Perpetual \xB7 " + tf();
+}
+function clearLiveOnlyTimer() {
+  clearTimeout(liveOnlyTimer);
+  liveOnlyTimer = null;
+}
+function armLiveOnlyTimeout(token) {
+  clearLiveOnlyTimer();
+  if (!ex().capabilities || ex().capabilities.rest) return;
+  const failedId = $("#ex").value;
+  liveOnlyTimer = setTimeout(() => {
+    if (token !== loadToken) return;
+    if (liveCandles.length && lastPrice) return;
+    if (failedId === (Paper.FALLBACK_EX || "okx")) {
+      setStatus(t("stError", { ex: ex().name }), true);
+      return;
+    }
+    adoptFallbackAfterFail(failedId, null, "nodata");
+    startLive();
+  }, 1e4);
+}
+function seedCandleFromPrice(price) {
+  const ms = tfMs();
+  const t0 = Date.now() - Date.now() % ms;
+  const p = String(price);
+  return { t: t0, o: p, h: p, l: p, c: p, v: "0", closed: false };
 }
 function applyLiveSnapshot(token, recent) {
   if (token !== loadToken) return;
@@ -1216,10 +1262,11 @@ function applyLiveSnapshot(token, recent) {
     lastTime = Date.now();
     catchUpLive(recent);
   }
-  chart.title = ex().name + " " + contractLabel() + " \xB7 " + tf();
+  chart.title = chartTitleText();
   chart.setData(liveCandles, tfMs());
   setStatus(recent && recent.length ? t("stLive", { ex: ex().name, mkt: contractLabel() }) : t("stLiveWait"));
   connectWs(token);
+  armLiveOnlyTimeout(token);
   refreshFunding();
 }
 async function startLive() {
@@ -1248,7 +1295,7 @@ async function startLive() {
       try {
         const recent = await loadLiveSnapshot();
         if (token !== loadToken) return;
-        adoptFallbackAfterFail(failedId);
+        adoptFallbackAfterFail(failedId, e);
         applyLiveSnapshot(token, recent);
       } catch (e2) {
         setStatus(t("stError", { ex: ex().name }), true);
@@ -1343,7 +1390,7 @@ async function pollLiveCandle(token) {
       const raw = await getJSON(fb.klinesUrl(base(), tf(), { limit: 2 }));
       fb.parseKlines(raw);
       if (token !== loadToken) return;
-      adoptFallbackAfterFail(failedId);
+      adoptFallbackAfterFail(failedId, e);
       startLive();
     } catch (e2) {
     }
@@ -1418,6 +1465,30 @@ function connectWs(token, background) {
     } catch (e) {
       return;
     }
+    if (E.parseWsTicker) {
+      const tk = E.parseWsTicker(msg);
+      if (tk && tk.price) {
+        if (liveFeed !== "ws") {
+          stopRestPoll();
+          liveFeed = "ws";
+        }
+        armSilenceWatch(token);
+        clearLiveOnlyTimer();
+        if (!liveCandles.length) onLiveTick(seedCandleFromPrice(tk.price));
+        else {
+          lastPrice = tk.price;
+          lastTime = Date.now();
+          setStatus(liveStatusText());
+          renderPosition();
+          renderAccount();
+          renderSummary();
+        }
+        if (tk.fundingRate != null) {
+          fundingNow = { rate: tk.fundingRate, next: tk.nextFunding || fundingNow && fundingNow.next || 0, mark: tk.price };
+        }
+        return;
+      }
+    }
     const k = E.parseWs(msg);
     if (!k) return;
     if (liveFeed !== "ws") {
@@ -1425,6 +1496,7 @@ function connectWs(token, background) {
       liveFeed = "ws";
     }
     armSilenceWatch(token);
+    clearLiveOnlyTimer();
     onLiveTick(k);
   };
   sock.onerror = () => {
@@ -1446,6 +1518,7 @@ function stopLive() {
   liveFeed = null;
   stopRestPoll();
   stopSilenceWatch();
+  clearLiveOnlyTimer();
   clearTimeout(wsRetryTimer);
   wsRetryTimer = null;
   if (ws) {
@@ -1463,6 +1536,7 @@ function stopLive() {
   pingTimer = null;
 }
 function onLiveTick(k) {
+  clearLiveOnlyTimer();
   const c = toNum(k), arr = liveCandles, last = arr[arr.length - 1];
   if (last && last.t === c.t) arr[arr.length - 1] = c;
   else if (!last || c.t > last.t) {
@@ -1538,7 +1612,7 @@ async function finishReplayLoad(token, startMs, ms) {
   replay = new Paper.Replay(candles.map((c) => Object.assign({}, c)), idx);
   replayMeta = meta;
   replayFunding = await fetchFunding(from, to, meta);
-  chart.title = ex().name + " " + base() + "USDT \xB7 " + tf() + " \xB7 Replay";
+  chart.title = chartTitleText() + " \xB7 Replay";
   chart.offset = 0;
   showReplay();
   return true;
@@ -1574,7 +1648,7 @@ async function loadReplay() {
       try {
         await finishReplayLoad(token, startMs, ms);
         if (token !== loadToken) return;
-        adoptFallbackAfterFail(failedId);
+        adoptFallbackAfterFail(failedId, e);
       } catch (e2) {
         if (token === loadToken) setStatus(t("stError", { ex: ex().name }), true);
       }
@@ -1866,7 +1940,7 @@ function renderJournal() {
   let html = "<thead><tr>" + ["cTime", "cMarket", "cSide", "cQty", "cEntry", "cExit", "cNet", "cR", "cReason"].map((k) => "<th>".concat(esc(t(k)), "</th>")).join("") + '<th class="l">'.concat(esc(t("cNote")), "</th></tr></thead><tbody>");
   a.trades.slice().reverse().forEach((tr) => {
     const net = D(tr.net);
-    html += "<tr><td>".concat(esc(fmtTime(tr.closeTime, true)), "</td><td>").concat(esc(Paper.EXCHANGES[tr.exchange] ? Paper.EXCHANGES[tr.exchange].name : tr.exchange), " ").concat(esc(tr.symbol), 'USDT</td><td class="').concat(tr.side === "LONG" ? "pnl-pos" : "pnl-neg", '">').concat(tr.side, '</td>\n      <td class="num">').concat(fmt(tr.qty, 4), '</td><td class="num">').concat(fmt(tr.entry, pd()), '</td><td class="num">').concat(fmt(tr.exit, pd()), '</td>\n      <td class="num ').concat(net.lt("0") ? "pnl-neg" : "pnl-pos", '">').concat(fmt(net, 2), '</td><td class="num">').concat(tr.r ? fmt(tr.r, 2) : "\u2013", "</td>\n      <td>").concat(esc(t("r" + tr.reason))).concat(tr.uncertain ? '<span class="tag" title="'.concat(esc(t("uncertainTip")), '">').concat(esc(t("uncertain")), "</span>") : "", '</td>\n      <td class="l"><input data-note="').concat(tr.id, '" value="').concat(esc(tr.note || ""), '" placeholder="').concat(esc(t("notePh")), '"></td></tr>');
+    html += "<tr><td>".concat(esc(fmtTime(tr.closeTime, true)), "</td><td>").concat(esc(Paper.EXCHANGES[tr.exchange] ? Paper.EXCHANGES[tr.exchange].name : tr.exchange), " ").concat(esc(Paper.pairLabel ? Paper.pairLabel(tr.exchange, tr.symbol) : tr.symbol + "/USDT"), '</td><td class="').concat(tr.side === "LONG" ? "pnl-pos" : "pnl-neg", '">').concat(tr.side, '</td>\n      <td class="num">').concat(fmt(tr.qty, 4), '</td><td class="num">').concat(fmt(tr.entry, pd()), '</td><td class="num">').concat(fmt(tr.exit, pd()), '</td>\n      <td class="num ').concat(net.lt("0") ? "pnl-neg" : "pnl-pos", '">').concat(fmt(net, 2), '</td><td class="num">').concat(tr.r ? fmt(tr.r, 2) : "\u2013", "</td>\n      <td>").concat(esc(t("r" + tr.reason))).concat(tr.uncertain ? '<span class="tag" title="'.concat(esc(t("uncertainTip")), '">').concat(esc(t("uncertain")), "</span>") : "", '</td>\n      <td class="l"><input data-note="').concat(tr.id, '" value="').concat(esc(tr.note || ""), '" placeholder="').concat(esc(t("notePh")), '"></td></tr>');
   });
   $("#jt").innerHTML = html + "</tbody>";
   $("#jt").querySelectorAll("[data-note]").forEach((inp) => inp.addEventListener("change", () => {
@@ -1880,7 +1954,8 @@ function renderJournal() {
 function marketLabel(m) {
   if (m.id === "XAU") return t("metalGold");
   if (m.id === "XAG") return t("metalSilver");
-  return m.id + "/USDT";
+  const q = ex().quote || "USDT";
+  return m.id + "/" + q;
 }
 function fillSymbols(prefer) {
   const exId = $("#ex").value;
@@ -1928,6 +2003,7 @@ function syncExchangeForSymbol() {
   return false;
 }
 function renderTexts() {
+  fillExchangeSelect();
   document.documentElement.lang = lang;
   document.querySelectorAll("[data-i18n]").forEach((el) => {
     el.textContent = t(el.dataset.i18n);

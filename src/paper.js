@@ -438,7 +438,8 @@ var Paper = (function () {
         for (var i = 0; i < uni.length; i++) if (uni[i].name === base) { idx = i; break; }
         if (idx < 0 || !ctx[idx]) throw new Error("NO_SYMBOL");
         var c = ctx[idx];
-        return { rate: num(c.funding), next: 0, mark: c.markPx != null ? num(c.markPx) : null };
+        // Hyperliquid pays funding hourly
+        return { rate: num(c.funding), next: nextHourMs(), mark: c.markPx != null ? num(c.markPx) : null };
       },
       fundingHistUrl: function () { return null; },
       parseFundingHist: function () { return []; },
@@ -456,26 +457,53 @@ var Paper = (function () {
   var EXCHANGE_ORDER = ["binance", "okx", "bybit", "bitget", "gate", "mexc", "bingx", "hyperliquid"];
   var FALLBACK_EX = "okx";
 
-  // Annotate legacy adapters with capabilities + fees
-  EXCHANGES.binance.capabilities = { rest: true, ws: true, replay: true };
-  EXCHANGES.binance.rangeStyle = "forward";
-  EXCHANGES.binance.wsBinary = null;
-  EXCHANGES.binance.defaultFees = { taker: "0.05", maker: "0.02" };
-  EXCHANGES.binance.tickerUrl = function (base) { return "https://fapi.binance.com/fapi/v1/ticker/price?symbol=" + base + "USDT"; };
-  EXCHANGES.binance.parseTicker = function (json) { if (!json || json.price == null) throw new Error("BAD_DATA"); return { price: num(json.price) }; };
-  EXCHANGES.binance.wsPing = null;
+  function annotateExchange(id, extra) {
+    var e = EXCHANGES[id];
+    if (!e) return;
+    Object.keys(extra).forEach(function (k) { e[k] = extra[k]; });
+  }
+  function pairLabel(exId, base) {
+    var e = EXCHANGES[exId];
+    var q = (e && e.quote) || "USDT";
+    return base + "/" + q;
+  }
+  function chartTitle(exId, base, tf) {
+    var e = EXCHANGES[exId];
+    var name = (e && e.name) || exId;
+    return name + " · " + pairLabel(exId, base) + " Perpetual · " + tf;
+  }
+  function nextHourMs(now) {
+    now = now == null ? Date.now() : now;
+    return Math.floor(now / 3600000) * 3600000 + 3600000;
+  }
 
-  EXCHANGES.okx.capabilities = { rest: true, ws: true, replay: true };
-  EXCHANGES.okx.rangeStyle = "backward";
-  EXCHANGES.okx.wsBinary = null;
-  EXCHANGES.okx.defaultFees = { taker: "0.05", maker: "0.02" };
-  EXCHANGES.okx.tickerUrl = function (base) { return "https://www.okx.com/api/v5/market/ticker?instId=" + base + "-USDT-SWAP"; };
-  EXCHANGES.okx.parseTicker = function (json) {
-    var d = json && json.data && json.data[0];
-    if (!d || d.last == null) throw new Error("BAD_DATA");
-    return { price: num(d.last) };
-  };
-  EXCHANGES.okx.wsPing = function () { return "ping"; };
+  // Annotate legacy adapters with capabilities + fees
+  annotateExchange("binance", {
+    capabilities: { rest: true, ws: true, replay: true },
+    rangeStyle: "forward", wsBinary: null, quote: "USDT",
+    defaultFees: { taker: "0.05", maker: "0.02" },
+    tickerUrl: function (base) { return "https://fapi.binance.com/fapi/v1/ticker/price?symbol=" + base + "USDT"; },
+    parseTicker: function (json) { if (!json || json.price == null) throw new Error("BAD_DATA"); return { price: num(json.price) }; },
+    wsPing: null
+  });
+  annotateExchange("okx", {
+    capabilities: { rest: true, ws: true, replay: true },
+    rangeStyle: "backward", wsBinary: null, quote: "USDT",
+    defaultFees: { taker: "0.05", maker: "0.02" },
+    tickerUrl: function (base) { return "https://www.okx.com/api/v5/market/ticker?instId=" + base + "-USDT-SWAP"; },
+    parseTicker: function (json) {
+      var d = json && json.data && json.data[0];
+      if (!d || d.last == null) throw new Error("BAD_DATA");
+      return { price: num(d.last) };
+    },
+    wsPing: function () { return "ping"; }
+  });
+  annotateExchange("bybit", { quote: "USDT" });
+  annotateExchange("bitget", { quote: "USDT" });
+  annotateExchange("gate", { quote: "USDT" });
+  annotateExchange("mexc", { quote: "USDT" });
+  annotateExchange("bingx", { quote: "USDT" });
+  annotateExchange("hyperliquid", { quote: "USDC" });
 
   /* --------------------------------------------------------------------- account ---- */
   var DEFAULT_SETTINGS = { takerFee: "0.05", makerFee: "0.02", slipBps: "5", mmr: "0.5" };   // percent / bps
@@ -794,6 +822,7 @@ var Paper = (function () {
     preferOkxStored: preferOkxStored, setBinanceBlocked: setBinanceBlocked,
     isExchangeBlocked: isExchangeBlocked, setExchangeBlocked: setExchangeBlocked,
     caps: caps, exchangeIds: exchangeIds, exchangeNames: exchangeNames,
+    pairLabel: pairLabel, chartTitle: chartTitle, nextHourMs: nextHourMs,
     BINANCE_BLOCKED_KEY: BINANCE_BLOCKED_KEY };
 })();
 if (typeof module !== "undefined") module.exports = Paper;
