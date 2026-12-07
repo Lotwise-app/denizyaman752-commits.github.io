@@ -390,36 +390,65 @@ for (const row of S5) add(simpleCh(...row));
 
 // ========== STAGE 6 ==========
 const S6 = [
-  ["6.1", "rr", "Risk, R:R & expectancy", {
+  ["6.1", "rr", "Risk & R:R", {
     en: {
-      lead: "Define risk first; R:R and expectancy describe the math of a process.",
-      body: "Risk per trade is the money lost if the stop is hit (plus fees/slippage). Reward-to-risk (R:R) compares target distance to risk distance. Expectancy combines win rate and average win/loss – a positive expectancy process can still have long losing streaks. Numbers educate; they do not promise profit.",
-      takeaway: "Size from risk; R:R and expectancy describe process math – no profit promise.",
-      mistake: "Chasing high R:R screenshots without measuring your real expectancy.",
+      lead: "Define risk first; R:R compares target distance to risk distance.",
+      body: "Risk per trade is the money lost if the stop is hit (plus fees/slippage). Reward-to-risk (R:R) compares target distance to risk distance. Size positions from that risk, not from hope. For how win rate and average win/loss combine into expectancy – and a worked formula example – see chapter 6.2. Numbers educate; they do not promise profit.",
+      takeaway: "Size from risk; R:R is distance math – expectancy is covered in 6.2.",
+      mistake: "Chasing high R:R screenshots without a fixed risk per trade.",
       longLbl: "1R risk",
       shortLbl: "R-multiple",
       calc: true,
       qs: [
         ["Risk per trade is mainly?", ["Loss if stop hit (+ costs)", "Account leverage only", "Twitter likes"], 0, "Stop distance × size (+ costs)."],
-        ["Expectancy can be positive while?", ["You never lose", "You still have losing streaks", "Fees are illegal"], 1, "Streaks happen even with +EV process."],
+        ["R:R compares?", ["Target distance to risk distance", "Leverage to funding", "Followers to likes"], 0, "Reward distance vs risk distance."],
       ],
     },
     de: {
-      title: "Risiko, R:R & Expectancy",
-      lead: "Zuerst Risiko definieren; R:R und Expectancy beschreiben die Prozess-Mathe.",
-      body: "Risiko pro Trade ist der Verlust beim Stop (plus Fees/Slippage). R:R vergleicht Ziel- mit Risikoabstand. Expectancy kombiniert Trefferquote und durchschnittlichen Gewinn/Verlust – ein Prozess mit positiver Expectancy kann lange Verlustserien haben. Zahlen bilden; sie versprechen keinen Profit.",
-      takeaway: "Size aus Risiko; R:R/Expectancy = Prozess-Mathe – kein Profitversprechen.",
-      mistake: "Hohe R:R-Screenshots jagen ohne eigene Expectancy zu messen.",
+      title: "Risiko & R:R",
+      lead: "Zuerst Risiko definieren; R:R vergleicht Ziel- mit Risikoabstand.",
+      body: "Risiko pro Trade ist der Verlust beim Stop (plus Fees/Slippage). R:R vergleicht Ziel- mit Risikoabstand. Positionen aus diesem Risiko sizen, nicht aus Hoffnung. Wie Trefferquote und durchschnittlicher Gewinn/Verlust zur Expectancy werden – inkl. Rechenbeispiel – steht in Kapitel 6.2. Zahlen bilden; sie versprechen keinen Profit.",
+      takeaway: "Size aus Risiko; R:R ist Abstands-Mathe – Expectancy folgt in 6.2.",
+      mistake: "Hohe R:R-Screenshots jagen ohne festes Risiko pro Trade.",
       longLbl: "1R Risiko",
       shortLbl: "R-Multiple",
       calc: true,
       qs: [
         ["Risiko pro Trade vor allem?", ["Verlust bei Stop (+ Kosten)", "Nur Konto-Hebel", "Twitter-Likes"], 0, "Stop-Abstand × Size (+ Kosten)."],
-        ["Expectancy kann positiv sein während?", ["Du nie verlierst", "Du trotzdem Verlustserien hast", "Fees illegal sind"], 1, "Serien gibt es auch bei +EV."],
+        ["R:R vergleicht?", ["Zielabstand mit Risikoabstand", "Hebel mit Funding", "Follower mit Likes"], 0, "Reward- vs Risikoabstand."],
       ],
     },
   }],
-  ["6.2", "limits", "Personal limits", {
+  ["6.2", "expectancy", "Expectancy", {
+    en: {
+      lead: "Expectancy is the average R you expect per trade from win rate and average win/loss.",
+      body: "A simple form: Expectancy (R) = (Win% × AvgWinR) − (Loss% × AvgLossR). Example: 40% wins at +2R and 60% losses at −1R → E = (0.40 × 2) − (0.60 × 1) = 0.80 − 0.60 = +0.20R per trade. A positive expectancy process can still have long losing streaks. Fees and slippage shrink real expectancy. Numbers educate; they do not promise profit.",
+      takeaway: "E = (Win% × AvgWin) − (Loss% × AvgLoss); +EV still allows streaks – no profit promise.",
+      mistake: "Treating a short lucky sample as proven positive expectancy.",
+      longLbl: "+EV sample",
+      shortLbl: "Streak reality",
+      practice: false,
+      qs: [
+        ["With 40% wins at +2R and 60% losses at −1R, E is?", ["+0.20R", "+2R", "Always zero"], 0, "(0.4×2)−(0.6×1)=+0.20R."],
+        ["Positive expectancy means?", ["You never lose", "Average outcome can be >0 while streaks still happen", "Fees disappear"], 1, "Streaks happen even with +EV process."],
+      ],
+    },
+    de: {
+      title: "Expectancy",
+      lead: "Expectancy ist das erwartete durchschnittliche R pro Trade aus Trefferquote und Ø Gewinn/Verlust.",
+      body: "Einfache Form: Expectancy (R) = (Win% × ØWinR) − (Loss% × ØLossR). Beispiel: 40% Wins bei +2R und 60% Losses bei −1R → E = (0,40 × 2) − (0,60 × 1) = 0,80 − 0,60 = +0,20R pro Trade. Ein Prozess mit positiver Expectancy kann lange Verlustserien haben. Fees und Slippage schrumpfen die reale Expectancy. Zahlen bilden; sie versprechen keinen Profit.",
+      takeaway: "E = (Win% × ØWin) − (Loss% × ØLoss); +EV erlaubt trotzdem Serien – kein Profitversprechen.",
+      mistake: "Eine kurze Glücksphase als bewiesene positive Expectancy verkaufen.",
+      longLbl: "+EV-Beispiel",
+      shortLbl: "Serien-Realität",
+      practice: false,
+      qs: [
+        ["Bei 40% Wins +2R und 60% Losses −1R ist E?", ["+0,20R", "+2R", "Immer null"], 0, "(0,4×2)−(0,6×1)=+0,20R."],
+        ["Positive Expectancy heißt?", ["Du verlierst nie", "Ø-Ergebnis kann >0 sein, Serien trotzdem möglich", "Fees verschwinden"], 1, "Serien gibt es auch bei +EV."],
+      ],
+    },
+  }],
+  ["6.3", "limits", "Personal limits", {
     en: {
       lead: "Daily loss limits and max trades protect you from tilt.",
       body: "Write a max loss per day/week and a max number of trades. When the limit hits, stop – practice is over. Limits are personal risk controls, not performance targets.",
@@ -448,7 +477,7 @@ const S6 = [
       ],
     },
   }],
-  ["6.3", "plan", "Trading plan template", {
+  ["6.4", "plan", "Trading plan template", {
     en: {
       lead: "A short written plan beats memory under stress.",
       body: "Capture markets you study, sessions, max risk %, setup checklist, invalidation, and review cadence. Save locally and export JSON from this chapter. A plan is a process document – not a promise of returns.",
@@ -477,7 +506,7 @@ const S6 = [
       ],
     },
   }],
-  ["6.4", "journal", "Journal", {
+  ["6.5", "journal", "Journal", {
     en: {
       lead: "Log process, emotions and rule breaks – on this device.",
       body: "The Lotwise journal stores trades locally with checklists and stats. Note what you learned and which rules you broke. Review weekly. Export backups – browsers can clear unused data.",
@@ -506,7 +535,7 @@ const S6 = [
       ],
     },
   }],
-  ["6.5", "replay", "Replay backtest practice", {
+  ["6.6", "replay", "Replay backtest practice", {
     en: {
       lead: "Replay lets you practice decisions candle-by-candle without peeking.",
       body: "Use Practice → Replay with a stop and fixed risk. Learning overlays (Structure / FVG / Order Blocks) are aids on closed candles – not signals. Grade your process, not luck.",
@@ -533,7 +562,7 @@ const S6 = [
       ],
     },
   }],
-  ["6.6", "psych", "Psychology basics", {
+  ["6.7", "psych", "Psychology basics", {
     en: {
       lead: "Tilt, FOMO and revenge trading break plans faster than bad indicators.",
       body: "Notice urges to move stops farther, add size after a loss, or chase a move you missed. Pause, re-read your limits, and journal the urge. Psychology work is part of risk – not a motivational slogan.",
@@ -789,7 +818,7 @@ function stageTests() {
 // Fill remaining langs for chapter titles from EN when missing – simpleCh already did.
 
 const COURSE = {
-  version: "1.8.0",
+  version: "1.8.1",
   ui: UI,
   stages: STAGES,
   chapters: CHAPTERS,

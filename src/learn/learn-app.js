@@ -266,7 +266,7 @@
     html += "</div>";
     html += '<p class="ch-lead" style="font-size:13px">' + esc(ui("overlayHint")) + "</p>";
     html += quizHtml(ch.id, ch.quiz);
-    if (ch.id === "6.3") {
+    if (ch.id === "6.4") {
       html += planWidget();
     }
     html += "</article>";
@@ -291,7 +291,7 @@
       try { localStorage.setItem(PLAN_KEY, ta.value || ""); } catch (e) {}
     };
     if (exp) exp.onclick = function () {
-      var blob = new Blob([JSON.stringify({ lotwise: "learn-plan", version: "1.8.0", plan: ta.value || "" }, null, 2)], { type: "application/json" });
+      var blob = new Blob([JSON.stringify({ lotwise: "learn-plan", version: "1.8.1", plan: ta.value || "" }, null, 2)], { type: "application/json" });
       var a = document.createElement("a");
       a.href = URL.createObjectURL(blob);
       a.download = "lotwise-learn-plan.json";

@@ -492,7 +492,7 @@ const STAGES = [
       ru: "R:R, expectancy, лимиты, план, журнал, replay, мышление.",
       pt: "R:R, expectancy, limites, plano, diário, replay, mentalidade.",
     },
-    ["6.1", "6.2", "6.3", "6.4", "6.5", "6.6"]
+    ["6.1", "6.2", "6.3", "6.4", "6.5", "6.6", "6.7"]
   ),
   stageMeta(
     7,

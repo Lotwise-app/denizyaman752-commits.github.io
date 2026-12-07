@@ -1,5 +1,5 @@
 /* Generated from src/ – do not edit, run npm run build */
-var CACHE = "lotwise-v1.8.0";
+var CACHE = "lotwise-v1.8.1";
 var PRECACHE = [
   "/",
   "/index.html",

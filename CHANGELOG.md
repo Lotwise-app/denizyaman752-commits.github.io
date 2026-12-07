@@ -1,3 +1,9 @@
+## v1.8.1
+
+### Learn – structure fixes
+- Stage 6 now has **7 chapters** (44 course-wide): new **6.2 Expectancy** with formula example; 6.1 focuses on risk & R:R and points to 6.2; renumbered 6.3 limits → 6.7 psychology.
+- Homepage Learn CTA wording for ar/es/ru/pt; service worker cache `lotwise-v1.8.1`.
+
 ## v1.8.0
 
 ### Learn – complete beginner course

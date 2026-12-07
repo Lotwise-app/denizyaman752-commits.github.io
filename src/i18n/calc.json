@@ -193,7 +193,7 @@
     "l12e": "ادرس التعريفات ثم تمرّن على رصد الهيكل في Replay بمخاطرة ثابتة.",
     "l12a": "افتح تعلّم →",
     "navLearn": "تعلّم",
-    "learnCourseCard": "تعلّم التداول – دورة للمبتدئين ←"
+    "learnCourseCard": "تعلّم التداول – دورة للمبتدئين →"
   },
   "es": {
     "lTitle": "Aprende gestión de riesgo en 12 lecciones cortas",
@@ -389,7 +389,7 @@
     "l12e": "Estudia las definiciones y practica ver estructura en Replay con riesgo fijo.",
     "l12a": "Abrir Aprender →",
     "navLearn": "Aprender",
-    "learnCourseCard": "Aprende trading – curso para principiantes →"
+    "learnCourseCard": "Aprender trading – curso para principiantes →"
   },
   "ru": {
     "lTitle": "Изучите управление риском в 12 коротких уроках",
@@ -585,7 +585,7 @@
     "l12e": "Изучите определения, затем практикуйте структуру в Replay с фиксированным риском.",
     "l12a": "Открыть Обучение →",
     "navLearn": "Обучение",
-    "learnCourseCard": "Изучай трейдинг – курс для начинающих →"
+    "learnCourseCard": "Изучать трейдинг – курс для начинающих →"
   },
   "pt": {
     "lTitle": "Aprenda gestão de risco em 12 lições curtas",
@@ -781,6 +781,6 @@
     "l12e": "Estude as definições e pratique ver estrutura no Replay com risco fixo.",
     "l12a": "Abrir Aprender →",
     "navLearn": "Aprender",
-    "learnCourseCard": "Aprenda trading – curso para iniciantes →"
+    "learnCourseCard": "Aprender trading – curso para iniciantes →"
   }
 }
