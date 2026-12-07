@@ -25,6 +25,14 @@ BASE = f"http://127.0.0.1:{_httpd.server_address[1]}"
 SITE = f"{BASE}/trade/index.html"
 CALC = f"{BASE}/index.html"
 JOURNAL = f"{BASE}/journal/index.html"
+SITE_DE = f"{BASE}/de/trade/"
+SITE_TR = f"{BASE}/tr/trade/"
+CALC_DE = f"{BASE}/de/"
+CALC_TR = f"{BASE}/tr/"
+JOURNAL_DE = f"{BASE}/de/journal/"
+JOURNAL_TR = f"{BASE}/tr/journal/"
+KONTAKT = f"{BASE}/kontakt/"
+DATENSCHUTZ = f"{BASE}/datenschutz/"
 TF = {"1m":60000,"5m":300000,"15m":900000,"1h":3600000,"4h":14400000,"1d":86400000,
       "1H":3600000,"4H":14400000,"1Dutc":86400000}
 
@@ -155,6 +163,12 @@ def run(old=False, shots=False):
         # OKX live
         pg.select_option("#ex", "okx"); pg.wait_for_function("document.getElementById('status').textContent.indexOf('Live · OKX') === 0", timeout=10000)
         check(pg.evaluate("chart.data.length") == 300, "okx: 300 candles")
+        pg.wait_for_function(
+            """(() => {
+              const w = window.__ws && window.__ws[window.__ws.length - 1];
+              return !!(w && w.sent && w.sent[0] && String(w.sent[0]).indexOf('candle5m') >= 0);
+            })()""",
+            timeout=8000)
         check("candle5m" in pg.evaluate("window.__ws[window.__ws.length-1].sent[0]"), "okx: subscribe message sent")
         pg.select_option("#ex", "binance"); pg.wait_for_timeout(300)
         # replay
@@ -182,9 +196,14 @@ def run(old=False, shots=False):
         check(pg.evaluate("Math.max.apply(null, chart.data.map(c => c.t))") == pg.evaluate("replay.current().t"), "replay: chart ends at the current candle")
         pg.fill("#jt input", "test note"); pg.press("#jt input", "Tab")
         check(pg.evaluate("acc.replay.trades[0].note") == "test note", "journal note saved")
-        pg.click("[data-lang=de]"); check("Zurück" in pg.inner_text("#rback"), "German texts")
-        pg.click("[data-lang=tr]"); check("Geri" in pg.inner_text("#rback"), "Turkish texts")
-        pg.click("[data-lang=en]")
+        pg.goto(SITE_DE)
+        pg.wait_for_function("document.getElementById('rback') && /Zurück/.test(document.getElementById('rback').textContent)", timeout=10000)
+        check("Zurück" in pg.inner_text("#rback"), "German texts")
+        pg.goto(SITE_TR)
+        pg.wait_for_function("document.getElementById('rback') && /Geri/.test(document.getElementById('rback').textContent)", timeout=10000)
+        check("Geri" in pg.inner_text("#rback"), "Turkish texts")
+        pg.goto(SITE)
+        pg.wait_for_function("document.getElementById('status')", timeout=10000)
         if shots:
             pg.evaluate("window.scrollTo(0,0)"); pg.screenshot(path=str(SHOT_DIR / "trade_desk.png"), full_page=True)
             m = b.new_context(viewport={"width": 390, "height": 844}, device_scale_factor=2)
@@ -251,7 +270,7 @@ def run_binance_network_fail():
         pg2 = ctx2.new_page()
         pg2.goto(CALC)
         pg2.wait_for_selector("#fields")
-        pg2.click("[data-lang=de]")
+        pg2.goto(CALC_DE)
         pg2.wait_for_function(
             "(() => { const n = document.getElementById('net_pair'); return n && !n.hidden && /OKX/i.test(n.textContent); })()",
             timeout=10000)
@@ -297,7 +316,7 @@ def run_both_exchanges_fail():
         b.close()
 
 def run_live_price_clears_examples():
-    """Aktueller Preis with example SL/TP → clears them, neutral hint, no red error."""
+    """Seeded ±1%/±2% examples; Aktueller Preis clears them; valid SL clears coach."""
     global FORCE_CLOSE, BINANCE_BLOCKED
     FORCE_CLOSE = 47371.3; BINANCE_BLOCKED = False
     with sync_playwright() as pw:
@@ -305,15 +324,24 @@ def run_live_price_clears_examples():
         ctx = b.new_context(viewport={"width": 375, "height": 812}, device_scale_factor=2)
         route_apis(ctx)
         pg = ctx.new_page()
-        pg.goto(CALC)
-        pg.click("[data-lang=de]")
+        pg.goto(CALC_DE)
         pg.wait_for_selector("#livePriceBtn")
-        check(pg.input_value("#i_stop") == "95", "liveprice: example stop before")
-        check(pg.input_value("#i_tp") == "110", "liveprice: example tp before")
-        pg.click("#livePriceBtn")
         pg.wait_for_function(
             "(() => { const v = document.getElementById('i_entry'); return v && Number(v.value) > 1000; })()",
             timeout=8000)
+        entry = float(pg.input_value("#i_entry"))
+        stop = float(pg.input_value("#i_stop"))
+        tp = float(pg.input_value("#i_tp"))
+        check(abs(entry - 47371.3) < 1, f"seed: entry from live price ({entry})")
+        check(abs(stop / entry - 0.99) < 0.002, f"seed: stop ≈ −1% ({stop})")
+        check(abs(tp / entry - 1.02) < 0.002, f"seed: tp ≈ +2% ({tp})")
+        # R:R preview under position size when TP filled
+        pg.wait_for_timeout(200)
+        check(pg.query_selector("#rrPreview") is not None, "seed: R:R preview under position size")
+        rr_txt = pg.inner_text("#rrPreview")
+        check("R:R" in rr_txt or "1 :" in rr_txt, "seed: R:R lines visible outside Details")
+        pg.click("#livePriceBtn")
+        pg.wait_for_timeout(400)
         check(pg.input_value("#i_stop") == "", "liveprice: stop cleared")
         check(pg.input_value("#i_tp") == "", "liveprice: tp cleared")
         check(pg.evaluate("!document.querySelector('#out .err')"), "liveprice: no red error while stop empty")
@@ -321,7 +349,6 @@ def run_live_price_clears_examples():
         check("Stop-Loss" in out or "stop" in out.lower(), "liveprice: neutral stop hint in result")
         coach = pg.inner_text("#net_stop") if pg.query_selector("#net_stop") else ""
         check("Stop-Loss" in coach or "Jetzt" in coach, "liveprice: coach under stop field")
-        # Valid stop number clears the coach hint immediately
         entry = float(pg.input_value("#i_entry"))
         pg.fill("#i_stop", f"{entry * 0.97:.2f}")
         pg.wait_for_timeout(150)
@@ -329,7 +356,6 @@ def run_live_price_clears_examples():
               "liveprice: coach gone after valid stop number")
         check("Jetzt" not in pg.inner_text("#out") and "Stop-Loss eintragen" not in pg.inner_text("#out"),
               "liveprice: result no longer shows enter-stop coach")
-        # Entry button stacked full-width under 640px
         layout = pg.evaluate("""() => {
           const row = document.querySelector('.entryrow');
           const btn = document.getElementById('livePriceBtn');
@@ -342,9 +368,13 @@ def run_live_price_clears_examples():
         check(layout and layout["col"], "liveprice: entry button stacked on 375px")
         check(layout and layout["entryVisible"], "liveprice: full entry price visible")
         pg.screenshot(path=str(SHOT_DIR / "calc_liveprice_375_de.png"), full_page=True)
-        # TR too
-        pg.click("[data-lang=tr]")
-        pg.wait_for_timeout(200)
+        ctx.close()
+
+        ctx = b.new_context(viewport={"width": 375, "height": 812}, device_scale_factor=2)
+        route_apis(ctx)
+        pg = ctx.new_page()
+        pg.goto(CALC_TR)
+        pg.wait_for_selector("#livePriceBtn")
         layout_tr = pg.evaluate("""() => {
           const row = document.querySelector('.entryrow');
           return row && getComputedStyle(row).flexDirection === 'column';
@@ -353,7 +383,6 @@ def run_live_price_clears_examples():
         pg.screenshot(path=str(SHOT_DIR / "calc_liveprice_375_tr.png"), full_page=True)
         ctx.close()
 
-        # Same stacking at 430 / 500 / 600 px (all < 640)
         for w in (430, 500, 600):
             c = b.new_context(viewport={"width": w, "height": 812})
             route_apis(c)
@@ -413,8 +442,8 @@ def run_tab_shots_375():
             ctx.add_init_script(FAKE_WS)
             pg = ctx.new_page()
             # Journal tabs – most labels
-            pg.goto(JOURNAL)
-            pg.click(f"[data-lang={lang}]")
+            url = { "en": JOURNAL, "de": JOURNAL_DE, "tr": JOURNAL_TR }[lang]
+            pg.goto(url)
             pg.wait_for_timeout(250)
             overflow = pg.evaluate("""() => {
               const el = document.querySelector('.tabs');
@@ -434,14 +463,14 @@ def run_tab_shots_375():
         ctx = b.new_context(viewport={"width": 375, "height": 812}, device_scale_factor=2)
         route_apis(ctx); ctx.add_init_script(FAKE_WS)
         pg = ctx.new_page()
-        pg.goto(CALC); pg.click("[data-lang=de]"); pg.wait_for_timeout(300)
+        pg.goto(CALC_DE); pg.wait_for_timeout(300)
         pg.screenshot(path=str(SHOT_DIR / "calc_375_de.png"), full_page=True)
         ctx.close()
 
         ctx = b.new_context(viewport={"width": 375, "height": 812}, device_scale_factor=2)
         route_apis(ctx); ctx.add_init_script(FAKE_WS)
         pg = ctx.new_page()
-        pg.goto(SITE); pg.click("[data-lang=de]")
+        pg.goto(SITE_DE)
         pg.wait_for_function("document.getElementById('status').textContent.indexOf('Live') === 0", timeout=10000)
         pg.wait_for_timeout(300)
         pg.screenshot(path=str(SHOT_DIR / "trade_375_de.png"), full_page=True)
@@ -470,8 +499,7 @@ def run_journal_ux():
         ctx = b.new_context(viewport={"width": 375, "height": 812}, device_scale_factor=2)
         pg = ctx.new_page()
         pg.on("dialog", lambda d: d.accept("Liquidity grab"))
-        pg.goto(JOURNAL)
-        pg.click("[data-lang=de]")
+        pg.goto(JOURNAL_DE)
         pg.wait_for_selector("#saveBtn")
         # No backup banner with 0 trades
         check(pg.is_hidden("#backupBanner"), "journal: backup banner hidden with 0 trades")
@@ -514,6 +542,97 @@ def run_journal_ux():
         ctx.close()
         b.close()
 
+
+def run_calc_seed_pair_and_fallback():
+    """A1: pair change reseeds while untouched; fallback when APIs fail; user edit blocks reseed."""
+    global FORCE_CLOSE, BINANCE_BLOCKED
+    FORCE_CLOSE = 50000.0; BINANCE_BLOCKED = False
+    with sync_playwright() as pw:
+        b = pw.chromium.launch()
+        ctx = b.new_context(viewport={"width": 1280, "height": 900})
+        route_apis(ctx)
+        pg = ctx.new_page()
+        pg.goto(CALC)
+        pg.wait_for_function(
+            "(() => { const v = document.getElementById('i_entry'); return v && Number(v.value) > 1000; })()",
+            timeout=8000)
+        e1 = float(pg.input_value("#i_entry"))
+        check(abs(e1 - 50000) < 1, "seed BTC entry")
+        # Switch pair while untouched → reseed
+        FORCE_CLOSE = 3500.0
+        pg.select_option("#i_pair", "ETH")
+        pg.wait_for_function(
+            "(() => { const v = document.getElementById('i_entry'); return v && Math.abs(Number(v.value) - 3500) < 2; })()",
+            timeout=8000)
+        check(abs(float(pg.input_value("#i_stop")) / 3500 - 0.99) < 0.002, "ETH stop −1%")
+        # User edits entry → pair change must not overwrite
+        pg.fill("#i_entry", "3333")
+        pg.wait_for_timeout(100)
+        FORCE_CLOSE = 600.0
+        pg.select_option("#i_pair", "BNB")
+        pg.wait_for_timeout(600)
+        check(pg.input_value("#i_entry") == "3333", "user edit blocks pair reseed")
+        ctx.close()
+
+        # Fallback when both exchanges fail
+        FORCE_CLOSE = None; BINANCE_BLOCKED = False
+        ctx = b.new_context(viewport={"width": 1280, "height": 900})
+        ctx.route("https://fapi.binance.com/**", lambda route, req: route.abort())
+        ctx.route("https://www.okx.com/**", lambda route, req: route.abort())
+        pg = ctx.new_page()
+        pg.goto(CALC)
+        pg.wait_for_function(
+            "(() => { const v = document.getElementById('i_entry'); return v && /^47000(\\.0+)?$/.test(v.value); })()",
+            timeout=8000)
+        entry = pg.input_value("#i_entry")
+        stop = pg.input_value("#i_stop")
+        tp = pg.input_value("#i_tp")
+        check(float(entry) == 47000.0, f"fallback BTC entry 47000 (got {entry})")
+        check(float(stop) == 46530.0, f"fallback BTC stop (got {stop})")
+        check(float(tp) == 47940.0, f"fallback BTC tp (got {tp})")
+        ctx.close()
+        b.close()
+    FORCE_CLOSE = None; BINANCE_BLOCKED = False
+
+def run_lessons_and_locale_pages():
+    """Lessons 6–10 present; /de/ and /tr/ static; kontakt/datenschutz; hreflang."""
+    with sync_playwright() as pw:
+        b = pw.chromium.launch()
+        ctx = b.new_context(viewport={"width": 1280, "height": 900})
+        route_apis(ctx)
+        pg = ctx.new_page()
+        pg.goto(CALC)
+        for n in range(1, 11):
+            check(pg.query_selector(f"#lesson{n}") is not None, f"lesson {n} present")
+        check("45,250" in pg.inner_text("#lesson6") or "45250" in pg.inner_text("#lesson6").replace(".", ""),
+              "lesson6 liquidation example")
+        check(pg.query_selector("#lesson9 a[href='journal/']") is not None, "lesson9 journal link")
+        check(pg.query_selector("#lesson10 a[href='trade/']") is not None, "lesson10 replay link")
+        # DE static page already translated
+        pg.goto(CALC_DE)
+        check(pg.evaluate("document.documentElement.lang") == "de", "de page html lang")
+        check("Risikomanagement" in pg.inner_text("h2") or "Risiko" in pg.title(), "de title/content")
+        check(pg.query_selector('link[hreflang="de"]') is not None, "hreflang de")
+        check(pg.query_selector('link[hreflang="x-default"]') is not None, "hreflang x-default")
+        # Lang switcher is a link to EN
+        href = pg.get_attribute(".lang a[data-lang=en]", "href")
+        check(href in ("/", "https://denizyaman752-commits.github.io/"), f"lang switcher EN href ({href})")
+        pg.goto(KONTAKT)
+        check("GitHub" in pg.content() and "Fiverr" in pg.content(), "kontakt has GitHub + Fiverr")
+        check("tel:" not in pg.content().lower(), "kontakt no phone")
+        pg.goto(DATENSCHUTZ)
+        body = pg.inner_text("main").lower()
+        check("github pages" in body or "github" in body, "privacy hosting")
+        check("localstorage" in body or "browser" in body, "privacy localStorage")
+        check("binance" in body and "okx" in body, "privacy exchanges")
+        check("cookie" in body or "tracking" in body or "login" in body, "privacy no tracking")
+        # Footer links on calc
+        pg.goto(CALC)
+        check(pg.query_selector('a[href="kontakt/"]') is not None, "footer contact")
+        check(pg.query_selector('a[href="datenschutz/"]') is not None, "footer privacy")
+        ctx.close()
+        b.close()
+
 print("=== normal browser"); run(shots=True)
 print("=== old browser (no BigInt)"); run(old=True)
 print("=== ws throw → REST poll + SL"); run_ws_fallback()
@@ -522,5 +641,7 @@ print("=== binance+okx abort → error, no remember"); run_both_exchanges_fail()
 print("=== live price clears example SL/TP"); run_live_price_clears_examples()
 print("=== binance manual reselect clears marker"); run_binance_manual_reselect()
 print("=== journal UX"); run_journal_ux()
+print("=== calc seed pair + fallback"); run_calc_seed_pair_and_fallback()
+print("=== lessons + locale pages"); run_lessons_and_locale_pages()
 print("=== 375px screenshots + tabs"); run_tab_shots_375()
 print("FAILED:", check.failed); sys.exit(1 if check.failed else 0)

@@ -328,6 +328,32 @@ function positionSize({ side, equity, riskPercent, entry, stop, multiplier = "1"
     warnings
   };
 }
+function roundPriceToTick(price, tick) {
+  const p = D(price);
+  if (tick == null || String(tick).trim() === "") return p.toPlain();
+  const t = D(tick);
+  if (t.le(ZERO)) return p.toPlain();
+  const rounded = D(p.div(t).toFixed(0)).mul(t);
+  const s = String(tick);
+  let dp = 0;
+  if (s.indexOf(".") >= 0) {
+    const frac = s.replace(/0+$/, "").split(".")[1] || "";
+    dp = frac.length;
+  }
+  return rounded.toFixed(dp);
+}
+function exampleTradeLevels({ side, entry, tick = null, stopPct = "1", tpPct = "2" }) {
+  const E = positive(entry, "ENTRY");
+  const sp = D(stopPct).div(HUNDRED);
+  const tp = D(tpPct).div(HUNDRED);
+  const stop = side === "LONG" ? E.mul(ONE.sub(sp)) : E.mul(ONE.add(sp));
+  const takeProfit = side === "LONG" ? E.mul(ONE.add(tp)) : E.mul(ONE.sub(tp));
+  return {
+    entry: roundPriceToTick(E.toPlain(), tick),
+    stop: roundPriceToTick(stop.toPlain(), tick),
+    takeProfit: roundPriceToTick(takeProfit.toPlain(), tick)
+  };
+}
 function riskReward({ side, entry, stop, takeProfit, multiplier = "1", costs = {} }) {
   const E = positive(entry, "ENTRY"), S = positive(stop, "STOP"), T = positive(takeProfit, "TP"), M = positive(multiplier, "MULT");
   const c = makeCosts(costs);
@@ -375,4 +401,4 @@ function breakEven({ side, entry, multiplier = "1", entryFee = null, exitFee = n
   warnings.push("ESTIMATE_COSTS");
   return { price, movePercent: price.sub(E).abs().div(E).mul(HUNDRED), warnings };
 }
-if (typeof module !== "undefined") module.exports = { Dec, D, CalcError, positionSize, riskReward, tradePnl, breakEven, validateStop, validateTP };
+if (typeof module !== "undefined") module.exports = { Dec, D, CalcError, positionSize, riskReward, tradePnl, breakEven, validateStop, validateTP, roundPriceToTick, exampleTradeLevels };

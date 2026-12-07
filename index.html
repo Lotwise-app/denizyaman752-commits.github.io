@@ -7,6 +7,10 @@
 <title>Lotwise – Free Position Size Calculator for Crypto Futures</title>
 <meta name="description" content="Lotwise: free position size calculator for crypto futures (Long and Short). Risk/reward, PnL and break-even with fees and slippage, plus short lessons on risk management. English, Deutsch, Türkçe.">
 <link rel="canonical" href="https://denizyaman752-commits.github.io/">
+<link rel="alternate" hreflang="en" href="https://denizyaman752-commits.github.io/">
+<link rel="alternate" hreflang="de" href="https://denizyaman752-commits.github.io/de/">
+<link rel="alternate" hreflang="tr" href="https://denizyaman752-commits.github.io/tr/">
+<link rel="alternate" hreflang="x-default" href="https://denizyaman752-commits.github.io/">
 <meta property="og:title" content="Lotwise – Free Position Size Calculator">
 <meta property="og:description" content="Size every crypto futures trade to your risk. Fees and slippage included. Free, no login.">
 <meta property="og:image" content="https://denizyaman752-commits.github.io/img/lotwise.png">
@@ -39,8 +43,8 @@ header{border-bottom:1px solid var(--line);background:linear-gradient(180deg,#0E
 .nav a{color:var(--muted);text-decoration:none;padding:6px 10px;border-radius:8px;font-weight:600;font-size:14px}
 .nav a[aria-current=page]{color:var(--ink);background:var(--panel2)}
 .lang{display:flex;gap:4px;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:4px}
-.lang button{border:0;background:none;padding:6px 12px;border-radius:7px;cursor:pointer;color:var(--muted);font-weight:600;font-size:14px;min-height:36px}
-.lang button[aria-pressed=true]{background:var(--panel2);color:var(--ink)}
+.lang a{border:0;background:none;padding:6px 12px;border-radius:7px;color:var(--muted);font-weight:600;font-size:14px;min-height:36px;text-decoration:none;display:inline-flex;align-items:center}
+.lang a[aria-current=page]{background:var(--panel2);color:var(--ink)}
 .hero{padding:34px 0 26px}
 .hero h1{font-size:clamp(30px,4.2vw,46px);line-height:1.08;margin:0 0 12px;text-wrap:balance;letter-spacing:-.01em}
 .hero p{margin:0;color:var(--muted);max-width:640px;font-size:17px}
@@ -58,9 +62,9 @@ header{border-bottom:1px solid var(--line);background:linear-gradient(180deg,#0E
         <a href="journal/" data-i18n="navJournal">Journal</a>
       </nav>
       <div class="lang" role="group" aria-label="Language">
-        <button data-lang="en" aria-pressed="true">EN</button>
-        <button data-lang="de" aria-pressed="false">DE</button>
-        <button data-lang="tr" aria-pressed="false">TR</button>
+        <a href="/" hreflang="en" data-lang="en" aria-current="page">EN</a>
+        <a href="/de/" hreflang="de" data-lang="de">DE</a>
+        <a href="/tr/" hreflang="tr" data-lang="tr">TR</a>
       </div>
     </div>
     <div class="hero">
@@ -138,6 +142,8 @@ button.group{display:flex;align-items:center;gap:8px;width:100%;background:none;
   .entryrow .tbtn{width:100%;align-self:stretch;min-height:44px}
 }
 .soft{background:var(--panel2);border:1px solid var(--line);color:var(--muted);border-radius:10px;padding:12px 14px;font-size:15px}
+.rrprev{margin:0 0 14px;padding:10px 0 0;border-top:1px solid var(--line)}
+.rrprev .row{border-bottom:0;padding:4px 0}
 .netmsg.coach{color:var(--accent);border:0;background:none;padding:0}
 .f select{width:100%;background:var(--bg);border:1px solid var(--line);border-radius:9px;padding:10px 12px;font-size:16px;min-height:44px}
 .f select:focus{border-color:var(--accent);outline:none}
@@ -189,14 +195,19 @@ button.group{display:flex;align-items:center;gap:8px;width:100%;background:none;
 .btn{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:10px;background:var(--accent);color:#fff;font-weight:600;text-decoration:none;white-space:nowrap}
 </style>
 <section class="wrap learn" id="learn">
-  <h2 data-i18n="lTitle">Learn risk management in 5 minutes</h2>
-  <p class="lead" data-i18n="lLead">Five short lessons. Try every example in the calculator above.</p>
+  <h2 data-i18n="lTitle">Learn risk management in 10 minutes</h2>
+  <p class="lead" data-i18n="lLead">Ten short lessons. Try every example in the calculator above.</p>
   <div class="lessons">
-    <article class="lesson"><span class="n">1</span><h3 data-i18n="l1h">Risk first, size second</h3><p data-i18n="l1p">Decide how much you may lose on one trade, then let the stop distance set the position size. Leverage changes the margin, not the risk.</p><p class="ex" data-i18n="l1e">1,000 USDT account · 1% risk = 10 USDT · stop 2% away → position 500 USDT</p></article>
-    <article class="lesson"><span class="n">2</span><h3 data-i18n="l2h">The stop goes where the idea is wrong</h3><p data-i18n="l2p">Place the stop-loss at the price that proves your idea wrong, not where the loss feels small. Then size the position to that stop, never the other way round.</p><p class="ex" data-i18n="l2e">Wider stop → smaller position. Same risk in USDT.</p></article>
-    <article class="lesson"><span class="n">3</span><h3 data-i18n="l3h">Risk/reward and win rate</h3><p data-i18n="l3p">R:R compares what you can win with what you risk. The higher it is, the fewer winners you need to break even.</p><p class="ex" data-i18n="l3e">1R → 50% winners needed · 2R → 33.3% · 3R → 25% (before costs)</p></article>
-    <article class="lesson"><span class="n">4</span><h3 data-i18n="l4h">Fees eat your R</h3><p data-i18n="l4p">Fees and slippage are paid on the whole position, not on your margin. On tight stops they take a big part of your risk.</p><p class="ex" data-i18n="l4e">500 USDT position · 0.05% fee in and out = 0.50 USDT = 5% of a 10 USDT risk</p></article>
-    <article class="lesson"><span class="n">5</span><h3 data-i18n="l5h">Long and Short: same rules</h3><p data-i18n="l5p">Long: stop below entry, target above. Short: stop above entry, target below. Plan both scenarios before you enter, then let the numbers decide the size.</p><p class="ex" data-i18n="l5e">Switch LONG / SHORT in the calculator and compare.</p></article>
+    <article class="lesson" id="lesson1"><span class="n">1</span><h3 data-i18n="l1h">Risk first, size second</h3><p data-i18n="l1p">Decide how much you may lose on one trade, then let the stop distance set the position size. Leverage changes the margin, not the risk.</p><p class="ex" data-i18n="l1e">1,000 USDT account · 1% risk = 10 USDT · stop 2% away → position 500 USDT</p></article>
+    <article class="lesson" id="lesson2"><span class="n">2</span><h3 data-i18n="l2h">The stop goes where the idea is wrong</h3><p data-i18n="l2p">Place the stop-loss at the price that proves your idea wrong, not where the loss feels small. Then size the position to that stop, never the other way round.</p><p class="ex" data-i18n="l2e">Wider stop → smaller position. Same risk in USDT.</p></article>
+    <article class="lesson" id="lesson3"><span class="n">3</span><h3 data-i18n="l3h">Risk/reward and win rate</h3><p data-i18n="l3p">R:R compares what you can win with what you risk. The higher it is, the fewer winners you need to break even.</p><p class="ex" data-i18n="l3e">1R → 50% winners needed · 2R → 33.3% · 3R → 25% (before costs)</p></article>
+    <article class="lesson" id="lesson4"><span class="n">4</span><h3 data-i18n="l4h">Fees eat your R</h3><p data-i18n="l4p">Fees and slippage are paid on the whole position, not on your margin. On tight stops they take a big part of your risk.</p><p class="ex" data-i18n="l4e">500 USDT position · 0.05% fee in and out = 0.50 USDT = 5% of a 10 USDT risk</p></article>
+    <article class="lesson" id="lesson5"><span class="n">5</span><h3 data-i18n="l5h">Long and Short: same rules</h3><p data-i18n="l5p">Long: stop below entry, target above. Short: stop above entry, target below. Plan both scenarios before you enter, then let the numbers decide the size.</p><p class="ex" data-i18n="l5e">Switch LONG / SHORT in the calculator and compare.</p></article>
+    <article class="lesson" id="lesson6"><span class="n">6</span><h3 data-i18n="l6h">Leverage and liquidation</h3><p data-i18n="l6p">Leverage changes the margin, not the risk you chose in USDT. On isolated margin, liquidation is roughly Long ≈ Entry × (1 − 1/leverage + maintenance) and Short ≈ Entry × (1 + 1/leverage − maintenance). Exchanges differ – treat this as an estimate.</p><p class="ex" data-i18n="l6e">Long 50,000 · 10× · 0.5% maintenance → liq ≈ 45,250. Put the stop clearly before liquidation. Try entry 50000, stop 46000, leverage 10 in the calculator.</p></article>
+    <article class="lesson" id="lesson7"><span class="n">7</span><h3 data-i18n="l7h">Funding on perpetuals</h3><p data-i18n="l7p">On perpetual futures, longs and shorts exchange funding regularly (often every 8 hours, depending on the exchange). Positive rate: longs pay shorts. Negative rate: shorts pay longs. For longer holds, include funding in the calculator.</p><p class="ex" data-i18n="l7e">Open Advanced → Expected funding (%). Example: 0.03% over your hold – see how net risk and R:R change.</p></article>
+    <article class="lesson" id="lesson8"><span class="n">8</span><h3 data-i18n="l8h">Drawdown recovery</h3><p data-i18n="l8p">Losses need larger gains to recover. That is why risk per trade stays small.</p><p class="ex" data-i18n="l8e">−10% → +11.1% · −20% → +25% · −30% → +42.9% · −50% → +100%. Try 1% risk on a 1,000 USDT account in the calculator.</p></article>
+    <article class="lesson" id="lesson9"><span class="n">9</span><h3 data-i18n="l9h">Keep a journal</h3><p data-i18n="l9p">Log every trade, including losses. Measure results in R, tick rule breaks honestly, and review once a week.</p><p class="ex"><span data-i18n="l9e">Open the Journal, save one practice trade, then check Statistics.</span> <a href="journal/" data-i18n="l9a">Go to Journal →</a></p></article>
+    <article class="lesson" id="lesson10"><span class="n">10</span><h3 data-i18n="l10h">Practice with Replay</h3><p data-i18n="l10p">Decide before each candle. Set stop and target first. Evaluate only after at least 20 trades – not after one lucky win.</p><p class="ex"><span data-i18n="l10e">Switch Practice to Replay, pick a past day, and take 20 trades with fixed risk.</span> <a href="trade/" data-i18n="l10a">Open Replay →</a></p></article>
   </div>
   <div class="hire">
     <div><h2 data-i18n="hTitle">Want your own tool?</h2><p data-i18n="hText">Custom trading calculators, Excel reports and data automation with Python. English, Deutsch, Türkçe.</p></div>
@@ -212,10 +223,10 @@ footer a{color:var(--ink)}
 <footer>
   <div class="wrap">
     <div data-i18n="disclaimer">Calculation only. No signals, no auto-trading, no investment advice. Margin and costs are estimates; on price gaps the loss can be larger. Liquidation price is not included because it depends on each exchange's rules.</div>
-    <div>Lotwise v1.2 · <span data-i18n="free">free and open source</span> (MIT) · <a href="https://github.com/denizyaman752-commits/trading-companion">GitHub</a> · <a href="https://github.com/denizyaman752-commits/trading-companion/issues" data-i18n="bug">Report a bug</a> · <a href="https://github.com/denizyaman752-commits/trading-companion/blob/main/CHANGELOG.md" data-i18n="changes">Changes</a></div>
+    <div>Lotwise v1.2 · <span data-i18n="free">free and open source</span> (MIT) · <a href="https://github.com/denizyaman752-commits/trading-companion">GitHub</a> · <a href="https://github.com/denizyaman752-commits/trading-companion/issues" data-i18n="bug">Report a bug</a> · <a href="https://github.com/denizyaman752-commits/trading-companion/blob/main/CHANGELOG.md" data-i18n="changes">Changes</a> · <a href="kontakt/" data-i18n="navContact">Contact</a> · <a href="datenschutz/" data-i18n="navPrivacy">Privacy</a></div>
   </div>
 </footer>
-<script src="engine.js?v=3db26551"></script>
+<script src="engine.js?v=c8d100cb"></script>
 <script src="paper.js?v=7c5e0841"></script>
 <script>
 var __defProp = Object.defineProperty;
@@ -281,12 +292,15 @@ var __spreadProps = (a, b) => __defProps(a, __getOwnPropDescs(b));
         return '<div class="group">'.concat(esc(t(grp)), "</div>");
       }
       const [key, label, def, opt] = f;
-      const sideDef = { stop: ["95", "105"], tp: ["110", "90"], exit: ["110", "90"] }[key];
+      const sideDef = { exit: ["110", "90"] }[key];
       let v = values[tab][key];
       if (v === void 0) {
         if (key === "pair") v = pair;
         else if (key === "risk" && riskUnit === "USDT" && tab === "ps") v = "10";
         else if (key === "lev" && tab === "ps") v = "";
+        else if (key === "entry" && tab === "ps" && autoLevels) v = autoLevels.entry;
+        else if (key === "stop" && tab === "ps" && autoLevels) v = autoLevels.stop;
+        else if (key === "tp" && tab === "ps" && autoLevels) v = autoLevels.takeProfit;
         else v = sideDef ? sideDef[side === "LONG" ? 0 : 1] : def;
       }
       values[tab][key] = v;
@@ -311,6 +325,7 @@ var __spreadProps = (a, b) => __defProps(a, __getOwnPropDescs(b));
     box.querySelectorAll("input").forEach((inp) => inp.addEventListener("input", (e) => {
       const key = e.target.closest(".f").dataset.key;
       values[tab][key] = e.target.value;
+      if (tab === "ps" && (key === "entry" || key === "stop" || key === "tp")) userEditedPs = true;
       if (key === "stop") syncStopCoachFromInput2(e.target.value);
       groupSummary2();
       compute2();
@@ -324,7 +339,8 @@ var __spreadProps = (a, b) => __defProps(a, __getOwnPropDescs(b));
       } catch (e) {
       }
       loadPairSpec(pair);
-      compute2();
+      if (!userEditedPs) seedExamplePrices(pair);
+      else compute2();
     });
     box.querySelectorAll("[data-risk-unit]").forEach((btn) => btn.addEventListener("click", () => setRiskUnit2(btn.dataset.riskUnit)));
     const liveBtn = box.querySelector("#livePriceBtn");
@@ -417,10 +433,13 @@ var __spreadProps = (a, b) => __defProps(a, __getOwnPropDescs(b));
     if (mn) mn.value = values.ps.minNotional || "";
     showNetNote2();
     compute2();
+  }, levelsMatchAuto2 = function(stop, tp) {
+    if (!autoLevels) return false;
+    return String(stop || "").trim() === String(autoLevels.stop) && String(tp || "").trim() === String(autoLevels.takeProfit);
   }, shouldClearStopsAfterLivePrice2 = function(entry, stop, tp, sd) {
     const s = String(stop || "").trim();
     const p = String(tp || "").trim();
-    if (s === EXAMPLE_STOP[sd] && p === EXAMPLE_TP[sd]) return true;
+    if (levelsMatchAuto2(s, p)) return true;
     try {
       const E = D(entry);
       if (s) {
@@ -437,6 +456,26 @@ var __spreadProps = (a, b) => __defProps(a, __getOwnPropDescs(b));
       return true;
     }
     return false;
+  }, writePsLevels2 = function(levels) {
+    autoLevels = { entry: levels.entry, stop: levels.stop, takeProfit: levels.takeProfit };
+    values.ps.entry = levels.entry;
+    values.ps.stop = levels.stop;
+    values.ps.tp = levels.takeProfit;
+    const e = document.getElementById("i_entry");
+    const s = document.getElementById("i_stop");
+    const tp = document.getElementById("i_tp");
+    if (e) e.value = levels.entry;
+    if (s) s.value = levels.stop;
+    if (tp) tp.value = levels.takeProfit;
+  }, applyFallbackLevels2 = function(base) {
+    const entry = FALLBACK_ENTRY[base] || FALLBACK_ENTRY.BTC;
+    const tick = FALLBACK_TICK[base] || null;
+    const levels = exampleTradeLevels({ side, entry, tick });
+    writePsLevels2(levels);
+    stopCoach = false;
+    if (netNote === t("priceFailed")) netNote = "";
+    showNetNote2();
+    compute2();
   }, setRiskUnit2 = function(unit) {
     if (unit === riskUnit) return;
     const equityRaw = (values.ps.equity || "").trim();
@@ -526,12 +565,17 @@ var __spreadProps = (a, b) => __defProps(a, __getOwnPropDescs(b));
         let detail = row(t("resBudget"), fmt2(r.riskBudget, 2) + " USDT") + row(t("resStopDist"), "".concat(fmt2(r.stopDistance, 4), " (").concat(fmt2(r.stopDistancePercent, 2), " %)")) + row(t("resGross"), fmt2(r.grossLoss, 4) + " USDT") + row(t("resFees"), fmt2(r.fees, 4) + " USDT") + row(t("resSlip"), fmt2(r.slippage, 4) + " USDT") + (fundRate !== null ? row(t("resFundPS"), fmt2(r.funding, 4) + " USDT") : "") + row(t("resNet"), "".concat(fmt2(r.netRisk, 4), " USDT"), "total", "".concat(fmt2(r.budgetUsedPercent, 1), " % ").concat(t("ofBudget")));
         let warnings = r.warnings.filter((w) => w !== "HIGH_RISK_PERCENT");
         const tp = val2("tp");
+        let rrPreview = "";
         if (tp) {
           const rr = riskReward(__spreadProps(__spreadValues({}, common), { takeProfit: tp, costs }));
-          detail += row(t("resProfit"), fmt2(rr.netRewardPU.mul(r.quantity), 4) + " USDT") + row(t("rrGross"), "1 : " + fmt2(rr.grossRR, 2)) + row(t("rrNet"), rr.netRR ? "1 : " + fmt2(rr.netRR, 2) : t("noNetRR"), "total");
+          const profitStr = fmt2(rr.netRewardPU.mul(r.quantity), 4) + " USDT";
+          const grossStr = "1 : " + fmt2(rr.grossRR, 2);
+          const netStr = rr.netRR ? "1 : " + fmt2(rr.netRR, 2) : t("noNetRR");
+          detail += row(t("resProfit"), profitStr) + row(t("rrGross"), grossStr) + row(t("rrNet"), netStr, "total");
+          rrPreview = '<div class="rrprev rows" id="rrPreview">'.concat(row(t("rrGross"), grossStr)).concat(row(t("rrNet"), netStr)).concat(row(t("resProfit"), profitStr), "</div>");
           warnings = warnings.concat(rr.warnings);
         }
-        let html = (hi ? '<div class="hirisk" role="alert">'.concat(esc(t("hiRisk")), "</div>") : "") + '<div class="label">'.concat(esc(t("resQty")), '</div>\n        <div class="big num">').concat(esc(fmtQty2(r.quantity)), ' <span style="font-size:.45em;color:var(--muted)">').concat(esc(coin), '</span></div>\n        <p class="say">').concat(esc(say), '</p>\n        <div class="sub">').concat(esc(t("resNotional")), ' <span class="num">').concat(esc(fmt2(r.notional, 2)), " USDT</span>").concat(r.margin ? " \xB7 ".concat(esc(t("resMargin")), ' <span class="num">').concat(esc(fmt2(r.margin, 2)), " USDT</span>") : "", '</div>\n        <details class="details"').concat(detailsOpen ? " open" : "", "><summary><span>").concat(esc(t("details")), '</span><span class="chev" aria-hidden="true"></span></summary><div class="rows">').concat(detail, "</div></details>");
+        let html = (hi ? '<div class="hirisk" role="alert">'.concat(esc(t("hiRisk")), "</div>") : "") + '<div class="label">'.concat(esc(t("resQty")), '</div>\n        <div class="big num">').concat(esc(fmtQty2(r.quantity)), ' <span style="font-size:.45em;color:var(--muted)">').concat(esc(coin), '</span></div>\n        <p class="say">').concat(esc(say), '</p>\n        <div class="sub">').concat(esc(t("resNotional")), ' <span class="num">').concat(esc(fmt2(r.notional, 2)), " USDT</span>").concat(r.margin ? " \xB7 ".concat(esc(t("resMargin")), ' <span class="num">').concat(esc(fmt2(r.margin, 2)), " USDT</span>") : "", "</div>\n        ").concat(rrPreview, '\n        <details class="details"').concat(detailsOpen ? " open" : "", "><summary><span>").concat(esc(t("details")), '</span><span class="chev" aria-hidden="true"></span></summary><div class="rows">').concat(detail, "</div></details>");
         out.innerHTML = html + warnList(warnings);
         const det = out.querySelector("details.details");
         if (det) det.addEventListener("toggle", () => {
@@ -566,15 +610,18 @@ var __spreadProps = (a, b) => __defProps(a, __getOwnPropDescs(b));
     document.querySelectorAll("[data-i18n]").forEach((el) => {
       el.textContent = t(el.dataset.i18n);
     });
-    document.querySelectorAll(".lang button").forEach((b) => b.setAttribute("aria-pressed", b.dataset.lang === lang));
+    document.querySelectorAll(".lang [data-lang]").forEach((b) => {
+      if (b.dataset.lang === lang) b.setAttribute("aria-current", "page");
+      else b.removeAttribute("aria-current");
+    });
     renderFields2();
     compute2();
   };
-  var fmt = fmt2, fmtQty = fmtQty2, riskPercentFromAmount = riskPercentFromAmount2, groupSummary = groupSummary2, labelFor = labelFor2, hintFor = hintFor2, fieldShell = fieldShell2, renderFields = renderFields2, isValidStopNumber = isValidStopNumber2, syncStopCoachFromInput = syncStopCoachFromInput2, showNetNote = showNetNote2, httpErrFromRes = httpErrFromRes2, applySpecToPs = applySpecToPs2, shouldClearStopsAfterLivePrice = shouldClearStopsAfterLivePrice2, setRiskUnit = setRiskUnit2, decimalsFromTick = decimalsFromTick2, val = val2, riskPercentForPs = riskPercentForPs2, compute = compute2, applyLang = applyLang2;
+  var fmt = fmt2, fmtQty = fmtQty2, riskPercentFromAmount = riskPercentFromAmount2, groupSummary = groupSummary2, labelFor = labelFor2, hintFor = hintFor2, fieldShell = fieldShell2, renderFields = renderFields2, isValidStopNumber = isValidStopNumber2, syncStopCoachFromInput = syncStopCoachFromInput2, showNetNote = showNetNote2, httpErrFromRes = httpErrFromRes2, applySpecToPs = applySpecToPs2, levelsMatchAuto = levelsMatchAuto2, shouldClearStopsAfterLivePrice = shouldClearStopsAfterLivePrice2, writePsLevels = writePsLevels2, applyFallbackLevels = applyFallbackLevels2, setRiskUnit = setRiskUnit2, decimalsFromTick = decimalsFromTick2, val = val2, riskPercentForPs = riskPercentForPs2, compute = compute2, applyLang = applyLang2;
   const T = {
     en: {
-      lTitle: "Learn risk management in 5 minutes",
-      lLead: "Five short lessons. Try every example in the calculator above.",
+      lTitle: "Learn risk management in 10 minutes",
+      lLead: "Ten short lessons. Try every example in the calculator above.",
       l1h: "Risk first, size second",
       l1p: "Decide how much you may lose on one trade, then let the stop distance set the position size. Leverage changes the margin, not the risk.",
       l1e: "1,000 USDT account \xB7 1% risk = 10 USDT \xB7 stop 2% away \u2192 position 500 USDT (before fees and slippage \u2013 the calculator includes them, so it shows a bit less)",
@@ -590,6 +637,25 @@ var __spreadProps = (a, b) => __defProps(a, __getOwnPropDescs(b));
       l5h: "Long and Short: same rules",
       l5p: "Long: stop below entry, target above. Short: stop above entry, target below. Plan both scenarios before you enter. A stop is not guaranteed: on price gaps or thin markets the loss can be bigger.",
       l5e: "Switch LONG / SHORT in the calculator and compare.",
+      l6h: "Leverage and liquidation",
+      l6p: "Leverage changes the margin, not the risk you chose in USDT. On isolated margin, liquidation is roughly Long \u2248 Entry \xD7 (1 \u2212 1/leverage + maintenance) and Short \u2248 Entry \xD7 (1 + 1/leverage \u2212 maintenance). Exchanges differ \u2013 treat this as an estimate.",
+      l6e: "Long 50,000 \xB7 10\xD7 \xB7 0.5% maintenance \u2192 liq \u2248 45,250. Put the stop clearly before liquidation. Try entry 50000, stop 46000, leverage 10 in the calculator.",
+      l7h: "Funding on perpetuals",
+      l7p: "On perpetual futures, longs and shorts exchange funding regularly (often every 8 hours, depending on the exchange). Positive rate: longs pay shorts. Negative rate: shorts pay longs. For longer holds, include funding in the calculator.",
+      l7e: "Open Advanced \u2192 Expected funding (%). Example: 0.03% over your hold \u2013 see how net risk and R:R change.",
+      l8h: "Drawdown recovery",
+      l8p: "Losses need larger gains to recover. That is why risk per trade stays small.",
+      l8e: "\u221210% \u2192 +11.1% \xB7 \u221220% \u2192 +25% \xB7 \u221230% \u2192 +42.9% \xB7 \u221250% \u2192 +100%. Try 1% risk on a 1,000 USDT account in the calculator.",
+      l9h: "Keep a journal",
+      l9p: "Log every trade, including losses. Measure results in R, tick rule breaks honestly, and review once a week.",
+      l9e: "Open the Journal, save one practice trade, then check Statistics.",
+      l9a: "Go to Journal \u2192",
+      l10h: "Practice with Replay",
+      l10p: "Decide before each candle. Set stop and target first. Evaluate only after at least 20 trades \u2013 not after one lucky win.",
+      l10e: "Switch Practice to Replay, pick a past day, and take 20 trades with fixed risk.",
+      l10a: "Open Replay \u2192",
+      navContact: "Contact",
+      navPrivacy: "Privacy",
       hTitle: "Want your own tool?",
       hText: "Custom trading calculators, Excel reports and data automation with Python. English, Deutsch, T\xFCrk\xE7e.",
       practiceCta: "New: practice trading with virtual money \u2013 live charts, paper trading and replay \u2192",
@@ -731,8 +797,8 @@ var __spreadProps = (a, b) => __defProps(a, __getOwnPropDescs(b));
       custom: "Need a custom trading or data tool? Contact me via my profiles."
     },
     de: {
-      lTitle: "Risikomanagement in 5 Minuten lernen",
-      lLead: "F\xFCnf kurze Lektionen. Probier jedes Beispiel oben im Rechner aus.",
+      lTitle: "Risikomanagement in 10 Minuten lernen",
+      lLead: "Zehn kurze Lektionen. Probier jedes Beispiel oben im Rechner aus.",
       l1h: "Erst das Risiko, dann die Gr\xF6\xDFe",
       l1p: "Leg fest, wie viel du bei einem Trade verlieren darfst. Dann bestimmt der Abstand zum Stop die Positionsgr\xF6\xDFe. Der Hebel \xE4ndert die Margin, nicht das Risiko.",
       l1e: "Konto 1.000 USDT \xB7 1 % Risiko = 10 USDT \xB7 Stop 2 % entfernt \u2192 Position 500 USDT (vor Geb\xFChren und Slippage \u2013 der Rechner zieht sie ab und zeigt daher etwas weniger)",
@@ -748,6 +814,25 @@ var __spreadProps = (a, b) => __defProps(a, __getOwnPropDescs(b));
       l5h: "Long und Short: gleiche Regeln",
       l5p: "Long: Stop unter dem Einstieg, Ziel dar\xFCber. Short: Stop \xFCber dem Einstieg, Ziel darunter. Plan beide Szenarien vor dem Einstieg. Ein Stop ist keine Garantie: Bei Kursl\xFCcken oder d\xFCnnem Markt kann der Verlust gr\xF6\xDFer sein.",
       l5e: "Schalte im Rechner zwischen LONG und SHORT um und vergleiche.",
+      l6h: "Hebel und Liquidation",
+      l6p: "Der Hebel \xE4ndert die Margin, nicht das Risiko in USDT. Bei isolierter Margin liegt die Liquidation grob bei Long \u2248 Entry \xD7 (1 \u2212 1/Hebel + Wartungsmargin) und Short \u2248 Entry \xD7 (1 + 1/Hebel \u2212 Wartungsmargin). Jede B\xF6rse rechnet etwas anders \u2013 das ist eine Sch\xE4tzung.",
+      l6e: "Long 50.000 \xB7 10\xD7 \xB7 0,5 % Wartung \u2192 Liq \u2248 45.250. Der Stop muss deutlich vor der Liquidation liegen. Probier Entry 50000, Stop 46000, Hebel 10 im Rechner.",
+      l7h: "Funding bei Perpetuals",
+      l7p: "Bei Perpetual Futures zahlen Long und Short sich regelm\xE4\xDFig Funding (oft alle 8 Stunden, je nach B\xF6rse). Positive Rate: Longs zahlen an Shorts; negative: Shorts zahlen an Longs. Bei langen Haltedauern im Rechner einrechnen.",
+      l7e: "Unter Erweitert \u2192 Erwartetes Funding (%). Beispiel: 0,03 % \xFCber die Haltedauer \u2013 sieh, wie Netto-Risiko und R:R sich \xE4ndern.",
+      l8h: "Drawdown aufholen",
+      l8p: "Verluste brauchen mehr Gewinn zum Aufholen. Darum bleibt das Risiko pro Trade klein.",
+      l8e: "\u221210 % \u2192 +11,1 % \xB7 \u221220 % \u2192 +25 % \xB7 \u221230 % \u2192 +42,9 % \xB7 \u221250 % \u2192 +100 %. Probier 1 % Risiko auf 1.000 USDT im Rechner.",
+      l9h: "Journal f\xFChren",
+      l9p: "Jeden Trade eintragen, auch Verluste. Ergebnis in R messen, Regelbr\xFCche ehrlich ankreuzen, einmal pro Woche auswerten.",
+      l9e: "\xD6ffne das Journal, speichere einen \xDCbungs-Trade und schau unter Statistik.",
+      l9a: "Zum Journal \u2192",
+      l10h: "Richtig \xFCben mit Replay",
+      l10p: "Vor jeder Kerze entscheiden. Stop und Ziel vorher setzen. Erst nach mindestens 20 Trades bewerten \u2013 nicht nach einem Gl\xFCckstreffer.",
+      l10e: "Stelle \xDCben auf Replay, w\xE4hle einen vergangenen Tag und mache 20 Trades mit festem Risiko.",
+      l10a: "Replay \xF6ffnen \u2192",
+      navContact: "Kontakt",
+      navPrivacy: "Datenschutz",
       hTitle: "Eigenes Tool gew\xFCnscht?",
       hText: "Individuelle Trading-Rechner, Excel-Berichte und Datenautomatisierung mit Python. English, Deutsch, T\xFCrk\xE7e.",
       practiceCta: "Neu: Trading \xFCben mit virtuellem Geld \u2013 Live-Charts, Paper Trading und Replay \u2192",
@@ -889,8 +974,8 @@ var __spreadProps = (a, b) => __defProps(a, __getOwnPropDescs(b));
       custom: "Eigenes Trading- oder Daten-Tool gew\xFCnscht? Schreib mir \xFCber meine Profile."
     },
     tr: {
-      lTitle: "5 dakikada risk y\xF6netimi \xF6\u011Fren",
-      lLead: "Be\u015F k\u0131sa ders. Her \xF6rne\u011Fi yukar\u0131daki hesaplay\u0131c\u0131da dene.",
+      lTitle: "10 dakikada risk y\xF6netimi \xF6\u011Fren",
+      lLead: "On k\u0131sa ders. Her \xF6rne\u011Fi yukar\u0131daki hesaplay\u0131c\u0131da dene.",
       l1h: "\xD6nce risk, sonra b\xFCy\xFCkl\xFCk",
       l1p: "Bir i\u015Flemde ne kadar kaybedebilece\u011Fine karar ver; pozisyon b\xFCy\xFCkl\xFC\u011F\xFCn\xFC stop mesafesi belirlesin. Kald\u0131ra\xE7 teminat\u0131 de\u011Fi\u015Ftirir, riski de\u011Fil.",
       l1e: "1.000 USDT hesap \xB7 %1 risk = 10 USDT \xB7 stop %2 uzakta \u2192 pozisyon 500 USDT (komisyon ve kayma hari\xE7 \u2013 hesaplay\u0131c\u0131 bunlar\u0131 dahil eder, bu y\xFCzden biraz daha az g\xF6sterir)",
@@ -906,6 +991,25 @@ var __spreadProps = (a, b) => __defProps(a, __getOwnPropDescs(b));
       l5h: "Long ve Short: ayn\u0131 kurallar",
       l5p: "Long: stop giri\u015Fin alt\u0131nda, hedef \xFCst\xFCnde. Short: stop giri\u015Fin \xFCst\xFCnde, hedef alt\u0131nda. Girmeden \xF6nce iki senaryoyu da planla. Stop garanti de\u011Fildir: fiyat bo\u015Fluklar\u0131nda veya s\u0131\u011F piyasada zarar daha b\xFCy\xFCk olabilir.",
       l5e: "Hesaplay\u0131c\u0131da LONG / SHORT aras\u0131nda ge\xE7i\u015F yap ve kar\u015F\u0131la\u015Ft\u0131r.",
+      l6h: "Kald\u0131ra\xE7 ve tasfiye",
+      l6p: "Kald\u0131ra\xE7 teminat\u0131 de\u011Fi\u015Ftirir, USDT cinsinden se\xE7ti\u011Fin riski de\u011Fil. \u0130zole teminatta tasfiye kabaca Long \u2248 Giri\u015F \xD7 (1 \u2212 1/kald\u0131ra\xE7 + bak\u0131m) ve Short \u2248 Giri\u015F \xD7 (1 + 1/kald\u0131ra\xE7 \u2212 bak\u0131m). Borsalar farkl\u0131 hesaplar \u2013 bu bir tahmindir.",
+      l6e: "Long 50.000 \xB7 10\xD7 \xB7 %0,5 bak\u0131m \u2192 tasfiye \u2248 45.250. Stop tasfiyeden \xF6nce olmal\u0131. Hesaplay\u0131c\u0131da giri\u015F 50000, stop 46000, kald\u0131ra\xE7 10 dene.",
+      l7h: "Perpetual funding",
+      l7p: "Perpetual vadeli i\u015Flemlerde long ve short d\xFCzenli funding \xF6der/al\u0131r (\xE7o\u011Fu borsada 8 saatte bir). Pozitif oran: longlar shortlara \xF6der. Negatif: shortlar longlara \xF6der. Uzun tutu\u015Flarda funding'i hesaplay\u0131c\u0131ya ekle.",
+      l7e: "Geli\u015Fmi\u015F \u2192 Beklenen funding (%). \xD6rnek: tutu\u015F s\xFCren i\xE7in %0,03 \u2013 net risk ve R:R nas\u0131l de\u011Fi\u015Fiyor bak.",
+      l8h: "Drawdown toparlanmas\u0131",
+      l8p: "Kay\u0131plar toparlanmak i\xE7in daha b\xFCy\xFCk kazan\xE7 ister. Bu y\xFCzden i\u015Flem ba\u015F\u0131 risk k\xFC\xE7\xFCk kal\u0131r.",
+      l8e: "\u2212%10 \u2192 +%11,1 \xB7 \u2212%20 \u2192 +%25 \xB7 \u2212%30 \u2192 +%42,9 \xB7 \u2212%50 \u2192 +%100. Hesaplay\u0131c\u0131da 1.000 USDT hesapta %1 risk dene.",
+      l9h: "G\xFCnl\xFCk tut",
+      l9p: "Her i\u015Flemi kaydet, kay\u0131plar dahil. Sonucu R ile \xF6l\xE7, kural ihlallerini d\xFCr\xFCst\xE7e i\u015Faretle, haftada bir de\u011Ferlendir.",
+      l9e: "G\xFCnl\xFC\u011F\xFC a\xE7, bir al\u0131\u015Ft\u0131rma i\u015Flemi kaydet ve \u0130statistik'e bak.",
+      l9a: "G\xFCnl\xFC\u011Fe git \u2192",
+      l10h: "Replay ile do\u011Fru pratik",
+      l10p: "Her mumdan \xF6nce karar ver. Stop ve hedefi \xF6nce koy. En az 20 i\u015Flemden sonra de\u011Ferlendir \u2013 tek \u015Fansl\u0131 kazan\xE7tan sonra de\u011Fil.",
+      l10e: "Pratik'te Replay'e ge\xE7, ge\xE7mi\u015F bir g\xFCn se\xE7 ve sabit riskle 20 i\u015Flem yap.",
+      l10a: "Replay'i a\xE7 \u2192",
+      navContact: "\u0130leti\u015Fim",
+      navPrivacy: "Gizlilik",
       hTitle: "Kendi arac\u0131n\u0131 m\u0131 istiyorsun?",
       hText: "Python ile \xF6zel trading hesaplay\u0131c\u0131lar\u0131, Excel raporlar\u0131 ve veri otomasyonu. English, Deutsch, T\xFCrk\xE7e.",
       practiceCta: "Yeni: sanal parayla trading prati\u011Fi \u2013 canl\u0131 grafik, k\xE2\u011F\u0131t i\u015Flem ve tekrar \u2192",
@@ -1053,9 +1157,9 @@ var __spreadProps = (a, b) => __defProps(a, __getOwnPropDescs(b));
       ["pair", "pair", "BTC"],
       ["equity", "equity", "1000"],
       ["risk", "risk", "1"],
-      ["entry", "entry", "100"],
-      ["stop", "stop", "95"],
-      ["tp", "tp", "110", 1],
+      ["entry", "entry", "47000"],
+      ["stop", "stop", "46530"],
+      ["tp", "tp", "47940", 1],
       "#gAdvanced",
       ["lev", "lev", "", 1],
       ["feeIn", "feeIn", "0.05", 1],
@@ -1080,17 +1184,30 @@ var __spreadProps = (a, b) => __defProps(a, __getOwnPropDescs(b));
     ],
     be: [["entry", "entry", "100"], "#gCosts", ["feeIn", "feeIn", "0.05", 1], ["feeOut", "feeOut", "0.05", 1]]
   };
+  const FALLBACK_ENTRY = { BTC: "47000", ETH: "3500", SOL: "150", XRP: "0.60", BNB: "600", DOGE: "0.15", ADA: "0.45", LINK: "15" };
+  const FALLBACK_TICK = { BTC: "0.10", ETH: "0.01", SOL: "0.01", XRP: "0.0001", BNB: "0.01", DOGE: "0.00001", ADA: "0.0001", LINK: "0.001" };
   let lang = "en", tab = "ps", side = "LONG", riskUnit = "%", pair = "BTC", detailsOpen = false, netNote = "";
   let stopCoach = false;
+  let userEditedPs = false;
+  let autoLevels = null;
+  let seedSeq = 0;
   const values = { ps: {}, pnl: {}, be: {} };
   let binanceInfo = null, okxSpecCache = {}, marketDataEx = "binance";
-  const EXAMPLE_STOP = { LONG: "95", SHORT: "105" };
-  const EXAMPLE_TP = { LONG: "110", SHORT: "90" };
-  try {
-    lang = localStorage.getItem("tc_lang") || (navigator.language || "en").slice(0, 2);
-  } catch (e) {
-  }
-  if (!T[lang]) lang = "en";
+  (function initLang() {
+    const pageLang = (document.documentElement.getAttribute("lang") || "en").slice(0, 2);
+    if (T[pageLang]) lang = pageLang;
+    else {
+      try {
+        lang = localStorage.getItem("tc_lang") || (navigator.language || "en").slice(0, 2);
+      } catch (e) {
+      }
+      if (!T[lang]) lang = "en";
+    }
+    try {
+      localStorage.setItem("tc_lang", lang);
+    } catch (e) {
+    }
+  })();
   try {
     const savedPair = localStorage.getItem("lw_pair");
     if (savedPair && PAIRS.indexOf(savedPair) >= 0) pair = savedPair;
@@ -1123,6 +1240,66 @@ var __spreadProps = (a, b) => __defProps(a, __getOwnPropDescs(b));
       okxSpecCache[base] = await res.json();
     }
     return ex.parseSpec(okxSpecCache[base], base);
+  }
+  async function fetchTickerPriceOnly(base) {
+    async function fromOkx() {
+      const price = await fetchOkxTicker(base);
+      let tick = null;
+      try {
+        tick = (await loadOkxSpec(base)).tick;
+      } catch (e) {
+      }
+      return { price: String(price), tick, fromOkx: true };
+    }
+    if (marketDataEx === "okx" || typeof Paper !== "undefined" && Paper.preferOkxStored()) {
+      try {
+        return await fromOkx();
+      } catch (e) {
+      }
+    }
+    try {
+      const res = await fetch("https://fapi.binance.com/fapi/v1/ticker/price?symbol=" + base + "USDT");
+      if (!res.ok) {
+        const body = await res.text().catch(() => "");
+        throw httpErrFromRes2(res, body);
+      }
+      const json = await res.json();
+      if (!json || json.price == null) throw new Error("BAD");
+      let tick = null;
+      try {
+        if (binanceInfo) tick = Paper.EXCHANGES.binance.parseSpec(binanceInfo, base).tick;
+      } catch (e) {
+      }
+      return { price: String(json.price), tick, fromOkx: false };
+    } catch (e) {
+      if (typeof Paper !== "undefined" && !Paper.isBinanceUnavailable(e) && !(e && e.message === "BAD")) {
+        return await fromOkx();
+      }
+      return await fromOkx();
+    }
+  }
+  async function seedExamplePrices(base) {
+    if (userEditedPs) return;
+    const my = ++seedSeq;
+    try {
+      const got = await fetchTickerPriceOnly(base);
+      if (my !== seedSeq || userEditedPs) return;
+      if (got.fromOkx) {
+        marketDataEx = "okx";
+        if (typeof Paper !== "undefined") Paper.setBinanceBlocked(true);
+      } else {
+        marketDataEx = "binance";
+      }
+      const levels = exampleTradeLevels({ side, entry: got.price, tick: got.tick });
+      writePsLevels2(levels);
+      stopCoach = false;
+      if (netNote === t("priceFailed")) netNote = "";
+      showNetNote2();
+      compute2();
+    } catch (e) {
+      if (my !== seedSeq || userEditedPs) return;
+      applyFallbackLevels2(base);
+    }
   }
   async function adoptOkxSpec(base) {
     const spec = await loadOkxSpec(base);
@@ -1186,11 +1363,15 @@ var __spreadProps = (a, b) => __defProps(a, __getOwnPropDescs(b));
       if (shouldClearStopsAfterLivePrice2(price, values.ps.stop, values.ps.tp, side)) {
         values.ps.stop = "";
         values.ps.tp = "";
+        autoLevels = null;
         stopCoach = true;
+        userEditedPs = false;
         const stopInp = document.getElementById("i_stop");
         const tpInp = document.getElementById("i_tp");
         if (stopInp) stopInp.value = "";
         if (tpInp) tpInp.value = "";
+      } else {
+        userEditedPs = true;
       }
       if (fromOkx) {
         marketDataEx = "okx";
@@ -1260,14 +1441,6 @@ var __spreadProps = (a, b) => __defProps(a, __getOwnPropDescs(b));
   }
   const row = (a, b, cls = "", note = "") => '<div class="row '.concat(cls, '"><span>').concat(esc(a), '</span><span class="num">').concat(esc(b)).concat(note ? "<small>".concat(esc(note), "</small>") : "", "</span></div>");
   const warnList = (ws) => ws.length ? '<ul class="warn">'.concat([...new Set(ws)].map((w) => "<li>".concat(esc(T[lang].warn[w] || w), "</li>")).join(""), "</ul>") : "";
-  document.querySelectorAll(".lang button").forEach((b) => b.addEventListener("click", () => {
-    lang = b.dataset.lang;
-    try {
-      localStorage.setItem("tc_lang", lang);
-    } catch (e) {
-    }
-    applyLang2();
-  }));
   const tabButtons = Array.prototype.slice.call(document.querySelectorAll(".tabs button"));
   document.querySelector(".tabs").addEventListener("keydown", (e) => {
     const i = tabButtons.indexOf(document.activeElement);
@@ -1289,10 +1462,15 @@ var __spreadProps = (a, b) => __defProps(a, __getOwnPropDescs(b));
       values.ps.pair = pair;
       netNote = "";
       stopCoach = false;
+      userEditedPs = false;
+      autoLevels = null;
     }
     renderFields2();
     compute2();
-    if (tab === "ps") loadPairSpec(pair);
+    if (tab === "ps") {
+      loadPairSpec(pair);
+      seedExamplePrices(pair);
+    }
   });
   $("#copyBtn").addEventListener("click", () => {
     const text = $("#out").innerText.replace(/\n{2,}/g, "\n") + "\n" + location.href.split("#")[0];
@@ -1334,14 +1512,21 @@ var __spreadProps = (a, b) => __defProps(a, __getOwnPropDescs(b));
     const flip = (obj, key, a, b2) => {
       if (obj[key] === a || obj[key] === b2) obj[key] = side === "LONG" ? a : b2;
     };
-    flip(values.ps, "stop", "95", "105");
-    flip(values.ps, "tp", "110", "90");
     flip(values.pnl, "exit", "110", "90");
+    if (!userEditedPs && values.ps.entry) {
+      const tick = FALLBACK_TICK[pair] || null;
+      writePsLevels2(exampleTradeLevels({ side, entry: values.ps.entry, tick }));
+    } else if (autoLevels && levelsMatchAuto2(values.ps.stop, values.ps.tp) && values.ps.entry) {
+      writePsLevels2(exampleTradeLevels({ side, entry: values.ps.entry, tick: FALLBACK_TICK[pair] || null }));
+    }
     renderFields2();
     compute2();
   }));
   applyLang2();
-  if (tab === "ps") loadPairSpec(pair);
+  if (tab === "ps") {
+    loadPairSpec(pair);
+    seedExamplePrices(pair);
+  }
 }
 </script>
 </body></html>

@@ -11,6 +11,7 @@ import crypto from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { LOCALES, PAGE_SPECS, localizeHtml, localeOutRel } from "./localize.mjs";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, "..");
@@ -118,4 +119,26 @@ for (const f of jsFiles) buildJs(f);
 for (const f of htmlFiles) buildHtml(f);
 for (const f of otherFiles) buildCopy(f);
 
-console.log(`Built ${files.length} file(s) from src/ → repo root`);
+// Locale mirrors (/de/…, /tr/…) from English sources – after JS hashes exist for ?v=
+let localeCount = 0;
+for (const spec of PAGE_SPECS) {
+  const srcFile = path.join(SRC, spec.src);
+  if (!fs.existsSync(srcFile)) {
+    throw new Error(`Locale source missing: ${spec.src}`);
+  }
+  const raw = fs.readFileSync(srcFile, "utf8");
+  for (const lang of LOCALES) {
+    let html = localizeHtml(raw, spec, lang);
+    html = html.replace(/<script>([\s\S]*?)<\/script>/g, (_m, code) => {
+      return "<script>\n" + lower(code) + "</script>";
+    });
+    html = bustLocalScripts(html);
+    const outRel = localeOutRel(lang, spec.src);
+    const outFile = path.join(ROOT, outRel);
+    ensureDir(outFile);
+    fs.writeFileSync(outFile, BANNER_HTML + html);
+    localeCount += 1;
+  }
+}
+
+console.log(`Built ${files.length} file(s) from src/ → repo root (+ ${localeCount} locale pages)`);
