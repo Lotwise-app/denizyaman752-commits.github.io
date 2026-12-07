@@ -1122,5 +1122,20 @@ def run_v14_d_pwa():
         ctx.close(); b.close()
 
 print("=== v1.4 D PWA"); run_v14_d_pwa()
+
+def run_v14_e_store():
+    """Store prep artifacts present; assetlinks placeholder; .nojekyll."""
+    check((ROOT / "STORE.md").is_file(), "STORE.md present")
+    check((ROOT / ".nojekyll").is_file(), ".nojekyll present")
+    asset = ROOT / ".well-known" / "assetlinks.json"
+    check(asset.is_file(), "assetlinks.json present")
+    data = json.loads(asset.read_text())
+    check(isinstance(data, list) and data and "target" in data[0], "assetlinks shape")
+    fps = data[0]["target"].get("sha256_cert_fingerprints") or []
+    check(any("BITTE_SHA256" in str(x) for x in fps), "assetlinks SHA placeholder")
+    shots = list((ROOT / "store" / "screenshots").glob("*.png"))
+    check(len(shots) >= 5, "store screenshots (>=5) got %s" % len(shots))
+
+print("=== v1.4 E store"); run_v14_e_store()
 print("=== 375px screenshots + tabs"); run_tab_shots_375()
 print("FAILED:", check.failed); sys.exit(1 if check.failed else 0)

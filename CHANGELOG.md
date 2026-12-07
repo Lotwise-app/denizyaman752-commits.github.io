@@ -2,6 +2,11 @@
 
 ## v1.4
 
+### Store preparation
+- `STORE.md` (DE): Google Play TWA / Bubblewrap / PWABuilder, Apple via Capacitor or PWABuilder, 12-tester / 14-day closed-test note, guideline 4.2, store copy EN/DE/TR.
+- `.well-known/assetlinks.json` placeholder + `.nojekyll` so GitHub Pages serves the folder.
+- Phone screenshots in `store/screenshots/` (Playwright).
+
 ### PWA
 - `manifest.webmanifest`, icons (192/512/maskable/apple-touch), service worker caching the app shell (never market-data APIs), install button + iOS tip, update banner.
 
