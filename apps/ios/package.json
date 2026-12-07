@@ -1,0 +1,20 @@
+{
+  "name": "lotwise-ios",
+  "private": true,
+  "version": "1.4.0",
+  "description": "Lotwise Capacitor iOS shell – local web assets, not a remote wrapper",
+  "scripts": {
+    "sync-www": "node scripts/sync-www.mjs",
+    "cap:sync": "npx cap sync ios",
+    "cap:open": "npx cap open ios"
+  },
+  "dependencies": {
+    "@capacitor/cli": "^6.2.4",
+    "@capacitor/core": "^6.2.4",
+    "@capacitor/filesystem": "^6.0.4",
+    "@capacitor/haptics": "^6.0.3",
+    "@capacitor/ios": "^6.2.4",
+    "@capacitor/share": "^6.0.4",
+    "@capacitor/status-bar": "^6.0.3"
+  }
+}

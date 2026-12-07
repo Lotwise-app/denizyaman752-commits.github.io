@@ -101,6 +101,11 @@
   ios.querySelector("#lwPwaIosClose").addEventListener("click", function () { ios.hidden = true; });
 
   if (!("serviceWorker" in navigator)) return;
+  // Capacitor ships assets inside the app package – skip SW there.
+  try {
+    if (window.Capacitor && typeof window.Capacitor.isNativePlatform === "function" &&
+        window.Capacitor.isNativePlatform()) return;
+  } catch (e) {}
   var swUrl = "/sw.js";
   // Only reload when the visitor asked for an update — never on the first claim
   // (that would wipe in-progress form state mid-session).

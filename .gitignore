@@ -1,3 +1,27 @@
 node_modules/
 __pycache__/
 tests/_shots/
+
+# Android signing secrets (never commit)
+apps/android-signing/
+**/*.jks
+**/*.keystore
+**/keystore.properties
+
+# Android / Gradle local & build output
+apps/android/local.properties
+apps/android/.gradle/
+apps/android/app/build/
+apps/android/build/
+apps/android/*.apk
+apps/android/*.apk.idsig
+apps/android/app-release-unsigned-aligned.apk
+# Keep the signed test AAB (explicitly tracked); ignore other bundles under build/
+!apps/android/app-release-bundle.aab
+
+# Capacitor / iOS
+apps/ios/node_modules/
+apps/ios/www/
+apps/ios/ios/App/Pods/
+apps/ios/ios/DerivedData/
+**/.DS_Store

@@ -19,6 +19,7 @@ var PRECACHE = [
   "/lotwise-pwa.js",
   "/help-data.js",
   "/lotwise-help.js",
+  "/lotwise-native.js",
   "/manifest.webmanifest",
   "/img/lotwise.png",
   "/img/icon-192.png",

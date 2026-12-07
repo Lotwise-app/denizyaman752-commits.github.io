@@ -93,6 +93,10 @@
     ios.hidden = true;
   });
   if (!("serviceWorker" in navigator)) return;
+  try {
+    if (window.Capacitor && typeof window.Capacitor.isNativePlatform === "function" && window.Capacitor.isNativePlatform()) return;
+  } catch (e) {
+  }
   var swUrl = "/sw.js";
   var wantReload = false;
   navigator.serviceWorker.register(swUrl).then(function(reg) {
