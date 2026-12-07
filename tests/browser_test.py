@@ -452,6 +452,21 @@ def run_journal_ux():
     """Journal: save success message, custom setup, equity hint with 1 trade."""
     with sync_playwright() as pw:
         b = pw.chromium.launch()
+        # Desktop: account-size field must not stretch taller than sibling inputs
+        desk = b.new_context(viewport={"width": 1280, "height": 900})
+        dpg = desk.new_page()
+        dpg.goto(JOURNAL)
+        dpg.wait_for_selector("#equity")
+        heights = dpg.evaluate("""() => {
+          const eq = document.getElementById('equity');
+          const entry = document.getElementById('entry');
+          return { eq: eq.getBoundingClientRect().height, entry: entry.getBoundingClientRect().height };
+        }""")
+        check(abs(heights["eq"] - heights["entry"]) <= 2,
+              f"journal desktop: equity height ≈ entry ({heights['eq']:.1f} vs {heights['entry']:.1f})")
+        check(heights["eq"] < 60, f"journal desktop: equity not stretched ({heights['eq']:.1f}px)")
+        desk.close()
+
         ctx = b.new_context(viewport={"width": 375, "height": 812}, device_scale_factor=2)
         pg = ctx.new_page()
         pg.on("dialog", lambda d: d.accept("Liquidity grab"))
