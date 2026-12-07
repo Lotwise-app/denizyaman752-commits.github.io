@@ -674,7 +674,7 @@ function renderFields() {
   box.querySelectorAll("input").forEach(inp => inp.addEventListener("input", e => {
     const key = e.target.closest(".f").dataset.key;
     values[tab][key] = e.target.value;
-    if (key === "stop" && String(e.target.value || "").trim()) stopCoach = false;
+    if (key === "stop") syncStopCoachFromInput(e.target.value);
     groupSummary(); compute();
   }));
   const pairSel = box.querySelector("#i_pair");
@@ -698,6 +698,18 @@ function renderFields() {
   showNetNote();
 }
 
+function isValidStopNumber(raw) {
+  try {
+    const s = String(raw == null ? "" : raw).trim().replace(",", ".");
+    if (!s) return false;
+    const d = D(s);
+    return d.gt("0");
+  } catch (e) { return false; }
+}
+function syncStopCoachFromInput(raw) {
+  if (isValidStopNumber(raw)) stopCoach = false;
+  showNetNote();
+}
 function showNetNote() {
   const pairEl = document.getElementById("net_pair");
   const entryEl = document.getElementById("net_entry");
@@ -941,6 +953,7 @@ function compute() {
   try {
     if (tab === "ps") {
       const stopRaw = (values.ps.stop || "").trim();
+      if (isValidStopNumber(stopRaw)) stopCoach = false;
       if (!stopRaw) {
         // Neutral coach hint – never a red validation error while stop is empty
         out.innerHTML = `<div class="soft">${esc(t(stopCoach ? "enterStopHint" : "enterStopResult"))}</div>`;
@@ -981,6 +994,7 @@ function compute() {
       out.innerHTML = html + warnList(warnings);
       const det = out.querySelector("details.details");
       if (det) det.addEventListener("toggle", () => { detailsOpen = det.open; });
+      showNetNote();
     } else if (tab === "pnl") {
       const r = tradePnl({ side, quantity: val("qty", 1), entry: val("entry", 1), exit: val("exit", 1), multiplier: val("mult") || "1",
         entryFee: pctToRate(val("feeIn")), exitFee: pctToRate(val("feeOut")), funding: val("funding") || "0", initialRisk: val("initRisk") });

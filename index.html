@@ -311,7 +311,7 @@ var __spreadProps = (a, b) => __defProps(a, __getOwnPropDescs(b));
     box.querySelectorAll("input").forEach((inp) => inp.addEventListener("input", (e) => {
       const key = e.target.closest(".f").dataset.key;
       values[tab][key] = e.target.value;
-      if (key === "stop" && String(e.target.value || "").trim()) stopCoach = false;
+      if (key === "stop") syncStopCoachFromInput2(e.target.value);
       groupSummary2();
       compute2();
     }));
@@ -344,6 +344,18 @@ var __spreadProps = (a, b) => __defProps(a, __getOwnPropDescs(b));
       if (again) again.focus();
     }));
     groupSummary2();
+    showNetNote2();
+  }, isValidStopNumber2 = function(raw) {
+    try {
+      const s = String(raw == null ? "" : raw).trim().replace(",", ".");
+      if (!s) return false;
+      const d = D(s);
+      return d.gt("0");
+    } catch (e) {
+      return false;
+    }
+  }, syncStopCoachFromInput2 = function(raw) {
+    if (isValidStopNumber2(raw)) stopCoach = false;
     showNetNote2();
   }, showNetNote2 = function() {
     const pairEl = document.getElementById("net_pair");
@@ -488,6 +500,7 @@ var __spreadProps = (a, b) => __defProps(a, __getOwnPropDescs(b));
     try {
       if (tab === "ps") {
         const stopRaw = (values.ps.stop || "").trim();
+        if (isValidStopNumber2(stopRaw)) stopCoach = false;
         if (!stopRaw) {
           out.innerHTML = '<div class="soft">'.concat(esc(t(stopCoach ? "enterStopHint" : "enterStopResult")), "</div>");
           showNetNote2();
@@ -524,6 +537,7 @@ var __spreadProps = (a, b) => __defProps(a, __getOwnPropDescs(b));
         if (det) det.addEventListener("toggle", () => {
           detailsOpen = det.open;
         });
+        showNetNote2();
       } else if (tab === "pnl") {
         const r = tradePnl({
           side,
@@ -556,7 +570,7 @@ var __spreadProps = (a, b) => __defProps(a, __getOwnPropDescs(b));
     renderFields2();
     compute2();
   };
-  var fmt = fmt2, fmtQty = fmtQty2, riskPercentFromAmount = riskPercentFromAmount2, groupSummary = groupSummary2, labelFor = labelFor2, hintFor = hintFor2, fieldShell = fieldShell2, renderFields = renderFields2, showNetNote = showNetNote2, httpErrFromRes = httpErrFromRes2, applySpecToPs = applySpecToPs2, shouldClearStopsAfterLivePrice = shouldClearStopsAfterLivePrice2, setRiskUnit = setRiskUnit2, decimalsFromTick = decimalsFromTick2, val = val2, riskPercentForPs = riskPercentForPs2, compute = compute2, applyLang = applyLang2;
+  var fmt = fmt2, fmtQty = fmtQty2, riskPercentFromAmount = riskPercentFromAmount2, groupSummary = groupSummary2, labelFor = labelFor2, hintFor = hintFor2, fieldShell = fieldShell2, renderFields = renderFields2, isValidStopNumber = isValidStopNumber2, syncStopCoachFromInput = syncStopCoachFromInput2, showNetNote = showNetNote2, httpErrFromRes = httpErrFromRes2, applySpecToPs = applySpecToPs2, shouldClearStopsAfterLivePrice = shouldClearStopsAfterLivePrice2, setRiskUnit = setRiskUnit2, decimalsFromTick = decimalsFromTick2, val = val2, riskPercentForPs = riskPercentForPs2, compute = compute2, applyLang = applyLang2;
   const T = {
     en: {
       lTitle: "Learn risk management in 5 minutes",
