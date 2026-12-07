@@ -249,6 +249,13 @@ if (browserVm.stderr) process.stderr.write(browserVm.stderr);
 if (!/\b0 failed\b/.test(browserVm.stdout)) fail('browser_vm_test.js did not report "0 failed"');
 console.log('OK: browser_vm_test.js reported "0 failed"');
 
+console.log("→ help_test.js");
+const help = run(process.execPath, [path.join("tests", "help_test.js")]);
+process.stdout.write(help.stdout);
+if (help.stderr) process.stderr.write(help.stderr);
+if (!/\b0 failed\b/.test(help.stdout)) fail('help_test.js did not report "0 failed"');
+console.log('OK: help_test.js reported "0 failed"');
+
 // --- 3. no ?? / ?. ---
 checkNoModernSyntax();
 

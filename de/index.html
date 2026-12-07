@@ -234,7 +234,7 @@ footer a{color:var(--ink)}
 <footer>
   <div class="wrap">
     <div data-i18n="disclaimer">Nur Berechnung. Keine Signale, kein Auto-Trading, keine Anlageberatung. Margin und Kosten sind Schätzungen; bei Kurslücken kann der Verlust größer sein. Die Liquidation ist nur eine Schätzung (siehe Lektion 6) – jede Börse berechnet sie anders.</div>
-    <div>Lotwise v1.6.5 · <a href="./" data-i18n="navCalc">Rechner</a> · <a href="trade/" data-i18n="navTrade">Üben</a> · <a href="journal/" data-i18n="navJournal">Journal</a> · <a href="markets/" data-i18n="navMarkets">Markt heute</a> · <a href="news/" data-i18n="navNews">News</a> · <a href="kontakt/" data-i18n="navContact">Kontakt</a> · <a href="datenschutz/" data-i18n="navPrivacy">Datenschutz</a> · <a href="https://github.com/denizyaman752-commits/trading-companion">GitHub</a> · <a href="https://github.com/denizyaman752-commits/trading-companion/issues" data-i18n="bug">Fehler melden</a> · <a href="https://github.com/Lotwise-app/lotwise-app.github.io/issues/new?template=translation.yml" data-i18n="reportTranslation">Übersetzungsfehler melden</a></div>
+    <div>Lotwise v1.6.6 · <a href="./" data-i18n="navCalc">Rechner</a> · <a href="trade/" data-i18n="navTrade">Üben</a> · <a href="journal/" data-i18n="navJournal">Journal</a> · <a href="markets/" data-i18n="navMarkets">Markt heute</a> · <a href="news/" data-i18n="navNews">News</a> · <a href="kontakt/" data-i18n="navContact">Kontakt</a> · <a href="datenschutz/" data-i18n="navPrivacy">Datenschutz</a> · <a href="https://github.com/denizyaman752-commits/trading-companion">GitHub</a> · <a href="https://github.com/denizyaman752-commits/trading-companion/issues" data-i18n="bug">Fehler melden</a> · <a href="https://github.com/Lotwise-app/lotwise-app.github.io/issues/new?template=translation.yml" data-i18n="reportTranslation">Übersetzungsfehler melden</a></div>
   </div>
 </footer>
 <script src="../engine.js?v=c8d100cb"></script>
@@ -395,15 +395,17 @@ var __spreadProps = (a, b) => __defProps(a, __getOwnPropDescs(b));
       values.ps.exchange = calcEx;
       applyExchangeFeeDefaults2(calcEx);
       marketDataEx = calcEx;
-      loadPairSpec(pair);
       if (!userEditedPs) {
         clearPsLevels2();
         priceAwaitingLive = true;
         netNote = t("priceLoading");
         showNetNote2();
         compute2();
-        seedExamplePrices(pair);
-      } else compute2();
+        loadPairSpec(pair).finally(() => seedExamplePrices(pair));
+      } else {
+        loadPairSpec(pair);
+        compute2();
+      }
     });
     const pairSel = box.querySelector("#i_pair");
     if (pairSel) pairSel.addEventListener("change", () => {
@@ -415,15 +417,17 @@ var __spreadProps = (a, b) => __defProps(a, __getOwnPropDescs(b));
       }
       ensureExchangeForPair2(pair);
       renderFields2();
-      loadPairSpec(pair);
       if (!userEditedPs) {
         clearPsLevels2();
         priceAwaitingLive = true;
         netNote = t("priceLoading");
         showNetNote2();
         compute2();
-        seedExamplePrices(pair);
-      } else compute2();
+        loadPairSpec(pair).finally(() => seedExamplePrices(pair));
+      } else {
+        loadPairSpec(pair);
+        compute2();
+      }
     });
     box.querySelectorAll("[data-risk-unit]").forEach((btn) => btn.addEventListener("click", () => setRiskUnit2(btn.dataset.riskUnit)));
     const liveBtn = box.querySelector("#livePriceBtn");
@@ -2281,6 +2285,11 @@ var __spreadProps = (a, b) => __defProps(a, __getOwnPropDescs(b));
       values.ps.exchange = calcEx;
       marketDataEx = calcEx;
     }
+    if (typeof Paper !== "undefined" && Paper.isExchangeBlocked && Paper.isExchangeBlocked("binance")) {
+      calcEx = "okx";
+      values.ps.exchange = calcEx;
+      marketDataEx = "okx";
+    }
     ensureExchangeForPair2(pair);
   } catch (e) {
   }
@@ -2375,14 +2384,12 @@ var __spreadProps = (a, b) => __defProps(a, __getOwnPropDescs(b));
     } catch (e) {
       if (preferred !== "okx") {
         try {
-          return await fromOkx();
+          const got = await fromOkx();
+          if (typeof Paper !== "undefined" && Paper.setExchangeBlocked) {
+            Paper.setExchangeBlocked(preferred, true);
+          }
+          return got;
         } catch (e2) {
-        }
-      }
-      if (preferred !== "binance") {
-        try {
-          return await fromAdapter("binance");
-        } catch (e3) {
         }
       }
       throw e;
@@ -2414,9 +2421,6 @@ var __spreadProps = (a, b) => __defProps(a, __getOwnPropDescs(b));
       const got = await fetchTickerPriceOnly(base);
       if (my !== seedSeq || userEditedPs) return;
       marketDataEx = got.exId || calcEx || "binance";
-      if (got.exId === "okx" && calcEx && calcEx !== "okx" && typeof Paper !== "undefined") {
-        Paper.setExchangeBlocked(calcEx, true);
-      }
       const levels = exampleTradeLevels({ side, entry: got.price, tick: got.tick });
       writePsLevels2(levels);
       stopCoach = false;
@@ -2538,6 +2542,7 @@ var __spreadProps = (a, b) => __defProps(a, __getOwnPropDescs(b));
         return;
       }
       if (exId === "binance") {
+        if (Paper.isExchangeBlocked("binance")) throw new Error("BINANCE_BLOCKED");
         if (!binanceInfo) {
           const res2 = await fetch(E.specUrl());
           if (!res2.ok) throw httpErrFromRes2(res2, await res2.text().catch(() => ""));
@@ -2587,7 +2592,7 @@ var __spreadProps = (a, b) => __defProps(a, __getOwnPropDescs(b));
         }
         return;
       }
-      if (preferred !== "binance" && exchangesForPair2(base).indexOf("binance") >= 0) {
+      if (preferred !== "binance" && !Paper.isExchangeBlocked("binance") && exchangesForPair2(base).indexOf("binance") >= 0) {
         try {
           await tryEx("binance");
           return;
@@ -2771,8 +2776,7 @@ var __spreadProps = (a, b) => __defProps(a, __getOwnPropDescs(b));
     renderFields2();
     compute2();
     if (tab === "ps") {
-      loadPairSpec(pair);
-      seedExamplePrices(pair);
+      loadPairSpec(pair).finally(() => seedExamplePrices(pair));
     }
   });
   $("#copyBtn").addEventListener("click", () => {
@@ -2832,8 +2836,7 @@ var __spreadProps = (a, b) => __defProps(a, __getOwnPropDescs(b));
     compute2();
   }
   if (tab === "ps") {
-    loadPairSpec(pair);
-    seedExamplePrices(pair);
+    loadPairSpec(pair).finally(() => seedExamplePrices(pair));
   }
 }
 </script>
@@ -2845,5 +2848,5 @@ var __spreadProps = (a, b) => __defProps(a, __getOwnPropDescs(b));
 <script src="../lotwise-config.js?v=f416a5ed"></script>
 <script src="../help-data.js?v=02edf4e2"></script>
 <script src="../lotwise-chat.js?v=849deb95"></script>
-<script src="../lotwise-help.js?v=4f6f6624"></script>
+<script src="../lotwise-help.js?v=dc5b7e21"></script>
 </body></html>

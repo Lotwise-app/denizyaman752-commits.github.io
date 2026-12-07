@@ -1,5 +1,22 @@
 # Changelog
 
+## v1.6.6
+
+### Help assistant
+- Fixed `chatAvailable` boolean shadowing the `chatAvailable()` function (`chatAvailable is not a function`), which silently broke Live-Chat queries.
+- Renamed the UI flag to `showLiveChatBtn`; configuration checks go through `isChatConfigured()`.
+- Chat intents (Live-Chat / chat / sohbet / دردشة / …) without a TAWK id return `chatUnavailable` with a GitHub/Fiverr message in all 7 languages and a Contact link; when configured, show the chat answer plus a live-chat action.
+- `ask()` and `addBotFromResult` never leave a blank answer (fallback to `t.empty` + Contact).
+- `LotwiseHelp.isChatQuery` is exposed for tests and callers.
+
+### Calculator console
+- If Binance is already blocked at init, `calcEx` / `marketDataEx` start on OKX.
+- `fetchTickerPriceOnly`: on preferred failure try OKX and only then `setExchangeBlocked(preferred, true)`; both-down does not set `lw_binance_blocked`. No Binance probe after another venue’s network failure.
+- `loadPairSpec` skips `tryEx('binance')` when already blocked; `loadPairSpec(pair).finally(() => seedExamplePrices(pair))` so the block flag can land before ticker seed.
+
+### Site chrome
+- Service worker cache `lotwise-v1.6.6`.
+
 ## v1.6.5
 
 ### Live-Chat

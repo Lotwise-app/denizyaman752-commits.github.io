@@ -1,0 +1,158 @@
+#!/usr/bin/env node
+/**
+ * Help assistant unit tests in node:vm with a stub document (readyState=loading)
+ * so UI mount is deferred and LotwiseHelp.ask stays callable.
+ */
+const fs = require("fs");
+const path = require("path");
+const vm = require("node:vm");
+
+const ROOT = path.resolve(__dirname, "..");
+
+let failed = 0;
+let passed = 0;
+
+function ok(cond, msg) {
+  if (cond) passed += 1;
+  else {
+    failed += 1;
+    console.log("FAIL " + msg);
+  }
+}
+
+function stubEl(tag) {
+  const kids = [];
+  const el = {
+    tagName: String(tag || "div").toUpperCase(),
+    style: {},
+    children: kids,
+    childNodes: kids,
+    attributes: {},
+    hidden: false,
+    textContent: "",
+    innerHTML: "",
+    className: "",
+    id: "",
+    value: "",
+    dataset: {},
+    appendChild: function (c) { kids.push(c); return c; },
+    querySelector: function () { return stubEl("div"); },
+    querySelectorAll: function () { return []; },
+    addEventListener: function () {},
+    setAttribute: function (k, v) { this.attributes[k] = v; if (k === "id") this.id = v; },
+    getAttribute: function (k) { return this.attributes[k] || null; },
+    removeAttribute: function (k) { delete this.attributes[k]; }
+  };
+  return el;
+}
+
+function loadHelp(lang, opts) {
+  opts = opts || {};
+  const head = stubEl("head");
+  const body = stubEl("body");
+  const doc = {
+    readyState: "loading",
+    documentElement: {
+      getAttribute: function (k) { return k === "lang" ? lang : null; },
+      setAttribute: function () {}
+    },
+    head: head,
+    body: body,
+    createElement: function (tag) { return stubEl(tag); },
+    addEventListener: function () {},
+    getElementById: function () { return null; },
+    querySelector: function () { return null; }
+  };
+  const ctx = {
+    console: console,
+    Math: Math,
+    Number: Number,
+    String: String,
+    Array: Array,
+    Object: Object,
+    Boolean: Boolean,
+    JSON: JSON,
+    Error: Error,
+    RegExp: RegExp,
+    Date: Date,
+    parseInt: parseInt,
+    parseFloat: parseFloat,
+    isNaN: isNaN,
+    isFinite: isFinite,
+    Infinity: Infinity,
+    NaN: NaN,
+    undefined: undefined,
+    document: doc,
+    window: {},
+    LOTWISE_HELP_DATA: undefined,
+    LOTWISE_CONFIG: { TAWK_PROPERTY_ID: "", TAWK_ID: "" }
+  };
+  ctx.window = ctx;
+  if (opts.tawkId) {
+    ctx.__LW_TAWK_ID = opts.tawkId;
+    ctx.window.__LW_TAWK_ID = opts.tawkId;
+  }
+  vm.createContext(ctx);
+  function run(rel) {
+    const code = fs.readFileSync(path.join(ROOT, rel), "utf8");
+    vm.runInContext(code, ctx, { filename: rel });
+  }
+  run("src/lotwise-config.js");
+  run("src/help-data.js");
+  run("src/lotwise-chat.js");
+  run("src/lotwise-help.js");
+  return ctx;
+}
+
+{
+  const ctx = loadHelp("de");
+  ok(typeof ctx.LotwiseHelp === "object", "LotwiseHelp exported");
+  ok(typeof ctx.LotwiseHelp.ask === "function", "ask is function");
+  ok(typeof ctx.LotwiseHelp.isChatQuery === "function", "isChatQuery exposed");
+  ok(ctx.LotwiseHelp.isChatQuery("Live-Chat"), "isChatQuery Live-Chat");
+  ok(ctx.LotwiseHelp.isChatQuery("sohbet"), "isChatQuery sohbet");
+  ok(ctx.LotwiseHelp.isChatQuery("دردشة"), "isChatQuery Arabic");
+  ok(!ctx.LotwiseChat.available(), "chat not configured by default");
+
+  const live = ctx.LotwiseHelp.ask("Live-Chat");
+  ok(live && live.type === "chatUnavailable", "Live-Chat → chatUnavailable when unset");
+  ok(!!(live && live.answer && String(live.answer).trim()), "Live-Chat answer non-empty");
+  ok(live.answer === "Ein Live-Chat ist gerade nicht verfügbar. Schreib uns über GitHub oder Fiverr.",
+    "DE unavailable sentence exact");
+  ok(live.link && /kontakt/i.test(live.link.href), "unavailable has kontakt link");
+  ok(live.link && live.link.label, "unavailable has contact label");
+
+  const chat = ctx.LotwiseHelp.ask("chat");
+  ok(chat.type === "chatUnavailable" && chat.answer && chat.answer.trim(), "chat query non-empty");
+
+  const blank = ctx.LotwiseHelp.ask("   ");
+  ok(blank.type === "empty" && blank.answer && blank.answer.trim(), "blank query never-empty fallback");
+  ok(blank.link && /kontakt/i.test(blank.link.href), "blank fallback contact link");
+
+  const unknown = ctx.LotwiseHelp.ask("qxvzwplmbfkjhytg");
+  ok(unknown.type === "empty" && unknown.answer && unknown.answer.trim(), "unknown never-empty fallback");
+  ok(unknown.link && /kontakt/i.test(unknown.link.href), "unknown fallback contact link");
+
+  // Hit path always has answer text
+  const hit = ctx.LotwiseHelp.ask("Was ist Liquidation?");
+  ok(hit.type === "hit" && hit.answer && hit.answer.trim(), "known hit has answer");
+}
+
+{
+  const ctx = loadHelp("en", { tawkId: "testprop/testwidget" });
+  ok(ctx.LotwiseChat.available(), "configured with __LW_TAWK_ID");
+  const live = ctx.LotwiseHelp.ask("Live chat please");
+  ok(live.type === "chat", "configured → chat type");
+  ok(live.action && live.action.kind === "liveChat", "configured → liveChat action");
+  ok(live.answer && live.answer.trim(), "configured chat answer non-empty");
+}
+
+{
+  const ctx = loadHelp("en");
+  const en = ctx.LotwiseHelp.ask("live chat");
+  ok(en.answer === "Live chat is not available right now. Write to us via GitHub or Fiverr.",
+    "EN unavailable sentence exact");
+}
+
+console.log(passed + " passed, " + failed + " failed");
+process.exit(failed ? 1 : 0);

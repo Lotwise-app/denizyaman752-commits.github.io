@@ -287,7 +287,7 @@
     return false;
   }
 
-  function chatAvailable() {
+  function isChatConfigured() {
     return typeof window.LotwiseChat !== "undefined" &&
       window.LotwiseChat.available && window.LotwiseChat.available();
   }
@@ -305,6 +305,28 @@
     return map[lang] || map.en;
   }
 
+  function chatUnavailableCopy() {
+    var map = {
+      en: "Live chat is not available right now. Write to us via GitHub or Fiverr.",
+      de: "Ein Live-Chat ist gerade nicht verfügbar. Schreib uns über GitHub oder Fiverr.",
+      tr: "Canlı sohbet şu anda kullanılamıyor. Bize GitHub veya Fiverr üzerinden yazın.",
+      ar: "المحادثة المباشرة غير متاحة حالياً. راسلنا عبر GitHub أو Fiverr.",
+      es: "El chat en vivo no está disponible ahora. Escríbenos por GitHub o Fiverr.",
+      ru: "Онлайн-чат сейчас недоступен. Напишите нам через GitHub или Fiverr.",
+      pt: "O chat ao vivo não está disponível agora. Escreva-nos via GitHub ou Fiverr."
+    };
+    return map[lang] || map.en;
+  }
+
+  function emptyResult(query) {
+    return {
+      type: "empty",
+      query: query || "",
+      answer: t.empty,
+      link: { href: localePath("/kontakt/"), label: t.contact }
+    };
+  }
+
   function byId(id) {
     var data = typeof LOTWISE_HELP_DATA !== "undefined" ? LOTWISE_HELP_DATA : [];
     for (var i = 0; i < data.length; i++) if (data[i].id === id) return data[i];
@@ -313,7 +335,7 @@
 
   function ask(query) {
     var q = String(query || "").trim();
-    if (!q) return { type: "empty", query: q };
+    if (!q) return emptyResult(q);
     if (isRefuse(q)) {
       return {
         type: "refuse",
@@ -322,9 +344,9 @@
         link: { href: localePath("/#"), label: t.calcLink }
       };
     }
-    // Live-chat intent: action button when configured, else Contact — never a circular tip.
+    // Live-chat intent: action button when configured, else contact — never a circular tip.
     if (isChatQuery(q)) {
-      if (chatAvailable()) {
+      if (isChatConfigured()) {
         return {
           type: "chat",
           query: q,
@@ -333,22 +355,17 @@
         };
       }
       return {
-        type: "empty",
+        type: "chatUnavailable",
         query: q,
-        answer: t.empty,
+        answer: chatUnavailableCopy(),
         link: { href: localePath("/kontakt/"), label: t.contact }
       };
     }
     var hits = search(q, 5);
-    if (!hits.length) {
-      return {
-        type: "empty",
-        query: q,
-        answer: t.empty,
-        link: { href: localePath("/kontakt/"), label: t.contact }
-      };
-    }
+    if (!hits.length) return emptyResult(q);
     var best = hits[0].entry;
+    var answer = (best.a && (best.a[lang] || best.a.en)) || "";
+    if (!String(answer).trim()) return emptyResult(q);
     var related = [];
     var seen = {};
     seen[best.id] = true;
@@ -365,7 +382,7 @@
       type: "hit",
       query: q,
       entry: best,
-      answer: best.a[lang] || best.a.en,
+      answer: answer,
       question: best.q[lang] || best.q.en,
       link: best.link ? {
         href: localePath(best.link.path || best.link.href),
@@ -383,6 +400,7 @@
     search: search,
     ask: ask,
     isRefuse: isRefuse,
+    isChatQuery: isChatQuery,
     localePath: localePath,
     dataCount: function () {
       return (typeof LOTWISE_HELP_DATA !== "undefined") ? LOTWISE_HELP_DATA.length : 0;
@@ -455,12 +473,12 @@
   panel.hidden = true;
   panel.setAttribute("role", "dialog");
   panel.setAttribute("aria-label", t.title);
-  var chatAvailable = typeof window.LotwiseChat !== "undefined" && window.LotwiseChat.available && window.LotwiseChat.available();
+  var showLiveChatBtn = isChatConfigured();
   var chatLabel = (window.LotwiseChat && window.LotwiseChat.helpLabel && window.LotwiseChat.helpLabel()) || t.liveChat;
   panel.innerHTML =
     '<div id="lwHelpHead"><h2>' + t.title + '</h2><button type="button" id="lwHelpClose">' + t.close + "</button></div>" +
     '<div id="lwHelpLog" aria-live="polite"></div>' +
-    (chatAvailable ? '<button type="button" id="lwHelpChatBtn">' + chatLabel + "</button>" : "") +
+    (showLiveChatBtn ? '<button type="button" id="lwHelpChatBtn">' + chatLabel + "</button>" : "") +
     '<form id="lwHelpForm" autocomplete="off"><input id="lwHelpInput" type="text" maxlength="240" placeholder="' +
     t.placeholder.replace(/"/g, "&quot;") + '"><button type="submit">' + t.send + "</button></form>";
 
@@ -484,7 +502,7 @@
   function addBotFromResult(res) {
     var b = el("div", "bubble");
     var p = el("div", "", "");
-    p.textContent = res.answer;
+    p.textContent = (res && res.answer) ? res.answer : t.empty;
     b.appendChild(p);
     var meta = el("div", "meta");
     if (res.action && res.action.kind === "liveChat") {

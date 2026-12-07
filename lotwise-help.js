@@ -268,7 +268,7 @@
     if (/\bчат\b/.test(q) || String(query).toLowerCase().indexOf("\u0447\u0430\u0442") >= 0) return true;
     return false;
   }
-  function chatAvailable() {
+  function isChatConfigured() {
     return typeof window.LotwiseChat !== "undefined" && window.LotwiseChat.available && window.LotwiseChat.available();
   }
   function chatAnswerCopy() {
@@ -283,6 +283,26 @@
     };
     return map[lang] || map.en;
   }
+  function chatUnavailableCopy() {
+    var map = {
+      en: "Live chat is not available right now. Write to us via GitHub or Fiverr.",
+      de: "Ein Live-Chat ist gerade nicht verf\xFCgbar. Schreib uns \xFCber GitHub oder Fiverr.",
+      tr: "Canl\u0131 sohbet \u015Fu anda kullan\u0131lam\u0131yor. Bize GitHub veya Fiverr \xFCzerinden yaz\u0131n.",
+      ar: "\u0627\u0644\u0645\u062D\u0627\u062F\u062B\u0629 \u0627\u0644\u0645\u0628\u0627\u0634\u0631\u0629 \u063A\u064A\u0631 \u0645\u062A\u0627\u062D\u0629 \u062D\u0627\u0644\u064A\u0627\u064B. \u0631\u0627\u0633\u0644\u0646\u0627 \u0639\u0628\u0631 GitHub \u0623\u0648 Fiverr.",
+      es: "El chat en vivo no est\xE1 disponible ahora. Escr\xEDbenos por GitHub o Fiverr.",
+      ru: "\u041E\u043D\u043B\u0430\u0439\u043D-\u0447\u0430\u0442 \u0441\u0435\u0439\u0447\u0430\u0441 \u043D\u0435\u0434\u043E\u0441\u0442\u0443\u043F\u0435\u043D. \u041D\u0430\u043F\u0438\u0448\u0438\u0442\u0435 \u043D\u0430\u043C \u0447\u0435\u0440\u0435\u0437 GitHub \u0438\u043B\u0438 Fiverr.",
+      pt: "O chat ao vivo n\xE3o est\xE1 dispon\xEDvel agora. Escreva-nos via GitHub ou Fiverr."
+    };
+    return map[lang] || map.en;
+  }
+  function emptyResult(query) {
+    return {
+      type: "empty",
+      query: query || "",
+      answer: t.empty,
+      link: { href: localePath("/kontakt/"), label: t.contact }
+    };
+  }
   function byId(id) {
     var data = typeof LOTWISE_HELP_DATA !== "undefined" ? LOTWISE_HELP_DATA : [];
     for (var i = 0; i < data.length; i++) if (data[i].id === id) return data[i];
@@ -290,7 +310,7 @@
   }
   function ask(query) {
     var q = String(query || "").trim();
-    if (!q) return { type: "empty", query: q };
+    if (!q) return emptyResult(q);
     if (isRefuse(q)) {
       return {
         type: "refuse",
@@ -300,7 +320,7 @@
       };
     }
     if (isChatQuery(q)) {
-      if (chatAvailable()) {
+      if (isChatConfigured()) {
         return {
           type: "chat",
           query: q,
@@ -309,22 +329,17 @@
         };
       }
       return {
-        type: "empty",
+        type: "chatUnavailable",
         query: q,
-        answer: t.empty,
+        answer: chatUnavailableCopy(),
         link: { href: localePath("/kontakt/"), label: t.contact }
       };
     }
     var hits = search(q, 5);
-    if (!hits.length) {
-      return {
-        type: "empty",
-        query: q,
-        answer: t.empty,
-        link: { href: localePath("/kontakt/"), label: t.contact }
-      };
-    }
+    if (!hits.length) return emptyResult(q);
     var best = hits[0].entry;
+    var answer = best.a && (best.a[lang] || best.a.en) || "";
+    if (!String(answer).trim()) return emptyResult(q);
     var related = [];
     var seen = {};
     seen[best.id] = true;
@@ -347,7 +362,7 @@
       type: "hit",
       query: q,
       entry: best,
-      answer: best.a[lang] || best.a.en,
+      answer,
       question: best.q[lang] || best.q.en,
       link: best.link ? {
         href: localePath(best.link.path || best.link.href),
@@ -364,6 +379,7 @@
     search,
     ask,
     isRefuse,
+    isChatQuery,
     localePath,
     dataCount: function() {
       return typeof LOTWISE_HELP_DATA !== "undefined" ? LOTWISE_HELP_DATA.length : 0;
@@ -431,9 +447,9 @@
   panel.hidden = true;
   panel.setAttribute("role", "dialog");
   panel.setAttribute("aria-label", t.title);
-  var chatAvailable = typeof window.LotwiseChat !== "undefined" && window.LotwiseChat.available && window.LotwiseChat.available();
+  var showLiveChatBtn = isChatConfigured();
   var chatLabel = window.LotwiseChat && window.LotwiseChat.helpLabel && window.LotwiseChat.helpLabel() || t.liveChat;
-  panel.innerHTML = '<div id="lwHelpHead"><h2>' + t.title + '</h2><button type="button" id="lwHelpClose">' + t.close + '</button></div><div id="lwHelpLog" aria-live="polite"></div>' + (chatAvailable ? '<button type="button" id="lwHelpChatBtn">' + chatLabel + "</button>" : "") + '<form id="lwHelpForm" autocomplete="off"><input id="lwHelpInput" type="text" maxlength="240" placeholder="' + t.placeholder.replace(/"/g, "&quot;") + '"><button type="submit">' + t.send + "</button></form>";
+  panel.innerHTML = '<div id="lwHelpHead"><h2>' + t.title + '</h2><button type="button" id="lwHelpClose">' + t.close + '</button></div><div id="lwHelpLog" aria-live="polite"></div>' + (showLiveChatBtn ? '<button type="button" id="lwHelpChatBtn">' + chatLabel + "</button>" : "") + '<form id="lwHelpForm" autocomplete="off"><input id="lwHelpInput" type="text" maxlength="240" placeholder="' + t.placeholder.replace(/"/g, "&quot;") + '"><button type="submit">' + t.send + "</button></form>";
   var log = null;
   var input = null;
   function el(tag, cls, html) {
@@ -451,7 +467,7 @@
   function addBotFromResult(res) {
     var b = el("div", "bubble");
     var p = el("div", "", "");
-    p.textContent = res.answer;
+    p.textContent = res && res.answer ? res.answer : t.empty;
     b.appendChild(p);
     var meta = el("div", "meta");
     if (res.action && res.action.kind === "liveChat") {
