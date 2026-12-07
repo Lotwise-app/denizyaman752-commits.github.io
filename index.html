@@ -227,7 +227,7 @@ footer a{color:var(--ink)}
 <footer>
   <div class="wrap">
     <div data-i18n="disclaimer">Calculation only. No signals, no auto-trading, no investment advice. Margin and costs are estimates; on price gaps the loss can be larger. Liquidation is only an estimate (see lesson 6) – each exchange calculates it differently.</div>
-    <div>Lotwise v1.4 · <span data-i18n="free">free and open source</span> (MIT) · <a href="https://github.com/denizyaman752-commits/trading-companion">GitHub</a> · <a href="https://github.com/denizyaman752-commits/trading-companion/issues" data-i18n="bug">Report a bug</a> · <a href="https://github.com/denizyaman752-commits/denizyaman752-commits.github.io/blob/main/CHANGELOG.md" data-i18n="changes">Changes</a> · <a href="kontakt/" data-i18n="navContact">Contact</a> · <a href="datenschutz/" data-i18n="navPrivacy">Privacy</a></div>
+    <div>Lotwise v1.4.1 · <span data-i18n="free">free and open source</span> (MIT) · <a href="https://github.com/denizyaman752-commits/trading-companion">GitHub</a> · <a href="https://github.com/denizyaman752-commits/trading-companion/issues" data-i18n="bug">Report a bug</a> · <a href="https://github.com/denizyaman752-commits/denizyaman752-commits.github.io/blob/main/CHANGELOG.md" data-i18n="changes">Changes</a> · <a href="kontakt/" data-i18n="navContact">Contact</a> · <a href="datenschutz/" data-i18n="navPrivacy">Privacy</a></div>
   </div>
 </footer>
 <script src="engine.js?v=c8d100cb"></script>
@@ -261,6 +261,16 @@ var __spreadProps = (a, b) => __defProps(a, __getOwnPropDescs(b));
     const th = lang === "en" ? "," : ".", dp = lang === "en" ? "." : ",";
     i = i.replace(/\B(?=(\d{3})+(?!\d))/g, th);
     return (neg ? "\u2212" : "") + i + (f ? dp + f : "");
+  }, fromInputNum2 = function(raw) {
+    return String(raw == null ? "" : raw).trim().replace(/,/g, ".");
+  }, stripTrailZeros2 = function(s) {
+    s = String(s == null ? "" : s);
+    if (s.indexOf(".") < 0) return s;
+    return s.replace(/0+$/, "").replace(/\.$/, "");
+  }, toInputNum2 = function(plain) {
+    const s = stripTrailZeros2(plain);
+    if (!s) return "";
+    return lang === "de" || lang === "tr" ? s.replace(".", ",") : s;
   }, fmtQty2 = function(d) {
     let s = d.toPlain();
     const [i, f] = s.split(".");
@@ -312,6 +322,7 @@ var __spreadProps = (a, b) => __defProps(a, __getOwnPropDescs(b));
       const hidden = grp && COLLAPSIBLE[grp] && !openGroups[grp];
       const optMark = opt ? " <small>\xB7 ".concat(esc(t("optional")), "</small>") : "";
       const hintKey = hintFor2(key);
+      const showV = key === "entry" || key === "stop" || key === "tp" || key === "exit" ? toInputNum2(fromInputNum2(v)) : v;
       if (tab === "ps" && key === "exchange") {
         const ids = typeof Paper !== "undefined" && Paper.EXCHANGE_ORDER ? Paper.EXCHANGE_ORDER : ["binance", "okx"];
         if (v === void 0 || ids.indexOf(v) < 0) v = calcEx;
@@ -329,23 +340,24 @@ var __spreadProps = (a, b) => __defProps(a, __getOwnPropDescs(b));
       }
       if (tab === "ps" && (key === "feeIn" || key === "feeOut")) {
         const feeNote = '<p class="unote" id="feeHint">'.concat(esc(t("feeDefaultHint")), "</p>");
-        return fieldShell2(key, esc(labelFor2(key)) + optMark, '<input id="i_'.concat(key, '" inputmode="decimal" value="').concat(esc(v), '">').concat(key === "feeIn" ? feeNote : ""), hintKey, hidden);
+        return fieldShell2(key, esc(labelFor2(key)) + optMark, '<input id="i_'.concat(key, '" inputmode="decimal" value="').concat(esc(showV), '">').concat(key === "feeIn" ? feeNote : ""), hintKey, hidden);
       }
       if (tab === "ps" && key === "risk") {
         const head = '<div class="riskhead"><label for="i_risk">'.concat(esc(labelFor2("risk"))).concat(optMark, ' <button type="button" class="hbtn" aria-label="').concat(esc(t("help")), ": ").concat(esc(labelFor2("risk")), '" aria-expanded="false" aria-controls="h_risk">?</button></label>\n        <div class="riskunit" role="group" aria-label="Risk unit">\n          <button type="button" data-risk-unit="%" aria-pressed="').concat(riskUnit === "%", '">%</button>\n          <button type="button" data-risk-unit="USDT" aria-pressed="').concat(riskUnit === "USDT", '">USDT</button>\n        </div></div>');
-        return '<div class="f" data-key="risk"'.concat(hidden ? " hidden" : "", ">").concat(head, '\n        <input id="i_risk" inputmode="decimal" value="').concat(esc(v), '" aria-describedby="h_risk">\n        <p class="hint" id="h_risk" hidden>').concat(esc(t(hintKey)), "</p></div>");
+        return '<div class="f" data-key="risk"'.concat(hidden ? " hidden" : "", ">").concat(head, '\n        <input id="i_risk" inputmode="decimal" value="').concat(esc(showV), '" aria-describedby="h_risk">\n        <p class="hint" id="h_risk" hidden>').concat(esc(t(hintKey)), "</p></div>");
       }
       if (tab === "ps" && key === "entry") {
-        const control = '<div class="entryrow"><input id="i_entry" inputmode="decimal" value="'.concat(esc(v), '"><button type="button" class="tbtn" id="livePriceBtn">').concat(esc(t("livePrice")), "</button></div>");
+        const control = '<div class="entryrow"><input id="i_entry" inputmode="decimal" value="'.concat(esc(showV), '"><button type="button" class="tbtn" id="livePriceBtn">').concat(esc(t("livePrice")), "</button></div>");
         return fieldShell2(key, esc(t("entry")) + optMark, control, hintKey, hidden);
       }
-      return fieldShell2(key, esc(labelFor2(key)) + optMark, '<input id="i_'.concat(key, '" inputmode="decimal" value="').concat(esc(v), '">'), hintKey, hidden);
+      return fieldShell2(key, esc(labelFor2(key)) + optMark, '<input id="i_'.concat(key, '" inputmode="decimal" value="').concat(esc(showV), '">'), hintKey, hidden);
     }).join("");
     box.querySelectorAll("input").forEach((inp) => inp.addEventListener("input", (e) => {
       const key = e.target.closest(".f").dataset.key;
-      values[tab][key] = e.target.value;
+      const raw = e.target.value;
+      values[tab][key] = key === "entry" || key === "stop" || key === "tp" || key === "exit" || key === "equity" || key === "risk" || key === "qty" || key === "lev" || key === "feeIn" || key === "feeOut" || key === "slip" || key === "fund" || key === "funding" || key === "initRisk" || key === "step" || key === "mult" || key === "minQty" || key === "minNotional" ? fromInputNum2(raw) : raw;
       if (tab === "ps" && (key === "entry" || key === "stop" || key === "tp")) userEditedPs = true;
-      if (key === "stop") syncStopCoachFromInput2(e.target.value);
+      if (key === "stop") syncStopCoachFromInput2(raw);
       groupSummary2();
       compute2();
     }));
@@ -392,7 +404,7 @@ var __spreadProps = (a, b) => __defProps(a, __getOwnPropDescs(b));
     showNetNote2();
   }, isValidStopNumber2 = function(raw) {
     try {
-      const s = String(raw == null ? "" : raw).trim().replace(",", ".");
+      const s = fromInputNum2(raw);
       if (!s) return false;
       const d = D(s);
       return d.gt("0");
@@ -465,7 +477,7 @@ var __spreadProps = (a, b) => __defProps(a, __getOwnPropDescs(b));
     compute2();
   }, levelsMatchAuto2 = function(stop, tp) {
     if (!autoLevels) return false;
-    return String(stop || "").trim() === String(autoLevels.stop) && String(tp || "").trim() === String(autoLevels.takeProfit);
+    return fromInputNum2(stop) === fromInputNum2(autoLevels.stop) && fromInputNum2(tp) === fromInputNum2(autoLevels.takeProfit);
   }, shouldClearStopsAfterLivePrice2 = function(entry, stop, tp, sd) {
     const s = String(stop || "").trim();
     const p = String(tp || "").trim();
@@ -487,16 +499,19 @@ var __spreadProps = (a, b) => __defProps(a, __getOwnPropDescs(b));
     }
     return false;
   }, writePsLevels2 = function(levels) {
-    autoLevels = { entry: levels.entry, stop: levels.stop, takeProfit: levels.takeProfit };
-    values.ps.entry = levels.entry;
-    values.ps.stop = levels.stop;
-    values.ps.tp = levels.takeProfit;
+    const entry = stripTrailZeros2(levels.entry);
+    const stop = stripTrailZeros2(levels.stop);
+    const takeProfit = stripTrailZeros2(levels.takeProfit);
+    autoLevels = { entry, stop, takeProfit };
+    values.ps.entry = entry;
+    values.ps.stop = stop;
+    values.ps.tp = takeProfit;
     const e = document.getElementById("i_entry");
     const s = document.getElementById("i_stop");
     const tp = document.getElementById("i_tp");
-    if (e) e.value = levels.entry;
-    if (s) s.value = levels.stop;
-    if (tp) tp.value = levels.takeProfit;
+    if (e) e.value = toInputNum2(entry);
+    if (s) s.value = toInputNum2(stop);
+    if (tp) tp.value = toInputNum2(takeProfit);
   }, applyFallbackLevels2 = function(base) {
     const entry = FALLBACK_ENTRY[base] || FALLBACK_ENTRY.BTC;
     const tick = FALLBACK_TICK[base] || null;
@@ -545,7 +560,7 @@ var __spreadProps = (a, b) => __defProps(a, __getOwnPropDescs(b));
     return s.replace(/0+$/, "").split(".")[1].length;
   }, val2 = function(key, required) {
     var _a;
-    const raw = ((_a = values[tab][key]) != null ? _a : "").trim();
+    const raw = fromInputNum2((_a = values[tab][key]) != null ? _a : "");
     const el = document.querySelector('.f[data-key="'.concat(key, '"]'));
     if (raw === "") {
       if (required) {
@@ -661,7 +676,7 @@ var __spreadProps = (a, b) => __defProps(a, __getOwnPropDescs(b));
     renderFields2();
     compute2();
   };
-  var fmt = fmt2, fmtQty = fmtQty2, riskPercentFromAmount = riskPercentFromAmount2, groupSummary = groupSummary2, labelFor = labelFor2, hintFor = hintFor2, fieldShell = fieldShell2, renderFields = renderFields2, isValidStopNumber = isValidStopNumber2, syncStopCoachFromInput = syncStopCoachFromInput2, showNetNote = showNetNote2, httpErrFromRes = httpErrFromRes2, applySpecToPs = applySpecToPs2, levelsMatchAuto = levelsMatchAuto2, shouldClearStopsAfterLivePrice = shouldClearStopsAfterLivePrice2, writePsLevels = writePsLevels2, applyFallbackLevels = applyFallbackLevels2, setRiskUnit = setRiskUnit2, applyExchangeFeeDefaults = applyExchangeFeeDefaults2, calcExchange = calcExchange2, decimalsFromTick = decimalsFromTick2, val = val2, riskPercentForPs = riskPercentForPs2, compute = compute2, applyLang = applyLang2;
+  var fmt = fmt2, fromInputNum = fromInputNum2, stripTrailZeros = stripTrailZeros2, toInputNum = toInputNum2, fmtQty = fmtQty2, riskPercentFromAmount = riskPercentFromAmount2, groupSummary = groupSummary2, labelFor = labelFor2, hintFor = hintFor2, fieldShell = fieldShell2, renderFields = renderFields2, isValidStopNumber = isValidStopNumber2, syncStopCoachFromInput = syncStopCoachFromInput2, showNetNote = showNetNote2, httpErrFromRes = httpErrFromRes2, applySpecToPs = applySpecToPs2, levelsMatchAuto = levelsMatchAuto2, shouldClearStopsAfterLivePrice = shouldClearStopsAfterLivePrice2, writePsLevels = writePsLevels2, applyFallbackLevels = applyFallbackLevels2, setRiskUnit = setRiskUnit2, applyExchangeFeeDefaults = applyExchangeFeeDefaults2, calcExchange = calcExchange2, decimalsFromTick = decimalsFromTick2, val = val2, riskPercentForPs = riskPercentForPs2, compute = compute2, applyLang = applyLang2;
   const T = {
     en: {
       lTitle: "Learn risk management in 10 minutes",
@@ -1577,9 +1592,10 @@ var __spreadProps = (a, b) => __defProps(a, __getOwnPropDescs(b));
         const dp = decimalsFromTick2(tick);
         let p = price;
         if (dp != null) p = D(price).toFixed(dp);
+        p = stripTrailZeros2(p);
         values.ps.entry = p;
         const inp = document.getElementById("i_entry");
-        if (inp) inp.value = p;
+        if (inp) inp.value = toInputNum2(p);
         if (netNote === t("priceFailed")) netNote = "";
         if (shouldClearStopsAfterLivePrice2(p, values.ps.stop, values.ps.tp, side)) {
           values.ps.stop = "";
@@ -1617,9 +1633,10 @@ var __spreadProps = (a, b) => __defProps(a, __getOwnPropDescs(b));
         if (dp != null) price = D(price).toFixed(dp);
       } catch (e) {
       }
+      price = stripTrailZeros2(price);
       values.ps.entry = price;
       const inp = document.getElementById("i_entry");
-      if (inp) inp.value = price;
+      if (inp) inp.value = toInputNum2(price);
       if (netNote === t("priceFailed")) netNote = "";
       if (shouldClearStopsAfterLivePrice2(price, values.ps.stop, values.ps.tp, side)) {
         values.ps.stop = "";
@@ -1791,10 +1808,10 @@ var __spreadProps = (a, b) => __defProps(a, __getOwnPropDescs(b));
 }
 </script>
 
-<script src="lotwise-pwa.js?v=ae5971a4"></script>
+<script src="lotwise-pwa.js?v=5bda737a"></script>
 <script src="lotwise-native.js?v=476421c7"></script>
 <script src="lotwise-config.js?v=c2f7352c"></script>
-<script src="help-data.js?v=97a524c2"></script>
-<script src="lotwise-help.js?v=42b20c4f"></script>
+<script src="help-data.js?v=12cf4a37"></script>
+<script src="lotwise-help.js?v=f5dc773e"></script>
 <script src="lotwise-chat.js?v=9811aaa3"></script>
 </body></html>

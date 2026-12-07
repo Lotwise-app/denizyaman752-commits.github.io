@@ -1,5 +1,12 @@
 # Changelog
 
+## v1.4.1
+
+### Live-test fixes (mobile / help / prices)
+- Mobile (&lt;760px): “Install app” is a top banner + footer row (not a floating control). “Later” or install hides it for 30 days. “Questions?” is a small round “?” bottom-right; pages keep extra bottom padding so fields stay clear at 390px.
+- Help liquidation answers (EN/DE/TR) match lesson 6: Long ≈ Entry × (1 − 1/leverage + maintenance), Short ≈ Entry × (1 + 1/leverage − maintenance), with the 45,250 example. R:R / fees / drawdown numbers aligned with lessons 3, 4 and 8.
+- Auto-filled prices drop needless trailing “.0” and show DE/TR with a comma; inputs still accept comma or dot.
+
 ## v1.4
 
 ### Help assistant

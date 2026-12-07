@@ -28,9 +28,9 @@ var LOTWISE_HELP_DATA = [
       tr: "Likidasyon nedir?"
     },
     a: {
-      en: "On futures, liquidation is when the exchange closes your position because margin is nearly gone. It is roughly Entry \xD7 (1 \u2212 1/leverage \xB1 maintenance) depending on long/short. Treat Lotwise\u2019s number as an estimate \u2013 each venue differs. Put your stop clearly before liquidation.",
-      de: "Bei Futures schlie\xDFt die B\xF6rse deine Position, wenn die Margin fast aufgebraucht ist. Grobe Formel: Entry \xD7 (1 \u2212 1/Hebel \xB1 Wartungsmargin), je nach Long/Short. Die Lotwise-Zahl ist eine Sch\xE4tzung \u2013 B\xF6rsen rechnen unterschiedlich. Stop deutlich vor der Liquidation setzen.",
-      tr: "Vadeli i\u015Flemlerde teminat neredeyse bitince borsa pozisyonu kapat\u0131r. Kabaca: Giri\u015F \xD7 (1 \u2212 1/kald\u0131ra\xE7 \xB1 bak\u0131m teminat\u0131), long/short\u2019a g\xF6re. Lotwise de\u011Feri tahmindir \u2013 borsalar farkl\u0131 hesaplar. Stop\u2019u likidasyondan \xF6nce koyun."
+      en: "On futures, liquidation is when the exchange closes your position because margin is nearly gone. On isolated margin it is roughly Long \u2248 Entry \xD7 (1 \u2212 1/leverage + maintenance) and Short \u2248 Entry \xD7 (1 + 1/leverage \u2212 maintenance). Treat Lotwise\u2019s number as an estimate \u2013 each venue differs. Put your stop clearly before liquidation. Example (lesson 6): Long 50,000 \xB7 10\xD7 \xB7 0.5% maintenance \u2192 liq \u2248 45,250.",
+      de: "Bei Futures schlie\xDFt die B\xF6rse deine Position, wenn die Margin fast aufgebraucht ist. Bei isolierter Margin gilt grob Long \u2248 Entry \xD7 (1 \u2212 1/Hebel + Wartungsmargin) und Short \u2248 Entry \xD7 (1 + 1/Hebel \u2212 Wartungsmargin). Die Lotwise-Zahl ist eine Sch\xE4tzung \u2013 B\xF6rsen rechnen unterschiedlich. Stop deutlich vor der Liquidation setzen. Beispiel (Lektion 6): Long 50.000 \xB7 10\xD7 \xB7 0,5 % Wartung \u2192 Liq \u2248 45.250.",
+      tr: "Vadeli i\u015Flemlerde teminat neredeyse bitince borsa pozisyonu kapat\u0131r. \u0130zole teminatta kabaca Long \u2248 Giri\u015F \xD7 (1 \u2212 1/kald\u0131ra\xE7 + bak\u0131m) ve Short \u2248 Giri\u015F \xD7 (1 + 1/kald\u0131ra\xE7 \u2212 bak\u0131m). Lotwise de\u011Feri tahmindir \u2013 borsalar farkl\u0131 hesaplar. Stop\u2019u likidasyondan \xF6nce koyun. \xD6rnek (ders 6): Long 50.000 \xB7 10\xD7 \xB7 %0,5 bak\u0131m \u2192 tasfiye \u2248 45.250."
     },
     keywords: {
       en: ["liquidation", "liq", "margin call", "wiped", "leverage"],
@@ -128,9 +128,9 @@ var LOTWISE_HELP_DATA = [
       tr: "Risk/\xF6d\xFCl (R:R) nedir?"
     },
     a: {
-      en: "R:R compares potential win to risked amount. Higher R:R means you need fewer winners to break even (before costs). Example: 2R \u2248 33% win rate needed. Lesson 3.",
-      de: "R:R / CRV vergleicht m\xF6glichen Gewinn mit dem Risiko. H\xF6heres R:R hei\xDFt: du brauchst weniger Treffer zum Break-even (vor Kosten). Beispiel: 2R \u2248 33 % Trefferquote. Lektion 3.",
-      tr: "R:R, olas\u0131 kazanc\u0131 riske edilen tutarla kar\u015F\u0131la\u015Ft\u0131r\u0131r. Daha y\xFCksek R:R, ba\u015Fa ba\u015F i\xE7in daha az kazanan i\u015Flem demektir (maliyet \xF6ncesi). \xD6rnek: 2R \u2248 %33. Ders 3."
+      en: "R:R compares potential win to risked amount. Higher R:R means you need fewer winners to break even (before costs). Example from lesson 3: 1R \u2192 50% winners needed \xB7 2R \u2192 33.3% \xB7 3R \u2192 25%.",
+      de: "R:R / CRV vergleicht m\xF6glichen Gewinn mit dem Risiko. H\xF6heres R:R hei\xDFt: du brauchst weniger Treffer zum Break-even (vor Kosten). Beispiel aus Lektion 3: 1R \u2192 50 % \xB7 2R \u2192 33,3 % \xB7 3R \u2192 25 %.",
+      tr: "R:R, olas\u0131 kazanc\u0131 riske edilen tutarla kar\u015F\u0131la\u015Ft\u0131r\u0131r. Daha y\xFCksek R:R, ba\u015Fa ba\u015F i\xE7in daha az kazanan i\u015Flem demektir (maliyet \xF6ncesi). Ders 3 \xF6rne\u011Fi: 1R \u2192 %50 \xB7 2R \u2192 %33,3 \xB7 3R \u2192 %25."
     },
     keywords: {
       en: ["rr", "r:r", "risk reward", "win rate", "crv"],
@@ -148,9 +148,9 @@ var LOTWISE_HELP_DATA = [
       tr: "Komisyonlar riskimi nas\u0131l etkiler?"
     },
     a: {
-      en: "Fees and slippage are charged on the whole position value, not just margin. On tight stops they can eat a large share of your planned risk. Use the fee fields in the calculator. Lesson 4.",
-      de: "Geb\xFChren und Slippage gelten auf den ganzen Positionswert, nicht nur auf die Margin. Bei engen Stops fressen sie einen gro\xDFen Teil deines geplanten Risikos. Nutze die Geb\xFChrenfelder im Rechner. Lektion 4.",
-      tr: "Komisyon ve kayma t\xFCm pozisyon de\u011Feri \xFCzerinden al\u0131n\u0131r, yaln\u0131zca teminattan de\u011Fil. Dar stoplarda planlanan riskin b\xFCy\xFCk k\u0131sm\u0131n\u0131 yer. Hesaplay\u0131c\u0131daki komisyon alanlar\u0131n\u0131 kullan\u0131n. Ders 4."
+      en: "Fees and slippage are charged on the whole position value, not just margin. On tight stops they can eat a large share of your planned risk. Lesson 4 example: 500 USDT position \xB7 0.05% fee in and out = 0.50 USDT = 5% of a 10 USDT risk.",
+      de: "Geb\xFChren und Slippage gelten auf den ganzen Positionswert, nicht nur auf die Margin. Bei engen Stops fressen sie einen gro\xDFen Teil deines geplanten Risikos. Beispiel Lektion 4: 500 USDT Position \xB7 0,05 % Geb\xFChr rein und raus = 0,50 USDT = 5 % eines 10-USDT-Risikos.",
+      tr: "Komisyon ve kayma t\xFCm pozisyon de\u011Feri \xFCzerinden al\u0131n\u0131r, yaln\u0131zca teminattan de\u011Fil. Dar stoplarda planlanan riskin b\xFCy\xFCk k\u0131sm\u0131n\u0131 yer. Ders 4 \xF6rne\u011Fi: 500 USDT pozisyon \xB7 %0,05 komisyon giri\u015F ve \xE7\u0131k\u0131\u015F = 0,50 USDT = 10 USDT riskin %5\u2019i."
     },
     keywords: {
       en: ["fees", "commission", "taker", "maker", "costs"],
@@ -228,9 +228,9 @@ var LOTWISE_HELP_DATA = [
       tr: "Neden i\u015Flem ba\u015F\u0131na risk k\xFC\xE7\xFCk tutulur?"
     },
     a: {
-      en: "Losses need larger percentage gains to recover (\u221220% needs +25%). Small risk per trade softens drawdowns. Lesson 8.",
-      de: "Verluste brauchen gr\xF6\xDFere %-Gewinne zur Erholung (\u221220 % braucht +25 %). Kleines Risiko pro Trade d\xE4mpft Drawdowns. Lektion 8.",
-      tr: "Kay\u0131plar toparlanmak i\xE7in daha b\xFCy\xFCk % kazan\xE7 ister (\u2212%20 i\xE7in +%25). \u0130\u015Flem ba\u015F\u0131na k\xFC\xE7\xFCk risk d\xFC\u015F\xFC\u015Fleri yumu\u015Fat\u0131r. Ders 8."
+      en: "Losses need larger percentage gains to recover. Lesson 8: \u221210% \u2192 +11.1% \xB7 \u221220% \u2192 +25% \xB7 \u221230% \u2192 +42.9% \xB7 \u221250% \u2192 +100%. Small risk per trade softens drawdowns.",
+      de: "Verluste brauchen gr\xF6\xDFere %-Gewinne zur Erholung. Lektion 8: \u221210 % \u2192 +11,1 % \xB7 \u221220 % \u2192 +25 % \xB7 \u221230 % \u2192 +42,9 % \xB7 \u221250 % \u2192 +100 %. Kleines Risiko pro Trade d\xE4mpft Drawdowns.",
+      tr: "Kay\u0131plar toparlanmak i\xE7in daha b\xFCy\xFCk % kazan\xE7 ister. Ders 8: \u2212%10 \u2192 +%11,1 \xB7 \u2212%20 \u2192 +%25 \xB7 \u2212%30 \u2192 +%42,9 \xB7 \u2212%50 \u2192 +%100. \u0130\u015Flem ba\u015F\u0131na k\xFC\xE7\xFCk risk d\xFC\u015F\xFC\u015Fleri yumu\u015Fat\u0131r."
     },
     keywords: {
       en: ["drawdown", "recovery", "compound", "small risk"],

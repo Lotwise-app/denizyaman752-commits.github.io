@@ -31,9 +31,9 @@ var LOTWISE_HELP_DATA = [
       tr: "Likidasyon nedir?"
     },
     a: {
-      en: "On futures, liquidation is when the exchange closes your position because margin is nearly gone. It is roughly Entry × (1 − 1/leverage ± maintenance) depending on long/short. Treat Lotwise’s number as an estimate – each venue differs. Put your stop clearly before liquidation.",
-      de: "Bei Futures schließt die Börse deine Position, wenn die Margin fast aufgebraucht ist. Grobe Formel: Entry × (1 − 1/Hebel ± Wartungsmargin), je nach Long/Short. Die Lotwise-Zahl ist eine Schätzung – Börsen rechnen unterschiedlich. Stop deutlich vor der Liquidation setzen.",
-      tr: "Vadeli işlemlerde teminat neredeyse bitince borsa pozisyonu kapatır. Kabaca: Giriş × (1 − 1/kaldıraç ± bakım teminatı), long/short’a göre. Lotwise değeri tahmindir – borsalar farklı hesaplar. Stop’u likidasyondan önce koyun."
+      en: "On futures, liquidation is when the exchange closes your position because margin is nearly gone. On isolated margin it is roughly Long ≈ Entry × (1 − 1/leverage + maintenance) and Short ≈ Entry × (1 + 1/leverage − maintenance). Treat Lotwise’s number as an estimate – each venue differs. Put your stop clearly before liquidation. Example (lesson 6): Long 50,000 · 10× · 0.5% maintenance → liq ≈ 45,250.",
+      de: "Bei Futures schließt die Börse deine Position, wenn die Margin fast aufgebraucht ist. Bei isolierter Margin gilt grob Long ≈ Entry × (1 − 1/Hebel + Wartungsmargin) und Short ≈ Entry × (1 + 1/Hebel − Wartungsmargin). Die Lotwise-Zahl ist eine Schätzung – Börsen rechnen unterschiedlich. Stop deutlich vor der Liquidation setzen. Beispiel (Lektion 6): Long 50.000 · 10× · 0,5 % Wartung → Liq ≈ 45.250.",
+      tr: "Vadeli işlemlerde teminat neredeyse bitince borsa pozisyonu kapatır. İzole teminatta kabaca Long ≈ Giriş × (1 − 1/kaldıraç + bakım) ve Short ≈ Giriş × (1 + 1/kaldıraç − bakım). Lotwise değeri tahmindir – borsalar farklı hesaplar. Stop’u likidasyondan önce koyun. Örnek (ders 6): Long 50.000 · 10× · %0,5 bakım → tasfiye ≈ 45.250."
     },
     keywords: {
       en: ["liquidation", "liq", "margin call", "wiped", "leverage"],
@@ -131,9 +131,9 @@ var LOTWISE_HELP_DATA = [
       tr: "Risk/ödül (R:R) nedir?"
     },
     a: {
-      en: "R:R compares potential win to risked amount. Higher R:R means you need fewer winners to break even (before costs). Example: 2R ≈ 33% win rate needed. Lesson 3.",
-      de: "R:R / CRV vergleicht möglichen Gewinn mit dem Risiko. Höheres R:R heißt: du brauchst weniger Treffer zum Break-even (vor Kosten). Beispiel: 2R ≈ 33 % Trefferquote. Lektion 3.",
-      tr: "R:R, olası kazancı riske edilen tutarla karşılaştırır. Daha yüksek R:R, başa baş için daha az kazanan işlem demektir (maliyet öncesi). Örnek: 2R ≈ %33. Ders 3."
+      en: "R:R compares potential win to risked amount. Higher R:R means you need fewer winners to break even (before costs). Example from lesson 3: 1R → 50% winners needed · 2R → 33.3% · 3R → 25%.",
+      de: "R:R / CRV vergleicht möglichen Gewinn mit dem Risiko. Höheres R:R heißt: du brauchst weniger Treffer zum Break-even (vor Kosten). Beispiel aus Lektion 3: 1R → 50 % · 2R → 33,3 % · 3R → 25 %.",
+      tr: "R:R, olası kazancı riske edilen tutarla karşılaştırır. Daha yüksek R:R, başa baş için daha az kazanan işlem demektir (maliyet öncesi). Ders 3 örneği: 1R → %50 · 2R → %33,3 · 3R → %25."
     },
     keywords: {
       en: ["rr", "r:r", "risk reward", "win rate", "crv"],
@@ -151,9 +151,9 @@ var LOTWISE_HELP_DATA = [
       tr: "Komisyonlar riskimi nasıl etkiler?"
     },
     a: {
-      en: "Fees and slippage are charged on the whole position value, not just margin. On tight stops they can eat a large share of your planned risk. Use the fee fields in the calculator. Lesson 4.",
-      de: "Gebühren und Slippage gelten auf den ganzen Positionswert, nicht nur auf die Margin. Bei engen Stops fressen sie einen großen Teil deines geplanten Risikos. Nutze die Gebührenfelder im Rechner. Lektion 4.",
-      tr: "Komisyon ve kayma tüm pozisyon değeri üzerinden alınır, yalnızca teminattan değil. Dar stoplarda planlanan riskin büyük kısmını yer. Hesaplayıcıdaki komisyon alanlarını kullanın. Ders 4."
+      en: "Fees and slippage are charged on the whole position value, not just margin. On tight stops they can eat a large share of your planned risk. Lesson 4 example: 500 USDT position · 0.05% fee in and out = 0.50 USDT = 5% of a 10 USDT risk.",
+      de: "Gebühren und Slippage gelten auf den ganzen Positionswert, nicht nur auf die Margin. Bei engen Stops fressen sie einen großen Teil deines geplanten Risikos. Beispiel Lektion 4: 500 USDT Position · 0,05 % Gebühr rein und raus = 0,50 USDT = 5 % eines 10-USDT-Risikos.",
+      tr: "Komisyon ve kayma tüm pozisyon değeri üzerinden alınır, yalnızca teminattan değil. Dar stoplarda planlanan riskin büyük kısmını yer. Ders 4 örneği: 500 USDT pozisyon · %0,05 komisyon giriş ve çıkış = 0,50 USDT = 10 USDT riskin %5’i."
     },
     keywords: {
       en: ["fees", "commission", "taker", "maker", "costs"],
@@ -231,9 +231,9 @@ var LOTWISE_HELP_DATA = [
       tr: "Neden işlem başına risk küçük tutulur?"
     },
     a: {
-      en: "Losses need larger percentage gains to recover (−20% needs +25%). Small risk per trade softens drawdowns. Lesson 8.",
-      de: "Verluste brauchen größere %-Gewinne zur Erholung (−20 % braucht +25 %). Kleines Risiko pro Trade dämpft Drawdowns. Lektion 8.",
-      tr: "Kayıplar toparlanmak için daha büyük % kazanç ister (−%20 için +%25). İşlem başına küçük risk düşüşleri yumuşatır. Ders 8."
+      en: "Losses need larger percentage gains to recover. Lesson 8: −10% → +11.1% · −20% → +25% · −30% → +42.9% · −50% → +100%. Small risk per trade softens drawdowns.",
+      de: "Verluste brauchen größere %-Gewinne zur Erholung. Lektion 8: −10 % → +11,1 % · −20 % → +25 % · −30 % → +42,9 % · −50 % → +100 %. Kleines Risiko pro Trade dämpft Drawdowns.",
+      tr: "Kayıplar toparlanmak için daha büyük % kazanç ister. Ders 8: −%10 → +%11,1 · −%20 → +%25 · −%30 → +%42,9 · −%50 → +%100. İşlem başına küçük risk düşüşleri yumuşatır."
     },
     keywords: {
       en: ["drawdown", "recovery", "compound", "small risk"],

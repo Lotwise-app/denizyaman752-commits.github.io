@@ -40,6 +40,13 @@ TF = {"1m":60000,"5m":300000,"15m":900000,"1h":3600000,"4h":14400000,"1d":864000
 FORCE_CLOSE = None          # override last candle close (and h/l) when set
 BINANCE_BLOCKED = False     # Binance REST → HTTP 451
 
+def num(s):
+    """Parse calculator input values that may use DE/TR comma decimals."""
+    return float(str(s).strip().replace(",", "."))
+
+# JS snippet: entry field holds a positive number (comma or dot)
+JS_ENTRY_GT = "(min) => { const v = document.getElementById('i_entry'); if (!v || !v.value) return false; const n = Number(String(v.value).replace(',', '.')); return Number.isFinite(n) && n > min; }"
+
 def price(t):  # deterministic synthetic market
     x = t / 3.6e6
     return 100 + 8*math.sin(x/5) + 3*math.sin(x*1.7) + 1.5*math.sin(x*7.3)
@@ -376,10 +383,8 @@ def run_binance_network_fail():
         check("OKX" in pg2.inner_text("#net_pair"), "netfail: calculator shows Daten von OKX")
         check(pg2.evaluate("localStorage.getItem('lw_binance_blocked')") == "1", "netfail: calculator stored preference")
         pg2.click("#livePriceBtn")
-        pg2.wait_for_function(
-            "(() => { const v = document.getElementById('i_entry'); return v && v.value && Number(v.value) > 0; })()",
-            timeout=8000)
-        check(float(pg2.input_value("#i_entry")) > 0, "netfail: live price from OKX")
+        pg2.wait_for_function(JS_ENTRY_GT, arg=0, timeout=8000)
+        check(num(pg2.input_value("#i_entry")) > 0, "netfail: live price from OKX")
         ctx2.close()
         b.close()
 
@@ -425,12 +430,10 @@ def run_live_price_clears_examples():
         pg = ctx.new_page()
         pg.goto(CALC_DE)
         pg.wait_for_selector("#livePriceBtn")
-        pg.wait_for_function(
-            "(() => { const v = document.getElementById('i_entry'); return v && Number(v.value) > 1000; })()",
-            timeout=8000)
-        entry = float(pg.input_value("#i_entry"))
-        stop = float(pg.input_value("#i_stop"))
-        tp = float(pg.input_value("#i_tp"))
+        pg.wait_for_function(JS_ENTRY_GT, arg=1000, timeout=8000)
+        entry = num(pg.input_value("#i_entry"))
+        stop = num(pg.input_value("#i_stop"))
+        tp = num(pg.input_value("#i_tp"))
         check(abs(entry - 47371.3) < 1, f"seed: entry from live price ({entry})")
         check(abs(stop / entry - 0.99) < 0.002, f"seed: stop ≈ −1% ({stop})")
         check(abs(tp / entry - 1.02) < 0.002, f"seed: tp ≈ +2% ({tp})")
@@ -448,8 +451,8 @@ def run_live_price_clears_examples():
         check("Stop-Loss" in out or "stop" in out.lower(), "liveprice: neutral stop hint in result")
         coach = pg.inner_text("#net_stop") if pg.query_selector("#net_stop") else ""
         check("Stop-Loss" in coach or "Jetzt" in coach, "liveprice: coach under stop field")
-        entry = float(pg.input_value("#i_entry"))
-        pg.fill("#i_stop", f"{entry * 0.97:.2f}")
+        entry = num(pg.input_value("#i_entry"))
+        pg.fill("#i_stop", f"{entry * 0.97:.2f}".replace(".", ","))
         pg.wait_for_timeout(150)
         check(pg.is_hidden("#net_stop") or pg.inner_text("#net_stop").strip() == "",
               "liveprice: coach gone after valid stop number")
@@ -652,18 +655,16 @@ def run_calc_seed_pair_and_fallback():
         route_apis(ctx)
         pg = ctx.new_page()
         pg.goto(CALC)
-        pg.wait_for_function(
-            "(() => { const v = document.getElementById('i_entry'); return v && Number(v.value) > 1000; })()",
-            timeout=8000)
-        e1 = float(pg.input_value("#i_entry"))
+        pg.wait_for_function(JS_ENTRY_GT, arg=1000, timeout=8000)
+        e1 = num(pg.input_value("#i_entry"))
         check(abs(e1 - 50000) < 1, "seed BTC entry")
         # Switch pair while untouched → reseed
         FORCE_CLOSE = 3500.0
         pg.select_option("#i_pair", "ETH")
         pg.wait_for_function(
-            "(() => { const v = document.getElementById('i_entry'); return v && Math.abs(Number(v.value) - 3500) < 2; })()",
+            "(() => { const v = document.getElementById('i_entry'); if (!v||!v.value) return false; return Math.abs(Number(String(v.value).replace(',','.')) - 3500) < 2; })()",
             timeout=8000)
-        check(abs(float(pg.input_value("#i_stop")) / 3500 - 0.99) < 0.002, "ETH stop −1%")
+        check(abs(num(pg.input_value("#i_stop")) / 3500 - 0.99) < 0.002, "ETH stop −1%")
         # User edits entry → pair change must not overwrite
         pg.fill("#i_entry", "3333")
         pg.wait_for_timeout(100)
@@ -681,14 +682,14 @@ def run_calc_seed_pair_and_fallback():
         pg = ctx.new_page()
         pg.goto(CALC)
         pg.wait_for_function(
-            "(() => { const v = document.getElementById('i_entry'); return v && /^47000(\\.0+)?$/.test(v.value); })()",
+            "(() => { const v = document.getElementById('i_entry'); return v && /^47000([.,]0+)?$/.test(v.value); })()",
             timeout=8000)
         entry = pg.input_value("#i_entry")
         stop = pg.input_value("#i_stop")
         tp = pg.input_value("#i_tp")
-        check(float(entry) == 47000.0, f"fallback BTC entry 47000 (got {entry})")
-        check(float(stop) == 46530.0, f"fallback BTC stop (got {stop})")
-        check(float(tp) == 47940.0, f"fallback BTC tp (got {tp})")
+        check(num(entry) == 47000.0, f"fallback BTC entry 47000 (got {entry})")
+        check(num(stop) == 46530.0, f"fallback BTC stop (got {stop})")
+        check(num(tp) == 47940.0, f"fallback BTC tp (got {tp})")
         ctx.close()
         b.close()
     FORCE_CLOSE = None; BINANCE_BLOCKED = False
@@ -1082,7 +1083,7 @@ print("=== v1.4 C chat"); run_v14_c_chat()
 def run_v14_d_pwa():
     """Manifest, SW registration, install UI, market hosts never cached."""
     sw = (ROOT / "sw.js").read_text()
-    check("lotwise-v1.4" in sw, "SW cache name v1.4")
+    check("lotwise-v1.4.1" in sw, "SW cache name v1.4.1")
     check("fapi.binance.com" in sw and "api.bybit.com" in sw, "SW lists market hosts")
     check("MARKET_HOSTS" in sw and "isMarket" in sw, "SW market bypass present")
     check("if (isMarket(req.url)) return" in sw or "if(isMarket(req.url))return" in sw.replace(" ", ""),
@@ -1099,9 +1100,13 @@ def run_v14_d_pwa():
         pg.goto(CALC)
         check(pg.query_selector('link[rel="manifest"]') is not None, "manifest link on home")
         check(pg.query_selector('link[rel="apple-touch-icon"]') is not None, "apple-touch-icon link")
-        check(pg.evaluate("!!document.getElementById('lwPwaBar')"), "PWA bar mounted")
+        check(pg.evaluate("!!document.getElementById('lwInstallBanner')"), "install banner mounted")
         check(pg.evaluate("!!document.getElementById('lwInstallBtn')"), "install button in DOM")
+        check(pg.evaluate("!!document.getElementById('lwFooterInstall')"), "footer install button in DOM")
+        check(pg.evaluate("!!document.getElementById('lwInstallLater')"), "Later dismiss in banner")
         check("lotwise-pwa.js" in pg.content(), "pwa script referenced")
+        # No floating bottom-left install bar
+        check(pg.evaluate("!document.getElementById('lwPwaBar')"), "legacy floating lwPwaBar removed")
         # SW registers at /sw.js (may take a tick)
         pg.wait_for_timeout(800)
         reg = pg.evaluate("""async () => {
@@ -1113,12 +1118,16 @@ def run_v14_d_pwa():
         # DE install label when on /de/
         pg.goto(CALC_DE)
         pg.wait_for_timeout(400)
-        # force-show button text check via iOS path override
         label = pg.evaluate("""() => {
           const b = document.getElementById('lwInstallBtn');
           return b ? b.textContent : '';
         }""")
         check(label == "App installieren", "DE install label (%r)" % label)
+        foot = pg.evaluate("""() => {
+          const b = document.getElementById('lwFooterInstall');
+          return b ? b.textContent : '';
+        }""")
+        check(foot == "App installieren", "DE footer install label (%r)" % foot)
         ctx.close(); b.close()
 
 print("=== v1.4 D PWA"); run_v14_d_pwa()
@@ -1133,7 +1142,10 @@ def run_v14_help():
         pg.goto(CALC)
         pg.wait_for_function("typeof LotwiseHelp !== 'undefined' && LotwiseHelp.dataCount() >= 30", timeout=8000)
         check(pg.evaluate("LotwiseHelp.dataCount() >= 30"), ">=30 help entries")
-        check(pg.query_selector("#lwHelpBtn") is not None, "Fragen? button present")
+        help_btn = pg.query_selector("#lwHelpBtn")
+        check(help_btn is not None, "help ? button present")
+        check(pg.evaluate("document.getElementById('lwHelpBtn').textContent.trim()") == "?",
+              "help button shows ? only")
         # EN / typos
         cases = [
             ("How do I calculate postion size?", "position-size"),  # typo position
@@ -1147,12 +1159,21 @@ def run_v14_help():
             res = pg.evaluate("(q) => LotwiseHelp.ask(q)", q)
             check(res.get("type") == "hit" and res.get("entry", {}).get("id") == expect_id,
                   "EN help %r → %s got %r" % (q, expect_id, res.get("entry", {}).get("id") or res.get("type")))
+        # Liquidation formula matches lesson 6
+        liq = pg.evaluate("LotwiseHelp.ask('What is liquidation?')")
+        ans = liq.get("answer") or ""
+        check("1 − 1/leverage + maintenance" in ans and "1 + 1/leverage − maintenance" in ans,
+              "EN liquidation formula lesson 6")
+        check("45,250" in ans, "EN liquidation example 45,250")
         # DE
         pg.goto(CALC_DE)
         pg.wait_for_function("typeof LotwiseHelp !== 'undefined'", timeout=8000)
         de = pg.evaluate("LotwiseHelp.ask('Was ist Liquidation?')")
         check(de.get("type") == "hit" and de.get("entry", {}).get("id") == "liquidation",
               "DE liquidation (%r)" % (de.get("entry", {}).get("id"),))
+        de_ans = de.get("answer") or ""
+        check("1 − 1/Hebel + Wartungsmargin" in de_ans and "1 + 1/Hebel − Wartungsmargin" in de_ans,
+              "DE liquidation formula lesson 6")
         de2 = pg.evaluate("LotwiseHelp.ask('Ist das echtes Geld?')")
         check(de2.get("type") == "hit" and de2.get("entry", {}).get("id") == "paper-vs-real",
               "DE real money")
@@ -1162,6 +1183,10 @@ def run_v14_help():
         tr = pg.evaluate("LotwiseHelp.ask('Bu gerçek para mı?')")
         check(tr.get("type") == "hit" and tr.get("entry", {}).get("id") == "paper-vs-real",
               "TR real money")
+        tr_liq = pg.evaluate("LotwiseHelp.ask('Likidasyon nedir?')")
+        tr_ans = tr_liq.get("answer") or ""
+        check("1 − 1/kaldıraç + bakım" in tr_ans and "1 + 1/kaldıraç − bakım" in tr_ans,
+              "TR liquidation formula lesson 6")
         # Signal refusals
         for bad in ("Should I buy BTC now?", "Welches Signal für ETH?", "Hangi coin yükselir?"):
             r = pg.evaluate("(q) => LotwiseHelp.ask(q)", bad)
@@ -1179,6 +1204,147 @@ def run_v14_help():
         ctx.close(); b.close()
 
 print("=== v1.4 help"); run_v14_help()
+
+
+def run_v14_0_live_fixes():
+    """Mobile: no floating install over inputs; locale prices without trailing .0."""
+    with sync_playwright() as pw:
+        b = pw.chromium.launch()
+        ctx = b.new_context(viewport={"width": 390, "height": 844})
+        pg = ctx.new_page()
+        pg.goto(CALC)
+        pg.wait_for_selector("#i_entry")
+        pg.wait_for_timeout(500)
+        # Help is a compact round ?; install is not position:fixed at bottom
+        layout = pg.evaluate("""() => {
+          const help = document.getElementById('lwHelpBtn');
+          const banner = document.getElementById('lwInstallBanner');
+          const foot = document.getElementById('lwFooterInstall');
+          const hs = help ? getComputedStyle(help) : null;
+          function box(el) {
+            const r = el.getBoundingClientRect();
+            return { id: el.id || el.getAttribute('data-key') || el.tagName, top: r.top, bottom: r.bottom, left: r.left, right: r.right };
+          }
+          function overlaps(a, b) {
+            return a && b && !(a.right <= b.left || a.left >= b.right || a.bottom <= b.top || a.top >= b.bottom);
+          }
+          const targets = [
+            ...document.querySelectorAll('#fields input, #fields select, #fields button, #livePriceBtn, .tabs button, #sideLong, #sideShort')
+          ].map(box);
+          const hr = help ? help.getBoundingClientRect() : null;
+          const covered = targets.filter(t => overlaps(t, hr)).map(i => i.id);
+          return {
+            helpText: help && help.textContent.trim(),
+            helpFixed: hs && hs.position === 'fixed',
+            helpW: hr && Math.round(hr.width),
+            helpH: hr && Math.round(hr.height),
+            bannerPos: banner ? getComputedStyle(banner).position : null,
+            footInFooter: !!(foot && foot.closest('footer')),
+            covered,
+            bodyPad: parseFloat(getComputedStyle(document.body).paddingBottom) || 0
+          };
+        }""")
+        check(layout.get("helpText") == "?", "compact help label")
+        check(layout.get("helpFixed") is True, "help stays fixed bottom-right")
+        check(layout.get("helpW") <= 48 and layout.get("helpH") <= 48, "help ~44px round")
+        check(layout.get("bannerPos") in ("relative", "static"), "install banner not floating fixed")
+        check(layout.get("footInFooter") is True, "footer install in footer")
+        check(layout.get("bodyPad") >= 56, "body padding-bottom for floating ?")
+        check(layout.get("covered") == [], "no input/button covered by ? at 390px (%r)" % layout.get("covered"))
+
+        # Scroll form into the FAB zone (entry / live price near bottom) – still no overlap
+        pg.evaluate("document.getElementById('i_entry').scrollIntoView({block:'end'})")
+        pg.wait_for_timeout(150)
+        covered_scroll = pg.evaluate("""() => {
+          const help = document.getElementById('lwHelpBtn').getBoundingClientRect();
+          function hit(el) {
+            const r = el.getBoundingClientRect();
+            if (r.width < 2 || r.height < 2) return false;
+            if (r.bottom < 0 || r.top > innerHeight) return false;
+            return !(r.right <= help.left || r.left >= help.right || r.bottom <= help.top || r.top >= help.bottom);
+          }
+          return [...document.querySelectorAll('#fields input, #fields select, #fields button, #livePriceBtn, .tabs button, .side button')]
+            .filter(hit).map(el => el.id || el.textContent.trim().slice(0, 20));
+        }""")
+        check(covered_scroll == [], "scrolled form not covered by ? (%r)" % covered_scroll)
+
+        # Force-show install banner and ensure it does not cover inputs/buttons (top, not bottom float)
+        pg.evaluate("""() => {
+          const b = document.getElementById('lwInstallBanner');
+          if (b) b.hidden = false;
+          const f = document.getElementById('lwFooterInstall');
+          if (f) f.hidden = false;
+          window.scrollTo(0, 0);
+        }""")
+        covered2 = pg.evaluate("""() => {
+          const banner = document.getElementById('lwInstallBanner');
+          const br = banner.getBoundingClientRect();
+          return [...document.querySelectorAll('#fields input, #fields select, #fields button, #livePriceBtn')].filter(el => {
+            const r = el.getBoundingClientRect();
+            return !(r.right <= br.left || r.left >= br.right || r.bottom <= br.top || r.top >= br.bottom);
+          }).map(el => el.id || el.tagName);
+        }""")
+        check(covered2 == [], "visible install banner does not cover inputs/buttons (%r)" % covered2)
+
+        # Later dismiss writes 30-day key
+        pg.evaluate("localStorage.removeItem('lw_install_dismiss_until')")
+        pg.click("#lwInstallLater")
+        until = pg.evaluate("parseInt(localStorage.getItem('lw_install_dismiss_until')||'0',10)")
+        import time as _time
+        check(until > 0 and (until - int(_time.time() * 1000)) > 20 * 24 * 3600 * 1000,
+              "Later dismiss ~30 days (until=%s)" % until)
+
+        # Locale prices: DE uses comma, no trailing .0
+        pg.goto(CALC_DE)
+        pg.wait_for_selector("#i_entry")
+        pg.wait_for_timeout(600)
+        prices = pg.evaluate("""() => {
+          const entry = document.getElementById('i_entry').value || '';
+          const stop = document.getElementById('i_stop').value || '';
+          const tp = document.getElementById('i_tp').value || '';
+          // Re-apply auto levels through the same path as live seed
+          if (typeof writePsLevels === 'function') {
+            writePsLevels({ entry: '47000.0', stop: '46530.0', takeProfit: '47940.0' });
+          }
+          return {
+            entry: document.getElementById('i_entry').value,
+            stop: document.getElementById('i_stop').value,
+            tp: document.getElementById('i_tp').value,
+            before: { entry, stop, tp }
+          };
+        }""")
+        check(prices.get("entry") == "47000", "DE auto entry strips .0 → 47000 (%r)" % prices.get("entry"))
+        check(prices.get("stop") == "46530", "DE auto stop strips .0 (%r)" % prices.get("stop"))
+        check(prices.get("tp") == "47940", "DE auto tp strips .0 (%r)" % prices.get("tp"))
+        check("." not in (prices.get("before", {}).get("entry") or "") or "," in (prices.get("before", {}).get("entry") or ""),
+              "DE seeded entry uses comma or integer (%r)" % prices.get("before", {}).get("entry"))
+        # Accept comma and dot on input (no .bad on entry; calc still runs)
+        pg.fill("#i_equity", "1000")
+        pg.fill("#i_risk", "1")
+        pg.fill("#i_entry", "50123,5")
+        pg.fill("#i_stop", "49000")
+        pg.fill("#i_tp", "52000")
+        pg.wait_for_timeout(200)
+        comma_ok = pg.evaluate("""() => {
+          const bad = document.querySelector('.f[data-key="entry"].bad');
+          const out = document.getElementById('out');
+          const text = out ? out.innerText : '';
+          const err = !!(out && out.querySelector('.err'));
+          return { bad: !!bad, err, text: text.slice(0, 120) };
+        }""")
+        check(not comma_ok.get("bad"), "comma entry not marked bad")
+        check(not comma_ok.get("err"), "comma entry computes without error (%r)" % comma_ok.get("text"))
+        pg.fill("#i_entry", "50123.75")
+        pg.wait_for_timeout(200)
+        dot_ok = pg.evaluate("""() => {
+          const bad = document.querySelector('.f[data-key="entry"].bad');
+          const err = !!document.querySelector('#out .err');
+          return !bad && !err;
+        }""")
+        check(dot_ok, "dot entry accepted")
+        ctx.close(); b.close()
+
+print("=== v1.4.1 live-test fixes"); run_v14_0_live_fixes()
 
 def run_v14_e_store():
     """Store prep artifacts present; assetlinks placeholder; .nojekyll."""

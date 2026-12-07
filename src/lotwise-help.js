@@ -11,6 +11,7 @@
   var I18N = {
     en: {
       ask: "Questions?",
+      askShort: "?",
       title: "Help",
       placeholder: "Ask about risk, Replay, journal…",
       send: "Ask",
@@ -30,6 +31,7 @@
     },
     de: {
       ask: "Fragen?",
+      askShort: "?",
       title: "Hilfe",
       placeholder: "Frage zu Risiko, Replay, Journal…",
       send: "Fragen",
@@ -49,6 +51,7 @@
     },
     tr: {
       ask: "Sorular?",
+      askShort: "?",
       title: "Yardım",
       placeholder: "Risk, Replay, günlük hakkında sorun…",
       send: "Sor",
@@ -267,11 +270,21 @@
   /* ---------- UI ---------- */
   var style = document.createElement("style");
   style.textContent = [
-    "#lwHelpBtn{position:fixed;right:16px;bottom:16px;z-index:9998;min-height:44px;padding:10px 16px;",
-    "border-radius:999px;border:1px solid #24314F;background:#16213A;color:#E6ECF7;font:600 14px/1.2 Inter,system-ui,sans-serif;",
-    "cursor:pointer;box-shadow:0 8px 24px rgba(0,0,0,.35)}",
+    "body{padding-bottom:72px}",
+    "footer{padding-bottom:56px !important}",
+    "#lwHelpBtn{position:fixed;right:14px;bottom:14px;z-index:9998;width:44px;height:44px;min-height:44px;padding:0;",
+    "border-radius:999px;border:1px solid #24314F;background:#16213A;color:#E6ECF7;font:700 20px/1 Inter,system-ui,sans-serif;",
+    "cursor:pointer;box-shadow:0 8px 24px rgba(0,0,0,.35);display:grid;place-items:center}",
     "#lwHelpBtn:hover{background:#1A2744}",
-    "#lwHelpPanel{position:fixed;right:16px;bottom:68px;z-index:9999;width:min(360px,calc(100vw - 32px));height:min(480px,calc(100vh - 100px));",
+    /* Keep form controls clear of the floating ? on narrow screens (Börse/Paar/entry/tabs). */
+    "@media(max-width:760px){",
+    "body{padding-bottom:96px !important}",
+    "main.wrap{padding-right:64px !important}",
+    /* Wrap tab row so the last tab is not trapped under the floating ? */
+    ".tabs{flex-wrap:wrap;overflow-x:visible;gap:4px 6px;padding-right:0}",
+    ".tabs button{padding:10px 10px;font-size:13px}",
+    "}",
+    "#lwHelpPanel{position:fixed;right:14px;bottom:66px;z-index:9999;width:min(360px,calc(100vw - 28px));height:min(480px,calc(100vh - 100px));",
     "display:flex;flex-direction:column;background:#111A2E;color:#E6ECF7;border:1px solid #24314F;border-radius:14px;",
     "box-shadow:0 12px 32px rgba(0,0,0,.45);font:14px/1.45 Inter,system-ui,sans-serif;overflow:hidden}",
     "#lwHelpPanel[hidden]{display:none!important}",
@@ -291,14 +304,16 @@
     "padding:8px 10px;font:14px Inter,system-ui,sans-serif}",
     "#lwHelpForm button{min-height:40px;padding:8px 12px;border-radius:10px;border:1px solid #3B82F6;background:#3B82F6;color:#fff;",
     "font:600 13px Inter,system-ui,sans-serif;cursor:pointer}",
-    "#lwChatBtn{bottom:72px !important}"
+    "#lwChatBtn{bottom:66px !important;right:14px !important}"
   ].join("");
   document.head.appendChild(style);
 
   var btn = document.createElement("button");
   btn.type = "button";
   btn.id = "lwHelpBtn";
-  btn.textContent = t.ask;
+  btn.textContent = t.askShort || "?";
+  btn.setAttribute("aria-label", t.ask);
+  btn.setAttribute("title", t.ask);
   btn.setAttribute("aria-haspopup", "dialog");
   btn.setAttribute("aria-expanded", "false");
 
