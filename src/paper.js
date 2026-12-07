@@ -408,11 +408,43 @@ var Paper = (function () {
     return x && x.version === 1 && typeof x.cash === "string" && Array.isArray(x.trades) && Array.isArray(x.orders);
   }
 
+  /* Binance geo-blocks often return no CORS headers → fetch throws TypeError ("Failed to fetch")
+     with no HTTP status. Treat network/timeout/451/403/restricted-location the same. */
+  var BINANCE_BLOCKED_KEY = "lw_binance_blocked";
+  function isBinanceUnavailable(err) {
+    if (!err) return false;
+    if (err.restricted) return true;
+    var st = err.status || 0;
+    if (st === 451 || st === 403) return true;
+    var name = err.name || "";
+    var msg = String(err.message || err.body || "");
+    if (typeof TypeError !== "undefined" && err instanceof TypeError) return true;
+    if (name === "TypeError" || name === "AbortError") return true;
+    if (/Failed to fetch/i.test(msg) || /NetworkError/i.test(msg) || /Load failed/i.test(msg)) return true;
+    if (/TIMEOUT/i.test(msg) || /aborted/i.test(msg) || /network/i.test(msg)) return true;
+    if (/restricted\s+location/i.test(msg)) return true;
+    return false;
+  }
+  function preferOkxStored(storage) {
+    storage = storage || (typeof localStorage !== "undefined" ? localStorage : null);
+    try { return !!(storage && storage.getItem(BINANCE_BLOCKED_KEY) === "1"); } catch (e) { return false; }
+  }
+  function setBinanceBlocked(on, storage) {
+    storage = storage || (typeof localStorage !== "undefined" ? localStorage : null);
+    if (!storage) return;
+    try {
+      if (on) storage.setItem(BINANCE_BLOCKED_KEY, "1");
+      else storage.removeItem(BINANCE_BLOCKED_KEY);
+    } catch (e) {}
+  }
+
   return { TF_MS: TF_MS, SYMBOLS: SYMBOLS, MARKETS: MARKETS, EXCHANGES: EXCHANGES, DEFAULT_SETTINGS: DEFAULT_SETTINGS,
     marketsForExchange: marketsForExchange, symbolsForExchange: symbolsForExchange, marketById: marketById,
     newAccount: newAccount, liqPrice: liqPrice, checkOrder: checkOrder, marketOrder: marketOrder, limitOrder: limitOrder,
     cancelOrder: cancelOrder, setStops: setStops, closePosition: closePosition, applyFunding: applyFunding,
     onCandle: onCandle, unrealized: unrealized, equity: equity, sizeByRisk: sizeByRisk, stats: stats,
-    Replay: Replay, validAccount: validAccount };
+    Replay: Replay, validAccount: validAccount,
+    isBinanceUnavailable: isBinanceUnavailable, preferOkxStored: preferOkxStored, setBinanceBlocked: setBinanceBlocked,
+    BINANCE_BLOCKED_KEY: BINANCE_BLOCKED_KEY };
 })();
 if (typeof module !== "undefined") module.exports = Paper;

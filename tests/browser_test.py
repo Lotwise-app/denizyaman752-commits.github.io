@@ -221,15 +221,16 @@ def run_ws_fallback():
         FORCE_CLOSE = None
         b.close()
 
-def run_binance_blocked():
-    """Binance HTTP 451 → calculator + practice page use OKX."""
+def run_binance_network_fail():
+    """Binance route.abort() (CORS/network failure, no HTTP status) → OKX on trade + calculator."""
     global FORCE_CLOSE, BINANCE_BLOCKED
-    FORCE_CLOSE = None; BINANCE_BLOCKED = True
+    FORCE_CLOSE = None; BINANCE_BLOCKED = False
     with sync_playwright() as pw:
         b = pw.chromium.launch()
-        # Practice page
+        # Practice page: abort Binance, OKX works
         ctx = b.new_context(viewport={"width": 1366, "height": 900})
-        route_apis(ctx)
+        ctx.route("https://fapi.binance.com/**", lambda route, req: route.abort())
+        ctx.route("https://www.okx.com/**", okx)
         ctx.add_init_script(FAKE_WS)
         pg = ctx.new_page()
         pg.on("dialog", lambda d: d.accept())
@@ -237,41 +238,114 @@ def run_binance_blocked():
         pg.wait_for_function(
             "document.getElementById('ex').value === 'okx' && document.getElementById('status').textContent.indexOf('Live') === 0",
             timeout=15000)
-        check(pg.input_value("#ex") == "okx", "blocked: trade page switched to OKX")
+        check(pg.input_value("#ex") == "okx", "netfail: trade page switched to OKX")
         note = pg.inner_text("#exNote")
-        check("OKX" in note and ("Binance" in note or "binance" in note.lower()), "blocked: trade shows Binance→OKX notice")
-        check(pg.evaluate("localStorage.getItem('lw_binance_blocked')") == "1", "blocked: preference stored")
+        check("OKX" in note and "Binance" in note, "netfail: trade shows Binance→OKX notice")
+        check(pg.evaluate("localStorage.getItem('lw_binance_blocked')") == "1", "netfail: preference stored after OKX ok")
         ctx.close()
 
         # Calculator
         ctx2 = b.new_context(viewport={"width": 1366, "height": 900})
-        route_apis(ctx2)
+        ctx2.route("https://fapi.binance.com/**", lambda route, req: route.abort())
+        ctx2.route("https://www.okx.com/**", okx)
         pg2 = ctx2.new_page()
         pg2.goto(CALC)
         pg2.wait_for_selector("#fields")
         pg2.click("[data-lang=de]")
-        pg2.wait_for_timeout(400)
-        # Spec load should already have fallen back; hint under pair
         pg2.wait_for_function(
             "(() => { const n = document.getElementById('net_pair'); return n && !n.hidden && /OKX/i.test(n.textContent); })()",
             timeout=10000)
-        check("OKX" in pg2.inner_text("#net_pair"), "blocked: calculator shows Daten von OKX")
-        # Live price via OKX ticker
+        check("OKX" in pg2.inner_text("#net_pair"), "netfail: calculator shows Daten von OKX")
+        check(pg2.evaluate("localStorage.getItem('lw_binance_blocked')") == "1", "netfail: calculator stored preference")
         pg2.click("#livePriceBtn")
         pg2.wait_for_function(
             "(() => { const v = document.getElementById('i_entry'); return v && v.value && Number(v.value) > 0; })()",
             timeout=8000)
-        check(float(pg2.input_value("#i_entry")) > 0, "blocked: live price filled from OKX ticker")
-        check("OKX" in pg2.inner_text("#net_pair"), "blocked: calculator still on OKX after live price")
-        # Beginner guide steps
-        steps = pg2.inner_text(".steps")
-        check("Paar und Kontogröße" in steps, "guide s1 DE")
-        check("Risiko in % oder USDT" in steps, "guide s2 DE")
-        check("Entry und Stop-Loss" in steps, "guide s3 DE")
-        check("Positionsgröße ablesen" in steps, "guide s4 DE")
+        check(float(pg2.input_value("#i_entry")) > 0, "netfail: live price from OKX")
         ctx2.close()
         b.close()
-    BINANCE_BLOCKED = False
+
+def run_both_exchanges_fail():
+    """Binance and OKX both aborted → error, lw_binance_blocked NOT set."""
+    global FORCE_CLOSE, BINANCE_BLOCKED
+    FORCE_CLOSE = None; BINANCE_BLOCKED = False
+    with sync_playwright() as pw:
+        b = pw.chromium.launch()
+        ctx = b.new_context(viewport={"width": 1366, "height": 900})
+        ctx.route("https://fapi.binance.com/**", lambda route, req: route.abort())
+        ctx.route("https://www.okx.com/**", lambda route, req: route.abort())
+        ctx.add_init_script(FAKE_WS)
+        pg = ctx.new_page()
+        pg.on("dialog", lambda d: d.accept())
+        pg.goto(SITE)
+        pg.wait_for_function(
+            "(() => { const s = document.getElementById('status'); return s && /err|Internet|prüfen|kontrol|Could not|yüklenemedi|konnten/i.test(s.textContent + s.className); })()",
+            timeout=15000)
+        check("err" in (pg.get_attribute("#status", "class") or ""), "bothfail: status has err class")
+        check(pg.evaluate("localStorage.getItem('lw_binance_blocked')") in (None, ""), "bothfail: lw_binance_blocked NOT set")
+        ctx.close()
+
+        ctx2 = b.new_context(viewport={"width": 1366, "height": 900})
+        ctx2.route("https://fapi.binance.com/**", lambda route, req: route.abort())
+        ctx2.route("https://www.okx.com/**", lambda route, req: route.abort())
+        pg2 = ctx2.new_page()
+        pg2.goto(CALC)
+        pg2.wait_for_selector("#fields")
+        pg2.wait_for_timeout(800)
+        check(pg2.evaluate("localStorage.getItem('lw_binance_blocked')") in (None, ""), "bothfail calc: lw_binance_blocked NOT set")
+        ctx2.close()
+        b.close()
+
+def run_live_price_clears_examples():
+    """Aktueller Preis with example SL/TP → clears them, neutral hint, no red error."""
+    global FORCE_CLOSE, BINANCE_BLOCKED
+    FORCE_CLOSE = 47371.3; BINANCE_BLOCKED = False
+    with sync_playwright() as pw:
+        b = pw.chromium.launch()
+        ctx = b.new_context(viewport={"width": 375, "height": 812}, device_scale_factor=2)
+        route_apis(ctx)
+        pg = ctx.new_page()
+        pg.goto(CALC)
+        pg.click("[data-lang=de]")
+        pg.wait_for_selector("#livePriceBtn")
+        check(pg.input_value("#i_stop") == "95", "liveprice: example stop before")
+        check(pg.input_value("#i_tp") == "110", "liveprice: example tp before")
+        pg.click("#livePriceBtn")
+        pg.wait_for_function(
+            "(() => { const v = document.getElementById('i_entry'); return v && Number(v.value) > 1000; })()",
+            timeout=8000)
+        check(pg.input_value("#i_stop") == "", "liveprice: stop cleared")
+        check(pg.input_value("#i_tp") == "", "liveprice: tp cleared")
+        check(pg.evaluate("!document.querySelector('#out .err')"), "liveprice: no red error while stop empty")
+        out = pg.inner_text("#out")
+        check("Stop-Loss" in out or "stop" in out.lower(), "liveprice: neutral stop hint in result")
+        coach = pg.inner_text("#net_stop") if pg.query_selector("#net_stop") else ""
+        check("Stop-Loss" in coach or "Jetzt" in coach, "liveprice: coach under stop field")
+        # Entry button stacked full-width on 375px
+        layout = pg.evaluate("""() => {
+          const row = document.querySelector('.entryrow');
+          const btn = document.getElementById('livePriceBtn');
+          const inp = document.getElementById('i_entry');
+          if (!row || !btn || !inp) return null;
+          const rs = getComputedStyle(row);
+          return { col: rs.flexDirection === 'column', btnW: btn.getBoundingClientRect().width,
+                   inpW: inp.getBoundingClientRect().width, entryVisible: inp.scrollWidth <= inp.clientWidth + 2 };
+        }""")
+        check(layout and layout["col"], "liveprice: entry button stacked on 375px")
+        check(layout and layout["entryVisible"], "liveprice: full entry price visible")
+        pg.screenshot(path=str(SHOT_DIR / "calc_liveprice_375_de.png"), full_page=True)
+        # TR too
+        pg.click("[data-lang=tr]")
+        pg.wait_for_timeout(200)
+        layout_tr = pg.evaluate("""() => {
+          const row = document.querySelector('.entryrow');
+          return row && getComputedStyle(row).flexDirection === 'column';
+        }""")
+        check(layout_tr, "liveprice: entry stacked in TR 375px")
+        pg.screenshot(path=str(SHOT_DIR / "calc_liveprice_375_tr.png"), full_page=True)
+        ctx.close()
+        b.close()
+    FORCE_CLOSE = None
 
 def run_tab_shots_375():
     """Screenshots at 375px DE: calculator, practice (live), journal. Also check tab overflow."""
@@ -323,6 +397,8 @@ def run_tab_shots_375():
 print("=== normal browser"); run(shots=True)
 print("=== old browser (no BigInt)"); run(old=True)
 print("=== ws throw → REST poll + SL"); run_ws_fallback()
-print("=== binance 451 → OKX"); run_binance_blocked()
+print("=== binance network abort → OKX"); run_binance_network_fail()
+print("=== binance+okx abort → error, no remember"); run_both_exchanges_fail()
+print("=== live price clears example SL/TP"); run_live_price_clears_examples()
 print("=== 375px screenshots + tabs"); run_tab_shots_375()
 print("FAILED:", check.failed); sys.exit(1 if check.failed else 0)
