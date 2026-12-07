@@ -1127,6 +1127,9 @@ function setMode(m) {
 }
 document.querySelectorAll(".modes button").forEach(b => b.addEventListener("click", () => setMode(b.dataset.mode)));
 $("#ex").addEventListener("change", () => {
+  // Conscious Binance pick: clear the geo-block marker and retry Binance.
+  // preferOkxStored only affects automatic start, not a manual selection.
+  if ($("#ex").value === "binance") Paper.setBinanceBlocked(false);
   fillSymbols();
   renderTexts();
   if (mode === "live") startLive();

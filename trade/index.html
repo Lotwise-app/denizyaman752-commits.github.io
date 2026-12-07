@@ -1827,6 +1827,7 @@ function setMode(m) {
 }
 document.querySelectorAll(".modes button").forEach((b) => b.addEventListener("click", () => setMode(b.dataset.mode)));
 $("#ex").addEventListener("change", () => {
+  if ($("#ex").value === "binance") Paper.setBinanceBlocked(false);
   fillSymbols();
   renderTexts();
   if (mode === "live") startLive();
