@@ -39,6 +39,7 @@ var PRECACHE = [
   "/migrate.js",
   "/journal.js",
   "/learn-math.js",
+  "/learn-figs.js",
   "/markets-math.js",
   "/calendar-data.js",
   "/markets.js",

@@ -165,7 +165,9 @@
     "learnAid": "مساعدة التعلّم: الهيكل · FVG",
     "learnAidNote": "يُكتشف تلقائيًا – مساعدة تعلّم وليست إشارة.",
     "learnMore": "تعلّم →",
-    "navLearn": "تعلّم"
+    "navLearn": "تعلّم",
+    "learnAidGroup": "مساعدة تعلّم",
+    "learnAidStruct": "الهيكل"
   },
   "es": {
     "navCalc": "Calculadora",
@@ -333,7 +335,9 @@
     "learnAid": "Ayuda de aprendizaje: Estructura · FVG",
     "learnAidNote": "Detectado automáticamente – ayuda de aprendizaje, no una señal.",
     "learnMore": "Aprender →",
-    "navLearn": "Aprender"
+    "navLearn": "Aprender",
+    "learnAidGroup": "Ayuda de aprendizaje",
+    "learnAidStruct": "Estructura"
   },
   "ru": {
     "navCalc": "Калькулятор",
@@ -501,7 +505,9 @@
     "learnAid": "Подсказка обучения: Структура · FVG",
     "learnAidNote": "Определяется автоматически – подсказка обучения, не сигнал.",
     "learnMore": "Обучение →",
-    "navLearn": "Обучение"
+    "navLearn": "Обучение",
+    "learnAidGroup": "Учебная подсказка",
+    "learnAidStruct": "Структура"
   },
   "pt": {
     "navCalc": "Calculadora",
@@ -669,6 +675,8 @@
     "learnAid": "Ajuda de aprendizado: Estrutura · FVG",
     "learnAidNote": "Detectado automaticamente – ajuda de aprendizado, não um sinal.",
     "learnMore": "Aprender →",
-    "navLearn": "Aprender"
+    "navLearn": "Aprender",
+    "learnAidGroup": "Ajuda de aprendizado",
+    "learnAidStruct": "Estrutura"
   }
 }

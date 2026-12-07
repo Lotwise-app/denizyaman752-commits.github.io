@@ -100,9 +100,11 @@
     return basePrefix();
   }
 
+  // Schematic candle in SVG y-coordinates (smaller y = higher price).
+  // Colour rule as on the live chart: close above open = green, below = red.
   function candle(x, o, h, l, c, w) {
     w = w || 10;
-    var up = c >= o;
+    var up = c < o;
     var col = up ? "#22C55E" : "#EF4444";
     var top = Math.min(o, c), bot = Math.max(o, c);
     return '<line x1="' + x + '" y1="' + h + '" x2="' + x + '" y2="' + l + '" stroke="' + col + '" stroke-width="1.5" stroke-linecap="round"/>' +
@@ -118,7 +120,55 @@
       inner + "</svg>";
   }
 
+  var FIGTXT = {
+    en: { noBos: "No BOS", noBosCap: "No BOS: wick above, close below the swing high", engulf: "Bullish Engulfing: body covers the previous body", pin: "Pin Bar: long wick, small body", doji: "Doji: open ≈ close", inside: "Inside Bar: inside the previous range" },
+    de: { noBos: "Kein BOS", noBosCap: "Kein BOS: Docht darüber, Schlusskurs unter dem Swing-Hoch", engulf: "Bullish Engulfing: Körper umschließt den vorigen Körper", pin: "Pin Bar: langer Docht, kleiner Körper", doji: "Doji: Eröffnung ≈ Schlusskurs", inside: "Inside Bar: innerhalb der vorigen Kerze" },
+    tr: { noBos: "BOS yok", noBosCap: "BOS yok: fitil yukarıda, kapanış swing tepesinin altında", engulf: "Bullish Engulfing: gövde önceki gövdeyi tamamen kapsar", pin: "Pin Bar: uzun fitil, küçük gövde", doji: "Doji: açılış ≈ kapanış", inside: "Inside Bar: önceki mumun aralığı içinde" },
+    ar: { noBos: "ليس BOS", noBosCap: "ليس BOS: الذيل فوق القمة والإغلاق تحت قمة السوينغ", engulf: "Bullish Engulfing: الجسم يغطي الجسم السابق", pin: "Pin Bar: ذيل طويل وجسم صغير", doji: "Doji: الافتتاح ≈ الإغلاق", inside: "Inside Bar: داخل نطاق الشمعة السابقة" },
+    es: { noBos: "No es BOS", noBosCap: "No es BOS: mecha por encima, cierre por debajo del máximo de swing", engulf: "Bullish Engulfing: el cuerpo cubre el cuerpo anterior", pin: "Pin Bar: mecha larga, cuerpo pequeño", doji: "Doji: apertura ≈ cierre", inside: "Inside Bar: dentro del rango anterior" },
+    ru: { noBos: "Не BOS", noBosCap: "Не BOS: тень выше, закрытие ниже swing-максимума", engulf: "Bullish Engulfing: тело перекрывает предыдущее тело", pin: "Pin Bar: длинная тень, маленькое тело", doji: "Doji: открытие ≈ закрытие", inside: "Inside Bar: внутри диапазона прошлой свечи" },
+    pt: { noBos: "Não é BOS", noBosCap: "Não é BOS: pavio acima, fechamento abaixo da máxima do swing", engulf: "Bullish Engulfing: o corpo cobre o corpo anterior", pin: "Pin Bar: pavio longo, corpo pequeno", doji: "Doji: abertura ≈ fechamento", inside: "Inside Bar: dentro do range anterior" }
+  };
+  function figTxt(k) {
+    var t = FIGTXT[pageLang()] || FIGTXT.en;
+    return t[k] || FIGTXT.en[k] || "";
+  }
+
+  /** Candle-data figures (LearnFigs) – null when this fig is schematic only. */
+  var DATA_FIGS = { bos: "bos", choch: "choch", swings: "swings", liq: "liq", fvg: "fvg", disp: "disp", ob: "ob", flow: "flow", candles: "candle" };
+  function dataFigHtml(fig, longL, shortL) {
+    var LF = window.LearnFigs;
+    if (!LF) return null;
+    function one(name, side, cap, extra) {
+      var svg = LF.render(name, side, { aria: cap, labels: { noBos: figTxt("noBos") } });
+      return '<div class="fig" data-fig="' + esc(name + "-" + side) + '"' + (extra || "") + ">" + svg + '<p class="fig-cap">' + esc(cap) + "</p></div>";
+    }
+    if (fig === "patterns") {
+      return '<div class="quad">' + one("bullEngulfing", "long", figTxt("engulf")) + one("bullPin", "long", figTxt("pin")) +
+        one("doji", "long", figTxt("doji")) + one("insideBar", "long", figTxt("inside")) + "</div>";
+    }
+    var name = DATA_FIGS[fig];
+    if (!name) return null;
+    if (fig === "bos") {
+      return '<div class="trio">' + one("bos", "long", longL) + one("bos", "short", shortL) + one("noBos", "long", figTxt("noBosCap")) + "</div>";
+    }
+    return '<div class="duo">' + one(name, "long", longL) + one(name, "short", shortL) + "</div>";
+  }
+
+  /** Small figure for an image question: spec { fig, side, bare, letters } */
+  function quizFigHtml(spec) {
+    if (!spec) return "";
+    var LF = window.LearnFigs;
+    var QF = window.LearnQuizFigs;
+    var svg = null;
+    if (QF && QF[spec.fig]) svg = QF[spec.fig](spec, pageLang());
+    else if (LF) svg = LF.render(spec.fig, spec.side || "long", { bare: spec.bare !== false, letters: spec.letters, labels: { noBos: figTxt("noBos") } });
+    return svg ? '<div class="fig qfig">' + svg + "</div>" : "";
+  }
+
   function figFor(fig, longL, shortL) {
+    var dataHtml = dataFigHtml(fig, longL, shortL);
+    if (dataHtml) return dataHtml;
     var longInner = "";
     var shortInner = "";
     var f = fig || "generic";
@@ -215,7 +265,7 @@
         opts += '<label><input type="radio" name="' + name + '" value="' + ai + '"> <span>' + esc(tt(opt)) + "</span></label>";
       });
       blocks += '<div class="qblock" data-cid="' + esc(chId) + '" data-qi="' + qi + '"><p>' + esc(tt(item.q)) +
-        '</p><div class="qopts">' + opts + '</div><button type="button" class="btn qcheck" data-cid="' + esc(chId) +
+        "</p>" + quizFigHtml(item.fig) + '<div class="qopts">' + opts + '</div><button type="button" class="btn qcheck" data-cid="' + esc(chId) +
         '" data-qi="' + qi + '">' + esc(ui("check")) + '</button><p class="qmsg" id="qm_' + name + '"></p></div>';
     });
     return '<div class="quiz"><h3>' + esc(ui("quiz")) + "</h3>" + blocks + "</div>";
@@ -337,7 +387,7 @@
       (item.a || []).forEach(function (opt, ai) {
         opts += '<label><input type="radio" name="' + name + '" value="' + ai + '"> <span>' + esc(tt(opt)) + "</span></label>";
       });
-      html += '<div class="qblock"><p>' + (i + 1) + ". " + esc(tt(item.q)) + '</p><div class="qopts">' + opts + "</div></div>";
+      html += '<div class="qblock"><p>' + (i + 1) + ". " + esc(tt(item.q)) + "</p>" + quizFigHtml(item.fig) + '<div class="qopts">' + opts + "</div></div>";
     });
     wrap.innerHTML = html;
     var btn = document.getElementById("submitStageTest");
