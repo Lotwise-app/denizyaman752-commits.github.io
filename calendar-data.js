@@ -188,6 +188,50 @@
   events.sort(function(a, b) {
     return a.utc < b.utc ? -1 : a.utc > b.utc ? 1 : 0;
   });
+  var names = {
+    en: {
+      fomc: "FOMC rate decision",
+      cpi: "CPI (Consumer Price Index)",
+      nfp: "Employment Situation (NFP)",
+      pce: "PCE (Personal Income and Outlays)"
+    },
+    de: {
+      fomc: "FOMC-Zinsentscheid",
+      cpi: "VPI / CPI (Verbraucherpreisindex)",
+      nfp: "Arbeitsmarktdaten (NFP)",
+      pce: "PCE (Pers\xF6nliche Einkommen und Ausgaben)"
+    },
+    tr: {
+      fomc: "FOMC faiz karar\u0131",
+      cpi: "T\xDCFE / CPI (T\xFCketici Fiyat Endeksi)",
+      nfp: "\u0130stihdam raporu (NFP)",
+      pce: "PCE (Ki\u015Fisel gelir ve harcamalar)"
+    },
+    ar: {
+      fomc: "\u0642\u0631\u0627\u0631 \u0633\u0639\u0631 \u0627\u0644\u0641\u0627\u0626\u062F\u0629 (FOMC)",
+      cpi: "\u0645\u0624\u0634\u0631 \u0623\u0633\u0639\u0627\u0631 \u0627\u0644\u0645\u0633\u062A\u0647\u0644\u0643 (CPI)",
+      nfp: "\u062A\u0642\u0631\u064A\u0631 \u0627\u0644\u0648\u0638\u0627\u0626\u0641 (NFP)",
+      pce: "\u0625\u0646\u0641\u0627\u0642 \u0627\u0644\u0627\u0633\u062A\u0647\u0644\u0627\u0643 \u0627\u0644\u0634\u062E\u0635\u064A (PCE)"
+    },
+    es: {
+      fomc: "Decisi\xF3n de tipos del FOMC",
+      cpi: "IPC / CPI (\xEDndice de precios al consumidor)",
+      nfp: "Informe de empleo (NFP)",
+      pce: "PCE (ingresos y gastos personales)"
+    },
+    ru: {
+      fomc: "\u0420\u0435\u0448\u0435\u043D\u0438\u0435 FOMC \u043F\u043E \u0441\u0442\u0430\u0432\u043A\u0435",
+      cpi: "\u0418\u041F\u0426 / CPI (\u0438\u043D\u0434\u0435\u043A\u0441 \u043F\u043E\u0442\u0440\u0435\u0431\u0438\u0442\u0435\u043B\u044C\u0441\u043A\u0438\u0445 \u0446\u0435\u043D)",
+      nfp: "\u041E\u0442\u0447\u0451\u0442 \u043F\u043E \u0437\u0430\u043D\u044F\u0442\u043E\u0441\u0442\u0438 (NFP)",
+      pce: "PCE (\u043B\u0438\u0447\u043D\u044B\u0435 \u0434\u043E\u0445\u043E\u0434\u044B \u0438 \u0440\u0430\u0441\u0445\u043E\u0434\u044B)"
+    },
+    pt: {
+      fomc: "Decis\xE3o de juros do FOMC",
+      cpi: "IPC / CPI (\xEDndice de pre\xE7os ao consumidor)",
+      nfp: "Relat\xF3rio de emprego (NFP)",
+      pce: "PCE (renda e gastos pessoais)"
+    }
+  };
   var explain = {
     en: {
       fomc: "FOMC: the Federal Reserve announces its interest-rate decision. Large moves in gold and crypto are common around the release.",
@@ -232,10 +276,19 @@
       pce: "PCE: o indicador de infla\xE7\xE3o preferido do Fed em Personal Income and Outlays. Pode mover ouro e cripto."
     }
   };
+  function eventName(e, lang) {
+    var L = (lang || "en").toLowerCase();
+    if (L.indexOf("pt") === 0) L = "pt";
+    else L = L.slice(0, 2);
+    var map = names[L] || names.en;
+    return map && map[e.kind] || e.name;
+  }
   var api = {
     asOf: "2026-12-07",
     events,
+    names,
     explain,
+    eventName,
     etToUtcIso,
     isUsEasternDst,
     eventsOnlyFromFile: function() {

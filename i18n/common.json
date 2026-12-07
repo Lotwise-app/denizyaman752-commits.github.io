@@ -63,7 +63,15 @@
     "lblHigh": "أعلى",
     "lblLow": "أدنى",
     "lblClose": "إغلاق",
-    "lblCurrent": "حالي"
+    "lblCurrent": "حالي",
+    "langAria": "اللغة",
+    "metalGold": "ذهب",
+    "metalSilver": "فضة",
+    "imp_high": "مرتفع",
+    "imp_medium": "متوسط",
+    "cd_d": "ي",
+    "cd_h": "س",
+    "cd_m": "د"
   },
   "es": {
     "navCalc": "Calculadora",
@@ -129,7 +137,15 @@
     "lblHigh": "Máx.",
     "lblLow": "Mín.",
     "lblClose": "Cierre",
-    "lblCurrent": "Actual"
+    "lblCurrent": "Actual",
+    "langAria": "Idioma",
+    "metalGold": "Oro",
+    "metalSilver": "Plata",
+    "imp_high": "alta",
+    "imp_medium": "media",
+    "cd_d": "d",
+    "cd_h": "h",
+    "cd_m": "m"
   },
   "ru": {
     "navCalc": "Калькулятор",
@@ -195,7 +211,15 @@
     "lblHigh": "Макс.",
     "lblLow": "Мин.",
     "lblClose": "Закрытие",
-    "lblCurrent": "Сейчас"
+    "lblCurrent": "Сейчас",
+    "langAria": "Язык",
+    "metalGold": "Золото",
+    "metalSilver": "Серебро",
+    "imp_high": "высокая",
+    "imp_medium": "средняя",
+    "cd_d": "д",
+    "cd_h": "ч",
+    "cd_m": "м"
   },
   "pt": {
     "navCalc": "Calculadora",
@@ -261,6 +285,14 @@
     "lblHigh": "Máx.",
     "lblLow": "Mín.",
     "lblClose": "Fechamento",
-    "lblCurrent": "Atual"
+    "lblCurrent": "Atual",
+    "langAria": "Idioma",
+    "metalGold": "Ouro",
+    "metalSilver": "Prata",
+    "imp_high": "alta",
+    "imp_medium": "média",
+    "cd_d": "d",
+    "cd_h": "h",
+    "cd_m": "m"
   }
 }

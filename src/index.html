@@ -73,8 +73,8 @@ header{border-bottom:1px solid var(--line);background:linear-gradient(180deg,#0E
         <a href="journal/" data-i18n="navJournal">Journal</a>
         <a href="markets/" data-i18n="navMarkets">Markets today</a>
       </nav>
-      <div class="lang"><label class="lang-label"><span class="visually-hidden">Language</span>
-        <select id="langSelect" class="lang-select" aria-label="Language" data-en-path="/">
+      <div class="lang"><label class="lang-label"><span class="visually-hidden" data-i18n="langAria">Language</span>
+        <select id="langSelect" class="lang-select" aria-label="Language" data-i18n-aria="langAria" data-en-path="/">
           <option value="en" lang="en" hreflang="en" selected>English</option>
           <option value="de" lang="de" hreflang="de">Deutsch</option>
           <option value="tr" lang="tr" hreflang="tr">Türkçe</option>
@@ -174,7 +174,7 @@ button.group{display:flex;align-items:center;gap:8px;width:100%;background:none;
 </style>
 <main class="wrap">
   <ol class="steps"><li data-i18n="s1">Choose pair and account size</li><li data-i18n="s2">Set risk in % or USDT</li><li data-i18n="s3">Enter entry and stop-loss</li><li data-i18n="s4">Read off position size</li></ol>
-  <div class="tabs" role="tablist" aria-label="Calculator">
+  <div class="tabs" role="tablist" aria-label="Calculator" data-i18n-aria="tabsAria">
     <button role="tab" id="tab_ps" aria-controls="panel" data-tab="ps" aria-selected="true" tabindex="0" data-i18n="tabPs">Position size + R:R</button>
     <button role="tab" id="tab_pnl" aria-controls="panel" data-tab="pnl" aria-selected="false" tabindex="-1" data-i18n="tabPnl">Trade PnL</button>
     <button role="tab" id="tab_be" aria-controls="panel" data-tab="be" aria-selected="false" tabindex="-1" data-i18n="tabBe">Break-even</button>
@@ -240,7 +240,7 @@ footer a{color:var(--ink)}
 <footer>
   <div class="wrap">
     <div data-i18n="disclaimer">Calculation only. No signals, no auto-trading, no investment advice. Margin and costs are estimates; on price gaps the loss can be larger. Liquidation is only an estimate (see lesson 6) – each exchange calculates it differently.</div>
-    <div>Lotwise v1.5.1 · <span data-i18n="free">free and open source</span> (MIT) · <a href="https://github.com/denizyaman752-commits/trading-companion">GitHub</a> · <a href="https://github.com/denizyaman752-commits/trading-companion/issues" data-i18n="bug">Report a bug</a> · <a href="https://github.com/denizyaman752-commits/denizyaman752-commits.github.io/blob/main/CHANGELOG.md" data-i18n="changes">Changes</a> · <a href="kontakt/" data-i18n="navContact">Contact</a> · <a href="datenschutz/" data-i18n="navPrivacy">Privacy</a> · <a href="https://github.com/denizyaman752-commits/denizyaman752-commits.github.io/issues/new?template=translation.yml" data-i18n="reportTranslation">Report a translation issue</a></div>
+    <div>Lotwise v1.6 · <span data-i18n="free">free and open source</span> (MIT) · <a href="https://github.com/denizyaman752-commits/trading-companion">GitHub</a> · <a href="https://github.com/denizyaman752-commits/trading-companion/issues" data-i18n="bug">Report a bug</a> · <a href="https://github.com/denizyaman752-commits/denizyaman752-commits.github.io/blob/main/CHANGELOG.md" data-i18n="changes">Changes</a> · <a href="kontakt/" data-i18n="navContact">Contact</a> · <a href="datenschutz/" data-i18n="navPrivacy">Privacy</a> · <a href="https://github.com/denizyaman752-commits/denizyaman752-commits.github.io/issues/new?template=translation.yml" data-i18n="reportTranslation">Report a translation issue</a></div>
   </div>
 </footer>
 <script src="engine.js"></script>
@@ -250,6 +250,9 @@ footer a{color:var(--ink)}
 {
 const T = {
   en: {
+    riskUnitAria: "Risk unit",
+    tabsAria: "Calculator",
+    langAria: "Language",
     lTitle: "Learn risk management in 10 minutes",
     lLead: "Ten short lessons. Try every example in the calculator above.",
     l1h: "Risk first, size second",
@@ -433,6 +436,9 @@ const T = {
     reportTranslation: "Report a translation issue"
   },
   de: {
+    riskUnitAria: "Risiko-Einheit",
+    tabsAria: "Rechner",
+    langAria: "Sprache",
     lTitle: "Risikomanagement in 10 Minuten lernen",
     lLead: "Zehn kurze Lektionen. Probier jedes Beispiel oben im Rechner aus.",
     l1h: "Erst das Risiko, dann die Größe",
@@ -616,6 +622,9 @@ const T = {
     reportTranslation: "Übersetzungsfehler melden"
   },
   tr: {
+    riskUnitAria: "Risk birimi",
+    tabsAria: "Hesaplayıcı",
+    langAria: "Dil",
     lTitle: "10 dakikada risk yönetimi öğren",
     lLead: "On kısa ders. Her örneği yukarıdaki hesaplayıcıda dene.",
     l1h: "Önce risk, sonra büyüklük",
@@ -799,6 +808,9 @@ const T = {
     reportTranslation: "Çeviri hatası bildir"
   },
   ar: {
+    riskUnitAria: "وحدة المخاطرة",
+    tabsAria: "الحاسبة",
+    langAria: "اللغة",
     lTitle: "تعلّم إدارة المخاطر في 10 دقائق",
     lLead: "عشر دروس قصيرة. جرّب كل مثال في الحاسبة أعلاه.",
     l1h: "المخاطرة أولًا، ثم الحجم",
@@ -837,7 +849,7 @@ const T = {
     navPrivacy: "الخصوصية",
     hTitle: "تريد أداة خاصة بك؟",
     hText: "حاسبات تداول مخصصة وتقارير Excel وأتمتة بيانات بـ Python. English, Deutsch, Türkçe.",
-    practiceCta: "جديد: تدرّب بأموال افتراضية – رسوم مباشرة، Paper trading وReplay →",
+    practiceCta: "جديد: تدرّب بأموال افتراضية – رسوم بيانية مباشرة، Paper trading وReplay →",
     hBtn: "اطلب على Fiverr",
     free: "مجاني ومفتوح المصدر",
     bug: "الإبلاغ عن خلل",
@@ -1002,6 +1014,9 @@ const T = {
     refuse: "لا يقدّم Lotwise توصيات تداول أو إشارات. يمكنني أن أشرح كيف تحسب مخاطرتك بدلًا من ذلك."
   },
   es: {
+    riskUnitAria: "Unidad de riesgo",
+    tabsAria: "Calculadora",
+    langAria: "Idioma",
     lTitle: "Aprende gestión de riesgo en 10 minutos",
     lLead: "Diez lecciones breves. Prueba cada ejemplo en la calculadora de arriba.",
     l1h: "Primero el riesgo, luego el tamaño",
@@ -1205,6 +1220,9 @@ const T = {
     refuse: "Lotwise no da recomendaciones ni señales de trading. Puedo explicarte cómo calcular tu riesgo."
   },
   ru: {
+    riskUnitAria: "Единица риска",
+    tabsAria: "Калькулятор",
+    langAria: "Язык",
     lTitle: "Управление риском за 10 минут",
     lLead: "Десять коротких уроков. Проверьте каждый пример в калькуляторе выше.",
     l1h: "Сначала риск, потом размер",
@@ -1408,6 +1426,9 @@ const T = {
     refuse: "Lotwise не даёт торговых рекомендаций и сигналов. Могу объяснить, как рассчитать риск."
   },
   pt: {
+    riskUnitAria: "Unidade de risco",
+    tabsAria: "Calculadora",
+    langAria: "Idioma",
     lTitle: "Aprenda gestão de risco em 10 minutos",
     lLead: "Dez lições curtas. Teste cada exemplo na calculadora acima.",
     l1h: "Risco primeiro, tamanho depois",
@@ -1789,7 +1810,7 @@ function renderFields() {
     }
     if (tab === "ps" && key === "risk") {
       const head = `<div class="riskhead"><label for="i_risk">${esc(labelFor("risk"))}${optMark} <button type="button" class="hbtn" aria-label="${esc(t("help"))}: ${esc(labelFor("risk"))}" aria-expanded="false" aria-controls="h_risk">?</button></label>
-        <div class="riskunit" role="group" aria-label="Risk unit">
+        <div class="riskunit" role="group" aria-label="Risk unit" data-i18n-aria="riskUnitAria">
           <button type="button" data-risk-unit="%" aria-pressed="${riskUnit === "%"}">%</button>
           <button type="button" data-risk-unit="USDT" aria-pressed="${riskUnit === "USDT"}">USDT</button>
         </div></div>`;
@@ -2415,6 +2436,10 @@ function applyLang() {
   if (lang === "ar") document.documentElement.dir = "rtl";
   else document.documentElement.dir = "ltr";
   document.querySelectorAll("[data-i18n]").forEach(el => { el.textContent = t(el.dataset.i18n); });
+  document.querySelectorAll("[data-i18n-aria]").forEach(el => {
+    const k = el.getAttribute("data-i18n-aria");
+    if (k && t(k)) el.setAttribute("aria-label", t(k));
+  });
   /* lang select wired by lotwise-lang.js */
   renderFields(); compute();
 }

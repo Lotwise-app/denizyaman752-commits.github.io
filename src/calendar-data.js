@@ -114,6 +114,51 @@
 
   events.sort(function (a, b) { return a.utc < b.utc ? -1 : a.utc > b.utc ? 1 : 0; });
 
+  var names = {
+    en: {
+      fomc: "FOMC rate decision",
+      cpi: "CPI (Consumer Price Index)",
+      nfp: "Employment Situation (NFP)",
+      pce: "PCE (Personal Income and Outlays)"
+    },
+    de: {
+      fomc: "FOMC-Zinsentscheid",
+      cpi: "VPI / CPI (Verbraucherpreisindex)",
+      nfp: "Arbeitsmarktdaten (NFP)",
+      pce: "PCE (Persönliche Einkommen und Ausgaben)"
+    },
+    tr: {
+      fomc: "FOMC faiz kararı",
+      cpi: "TÜFE / CPI (Tüketici Fiyat Endeksi)",
+      nfp: "İstihdam raporu (NFP)",
+      pce: "PCE (Kişisel gelir ve harcamalar)"
+    },
+    ar: {
+      fomc: "قرار سعر الفائدة (FOMC)",
+      cpi: "مؤشر أسعار المستهلك (CPI)",
+      nfp: "تقرير الوظائف (NFP)",
+      pce: "إنفاق الاستهلاك الشخصي (PCE)"
+    },
+    es: {
+      fomc: "Decisión de tipos del FOMC",
+      cpi: "IPC / CPI (índice de precios al consumidor)",
+      nfp: "Informe de empleo (NFP)",
+      pce: "PCE (ingresos y gastos personales)"
+    },
+    ru: {
+      fomc: "Решение FOMC по ставке",
+      cpi: "ИПЦ / CPI (индекс потребительских цен)",
+      nfp: "Отчёт по занятости (NFP)",
+      pce: "PCE (личные доходы и расходы)"
+    },
+    pt: {
+      fomc: "Decisão de juros do FOMC",
+      cpi: "IPC / CPI (índice de preços ao consumidor)",
+      nfp: "Relatório de emprego (NFP)",
+      pce: "PCE (renda e gastos pessoais)"
+    }
+  };
+
   var explain = {
     en: {
       fomc: "FOMC: the Federal Reserve announces its interest-rate decision. Large moves in gold and crypto are common around the release.",
@@ -159,10 +204,20 @@
     }
   };
 
+  function eventName(e, lang) {
+    var L = (lang || "en").toLowerCase();
+    if (L.indexOf("pt") === 0) L = "pt";
+    else L = L.slice(0, 2);
+    var map = names[L] || names.en;
+    return (map && map[e.kind]) || e.name;
+  }
+
   var api = {
     asOf: "2026-12-07",
     events: events,
+    names: names,
     explain: explain,
+    eventName: eventName,
     etToUtcIso: etToUtcIso,
     isUsEasternDst: isUsEasternDst,
     eventsOnlyFromFile: function () { return events.slice(); },

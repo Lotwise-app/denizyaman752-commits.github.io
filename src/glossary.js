@@ -233,6 +233,17 @@ var LOTWISE_GLOSSARY = {
       { lang: "es", venue: "Binance Academy", url: "https://www.binance.com/es/academy/articles/what-is-leverage-in-crypto-trading" }
     ]
   },
+  chart: {
+    en: "Chart",
+    ar: "رسوم بيانية",
+    es: "Gráfico",
+    ru: "График",
+    pt: "Gráfico",
+    sources: [
+      { lang: "ar", venue: "Lotwise glossary: use رسوم بيانية for charts (not رسوم = fees)", url: "https://denizyaman752-commits.github.io/ar/trade/" },
+      { lang: "es", venue: "Common Binance chart UI", url: "https://www.binance.com/es/academy" }
+    ]
+  },
   candle: {
     en: "Candle",
     ar: "شمعة",

@@ -90,7 +90,7 @@ footer a{color:var(--ink)}
       <a href="../journal/" data-i18n="navJournal">Diário</a>
       <a href="./" aria-current="page" data-i18n="navMarkets">Mercados hoje</a>
     </nav>
-    <div class="lang"><label class="lang-label"><span class="visually-hidden">Language</span><select id="langSelect" class="lang-select" aria-label="Language" data-en-path="/markets/"><option value="en" lang="en" hreflang="en">English</option><option value="de" lang="de" hreflang="de">Deutsch</option><option value="tr" lang="tr" hreflang="tr">Türkçe</option><option value="ar" lang="ar" hreflang="ar">العربية</option><option value="es" lang="es" hreflang="es">Español</option><option value="ru" lang="ru" hreflang="ru">Русский</option><option value="pt" lang="pt-BR" hreflang="pt-BR" selected>Português (Brasil)</option></select></label></div>
+    <div class="lang"><label class="lang-label"><span class="visually-hidden">Idioma</span><select id="langSelect" class="lang-select" aria-label="Idioma" data-i18n-aria="langAria" data-en-path="/markets/"><option value="en" lang="en" hreflang="en">English</option><option value="de" lang="de" hreflang="de">Deutsch</option><option value="tr" lang="tr" hreflang="tr">Türkçe</option><option value="ar" lang="ar" hreflang="ar">العربية</option><option value="es" lang="es" hreflang="es">Español</option><option value="ru" lang="ru" hreflang="ru">Русский</option><option value="pt" lang="pt-BR" hreflang="pt-BR" selected>Português (Brasil)</option></select></label></div>
   </div>
 </header>
 <main class="wrap" id="marketsRoot">
@@ -101,8 +101,8 @@ footer a{color:var(--ink)}
   <div class="grid">
     <article class="mcard" data-market="BTC"><h2>BTC/USDT</h2><div class="m-body"><p class="muted" data-i18n="loading">Carregando…</p></div></article>
     <article class="mcard" data-market="ETH"><h2>ETH/USDT</h2><div class="m-body"><p class="muted" data-i18n="loading">Carregando…</p></div></article>
-    <article class="mcard" data-market="XAU"><h2>XAU/USDT (Gold)</h2><div class="m-body"><p class="muted" data-i18n="loading">Carregando…</p></div></article>
-    <article class="mcard" data-market="XAG"><h2>XAG/USDT (Silver)</h2><div class="m-body"><p class="muted" data-i18n="loading">Carregando…</p></div></article>
+    <article class="mcard" data-market="XAU"><h2>XAU/USDT</h2><div class="m-body"><p class="muted" data-i18n="loading">Carregando…</p></div></article>
+    <article class="mcard" data-market="XAG"><h2>XAG/USDT</h2><div class="m-body"><p class="muted" data-i18n="loading">Carregando…</p></div></article>
   </div>
 
   <section class="cal" aria-labelledby="calHeading">
@@ -112,7 +112,7 @@ footer a{color:var(--ink)}
 </main>
 <footer>
   <div class="wrap">
-    <div>Lotwise v1.5.1 · <a href="../" data-i18n="navCalc">Calculadora</a> · <a href="./" data-i18n="navMarkets">Mercados hoje</a> · <a href="../kontakt/" data-i18n="navContact">Contato</a> · <a href="../datenschutz/" data-i18n="navPrivacy">Privacidade</a> · <a href="https://github.com/denizyaman752-commits/denizyaman752-commits.github.io/issues/new?template=translation.yml" data-i18n="reportTranslation">Reportar problema de tradução</a></div>
+    <div>Lotwise v1.6 · <a href="../" data-i18n="navCalc">Calculadora</a> · <a href="./" data-i18n="navMarkets">Mercados hoje</a> · <a href="../kontakt/" data-i18n="navContact">Contato</a> · <a href="../datenschutz/" data-i18n="navPrivacy">Privacidade</a> · <a href="https://github.com/denizyaman752-commits/denizyaman752-commits.github.io/issues/new?template=translation.yml" data-i18n="reportTranslation">Reportar problema de tradução</a></div>
   </div>
 </footer>
 <script>
@@ -158,7 +158,15 @@ const T = {
     lblHigh: "High",
     lblLow: "Low",
     lblClose: "Close",
-    lblCurrent: "Current"
+    lblCurrent: "Current",
+    metalGold: "Gold",
+    metalSilver: "Silver",
+    imp_high: "high",
+    imp_medium: "medium",
+    cd_d: "d",
+    cd_h: "h",
+    cd_m: "m",
+    langAria: "Language"
   },
   de: {
     navCalc: "Rechner",
@@ -201,7 +209,15 @@ const T = {
     lblHigh: "Hoch",
     lblLow: "Tief",
     lblClose: "Schluss",
-    lblCurrent: "Aktuell"
+    lblCurrent: "Aktuell",
+    metalGold: "Gold",
+    metalSilver: "Silber",
+    imp_high: "hoch",
+    imp_medium: "mittel",
+    cd_d: "T",
+    cd_h: "Std",
+    cd_m: "Min",
+    langAria: "Sprache"
   },
   tr: {
     navCalc: "Hesaplay\u0131c\u0131",
@@ -244,7 +260,15 @@ const T = {
     lblHigh: "Y\xFCksek",
     lblLow: "D\xFC\u015F\xFCk",
     lblClose: "Kapan\u0131\u015F",
-    lblCurrent: "G\xFCncel"
+    lblCurrent: "G\xFCncel",
+    metalGold: "Alt\u0131n",
+    metalSilver: "G\xFCm\xFC\u015F",
+    imp_high: "y\xFCksek",
+    imp_medium: "orta",
+    cd_d: "g",
+    cd_h: "sa",
+    cd_m: "dk",
+    langAria: "Dil"
   },
   ar: {
     navCalc: "\u0627\u0644\u062D\u0627\u0633\u0628\u0629",
@@ -288,6 +312,14 @@ const T = {
     lblLow: "\u0623\u062F\u0646\u0649",
     lblClose: "\u0625\u063A\u0644\u0627\u0642",
     lblCurrent: "\u062D\u0627\u0644\u064A",
+    metalGold: "\u0630\u0647\u0628",
+    metalSilver: "\u0641\u0636\u0629",
+    imp_high: "\u0645\u0631\u062A\u0641\u0639",
+    imp_medium: "\u0645\u062A\u0648\u0633\u0637",
+    cd_d: "\u064A",
+    cd_h: "\u0633",
+    cd_m: "\u062F",
+    langAria: "\u0627\u0644\u0644\u063A\u0629",
     free: "\u0645\u062C\u0627\u0646\u064A \u0648\u0645\u0641\u062A\u0648\u062D \u0627\u0644\u0645\u0635\u062F\u0631",
     bug: "\u0627\u0644\u0625\u0628\u0644\u0627\u063A \u0639\u0646 \u062E\u0644\u0644",
     changes: "\u0633\u062C\u0644 \u0627\u0644\u062A\u063A\u064A\u064A\u0631\u0627\u062A",
@@ -354,6 +386,14 @@ const T = {
     lblLow: "M\xEDn.",
     lblClose: "Cierre",
     lblCurrent: "Actual",
+    metalGold: "Oro",
+    metalSilver: "Plata",
+    imp_high: "alta",
+    imp_medium: "media",
+    cd_d: "d",
+    cd_h: "h",
+    cd_m: "m",
+    langAria: "Idioma",
     free: "gratis y de c\xF3digo abierto",
     bug: "Reportar un error",
     changes: "Cambios",
@@ -420,6 +460,14 @@ const T = {
     lblLow: "\u041C\u0438\u043D.",
     lblClose: "\u0417\u0430\u043A\u0440\u044B\u0442\u0438\u0435",
     lblCurrent: "\u0421\u0435\u0439\u0447\u0430\u0441",
+    metalGold: "\u0417\u043E\u043B\u043E\u0442\u043E",
+    metalSilver: "\u0421\u0435\u0440\u0435\u0431\u0440\u043E",
+    imp_high: "\u0432\u044B\u0441\u043E\u043A\u0430\u044F",
+    imp_medium: "\u0441\u0440\u0435\u0434\u043D\u044F\u044F",
+    cd_d: "\u0434",
+    cd_h: "\u0447",
+    cd_m: "\u043C",
+    langAria: "\u042F\u0437\u044B\u043A",
     free: "\u0431\u0435\u0441\u043F\u043B\u0430\u0442\u043D\u043E \u0438 \u0441 \u043E\u0442\u043A\u0440\u044B\u0442\u044B\u043C \u0438\u0441\u0445\u043E\u0434\u043D\u044B\u043C \u043A\u043E\u0434\u043E\u043C",
     bug: "\u0421\u043E\u043E\u0431\u0449\u0438\u0442\u044C \u043E\u0431 \u043E\u0448\u0438\u0431\u043A\u0435",
     changes: "\u0418\u0437\u043C\u0435\u043D\u0435\u043D\u0438\u044F",
@@ -486,6 +534,14 @@ const T = {
     lblLow: "M\xEDn.",
     lblClose: "Fechamento",
     lblCurrent: "Atual",
+    metalGold: "Ouro",
+    metalSilver: "Prata",
+    imp_high: "alta",
+    imp_medium: "m\xE9dia",
+    cd_d: "d",
+    cd_h: "h",
+    cd_m: "m",
+    langAria: "Idioma",
     free: "gr\xE1tis e c\xF3digo aberto",
     bug: "Reportar um bug",
     changes: "Altera\xE7\xF5es",
@@ -521,15 +577,19 @@ window.LOTWISE_MARKETS_I18N = T;
     const k = el.getAttribute("data-i18n");
     if (dict[k]) el.textContent = dict[k];
   });
+  document.querySelectorAll("[data-i18n-aria]").forEach((el) => {
+    const k = el.getAttribute("data-i18n-aria");
+    if (dict[k]) el.setAttribute("aria-label", dict[k]);
+  });
 })();
 </script>
 <script src="../../markets-math.js?v=09e6e5c9"></script>
-<script src="../../calendar-data.js?v=979c1a00"></script>
-<script src="../../markets.js?v=c5b1ca2e"></script>
+<script src="../../calendar-data.js?v=5ced9074"></script>
+<script src="../../markets.js?v=2f442279"></script>
 <script src="../../lotwise-lang.js?v=98d246c0"></script>
 <script src="../../lotwise-pwa.js?v=29e4063d"></script>
 <script src="../../lotwise-config.js?v=c2f7352c"></script>
-<script src="../../help-data.js?v=3e8df896"></script>
+<script src="../../help-data.js?v=19516952"></script>
 <script src="../../lotwise-help.js?v=b1e51ee3"></script>
 <script src="../../lotwise-chat.js?v=9811aaa3"></script>
 </body>

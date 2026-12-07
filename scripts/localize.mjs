@@ -26,7 +26,18 @@ const HREFLANG_ROWS = [
   { h: "x-default", pathLang: "en" },
 ];
 
+const LANG_ARIA = {
+  en: "Language",
+  de: "Sprache",
+  tr: "Dil",
+  ar: "اللغة",
+  es: "Idioma",
+  ru: "Язык",
+  pt: "Idioma",
+};
+
 const LANG_SELECT = (enPath, current) => {
+  const aria = LANG_ARIA[current] || LANG_ARIA.en;
   const opts = [
     ["en", "en", "English"],
     ["de", "de", "Deutsch"],
@@ -41,8 +52,8 @@ const LANG_SELECT = (enPath, current) => {
       return `<option value="${id}" lang="${hl}" hreflang="${hl}"${sel}>${label}</option>`;
     })
     .join("");
-  return `<div class="lang"><label class="lang-label"><span class="visually-hidden">Language</span>` +
-    `<select id="langSelect" class="lang-select" aria-label="Language" data-en-path="${enPath}">${opts}</select></label></div>`;
+  return `<div class="lang"><label class="lang-label"><span class="visually-hidden">${aria}</span>` +
+    `<select id="langSelect" class="lang-select" aria-label="${aria}" data-i18n-aria="langAria" data-en-path="${enPath}">${opts}</select></label></div>`;
 };
 
 export const PAGE_SPECS = [
@@ -111,7 +122,7 @@ export const PAGE_SPECS = [
       ar: {
         title: "Lotwise تدريب – تداول ورقي مع رسوم بيانية مباشرة وإعادة التشغيل",
         description:
-          "تدرّب على العقود الآجلة بأموال افتراضية: رسوم حية من Binance وOKX، تداول ورقي مع رسوم وانزلاق وتمويل، وإعادة تشغيل الأسواق السابقة. بلا تسجيل وبلا أوامر حقيقية.",
+          "تدرّب على العقود الآجلة بأموال افتراضية: رسوم بيانية مباشرة من Binance وOKX، تداول ورقي مع رسوم وانزلاق وتمويل، وإعادة تشغيل الأسواق السابقة. بلا تسجيل وبلا أوامر حقيقية.",
       },
       es: {
         title: "Lotwise Práctica – Paper trading con gráficos en vivo y Replay",
@@ -380,12 +391,21 @@ function setTitleDesc(html, title, description) {
 }
 
 function applyDataI18n(html, dict) {
-  return html.replace(/(\sdata-i18n="([^"]+)"[^>]*>)([^<]*)/g, (full, pre, key, _text) => {
+  let out = html.replace(/(\sdata-i18n="([^"]+)"[^>]*>)([^<]*)/g, (full, pre, key, _text) => {
     if (!(key in dict)) return full;
     const val = dict[key];
     if (typeof val !== "string") return full;
     return pre + val;
   });
+  out = out.replace(/<[^>]*\bdata-i18n-aria="([^"]+)"[^>]*>/g, (tag, key) => {
+    if (!(key in dict) || typeof dict[key] !== "string") return tag;
+    const val = dict[key].replace(/"/g, "&quot;");
+    if (/\baria-label=/.test(tag)) {
+      return tag.replace(/\baria-label="[^"]*"/, `aria-label="${val}"`);
+    }
+    return tag.replace(/<([a-zA-Z0-9-]+)/, `<$1 aria-label="${val}"`);
+  });
+  return out;
 }
 
 function fixScriptSrc(html, lang, srcRel) {

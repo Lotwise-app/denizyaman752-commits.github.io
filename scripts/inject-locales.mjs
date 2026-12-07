@@ -21,7 +21,8 @@ const SHARED_COMMON = new Set([
   "langSuggest", "langKeep", "langSwitch",
   "safetyNoSignals", "safetyVirtual", "safetyNoOrders",
   "install", "later", "banner", "update", "iosTitle", "iosBody", "close",
-  "ask", "askShort", "helpTitle", "placeholder", "send", "empty", "refuse"
+  "ask", "askShort", "helpTitle", "placeholder", "send", "empty", "refuse",
+  "langAria"
 ]);
 
 /** Markets page keys from common.json (plus shared). */
@@ -32,7 +33,8 @@ const MARKETS_EXTRA = new Set([
   "lblHigh", "lblLow", "lblClose", "lblCurrent",
   "linePrevH", "linePrevL", "lineWeekH", "lineWeekL",
   "calTitle", "calDisclaimer", "nextEvent", "today", "thisWeekCal",
-  "noneToday", "noneWeek", "now"
+  "noneToday", "noneWeek", "now",
+  "metalGold", "metalSilver", "imp_high", "imp_medium", "cd_d", "cd_h", "cd_m", "langAria"
 ]);
 
 function readJson(name) {
