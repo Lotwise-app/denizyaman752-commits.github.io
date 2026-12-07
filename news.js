@@ -41,6 +41,7 @@
       return true;
     });
   }
+  var CRYPTO_TOPICS = ["btc", "eth", "altcoins", "memecoins"];
   function topicsForMarket(marketId) {
     var id = String(marketId || "").toUpperCase();
     if (id === "BTC") return ["btc"];
@@ -48,14 +49,32 @@
     if (id === "XAU" || id === "XAG") return ["gold", "macro"];
     return [];
   }
-  function headlinesForMarket(items, marketId, limit) {
-    var want = topicsForMarket(marketId);
-    var scored = (items || []).filter(function(it) {
-      if (!it.topics || !it.topics.length) return false;
-      for (var i = 0; i < want.length; i++) {
-        if (it.topics.indexOf(want[i]) >= 0) return true;
+  function itemMatchesMarket(item, marketId) {
+    var topics = item && item.topics || [];
+    var id = String(marketId || "").toUpperCase();
+    if (id === "XAU" || id === "XAG") {
+      if (topics.indexOf("gold") >= 0) return true;
+      if (topics.indexOf("macro") >= 0) {
+        for (var i = 0; i < CRYPTO_TOPICS.length; i++) {
+          if (topics.indexOf(CRYPTO_TOPICS[i]) >= 0) return false;
+        }
+        return true;
       }
       return false;
+    }
+    var want = topicsForMarket(id);
+    for (var j = 0; j < want.length; j++) {
+      if (topics.indexOf(want[j]) >= 0) return true;
+    }
+    return false;
+  }
+  function headlinesForMarket(items, marketId, limit, opts) {
+    opts = opts || {};
+    var langs = opts.langs || null;
+    var scored = (items || []).filter(function(it) {
+      if (!it.topics || !it.topics.length) return false;
+      if (langs && langs.length && langs.indexOf(it.lang) < 0) return false;
+      return itemMatchesMarket(it, marketId);
     });
     return scored.slice(0, limit || 3);
   }
@@ -131,6 +150,7 @@
     isStale,
     filterItems,
     topicsForMarket,
+    itemMatchesMarket,
     headlinesForMarket,
     loadNews,
     tNews,

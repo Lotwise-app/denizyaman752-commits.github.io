@@ -2,7 +2,7 @@
   "updated": "2026-12-07",
   "notes": [
     "Only official RSS/Atom feeds. Headlines + links only; no article body or images are stored.",
-    "Kitco News: no working official RSS found (kitco.com /feed and feeds.feedburner.com/KitcoNews empty/HTML as of 2026-12-07) → omitted.",
+    "Kitco News: category /rss URLs still return HTML (not XML) as of 2026-12-07; feedburner empty → entry kept with known URL so fetch can pick it up if Kitco restores XML; BBC Economy + Fed cover EN macro/gold drivers until then.",
     "Cointelegraph locale subdomains (de/tr/es/ru/br/ar) return 410 Gone → omitted; use local outlets instead.",
     "Federal Reserve monetary press RSS used for EN macro coverage (public domain US government)."
   ],
@@ -46,6 +46,22 @@
       "topicsHint": ["macro", "gold"],
       "url": "https://www.federalreserve.gov/feeds/press_monetary.xml",
       "terms": "US government public RSS."
+    },
+    {
+      "id": "kitco-news",
+      "name": "Kitco News",
+      "lang": "en",
+      "topicsHint": ["gold", "macro"],
+      "url": "https://www.kitco.com/news/category/news/rss",
+      "terms": "Official Kitco category RSS URL; currently serves HTML – skipped when not valid XML."
+    },
+    {
+      "id": "bbc-economy",
+      "name": "BBC News (Economy)",
+      "lang": "en",
+      "topicsHint": ["macro", "gold"],
+      "url": "https://feeds.bbci.co.uk/news/business/economy/rss.xml",
+      "terms": "Public BBC News RSS; macro/economy headlines."
     },
     {
       "id": "btc-echo",

@@ -9,6 +9,13 @@
 - First visit on the new host with empty Journal + Paper: dismissible migrate hint (7 languages) plus JSON import (`lotwise-migrate.json` / journal / accounts). Journal and Practice import also accept the migrate bundle.
 - Service worker cache `lotwise-v1.6.1`.
 
+### News & correlation fixes
+- News language default stays page language + English; other languages only via the `/news/` filter.
+- Markets gold/silver cards show only gold or pure-macro headlines (crypto+macro excluded). Example: “Smarter Web sells 805 BTC” never appears on gold; empty state “No recent gold news” / localized equivalents when nothing matches. BTC/ETH cards stay topic-matched. Kitco News source entry kept (URL still HTML today); BBC Economy + Fed cover EN macro.
+- Correlation up/down rows show BTC and the coin on the same days, e.g. `BTC Ø −3,73 % · DOGE Ø −3,38 %`.
+- Beta copy is dynamic (stronger / similar / weaker vs BTC over 30d) in all 7 languages; general corr blurb updated for strong-phase memecoin moves.
+- Tests cover topic/language market matching, BTC comparison averages, and betaStrength buckets.
+
 ## v1.6
 
 ### Correlation & Beta

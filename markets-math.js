@@ -207,9 +207,16 @@
     }
     var upY = [];
     var downY = [];
+    var upX = [];
+    var downX = [];
     for (var i = 0; i < xs.length; i++) {
-      if (xs[i] > 0) upY.push(ys[i]);
-      else if (xs[i] < 0) downY.push(ys[i]);
+      if (xs[i] > 0) {
+        upY.push(ys[i]);
+        upX.push(xs[i]);
+      } else if (xs[i] < 0) {
+        downY.push(ys[i]);
+        downX.push(xs[i]);
+      }
     }
     var r = pearson(xs, ys);
     return {
@@ -219,10 +226,18 @@
       beta: beta(xs, ys),
       avgUp: mean(upY),
       avgDown: mean(downY),
+      avgUpBtc: mean(upX),
+      avgDownBtc: mean(downX),
       points: xs.map(function(x, idx) {
         return { x, y: ys[idx] };
       })
     };
+  }
+  function betaStrength(b) {
+    if (b == null || !isFinite(b)) return "na";
+    if (b > 1.1) return "stronger";
+    if (b < 0.9) return "weaker";
+    return "similar";
   }
   var api = {
     SESSIONS,
@@ -245,6 +260,7 @@
     pearson,
     beta,
     corrWord,
+    betaStrength,
     btcFollowStats,
     mean
   };
