@@ -1,7 +1,41 @@
 {
-  "fetchedAt": "2026-12-07T20:53:20.543Z",
+  "fetchedAt": "2026-12-07T21:50:43.934Z",
   "count": 100,
   "items": [
+    {
+      "title": "Bitcoin regains ground as investors weigh quantum risks, Fed decision",
+      "source": "Cointelegraph",
+      "sourceId": "cointelegraph",
+      "link": "https://cointelegraph.com/news/bitcoin-regains-ground-investors-weigh-quantum-risks-fed-decision?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "publishedAt": "2026-12-07T21:21:48.000Z",
+      "lang": "en",
+      "topics": [
+        "btc",
+        "macro"
+      ]
+    },
+    {
+      "title": "Kalshi urges Supreme Court to pump the brakes on New Jersey’s prediction market challenge",
+      "source": "The Block",
+      "sourceId": "theblock",
+      "link": "https://www.theblock.co/news/regulation/2026-12-07-kalshi-urges-supreme-court-pump-brakes-new-jersey-prediction-market-challenge-451152",
+      "publishedAt": "2026-12-07T21:01:03.000Z",
+      "lang": "en",
+      "topics": [
+        "regulation"
+      ]
+    },
+    {
+      "title": "Hackers le exigen a Nestlé USD 80 millones en bitcoin o monero",
+      "source": "CriptoNoticias",
+      "sourceId": "criptonoticias",
+      "link": "https://www.criptonoticias.com/seguridad-bitcoin/hackers-exigen-nestle-usd-80-millones-bitcoin-monero",
+      "publishedAt": "2026-12-07T20:53:51.000Z",
+      "lang": "es",
+      "topics": [
+        "btc"
+      ]
+    },
     {
       "title": "THE WORLD IS WATCHING: Sovereign Crown Vault's Nearly $1 Million Holiday Gold & Silver Spectacular Goes Global Ahead of Tonight's Grand Finale",
       "source": "Yahoo Finance GC=F",
@@ -1085,39 +1119,6 @@
       "sourceId": "btc-echo",
       "link": "https://www.btc-echo.de/news/was-wird-fuer-bitcoin-und-krypto-diese-woche-wichtig-72-242023",
       "publishedAt": "2026-12-07T03:00:00.000Z",
-      "lang": "de",
-      "topics": [
-        "btc"
-      ]
-    },
-    {
-      "title": "Saylor says Bitcoin remains secure against quantum threats, hints at Strategy BTC purchase",
-      "source": "The Block",
-      "sourceId": "theblock",
-      "link": "https://www.theblock.co/news/business/2026-12-06-michael-saylor-strategy-bitcoin-purchase-quantum-transition-450824",
-      "publishedAt": "2026-12-06T22:39:01.000Z",
-      "lang": "en",
-      "topics": [
-        "btc"
-      ]
-    },
-    {
-      "title": "Vitalik Buterin says cryptography behind Ethereum’s validators is ‘no longer comfortably safe’",
-      "source": "The Block",
-      "sourceId": "theblock",
-      "link": "https://www.theblock.co/news/defi/2026-12-06-vitalik-buterin-says-cryptography-behind-ethereums-validators-is-no-longer-comfortably-safe-450816",
-      "publishedAt": "2026-12-06T20:13:40.000Z",
-      "lang": "en",
-      "topics": [
-        "eth"
-      ]
-    },
-    {
-      "title": "Wird Bitcoin die KI-Gefahr überstehen? Das sagt die BTC-ECHO Redaktion",
-      "source": "BTC-ECHO",
-      "sourceId": "btc-echo",
-      "link": "https://www.btc-echo.de/news/wird-bitcoin-die-ki-gefahr-ueberstehen-242031",
-      "publishedAt": "2026-12-06T18:00:00.000Z",
       "lang": "de",
       "topics": [
         "btc"
