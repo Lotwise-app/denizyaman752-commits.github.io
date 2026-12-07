@@ -3,8 +3,11 @@
  * Build Lotwise for GitHub Pages / old Safari (iOS 11+).
  * Transforms modern JS (??, ?., …) with esbuild; copies static assets as-is.
  * Never touches google*.html verification files in the repo root.
+ * Adds ?v=<content-hash> to local <script src="…engine.js|paper.js"> so browsers
+ * fetch the new file after every content change.
  */
 import * as esbuild from "esbuild";
+import crypto from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -22,8 +25,15 @@ const TRANSFORM = {
   supported: { destructuring: true },
 };
 
+/** basename → short sha256 of the built file contents */
+const jsHashes = new Map();
+
 function lower(code) {
   return esbuild.transformSync(code, TRANSFORM).code;
+}
+
+function shortHash(text) {
+  return crypto.createHash("sha256").update(text).digest("hex").slice(0, 8);
 }
 
 function walk(dir, out = []) {
@@ -40,33 +50,56 @@ function ensureDir(file) {
   fs.mkdirSync(path.dirname(file), { recursive: true });
 }
 
-function buildFile(srcFile) {
+function bustLocalScripts(html) {
+  return html.replace(/<script\b([^>]*)>/gi, (tag, attrs) => {
+    if (!/\bsrc\s*=/i.test(attrs)) return tag;
+    const next = attrs.replace(/\bsrc\s*=\s*(["'])([^"']+)\1/i, (m, q, src) => {
+      if (/^(https?:)?\/\//i.test(src) || src.startsWith("data:")) return m;
+      const clean = src.split("?")[0].split("#")[0];
+      if (!/\.js$/i.test(clean)) return m;
+      const hash = jsHashes.get(path.basename(clean));
+      if (!hash) {
+        throw new Error(`No content hash for local script: ${src}`);
+      }
+      return `src=${q}${clean}?v=${hash}${q}`;
+    });
+    return `<script${next}>`;
+  });
+}
+
+function buildJs(srcFile) {
+  const rel = path.relative(SRC, srcFile);
+  const outFile = path.join(ROOT, rel);
+  ensureDir(outFile);
+  const code = BANNER_JS + lower(fs.readFileSync(srcFile, "utf8"));
+  fs.writeFileSync(outFile, code);
+  jsHashes.set(path.basename(rel), shortHash(code));
+}
+
+function buildHtml(srcFile) {
   const rel = path.relative(SRC, srcFile);
   const outFile = path.join(ROOT, rel);
 
-  // Safety: never write over Google Search Console verification pages
   if (/^google[0-9a-f]+\.html$/i.test(path.basename(outFile))) {
     throw new Error(`Refusing to overwrite verification file: ${rel}`);
   }
 
   ensureDir(outFile);
+  let text = fs.readFileSync(srcFile, "utf8");
+  text = text.replace(/<script>([\s\S]*?)<\/script>/g, (_m, code) => {
+    return "<script>\n" + lower(code) + "</script>";
+  });
+  text = bustLocalScripts(text);
+  fs.writeFileSync(outFile, BANNER_HTML + text);
+}
 
-  if (rel.endsWith(".js")) {
-    const code = lower(fs.readFileSync(srcFile, "utf8"));
-    fs.writeFileSync(outFile, BANNER_JS + code);
-    return;
+function buildCopy(srcFile) {
+  const rel = path.relative(SRC, srcFile);
+  const outFile = path.join(ROOT, rel);
+  if (/^google[0-9a-f]+\.html$/i.test(path.basename(outFile))) {
+    throw new Error(`Refusing to overwrite verification file: ${rel}`);
   }
-
-  if (rel.endsWith(".html")) {
-    let text = fs.readFileSync(srcFile, "utf8");
-    text = text.replace(/<script>([\s\S]*?)<\/script>/g, (_m, code) => {
-      return "<script>\n" + lower(code) + "</script>";
-    });
-    fs.writeFileSync(outFile, BANNER_HTML + text);
-    return;
-  }
-
-  // Static assets (img/, robots.txt, sitemap.xml, …): byte-identical copy
+  ensureDir(outFile);
   fs.copyFileSync(srcFile, outFile);
 }
 
@@ -76,5 +109,13 @@ if (!fs.existsSync(SRC)) {
 }
 
 const files = walk(SRC);
-for (const f of files) buildFile(f);
+// JS first so HTML can stamp ?v= from the built content hashes
+const jsFiles = files.filter((f) => f.endsWith(".js"));
+const htmlFiles = files.filter((f) => f.endsWith(".html"));
+const otherFiles = files.filter((f) => !f.endsWith(".js") && !f.endsWith(".html"));
+
+for (const f of jsFiles) buildJs(f);
+for (const f of htmlFiles) buildHtml(f);
+for (const f of otherFiles) buildCopy(f);
+
 console.log(`Built ${files.length} file(s) from src/ → repo root`);

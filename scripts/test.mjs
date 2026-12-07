@@ -95,6 +95,27 @@ function checkNoModernSyntax() {
   console.log("OK: no ?? or ?. in built JavaScript");
 }
 
+function checkCacheBust() {
+  const htmlFiles = ["index.html", path.join("trade", "index.html")];
+  for (const rel of htmlFiles) {
+    const text = fs.readFileSync(path.join(ROOT, rel), "utf8");
+    const re = /<script\b[^>]*\bsrc\s*=\s*(["'])([^"']+)\1/gi;
+    let m;
+    let found = 0;
+    while ((m = re.exec(text))) {
+      const src = m[2];
+      if (/^(https?:)?\/\//i.test(src) || src.startsWith("data:")) continue;
+      if (!/\.js(\?|$)/i.test(src)) continue;
+      found += 1;
+      if (!/\?v=[0-9a-f]{8,}/i.test(src)) {
+        fail(`${rel}: local script missing content-hash ?v=: ${src}`);
+      }
+    }
+    if (found === 0) fail(`${rel}: expected local <script src="…js?v=…"> tags`);
+  }
+  console.log("OK: built HTML local scripts have ?v= cache-busting");
+}
+
 // --- 1. build ---
 console.log("→ build");
 run(process.execPath, [path.join("scripts", "build.mjs")]);
@@ -112,7 +133,10 @@ console.log('OK: paper_engine_test.js reported "0 failed"');
 // --- 3. no ?? / ?. ---
 checkNoModernSyntax();
 
-// --- 4. deterministic build ---
+// --- 4. cache-busting on local scripts ---
+checkCacheBust();
+
+// --- 5. deterministic build ---
 console.log("→ second build (determinism)");
 run(process.execPath, [path.join("scripts", "build.mjs")]);
 const second = snapshotBuilt();
