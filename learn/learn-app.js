@@ -135,6 +135,12 @@
   function figFor(fig, longL, shortL) {
     var dataHtml = dataFigHtml(fig, longL, shortL);
     if (dataHtml) return dataHtml;
+    var QF = window.LearnQuizFigs;
+    var qL = QF && QF.chapterFig(fig, "long", pageLang());
+    var qS = QF && QF.chapterFig(fig, "short", pageLang());
+    if (qL && qS) {
+      return '<div class="duo"><div class="fig" data-fig="' + esc(fig) + '-long">' + qL + '<p class="fig-cap">' + esc(longL) + '</p></div><div class="fig" data-fig="' + esc(fig) + '-short">' + qS + '<p class="fig-cap">' + esc(shortL) + "</p></div></div>";
+    }
     var longInner = "";
     var shortInner = "";
     var f = fig || "generic";
@@ -269,7 +275,7 @@
       }
     };
     if (exp) exp.onclick = function() {
-      var blob = new Blob([JSON.stringify({ lotwise: "learn-plan", version: "1.8.0", plan: ta.value || "" }, null, 2)], { type: "application/json" });
+      var blob = new Blob([JSON.stringify({ lotwise: "learn-plan", version: "1.8.1", plan: ta.value || "" }, null, 2)], { type: "application/json" });
       var a = document.createElement("a");
       a.href = URL.createObjectURL(blob);
       a.download = "lotwise-learn-plan.json";

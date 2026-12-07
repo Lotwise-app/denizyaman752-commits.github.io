@@ -1864,7 +1864,7 @@ def run_v180_learn():
     check((ROOT / "learn-math.js").is_file(), "learn-math.js built")
     sw = (ROOT / "sw.js").read_text()
     check("/learn/" in sw and "learn-math.js" in sw and "course-data.js" in sw, "SW precaches learn")
-    check("lotwise-v1.8.0" in sw, "SW cache lotwise-v1.8.0")
+    check("lotwise-v1.8.1" in sw, "SW cache lotwise-v1.8.1")
     langs = ["", "de/", "tr/", "ar/", "es/", "ru/", "pt/"]
     with sync_playwright() as pw:
         b = pw.chromium.launch()

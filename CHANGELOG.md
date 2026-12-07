@@ -1,3 +1,24 @@
+## v1.8.1
+
+Fixes only – no new features.
+
+### Learn diagrams (A1)
+- All Learn SVGs are now drawn from real candle data (`{o,h,l,c}`) with **one** drawing function (`src/learn-figs.js`). Colour rule as on the chart: close above open = green, close below open = red (the old schematic candles had the colours swapped).
+- Every mark in a diagram (BOS, CHoCH, FVG, Order Block, sweep, swing labels, flow numbers 1–4) comes from the same `learn-math.js` detection the Practice overlay uses. New unit test `tests/learn_figs_test.js` checks each diagram against these functions.
+- New/fixed figures: BOS long/short + **“No BOS”** counter-example (wick above, close below, gray); CHoCH up/down; FVG zones High(c1)–Low(c3) / Low(c1)–High(c3) (were empty); sweep at previous low/high; Order Block with impulse, FVG and BOS; 4.9 flow on real candles; 2.3 patterns (Engulfing, Pin Bar, Doji, Inside Bar) tested against their definitions.
+- `learn-math.js`: each swing level breaks only once, swing labels carry `ref` (only confirmed labels are shown), Order Blocks get `mitigatedAt`, new `findSweeps`, candle-pattern helpers.
+
+### Practice overlay (A2)
+- Toggle bar sits **above** the chart; the OHLC line no longer covers it.
+- At most one label per candle, collision check, no duplicate texts; only the last 3 valid Order Blocks per direction and the last 5 open FVGs; boxes end at mitigation/fill; swing labels only when confirmed. “Learning aid” translated in all 7 languages.
+
+### Course content (A3–A5)
+- All 44 chapters, quizzes and the A–Z lexicon written in **all 7 languages** (before, most chapters fell back to English in tr/ar/es/ru/pt). German without Denglisch (e.g. “Schlusskurs über/unter”, “Stops sammeln sich”, “Übungs-Ablauf”). Inducement = “small liquidity before the actual zone that is taken first”.
+- Stage tests now have **their own 9 questions per stage** (not copies of chapter quizzes), each with ≥3 image questions (`src/learn-quiz-figs.js`) and realistic wrong answers. Mini-quiz distractors rewritten (no joke answers).
+- Stage 6 gets its missing 7th chapter: **6.7 Position size from risk %** (6.1–6.7, 44 chapters in total).
+- Content lives in `scripts/learn-content/*.mjs`; `scripts/gen-learn-course.mjs` validates and generates `src/learn/course-data.js`. New test `tests/learn_course_test.js`.
+- Version and service worker cache `lotwise-v1.8.1`.
+
 ## v1.8.0
 
 ### Learn – complete beginner course
