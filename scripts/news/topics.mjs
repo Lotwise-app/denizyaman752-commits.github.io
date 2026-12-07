@@ -59,12 +59,16 @@ export function assignTopics(title, hints = []) {
       out.push(rule.id);
     }
   }
-  for (const h of hints || []) {
-    if (TOPICS.includes(h) && !seen.has(h) && out.length < 3) {
-      // hints only fill if title matched nothing strongly — skip auto-hint spam
+  // Source hints fill only when the title matched nothing (avoids tagging every CoinDesk item as btc).
+  if (out.length === 0) {
+    for (const h of hints || []) {
+      if (TOPICS.includes(h) && !seen.has(h)) {
+        seen.add(h);
+        out.push(h);
+        if (out.length >= 2) break;
+      }
     }
   }
-  // If no keyword hit, leave topics empty (UI can still filter by lang)
   return out;
 }
 

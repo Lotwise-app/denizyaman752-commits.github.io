@@ -279,10 +279,13 @@
   ios.innerHTML = "<h2>" + t.iosTitle + "</h2><p>" + t.iosBody + '</p><button type="button" id="lwPwaIosClose">' + t.close + "</button>";
   var deferred = null;
   var installAvailable = false;
+  function installEligible() {
+    return installAvailable && !isStandalone() && !isDismissed();
+  }
   function syncInstallUi() {
-    var show = installAvailable && !isStandalone() && !isDismissed();
-    banner.hidden = !show;
-    footerBtn.hidden = !show;
+    var showFoot = installEligible();
+    footerBtn.hidden = !showFoot;
+    if (window.LotwiseTopBanners) window.LotwiseTopBanners.kick();
   }
   function doInstall() {
     if (deferred) {
@@ -291,7 +294,9 @@
         deferred = null;
         installAvailable = false;
         dismiss30();
+        banner.hidden = true;
         syncInstallUi();
+        if (window.LotwiseTopBanners) window.LotwiseTopBanners.release("install");
       });
       return;
     }
@@ -304,6 +309,57 @@
   migrateBanner.querySelector(".msg").textContent = mt.msg;
   migrateBanner.querySelector("#lwMigrateImport").textContent = mt.importBtn;
   migrateBanner.querySelector("#lwMigrateDismiss").textContent = mt.dismiss;
+  function activateMigrate(done) {
+    migrateBanner.hidden = false;
+    function finish() {
+      migrateBanner.hidden = true;
+      done();
+    }
+    migrateBanner.querySelector("#lwMigrateDismiss").onclick = function() {
+      markMigrateSeen();
+      finish();
+    };
+    migrateBanner.querySelector("#lwMigrateImport").onclick = function() {
+      migrateBanner.querySelector("#lwMigrateFile").click();
+    };
+    migrateBanner.querySelector("#lwMigrateFile").onchange = function() {
+      var f = migrateBanner.querySelector("#lwMigrateFile").files[0];
+      if (!f) return;
+      var reader = new FileReader();
+      reader.onload = function() {
+        try {
+          var j = JSON.parse(reader.result);
+          var ok = false;
+          if (j.lotwise === "migrate-bundle") ok = applyMigrateBundle(j);
+          else if (j.lotwise === "journal" && j.data && Array.isArray(j.data.trades)) {
+            localStorage.setItem("lw_journal", JSON.stringify(j.data));
+            ok = true;
+          } else if (j.lotwise === "accounts") {
+            if (j.live) localStorage.setItem("lw_acc_live", JSON.stringify(j.live));
+            if (j.replay) localStorage.setItem("lw_acc_replay", JSON.stringify(j.replay));
+            ok = !!(j.live || j.replay);
+          }
+          if (!ok) throw new Error("bad");
+          markMigrateSeen();
+          alert(mt.ok);
+          window.location.reload();
+        } catch (err) {
+          alert(mt.bad);
+        }
+        migrateBanner.querySelector("#lwMigrateFile").value = "";
+      };
+      reader.readAsText(f);
+    };
+  }
+  function activateInstall(done) {
+    banner.hidden = false;
+    banner.querySelector("#lwInstallLater").onclick = function() {
+      dismiss30();
+      banner.hidden = true;
+      syncInstallUi();
+      done();
+    };
+  }
   function mount() {
     document.body.insertBefore(updateBar, document.body.firstChild);
     document.body.insertBefore(banner, document.body.firstChild);
@@ -320,52 +376,20 @@
     }
     banner.querySelector("#lwInstallBtn").addEventListener("click", doInstall);
     footerBtn.addEventListener("click", doInstall);
-    banner.querySelector("#lwInstallLater").addEventListener("click", function() {
-      dismiss30();
-      syncInstallUi();
-    });
     ios.querySelector("#lwPwaIosClose").addEventListener("click", function() {
       ios.hidden = true;
     });
-    if (shouldShowMigrateHint()) {
-      migrateBanner.hidden = false;
-      migrateBanner.querySelector("#lwMigrateDismiss").addEventListener("click", function() {
-        markMigrateSeen();
-        migrateBanner.hidden = true;
-      });
-      migrateBanner.querySelector("#lwMigrateImport").addEventListener("click", function() {
-        migrateBanner.querySelector("#lwMigrateFile").click();
-      });
-      migrateBanner.querySelector("#lwMigrateFile").addEventListener("change", function() {
-        var f = migrateBanner.querySelector("#lwMigrateFile").files[0];
-        if (!f) return;
-        var reader = new FileReader();
-        reader.onload = function() {
-          try {
-            var j = JSON.parse(reader.result);
-            var ok = false;
-            if (j.lotwise === "migrate-bundle") ok = applyMigrateBundle(j);
-            else if (j.lotwise === "journal" && j.data && Array.isArray(j.data.trades)) {
-              localStorage.setItem("lw_journal", JSON.stringify(j.data));
-              ok = true;
-            } else if (j.lotwise === "accounts") {
-              if (j.live) localStorage.setItem("lw_acc_live", JSON.stringify(j.live));
-              if (j.replay) localStorage.setItem("lw_acc_replay", JSON.stringify(j.replay));
-              ok = !!(j.live || j.replay);
-            }
-            if (!ok) throw new Error("bad");
-            markMigrateSeen();
-            alert(mt.ok);
-            window.location.reload();
-          } catch (err) {
-            alert(mt.bad);
-          }
-          migrateBanner.querySelector("#lwMigrateFile").value = "";
-        };
-        reader.readAsText(f);
+    var q = window.LotwiseTopBanners;
+    if (q) {
+      q.register("migrate", 1, shouldShowMigrateHint, activateMigrate);
+      q.register("install", 3, installEligible, activateInstall);
+      window.__lwBannerQueueStarted = true;
+      q.start();
+    } else if (shouldShowMigrateHint()) {
+      activateMigrate(function() {
       });
     }
-    syncInstallUi();
+    footerBtn.hidden = !installEligible();
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", mount);
   else mount();
