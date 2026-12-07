@@ -1,7 +1,120 @@
 {
-  "fetchedAt": "2026-12-07T18:31:11.138Z",
-  "count": 89,
+  "fetchedAt": "2026-12-07T19:58:38.829Z",
+  "count": 99,
   "items": [
+    {
+      "title": "Zcash desafía la caída de bitcoin y acumula dos años de ganancias",
+      "source": "CriptoNoticias",
+      "sourceId": "criptonoticias",
+      "link": "https://www.criptonoticias.com/mercados/zcash-desafia-caida-bitcoin-acumula-dos-anos-ganancias",
+      "publishedAt": "2026-12-07T19:46:40.000Z",
+      "lang": "es",
+      "topics": [
+        "btc"
+      ]
+    },
+    {
+      "title": "Poland outbuys China for gold in 2026 as Russia and Turkey sell",
+      "source": "Yahoo Finance GC=F",
+      "sourceId": "yahoo-gcf",
+      "link": "https://www.intellinews.com/poland-outbuys-china-for-gold-in-2026-as-russia-and-turkey-sell/?.tsrc=rss",
+      "publishedAt": "2026-12-07T19:36:34.000Z",
+      "lang": "en",
+      "topics": [
+        "gold"
+      ]
+    },
+    {
+      "title": "Nestlé Probes Breach as Hackers Demand $80 Million in Bitcoin or Monero",
+      "source": "Decrypt",
+      "sourceId": "decrypt",
+      "link": "https://decrypt.co/384761/nestle-probes-breach-hackers-demand-80-million-bitcoin-monero",
+      "publishedAt": "2026-12-07T19:33:43.000Z",
+      "lang": "en",
+      "topics": [
+        "btc",
+        "exchanges"
+      ]
+    },
+    {
+      "title": "Bitcoin treasury firm Empery Digital sells remaining BTC to prioritize AI investments",
+      "source": "The Block",
+      "sourceId": "theblock",
+      "link": "https://www.theblock.co/news/business/2026-12-07-bitcoin-treasury-firm-empery-digital-sells-remaining-btc-451139",
+      "publishedAt": "2026-12-07T19:33:03.000Z",
+      "lang": "en",
+      "topics": [
+        "btc",
+        "macro"
+      ]
+    },
+    {
+      "title": "Too early for Supreme Court intervention, Kalshi says, citing CFTC rulemakings",
+      "source": "CoinDesk",
+      "sourceId": "coindesk",
+      "link": "https://www.coindesk.com/policy/2026/12/07/too-early-for-supreme-court-intervention-kalshi-says-citing-cftc-rulemakings",
+      "publishedAt": "2026-12-07T19:09:10.000Z",
+      "lang": "en",
+      "topics": [
+        "regulation"
+      ]
+    },
+    {
+      "title": "Creador de BitTorrent propone firmas poscuánticas más pequeñas para Bitcoin",
+      "source": "CriptoNoticias",
+      "sourceId": "criptonoticias",
+      "link": "https://www.criptonoticias.com/tecnologia/creador-bittorrent-firmas-poscuanticas-pequenas-bitcoin",
+      "publishedAt": "2026-12-07T18:57:52.000Z",
+      "lang": "es",
+      "topics": [
+        "btc"
+      ]
+    },
+    {
+      "title": "Bitcoin já caiu mais de 50% em sete ocasiões, mas se recuperou em seis delas, lembra especialista da Bloomberg em ETFs",
+      "source": "Livecoins",
+      "sourceId": "livecoins",
+      "link": "https://livecoins.com.br/bitcoin-ja-caiu-mais-de-50-em-sete-ocasioes-mas-se-recuperou-em-seis-delas-lembra-especialista-da-bloomberg-em-etfs",
+      "publishedAt": "2026-12-07T18:43:14.000Z",
+      "lang": "pt",
+      "topics": [
+        "btc"
+      ]
+    },
+    {
+      "title": "Bitcoin’de Kuantuma Karşı 1 Dolarlık Deneme: İşlem Ana Ağda Yapıldı",
+      "source": "Koin Bülteni",
+      "sourceId": "koinbulteni",
+      "link": "https://koinbulteni.com/bitcoinde-kuantuma-karsi-1-dolarlik-deneme-islem-ana-agda-yapildi-294317.html",
+      "publishedAt": "2026-12-07T18:42:00.000Z",
+      "lang": "tr",
+      "topics": [
+        "btc"
+      ]
+    },
+    {
+      "title": "DeFi Development extends Solana buying streak to 13 weeks as DFDV shares fall",
+      "source": "The Block",
+      "sourceId": "theblock",
+      "link": "https://www.theblock.co/news/business/2026-12-07-defi-development-extends-solana-buying-streak-13-weeks-dfdv-shares-fall-451134",
+      "publishedAt": "2026-12-07T18:40:03.000Z",
+      "lang": "en",
+      "topics": [
+        "altcoins"
+      ]
+    },
+    {
+      "title": "«Ahora me quedé sin stablecoins»: fundador de Binance acumula bitcoin en plena crisis",
+      "source": "CriptoNoticias",
+      "sourceId": "criptonoticias",
+      "link": "https://www.criptonoticias.com/mercados/ahora-stablecoins-fundador-binance-bitcoin",
+      "publishedAt": "2026-12-07T18:29:27.000Z",
+      "lang": "es",
+      "topics": [
+        "btc",
+        "exchanges"
+      ]
+    },
     {
       "title": "Quantum-safe bitcoin payments now cost about $1, down from as much as $200",
       "source": "CoinDesk",
@@ -70,7 +183,7 @@
       ]
     },
     {
-      "title": "Carly Garner's Warning on Gold",
+      "title": "Gold Could Touch Ceiling of $4,200, Says Broker Garner",
       "source": "Yahoo Finance GC=F",
       "sourceId": "yahoo-gcf",
       "link": "https://finance.yahoo.com/video/carly-garners-warning-gold-174136076.html?.tsrc=rss",
