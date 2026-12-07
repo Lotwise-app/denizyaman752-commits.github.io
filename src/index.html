@@ -242,7 +242,7 @@ footer a{color:var(--ink)}
 <footer>
   <div class="wrap">
     <div data-i18n="disclaimer">Calculation only. No signals, no auto-trading, no investment advice. Margin and costs are estimates; on price gaps the loss can be larger. Liquidation is only an estimate (see lesson 6) – each exchange calculates it differently.</div>
-    <div>Lotwise v1.6.5 · <a href="./" data-i18n="navCalc">Calculator</a> · <a href="trade/" data-i18n="navTrade">Practice</a> · <a href="journal/" data-i18n="navJournal">Journal</a> · <a href="markets/" data-i18n="navMarkets">Markets today</a> · <a href="news/" data-i18n="navNews">News</a> · <a href="kontakt/" data-i18n="navContact">Contact</a> · <a href="datenschutz/" data-i18n="navPrivacy">Privacy</a> · <a href="https://github.com/denizyaman752-commits/trading-companion">GitHub</a> · <a href="https://github.com/denizyaman752-commits/trading-companion/issues" data-i18n="bug">Report a bug</a> · <a href="https://github.com/Lotwise-app/lotwise-app.github.io/issues/new?template=translation.yml" data-i18n="reportTranslation">Report a translation issue</a></div>
+    <div>Lotwise v1.6.6 · <a href="./" data-i18n="navCalc">Calculator</a> · <a href="trade/" data-i18n="navTrade">Practice</a> · <a href="journal/" data-i18n="navJournal">Journal</a> · <a href="markets/" data-i18n="navMarkets">Markets today</a> · <a href="news/" data-i18n="navNews">News</a> · <a href="kontakt/" data-i18n="navContact">Contact</a> · <a href="datenschutz/" data-i18n="navPrivacy">Privacy</a> · <a href="https://github.com/denizyaman752-commits/trading-companion">GitHub</a> · <a href="https://github.com/denizyaman752-commits/trading-companion/issues" data-i18n="bug">Report a bug</a> · <a href="https://github.com/Lotwise-app/lotwise-app.github.io/issues/new?template=translation.yml" data-i18n="reportTranslation">Report a translation issue</a></div>
   </div>
 </footer>
 <script src="engine.js"></script>
@@ -1787,6 +1787,12 @@ try {
     values.ps.exchange = calcEx;
     marketDataEx = calcEx;
   }
+  // Remembered Binance block → start on OKX so we never probe Binance first.
+  if (typeof Paper !== "undefined" && Paper.isExchangeBlocked && Paper.isExchangeBlocked("binance")) {
+    calcEx = "okx";
+    values.ps.exchange = calcEx;
+    marketDataEx = "okx";
+  }
   ensureExchangeForPair(pair);
 } catch (e) {}
 
@@ -1942,15 +1948,17 @@ function renderFields() {
     calcEx = exSel.value; values.ps.exchange = calcEx;
     applyExchangeFeeDefaults(calcEx);
     marketDataEx = calcEx;
-    loadPairSpec(pair);
     if (!userEditedPs) {
       clearPsLevels();
       priceAwaitingLive = true;
       netNote = t("priceLoading");
       showNetNote();
       compute();
-      seedExamplePrices(pair);
-    } else compute();
+      loadPairSpec(pair).finally(() => seedExamplePrices(pair));
+    } else {
+      loadPairSpec(pair);
+      compute();
+    }
   });
   const pairSel = box.querySelector("#i_pair");
   if (pairSel) pairSel.addEventListener("change", () => {
@@ -1958,15 +1966,17 @@ function renderFields() {
     try { localStorage.setItem("lw_pair", pair); } catch (e) {}
     ensureExchangeForPair(pair);
     renderFields();
-    loadPairSpec(pair);
     if (!userEditedPs) {
       clearPsLevels();
       priceAwaitingLive = true;
       netNote = t("priceLoading");
       showNetNote();
       compute();
-      seedExamplePrices(pair);
-    } else compute();
+      loadPairSpec(pair).finally(() => seedExamplePrices(pair));
+    } else {
+      loadPairSpec(pair);
+      compute();
+    }
   });
   box.querySelectorAll("[data-risk-unit]").forEach(btn => btn.addEventListener("click", () => setRiskUnit(btn.dataset.riskUnit)));
   const liveBtn = box.querySelector("#livePriceBtn");
@@ -2166,11 +2176,17 @@ async function fetchTickerPriceOnly(base) {
   }
   try { return await fromAdapter(preferred); }
   catch (e) {
+    // Preferred failed → try OKX. Only mark preferred blocked when OKX succeeds
+    // (both-down must NOT set lw_binance_blocked). Never probe Binance after
+    // another venue's network failure.
     if (preferred !== "okx") {
-      try { return await fromOkx(); } catch (e2) {}
-    }
-    if (preferred !== "binance") {
-      try { return await fromAdapter("binance"); } catch (e3) {}
+      try {
+        const got = await fromOkx();
+        if (typeof Paper !== "undefined" && Paper.setExchangeBlocked) {
+          Paper.setExchangeBlocked(preferred, true);
+        }
+        return got;
+      } catch (e2) {}
     }
     throw e;
   }
@@ -2199,9 +2215,6 @@ async function seedExamplePrices(base) {
     const got = await fetchTickerPriceOnly(base);
     if (my !== seedSeq || userEditedPs) return;
     marketDataEx = got.exId || calcEx || "binance";
-    if (got.exId === "okx" && calcEx && calcEx !== "okx" && typeof Paper !== "undefined") {
-      Paper.setExchangeBlocked(calcEx, true);
-    }
     const levels = exampleTradeLevels({ side, entry: got.price, tick: got.tick });
     writePsLevels(levels);
     stopCoach = false;
@@ -2319,6 +2332,7 @@ async function loadPairSpec(base) {
       return;
     }
     if (exId === "binance") {
+      if (Paper.isExchangeBlocked("binance")) throw new Error("BINANCE_BLOCKED");
       if (!binanceInfo) {
         const res = await fetch(E.specUrl());
         if (!res.ok) throw httpErrFromRes(res, await res.text().catch(() => ""));
@@ -2360,7 +2374,9 @@ async function loadPairSpec(base) {
       }
       return;
     }
-    if (preferred !== "binance" && exchangesForPair(base).indexOf("binance") >= 0) {
+    // Skip probing Binance if already blocked (or after another venue failed).
+    if (preferred !== "binance" && !Paper.isExchangeBlocked("binance") &&
+        exchangesForPair(base).indexOf("binance") >= 0) {
       try { await tryEx("binance"); return; } catch (e3) {}
     }
     if (preferred !== "okx") {
@@ -2601,7 +2617,7 @@ $("#resetBtn").addEventListener("click", () => {
     netNote = t("priceLoading");
   }
   renderFields(); compute();
-  if (tab === "ps") { loadPairSpec(pair); seedExamplePrices(pair); }
+  if (tab === "ps") { loadPairSpec(pair).finally(() => seedExamplePrices(pair)); }
 });
 $("#copyBtn").addEventListener("click", () => {
   const text = $("#out").innerText.replace(/\n{2,}/g, "\n") + "\n" + location.href.split("#")[0];
@@ -2632,7 +2648,7 @@ document.querySelectorAll(".side button").forEach(b => b.addEventListener("click
 }));
 applyLang();
 if (priceAwaitingLive) { netNote = t("priceLoading"); showNetNote(); compute(); }
-if (tab === "ps") { loadPairSpec(pair); seedExamplePrices(pair); }
+if (tab === "ps") { loadPairSpec(pair).finally(() => seedExamplePrices(pair)); }
 }
 </script>
 

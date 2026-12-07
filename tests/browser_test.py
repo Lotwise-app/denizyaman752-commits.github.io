@@ -1793,4 +1793,62 @@ def run_v165_remembered_pair_and_sessions():
 
 print("=== v1.6.4 position panel + ar RTL"); run_v164_position_panel_and_rtl()
 print("=== v1.6.5 remembered pair + sessions"); run_v165_remembered_pair_and_sessions()
+
+def run_v166_help_console():
+    """Help Live-Chat unavailable copy; blocked Binance init has no pageerrors on /de/ + kontakt."""
+    with sync_playwright() as pw:
+        b = pw.chromium.launch()
+        # Live-Chat submit → German unavailable sentence + contact link
+        ctx = b.new_context(viewport={"width": 390, "height": 800})
+        pg = ctx.new_page()
+        pg.goto(CALC_DE)
+        pg.wait_for_function("typeof LotwiseHelp !== 'undefined'", timeout=8000)
+        pg.click("#lwHelpBtn")
+        pg.wait_for_selector("#lwHelpPanel:not([hidden])")
+        pg.fill("#lwHelpInput", "Live-Chat")
+        pg.click("#lwHelpForm button[type=submit]")
+        pg.wait_for_function(
+            """() => {
+              const bubbles = document.querySelectorAll('#lwHelpLog .bubble:not(.me)');
+              if (!bubbles.length) return false;
+              const t = bubbles[bubbles.length - 1].textContent || '';
+              return t.indexOf('Ein Live-Chat ist gerade nicht verfügbar') >= 0;
+            }""",
+            timeout=5000)
+        last = pg.evaluate("""() => {
+          const bubbles = document.querySelectorAll('#lwHelpLog .bubble:not(.me)');
+          const b = bubbles[bubbles.length - 1];
+          return {
+            text: b ? b.textContent : '',
+            href: b && b.querySelector('a.hl') ? b.querySelector('a.hl').getAttribute('href') : ''
+          };
+        }""")
+        check("Ein Live-Chat ist gerade nicht verfügbar. Schreib uns über GitHub oder Fiverr." in last["text"],
+              "v166: Live-Chat unavailable DE copy")
+        check("/kontakt" in (last["href"] or ""), "v166: unavailable links to kontakt")
+        ctx.close()
+
+        # lw_binance_blocked=1 → no pageerrors on calculator + contact
+        for path in ("/de/", "/de/kontakt/"):
+            errs = []
+            ctx = b.new_context(viewport={"width": 1280, "height": 900})
+            route_apis(ctx)
+            ctx.add_init_script("try { localStorage.setItem('lw_binance_blocked','1'); } catch (e) {}")
+            pg = ctx.new_page()
+            pg.on("pageerror", lambda e: errs.append(str(e)))
+            pg.goto(BASE + path)
+            pg.wait_for_timeout(1200)
+            if path == "/de/":
+                pg.wait_for_selector("#fields", timeout=8000)
+                # Prefer OKX when Binance marked blocked
+                ex = pg.evaluate("""() => {
+                  const sel = document.getElementById('i_exchange');
+                  return sel ? sel.value : '';
+                }""")
+                check(ex == "okx", "v166: blocked binance → calcEx okx (got %r)" % ex)
+            check(len(errs) == 0, "v166: no pageerrors on %s (%r)" % (path, errs[:3]))
+            ctx.close()
+        b.close()
+
+print("=== v1.6.6 help + console"); run_v166_help_console()
 print("FAILED:", check.failed); sys.exit(1 if check.failed else 0)
