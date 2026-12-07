@@ -676,7 +676,7 @@ def run_calc_seed_pair_and_fallback():
         check(pg.input_value("#i_entry") == "3333", "user edit blocks pair reseed")
         ctx.close()
 
-        # Fallback when both exchanges fail
+        # Fallback when both exchanges fail → empty fields + fail hint (no BTC 47000 flash)
         FORCE_CLOSE = None; BINANCE_BLOCKED = False
         ctx = b.new_context(viewport={"width": 1280, "height": 900})
         ctx.route("https://fapi.binance.com/**", lambda route, req: route.abort())
@@ -684,14 +684,17 @@ def run_calc_seed_pair_and_fallback():
         pg = ctx.new_page()
         pg.goto(CALC)
         pg.wait_for_function(
-            "(() => { const v = document.getElementById('i_entry'); return v && /^47000([.,]0+)?$/.test(v.value); })()",
+            "(() => { const n = document.getElementById('net_entry'); return n && !n.hidden && n.textContent.length > 3; })()",
             timeout=8000)
         entry = pg.input_value("#i_entry")
         stop = pg.input_value("#i_stop")
         tp = pg.input_value("#i_tp")
-        check(num(entry) == 47000.0, f"fallback BTC entry 47000 (got {entry})")
-        check(num(stop) == 46530.0, f"fallback BTC stop (got {stop})")
-        check(num(tp) == 47940.0, f"fallback BTC tp (got {tp})")
+        check(entry == "", f"API fail leaves entry empty (got {entry!r})")
+        check(stop == "", f"API fail leaves stop empty (got {stop!r})")
+        check(tp == "", f"API fail leaves tp empty (got {tp!r})")
+        hint = pg.inner_text("#net_entry").lower()
+        check("47000" not in hint and "47.000" not in hint, "no BTC 47000 flash in hint")
+        check(len(hint) > 3, "priceFailed hint shown")
         ctx.close()
         b.close()
     FORCE_CLOSE = None; BINANCE_BLOCKED = False
@@ -1061,30 +1064,60 @@ def run_v14_b_small():
 print("=== live-only history"); run_live_only_history()
 
 def run_v14_c_chat():
-    """Chat button hidden while TAWK_PROPERTY_ID is placeholder; privacy has chat section."""
+    """Without TAWK id: chat UI/sections hidden. With __LW_TAWK_ID: Help offers Live-Chat."""
     with sync_playwright() as pw:
         b = pw.chromium.launch()
+        # --- unset / empty ---
         ctx = b.new_context(viewport={"width": 390, "height": 800})
         pg = ctx.new_page()
         pg.goto(CALC)
-        check(pg.evaluate("typeof LOTWISE_CONFIG !== 'undefined' && LOTWISE_CONFIG.TAWK_PROPERTY_ID === 'BITTE_EINTRAGEN'"),
-              "config placeholder present")
-        check(pg.query_selector("#lwChatBtn") is None, "chat button hidden with placeholder")
-        pg.goto(SITE.replace("/trade/", "/datenschutz/") if False else CALC.rsplit("/",1)[0] + "/datenschutz/")
-        # CALC is .../ or file:// - use ROOT relative
+        check(pg.evaluate("""() => {
+          const c = LOTWISE_CONFIG;
+          const a = (c.TAWK_PROPERTY_ID || '').trim();
+          const b = (c.TAWK_ID || '').trim();
+          return (!a || a === 'BITTE_EINTRAGEN') && (!b || b === 'BITTE_EINTRAGEN');
+        }"""), "TAWK id unset by default")
+        check(pg.query_selector("#lwChatBtn") is None, "no floating chat button")
+        check(pg.evaluate("!(window.LotwiseChat && LotwiseChat.available())"), "LotwiseChat.available false when unset")
+        pg.click("#lwHelpBtn")
+        pg.wait_for_selector("#lwHelpPanel:not([hidden])")
+        check(pg.query_selector("#lwHelpChatBtn") is None, "help Live-Chat button hidden when unset")
+        pg.goto(DATENSCHUTZ)
+        check(pg.evaluate("!!document.getElementById('hChat') && document.getElementById('hChat').hidden"),
+              "privacy hChat hidden when unset")
+        check(pg.evaluate("!!document.getElementById('pChat') && document.getElementById('pChat').hidden"),
+              "privacy pChat hidden when unset")
+        pg.goto(KONTAKT)
+        check(pg.evaluate("!!document.getElementById('chatCard') && document.getElementById('chatCard').hidden"),
+              "kontakt chatCard hidden when unset")
+        ctx.close()
+
+        # --- with test override ---
+        ctx = b.new_context(viewport={"width": 390, "height": 800})
+        ctx.add_init_script("window.__LW_TAWK_ID = 'testprop/testwidget';")
+        pg = ctx.new_page()
         pg.goto(CALC)
-        # navigate privacy
-        base = CALC if CALC.endswith('/') else CALC.rsplit('/',1)[0] + '/'
-        # SITE is trade URL; privacy from root
-        root = SITE.rsplit('/trade', 1)[0] + '/'
-        pg.goto(root + "datenschutz/")
-        body = pg.inner_text("main").lower()
-        check("tawk.to" in body, "privacy mentions tawk.to")
-        check("cookie" in body or "çerez" in body or "cookies" in body, "privacy mentions cookies for chat")
-        pg.goto(root + "kontakt/")
-        check("chat" in pg.inner_text("main").lower() or "sohbet" in pg.inner_text("main").lower(),
-              "kontakt mentions chat")
-        ctx.close(); b.close()
+        check(pg.evaluate("window.LotwiseChat && LotwiseChat.available()"), "available with __LW_TAWK_ID")
+        pg.click("#lwHelpBtn")
+        pg.wait_for_selector("#lwHelpChatBtn")
+        label = pg.inner_text("#lwHelpChatBtn").lower()
+        check("chat" in label or "sohbet" in label or "محادثة" in label or "чат" in label,
+              "help Live-Chat button label (%r)" % label)
+        pg.click("#lwHelpChatBtn")
+        pg.wait_for_selector("#lwChatPanel:not([hidden])")
+        notice = pg.inner_text("#lwChatPanel").lower()
+        check("tawk.to" in notice, "confirm mentions tawk.to")
+        check("ip" in notice or "cookie" in notice or "çerez" in notice, "confirm mentions IP/cookies")
+        # Do not click Start (would load external script); close instead
+        pg.click("#lwChatClose")
+        pg.goto(DATENSCHUTZ)
+        check(pg.evaluate("!!document.getElementById('hChat') && !document.getElementById('hChat').hidden"),
+              "privacy hChat visible with override")
+        pg.goto(KONTAKT)
+        check(pg.evaluate("!!document.getElementById('chatCard') && !document.getElementById('chatCard').hidden"),
+              "kontakt chatCard visible with override")
+        ctx.close()
+        b.close()
 
 print("=== v1.4 B small"); run_v14_b_small()
 print("=== v1.4 C chat"); run_v14_c_chat()
@@ -1653,12 +1686,16 @@ def run_v164_position_panel_and_rtl():
         b = pw.chromium.launch()
         ctx = b.new_context(viewport={"width": 1100, "height": 800})
         route_apis(ctx)
-        # Continuous mock ticks ~200ms via Binance kline pushes
+        # Continuous mock ticks near chart last; low leverage + wide SL so ticks don't auto-close.
         ctx.add_init_script(FAKE_WS + """
         setInterval(function () {
           if (!window.__ws || !window.__ws.length) return;
+          if (!window.chart || !chart.data || !chart.data.length) return;
           var now = Date.now() - (Date.now() % 300000);
-          var px = (100 + (Date.now() % 700) / 100).toFixed(2);
+          var last = Number(chart.data[chart.data.length - 1].c);
+          if (!isFinite(last) || last <= 0) return;
+          var wobble = ((Date.now() % 500) - 250) / 250; // -1..1
+          var px = (last * (1 + wobble * 0.0005)).toFixed(2);
           window.__push({e:'kline',k:{t:now,o:px,h:px,l:px,c:px,v:'1',x:false}});
         }, 200);
         """)
@@ -1666,11 +1703,12 @@ def run_v164_position_panel_and_rtl():
         pg.goto(SITE)
         pg.wait_for_function("document.getElementById('status') && document.getElementById('status').textContent.indexOf('Live') === 0", timeout=12000)
         last = pg.evaluate("chart.data[chart.data.length-1].c")
-        sl = f"{float(last)*0.97:.2f}"; tp = f"{float(last)*1.06:.2f}"
+        pg.fill("#olev", "2")
+        sl = f"{float(last)*0.90:.2f}"; tp = f"{float(last)*1.15:.2f}"
         pg.fill("#osl", sl); pg.fill("#otp", tp); pg.click("#osize"); pg.click("#oplace")
         pg.wait_for_selector("#psl")
         check("LONG" in pg.inner_text("#posCard"), "v164: position opened")
-        typed = f"{float(last)*0.95:.2f}"
+        typed = f"{float(last)*0.88:.2f}"
         pg.fill("#psl", typed)
         pg.wait_for_timeout(900)  # several live ticks
         kept = pg.input_value("#psl")
@@ -1709,5 +1747,50 @@ def run_v164_position_panel_and_rtl():
             ctx.close()
         b.close()
 
+def run_v165_remembered_pair_and_sessions():
+    """Remembered lw_pair=XAG never flashes BTC example; Istanbul session local labels."""
+    with sync_playwright() as pw:
+        b = pw.chromium.launch()
+        ctx = b.new_context(viewport={"width": 1280, "height": 900})
+        route_apis(ctx)
+        ctx.add_init_script("localStorage.setItem('lw_pair', 'XAG');")
+        pg = ctx.new_page()
+        pg.goto(CALC)
+        # While loading or after fail/success, entry must never be BTC 47000
+        pg.wait_for_function(
+            "() => { const sel = document.getElementById('i_pair'); return sel && sel.value === 'XAG'; }",
+            timeout=8000)
+        for _ in range(20):
+            entry = pg.input_value("#i_entry")
+            out = pg.inner_text("#out")
+            check("47000" not in entry and "47.000" not in entry, "remembered XAG never BTC entry %r" % entry)
+            check("47000" not in out and "47.000" not in out, "remembered XAG never BTC result")
+            # Once a real XAG-like price arrives or fail hint, stop polling
+            if entry and abs(num(entry) - 47000) > 1000:
+                break
+            if pg.evaluate("document.getElementById('net_entry') && !document.getElementById('net_entry').hidden"):
+                break
+            pg.wait_for_timeout(200)
+        # Prefer live XAG price when mocks work
+        if pg.input_value("#i_entry"):
+            check(abs(num(pg.input_value("#i_entry")) - 47000) > 1000, "XAG entry not BTC fallback")
+        ctx.close()
+
+        # Sessions in Europe/Istanbul → Asia 03–11, London 10–19, New York 16–01
+        ctx = b.new_context(viewport={"width": 1280, "height": 900}, timezone_id="Europe/Istanbul")
+        route_apis(ctx)
+        pg = ctx.new_page()
+        pg.goto(MARKETS)
+        pg.wait_for_selector(".sess", timeout=15000)
+        labels = pg.eval_on_selector_all(".sess strong", "els => els.map(e => e.textContent)")
+        joined = " | ".join(labels)
+        check(any("03" in x and "11" in x for x in labels), "Istanbul Asia 03–11 in %r" % joined)
+        check(any("10" in x and "19" in x for x in labels), "Istanbul London 10–19 in %r" % joined)
+        check(any(("16" in x and "01" in x) or ("16" in x and "1" in x) for x in labels),
+              "Istanbul New York 16–01 in %r" % joined)
+        ctx.close()
+        b.close()
+
 print("=== v1.6.4 position panel + ar RTL"); run_v164_position_panel_and_rtl()
+print("=== v1.6.5 remembered pair + sessions"); run_v165_remembered_pair_and_sessions()
 print("FAILED:", check.failed); sys.exit(1 if check.failed else 0)

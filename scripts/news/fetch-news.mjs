@@ -3,7 +3,9 @@
  * Fetch configured RSS feeds → data/news.json (headlines only).
  * Broken/empty feeds are skipped; process exits 0 unless sources file is missing.
  *
- * Usage: node scripts/news/fetch-news.mjs [--dry-run]
+ * Usage:
+ *   node scripts/news/fetch-news.mjs [--dry-run]
+ *   node scripts/news/fetch-news.mjs --retag-only
  */
 import fs from "node:fs";
 import path from "node:path";
@@ -46,6 +48,13 @@ export function acceptNewsItem(it, nowMs = Date.now()) {
   // Drop items that got no topic tags after assignTopics (noise / unrelated headlines).
   if (!it.topics || !it.topics.length) return false;
   return true;
+}
+
+/** Re-assign topics from title (+ optional description). Never uses source hints. */
+export function retagItem(it) {
+  if (!it) return it;
+  const topics = assignTopics(it.title, it.description || "");
+  return { ...it, topics };
 }
 
 export function mergeItems(existing, incoming) {
@@ -103,6 +112,8 @@ export function selectItems(sorted, max = MAX_ITEMS, goldReserve = GOLD_RESERVE)
 }
 
 export function buildItem(raw, source) {
+  // Topics from title + RSS description only — never source.topicsHint.
+  const description = raw.description ? String(raw.description).slice(0, 400) : "";
   return {
     title: raw.title,
     source: source.name,
@@ -110,7 +121,7 @@ export function buildItem(raw, source) {
     link: normalizeLink(raw.link),
     publishedAt: raw.publishedAt,
     lang: source.lang,
-    topics: assignTopics(raw.title, source.topicsHint || []),
+    topics: assignTopics(raw.title, description),
   };
 }
 
@@ -151,29 +162,69 @@ export async function collectFromSources(sources, fetchFn = fetchText) {
   return { items: selectItems(filtered, MAX_ITEMS), errors };
 }
 
+function loadExisting() {
+  if (!fs.existsSync(OUT_PATH)) return [];
+  try {
+    const payload = JSON.parse(fs.readFileSync(OUT_PATH, "utf8"));
+    return Array.isArray(payload.items) ? payload.items : [];
+  } catch {
+    return [];
+  }
+}
+
+function writePayload(items) {
+  const payload = {
+    fetchedAt: new Date().toISOString(),
+    count: items.length,
+    items,
+  };
+  fs.mkdirSync(path.dirname(OUT_PATH), { recursive: true });
+  fs.writeFileSync(OUT_PATH, JSON.stringify(payload, null, 2) + "\n");
+  return payload;
+}
+
 async function main() {
   const dry = process.argv.includes("--dry-run");
+  const retagOnly = process.argv.includes("--retag-only");
+
+  if (retagOnly) {
+    const existing = loadExisting().map(retagItem).filter((it) => acceptNewsItem(it));
+    const items = selectItems(mergeItems([], existing), MAX_ITEMS);
+    if (dry) {
+      console.log(JSON.stringify({ retagOnly: true, count: items.length }, null, 2));
+      return;
+    }
+    writePayload(items);
+    console.log(`Retagged ${items.length} items in data/news.json`);
+    return;
+  }
+
   if (!fs.existsSync(SOURCES_PATH)) {
     console.error("Missing", SOURCES_PATH);
     process.exit(1);
   }
   const cfg = JSON.parse(fs.readFileSync(SOURCES_PATH, "utf8"));
   const sources = cfg.sources || [];
-  const { items, errors } = await collectFromSources(sources);
+
+  // Retag previously stored headlines so rule changes apply without waiting for RSS.
+  const existingRetagged = loadExisting().map(retagItem);
+
+  const { items: fetched, errors } = await collectFromSources(sources);
   for (const err of errors) {
     console.warn(`skip ${err.id}: ${err.error}`);
   }
-  const payload = {
-    fetchedAt: new Date().toISOString(),
-    count: items.length,
-    items,
-  };
+
+  const nowMs = Date.now();
+  const merged = mergeItems(existingRetagged, fetched)
+    .map(retagItem)
+    .filter((it) => acceptNewsItem(it, nowMs));
+  const items = selectItems(merged, MAX_ITEMS);
+
   if (dry) {
-    console.log(JSON.stringify({ fetchedAt: payload.fetchedAt, count: payload.count, errors }, null, 2));
+    console.log(JSON.stringify({ fetchedAt: new Date().toISOString(), count: items.length, errors }, null, 2));
     return;
   }
-  fs.mkdirSync(path.dirname(OUT_PATH), { recursive: true });
-  fs.writeFileSync(OUT_PATH, JSON.stringify(payload, null, 2) + "\n");
+  writePayload(items);
   console.log(`Wrote ${items.length} items to data/news.json (${errors.length} feed errors skipped)`);
 }
 

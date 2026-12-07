@@ -1,5 +1,30 @@
 # Changelog
 
+## v1.6.5
+
+### Live-Chat
+- `TAWK_PROPERTY_ID` / alias `TAWK_ID` default empty; empty and `BITTE_EINTRAGEN` stay unset. Test override via `window.__LW_TAWK_ID`.
+- Confirm dialog mentions tawk.to, IP and cookies; script loads only after confirm.
+- Help “?” shows “Live-Chat starten” (7 langs) when configured; assistant chat/live/sohbet/دردشة/чат → Start-live-chat action (else Contact, no circular tip).
+- Contact hides `#chatCard` when unset (`leadNoChat`); Privacy `id="hChat"` / `id="pChat"` hidden when unset.
+
+### News tagging
+- Topics from title (+ optional RSS description) only — source `topicsHint` ignored.
+- New `silver` topic; gold uses Unicode-safe Turkish boundaries + deny list (“Doların altını gördü” is not gold).
+- Markets cards: XAU = gold only, XAG = silver only (no macro-only).
+- Fetcher retags existing `news.json` on load; `--retag-only`; `retagItem` helper.
+
+### Calculator
+- Remembered `lw_pair` and untouched pair/exchange changes use the same live-price gate as `?pair=` (clear levels, “Price is loading…”, result shows loading).
+- API failure leaves fields empty with `priceFailed` — no BTC 47000 flash.
+
+### redirect-old
+- `detectLang()` prefers URL path `/(de|tr|ar|es|ru|pt)/` over localStorage.
+
+### Site chrome
+- Dark scrollbars for `.tablewrap`, help panel, practice journal.
+- Service worker cache `lotwise-v1.6.5`.
+
 ## v1.6.4
 
 ### Practice (live position panel)

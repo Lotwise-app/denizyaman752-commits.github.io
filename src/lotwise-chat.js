@@ -5,9 +5,27 @@
 (function () {
   if (typeof window === "undefined") return;
   var PLACEHOLDER = "BITTE_EINTRAGEN";
-  var cfg = typeof LOTWISE_CONFIG !== "undefined" ? LOTWISE_CONFIG : null;
-  var prop = cfg && cfg.TAWK_PROPERTY_ID ? String(cfg.TAWK_PROPERTY_ID).trim() : "";
-  var configured = !!(prop && prop !== PLACEHOLDER);
+
+  function resolvePropId() {
+    // Test override first (Playwright), then config aliases.
+    try {
+      if (typeof window.__LW_TAWK_ID === "string" && window.__LW_TAWK_ID.trim()) {
+        return window.__LW_TAWK_ID.trim();
+      }
+    } catch (e) {}
+    var cfg = typeof LOTWISE_CONFIG !== "undefined" ? LOTWISE_CONFIG : null;
+    if (!cfg) return "";
+    var a = cfg.TAWK_PROPERTY_ID != null ? String(cfg.TAWK_PROPERTY_ID).trim() : "";
+    var b = cfg.TAWK_ID != null ? String(cfg.TAWK_ID).trim() : "";
+    return a || b || "";
+  }
+
+  function isConfigured(id) {
+    return !!(id && id !== PLACEHOLDER);
+  }
+
+  var prop = resolvePropId();
+  var configured = isConfigured(prop);
 
   var lang = "en";
   try {
@@ -21,49 +39,49 @@
   var I18N = {
     en: {
       title: "Live chat",
-      notice: "Chat is provided by tawk.to. Clicking “Start chat” connects to tawk.to.",
+      notice: "Chat is provided by tawk.to. Starting chat connects to tawk.to, which receives your IP address and may set cookies. Messages you send go to tawk.to.",
       start: "Start chat",
       close: "Close",
       helpBtn: "Start live chat"
     },
     de: {
       title: "Live-Chat",
-      notice: "Der Chat wird von tawk.to bereitgestellt. Mit Klick auf „Chat starten“ wird eine Verbindung zu tawk.to aufgebaut.",
+      notice: "Der Chat wird von tawk.to bereitgestellt. Mit Start wird eine Verbindung zu tawk.to aufgebaut; dabei werden deine IP-Adresse übertragen und ggf. Cookies gesetzt. Nachrichten gehen an tawk.to.",
       start: "Chat starten",
       close: "Schließen",
       helpBtn: "Live-Chat starten"
     },
     tr: {
       title: "Canlı sohbet",
-      notice: "Sohbet tawk.to tarafından sağlanır. “Sohbeti başlat”a basınca tawk.to’ya bağlantı kurulur.",
+      notice: "Sohbet tawk.to tarafından sağlanır. Başlatınca tawk.to’ya bağlanılır; IP adresiniz iletilir ve çerez konulabilir. Mesajlarınız tawk.to’ya gider.",
       start: "Sohbeti başlat",
       close: "Kapat",
       helpBtn: "Canlı sohbeti başlat"
     },
     ar: {
       title: "محادثة مباشرة",
-      notice: "المحادثة عبر tawk.to. بالضغط على «بدء المحادثة» يتم الاتصال بـ tawk.to.",
+      notice: "المحادثة عبر tawk.to. بالبدء يتم الاتصال بـ tawk.to وقد يُرسل عنوان IP وتُوضع ملفات تعريف ارتباط. رسائلك تذهب إلى tawk.to.",
       start: "بدء المحادثة",
       close: "إغلاق",
       helpBtn: "بدء المحادثة المباشرة"
     },
     es: {
       title: "Chat en vivo",
-      notice: "El chat lo proporciona tawk.to. Al pulsar «Iniciar chat» se conecta con tawk.to.",
+      notice: "El chat lo proporciona tawk.to. Al iniciar se conecta con tawk.to, que recibe tu IP y puede usar cookies. Los mensajes van a tawk.to.",
       start: "Iniciar chat",
       close: "Cerrar",
       helpBtn: "Iniciar chat en vivo"
     },
     ru: {
       title: "Онлайн-чат",
-      notice: "Чат предоставляет tawk.to. Нажатие «Начать чат» подключает к tawk.to.",
+      notice: "Чат предоставляет tawk.to. При старте идёт подключение к tawk.to: передаётся IP, могут ставиться cookies. Сообщения уходят в tawk.to.",
       start: "Начать чат",
       close: "Закрыть",
       helpBtn: "Начать онлайн-чат"
     },
     pt: {
       title: "Chat ao vivo",
-      notice: "O chat é fornecido pelo tawk.to. Ao clicar em «Iniciar chat» você se conecta ao tawk.to.",
+      notice: "O chat é fornecido pelo tawk.to. Ao iniciar, você se conecta ao tawk.to, que recebe seu IP e pode definir cookies. As mensagens vão para o tawk.to.",
       start: "Iniciar chat",
       close: "Fechar",
       helpBtn: "Iniciar chat ao vivo"
@@ -73,6 +91,12 @@
 
   var loaded = false;
   var panel = null;
+
+  function refreshConfig() {
+    prop = resolvePropId();
+    configured = isConfigured(prop);
+    return configured;
+  }
 
   function ensureStyles() {
     if (document.getElementById("lwChatStyle")) return;
@@ -95,6 +119,7 @@
   }
 
   function loadTawk() {
+    refreshConfig();
     if (loaded || !configured) return;
     loaded = true;
     window.Tawk_API = window.Tawk_API || {};
@@ -133,7 +158,7 @@
   }
 
   function openConfirm() {
-    if (!configured) return false;
+    if (!refreshConfig()) return false;
     if (loaded) {
       try {
         if (window.Tawk_API && typeof window.Tawk_API.maximize === "function") window.Tawk_API.maximize();
@@ -145,7 +170,7 @@
   }
 
   window.LotwiseChat = {
-    available: function () { return configured; },
+    available: function () { return refreshConfig(); },
     openConfirm: openConfirm,
     load: loadTawk,
     helpLabel: function () { return t.helpBtn; }

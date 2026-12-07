@@ -258,6 +258,31 @@
   function isRefuse(query) {
     return REFUSE_RE.test(fold(query).replace(/\s+/g, " "));
   }
+  function isChatQuery(query) {
+    var q = fold(query);
+    if (!q) return false;
+    if (/\b(live[\s-]?chat|livechat)\b/.test(q)) return true;
+    if (/\bchat\b/.test(q)) return true;
+    if (/\bsohbet\b/.test(q)) return true;
+    if (q.indexOf("\u062F\u0631\u062F\u0634\u0629") >= 0 || String(query).indexOf("\u062F\u0631\u062F\u0634\u0629") >= 0) return true;
+    if (/\bчат\b/.test(q) || String(query).toLowerCase().indexOf("\u0447\u0430\u0442") >= 0) return true;
+    return false;
+  }
+  function chatAvailable() {
+    return typeof window.LotwiseChat !== "undefined" && window.LotwiseChat.available && window.LotwiseChat.available();
+  }
+  function chatAnswerCopy() {
+    var map = {
+      en: "You can start the live chat from here. It uses tawk.to and loads only after you confirm.",
+      de: "Du kannst den Live-Chat hier starten. Er nutzt tawk.to und l\xE4dt erst nach deiner Best\xE4tigung.",
+      tr: "Canl\u0131 sohbeti buradan ba\u015Flatabilirsiniz. tawk.to kullan\u0131r ve yaln\u0131zca onay\u0131n\u0131zdan sonra y\xFCklenir.",
+      ar: "\u064A\u0645\u0643\u0646\u0643 \u0628\u062F\u0621 \u0627\u0644\u0645\u062D\u0627\u062F\u062B\u0629 \u0627\u0644\u0645\u0628\u0627\u0634\u0631\u0629 \u0645\u0646 \u0647\u0646\u0627. \u062A\u0633\u062A\u062E\u062F\u0645 tawk.to \u0648\u062A\u064F\u062D\u0645\u0651\u064E\u0644 \u0641\u0642\u0637 \u0628\u0639\u062F \u0645\u0648\u0627\u0641\u0642\u062A\u0643.",
+      es: "Puedes iniciar el chat en vivo desde aqu\xED. Usa tawk.to y solo carga despu\xE9s de confirmar.",
+      ru: "\u041E\u043D\u043B\u0430\u0439\u043D-\u0447\u0430\u0442 \u043C\u043E\u0436\u043D\u043E \u043D\u0430\u0447\u0430\u0442\u044C \u0437\u0434\u0435\u0441\u044C. \u041E\u043D \u0438\u0441\u043F\u043E\u043B\u044C\u0437\u0443\u0435\u0442 tawk.to \u0438 \u0437\u0430\u0433\u0440\u0443\u0436\u0430\u0435\u0442\u0441\u044F \u0442\u043E\u043B\u044C\u043A\u043E \u043F\u043E\u0441\u043B\u0435 \u043F\u043E\u0434\u0442\u0432\u0435\u0440\u0436\u0434\u0435\u043D\u0438\u044F.",
+      pt: "Voc\xEA pode iniciar o chat ao vivo aqui. Ele usa o tawk.to e s\xF3 carrega depois da confirma\xE7\xE3o."
+    };
+    return map[lang] || map.en;
+  }
   function byId(id) {
     var data = typeof LOTWISE_HELP_DATA !== "undefined" ? LOTWISE_HELP_DATA : [];
     for (var i = 0; i < data.length; i++) if (data[i].id === id) return data[i];
@@ -272,6 +297,22 @@
         query: q,
         answer: t.refuse,
         link: { href: localePath("/#"), label: t.calcLink }
+      };
+    }
+    if (isChatQuery(q)) {
+      if (chatAvailable()) {
+        return {
+          type: "chat",
+          query: q,
+          answer: chatAnswerCopy(),
+          action: { kind: "liveChat", label: t.liveChat }
+        };
+      }
+      return {
+        type: "empty",
+        query: q,
+        answer: t.empty,
+        link: { href: localePath("/kontakt/"), label: t.contact }
       };
     }
     var hits = search(q, 5);
@@ -413,6 +454,18 @@
     p.textContent = res.answer;
     b.appendChild(p);
     var meta = el("div", "meta");
+    if (res.action && res.action.kind === "liveChat") {
+      var start = document.createElement("button");
+      start.type = "button";
+      start.className = "chip";
+      start.textContent = res.action.label || t.liveChat;
+      start.addEventListener("click", function() {
+        if (window.LotwiseChat && typeof window.LotwiseChat.openConfirm === "function") {
+          window.LotwiseChat.openConfirm();
+        }
+      });
+      meta.appendChild(start);
+    }
     if (res.link) {
       var a = document.createElement("a");
       a.className = "hl";

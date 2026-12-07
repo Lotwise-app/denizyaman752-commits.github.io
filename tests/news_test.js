@@ -20,7 +20,7 @@ const { parseFeed, normalizeLink } = await import(
 const { assignTopics, itemMatchesMarket } = await import(
   pathToFileURL(path.join(ROOT, "scripts/news/topics.mjs")).href
 );
-const { mergeItems, buildItem, collectFromSources, selectItems, isFreshItem, isAcceptableWgcItem, acceptNewsItem } = await import(
+const { mergeItems, buildItem, collectFromSources, selectItems, isFreshItem, isAcceptableWgcItem, acceptNewsItem, retagItem } = await import(
   pathToFileURL(path.join(ROOT, "scripts/news/fetch-news.mjs")).href
 );
 
@@ -76,6 +76,9 @@ check(assignTopics("Gold price after CPI").includes("macro"), "topic macro");
 check(assignTopics("SEC sues exchange after hack").includes("regulation"), "topic regulation");
 check(assignTopics("SEC sues exchange after hack").includes("exchanges"), "topic exchanges");
 check(assignTopics("Dollar softens ahead of Fed").includes("macro"), "topic dollar macro");
+check(assignTopics("Silver jumps as XAG/USD rallies").includes("silver"), "topic silver");
+check(!assignTopics("Silver jumps as XAG/USD rallies").includes("gold"), "silver not auto-gold");
+check(assignTopics("Gümüş rekor kırdı").includes("silver"), "TR gümüş is silver");
 
 const btcDump = { title: "Smarter Web sells 805 BTC", topics: assignTopics("Smarter Web sells 805 BTC"), lang: "en" };
 check(btcDump.topics.includes("btc"), "btc dump tagged btc");
@@ -85,10 +88,15 @@ check(itemMatchesMarket(btcDump, "BTC"), "BTC dump ok on BTC card");
 
 const goldOnly = { topics: ["gold"], lang: "en" };
 check(itemMatchesMarket(goldOnly, "XAU"), "gold topic on gold card");
+check(!itemMatchesMarket(goldOnly, "XAG"), "gold topic not on silver card");
+const silverOnly = { topics: ["silver"], lang: "en" };
+check(itemMatchesMarket(silverOnly, "XAG"), "silver topic on silver card");
+check(!itemMatchesMarket(silverOnly, "XAU"), "silver topic not on gold card");
 const macroCrypto = { topics: ["macro", "btc"], lang: "en" };
 check(!itemMatchesMarket(macroCrypto, "XAU"), "macro+btc excluded from gold");
 const macroOnly = { topics: ["macro"], lang: "en" };
-check(itemMatchesMarket(macroOnly, "XAU"), "pure macro ok on gold");
+check(!itemMatchesMarket(macroOnly, "XAU"), "macro-only not on gold");
+check(!itemMatchesMarket(macroOnly, "XAG"), "macro-only not on silver");
 check(itemMatchesMarket({ topics: ["eth"] }, "ETH"), "eth on eth card");
 check(!itemMatchesMarket({ topics: ["btc"] }, "ETH"), "btc not on eth card");
 
@@ -121,17 +129,45 @@ check(cfg.sources.some((s) => s.id === "kitco-news"), "Kitco source entry presen
 check(cfg.sources.some((s) => /kitco\.com/i.test(s.url)), "Kitco URL present");
 check(cfg.sources.some((s) => s.id === "world-gold-council"), "World Gold Council source present");
 check(cfg.sources.some((s) => /gold\.org\/rss\.xml/i.test(s.url)), "WGC RSS URL present");
-check(assignTopics("Quarterly update", ["gold", "macro"]).includes("gold"), "empty-title hints apply gold");
-check(assignTopics("Bitcoin hits ATH", ["gold"]).includes("btc") && !assignTopics("Bitcoin hits ATH", ["gold"]).includes("gold"), "hints do not override title hits");
+check(!assignTopics("Quarterly update", ["gold", "macro"]).includes("gold"), "topicsHint array ignored");
+check(assignTopics("Bitcoin hits ATH", ["gold"]).includes("btc") && !assignTopics("Bitcoin hits ATH", ["gold"]).includes("gold"), "hints ignored; title wins");
 check(!assignTopics("fiyatın altında kaldı").includes("gold"), "TR altında is not gold");
 check(!assignTopics("altına baskı").includes("gold"), "TR altına is not gold");
+check(!assignTopics("Doların altını gördü").includes("gold"), "TR altını idiom is not gold");
 check(assignTopics("ons altın rekor").includes("gold"), "TR ons altın is gold");
+check(assignTopics("altın fiyatı yükseldi").includes("gold"), "TR bare altın is gold");
 check(assignTopics("Goldpreis steigt").includes("gold"), "DE Goldpreis is gold");
 check(assignTopics("XAU/USD").includes("gold"), "XAU/USD is gold");
+check(assignTopics("XAG futures climb").includes("silver"), "XAG is silver");
+{
+  const yahooNoise = assignTopics("Most Active Options: key stock movers and ETF flows");
+  check(yahooNoise.length === 0, "Yahoo noise title → no topics");
+}
+{
+  const fromDesc = assignTopics("Market wrap", "Silver and XAG bounce after CPI");
+  check(fromDesc.includes("silver"), "description can tag silver");
+  check(fromDesc.includes("macro"), "description can tag macro");
+}
 {
   const fork = assignTopics("Tesla merger", ["btc", "eth", "exchanges", "regulation"]);
   check(!fork.includes("btc") && !fork.includes("eth"), "crypto hints ignored without title hits");
   check(fork.length === 0, "ForkLog-style Tesla merger → empty topics");
+}
+{
+  const stale = retagItem({
+    title: "Doların altını gördü",
+    link: "https://ex.com/tr-altini",
+    topics: ["gold"],
+    publishedAt: "2026-12-07T12:00:00.000Z",
+  });
+  check(!stale.topics.includes("gold"), "retagItem drops false-gold TR altını");
+  const sil = retagItem({
+    title: "Silver ETF inflows surge",
+    link: "https://ex.com/sil",
+    topics: ["gold"],
+    publishedAt: "2026-12-07T12:00:00.000Z",
+  });
+  check(sil.topics.includes("silver") && !sil.topics.includes("gold"), "retagItem silver not gold");
 }
 check(cfg.sources.some((s) => s.id === "goldreporter"), "Goldreporter source present");
 check(cfg.sources.some((s) => s.id === "investing-commodities"), "Investing commodities source present");

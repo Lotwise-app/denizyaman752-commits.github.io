@@ -77,8 +77,8 @@ footer a{color:var(--ink)}
   <h2 data-i18n="h4">Cookies, трекинг, вход</h2>
   <p data-i18n="p4">Нет трекинг-cookies, нет пикселей аналитики, нет входа в аккаунт.</p>
 
-  <h2 data-i18n="hChat">Онлайн-чат</h2>
-  <p data-i18n="pChat">Опциональный чат от tawk.to. Скрипт загружается только после нажатия «Чат» и подтверждения. IP и сообщения уходят в tawk.to; там могут ставиться cookies.</p>
+  <h2 id="hChat" data-i18n="hChat">Онлайн-чат</h2>
+  <p id="pChat" data-i18n="pChat">Опциональный чат от tawk.to. Скрипт загружается только после нажатия «Чат» и подтверждения. IP и сообщения уходят в tawk.to; там могут ставиться cookies.</p>
   <h2 data-i18n="hNews">Заголовки новостей</h2>
   <p data-i18n="pNews">Заголовки загружаются из JSON-файла на GitHub вместе с этим сайтом (обновляется по расписанию GitHub Action из публичных RSS). Lotwise хранит только заголовки, источник, ссылку, время, язык и темы — без текста статей и изображений. По клику на заголовок вы покидаете Lotwise и открываете сайт издателя.</p>
   <h2 data-i18n="h5">Контакты</h2>
@@ -87,7 +87,7 @@ footer a{color:var(--ink)}
 </main>
 <footer>
   <div class="wrap">
-    <div>Lotwise v1.6.4 · <a href="../" data-i18n="navCalc">Калькулятор</a> · <a href="../trade/" data-i18n="navTrade">Практика</a> · <a href="../journal/" data-i18n="navJournal">Журнал</a> · <a href="../markets/" data-i18n="navMarkets">Рынки сегодня</a> · <a href="../news/" data-i18n="navNews">Новости</a> · <a href="../kontakt/" data-i18n="navContact">Контакты</a> · <a href="../datenschutz/" data-i18n="navPrivacy">Конфиденциальность</a> · <a href="https://github.com/denizyaman752-commits/trading-companion">GitHub</a> · <a href="https://github.com/denizyaman752-commits/trading-companion/issues" data-i18n="bug">Сообщить об ошибке</a> · <a href="https://github.com/Lotwise-app/lotwise-app.github.io/issues/new?template=translation.yml" data-i18n="reportTranslation">Сообщить о проблеме с переводом</a></div>
+    <div>Lotwise v1.6.5 · <a href="../" data-i18n="navCalc">Калькулятор</a> · <a href="../trade/" data-i18n="navTrade">Практика</a> · <a href="../journal/" data-i18n="navJournal">Журнал</a> · <a href="../markets/" data-i18n="navMarkets">Рынки сегодня</a> · <a href="../news/" data-i18n="navNews">Новости</a> · <a href="../kontakt/" data-i18n="navContact">Контакты</a> · <a href="../datenschutz/" data-i18n="navPrivacy">Конфиденциальность</a> · <a href="https://github.com/denizyaman752-commits/trading-companion">GitHub</a> · <a href="https://github.com/denizyaman752-commits/trading-companion/issues" data-i18n="bug">Сообщить об ошибке</a> · <a href="https://github.com/Lotwise-app/lotwise-app.github.io/issues/new?template=translation.yml" data-i18n="reportTranslation">Сообщить о проблеме с переводом</a></div>
   </div>
 </footer>
 <script>
@@ -403,12 +403,22 @@ document.querySelectorAll("[data-i18n]").forEach((el) => {
 <script src="../../lotwise-pwa.js?v=71dd0cda"></script>
 <script src="../../lotwise-native.js?v=476421c7"></script>
 
-<script src="../../lotwise-config.js?v=c2f7352c"></script>
+<script src="../../lotwise-config.js?v=f416a5ed"></script>
 <script>
 (function() {
-  var cfg = typeof LOTWISE_CONFIG !== "undefined" ? LOTWISE_CONFIG : null;
-  var prop = cfg && cfg.TAWK_PROPERTY_ID ? String(cfg.TAWK_PROPERTY_ID).trim() : "";
-  if (!prop || prop === "BITTE_EINTRAGEN") {
+  function tawkConfigured() {
+    try {
+      if (typeof window.__LW_TAWK_ID === "string" && window.__LW_TAWK_ID.trim() && window.__LW_TAWK_ID.trim() !== "BITTE_EINTRAGEN") return true;
+    } catch (e) {
+    }
+    var cfg = typeof LOTWISE_CONFIG !== "undefined" ? LOTWISE_CONFIG : null;
+    if (!cfg) return false;
+    var a = cfg.TAWK_PROPERTY_ID != null ? String(cfg.TAWK_PROPERTY_ID).trim() : "";
+    var b = cfg.TAWK_ID != null ? String(cfg.TAWK_ID).trim() : "";
+    var prop = a || b;
+    return !!(prop && prop !== "BITTE_EINTRAGEN");
+  }
+  if (!tawkConfigured()) {
     var h = document.getElementById("hChat");
     var p = document.getElementById("pChat");
     if (h) h.hidden = true;
@@ -417,7 +427,7 @@ document.querySelectorAll("[data-i18n]").forEach((el) => {
 })();
 </script>
 <script src="../../help-data.js?v=02edf4e2"></script>
-<script src="../../lotwise-chat.js?v=51177573"></script>
-<script src="../../lotwise-help.js?v=9e882bd7"></script>
+<script src="../../lotwise-chat.js?v=849deb95"></script>
+<script src="../../lotwise-help.js?v=4f6f6624"></script>
 </body>
 </html>

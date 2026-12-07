@@ -71,7 +71,7 @@ footer a{color:var(--ink)}
 </header>
 <main class="wrap">
   <h1 data-i18n="title">Contact</h1>
-  <p class="lead" data-i18n="lead">Reach Lotwise through GitHub, Fiverr or the on-site chat. There is no phone number and no postal address.</p>
+  <p class="lead" id="leadText" data-i18n="lead">Reach Lotwise through GitHub or Fiverr. There is no phone number and no postal address.</p>
   <div class="card">
     <h2 data-i18n="ghTitle">GitHub Issues</h2>
     <p data-i18n="ghText">Report bugs, ask questions or suggest improvements in the public issue tracker.</p>
@@ -82,14 +82,14 @@ footer a{color:var(--ink)}
     <p data-i18n="fvText">Custom calculators, Excel reports and Python data automation.</p>
     <a class="btn" href="https://www.fiverr.com/deniz10yaman/automate-your-excel-reports-and-data-cleaning-with-python" target="_blank" rel="noopener" data-i18n="fvBtn">Fiverr profile</a>
   </div>
-  <div class="card">
+  <div class="card" id="chatCard">
     <h2 data-i18n="chatTitle">Live chat</h2>
-    <p data-i18n="chatText">Use the Chat button at the bottom right. The connection to tawk.to starts only after you confirm.</p>
+    <p data-i18n="chatText">Start live chat from the Help “?” dialog. The connection to tawk.to starts only after you confirm.</p>
   </div>
 </main>
 <footer>
   <div class="wrap">
-    <div>Lotwise v1.6.4 · <a href="../" data-i18n="navCalc">Calculator</a> · <a href="../trade/" data-i18n="navTrade">Practice</a> · <a href="../journal/" data-i18n="navJournal">Journal</a> · <a href="../markets/" data-i18n="navMarkets">Markets today</a> · <a href="../news/" data-i18n="navNews">News</a> · <a href="../kontakt/" data-i18n="navContact">Contact</a> · <a href="../datenschutz/" data-i18n="navPrivacy">Privacy</a> · <a href="https://github.com/denizyaman752-commits/trading-companion">GitHub</a> · <a href="https://github.com/denizyaman752-commits/trading-companion/issues" data-i18n="bug">Report a bug</a> · <a href="https://github.com/Lotwise-app/lotwise-app.github.io/issues/new?template=translation.yml" data-i18n="reportTranslation">Report a translation issue</a></div>
+    <div>Lotwise v1.6.5 · <a href="../" data-i18n="navCalc">Calculator</a> · <a href="../trade/" data-i18n="navTrade">Practice</a> · <a href="../journal/" data-i18n="navJournal">Journal</a> · <a href="../markets/" data-i18n="navMarkets">Markets today</a> · <a href="../news/" data-i18n="navNews">News</a> · <a href="../kontakt/" data-i18n="navContact">Contact</a> · <a href="../datenschutz/" data-i18n="navPrivacy">Privacy</a> · <a href="https://github.com/denizyaman752-commits/trading-companion">GitHub</a> · <a href="https://github.com/denizyaman752-commits/trading-companion/issues" data-i18n="bug">Report a bug</a> · <a href="https://github.com/Lotwise-app/lotwise-app.github.io/issues/new?template=translation.yml" data-i18n="reportTranslation">Report a translation issue</a></div>
   </div>
 </footer>
 <script>
@@ -104,7 +104,8 @@ const T = {
     navContact: "Contact",
     navPrivacy: "Privacy",
     title: "Contact",
-    lead: "Reach Lotwise through GitHub, Fiverr or the on-site chat. There is no phone number and no postal address.",
+    lead: "Reach Lotwise through GitHub or Fiverr. There is no phone number and no postal address.",
+    leadNoChat: "Reach Lotwise through GitHub or Fiverr. There is no phone number and no postal address.",
     ghTitle: "GitHub Issues",
     ghText: "Report bugs, ask questions or suggest improvements in the public issue tracker.",
     ghBtn: "Report a bug / open an issue",
@@ -126,7 +127,8 @@ const T = {
     navContact: "Kontakt",
     navPrivacy: "Datenschutz",
     title: "Kontakt",
-    lead: "Lotwise erreichst du über GitHub, Fiverr oder den Chat auf der Seite. Es gibt keine Telefonnummer und keine Postadresse.",
+    lead: "Lotwise erreichst du über GitHub oder Fiverr. Es gibt keine Telefonnummer und keine Postadresse.",
+    leadNoChat: "Lotwise erreichst du über GitHub oder Fiverr. Es gibt keine Telefonnummer und keine Postadresse.",
     ghTitle: "GitHub Issues",
     ghText: "Fehler melden, Fragen stellen oder Verbesserungen vorschlagen – im öffentlichen Issue-Tracker.",
     ghBtn: "Fehler melden / Issue öffnen",
@@ -148,7 +150,8 @@ const T = {
     navContact: "İletişim",
     navPrivacy: "Gizlilik",
     title: "İletişim",
-    lead: "Lotwise'a GitHub, Fiverr veya sitedeki sohbet üzerinden ulaşın. Telefon numarası ve posta adresi yoktur.",
+    lead: "Lotwise'a GitHub veya Fiverr üzerinden ulaşın. Telefon numarası ve posta adresi yoktur.",
+    leadNoChat: "Lotwise'a GitHub veya Fiverr üzerinden ulaşın. Telefon numarası ve posta adresi yoktur.",
     ghTitle: "GitHub Issues",
     ghText: "Hata bildirin, soru sorun veya iyileştirme önerin – genel issue takipçisinde.",
     ghBtn: "Hata bildir / issue aç",
@@ -170,7 +173,8 @@ const T = {
     navContact: "اتصل بنا",
     navPrivacy: "الخصوصية",
     title: "اتصل بنا",
-    lead: "تواصل مع Lotwise عبر GitHub أو Fiverr أو المحادثة في الموقع. لا رقم هاتف ولا عنوان بريدي.",
+    lead: "تواصل مع Lotwise عبر GitHub أو Fiverr. لا رقم هاتف ولا عنوان بريدي.",
+    leadNoChat: "تواصل مع Lotwise عبر GitHub أو Fiverr. لا رقم هاتف ولا عنوان بريدي.",
     ghTitle: "GitHub Issues",
     ghText: "أبلغ عن أخطاء أو اطرح أسئلة أو اقترح تحسينات في متتبع المشكلات العام.",
     ghBtn: "الإبلاغ عن خلل / فتح مشكلة",
@@ -178,7 +182,7 @@ const T = {
     fvText: "حاسبات مخصصة وتقارير Excel وأتمتة بيانات بـ Python.",
     fvBtn: "ملف Fiverr",
     chatTitle: "محادثة مباشرة",
-    chatText: "استخدم زر المحادثة أسفل اليمين. الاتصال بـ tawk.to يبدأ فقط بعد موافقتك.",
+    chatText: "ابدأ المحادثة المباشرة من مربع المساعدة «؟». الاتصال بـ tawk.to يبدأ فقط بعد موافقتك.",
     bug: "الإبلاغ عن خلل",
     reportTranslation: "الإبلاغ عن مشكلة في الترجمة",
     free: "مجاني ومفتوح المصدر",
@@ -214,7 +218,8 @@ const T = {
     navContact: "Contacto",
     navPrivacy: "Privacidad",
     title: "Contacto",
-    lead: "Contacta a Lotwise por GitHub, Fiverr o el chat del sitio. No hay teléfono ni dirección postal.",
+    lead: "Contacta a Lotwise por GitHub o Fiverr. No hay teléfono ni dirección postal.",
+    leadNoChat: "Contacta a Lotwise por GitHub o Fiverr. No hay teléfono ni dirección postal.",
     ghTitle: "GitHub Issues",
     ghText: "Reporta errores, haz preguntas o sugiere mejoras en el rastreador público de issues.",
     ghBtn: "Reportar un error / abrir un issue",
@@ -222,7 +227,7 @@ const T = {
     fvText: "Calculadoras a medida, informes en Excel y automatización de datos con Python.",
     fvBtn: "Perfil en Fiverr",
     chatTitle: "Chat en vivo",
-    chatText: "Usa el botón Chat abajo a la derecha. La conexión con tawk.to solo empieza después de que confirmes.",
+    chatText: "Inicia el chat en vivo desde el diálogo de Ayuda “?”. La conexión con tawk.to solo empieza después de que confirmes.",
     bug: "Reportar un error",
     reportTranslation: "Reportar un problema de traducción",
     free: "gratis y de código abierto",
@@ -258,7 +263,8 @@ const T = {
     navContact: "Контакты",
     navPrivacy: "Конфиденциальность",
     title: "Контакты",
-    lead: "Свяжитесь с Lotwise через GitHub, Fiverr или чат на сайте. Телефона и почтового адреса нет.",
+    lead: "Свяжитесь с Lotwise через GitHub или Fiverr. Телефона и почтового адреса нет.",
+    leadNoChat: "Свяжитесь с Lotwise через GitHub или Fiverr. Телефона и почтового адреса нет.",
     ghTitle: "GitHub Issues",
     ghText: "Сообщайте об ошибках, задавайте вопросы или предлагайте улучшения в публичном трекере.",
     ghBtn: "Сообщить об ошибке / создать issue",
@@ -266,7 +272,7 @@ const T = {
     fvText: "Индивидуальные калькуляторы, отчёты Excel и автоматизация данных на Python.",
     fvBtn: "Профиль на Fiverr",
     chatTitle: "Онлайн-чат",
-    chatText: "Кнопка «Чат» внизу справа. Подключение к tawk.to только после вашего подтверждения.",
+    chatText: "Запустите онлайн-чат из окна справки «?». Подключение к tawk.to только после вашего подтверждения.",
     bug: "Сообщить об ошибке",
     reportTranslation: "Сообщить о проблеме с переводом",
     free: "бесплатно и с открытым исходным кодом",
@@ -302,7 +308,8 @@ const T = {
     navContact: "Contato",
     navPrivacy: "Privacidade",
     title: "Contato",
-    lead: "Fale com o Lotwise pelo GitHub, Fiverr ou o chat do site. Sem telefone nem endereço postal.",
+    lead: "Fale com o Lotwise pelo GitHub ou Fiverr. Sem telefone nem endereço postal.",
+    leadNoChat: "Fale com o Lotwise pelo GitHub ou Fiverr. Sem telefone nem endereço postal.",
     ghTitle: "GitHub Issues",
     ghText: "Reporte bugs, tire dúvidas ou sugira melhorias no rastreador público de issues.",
     ghBtn: "Reportar um bug / abrir issue",
@@ -310,7 +317,7 @@ const T = {
     fvText: "Calculadoras sob medida, relatórios Excel e automação de dados com Python.",
     fvBtn: "Perfil no Fiverr",
     chatTitle: "Chat ao vivo",
-    chatText: "Use o botão Chat no canto inferior direito. A conexão com o tawk.to só começa depois da sua confirmação.",
+    chatText: "Inicie o chat ao vivo pelo diálogo de Ajuda “?”. A conexão com o tawk.to só começa depois da sua confirmação.",
     bug: "Reportar um bug",
     reportTranslation: "Reportar problema de tradução",
     free: "grátis e código aberto",
@@ -352,6 +359,30 @@ document.querySelectorAll("[data-i18n]").forEach(el => { el.textContent = t(el.d
 <script src="../lotwise-native.js"></script>
 
 <script src="../lotwise-config.js"></script>
+
+<script>
+(function () {
+  function tawkConfigured() {
+    try {
+      if (typeof window.__LW_TAWK_ID === "string" && window.__LW_TAWK_ID.trim() && window.__LW_TAWK_ID.trim() !== "BITTE_EINTRAGEN") return true;
+    } catch (e) {}
+    var cfg = typeof LOTWISE_CONFIG !== "undefined" ? LOTWISE_CONFIG : null;
+    if (!cfg) return false;
+    var a = cfg.TAWK_PROPERTY_ID != null ? String(cfg.TAWK_PROPERTY_ID).trim() : "";
+    var b = cfg.TAWK_ID != null ? String(cfg.TAWK_ID).trim() : "";
+    var prop = a || b;
+    return !!(prop && prop !== "BITTE_EINTRAGEN");
+  }
+  if (!tawkConfigured()) {
+    var card = document.getElementById("chatCard");
+    if (card) card.hidden = true;
+    var lead = document.getElementById("leadText");
+    if (lead && typeof t === "function") {
+      try { lead.textContent = t("leadNoChat") || t("lead"); } catch (e) {}
+    }
+  }
+})();
+</script>
 <script src="../help-data.js"></script>
 <script src="../lotwise-chat.js"></script>
 <script src="../lotwise-help.js"></script>

@@ -276,6 +276,35 @@
     return REFUSE_RE.test(fold(query).replace(/\s+/g, " "));
   }
 
+  function isChatQuery(query) {
+    var q = fold(query);
+    if (!q) return false;
+    if (/\b(live[\s-]?chat|livechat)\b/.test(q)) return true;
+    if (/\bchat\b/.test(q)) return true;
+    if (/\bsohbet\b/.test(q)) return true;
+    if (q.indexOf("دردشة") >= 0 || String(query).indexOf("دردشة") >= 0) return true;
+    if (/\bчат\b/.test(q) || String(query).toLowerCase().indexOf("чат") >= 0) return true;
+    return false;
+  }
+
+  function chatAvailable() {
+    return typeof window.LotwiseChat !== "undefined" &&
+      window.LotwiseChat.available && window.LotwiseChat.available();
+  }
+
+  function chatAnswerCopy() {
+    var map = {
+      en: "You can start the live chat from here. It uses tawk.to and loads only after you confirm.",
+      de: "Du kannst den Live-Chat hier starten. Er nutzt tawk.to und lädt erst nach deiner Bestätigung.",
+      tr: "Canlı sohbeti buradan başlatabilirsiniz. tawk.to kullanır ve yalnızca onayınızdan sonra yüklenir.",
+      ar: "يمكنك بدء المحادثة المباشرة من هنا. تستخدم tawk.to وتُحمَّل فقط بعد موافقتك.",
+      es: "Puedes iniciar el chat en vivo desde aquí. Usa tawk.to y solo carga después de confirmar.",
+      ru: "Онлайн-чат можно начать здесь. Он использует tawk.to и загружается только после подтверждения.",
+      pt: "Você pode iniciar o chat ao vivo aqui. Ele usa o tawk.to e só carrega depois da confirmação."
+    };
+    return map[lang] || map.en;
+  }
+
   function byId(id) {
     var data = typeof LOTWISE_HELP_DATA !== "undefined" ? LOTWISE_HELP_DATA : [];
     for (var i = 0; i < data.length; i++) if (data[i].id === id) return data[i];
@@ -291,6 +320,23 @@
         query: q,
         answer: t.refuse,
         link: { href: localePath("/#"), label: t.calcLink }
+      };
+    }
+    // Live-chat intent: action button when configured, else Contact — never a circular tip.
+    if (isChatQuery(q)) {
+      if (chatAvailable()) {
+        return {
+          type: "chat",
+          query: q,
+          answer: chatAnswerCopy(),
+          action: { kind: "liveChat", label: t.liveChat }
+        };
+      }
+      return {
+        type: "empty",
+        query: q,
+        answer: t.empty,
+        link: { href: localePath("/kontakt/"), label: t.contact }
       };
     }
     var hits = search(q, 5);
@@ -441,6 +487,18 @@
     p.textContent = res.answer;
     b.appendChild(p);
     var meta = el("div", "meta");
+    if (res.action && res.action.kind === "liveChat") {
+      var start = document.createElement("button");
+      start.type = "button";
+      start.className = "chip";
+      start.textContent = res.action.label || t.liveChat;
+      start.addEventListener("click", function () {
+        if (window.LotwiseChat && typeof window.LotwiseChat.openConfirm === "function") {
+          window.LotwiseChat.openConfirm();
+        }
+      });
+      meta.appendChild(start);
+    }
     if (res.link) {
       var a = document.createElement("a");
       a.className = "hl";
