@@ -682,6 +682,22 @@ function fmt(d, places) {                       // locale formatting of a Dec
   i = i.replace(/\B(?=(\d{3})+(?!\d))/g, th);
   return (neg ? "−" : "") + i + (f ? dp + f : "");
 }
+/** Canonical number string for math (dot decimal). Accepts comma or dot from inputs. */
+function fromInputNum(raw) {
+  return String(raw == null ? "" : raw).trim().replace(/,/g, ".");
+}
+/** Strip trailing fractional zeros: "47000.0" → "47000", "100.10" → "100.1". */
+function stripTrailZeros(s) {
+  s = String(s == null ? "" : s);
+  if (s.indexOf(".") < 0) return s;
+  return s.replace(/0+$/, "").replace(/\.$/, "");
+}
+/** Auto-filled prices for input fields: no needless ".0", DE/TR use comma. */
+function toInputNum(plain) {
+  const s = stripTrailZeros(plain);
+  if (!s) return "";
+  return (lang === "de" || lang === "tr") ? s.replace(".", ",") : s;
+}
 function fmtQty(d) {                            // full precision, trimmed
   let s = d.toPlain(); const [i, f] = s.split(".");
   if (!f) return fmt(d, 0);
@@ -745,6 +761,8 @@ function renderFields() {
     const hidden = grp && COLLAPSIBLE[grp] && !openGroups[grp];
     const optMark = opt ? ` <small>· ${esc(t("optional"))}</small>` : "";
     const hintKey = hintFor(key);
+    const showV = (key === "entry" || key === "stop" || key === "tp" || key === "exit")
+      ? toInputNum(fromInputNum(v)) : v;
 
     if (tab === "ps" && key === "exchange") {
       const ids = (typeof Paper !== "undefined" && Paper.EXCHANGE_ORDER) ? Paper.EXCHANGE_ORDER : ["binance","okx"];
@@ -762,7 +780,7 @@ function renderFields() {
     }
     if (tab === "ps" && (key === "feeIn" || key === "feeOut")) {
       const feeNote = `<p class="unote" id="feeHint">${esc(t("feeDefaultHint"))}</p>`;
-      return fieldShell(key, esc(labelFor(key)) + optMark, `<input id="i_${key}" inputmode="decimal" value="${esc(v)}">${key === "feeIn" ? feeNote : ""}`, hintKey, hidden);
+      return fieldShell(key, esc(labelFor(key)) + optMark, `<input id="i_${key}" inputmode="decimal" value="${esc(showV)}">${key === "feeIn" ? feeNote : ""}`, hintKey, hidden);
     }
     if (tab === "ps" && key === "risk") {
       const head = `<div class="riskhead"><label for="i_risk">${esc(labelFor("risk"))}${optMark} <button type="button" class="hbtn" aria-label="${esc(t("help"))}: ${esc(labelFor("risk"))}" aria-expanded="false" aria-controls="h_risk">?</button></label>
@@ -771,21 +789,26 @@ function renderFields() {
           <button type="button" data-risk-unit="USDT" aria-pressed="${riskUnit === "USDT"}">USDT</button>
         </div></div>`;
       return `<div class="f" data-key="risk"${hidden ? " hidden" : ""}>${head}
-        <input id="i_risk" inputmode="decimal" value="${esc(v)}" aria-describedby="h_risk">
+        <input id="i_risk" inputmode="decimal" value="${esc(showV)}" aria-describedby="h_risk">
         <p class="hint" id="h_risk" hidden>${esc(t(hintKey))}</p></div>`;
     }
     if (tab === "ps" && key === "entry") {
-      const control = `<div class="entryrow"><input id="i_entry" inputmode="decimal" value="${esc(v)}"><button type="button" class="tbtn" id="livePriceBtn">${esc(t("livePrice"))}</button></div>`;
+      const control = `<div class="entryrow"><input id="i_entry" inputmode="decimal" value="${esc(showV)}"><button type="button" class="tbtn" id="livePriceBtn">${esc(t("livePrice"))}</button></div>`;
       return fieldShell(key, esc(t("entry")) + optMark, control, hintKey, hidden);
     }
-    return fieldShell(key, esc(labelFor(key)) + optMark, `<input id="i_${key}" inputmode="decimal" value="${esc(v)}">`, hintKey, hidden);
+    return fieldShell(key, esc(labelFor(key)) + optMark, `<input id="i_${key}" inputmode="decimal" value="${esc(showV)}">`, hintKey, hidden);
   }).join("");
 
   box.querySelectorAll("input").forEach(inp => inp.addEventListener("input", e => {
     const key = e.target.closest(".f").dataset.key;
-    values[tab][key] = e.target.value;
+    const raw = e.target.value;
+    values[tab][key] = (key === "entry" || key === "stop" || key === "tp" || key === "exit" ||
+      key === "equity" || key === "risk" || key === "qty" || key === "lev" ||
+      key === "feeIn" || key === "feeOut" || key === "slip" || key === "fund" || key === "funding" ||
+      key === "initRisk" || key === "step" || key === "mult" || key === "minQty" || key === "minNotional")
+      ? fromInputNum(raw) : raw;
     if (tab === "ps" && (key === "entry" || key === "stop" || key === "tp")) userEditedPs = true;
-    if (key === "stop") syncStopCoachFromInput(e.target.value);
+    if (key === "stop") syncStopCoachFromInput(raw);
     groupSummary(); compute();
   }));
   const exSel = box.querySelector("#i_exchange");
@@ -822,7 +845,7 @@ function renderFields() {
 
 function isValidStopNumber(raw) {
   try {
-    const s = String(raw == null ? "" : raw).trim().replace(",", ".");
+    const s = fromInputNum(raw);
     if (!s) return false;
     const d = D(s);
     return d.gt("0");
@@ -895,7 +918,7 @@ function applySpecToPs(spec) {
 }
 function levelsMatchAuto(stop, tp) {
   if (!autoLevels) return false;
-  return String(stop || "").trim() === String(autoLevels.stop) && String(tp || "").trim() === String(autoLevels.takeProfit);
+  return fromInputNum(stop) === fromInputNum(autoLevels.stop) && fromInputNum(tp) === fromInputNum(autoLevels.takeProfit);
 }
 function shouldClearStopsAfterLivePrice(entry, stop, tp, sd) {
   const s = String(stop || "").trim();
@@ -917,16 +940,19 @@ function shouldClearStopsAfterLivePrice(entry, stop, tp, sd) {
   return false;
 }
 function writePsLevels(levels) {
-  autoLevels = { entry: levels.entry, stop: levels.stop, takeProfit: levels.takeProfit };
-  values.ps.entry = levels.entry;
-  values.ps.stop = levels.stop;
-  values.ps.tp = levels.takeProfit;
+  const entry = stripTrailZeros(levels.entry);
+  const stop = stripTrailZeros(levels.stop);
+  const takeProfit = stripTrailZeros(levels.takeProfit);
+  autoLevels = { entry, stop, takeProfit };
+  values.ps.entry = entry;
+  values.ps.stop = stop;
+  values.ps.tp = takeProfit;
   const e = document.getElementById("i_entry");
   const s = document.getElementById("i_stop");
   const tp = document.getElementById("i_tp");
-  if (e) e.value = levels.entry;
-  if (s) s.value = levels.stop;
-  if (tp) tp.value = levels.takeProfit;
+  if (e) e.value = toInputNum(entry);
+  if (s) s.value = toInputNum(stop);
+  if (tp) tp.value = toInputNum(takeProfit);
 }
 function applyFallbackLevels(base) {
   const entry = FALLBACK_ENTRY[base] || FALLBACK_ENTRY.BTC;
@@ -1177,9 +1203,10 @@ async function fetchLivePrice(base) {
       const dp = decimalsFromTick(tick);
       let p = price;
       if (dp != null) p = D(price).toFixed(dp);
+      p = stripTrailZeros(p);
       values.ps.entry = p;
       const inp = document.getElementById("i_entry");
-      if (inp) inp.value = p;
+      if (inp) inp.value = toInputNum(p);
       if (netNote === t("priceFailed")) netNote = "";
       if (shouldClearStopsAfterLivePrice(p, values.ps.stop, values.ps.tp, side)) {
         values.ps.stop = ""; values.ps.tp = ""; autoLevels = null; stopCoach = true; userEditedPs = false;
@@ -1197,9 +1224,10 @@ async function fetchLivePrice(base) {
       const dp = decimalsFromTick(tick);
       if (dp != null) price = D(price).toFixed(dp);
     } catch (e) {}
+    price = stripTrailZeros(price);
     values.ps.entry = price;
     const inp = document.getElementById("i_entry");
-    if (inp) inp.value = price;
+    if (inp) inp.value = toInputNum(price);
     if (netNote === t("priceFailed")) netNote = "";
     if (shouldClearStopsAfterLivePrice(price, values.ps.stop, values.ps.tp, side)) {
       values.ps.stop = "";
@@ -1267,7 +1295,7 @@ async function fetchLivePrice(base) {
 }
 
 function val(key, required) {
-  const raw = (values[tab][key] ?? "").trim();
+  const raw = fromInputNum(values[tab][key] ?? "");
   const el = document.querySelector(`.f[data-key="${key}"]`);
   if (raw === "") { if (required) { el && el.classList.add("bad"); throw new CalcError("VALIDATION_ERROR", "INVALID"); } return null; }
   if (el && el.hidden) { try { D(raw); } catch (e) { openGroups.gAdvanced = true; setTimeout(() => { renderFields(); compute(); }, 0); } }
