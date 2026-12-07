@@ -267,7 +267,7 @@ const T = {
     importBad: "This file is not a Lotwise account export.", imported: "Account imported.", saved: "Saved.",
     funding: "Funding {rate} · next {time}", dataSrc: "{ex} {mkt} · {tf} · times in your local time",
     opened: "Virtual {side} opened at {price}.", limitPlaced: "Limit order placed at {price}.",
-    closed: "Closed: {net} USDT.", needPrice: "Waiting for a price…", needSl: "Enter a stop-loss to size by risk.",
+    closed: "Closed: {net} {ccy}.", needPrice: "Waiting for a price…", needSl: "Enter a stop-loss to size by risk.",
     pickStart: "Pick a start time and press Load.", noFunding: "no funding data for this period – funding not included",
     rules: [
       "Market orders fill at the current price, worse by the slippage, taker fee.",
@@ -335,7 +335,7 @@ const T = {
     importBad: "Diese Datei ist kein Lotwise-Konto-Export.", imported: "Konto importiert.", saved: "Gespeichert.",
     funding: "Funding {rate} · nächstes {time}", dataSrc: "{ex} {mkt} · {tf} · Zeiten in deiner Ortszeit",
     opened: "Virtueller {side} eröffnet bei {price}.", limitPlaced: "Limit-Order gesetzt bei {price}.",
-    closed: "Geschlossen: {net} USDT.", needPrice: "Warte auf einen Preis…", needSl: "Für „Nach Risiko“ zuerst einen Stop-Loss eingeben.",
+    closed: "Geschlossen: {net} {ccy}.", needPrice: "Warte auf einen Preis…", needSl: "Für „Nach Risiko“ zuerst einen Stop-Loss eingeben.",
     pickStart: "Startzeit wählen und auf Laden tippen.", noFunding: "keine Funding-Daten für diesen Zeitraum – ohne Funding",
     rules: [
       "Market-Orders werden zum aktuellen Preis ausgeführt, um die Slippage schlechter, Taker-Gebühr.",
@@ -403,7 +403,7 @@ const T = {
     importBad: "Bu dosya bir Lotwise hesap dışa aktarımı değil.", imported: "Hesap içe aktarıldı.", saved: "Kaydedildi.",
     funding: "Funding {rate} · sonraki {time}", dataSrc: "{ex} {mkt} · {tf} · saatler yerel saatinizde",
     opened: "Sanal {side} {price} fiyatından açıldı.", limitPlaced: "Limit emri {price} fiyatına kondu.",
-    closed: "Kapandı: {net} USDT.", needPrice: "Fiyat bekleniyor…", needSl: "Riske göre hesaplamak için önce zarar durdur girin.",
+    closed: "Kapandı: {net} {ccy}.", needPrice: "Fiyat bekleniyor…", needSl: "Riske göre hesaplamak için önce zarar durdur girin.",
     pickStart: "Bir başlangıç zamanı seçip Yükle'ye dokunun.", noFunding: "bu dönem için funding verisi yok – funding dahil değil",
     rules: [
       "Piyasa emirleri güncel fiyattan, kayma kadar kötü, taker komisyonuyla gerçekleşir.",
@@ -834,6 +834,9 @@ async function fetchFunding(from, to, m) {
 function contractLabel() {
   return Paper.pairLabel ? Paper.pairLabel($("#ex").value, base()) : (base() + "/USDT");
 }
+function quoteCcy() {
+  try { return (ex().quote || "USDT"); } catch (e) { return "USDT"; }
+}
 function activeHistMeta() {
   if (histMeta) return histMeta;
   if (mode === "live" && liveCandles.some(c => c.borrowed)) {
@@ -1232,7 +1235,7 @@ function togglePlay() {
 
 /* =================================================================== orders ===== */
 function handleEvents(ev) {
-  ev.forEach(e => { if (e.type === "CLOSE") { message(t("closed", { net: fmt(e.trade.net, 2) }), !D(e.trade.net).lt("0")); renderJournal(); } });
+  ev.forEach(e => { if (e.type === "CLOSE") { message(t("closed", { ccy: quoteCcy(), net: fmt(e.trade.net, 2) }), !D(e.trade.net).lt("0")); renderJournal(); } });
 }
 function message(text, ok) { $("#omsg").innerHTML = text ? `<div class="msg ${ok ? "ok" : "err"}">${esc(text)}</div>` : ""; }
 function errText(e) { const code = e && e.message; return t("err")[code] ? t("err")[code].replace("{step}", spec && spec.step ? spec.step : "") : t("err").INVALID; }
@@ -1277,11 +1280,11 @@ function renderSummary() {
       ? D(ref).mul(D("1").add(D(st.slipBps).div("10000").mul(side === "LONG" ? "1" : "-1"))) : D(ref);
     const value = q.mul(entry), margin = value.div(lev), liq = Paper.liqPrice(side, entry, lev, st.mmr);
     const feeIn = value.mul(D(otype === "market" ? st.takerFee : st.makerFee).div("100"));
-    html += row(t("pv"), fmt(value, 2) + " USDT") + row(t("margin"), fmt(margin, 2) + " USDT") + row(t("fee"), fmt(feeIn, 4) + " USDT") + row(t("liq"), fmt(liq, pd()));
+    html += row(t("pv"), fmt(value, 2) + " " + quoteCcy()) + row(t("margin"), fmt(margin, 2) + " " + quoteCcy()) + row(t("fee"), fmt(feeIn, 4) + " " + quoteCcy()) + row(t("liq"), fmt(liq, pd()));
     lines.push({ price: liq.toNumber(), color: "rgba(245,158,11,.7)", label: "Liq", dash: [6, 4] });
     if (o.sl) {
       const r = ENGrr(o, entry, q);
-      html += row(t("lossSl"), fmt(r.loss, 2) + " USDT (" + fmt(r.loss.div(Paper.equity(a, ref)).mul("100"), 2) + " %)");
+      html += row(t("lossSl"), fmt(r.loss, 2) + " " + quoteCcy() + " (" + fmt(r.loss.div(Paper.equity(a, ref)).mul("100"), 2) + " %)");
       if (r.rr) html += row(t("rr"), "1 : " + fmt(r.rr, 2));
       lines.push({ price: Number(o.sl), color: "rgba(239,68,68,.7)", label: "SL", dash: [6, 4] });
     }
@@ -1323,7 +1326,7 @@ function renderPosition() {
     const u = lastPrice && (mode !== "live" || sameMarket(a)) ? Paper.unrealized(a, lastPrice) : null;
     html += `<div class="big ${p.side === "LONG" ? "pnl-pos" : "pnl-neg"}">${p.side} ${esc(p.symbol)} · ${fmt(p.qty, qd())} · ${fmt(p.lev, 0)}×</div><div class="num">` +
       row(t("entry"), fmt(p.entry, pd())) + row(t("mark"), lastPrice ? fmt(lastPrice, pd()) : "–") +
-      row(t("upnl"), u === null ? "–" : `<b class="${u.lt("0") ? "pnl-neg" : "pnl-pos"}">${fmt(u, 2)} USDT</b>`) +
+      row(t("upnl"), u === null ? "–" : `<b class="${u.lt("0") ? "pnl-neg" : "pnl-pos"}">${fmt(u, 2)} ${quoteCcy()}</b>`) +
       row(t("margin"), fmt(p.margin, 2)) + row(t("liq"), fmt(p.liq, pd())) + row(t("fundingPaid"), fmt(p.funding, 4)) + `</div>
       <div class="grid2" style="margin-top:8px"><label class="f"><span>${esc(t("sl"))}</span><input id="psl" inputmode="decimal" value="${esc(p.sl || "")}"></label>
       <label class="f"><span>${esc(t("tp"))}</span><input id="ptp" inputmode="decimal" value="${esc(p.tp || "")}"></label></div>
@@ -1338,12 +1341,15 @@ function renderPosition() {
 function renderAccount() {
   const a = A(), eq = lastPrice && (mode !== "live" || !a.position || sameMarket(a)) ? Paper.equity(a, lastPrice) : null;
   const res = eq ? eq.sub(a.start) : null;
-  let html = row(t("equity"), eq ? fmt(eq, 2) + " USDT" : "–") + row(t("cash"), fmt(a.cash, 2) + " USDT") + row(t("startCap").replace(" (USDT)", ""), fmt(a.start, 2) + " USDT") +
-    row(t("resultTotal"), res ? `<b class="${res.lt("0") ? "pnl-neg" : "pnl-pos"}">${fmt(res, 2)} USDT</b>` : "–");
+  let html = row(t("equity"), eq ? fmt(eq, 2) + " " + quoteCcy() : "–") + row(t("cash"), fmt(a.cash, 2) + " " + quoteCcy()) + row(t("startCap").replace(" (USDT)", "").replace("USDT", quoteCcy()), fmt(a.start, 2) + " " + quoteCcy()) +
+    row(t("resultTotal"), res ? `<b class="${res.lt("0") ? "pnl-neg" : "pnl-pos"}">${fmt(res, 2)} ${quoteCcy()}</b>` : "–");
   if (mode === "live" && fundingNow && fundingNow.next) html += row("Funding", esc(t("funding", { rate: fmt(D(fundingNow.rate).mul("100"), 4) + " %", time: fmtTime(fundingNow.next) })));
   $("#accRows").innerHTML = html;
   const s = a.settings;
   $("#s_taker").value = s.takerFee; $("#s_maker").value = s.makerFee; $("#s_slip").value = s.slipBps; $("#s_mmr").value = s.mmr; $("#s_start").value = a.start;
+  document.querySelectorAll("[data-i18n=startCap]").forEach(el => {
+    el.textContent = t("startCap").replace("USDT", quoteCcy());
+  });
   const locked = mode === "live" && (a.position || a.orders.length);
   $("#ex").disabled = !!locked; $("#sym").disabled = !!locked;
   if (locked && !sameMarket(a)) { const p = a.position || a.orders[0]; $("#ex").value = p.exchange; $("#sym").value = p.symbol; }
@@ -1352,7 +1358,7 @@ function renderJournal() {
   const a = A(), s = Paper.stats(a);
   const stat = (k, v) => `<div class="stat"><span>${esc(t(k))}</span><b>${v}</b></div>`;
   $("#stats").innerHTML = stat("trades", s.trades) + stat("winRate", s.winRate ? fmt(s.winRate, 1) + " %" : "–") + stat("pf", s.profitFactor ? fmt(s.profitFactor, 2) : "–") +
-    stat("expectancy", s.expectancy ? fmt(s.expectancy, 2) : "–") + stat("avgR", s.avgR ? fmt(s.avgR, 2) : "–") + stat("maxDd", fmt(s.maxDrawdown, 2) + " %") + stat("total", fmt(s.total, 2) + " USDT");
+    stat("expectancy", s.expectancy ? fmt(s.expectancy, 2) : "–") + stat("avgR", s.avgR ? fmt(s.avgR, 2) : "–") + stat("maxDd", fmt(s.maxDrawdown, 2) + " %") + stat("total", fmt(s.total, 2) + " " + quoteCcy());
   if (!a.trades.length) { $("#jt").innerHTML = `<tr><td class="l" style="color:var(--muted)">${esc(t("noTrades"))}</td></tr>`; return; }
   let html = "<thead><tr>" + ["cTime", "cMarket", "cSide", "cQty", "cEntry", "cExit", "cNet", "cR", "cReason"].map(k => `<th>${esc(t(k))}</th>`).join("") + `<th class="l">${esc(t("cNote"))}</th></tr></thead><tbody>`;
   a.trades.slice().reverse().forEach(tr => {
@@ -1455,12 +1461,13 @@ document.querySelectorAll(".modes button").forEach(b => b.addEventListener("clic
   setMode(b.dataset.mode);
 }));
 $("#ex").addEventListener("change", () => {
-  // Conscious Binance pick: clear the geo-block marker and retry Binance.
+  // Conscious pick: clear the geo-block marker for this venue.
   // Blocked markers only affect automatic start, not a manual selection.
   Paper.setExchangeBlocked($("#ex").value, false);
   updateReplayAvailability();
   fillSymbols();
   renderTexts();
+  renderAccount(); // update USDT/USDC labels immediately
   if (mode === "live") startLive();
 });
 $("#sym").addEventListener("change", () => {

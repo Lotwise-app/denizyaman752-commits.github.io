@@ -1350,7 +1350,10 @@ var __spreadProps = (a, b) => __defProps(a, __getOwnPropDescs(b));
       }
       return { price: String(parsed.price), tick, exId };
     }
-    const preferred = calcEx || marketDataEx || "binance";
+    let preferred = calcEx || marketDataEx || "binance";
+    if (typeof Paper !== "undefined" && Paper.isExchangeBlocked && Paper.isExchangeBlocked(preferred)) {
+      preferred = Paper.FALLBACK_EX || "okx";
+    }
     try {
       return await fromAdapter(preferred);
     } catch (e) {
@@ -1376,7 +1379,9 @@ var __spreadProps = (a, b) => __defProps(a, __getOwnPropDescs(b));
       const got = await fetchTickerPriceOnly(base);
       if (my !== seedSeq || userEditedPs) return;
       marketDataEx = got.exId || calcEx || "binance";
-      if (got.exId === "okx" && calcEx === "binance" && typeof Paper !== "undefined") Paper.setExchangeBlocked("binance", true);
+      if (got.exId === "okx" && calcEx && calcEx !== "okx" && typeof Paper !== "undefined") {
+        Paper.setExchangeBlocked(calcEx, true);
+      }
       const levels = exampleTradeLevels({ side, entry: got.price, tick: got.tick });
       writePsLevels2(levels);
       stopCoach = false;
@@ -1385,7 +1390,24 @@ var __spreadProps = (a, b) => __defProps(a, __getOwnPropDescs(b));
       compute2();
     } catch (e) {
       if (my !== seedSeq || userEditedPs) return;
-      applyFallbackLevels2(base);
+      try {
+        const price = await fetchOkxTicker(base);
+        let tick = null;
+        try {
+          tick = (await loadOkxSpec(base)).tick;
+        } catch (e2) {
+        }
+        if (my !== seedSeq || userEditedPs) return;
+        marketDataEx = "okx";
+        const levels = exampleTradeLevels({ side, entry: String(price), tick });
+        writePsLevels2(levels);
+        stopCoach = false;
+        showNetNote2();
+        compute2();
+      } catch (e3) {
+        if (my !== seedSeq || userEditedPs) return;
+        applyFallbackLevels2(base);
+      }
     }
   }
   async function fetchTickerViaWs(exId, base) {

@@ -344,7 +344,7 @@ const T = {
     dataSrc: "{ex} {mkt} \xB7 {tf} \xB7 times in your local time",
     opened: "Virtual {side} opened at {price}.",
     limitPlaced: "Limit order placed at {price}.",
-    closed: "Closed: {net} USDT.",
+    closed: "Closed: {net} {ccy}.",
     needPrice: "Waiting for a price\u2026",
     needSl: "Enter a stop-loss to size by risk.",
     pickStart: "Pick a start time and press Load.",
@@ -506,7 +506,7 @@ const T = {
     dataSrc: "{ex} {mkt} \xB7 {tf} \xB7 Zeiten in deiner Ortszeit",
     opened: "Virtueller {side} er\xF6ffnet bei {price}.",
     limitPlaced: "Limit-Order gesetzt bei {price}.",
-    closed: "Geschlossen: {net} USDT.",
+    closed: "Geschlossen: {net} {ccy}.",
     needPrice: "Warte auf einen Preis\u2026",
     needSl: "F\xFCr \u201ENach Risiko\u201C zuerst einen Stop-Loss eingeben.",
     pickStart: "Startzeit w\xE4hlen und auf Laden tippen.",
@@ -668,7 +668,7 @@ const T = {
     dataSrc: "{ex} {mkt} \xB7 {tf} \xB7 saatler yerel saatinizde",
     opened: "Sanal {side} {price} fiyat\u0131ndan a\xE7\u0131ld\u0131.",
     limitPlaced: "Limit emri {price} fiyat\u0131na kondu.",
-    closed: "Kapand\u0131: {net} USDT.",
+    closed: "Kapand\u0131: {net} {ccy}.",
     needPrice: "Fiyat bekleniyor\u2026",
     needSl: "Riske g\xF6re hesaplamak i\xE7in \xF6nce zarar durdur girin.",
     pickStart: "Bir ba\u015Flang\u0131\xE7 zaman\u0131 se\xE7ip Y\xFCkle'ye dokunun.",
@@ -1309,6 +1309,13 @@ async function fetchFunding(from, to, m) {
 function contractLabel() {
   return Paper.pairLabel ? Paper.pairLabel($("#ex").value, base()) : base() + "/USDT";
 }
+function quoteCcy() {
+  try {
+    return ex().quote || "USDT";
+  } catch (e) {
+    return "USDT";
+  }
+}
 function activeHistMeta() {
   if (histMeta) return histMeta;
   if (mode === "live" && liveCandles.some((c) => c.borrowed)) {
@@ -1849,7 +1856,7 @@ function togglePlay() {
 function handleEvents(ev) {
   ev.forEach((e) => {
     if (e.type === "CLOSE") {
-      message(t("closed", { net: fmt(e.trade.net, 2) }), !D(e.trade.net).lt("0"));
+      message(t("closed", { ccy: quoteCcy(), net: fmt(e.trade.net, 2) }), !D(e.trade.net).lt("0"));
       renderJournal();
     }
   });
@@ -1933,11 +1940,11 @@ function renderSummary() {
     const q = D(o.qty), lev = D(o.lev), st = a.settings, entry = otype === "market" ? D(ref).mul(D("1").add(D(st.slipBps).div("10000").mul(side === "LONG" ? "1" : "-1"))) : D(ref);
     const value = q.mul(entry), margin = value.div(lev), liq = Paper.liqPrice(side, entry, lev, st.mmr);
     const feeIn = value.mul(D(otype === "market" ? st.takerFee : st.makerFee).div("100"));
-    html += row(t("pv"), fmt(value, 2) + " USDT") + row(t("margin"), fmt(margin, 2) + " USDT") + row(t("fee"), fmt(feeIn, 4) + " USDT") + row(t("liq"), fmt(liq, pd()));
+    html += row(t("pv"), fmt(value, 2) + " " + quoteCcy()) + row(t("margin"), fmt(margin, 2) + " " + quoteCcy()) + row(t("fee"), fmt(feeIn, 4) + " " + quoteCcy()) + row(t("liq"), fmt(liq, pd()));
     lines.push({ price: liq.toNumber(), color: "rgba(245,158,11,.7)", label: "Liq", dash: [6, 4] });
     if (o.sl) {
       const r = ENGrr(o, entry, q);
-      html += row(t("lossSl"), fmt(r.loss, 2) + " USDT (" + fmt(r.loss.div(Paper.equity(a, ref)).mul("100"), 2) + " %)");
+      html += row(t("lossSl"), fmt(r.loss, 2) + " " + quoteCcy() + " (" + fmt(r.loss.div(Paper.equity(a, ref)).mul("100"), 2) + " %)");
       if (r.rr) html += row(t("rr"), "1 : " + fmt(r.rr, 2));
       lines.push({ price: Number(o.sl), color: "rgba(239,68,68,.7)", label: "SL", dash: [6, 4] });
     }
@@ -1982,7 +1989,7 @@ function renderPosition() {
   let html = "<h2>".concat(esc(t("position")), "</h2>");
   if (p) {
     const u = lastPrice && (mode !== "live" || sameMarket(a)) ? Paper.unrealized(a, lastPrice) : null;
-    html += '<div class="big '.concat(p.side === "LONG" ? "pnl-pos" : "pnl-neg", '">').concat(p.side, " ").concat(esc(p.symbol), " \xB7 ").concat(fmt(p.qty, qd()), " \xB7 ").concat(fmt(p.lev, 0), '\xD7</div><div class="num">') + row(t("entry"), fmt(p.entry, pd())) + row(t("mark"), lastPrice ? fmt(lastPrice, pd()) : "\u2013") + row(t("upnl"), u === null ? "\u2013" : '<b class="'.concat(u.lt("0") ? "pnl-neg" : "pnl-pos", '">').concat(fmt(u, 2), " USDT</b>")) + row(t("margin"), fmt(p.margin, 2)) + row(t("liq"), fmt(p.liq, pd())) + row(t("fundingPaid"), fmt(p.funding, 4)) + '</div>\n      <div class="grid2" style="margin-top:8px"><label class="f"><span>'.concat(esc(t("sl")), '</span><input id="psl" inputmode="decimal" value="').concat(esc(p.sl || ""), '"></label>\n      <label class="f"><span>').concat(esc(t("tp")), '</span><input id="ptp" inputmode="decimal" value="').concat(esc(p.tp || ""), '"></label></div>\n      <div class="tools"><button class="btn" id="pstops" type="button">').concat(esc(t("saveStops")), '</button><button class="btn" id="pclose" type="button">').concat(esc(t("close")), "</button></div>");
+    html += '<div class="big '.concat(p.side === "LONG" ? "pnl-pos" : "pnl-neg", '">').concat(p.side, " ").concat(esc(p.symbol), " \xB7 ").concat(fmt(p.qty, qd()), " \xB7 ").concat(fmt(p.lev, 0), '\xD7</div><div class="num">') + row(t("entry"), fmt(p.entry, pd())) + row(t("mark"), lastPrice ? fmt(lastPrice, pd()) : "\u2013") + row(t("upnl"), u === null ? "\u2013" : '<b class="'.concat(u.lt("0") ? "pnl-neg" : "pnl-pos", '">').concat(fmt(u, 2), " ").concat(quoteCcy(), "</b>")) + row(t("margin"), fmt(p.margin, 2)) + row(t("liq"), fmt(p.liq, pd())) + row(t("fundingPaid"), fmt(p.funding, 4)) + '</div>\n      <div class="grid2" style="margin-top:8px"><label class="f"><span>'.concat(esc(t("sl")), '</span><input id="psl" inputmode="decimal" value="').concat(esc(p.sl || ""), '"></label>\n      <label class="f"><span>').concat(esc(t("tp")), '</span><input id="ptp" inputmode="decimal" value="').concat(esc(p.tp || ""), '"></label></div>\n      <div class="tools"><button class="btn" id="pstops" type="button">').concat(esc(t("saveStops")), '</button><button class="btn" id="pclose" type="button">').concat(esc(t("close")), "</button></div>");
   } else html += '<p style="color:var(--muted);margin:0">'.concat(esc(t("none")), "</p>");
   a.orders.forEach((o) => {
     html += '<div class="row num" style="margin-top:8px"><span>'.concat(esc(t("order")), ": ").concat(o.side, " ").concat(fmt(o.qty, qd()), " @ ").concat(fmt(o.price, pd()), '</span><span><button class="btn" data-cancel="').concat(o.id, '" type="button">').concat(esc(t("cancel")), "</button></span></div>");
@@ -2019,7 +2026,7 @@ function renderPosition() {
 function renderAccount() {
   const a = A(), eq = lastPrice && (mode !== "live" || !a.position || sameMarket(a)) ? Paper.equity(a, lastPrice) : null;
   const res = eq ? eq.sub(a.start) : null;
-  let html = row(t("equity"), eq ? fmt(eq, 2) + " USDT" : "\u2013") + row(t("cash"), fmt(a.cash, 2) + " USDT") + row(t("startCap").replace(" (USDT)", ""), fmt(a.start, 2) + " USDT") + row(t("resultTotal"), res ? '<b class="'.concat(res.lt("0") ? "pnl-neg" : "pnl-pos", '">').concat(fmt(res, 2), " USDT</b>") : "\u2013");
+  let html = row(t("equity"), eq ? fmt(eq, 2) + " " + quoteCcy() : "\u2013") + row(t("cash"), fmt(a.cash, 2) + " " + quoteCcy()) + row(t("startCap").replace(" (USDT)", "").replace("USDT", quoteCcy()), fmt(a.start, 2) + " " + quoteCcy()) + row(t("resultTotal"), res ? '<b class="'.concat(res.lt("0") ? "pnl-neg" : "pnl-pos", '">').concat(fmt(res, 2), " ").concat(quoteCcy(), "</b>") : "\u2013");
   if (mode === "live" && fundingNow && fundingNow.next) html += row("Funding", esc(t("funding", { rate: fmt(D(fundingNow.rate).mul("100"), 4) + " %", time: fmtTime(fundingNow.next) })));
   $("#accRows").innerHTML = html;
   const s = a.settings;
@@ -2028,6 +2035,9 @@ function renderAccount() {
   $("#s_slip").value = s.slipBps;
   $("#s_mmr").value = s.mmr;
   $("#s_start").value = a.start;
+  document.querySelectorAll("[data-i18n=startCap]").forEach((el) => {
+    el.textContent = t("startCap").replace("USDT", quoteCcy());
+  });
   const locked = mode === "live" && (a.position || a.orders.length);
   $("#ex").disabled = !!locked;
   $("#sym").disabled = !!locked;
@@ -2040,7 +2050,7 @@ function renderAccount() {
 function renderJournal() {
   const a = A(), s = Paper.stats(a);
   const stat = (k, v) => '<div class="stat"><span>'.concat(esc(t(k)), "</span><b>").concat(v, "</b></div>");
-  $("#stats").innerHTML = stat("trades", s.trades) + stat("winRate", s.winRate ? fmt(s.winRate, 1) + " %" : "\u2013") + stat("pf", s.profitFactor ? fmt(s.profitFactor, 2) : "\u2013") + stat("expectancy", s.expectancy ? fmt(s.expectancy, 2) : "\u2013") + stat("avgR", s.avgR ? fmt(s.avgR, 2) : "\u2013") + stat("maxDd", fmt(s.maxDrawdown, 2) + " %") + stat("total", fmt(s.total, 2) + " USDT");
+  $("#stats").innerHTML = stat("trades", s.trades) + stat("winRate", s.winRate ? fmt(s.winRate, 1) + " %" : "\u2013") + stat("pf", s.profitFactor ? fmt(s.profitFactor, 2) : "\u2013") + stat("expectancy", s.expectancy ? fmt(s.expectancy, 2) : "\u2013") + stat("avgR", s.avgR ? fmt(s.avgR, 2) : "\u2013") + stat("maxDd", fmt(s.maxDrawdown, 2) + " %") + stat("total", fmt(s.total, 2) + " " + quoteCcy());
   if (!a.trades.length) {
     $("#jt").innerHTML = '<tr><td class="l" style="color:var(--muted)">'.concat(esc(t("noTrades")), "</td></tr>");
     return;
@@ -2178,6 +2188,7 @@ $("#ex").addEventListener("change", () => {
   updateReplayAvailability();
   fillSymbols();
   renderTexts();
+  renderAccount();
   if (mode === "live") startLive();
 });
 $("#sym").addEventListener("change", () => {
