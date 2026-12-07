@@ -360,14 +360,11 @@
     };
   }
 
+  var installDone = null;
+
   function activateInstall(done) {
+    installDone = done;
     banner.hidden = false;
-    banner.querySelector("#lwInstallLater").onclick = function () {
-      dismiss30();
-      banner.hidden = true;
-      syncInstallUi();
-      done();
-    };
   }
 
   function mount() {
@@ -386,6 +383,15 @@
     }
     banner.querySelector("#lwInstallBtn").addEventListener("click", doInstall);
     footerBtn.addEventListener("click", doInstall);
+    banner.querySelector("#lwInstallLater").addEventListener("click", function () {
+      dismiss30();
+      banner.hidden = true;
+      syncInstallUi();
+      var d = installDone;
+      installDone = null;
+      if (d) d();
+      else if (window.LotwiseTopBanners) window.LotwiseTopBanners.release("install");
+    });
     ios.querySelector("#lwPwaIosClose").addEventListener("click", function () { ios.hidden = true; });
 
     var q = window.LotwiseTopBanners;

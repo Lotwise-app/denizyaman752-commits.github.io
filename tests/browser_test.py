@@ -1298,8 +1298,18 @@ def run_v14_0_live_fixes():
         }""")
         check(covered2 == [], "visible install banner does not cover inputs/buttons (%r)" % covered2)
 
-        # Later dismiss writes 30-day key
-        pg.evaluate("localStorage.removeItem('lw_install_dismiss_until')")
+        # Later dismiss writes 30-day key (hide higher-priority migrate/lang banners first)
+        pg.evaluate("""() => {
+          localStorage.setItem('lw_migrate_hint_seen', '1');
+          localStorage.setItem('tc_lang_chosen', '1');
+          localStorage.removeItem('lw_install_dismiss_until');
+          const m = document.getElementById('lwMigrateBanner');
+          if (m) m.hidden = true;
+          const lang = document.getElementById('lwLangBanner') || document.querySelector('.lw-lang-suggest');
+          if (lang) lang.remove();
+          const b = document.getElementById('lwInstallBanner');
+          if (b) b.hidden = false;
+        }""")
         pg.click("#lwInstallLater")
         until = pg.evaluate("parseInt(localStorage.getItem('lw_install_dismiss_until')||'0',10)")
         import time as _time
