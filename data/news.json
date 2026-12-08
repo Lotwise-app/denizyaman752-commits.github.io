@@ -1,7 +1,142 @@
 {
-  "fetchedAt": "2026-12-08T07:11:50.909Z",
+  "fetchedAt": "2026-12-08T08:43:40.942Z",
   "count": 100,
   "items": [
+    {
+      "title": "DBS launches tokenized physical gold from as little as 1 gram",
+      "source": "The Block",
+      "sourceId": "theblock",
+      "link": "https://www.theblock.co/news/business/2026-12-08-dbs-tokenized-physical-gold-451224",
+      "publishedAt": "2026-12-08T08:15:56.000Z",
+      "lang": "en",
+      "topics": [
+        "gold"
+      ]
+    },
+    {
+      "title": "Binance Marjin’de 2 Altcoinin Delist Tarihini Erteledi: Biri Yüzde 13 Düştü",
+      "source": "Koin Bülteni",
+      "sourceId": "koinbulteni",
+      "link": "https://koinbulteni.com/binance-marjinde-2-altcoinin-delist-tarihini-erteledi-biri-yuzde-13-dustu-294378.html",
+      "publishedAt": "2026-12-08T08:10:40.000Z",
+      "lang": "tr",
+      "topics": [
+        "exchanges"
+      ]
+    },
+    {
+      "title": "Bybit TR, kullanıcı varlıklarını Paribu Custody’nin teknolojisi ColdShield® ile saklayacak",
+      "source": "BTC Haber",
+      "sourceId": "btchaber",
+      "link": "https://www.btchaber.com/bybit-tr-kullanici-varliklarini-paribu-custodynin-teknolojisi-coldshield-ile-saklayacak",
+      "publishedAt": "2026-12-08T08:09:11.000Z",
+      "lang": "tr",
+      "topics": [
+        "exchanges"
+      ]
+    },
+    {
+      "title": "Yapay zeka söylentileri ve rekor fon çıkışları Bitcoin’i 41 bin dolara çekti",
+      "source": "BTC Haber",
+      "sourceId": "btchaber",
+      "link": "https://www.btchaber.com/yapay-zeka-soylentileri-ve-rekor-fon-cikislari-bitcoini-41-bin-dolara-cekti",
+      "publishedAt": "2026-12-08T08:08:33.000Z",
+      "lang": "tr",
+      "topics": [
+        "btc"
+      ]
+    },
+    {
+      "title": "Bitcoin’in İlk Yıllarından Kalan Cüzdanlar Harekete Geçti: 879 Milyon Dolarlık Transfer",
+      "source": "Koin Bülteni",
+      "sourceId": "koinbulteni",
+      "link": "https://koinbulteni.com/bitcoinin-ilk-yillarindan-kalan-cuzdanlar-harekete-gecti-879-milyon-dolarlik-transfer-294374.html",
+      "publishedAt": "2026-12-08T07:55:40.000Z",
+      "lang": "tr",
+      "topics": [
+        "btc"
+      ]
+    },
+    {
+      "title": "Ionic Digital sells remaining Bitcoin for $175M to fund data center push",
+      "source": "Cointelegraph",
+      "sourceId": "cointelegraph",
+      "link": "https://cointelegraph.com/news/ionic-digital-sells-bitcoin-data-center-push?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "publishedAt": "2026-12-08T07:43:49.000Z",
+      "lang": "en",
+      "topics": [
+        "btc"
+      ]
+    },
+    {
+      "title": "Upbit Bu Altcoin İçin İşlem Uyarısı Verdi: Yatırma İşlemleri Durduruldu!",
+      "source": "Koin Bülteni",
+      "sourceId": "koinbulteni",
+      "link": "https://koinbulteni.com/upbit-bu-altcoin-icin-islem-uyarisi-verdi-yatirma-islemleri-durduruldu-12-294370.html",
+      "publishedAt": "2026-12-08T07:40:40.000Z",
+      "lang": "tr",
+      "topics": [
+        "altcoins"
+      ]
+    },
+    {
+      "title": "Bitcoin OG miner moves $879 million in BTC then pauses: onchain analysts",
+      "source": "The Block",
+      "sourceId": "theblock",
+      "link": "https://www.theblock.co/news/web3/2026-12-08-bitcoin-og-miner-pauses-transfers-after-moving-879-million-451216",
+      "publishedAt": "2026-12-08T07:38:25.000Z",
+      "lang": "en",
+      "topics": [
+        "btc"
+      ]
+    },
+    {
+      "title": "Bitcoin ETFs locken wieder Käufer an: Nvidia-Aktie stürzt weiter ab",
+      "source": "BTC-ECHO",
+      "sourceId": "btc-echo",
+      "link": "https://www.btc-echo.de/news/bitcoin-etfs-locken-wieder-kaeufer-an-nvidia-aktie-stuerzt-weiter-ab-242204",
+      "publishedAt": "2026-12-08T07:30:25.000Z",
+      "lang": "de",
+      "topics": [
+        "btc"
+      ]
+    },
+    {
+      "title": "Goldpreis heute: Gold und Silber erholt – Fed-Sitzung beginnt",
+      "source": "Goldreporter",
+      "sourceId": "goldreporter",
+      "link": "https://www.goldreporter.de/goldpreis-heute-fed-sitzung-dezember-2026/marktbericht-gold/263639",
+      "publishedAt": "2026-12-08T07:29:46.000Z",
+      "lang": "de",
+      "topics": [
+        "silver",
+        "gold",
+        "macro"
+      ]
+    },
+    {
+      "title": "Bithumb Bu Altcoin İçin İşlem Uyarısı Verdi: Yatırma İşlemleri Durduruluyor!",
+      "source": "Koin Bülteni",
+      "sourceId": "koinbulteni",
+      "link": "https://koinbulteni.com/bithumb-bu-altcoin-icin-islem-uyarisi-verdi-yatirma-islemleri-durduruluyor-3-294366.html",
+      "publishedAt": "2026-12-08T07:19:32.000Z",
+      "lang": "tr",
+      "topics": [
+        "altcoins"
+      ]
+    },
+    {
+      "title": "Silver Reclaims Its VC PMI Means Ahead of the Fed",
+      "source": "Investing.com Commodities",
+      "sourceId": "investing-commodities",
+      "link": "https://www.investing.com/analysis/silver-reclaims-its-vc-pmi-means-ahead-of-the-fed-200693083",
+      "publishedAt": "2026-12-08T07:03:00.000Z",
+      "lang": "en",
+      "topics": [
+        "silver",
+        "macro"
+      ]
+    },
     {
       "title": "Bitcoin ETF’lerinde Tarihin İkinci En Büyük Haftalık Çıkışı: 1,8 Milyar Dolar Ayrıldı",
       "source": "Koin Bülteni",
@@ -80,6 +215,18 @@
       ]
     },
     {
+      "title": "Gold Outlook: Could a 50bps Fed Hike Trigger Another Sell-Off?",
+      "source": "Investing.com Commodities",
+      "sourceId": "investing-commodities",
+      "link": "https://www.investing.com/analysis/gold-outlook-could-a-50bps-fed-hike-trigger-another-selloff-200693089",
+      "publishedAt": "2026-12-08T05:32:00.000Z",
+      "lang": "en",
+      "topics": [
+        "gold",
+        "macro"
+      ]
+    },
+    {
       "title": "Fed's December rate hike is priced in. Projections for 2027 are the real test",
       "source": "CoinDesk",
       "sourceId": "coindesk",
@@ -144,6 +291,18 @@
       "lang": "en",
       "topics": [
         "gold"
+      ]
+    },
+    {
+      "title": "Gold Tests $3,802 VC PMI Pivot Ahead of the Fed Decision",
+      "source": "Investing.com Commodities",
+      "sourceId": "investing-commodities",
+      "link": "https://www.investing.com/analysis/gold-tests-3802-vc-pmi-pivot-ahead-of-the-fed-decision-200693082",
+      "publishedAt": "2026-12-08T04:41:00.000Z",
+      "lang": "en",
+      "topics": [
+        "gold",
+        "macro"
       ]
     },
     {
@@ -961,162 +1120,6 @@
       "link": "https://finance.yahoo.com/markets/crypto/articles/elon-musk-says-bitcoin-safe-155500109.html?.tsrc=rss",
       "publishedAt": "2026-12-07T15:55:00.000Z",
       "lang": "en",
-      "topics": [
-        "btc"
-      ]
-    },
-    {
-      "title": "Bitmine увеличила Ethereum-резерв до 6,1 млн ETH",
-      "source": "ForkLog",
-      "sourceId": "forklog",
-      "link": "https://forklog.com/bitmine-uvelichila-ethereum-rezerv-do-6-1-mln-eth",
-      "publishedAt": "2026-12-07T15:50:00.000Z",
-      "lang": "ru",
-      "topics": [
-        "eth"
-      ]
-    },
-    {
-      "title": "6,3 Milyar Dolarlık Saldırının Ardından Binance’e İnceleme: Cüzdan Kontrolleri Mercek Altında",
-      "source": "Koin Bülteni",
-      "sourceId": "koinbulteni",
-      "link": "https://koinbulteni.com/63-milyar-dolarlik-saldirinin-ardindan-binancee-inceleme-cuzdan-kontrolleri-mercek-altinda-294292.html",
-      "publishedAt": "2026-12-07T15:40:02.000Z",
-      "lang": "tr",
-      "topics": [
-        "exchanges"
-      ]
-    },
-    {
-      "title": "“Não estou tentando ser um advogado do Bitcoin, mas não há motivo para se preocupar”, diz Elon Musk",
-      "source": "Livecoins",
-      "sourceId": "livecoins",
-      "link": "https://livecoins.com.br/nao-estou-tentando-ser-um-advogado-do-bitcoin-mas-nao-ha-motivo-para-se-preocupar-diz-elon-musk",
-      "publishedAt": "2026-12-07T15:39:13.000Z",
-      "lang": "pt",
-      "topics": [
-        "btc"
-      ]
-    },
-    {
-      "title": "Elon Musk says Bitcoin has ‘plenty of time’ to address cryptographic threats as Tesla-SpaceX merger talks end",
-      "source": "The Block",
-      "sourceId": "theblock",
-      "link": "https://www.theblock.co/news/ecosystems/2026-12-07-elon-musk-bitcoin-plenty-of-time-to-address-cryptographic-threats-tesla-spacex-merger-end-451105",
-      "publishedAt": "2026-12-07T15:38:54.000Z",
-      "lang": "en",
-      "topics": [
-        "btc"
-      ]
-    },
-    {
-      "title": "Bitcoin sigue innovando en defensas poscuánticas, pero cada avance exige ceder algo",
-      "source": "CriptoNoticias",
-      "sourceId": "criptonoticias",
-      "link": "https://www.criptonoticias.com/tecnologia/bitcoin-innovando-defensas-poscuanticas-avance-pqbs",
-      "publishedAt": "2026-12-07T15:31:32.000Z",
-      "lang": "es",
-      "topics": [
-        "btc"
-      ]
-    },
-    {
-      "title": "Congelar bitcoin antiguo solo es válido con evidencia, no por miedo",
-      "source": "CriptoNoticias",
-      "sourceId": "criptonoticias",
-      "link": "https://www.criptonoticias.com/opinion/congelar-bitcoin-antiguo-valido-evidencia-no-miedo-canario-cuantico",
-      "publishedAt": "2026-12-07T15:12:12.000Z",
-      "lang": "es",
-      "topics": [
-        "btc"
-      ]
-    },
-    {
-      "title": "BC-Gold Futures",
-      "source": "Yahoo Finance GC=F",
-      "sourceId": "yahoo-gcf",
-      "link": "https://finance.yahoo.com/markets/commodities/articles/bc-gold-futures-150428048.html?.tsrc=rss",
-      "publishedAt": "2026-12-07T15:04:28.000Z",
-      "lang": "en",
-      "topics": [
-        "gold"
-      ]
-    },
-    {
-      "title": "Tom Lee calls crypto selloff over AI and quantum fears a ‘fire, ready, aim’ reaction as Bitmine adds 8,623 ETH",
-      "source": "The Block",
-      "sourceId": "theblock",
-      "link": "https://www.theblock.co/news/business/2026-12-07-tom-lee-calls-crypto-selloff-over-ai-and-quantum-fears-a-fire-ready-aim-reaction-as-bitmine-adds-8623-eth-450927",
-      "publishedAt": "2026-12-07T14:56:59.000Z",
-      "lang": "en",
-      "topics": [
-        "eth"
-      ]
-    },
-    {
-      "title": "Gold Eyes Fed and CPI as US Dollar Upside Looks Limited",
-      "source": "Investing.com Commodities",
-      "sourceId": "investing-commodities",
-      "link": "https://www.investing.com/analysis/gold-eyes-fed-and-cpi-as-us-dollar-upside-looks-limited-200693038",
-      "publishedAt": "2026-12-07T14:28:00.000Z",
-      "lang": "en",
-      "topics": [
-        "gold",
-        "macro"
-      ]
-    },
-    {
-      "title": "Asante Advances and Highlights Kubi Gold Project Readiness: Development Progress and Exploration Upside on the Ashanti Belt, Ghana",
-      "source": "Yahoo Finance GC=F",
-      "sourceId": "yahoo-gcf",
-      "link": "https://finance.yahoo.com/markets/commodities/articles/asante-advances-highlights-kubi-gold-142100840.html?.tsrc=rss",
-      "publishedAt": "2026-12-07T14:21:00.000Z",
-      "lang": "en",
-      "topics": [
-        "gold"
-      ]
-    },
-    {
-      "title": "Miedo y fragilidad en el mercado: lo que nos deja la caída de bitcoin",
-      "source": "CriptoNoticias",
-      "sourceId": "criptonoticias",
-      "link": "https://www.criptonoticias.com/mercados/miedo-fragilidad-mercado-lo-nos-deja-caida-bitcoin",
-      "publishedAt": "2026-12-07T14:11:56.000Z",
-      "lang": "es",
-      "topics": [
-        "btc"
-      ]
-    },
-    {
-      "title": "Goldpreis über 3.700 USD: Lässt der Zinsdruck nach?",
-      "source": "Goldreporter",
-      "sourceId": "goldreporter",
-      "link": "https://www.goldreporter.de/goldpreis-zinsdruck-anleiherenditen-fed/news/263627",
-      "publishedAt": "2026-12-07T14:11:08.000Z",
-      "lang": "de",
-      "topics": [
-        "gold"
-      ]
-    },
-    {
-      "title": "Arizona Gold & Silver names Evolution Mining executive to board",
-      "source": "Yahoo Finance GC=F",
-      "sourceId": "yahoo-gcf",
-      "link": "https://www.proactiveinvestors.com/companies/news/1103069/arizona-gold-silver-names-evolution-mining-executive-to-board-1103069.html?.tsrc=rss",
-      "publishedAt": "2026-12-07T14:04:00.000Z",
-      "lang": "en",
-      "topics": [
-        "silver",
-        "gold"
-      ]
-    },
-    {
-      "title": "Strategy пополнила резерв на 500 BTC и выкупила STRC на $293 млн",
-      "source": "ForkLog",
-      "sourceId": "forklog",
-      "link": "https://forklog.com/strategy-popolnila-rezerv-na-500-btc-i-vykupila-strc-na-293-mln",
-      "publishedAt": "2026-12-07T14:00:00.000Z",
-      "lang": "ru",
       "topics": [
         "btc"
       ]
