@@ -1,7 +1,73 @@
 {
-  "fetchedAt": "2026-12-08T21:47:55.207Z",
+  "fetchedAt": "2026-12-08T22:50:48.403Z",
   "count": 100,
   "items": [
+    {
+      "title": "Strategy’den Bitcoin’in Kuantum Geçişi İçin Takvim: Asıl Zorluk Borsalar ve Cüzdanlarda",
+      "source": "Koin Bülteni",
+      "sourceId": "koinbulteni",
+      "link": "https://koinbulteni.com/strategyden-bitcoinin-kuantum-gecisi-icin-takvim-asil-zorluk-borsalar-ve-cuzdanlarda-294459.html",
+      "publishedAt": "2026-12-08T22:50:41.000Z",
+      "lang": "tr",
+      "topics": [
+        "btc"
+      ]
+    },
+    {
+      "title": "Ethereum pone a prueba nuevas firmas digitales resistentes a la computación cuántica",
+      "source": "CriptoNoticias",
+      "sourceId": "criptonoticias",
+      "link": "https://www.criptonoticias.com/tecnologia/ethereum-prueba-nuevas-firmas-digitales-resistentes-cuantica",
+      "publishedAt": "2026-12-08T22:45:31.000Z",
+      "lang": "es",
+      "topics": [
+        "eth"
+      ]
+    },
+    {
+      "title": "Big bank lets customers buy gold one gram at a time",
+      "source": "Yahoo Finance GC=F",
+      "sourceId": "yahoo-gcf",
+      "link": "https://www.thestreet.com/crypto/investing/big-bank-lets-customers-buy-gold-one-gram-at-a-time?.tsrc=rss",
+      "publishedAt": "2026-12-08T22:40:00.000Z",
+      "lang": "en",
+      "topics": [
+        "gold"
+      ]
+    },
+    {
+      "title": "Lundin Gold Announces 2027 Production Guidance",
+      "source": "Yahoo Finance GC=F",
+      "sourceId": "yahoo-gcf",
+      "link": "https://finance.yahoo.com/markets/commodities/articles/lundin-gold-announces-2027-production-222242728.html?.tsrc=rss",
+      "publishedAt": "2026-12-08T22:22:42.000Z",
+      "lang": "en",
+      "topics": [
+        "gold"
+      ]
+    },
+    {
+      "title": "Strategy says Bitcoin quantum upgrade could take until mid-2027 as dormant coins pose challenge: Mizuho",
+      "source": "The Block",
+      "sourceId": "theblock",
+      "link": "https://www.theblock.co/news/markets/2026-12-08-strategy-bitcoin-quantum-upgrade-migration-2027-mizuho-451618",
+      "publishedAt": "2026-12-08T22:16:53.000Z",
+      "lang": "en",
+      "topics": [
+        "btc"
+      ]
+    },
+    {
+      "title": "Lundin Gold Approves Mine-to-Mill Expansion to 7,000 Tonnes Per Day and Provides 2027 Guidance and Three-Year Outlook Maintaining 475,000 to 525,000 Ounces of Production Per Year",
+      "source": "Yahoo Finance GC=F",
+      "sourceId": "yahoo-gcf",
+      "link": "https://finance.yahoo.com/news/lundin-gold-approves-mine-mill-220000820.html?.tsrc=rss",
+      "publishedAt": "2026-12-08T22:00:00.000Z",
+      "lang": "en",
+      "topics": [
+        "gold"
+      ]
+    },
     {
       "title": "Disputa na Brasil Bitcoin gera multa pessoal de R$ 5 milhões a gestores e prazo de 48h ao Stark Bank",
       "source": "Livecoins",
@@ -22,6 +88,17 @@
       "lang": "en",
       "topics": [
         "exchanges"
+      ]
+    },
+    {
+      "title": "El nuevo chip cuántico de China pone cifras reales a la amenaza sobre Bitcoin",
+      "source": "CriptoNoticias",
+      "sourceId": "criptonoticias",
+      "link": "https://www.criptonoticias.com/tecnologia/nuevo-chip-cuantico-china-pone-cifras-reales-amenaza-bitcoin",
+      "publishedAt": "2026-12-08T21:07:38.000Z",
+      "lang": "es",
+      "topics": [
+        "btc"
       ]
     },
     {
@@ -1043,85 +1120,6 @@
       "topics": [
         "btc",
         "exchanges"
-      ]
-    },
-    {
-      "title": "Cuando atacar Ethereum se vuelve rentable: la preocupación de Vitalik Buterin",
-      "source": "CriptoNoticias",
-      "sourceId": "criptonoticias",
-      "link": "https://www.criptonoticias.com/seguridad-bitcoin/atacar-ethereum-rentable-preocupacion-vitalik-buterin",
-      "publishedAt": "2026-12-08T10:38:25.000Z",
-      "lang": "es",
-      "topics": [
-        "eth"
-      ]
-    },
-    {
-      "title": "Singapore’s largest bank opens its gold vault to retail with 1-gram tokens",
-      "source": "Cointelegraph",
-      "sourceId": "cointelegraph",
-      "link": "https://cointelegraph.com/news/dbs-launches-tokenized-physical-gold-singaporean-retail-investors?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-      "publishedAt": "2026-12-08T10:31:57.000Z",
-      "lang": "en",
-      "topics": [
-        "gold"
-      ]
-    },
-    {
-      "title": "Ionic Digital sells entire bitcoin treasury for $175 million to fund AI expansion",
-      "source": "The Block",
-      "sourceId": "theblock",
-      "link": "https://www.theblock.co/news/business/2026-12-08-ionic-digital-sells-entire-bitcoin-treasury-for-175-million-to-fund-ai-expansion-451236",
-      "publishedAt": "2026-12-08T10:31:52.000Z",
-      "lang": "en",
-      "topics": [
-        "btc",
-        "macro"
-      ]
-    },
-    {
-      "title": "West Red Lake Gold Intersects 17.00 g/t Au over 0.65 Metres and 17.50 g/t Au over 0.5 Metres at Starratt-Olsen",
-      "source": "Yahoo Finance GC=F",
-      "sourceId": "yahoo-gcf",
-      "link": "https://finance.yahoo.com/markets/commodities/articles/west-red-lake-gold-intersects-103000018.html?.tsrc=rss",
-      "publishedAt": "2026-12-08T10:30:00.000Z",
-      "lang": "en",
-      "topics": [
-        "gold"
-      ]
-    },
-    {
-      "title": "Gold Prices Mixed Ahead of Federal Reserve Rate Decision as Investors Assess Monetary Policy Outlook",
-      "source": "Yahoo Finance GC=F",
-      "sourceId": "yahoo-gcf",
-      "link": "https://investorshub.advfn.com/market-news/article/41387/gold-prices-mixed-ahead-of-federal-reserve-rate-decision-as-investors-assess-monetary-policy-outlook?.tsrc=rss",
-      "publishedAt": "2026-12-08T10:18:29.000Z",
-      "lang": "en",
-      "topics": [
-        "gold",
-        "macro"
-      ]
-    },
-    {
-      "title": "300.000 US-Dollar betroffen: IOTA legt Netzwerk lahm",
-      "source": "BTC-ECHO",
-      "sourceId": "btc-echo",
-      "link": "https://www.btc-echo.de/news/300-000-us-dollar-betroffen-iota-legt-netzwerk-lahm-242221",
-      "publishedAt": "2026-12-08T10:11:15.000Z",
-      "lang": "de",
-      "topics": [
-        "macro"
-      ]
-    },
-    {
-      "title": "Bond pros prefer buying Treasury notes with the 10-year yield above 5%",
-      "source": "CoinDesk",
-      "sourceId": "coindesk",
-      "link": "https://www.coindesk.com/markets/2026/12/08/bond-pros-prefer-buying-treasury-notes-with-the-10-year-yield-above-5",
-      "publishedAt": "2026-12-08T10:06:51.000Z",
-      "lang": "en",
-      "topics": [
-        "macro"
       ]
     }
   ]
