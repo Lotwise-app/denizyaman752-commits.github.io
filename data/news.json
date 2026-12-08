@@ -1,7 +1,119 @@
 {
-  "fetchedAt": "2026-12-08T08:43:40.942Z",
+  "fetchedAt": "2026-12-08T10:00:15.962Z",
   "count": 100,
   "items": [
+    {
+      "title": "Tempo launches post-quantum security group with Coinbase, Stripe and others",
+      "source": "The Block",
+      "sourceId": "theblock",
+      "link": "https://www.theblock.co/news/business/2026-12-08-tempo-post-quantum-group-451229",
+      "publishedAt": "2026-12-08T09:48:52.000Z",
+      "lang": "en",
+      "topics": [
+        "exchanges"
+      ]
+    },
+    {
+      "title": "Goldmarkt: China zieht bei Goldpreis-Erholung wieder mit",
+      "source": "Goldreporter",
+      "sourceId": "goldreporter",
+      "link": "https://www.goldreporter.de/goldmarkt-china-goldpreis-erholung-07-12-2026/marktbericht-gold/263648",
+      "publishedAt": "2026-12-08T09:35:13.000Z",
+      "lang": "de",
+      "topics": [
+        "gold"
+      ]
+    },
+    {
+      "title": "Eldorado Gold begins shipments of Skouries concentrate to Bulgaria",
+      "source": "Yahoo Finance GC=F",
+      "sourceId": "yahoo-gcf",
+      "link": "https://www.mining-technology.com/news/eldorado-skouries-concentrate-shipments-bulgaria/?.tsrc=rss",
+      "publishedAt": "2026-12-08T09:34:00.000Z",
+      "lang": "en",
+      "topics": [
+        "gold"
+      ]
+    },
+    {
+      "title": "Can Hong Kong Set a Yuan Benchmark for Gold?",
+      "source": "Investing.com Commodities",
+      "sourceId": "investing-commodities",
+      "link": "https://www.investing.com/analysis/can-hong-kong-set-a-yuan-benchmark-for-gold-200693108",
+      "publishedAt": "2026-12-08T09:26:00.000Z",
+      "lang": "en",
+      "topics": [
+        "gold"
+      ]
+    },
+    {
+      "title": "Why Couldn’t Gold Hold Its Gains as the US Dollar Weakened?",
+      "source": "Investing.com Commodities",
+      "sourceId": "investing-commodities",
+      "link": "https://www.investing.com/analysis/why-couldnt-gold-hold-its-gains-as-the-us-dollar-weakened-200693107",
+      "publishedAt": "2026-12-08T09:24:00.000Z",
+      "lang": "en",
+      "topics": [
+        "gold",
+        "macro"
+      ]
+    },
+    {
+      "title": "Bitcoin abajo de USD 50.000 espera la decisión de la FED sobre tasas de interés",
+      "source": "CriptoNoticias",
+      "sourceId": "criptonoticias",
+      "link": "https://www.criptonoticias.com/mercados/bitcoin-espera-decision-fed-abajo-usd-50000",
+      "publishedAt": "2026-12-08T09:20:45.000Z",
+      "lang": "es",
+      "topics": [
+        "btc",
+        "macro"
+      ]
+    },
+    {
+      "title": "Will Gold Get Back to $5,000 in 2027?",
+      "source": "Yahoo Finance GC=F",
+      "sourceId": "yahoo-gcf",
+      "link": "https://www.fool.com/investing/2026/12/08/will-gold-get-back-to-5-000-in-2027/?.tsrc=rss",
+      "publishedAt": "2026-12-08T09:20:12.000Z",
+      "lang": "en",
+      "topics": [
+        "gold"
+      ]
+    },
+    {
+      "title": "Binance Spot Piyasada 3 Yeni Listeleme: İşlemler Başlıyor",
+      "source": "Koin Bülteni",
+      "sourceId": "koinbulteni",
+      "link": "https://koinbulteni.com/binance-spot-piyasada-3-yeni-listeleme-islemler-basliyor-294386.html",
+      "publishedAt": "2026-12-08T09:04:54.000Z",
+      "lang": "tr",
+      "topics": [
+        "exchanges"
+      ]
+    },
+    {
+      "title": "Peter Schiff Calls Bitcoin 'Tokenized Nothing' At $47K — Says Investors Should Keep Selling",
+      "source": "Yahoo Finance GC=F",
+      "sourceId": "yahoo-gcf",
+      "link": "https://stocktwits.com/news-articles/markets/cryptocurrency/peter-schiff-calls-bitcoin-tokenized-nothing-at-47-k-says-investors-should-keep-selling/cN50SSyR9uC?.tsrc=rss",
+      "publishedAt": "2026-12-08T08:58:00.000Z",
+      "lang": "en",
+      "topics": [
+        "btc"
+      ]
+    },
+    {
+      "title": "Fidelity’s $340M haul drags Bitcoin ETFs out of slump",
+      "source": "Cointelegraph",
+      "sourceId": "cointelegraph",
+      "link": "https://cointelegraph.com/markets/fidelitys-340m-haul-bitcoin-etfs-out-slump?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "publishedAt": "2026-12-08T08:31:57.000Z",
+      "lang": "en",
+      "topics": [
+        "btc"
+      ]
+    },
     {
       "title": "DBS launches tokenized physical gold from as little as 1 gram",
       "source": "The Block",
@@ -1008,118 +1120,6 @@
       "link": "https://koinbulteni.com/uzun-vadeli-bitcoin-sahiplerinden-borsalara-5-milyar-dolar-uc-gunde-rekor-transfer-294300.html",
       "publishedAt": "2026-12-07T16:31:43.000Z",
       "lang": "tr",
-      "topics": [
-        "btc"
-      ]
-    },
-    {
-      "title": "Strive scoops up another 758 BTC for $35 million, becomes largest public company bitcoin holder after Strategy",
-      "source": "The Block",
-      "sourceId": "theblock",
-      "link": "https://www.theblock.co/news/business/2026-12-07-strive-scoops-up-758-btc-35-million-largest-public-company-bitcoin-holder-after-strategy-451115",
-      "publishedAt": "2026-12-07T16:30:15.000Z",
-      "lang": "en",
-      "topics": [
-        "btc"
-      ]
-    },
-    {
-      "title": "'Fire, Ready, Aim': Tom Lee Buys the Ethereum Dip Through the Quantum Crash",
-      "source": "Decrypt",
-      "sourceId": "decrypt",
-      "link": "https://decrypt.co/384712/fire-ready-aim-tom-lee-buys-ethereum-dip-quantum-crash",
-      "publishedAt": "2026-12-07T16:25:06.000Z",
-      "lang": "en",
-      "topics": [
-        "eth"
-      ]
-    },
-    {
-      "title": "Ghana held talks with sanctioned Russian payments group A7 over gold-for-oil proposal – FT",
-      "source": "Yahoo Finance GC=F",
-      "sourceId": "yahoo-gcf",
-      "link": "https://www.intellinews.com/ghana-held-talks-with-sanctioned-russian-payments-group-a7-over-gold-for-oil-proposal-ft/?.tsrc=rss",
-      "publishedAt": "2026-12-07T16:21:30.000Z",
-      "lang": "en",
-      "topics": [
-        "gold"
-      ]
-    },
-    {
-      "title": "BlackRock, Coinbase and Strategy back Bitcoin developers’ quantum security push",
-      "source": "The Block",
-      "sourceId": "theblock",
-      "link": "https://www.theblock.co/news/ecosystems/2026-12-07-bitcoin-security-consortium-blackrock-coinbase-strategy-post-quantum-signatures-451113",
-      "publishedAt": "2026-12-07T16:17:54.000Z",
-      "lang": "en",
-      "topics": [
-        "btc",
-        "exchanges"
-      ]
-    },
-    {
-      "title": "Bitcoin’s extreme moves probably aren't going away. Here's why it matters",
-      "source": "CoinDesk",
-      "sourceId": "coindesk",
-      "link": "https://www.coindesk.com/markets/2026/12/07/bitcoin-s-volatility-is-down-but-tail-risk-isn-t-going-away-here-s-why-it-matters",
-      "publishedAt": "2026-12-07T16:04:35.000Z",
-      "lang": "en",
-      "topics": [
-        "btc"
-      ]
-    },
-    {
-      "title": "Bitcoin aus der Satoshi-Ära: 648 Millionen US-Dollar in Bewegung",
-      "source": "BTC-ECHO",
-      "sourceId": "btc-echo",
-      "link": "https://www.btc-echo.de/news/bitcoin-aus-der-satoshi-aera-648-millionen-us-dollar-in-bewegung-242163",
-      "publishedAt": "2026-12-07T16:00:00.000Z",
-      "lang": "de",
-      "topics": [
-        "btc",
-        "macro"
-      ]
-    },
-    {
-      "title": "Bitcoin y criptomonedas en Argentina: ¿qué propone la nueva reforma financiera de Milei?",
-      "source": "CriptoNoticias",
-      "sourceId": "criptonoticias",
-      "link": "https://www.criptonoticias.com/regulacion/bitcoin-criptomonedas-argentina-nueva-reforma-financiera-milei",
-      "publishedAt": "2026-12-07T15:59:46.000Z",
-      "lang": "es",
-      "topics": [
-        "btc"
-      ]
-    },
-    {
-      "title": "XAU/USD Technical Outlook: Gold Challenges Resistance as Recovery Gains Traction",
-      "source": "Investing.com Commodities",
-      "sourceId": "investing-commodities",
-      "link": "https://www.investing.com/analysis/xauusd-technical-outlook-gold-challenges-resistance-as-recovery-gains-traction-200693052",
-      "publishedAt": "2026-12-07T15:59:00.000Z",
-      "lang": "en",
-      "topics": [
-        "gold"
-      ]
-    },
-    {
-      "title": "Büyük Bitcoin Cüzdanlarında 220 Bin BTC Azalma: Toparlanma İçin Gözler Yeniden Alımda",
-      "source": "Koin Bülteni",
-      "sourceId": "koinbulteni",
-      "link": "https://koinbulteni.com/buyuk-bitcoin-cuzdanlarinda-220-bin-btc-azalma-toparlanma-icin-gozler-yeniden-alimda-294296.html",
-      "publishedAt": "2026-12-07T15:55:02.000Z",
-      "lang": "tr",
-      "topics": [
-        "btc"
-      ]
-    },
-    {
-      "title": "Elon Musk says Bitcoin is safe ‘for now,’ but Mark Cuban says crypto has ‘lost’ its way. Is your money protected?",
-      "source": "Yahoo Finance GC=F",
-      "sourceId": "yahoo-gcf",
-      "link": "https://finance.yahoo.com/markets/crypto/articles/elon-musk-says-bitcoin-safe-155500109.html?.tsrc=rss",
-      "publishedAt": "2026-12-07T15:55:00.000Z",
-      "lang": "en",
       "topics": [
         "btc"
       ]
