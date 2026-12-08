@@ -1,9 +1,64 @@
 {
-  "fetchedAt": "2026-12-08T15:55:28.497Z",
+  "fetchedAt": "2026-12-08T17:00:48.592Z",
   "count": 100,
   "items": [
     {
-      "title": "U.S. SEC proposes framework for broker-dealers handling non-security tokenized assets",
+      "title": "Desarrolladores de Bitcoin Core diseñan una salida al dilema cuántico de congelar BTC",
+      "source": "CriptoNoticias",
+      "sourceId": "criptonoticias",
+      "link": "https://www.criptonoticias.com/tecnologia/desarrolladores-bitcoin-core-disenan-salida-dilema-cuantico-congelar",
+      "publishedAt": "2026-12-08T16:55:48.000Z",
+      "lang": "es",
+      "topics": [
+        "btc"
+      ]
+    },
+    {
+      "title": "SEC proposes broker-dealer overhaul to bring crypto, securities under one roof",
+      "source": "Cointelegraph",
+      "sourceId": "cointelegraph",
+      "link": "https://cointelegraph.com/news/sec-proposes-new-rules-broker-dealers-crypto-tokenized-securities?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "publishedAt": "2026-12-08T16:18:59.000Z",
+      "lang": "en",
+      "topics": [
+        "regulation"
+      ]
+    },
+    {
+      "title": "SEC proposes broker-dealer custody and capital rules for crypto, sets test for 20% haircut",
+      "source": "The Block",
+      "sourceId": "theblock",
+      "link": "https://www.theblock.co/news/markets/2026-12-08-sec-proposes-broker-dealer-financial-responsibility-rules-crypto-assets-451551",
+      "publishedAt": "2026-12-08T16:18:00.000Z",
+      "lang": "en",
+      "topics": [
+        "regulation"
+      ]
+    },
+    {
+      "title": "SEC’den Kripto Saklamada Yeni Adım: Hisse ve Kripto Aynı Aracı Kurumda Tutulabilir",
+      "source": "Koin Bülteni",
+      "sourceId": "koinbulteni",
+      "link": "https://koinbulteni.com/secden-kripto-saklamada-yeni-adim-hisse-ve-kripto-ayni-araci-kurumda-tutulabilir-294431.html",
+      "publishedAt": "2026-12-08T16:11:00.000Z",
+      "lang": "tr",
+      "topics": [
+        "regulation"
+      ]
+    },
+    {
+      "title": "7 millones de bitcoin expuestos, ningún ataque demostrado y dos pronósticos de precio",
+      "source": "CriptoNoticias",
+      "sourceId": "criptonoticias",
+      "link": "https://www.criptonoticias.com/mercados/7-millones-bitcoin-expuestos-ningun-ataque-pronosticos-precio",
+      "publishedAt": "2026-12-08T16:06:04.000Z",
+      "lang": "es",
+      "topics": [
+        "btc"
+      ]
+    },
+    {
+      "title": "U.S. SEC pushes framework for broker-dealers handling tokenized assets, non-security crypto",
       "source": "CoinDesk",
       "sourceId": "coindesk",
       "link": "https://www.coindesk.com/policy/2026/12/08/u-s-sec-proposes-framework-for-broker-dealers-handling-non-security-tokenized-assets",
@@ -44,6 +99,18 @@
       "lang": "en",
       "topics": [
         "btc"
+      ]
+    },
+    {
+      "title": "Robert Kiyosaki Dumps All Crypto, Says AI Could Hack Bitcoin: ‘I Am 100% Out’",
+      "source": "Yahoo Finance GC=F",
+      "sourceId": "yahoo-gcf",
+      "link": "https://finance.yahoo.com/markets/crypto/articles/robert-kiyosaki-dumps-crypto-says-153006982.html?.tsrc=rss",
+      "publishedAt": "2026-12-08T15:30:06.000Z",
+      "lang": "en",
+      "topics": [
+        "btc",
+        "exchanges"
       ]
     },
     {
@@ -394,14 +461,15 @@
       ]
     },
     {
-      "title": "Live updates: Bitcoin holding near $47,000 as quantum upgrade proposal gets debated",
+      "title": "Live updates: Bitcoin slips as quantum upgrade debated, markets brace for Fed rate hike",
       "source": "CoinDesk",
       "sourceId": "coindesk",
       "link": "https://www.coindesk.com/tech/2026/12/08/live-updates-bitcoin-holding-near-usd47-000-as-quantum-upgrade-proposal-gets-debated",
       "publishedAt": "2026-12-08T12:44:07.000Z",
       "lang": "en",
       "topics": [
-        "btc"
+        "btc",
+        "macro"
       ]
     },
     {
@@ -1053,75 +1121,6 @@
       "lang": "tr",
       "topics": [
         "altcoins"
-      ]
-    },
-    {
-      "title": "Bitcoin OG miner moves $879 million in BTC then pauses: onchain analysts",
-      "source": "The Block",
-      "sourceId": "theblock",
-      "link": "https://www.theblock.co/news/web3/2026-12-08-bitcoin-og-miner-pauses-transfers-after-moving-879-million-451216",
-      "publishedAt": "2026-12-08T07:38:25.000Z",
-      "lang": "en",
-      "topics": [
-        "btc"
-      ]
-    },
-    {
-      "title": "Bitcoin ETFs locken wieder Käufer an: Nvidia-Aktie stürzt weiter ab",
-      "source": "BTC-ECHO",
-      "sourceId": "btc-echo",
-      "link": "https://www.btc-echo.de/news/bitcoin-etfs-locken-wieder-kaeufer-an-nvidia-aktie-stuerzt-weiter-ab-242204",
-      "publishedAt": "2026-12-08T07:30:25.000Z",
-      "lang": "de",
-      "topics": [
-        "btc"
-      ]
-    },
-    {
-      "title": "Goldpreis heute: Gold und Silber erholt – Fed-Sitzung beginnt",
-      "source": "Goldreporter",
-      "sourceId": "goldreporter",
-      "link": "https://www.goldreporter.de/goldpreis-heute-fed-sitzung-dezember-2026/marktbericht-gold/263639",
-      "publishedAt": "2026-12-08T07:29:46.000Z",
-      "lang": "de",
-      "topics": [
-        "silver",
-        "gold",
-        "macro"
-      ]
-    },
-    {
-      "title": "Bithumb Bu Altcoin İçin İşlem Uyarısı Verdi: Yatırma İşlemleri Durduruluyor!",
-      "source": "Koin Bülteni",
-      "sourceId": "koinbulteni",
-      "link": "https://koinbulteni.com/bithumb-bu-altcoin-icin-islem-uyarisi-verdi-yatirma-islemleri-durduruluyor-3-294366.html",
-      "publishedAt": "2026-12-08T07:19:32.000Z",
-      "lang": "tr",
-      "topics": [
-        "altcoins"
-      ]
-    },
-    {
-      "title": "Silver Reclaims Its VC PMI Means Ahead of the Fed",
-      "source": "Investing.com Commodities",
-      "sourceId": "investing-commodities",
-      "link": "https://www.investing.com/analysis/silver-reclaims-its-vc-pmi-means-ahead-of-the-fed-200693083",
-      "publishedAt": "2026-12-08T07:03:00.000Z",
-      "lang": "en",
-      "topics": [
-        "silver",
-        "macro"
-      ]
-    },
-    {
-      "title": "US Dollar Price Forecast: DXY Holds 104.56 Before the Fed as EUR/USD, GBP/USD Stall",
-      "source": "Yahoo Finance GC=F",
-      "sourceId": "yahoo-gcf",
-      "link": "https://finance.yahoo.com/markets/currencies/articles/us-dollar-price-forecast-dxy-064500110.html?.tsrc=rss",
-      "publishedAt": "2026-12-08T06:45:00.000Z",
-      "lang": "en",
-      "topics": [
-        "macro"
       ]
     }
   ]
