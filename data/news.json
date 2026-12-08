@@ -1,7 +1,64 @@
 {
-  "fetchedAt": "2026-12-08T02:18:38.577Z",
+  "fetchedAt": "2026-12-08T03:30:43.974Z",
   "count": 100,
   "items": [
+    {
+      "title": "Tempo forms post-quantum alliance with Stripe, Coinbase, Uniswap",
+      "source": "Cointelegraph",
+      "sourceId": "cointelegraph",
+      "link": "https://cointelegraph.com/news/tempo-forms-post-quantum-alliance-with-stripe-coinbase-uniswap?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "publishedAt": "2026-12-08T03:22:43.000Z",
+      "lang": "en",
+      "topics": [
+        "exchanges"
+      ]
+    },
+    {
+      "title": "Bu 4 Altcoin Binance’ten Tamamen Delist Edilecek: Biri Yüzde 23 Düştü",
+      "source": "Koin Bülteni",
+      "sourceId": "koinbulteni",
+      "link": "https://koinbulteni.com/bu-4-altcoin-binanceten-tamamen-delist-edilecek-biri-yuzde-23-dustu-294342.html",
+      "publishedAt": "2026-12-08T03:07:19.000Z",
+      "lang": "tr",
+      "topics": [
+        "altcoins",
+        "exchanges"
+      ]
+    },
+    {
+      "title": "Gibt es für Bitcoin doch noch Hoffnung? Das spricht gegen die Quanten-Panik",
+      "source": "BTC-ECHO",
+      "sourceId": "btc-echo",
+      "link": "https://www.btc-echo.de/news/gibt-es-fuer-bitcoin-doch-noch-hoffnung-das-spricht-gegen-die-quanten-panik-242166",
+      "publishedAt": "2026-12-08T03:00:00.000Z",
+      "lang": "de",
+      "topics": [
+        "btc"
+      ]
+    },
+    {
+      "title": "OKX Kurucusundan Bitcoin Önerisine Sert Tepki: Eski Coinleri Dağıtmak Güveni Sarsar",
+      "source": "Koin Bülteni",
+      "sourceId": "koinbulteni",
+      "link": "https://koinbulteni.com/okx-kurucusundan-bitcoin-onerisine-sert-tepki-eski-coinleri-dagitmak-guveni-sarsar-294338.html",
+      "publishedAt": "2026-12-08T02:50:13.000Z",
+      "lang": "tr",
+      "topics": [
+        "btc",
+        "exchanges"
+      ]
+    },
+    {
+      "title": "Lightning Minerals accelerates gold exploration with AI",
+      "source": "Yahoo Finance GC=F",
+      "sourceId": "yahoo-gcf",
+      "link": "https://finance.yahoo.com/video/lightning-minerals-accelerates-gold-exploration-021520883.html?.tsrc=rss",
+      "publishedAt": "2026-12-08T02:15:20.000Z",
+      "lang": "en",
+      "topics": [
+        "gold"
+      ]
+    },
     {
       "title": "Bitcoin Madencisi 175 Milyon Dolarlık BTC Sattı: Madencilikten Çıkmaya Hazırlanıyor",
       "source": "Koin Bülteni",
@@ -1062,65 +1119,6 @@
       "topics": [
         "btc",
         "exchanges"
-      ]
-    },
-    {
-      "title": "UK's Smarter Web Company Sells Over a Quarter of Its Bitcoin to Repay Coinbase Loan",
-      "source": "Decrypt",
-      "sourceId": "decrypt",
-      "link": "https://decrypt.co/384669/uks-smarter-web-company-sells-over-a-quarter-of-its-bitcoin-to-repay-coinbase-loan",
-      "publishedAt": "2026-12-07T11:28:35.000Z",
-      "lang": "en",
-      "topics": [
-        "btc",
-        "exchanges"
-      ]
-    },
-    {
-      "title": "Обвинивший Крейга Райта во лжи ранний майнер переместил 15 400 BTC",
-      "source": "ForkLog",
-      "sourceId": "forklog",
-      "link": "https://forklog.com/news/obvinivshij-krejga-rajta-vo-lzhi-rannij-majner-peremestil-15-400-btc",
-      "publishedAt": "2026-12-07T11:12:27.000Z",
-      "lang": "ru",
-      "topics": [
-        "btc"
-      ]
-    },
-    {
-      "title": "Smarter Web sells 805 BTC, cutting bitcoin treasury by 28% to clear Coinbase debt",
-      "source": "The Block",
-      "sourceId": "theblock",
-      "link": "https://www.theblock.co/news/business/2026-12-07-smarter-web-sells-805-btc-cutting-bitcoin-treasury-by-28-to-clear-coinbase-debt-450886",
-      "publishedAt": "2026-12-07T11:03:45.000Z",
-      "lang": "en",
-      "topics": [
-        "btc",
-        "macro",
-        "exchanges"
-      ]
-    },
-    {
-      "title": "Gold and the Macro: What Lies Ahead of the FOMC and 2027",
-      "source": "Investing.com Commodities",
-      "sourceId": "investing-commodities",
-      "link": "https://www.investing.com/analysis/gold-and-the-macro-what-lies-ahead-of-the-fomc-and-2027-200693002",
-      "publishedAt": "2026-12-07T10:52:00.000Z",
-      "lang": "en",
-      "topics": [
-        "gold",
-        "macro"
-      ]
-    },
-    {
-      "title": "BTC price rebounds 19% from $40.8K low: Three things to know in Bitcoin this week",
-      "source": "Cointelegraph",
-      "sourceId": "cointelegraph",
-      "link": "https://cointelegraph.com/markets/btc-price-rebounds-low-three-things-know-bitcoin-week?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-      "publishedAt": "2026-12-07T10:36:57.000Z",
-      "lang": "en",
-      "topics": [
-        "btc"
       ]
     }
   ]
