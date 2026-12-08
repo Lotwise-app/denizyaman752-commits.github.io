@@ -1,7 +1,108 @@
 {
-  "fetchedAt": "2026-12-08T14:55:19.835Z",
+  "fetchedAt": "2026-12-08T15:55:28.497Z",
   "count": 100,
   "items": [
+    {
+      "title": "U.S. SEC proposes framework for broker-dealers handling non-security tokenized assets",
+      "source": "CoinDesk",
+      "sourceId": "coindesk",
+      "link": "https://www.coindesk.com/policy/2026/12/08/u-s-sec-proposes-framework-for-broker-dealers-handling-non-security-tokenized-assets",
+      "publishedAt": "2026-12-08T15:52:56.000Z",
+      "lang": "en",
+      "topics": [
+        "regulation"
+      ]
+    },
+    {
+      "title": "Fidelity Bitcoin’in Yeni Alıcılarını İşaret Etti: Gözler Yatırım Danışmanlarında",
+      "source": "Koin Bülteni",
+      "sourceId": "koinbulteni",
+      "link": "https://koinbulteni.com/fidelity-bitcoinin-yeni-alicilarini-isaret-etti-gozler-yatirim-danismanlarinda-294427.html",
+      "publishedAt": "2026-12-08T15:52:05.000Z",
+      "lang": "tr",
+      "topics": [
+        "btc"
+      ]
+    },
+    {
+      "title": "Should Bitcoin honor old keys if quantum computers can forge signatures?",
+      "source": "Cointelegraph",
+      "sourceId": "cointelegraph",
+      "link": "https://cointelegraph.com/news/should-bitcoin-honor-old-keys-if-quantum-computers-can-forge-signatures?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "publishedAt": "2026-12-08T15:43:28.000Z",
+      "lang": "en",
+      "topics": [
+        "btc"
+      ]
+    },
+    {
+      "title": "Beyond bitcoin: How Wall Street’s biggest firms are shaping their crypto plans for 2027",
+      "source": "CoinDesk",
+      "sourceId": "coindesk",
+      "link": "https://www.coindesk.com/business/2026/12/08/beyond-bitcoin-how-wall-street-s-biggest-firms-are-shaping-their-crypto-plans-for-2027",
+      "publishedAt": "2026-12-08T15:30:25.000Z",
+      "lang": "en",
+      "topics": [
+        "btc"
+      ]
+    },
+    {
+      "title": "How Investors Are Reacting To Aya Gold & Silver Stock After High Grade Silver Drill Results",
+      "source": "Yahoo Finance GC=F",
+      "sourceId": "yahoo-gcf",
+      "link": "https://finance.yahoo.com/markets/stocks/articles/investors-reacting-aya-gold-silver-151121536.html?.tsrc=rss",
+      "publishedAt": "2026-12-08T15:11:21.000Z",
+      "lang": "en",
+      "topics": [
+        "silver",
+        "gold"
+      ]
+    },
+    {
+      "title": "Largest gold ETFs by market cap: fees, returns and key differences",
+      "source": "Yahoo Finance GC=F",
+      "sourceId": "yahoo-gcf",
+      "link": "https://finance.yahoo.com/markets/commodities/articles/largest-gold-etfs-market-cap-151050945.html?.tsrc=rss",
+      "publishedAt": "2026-12-08T15:10:50.000Z",
+      "lang": "en",
+      "topics": [
+        "gold"
+      ]
+    },
+    {
+      "title": "Gold prices have plunged 30%. Is now the time to buy the dip?",
+      "source": "Yahoo Finance GC=F",
+      "sourceId": "yahoo-gcf",
+      "link": "https://www.usatoday.com/story/money/money-management/investing/2026/12/08/buying-gold-when-prices-drop/93135369007/?.tsrc=rss",
+      "publishedAt": "2026-12-08T15:03:02.000Z",
+      "lang": "en",
+      "topics": [
+        "gold"
+      ]
+    },
+    {
+      "title": "BC-Gold Futures",
+      "source": "Yahoo Finance GC=F",
+      "sourceId": "yahoo-gcf",
+      "link": "https://finance.yahoo.com/markets/commodities/articles/bc-gold-futures-150130880.html?.tsrc=rss",
+      "publishedAt": "2026-12-08T15:01:30.000Z",
+      "lang": "en",
+      "topics": [
+        "gold"
+      ]
+    },
+    {
+      "title": "Ethena Bitcoin ve Altın Teminatıyla USDT Kredisi Verecek: Tether Yatırıma Hazırlanıyor",
+      "source": "Koin Bülteni",
+      "sourceId": "koinbulteni",
+      "link": "https://koinbulteni.com/ethena-bitcoin-ve-altin-teminatiyla-usdt-kredisi-verecek-tether-yatirima-hazirlaniyor-294423.html",
+      "publishedAt": "2026-12-08T14:57:51.000Z",
+      "lang": "tr",
+      "topics": [
+        "btc",
+        "gold"
+      ]
+    },
     {
       "title": "Ethena to lend USDT against bitcoin, ether and gold as Tether plans investment",
       "source": "The Block",
@@ -49,7 +150,7 @@
       ]
     },
     {
-      "title": "ECB to start Pontes testing on May 3, 2027, as participants reach 34",
+      "title": "ECB sets May 2027 test for Pontes DLT platform as adoption reaches 34 firms",
       "source": "Cointelegraph",
       "sourceId": "cointelegraph",
       "link": "https://cointelegraph.com/news/ecb-sets-may-2027-testing-campaign-pontes?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
@@ -1018,106 +1119,6 @@
       "sourceId": "yahoo-gcf",
       "link": "https://finance.yahoo.com/markets/currencies/articles/us-dollar-price-forecast-dxy-064500110.html?.tsrc=rss",
       "publishedAt": "2026-12-08T06:45:00.000Z",
-      "lang": "en",
-      "topics": [
-        "macro"
-      ]
-    },
-    {
-      "title": "Bitcoin ETF’lerinde Tarihin İkinci En Büyük Haftalık Çıkışı: 1,8 Milyar Dolar Ayrıldı",
-      "source": "Koin Bülteni",
-      "sourceId": "koinbulteni",
-      "link": "https://koinbulteni.com/bitcoin-etflerinde-tarihin-ikinci-en-buyuk-haftalik-cikisi-18-milyar-dolar-ayrildi-294362.html",
-      "publishedAt": "2026-12-08T06:30:00.000Z",
-      "lang": "tr",
-      "topics": [
-        "btc"
-      ]
-    },
-    {
-      "title": "Из Tornado Cash вывели более $42 млн после предупреждения Ethereum Foundation",
-      "source": "ForkLog",
-      "sourceId": "forklog",
-      "link": "https://forklog.com/iz-tornado-cash-vyveli-bolee-42-mln-posle-preduprezhdeniya-ethereum-foundation",
-      "publishedAt": "2026-12-08T06:30:00.000Z",
-      "lang": "ru",
-      "topics": [
-        "eth"
-      ]
-    },
-    {
-      "title": "Bitcoin ve Altcoinler Ne Durumda: Piyasalara Genel Bakış (8 Aralık 2026)",
-      "source": "Koin Bülteni",
-      "sourceId": "koinbulteni",
-      "link": "https://koinbulteni.com/bitcoin-ve-altcoinler-ne-durumda-piyasalara-genel-bakis-8-aralik-2026-294358.html",
-      "publishedAt": "2026-12-08T06:15:00.000Z",
-      "lang": "tr",
-      "topics": [
-        "btc"
-      ]
-    },
-    {
-      "title": "Can Bitcoin ETFs meet redemptions during a quantum upgrade?",
-      "source": "Cointelegraph",
-      "sourceId": "cointelegraph",
-      "link": "https://cointelegraph.com/news/can-bitcoin-etfs-meet-redemptions-during-a-quantum-upgrade?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-      "publishedAt": "2026-12-08T05:57:10.000Z",
-      "lang": "en",
-      "topics": [
-        "btc"
-      ]
-    },
-    {
-      "title": "BlackRock, Strategy и Coinbase профинансируют переход биткоина на постквантовую криптографию",
-      "source": "ForkLog",
-      "sourceId": "forklog",
-      "link": "https://forklog.com/news/blackrock-strategy-i-coinbase-profinansiruyut-postkvantovyj-perehod-bitkoina",
-      "publishedAt": "2026-12-08T05:48:48.000Z",
-      "lang": "ru",
-      "topics": [
-        "exchanges"
-      ]
-    },
-    {
-      "title": "Bitcoin Düşünce Dört Şirket Borç İçin BTC Elden Çıkardı: Bir Alacaklı Anaparanın Yüzde 56’sını Aldı",
-      "source": "Koin Bülteni",
-      "sourceId": "koinbulteni",
-      "link": "https://koinbulteni.com/bitcoin-dusunce-dort-sirket-borc-icin-btc-elden-cikardi-bir-alacakli-anaparanin-yuzde-56sini-aldi-294354.html",
-      "publishedAt": "2026-12-08T05:43:20.000Z",
-      "lang": "tr",
-      "topics": [
-        "btc"
-      ]
-    },
-    {
-      "title": "Musk says bitcoin holders needn’t panic over quantum threats, BlackRock and others back Bitcoin’s security push, and more",
-      "source": "The Block",
-      "sourceId": "theblock",
-      "link": "https://www.theblock.co/newsletters/the-daily/2026-12-08-musk-says-bitcoin-holders-neednt-panic-over-quantum-threats-blackrock-and-others-back-bitcoins-security-push-and-more-451174",
-      "publishedAt": "2026-12-08T05:40:00.000Z",
-      "lang": "en",
-      "topics": [
-        "btc"
-      ]
-    },
-    {
-      "title": "Gold Outlook: Could a 50bps Fed Hike Trigger Another Sell-Off?",
-      "source": "Investing.com Commodities",
-      "sourceId": "investing-commodities",
-      "link": "https://www.investing.com/analysis/gold-outlook-could-a-50bps-fed-hike-trigger-another-selloff-200693089",
-      "publishedAt": "2026-12-08T05:32:00.000Z",
-      "lang": "en",
-      "topics": [
-        "gold",
-        "macro"
-      ]
-    },
-    {
-      "title": "Fed's December rate hike is priced in. Projections for 2027 are the real test",
-      "source": "CoinDesk",
-      "sourceId": "coindesk",
-      "link": "https://www.coindesk.com/markets/2026/12/08/fed-s-december-rate-hike-is-priced-in-projections-for-2027-are-the-real-test",
-      "publishedAt": "2026-12-08T05:29:43.000Z",
       "lang": "en",
       "topics": [
         "macro"
