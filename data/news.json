@@ -1,7 +1,29 @@
 {
-  "fetchedAt": "2026-12-08T20:46:43.883Z",
+  "fetchedAt": "2026-12-08T21:47:55.207Z",
   "count": 100,
   "items": [
+    {
+      "title": "Disputa na Brasil Bitcoin gera multa pessoal de R$ 5 milhões a gestores e prazo de 48h ao Stark Bank",
+      "source": "Livecoins",
+      "sourceId": "livecoins",
+      "link": "https://livecoins.com.br/disputa-na-brasil-bitcoin-gera-multa-pessoal-de-r-5-milhoes-a-gestores-e-prazo-de-48h-ao-stark-bank",
+      "publishedAt": "2026-12-08T21:42:40.000Z",
+      "lang": "pt",
+      "topics": [
+        "btc"
+      ]
+    },
+    {
+      "title": "Nexo eyes two crypto exchange deals before year-end as funding tightens",
+      "source": "Cointelegraph",
+      "sourceId": "cointelegraph",
+      "link": "https://cointelegraph.com/news/nexo-two-crypto-exchange-deals-year-end-2026-funding-tightens?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "publishedAt": "2026-12-08T21:19:13.000Z",
+      "lang": "en",
+      "topics": [
+        "exchanges"
+      ]
+    },
     {
       "title": "Gold Is Down This Year and Up More Than 200% Over 10. Which Number Matters More For a Retiree Weighing Gold In Their IRA?",
       "source": "Yahoo Finance GC=F",
@@ -1100,28 +1122,6 @@
       "lang": "en",
       "topics": [
         "macro"
-      ]
-    },
-    {
-      "title": "BitTorrent creator proposes 41% smaller post-quantum Bitcoin signatures",
-      "source": "Cointelegraph",
-      "sourceId": "cointelegraph",
-      "link": "https://cointelegraph.com/news/bittorrent-creator-proposes-smaller-quantum-resistant-signatures-bitcoin?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-      "publishedAt": "2026-12-08T10:03:06.000Z",
-      "lang": "en",
-      "topics": [
-        "btc"
-      ]
-    },
-    {
-      "title": "P2 Gold Reports Final Gabbs Project Drill Results for Updated 2026 Mineral Resource Estimate",
-      "source": "Yahoo Finance GC=F",
-      "sourceId": "yahoo-gcf",
-      "link": "https://finance.yahoo.com/news/p2-gold-reports-final-gabbs-100000450.html?.tsrc=rss",
-      "publishedAt": "2026-12-08T10:00:00.000Z",
-      "lang": "en",
-      "topics": [
-        "gold"
       ]
     }
   ]
