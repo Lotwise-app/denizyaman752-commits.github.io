@@ -92,13 +92,15 @@ footer a{color:var(--ink)}
   <p id="pChat" data-i18n="pChat">Optional live chat is provided by tawk.to. The chat script loads only after you click Chat and confirm. Your IP address and chat messages are then sent to tawk.to, which may set cookies.</p>
   <h2 data-i18n="hNews">News headlines</h2>
   <p data-i18n="pNews">News headlines are loaded from a JSON file hosted with this site on GitHub (updated by a scheduled GitHub Action from public RSS feeds). Lotwise stores only titles, source names, links, times, language and topics — not article text or images. When you click a headline you leave Lotwise and visit the publisher’s website.</p>
+  <h2 data-i18n="hTeacher">Teacher mode (tasks and results)</h2>
+  <p data-i18n="pTeacher">A task is stored only inside its link (compressed text, no server). Student practice for a task is saved in localStorage on the student's device, in a separate account. A result leaves the device only when the student downloads the file or copies the code and sends it to the teacher personally (for example by e-mail or school chat). The teacher page reads result files only in the browser – nothing is uploaded. The student's name is whatever the student types in; use a first name or initials. The checksum in a result only shows accidental changes; it is not protection against cheating. For the detail chart, the teacher's browser loads public candles from the exchange, like the practice page.</p>
   <h2 data-i18n="h5">Contact</h2>
   <p data-i18n="p5">Same channels as on the contact page: GitHub Issues, Fiverr and the optional chat. No phone number, no postal address.</p>
   <p><a class="ink-link" href="../kontakt/" data-i18n="toContact">Go to Contact →</a></p>
 </main>
 <footer>
   <div class="wrap">
-    <div>Lotwise v1.8.1 · <a href="../" data-i18n="navCalc">Calculator</a> · <a href="../trade/" data-i18n="navTrade">Practice</a> · <a href="../journal/" data-i18n="navJournal">Journal</a> · <a href="../learn/" data-i18n="navLearn">Learn</a> · <a href="../markets/" data-i18n="navMarkets">Markets today</a> · <a href="../news/" data-i18n="navNews">News</a> · <a href="../kontakt/" data-i18n="navContact">Contact</a> · <a href="../datenschutz/" data-i18n="navPrivacy">Privacy</a> · <a href="https://github.com/denizyaman752-commits/trading-companion">GitHub</a> · <a href="https://github.com/denizyaman752-commits/trading-companion/issues" data-i18n="bug">Report a bug</a> · <a href="https://github.com/Lotwise-app/lotwise-app.github.io/issues/new?template=translation.yml" data-i18n="reportTranslation">Report a translation issue</a></div>
+    <div>Lotwise v1.9.0 · <a href="../" data-i18n="navCalc">Calculator</a> · <a href="../trade/" data-i18n="navTrade">Practice</a> · <a href="../journal/" data-i18n="navJournal">Journal</a> · <a href="../learn/" data-i18n="navLearn">Learn</a> · <a href="../markets/" data-i18n="navMarkets">Markets today</a> · <a href="../news/" data-i18n="navNews">News</a> · <a href="../teacher/" data-i18n="navTeacher">For teachers</a> · <a href="../kontakt/" data-i18n="navContact">Contact</a> · <a href="../datenschutz/" data-i18n="navPrivacy">Privacy</a> · <a href="https://github.com/denizyaman752-commits/trading-companion">GitHub</a> · <a href="https://github.com/denizyaman752-commits/trading-companion/issues" data-i18n="bug">Report a bug</a> · <a href="https://github.com/Lotwise-app/lotwise-app.github.io/issues/new?template=translation.yml" data-i18n="reportTranslation">Report a translation issue</a></div>
   </div>
 </footer>
 <script>
@@ -114,6 +116,9 @@ const T = {
     navLearn: "Learn",
     navMarkets: "Markets today",
     navContact: "Contact",
+    navTeacher: "For teachers",
+    hTeacher: "Teacher mode (tasks and results)",
+    pTeacher: "A task is stored only inside its link (compressed text, no server). Student practice for a task is saved in localStorage on the student's device, in a separate account. A result leaves the device only when the student downloads the file or copies the code and sends it to the teacher personally (for example by e-mail or school chat). The teacher page reads result files only in the browser – nothing is uploaded. The student's name is whatever the student types in; use a first name or initials. The checksum in a result only shows accidental changes; it is not protection against cheating. For the detail chart, the teacher's browser loads public candles from the exchange, like the practice page.",
     navPrivacy: "Privacy",
     title: "Privacy",
     lead: "Short and plain. Lotwise is a static site. We do not run a backend that receives your trades.",
@@ -144,6 +149,9 @@ const T = {
     navLearn: "Lernen",
     navMarkets: "Markt heute",
     navContact: "Kontakt",
+    navTeacher: "Für Lehrer",
+    hTeacher: "Lehrer-Modus (Aufgaben und Ergebnisse)",
+    pTeacher: "Eine Aufgabe steckt nur in ihrem Link (komprimierter Text, kein Server). Das Üben zu einer Aufgabe wird in localStorage auf dem Gerät des Schülers gespeichert, in einem eigenen Konto. Ein Ergebnis verlässt das Gerät nur, wenn der Schüler die Datei herunterlädt oder den Code kopiert und selbst an den Lehrer schickt (zum Beispiel per E-Mail oder Schul-Chat). Die Lehrer-Seite liest Ergebnis-Dateien nur im Browser – es wird nichts hochgeladen. Als Name gilt, was der Schüler selbst eingibt; ein Vorname oder Initialen reichen. Die Prüfsumme im Ergebnis zeigt nur versehentliche Änderungen; sie ist kein Schutz gegen Betrug. Für den Detail-Chart lädt der Browser des Lehrers öffentliche Kerzen von der Börse, wie auf der Übungsseite.",
     navPrivacy: "Datenschutz",
     title: "Datenschutz",
     lead: "Kurz und verständlich. Lotwise ist eine statische Seite. Es gibt kein Backend, das deine Trades empfängt.",
@@ -174,6 +182,9 @@ const T = {
     navLearn: "Öğren",
     navMarkets: "Piyasa bugün",
     navContact: "İletişim",
+    navTeacher: "Eğitmenler için",
+    hTeacher: "Eğitmen modu (görevler ve sonuçlar)",
+    pTeacher: "Bir görev yalnızca kendi bağlantısının içinde saklanır (sıkıştırılmış metin, sunucu yok). Göreve ait pratik, öğrencinin cihazında localStorage'da ayrı bir hesapta tutulur. Sonuç cihazdan yalnızca öğrenci dosyayı indirip veya kodu kopyalayıp eğitmene kendisi gönderdiğinde çıkar (örneğin e-posta veya okul sohbeti ile). Eğitmen sayfası sonuç dosyalarını yalnızca tarayıcıda okur – hiçbir şey yüklenmez. Ad olarak öğrencinin kendi yazdığı kullanılır; ad veya baş harfler yeterlidir. Sonuçtaki sağlama toplamı yalnızca yanlışlıkla yapılan değişiklikleri gösterir; kopyaya karşı koruma değildir. Ayrıntı grafiği için eğitmenin tarayıcısı, pratik sayfasında olduğu gibi borsadan herkese açık mum verilerini yükler.",
     navPrivacy: "Gizlilik",
     title: "Gizlilik",
     lead: "Kısa ve anlaşılır. Lotwise statik bir sitedir. İşlemlerinizi alan bir sunucumuz yoktur.",
@@ -204,6 +215,9 @@ const T = {
     navLearn: "تعلّم",
     navMarkets: "الأسواق اليوم",
     navContact: "اتصل بنا",
+    navTeacher: "للمعلّمين",
+    hTeacher: "وضع المعلّم (المهام والنتائج)",
+    pTeacher: "تُحفظ المهمة داخل رابطها فقط (نص مضغوط، بلا خادم). يُحفظ تدريب الطالب على المهمة في localStorage على جهازه، في حساب منفصل. لا تغادر النتيجة الجهاز إلا عندما ينزّل الطالب الملف أو ينسخ الرمز ويرسله بنفسه إلى المعلّم (مثلًا بالبريد الإلكتروني أو محادثة المدرسة). صفحة المعلّم تقرأ ملفات النتائج داخل المتصفح فقط – لا يُرفع أي شيء. الاسم هو ما يكتبه الطالب بنفسه؛ يكفي الاسم الأول أو الأحرف الأولى. المجموع الاختباري في النتيجة يكشف التغييرات غير المقصودة فقط، وليس حماية من الغش. لعرض الرسم البياني التفصيلي يحمّل متصفح المعلّم شموعًا عامة من المنصة، كما في صفحة التدريب.",
     navPrivacy: "الخصوصية",
     title: "الخصوصية",
     lead: "باختصار وبوضوح. Lotwise موقع ثابت. لا خادمًا لدينا يستقبل صفقاتك.",
@@ -256,6 +270,9 @@ const T = {
     navLearn: "Aprender",
     navMarkets: "Mercados hoy",
     navContact: "Contacto",
+    navTeacher: "Para profesores",
+    hTeacher: "Modo profesor (tareas y resultados)",
+    pTeacher: "Una tarea se guarda solo dentro de su enlace (texto comprimido, sin servidor). La práctica de una tarea se guarda en localStorage en el dispositivo del alumno, en una cuenta aparte. Un resultado sale del dispositivo solo cuando el alumno descarga el archivo o copia el código y lo envía él mismo al profesor (por ejemplo por correo o chat de la escuela). La página del profesor lee los archivos de resultado solo en el navegador: no se sube nada. El nombre es lo que el alumno escribe; basta con un nombre o iniciales. La suma de control del resultado solo muestra cambios accidentales; no protege contra trampas. Para el gráfico de detalle, el navegador del profesor carga velas públicas del exchange, igual que la página de práctica.",
     navPrivacy: "Privacidad",
     title: "Privacidad",
     lead: "Breve y claro. Lotwise es un sitio estático. No hay backend que reciba tus operaciones.",
@@ -308,6 +325,9 @@ const T = {
     navLearn: "Обучение",
     navMarkets: "Рынки сегодня",
     navContact: "Контакты",
+    navTeacher: "Для преподавателей",
+    hTeacher: "Режим преподавателя (задания и результаты)",
+    pTeacher: "Задание хранится только внутри своей ссылки (сжатый текст, без сервера). Тренировка по заданию сохраняется в localStorage на устройстве ученика, в отдельном счёте. Результат покидает устройство, только когда ученик скачивает файл или копирует код и сам отправляет преподавателю (например, по почте или в школьном чате). Страница преподавателя читает файлы результатов только в браузере – ничего не загружается. Имя – то, что ученик вводит сам; достаточно имени или инициалов. Контрольная сумма в результате показывает только случайные изменения; это не защита от списывания. Для подробного графика браузер преподавателя загружает публичные свечи с биржи, как и страница практики.",
     navPrivacy: "Конфиденциальность",
     title: "Конфиденциальность",
     lead: "Коротко и просто. Lotwise — статический сайт. У нас нет бэкенда, который получает ваши сделки.",
@@ -360,6 +380,9 @@ const T = {
     navLearn: "Aprender",
     navMarkets: "Mercados hoje",
     navContact: "Contato",
+    navTeacher: "Para professores",
+    hTeacher: "Modo professor (tarefas e resultados)",
+    pTeacher: "Uma tarefa fica guardada só dentro do próprio link (texto comprimido, sem servidor). A prática de uma tarefa é salva no localStorage do dispositivo do aluno, em uma conta separada. Um resultado só sai do dispositivo quando o aluno baixa o arquivo ou copia o código e envia ele mesmo ao professor (por exemplo por e-mail ou chat da escola). A página do professor lê os arquivos de resultado só no navegador – nada é enviado. O nome é o que o aluno digita; basta o primeiro nome ou as iniciais. A soma de verificação do resultado só mostra mudanças acidentais; não é proteção contra cola. Para o gráfico de detalhe, o navegador do professor carrega candles públicos da corretora, como na página de prática.",
     navPrivacy: "Privacidade",
     title: "Privacidade",
     lead: "Curto e direto. O Lotwise é um site estático. Não há backend que receba suas operações.",

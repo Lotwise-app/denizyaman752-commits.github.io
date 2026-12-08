@@ -380,6 +380,20 @@ export const PAGE_SPECS = [
     },
   },
   {
+    src: path.join("teacher", "index.html"),
+    key: "teacher",
+    enPath: "/teacher/",
+    meta: {
+      en: { title: "Lotwise – For teachers", description: "Teacher mode for trading schools: create a Replay practice task as a link, students send back a result file. No server, nothing is uploaded." },
+      de: { title: "Lotwise – Für Lehrer", description: "Lehrer-Modus für Trading-Schulen: Replay-Übungsaufgabe als Link erstellen, Schüler schicken eine Ergebnis-Datei zurück. Kein Server, nichts wird hochgeladen." },
+      tr: { title: "Lotwise – Eğitmenler için", description: "Trading okulları için eğitmen modu: Replay alıştırma görevini bağlantı olarak oluşturun, öğrenciler sonuç dosyası gönderir. Sunucu yok, hiçbir şey yüklenmez." },
+      ar: { title: "Lotwise – للمعلّمين", description: "وضع المعلّم لمدارس التداول: أنشئ مهمة تدريب Replay كرابط، ويرسل الطلاب ملف النتيجة. بلا خادم، ولا يُرفع أي شيء." },
+      es: { title: "Lotwise – Para profesores", description: "Modo profesor para escuelas de trading: crea una tarea de práctica Replay como enlace y los alumnos devuelven un archivo de resultado. Sin servidor, no se sube nada." },
+      ru: { title: "Lotwise – Для преподавателей", description: "Режим преподавателя для школ трейдинга: учебное задание Replay в виде ссылки, ученики присылают файл с результатом. Без сервера, ничего не загружается." },
+      pt: { title: "Lotwise – Para professores", description: "Modo professor para escolas de trading: crie uma tarefa de prática Replay como link e os alunos devolvem um arquivo de resultado. Sem servidor, nada é enviado." },
+    },
+  },
+  {
     src: path.join("datenschutz", "index.html"),
     key: "datenschutz",
     enPath: "/datenschutz/",

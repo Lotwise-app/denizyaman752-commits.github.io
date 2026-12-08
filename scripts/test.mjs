@@ -255,6 +255,13 @@ if (learnCourse.stderr) process.stderr.write(learnCourse.stderr);
 if (!/\b0 failed\b/.test(learnCourse.stdout)) fail('learn_course_test.js did not report "0 failed"');
 console.log('OK: learn_course_test.js reported "0 failed"');
 
+console.log("→ teacher_core_test.js");
+const teacherCore = run(process.execPath, [path.join("tests", "teacher_core_test.js"), "."]);
+process.stdout.write(teacherCore.stdout.split("\n").slice(-2).join("\n"));
+if (teacherCore.stderr) process.stderr.write(teacherCore.stderr);
+if (!/\b0 failed\b/.test(teacherCore.stdout)) fail('teacher_core_test.js did not report "0 failed"');
+console.log('OK: teacher_core_test.js reported "0 failed"');
+
 console.log("→ markets_i18n_test.js");
 const marketsI18n = run(process.execPath, [path.join("tests", "markets_i18n_test.js")]);
 process.stdout.write(marketsI18n.stdout);

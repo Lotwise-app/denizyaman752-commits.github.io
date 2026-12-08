@@ -1,3 +1,19 @@
+## v1.9.0
+
+### Teacher mode for trading schools – no server
+- New page **/teacher/** (“For teachers”, 7 languages, linked in every footer and from /learn/, in sitemap with hreflang).
+- **Create a task**: title, instruction (plain text, max. 500), school/course name (max. 40), 6 accent colours, exchange (only Replay-capable), market, timeframe, start time (UTC), 20–500 candles, starting capital, max. risk %, max. leverage, stop-loss required, learning overlay allowed, optional Learn chapter (short quiz), optional due date (display only).
+- The task lives **inside the link**: `/trade/?task=1.<…>` = JSON with short keys, compressed with LZW, base64url, format version prefix. Task ID = hash of the canonical task (stable). “Copy link” and a **QR code drawn locally** (`src/vendor/qrcode.js`, MIT, bundled – no CDN).
+- Opening a link validates **strictly** (known fields only, ranges, exchange/market lists, start in the past); everything is rendered as text; an invalid link shows a clear error and the page stays usable.
+- **Student mode** on /trade/: banner with school, title, instruction, rules and “Candle x of N”; exchange/market/timeframe/start locked; Live, Back, Load, Import/Export/Reset and settings hidden; **own account per task** (`lw_task_<id>`) – the normal practice accounts are never written; “Your name” stays local.
+- Rule breaks are recorded automatically (not blocked): no SL (when required), risk above max., leverage above max., SL moved further away (or removed), trade without a note.
+- End after N candles or with **Hand in** (open position closed at the last price, orders cancelled) → optional chapter quiz → download `Name_Task.lotwise-result.json` + short text code `LWR1.…`. Contains task ID, name, time, all trades (entry, exit, SL, TP, size, leverage, result, R, note), metrics (trades, win rate, avg R, profit factor, max. DD, final capital), rule breaks, quiz result and a checksum (UI says: not protection against cheating).
+- **Review results**: add several files and/or paste codes; only the matching task ID counts (others → warning); sortable table (name, trades, win rate, avg R, net, max. DD, rule breaks, quiz %); row → detail with trade list and SVG chart of the task candles with the student’s entries, exits and stops; class overview (averages, most common rule breaks); CSV export (semicolon + decimal comma for de/tr, formula-safe) and print view. “Nothing is uploaded.”
+- Metrics in the table are always recomputed from the trades, not taken from the file.
+- Privacy page: new section on teacher mode (7 languages).
+- Tests: `tests/teacher_core_test.js` (roundtrip, validation, stable ID, each rule-break type, metrics, checksum, CSV); Playwright: teacher creates → 2 students (one trade without SL, one auto-end) → hand in (file + code) → teacher imports → table incl. rule breaks, detail chart, CSV; 7 languages, RTL, 390 px.
+- Version and service worker cache `lotwise-v1.9.0`.
+
 ## v1.8.1
 
 Fixes only – no new features.

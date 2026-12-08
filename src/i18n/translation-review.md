@@ -2,6 +2,19 @@
 
 Honest flags for human review before shipping ar / es / ru / pt locales.
 
+## v1.9.0 Teacher mode
+
+| Language | Key / area | Note |
+|----------|------------|------|
+| all | Page name | en “For teachers”, de „Für Lehrer“, tr “Eğitmenler için”, ar «للمعلّمين», es “Para profesores”, ru «Для преподавателей», pt “Para professores” (as specified). |
+| de | Rule breaks | „Regelverstoß“ / „Verstöße“; „Abgeben“ for hand in; „Trefferquote“ for win rate; „Prüfsumme“ for checksum. |
+| tr | Teacher / student | “Eğitmen” (instructor) used instead of “öğretmen” to fit trading schools; please confirm. |
+| ar | Checksum | «المجموع الاختباري (Checksum)» – English term kept in brackets. Numbers, IDs and codes stay LTR. |
+| es/pt | Exchange | es keeps “exchange”, pt uses “corretora” (as in the practice page). |
+| pt | Candle | “Candle” kept (common in Brazilian trading); progress reads “Candle x de N”. |
+| ru | Win rate | «Доля прибыльных» (short for table header); alternative «Процент прибыльных сделок». |
+| all | Privacy | New section “Teacher mode (tasks and results)” on the privacy page in all 7 languages. |
+
 ## v1.8.1 Learn course rewrite
 
 | Language | Key / area | Note |
