@@ -1,7 +1,85 @@
 {
-  "fetchedAt": "2026-12-08T00:55:35.322Z",
+  "fetchedAt": "2026-12-08T02:18:38.577Z",
   "count": 100,
   "items": [
+    {
+      "title": "Bitcoin Madencisi 175 Milyon Dolarlık BTC Sattı: Madencilikten Çıkmaya Hazırlanıyor",
+      "source": "Koin Bülteni",
+      "sourceId": "koinbulteni",
+      "link": "https://koinbulteni.com/bitcoin-madencisi-175-milyon-dolarlik-btc-satti-madencilikten-cikmaya-hazirlaniyor-294334.html",
+      "publishedAt": "2026-12-08T02:14:03.000Z",
+      "lang": "tr",
+      "topics": [
+        "btc"
+      ]
+    },
+    {
+      "title": "Northern Star rejects Gold Fields’ sweetened $25.9 bln takeover bid",
+      "source": "Yahoo Finance GC=F",
+      "sourceId": "yahoo-gcf",
+      "link": "https://finance.yahoo.com/markets/stocks/articles/northern-star-rejects-gold-fields-020538742.html?.tsrc=rss",
+      "publishedAt": "2026-12-08T02:05:38.000Z",
+      "lang": "en",
+      "topics": [
+        "gold"
+      ]
+    },
+    {
+      "title": "Bitcoin Geliştiricilerinden İki Yollu Güvenlik Önerisi: Biri Devre Dışı Kalırsa Diğeri Kullanılabilecek",
+      "source": "Koin Bülteni",
+      "sourceId": "koinbulteni",
+      "link": "https://koinbulteni.com/bitcoin-gelistiricilerinden-iki-yollu-guvenlik-onerisi-biri-devre-disi-kalirsa-digeri-kullanilabilecek-294330.html",
+      "publishedAt": "2026-12-08T01:49:57.000Z",
+      "lang": "tr",
+      "topics": [
+        "btc"
+      ]
+    },
+    {
+      "title": "Gold prices mixed as investors weigh Fed outlook ahead of policy meeting",
+      "source": "Yahoo Finance GC=F",
+      "sourceId": "yahoo-gcf",
+      "link": "https://finance.yahoo.com/markets/commodities/articles/gold-prices-mixed-investors-weigh-013418893.html?.tsrc=rss",
+      "publishedAt": "2026-12-08T01:34:18.000Z",
+      "lang": "en",
+      "topics": [
+        "gold",
+        "macro"
+      ]
+    },
+    {
+      "title": "Bitcoin developers propose new security upgrade as cryptography fears rock markets",
+      "source": "CoinDesk",
+      "sourceId": "coindesk",
+      "link": "https://www.coindesk.com/business/2026/12/07/bitcoin-developers-propose-new-security-upgrade-as-cryptography-fears-rock-markets",
+      "publishedAt": "2026-12-08T01:27:08.000Z",
+      "lang": "en",
+      "topics": [
+        "btc"
+      ]
+    },
+    {
+      "title": "Bank of America resets gold price target for 2027",
+      "source": "Yahoo Finance GC=F",
+      "sourceId": "yahoo-gcf",
+      "link": "https://www.thestreet.com/investing/bank-of-america-cuts-gold-price-target-for-2027?.tsrc=rss",
+      "publishedAt": "2026-12-08T01:03:00.000Z",
+      "lang": "en",
+      "topics": [
+        "gold"
+      ]
+    },
+    {
+      "title": "Tornado Cash bleeds $44M after Ethereum’s cryptography warning",
+      "source": "Cointelegraph",
+      "sourceId": "cointelegraph",
+      "link": "https://cointelegraph.com/news/tornado-cash-bleeds-44m-after-ethereums-cryptography-warning?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "publishedAt": "2026-12-08T00:57:41.000Z",
+      "lang": "en",
+      "topics": [
+        "eth"
+      ]
+    },
     {
       "title": "Bitcoin prepara una actualización híbrida para protegerse de los ataques cuánticos",
       "source": "CriptoNoticias",
@@ -37,7 +115,7 @@
       ]
     },
     {
-      "title": "U.S. Senate confirms new SEC, CFTC commissioners, including one Democrat each",
+      "title": "U.S. Senate advances new SEC, CFTC commissioners to final confirmation vote",
       "source": "CoinDesk",
       "sourceId": "coindesk",
       "link": "https://www.coindesk.com/policy/2026/12/07/u-s-senate-confirms-new-sec-cftc-commissioners-including-one-democrat-each",
@@ -1043,84 +1121,6 @@
       "lang": "en",
       "topics": [
         "btc"
-      ]
-    },
-    {
-      "title": "Goldreserven: China nutzt Goldpreis-Schwäche für weitere Käufe",
-      "source": "Goldreporter",
-      "sourceId": "goldreporter",
-      "link": "https://www.goldreporter.de/china-goldreserven-november-2026-pboc/china/263612",
-      "publishedAt": "2026-12-07T10:19:58.000Z",
-      "lang": "de",
-      "topics": [
-        "gold"
-      ]
-    },
-    {
-      "title": "Fed and Bank of Canada rate decisions, U.S. inflation data: Crypto Week Ahead",
-      "source": "CoinDesk",
-      "sourceId": "coindesk",
-      "link": "https://www.coindesk.com/markets/2026/12/07/fed-and-bank-of-canada-rate-decisions-u-s-inflation-data-crypto-week-ahead",
-      "publishedAt": "2026-12-07T09:53:15.000Z",
-      "lang": "en",
-      "topics": [
-        "macro"
-      ]
-    },
-    {
-      "title": "Bitcoin in Gefahr? US-Geheimdienst NSA will KI-Forschung einschränken",
-      "source": "BTC-ECHO",
-      "sourceId": "btc-echo",
-      "link": "https://www.btc-echo.de/news/bitcoin-in-gefahr-us-geheimdienst-nsa-will-ki-forschung-einschraenken-242157",
-      "publishedAt": "2026-12-07T09:30:12.000Z",
-      "lang": "de",
-      "topics": [
-        "btc"
-      ]
-    },
-    {
-      "title": "Gold Options Into Fed Week: Dec 11, Dec 18 and Dec 28 Ranges Side by Side",
-      "source": "Investing.com Commodities",
-      "sourceId": "investing-commodities",
-      "link": "https://www.investing.com/analysis/gold-options-into-fed-week-dec-11-dec-18-and-dec-28-ranges-side-by-side-200693027",
-      "publishedAt": "2026-12-07T09:24:00.000Z",
-      "lang": "en",
-      "topics": [
-        "gold",
-        "macro"
-      ]
-    },
-    {
-      "title": "Bitcoin, Jim Cramer’ın kuantum uyarısından bu yana %31 değer kaybetti",
-      "source": "BTC Haber",
-      "sourceId": "btchaber",
-      "link": "https://www.btchaber.com/bitcoin-jim-cramerin-kuantum-uyarisindan-bu-yana-%31-deger-kaybetti",
-      "publishedAt": "2026-12-07T08:45:55.000Z",
-      "lang": "tr",
-      "topics": [
-        "btc"
-      ]
-    },
-    {
-      "title": "Bitcoin ETF assets plunge 21% in a week amid quantum, AI scare",
-      "source": "Cointelegraph",
-      "sourceId": "cointelegraph",
-      "link": "https://cointelegraph.com/markets/bitcoin-etf-assets-56-billion-quantum-fears?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-      "publishedAt": "2026-12-07T08:40:22.000Z",
-      "lang": "en",
-      "topics": [
-        "btc"
-      ]
-    },
-    {
-      "title": "Gold Loses Steam Below 3,800; Are Deeper Losses Ahead?",
-      "source": "Investing.com Commodities",
-      "sourceId": "investing-commodities",
-      "link": "https://www.investing.com/analysis/gold-loses-steam-below-3800-are-deeper-losses-ahead-200693018",
-      "publishedAt": "2026-12-07T08:11:00.000Z",
-      "lang": "en",
-      "topics": [
-        "gold"
       ]
     }
   ]
