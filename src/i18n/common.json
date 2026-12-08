@@ -103,7 +103,8 @@
     "betaWeaker": "تحرك أقل من BTC خلال آخر 30 يومًا",
     "sessAsia": "آسيا",
     "sessLondon": "لندن",
-    "sessNewYork": "نيويورك"
+    "sessNewYork": "نيويورك",
+    "navTeacher": "للمعلّمين"
   },
   "es": {
     "navCalc": "Calculadora",
@@ -209,7 +210,8 @@
     "betaWeaker": "se movió menos que BTC en los últimos 30 días",
     "sessAsia": "Asia",
     "sessLondon": "Londres",
-    "sessNewYork": "Nueva York"
+    "sessNewYork": "Nueva York",
+    "navTeacher": "Para profesores"
   },
   "ru": {
     "navCalc": "Калькулятор",
@@ -315,7 +317,8 @@
     "betaWeaker": "двигалась слабее BTC за последние 30 дней",
     "sessAsia": "Азия",
     "sessLondon": "Лондон",
-    "sessNewYork": "Нью-Йорк"
+    "sessNewYork": "Нью-Йорк",
+    "navTeacher": "Для преподавателей"
   },
   "pt": {
     "navCalc": "Calculadora",
@@ -421,6 +424,7 @@
     "betaWeaker": "moveu-se menos que o BTC nos últimos 30 dias",
     "sessAsia": "Ásia",
     "sessLondon": "Londres",
-    "sessNewYork": "Nova York"
+    "sessNewYork": "Nova York",
+    "navTeacher": "Para professores"
   }
 }

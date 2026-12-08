@@ -1129,8 +1129,8 @@ def run_v14_d_pwa():
     """Manifest, SW registration, install UI, market hosts never cached."""
     sw = (ROOT / "sw.js").read_text()
     check(
-        "lotwise-v1.8" in sw or "lotwise-v1.7" in sw or "lotwise-v1.6" in sw or "lotwise-v1.5.1" in sw or "lotwise-v1.5" in sw,
-        "SW cache name v1.5+/v1.6+/v1.7+/v1.8",
+        re.search(r'lotwise-v(1\.(?:[5-9]|\d\d)|[2-9])\.', sw) is not None,
+        "SW cache name v1.5 or newer",
     )
     check("/markets/" in sw and "calendar-data.js" in sw, "SW precaches markets shell")
     check("fapi.binance.com" in sw and "api.bybit.com" in sw, "SW lists market hosts")
@@ -1865,7 +1865,7 @@ def run_v180_learn():
     check((ROOT / "learn-math.js").is_file(), "learn-math.js built")
     sw = (ROOT / "sw.js").read_text()
     check("/learn/" in sw and "learn-math.js" in sw and "course-data.js" in sw, "SW precaches learn")
-    check("lotwise-v1.8.1" in sw, "SW cache lotwise-v1.8.1")
+    check("lotwise-v1.9.0" in sw, "SW cache lotwise-v1.9.0")
     langs = ["", "de/", "tr/", "ar/", "es/", "ru/", "pt/"]
     with sync_playwright() as pw:
         b = pw.chromium.launch()
@@ -2025,6 +2025,198 @@ def run_v181_learn():
             ctx.close()
         b.close()
 
+def run_v190_teacher():
+    """v1.9.0: teacher creates a task link → 2 students trade in task mode (one trade without SL)
+    → hand in (file + code) → teacher imports both → table, violations, detail chart, CSV.
+    Plus: 7 languages, RTL, 390px, invalid link, normal practice account untouched."""
+    langs = ["", "de/", "tr/", "ar/", "es/", "ru/", "pt/"]
+    start = NOW - 20 * 86400000; start -= start % 3600000
+    start_txt = time.strftime("%Y-%m-%dT%H:%M", time.gmtime(start / 1000))
+    def wss_free(errs):
+        return [e for e in errs if "wss://" not in e and "WebSocket" not in e]
+    with sync_playwright() as pw:
+        b = pw.chromium.launch()
+        # —— teacher creates the task ——
+        tctx = b.new_context(viewport={"width": 390, "height": 844}, device_scale_factor=1, accept_downloads=True)
+        route_apis(tctx)
+        terr = []
+        tp = tctx.new_page()
+        tp.on("pageerror", lambda e: terr.append(str(e)))
+        tp.on("console", lambda m: terr.append(m.text) if m.type == "error" else None)
+        tp.goto(BASE + "/teacher/", wait_until="domcontentloaded", timeout=45000)
+        tp.wait_for_selector("#fEx option", state="attached", timeout=10000)
+        tp.click("#createBtn")
+        check("title" in tp.inner_text("#formErr").lower(), "teacher: empty title → clear error")
+        tp.fill("#fTitle", "Breakout drill <b>1</b>")
+        tp.fill("#fInstr", "Trade only with a stop.\nWrite a note for every trade.")
+        tp.fill("#fSchool", "Test Academy")
+        tp.check("input[name=color][value=teal]")
+        tp.select_option("#fEx", "binance"); tp.select_option("#fSym", "BTC"); tp.select_option("#fTf", "1h")
+        tp.fill("#fStart", start_txt); tp.fill("#fN", "30"); tp.fill("#fCap", "5000"); tp.fill("#fRisk", "1"); tp.fill("#fLev", "5")
+        tp.fill("#fN", "600"); tp.click("#createBtn")
+        check("500" in tp.inner_text("#formErr"), "teacher: 600 candles rejected with range in the message")
+        tp.fill("#fN", "30"); tp.click("#createBtn")
+        tp.wait_for_selector("#outBox:not([hidden])", timeout=5000)
+        link = tp.input_value("#outLink"); tid = tp.inner_text("#outId")
+        check("/trade/?task=1." in link, "teacher: link has the task code")
+        check(re.fullmatch(r"[0-9a-f]{10}", tid) is not None, f"teacher: task ID shown ({tid})")
+        check(tp.query_selector("#qr svg") is not None, "teacher: QR code drawn locally (SVG)")
+        check(tp.evaluate("[...document.scripts].every(s => !s.src || s.src.startsWith(location.origin))"), "teacher: no external scripts")
+        check(tp.evaluate("document.documentElement.scrollWidth - document.documentElement.clientWidth") <= 1, "teacher: 390px no overflow")
+        if SHOT_DIR:
+            tp.screenshot(path=f"{SHOT_DIR}/teacher-en-created.png", full_page=True)
+        link = link.replace("http://" + up.urlparse(link).netloc, BASE)
+
+        def student(name, trades, auto_end, use_code):
+            sctx = b.new_context(viewport={"width": 390, "height": 844}, device_scale_factor=1, accept_downloads=True)
+            route_apis(sctx)
+            errs = []
+            sp = sctx.new_page()
+            sp.on("pageerror", lambda e: errs.append(str(e)))
+            sp.on("console", lambda m: errs.append(m.text) if m.type == "error" else None)
+            sp.goto(link, wait_until="domcontentloaded", timeout=45000)
+            sp.wait_for_function("typeof replay !== 'undefined' && replay !== null", timeout=15000)
+            check("Test Academy" in sp.text_content("#taskBanner") and "Breakout drill <b>1</b>" in sp.inner_text("#taskTitle"), f"{name}: banner shows school + title as text")
+            check(sp.query_selector("#taskTitle b") is None, f"{name}: task text is not rendered as HTML")
+            check("Candle 0 of 30" in sp.inner_text("#taskProgress"), f"{name}: progress 0 of 30")
+            check(sp.evaluate("document.getElementById('ex').disabled && document.getElementById('tf').disabled"), f"{name}: task settings locked")
+            check(not sp.is_visible("#mode_live"), f"{name}: live/replay switch hidden")
+            check(sp.evaluate("acc.replay.start") == "5000", f"{name}: own task account with 5000 USDT")
+            check(sp.evaluate("Math.abs(replay.current().t - %d) < 3600000" % start), f"{name}: replay starts at the task time")
+            sp.fill("#taskName", name)
+            for k, tr in enumerate(trades):
+                px = sp.evaluate("Number(lastPrice)")
+                sp.fill("#olev", "2")
+                if tr["sl"]:
+                    sl = round(px * 0.98, 2)
+                    sp.fill("#osl", str(sl)); sp.fill("#oqty", str(round(20 / (px - sl), 3)))
+                else:
+                    sp.fill("#osl", ""); sp.fill("#oqty", "1")
+                sp.click("#oplace")
+                check(sp.evaluate("!!acc.replay.position"), f"{name}: trade {k+1} opened")
+                if not tr["sl"]:
+                    check("stop-loss" in sp.inner_text("#omsg").lower(), f"{name}: missing SL is reported")
+                for _ in range(3):
+                    sp.click("#rstep")
+                if sp.evaluate("!!acc.replay.position"):
+                    sp.click("#pclose")
+                if tr.get("note"):
+                    inp = sp.query_selector("[data-note]")
+                    inp.fill(tr["note"]); inp.dispatch_event("change")
+            check(sp.evaluate("localStorage.getItem('lw_acc_replay')") is None, f"{name}: normal replay account not written")
+            if auto_end:
+                while sp.evaluate("!document.getElementById('taskEnd').hidden") is False:
+                    sp.click("#rstep")
+                check("All candles" in sp.inner_text("#taskEnd"), f"{name}: task ends automatically after N candles")
+            else:
+                sp.once("dialog", lambda d: d.accept())
+                sp.click("#taskHandIn")
+                sp.wait_for_selector("#taskCreate", timeout=5000)
+            check(sp.evaluate("document.getElementById('oplace').disabled"), f"{name}: trading locked after the end")
+            with sp.expect_download() as dl:
+                sp.click("#taskCreate")
+            fname = dl.value.suggested_filename
+            path = str(ROOT / "tests" / "_shots" / fname); dl.value.save_as(path)
+            check(fname.endswith(".lotwise-result.json") and fname.startswith(name), f"{name}: file name {fname}")
+            code = sp.input_value("#taskCode")
+            check(code.startswith("LWR1."), f"{name}: text code shown")
+            if SHOT_DIR and name == "Alice":
+                sp.screenshot(path=f"{SHOT_DIR}/student-en-result.png", full_page=False)
+            check(wss_free(errs) == [], f"{name}: no console errors: {wss_free(errs)[:2]}")
+            sctx.close()
+            return path, code
+
+        alice_file, _ = student("Alice", [{"sl": True, "note": "Breakout above the range"}, {"sl": False}], False, False)
+        _, bob_code = student("Bob", [{"sl": True, "note": "Retest of the level"}], True, True)
+
+        # —— teacher review ——
+        other = tp.evaluate("""() => LotwiseTask.resultCode(LotwiseTask.buildResult({ taskId: 'abcdefabcd', taskTitle: 'x', name: 'Eve', startCap: 1000, trades: [], violations: [] }))""")
+        tp.set_input_files("#revFiles", alice_file)
+        tp.wait_for_selector("#resTable tbody tr", timeout=5000)
+        tp.fill("#revCodes", bob_code + "\n" + other)
+        tp.click("#revAdd")
+        tp.wait_for_timeout(200)
+        rows = tp.evaluate("[...document.querySelectorAll('#resTable tbody tr')].map(r => [...r.cells].map(c => c.textContent))")
+        check(len(rows) == 2, f"review: 2 results in the table (got {len(rows)})")
+        by = {r[0]: r for r in rows}
+        check("Alice" in by and by["Alice"][1] == "2" and by["Alice"][6] == "2", f"review: Alice 2 trades, 2 rule breaks (no SL + no note): {by.get('Alice')}")
+        check("Bob" in by and by["Bob"][1] == "1" and by["Bob"][6] == "0", f"review: Bob 1 trade, 0 rule breaks: {by.get('Bob')}")
+        check("different task" in tp.inner_text("#revWarn"), "review: result of another task → warning, not counted")
+        check("No stop-loss" in tp.inner_text("#classBox"), "review: class overview lists the most common rule breaks")
+        tp.click("#resTable th button[data-sort=net]")
+        tp.click("#resTable th button[data-sort=net]")
+        tp.click("#resTable tbody tr >> text=Alice")
+        tp.wait_for_selector("#dChart svg", timeout=10000)
+        check(tp.evaluate("document.querySelectorAll('#dChart svg rect').length") >= 25, "review: detail chart shows the task candles")
+        check(tp.evaluate("document.querySelectorAll('#dChart svg path').length") == 2, "review: 2 entry markers for Alice")
+        check(tp.evaluate("document.querySelectorAll('#dTable tbody tr').length") == 2, "review: Alice trade list")
+        with tp.expect_download() as dl:
+            tp.click("#revCsv")
+        csv = Path(dl.value.path()).read_text(encoding="utf-8-sig")
+        check(csv.splitlines()[0].startswith("Name,Trades,Win rate") and len(csv.splitlines()) == 3, "review: CSV (en, comma) with 2 rows")
+        check(tp.evaluate("document.documentElement.scrollWidth - document.documentElement.clientWidth") <= 1, "review: 390px no overflow")
+        if SHOT_DIR:
+            tp.query_selector("#review").screenshot(path=f"{SHOT_DIR}/teacher-en-review.png")
+        check(wss_free(terr) == [], f"teacher: no console errors: {wss_free(terr)[:2]}")
+        tctx.close()
+
+        # —— CSV with semicolon in German ——
+        dctx = b.new_context(viewport={"width": 390, "height": 844}, device_scale_factor=1, accept_downloads=True)
+        dp = dctx.new_page()
+        dp.goto(BASE + "/de/teacher/", wait_until="domcontentloaded")
+        dp.fill("#revCodes", bob_code); dp.click("#revAdd")
+        with dp.expect_download() as dl:
+            dp.click("#revCsv")
+        csv = Path(dl.value.path()).read_text(encoding="utf-8-sig")
+        check(csv.splitlines()[0].startswith("Name;Trades;Trefferquote"), "review de: CSV uses semicolons")
+        dctx.close()
+
+        # —— invalid link ——
+        ictx = b.new_context(viewport={"width": 390, "height": 844}, device_scale_factor=1)
+        route_apis(ictx)
+        ip = ictx.new_page()
+        ip.goto(BASE + "/trade/?task=1.broken%3Cscript%3E", wait_until="domcontentloaded")
+        ip.wait_for_selector("#taskError", timeout=5000)
+        check("invalid" in ip.inner_text("#taskError"), "invalid task link → clear error message")
+        check(ip.query_selector("#taskBanner") is None, "invalid task link → no task mode")
+        ictx.close()
+
+        # —— all languages: teacher page + student banner ——
+        for lang in langs:
+            errs = []
+            ctx = b.new_context(viewport={"width": 390, "height": 844}, device_scale_factor=1)
+            route_apis(ctx)
+            pg = ctx.new_page()
+            pg.on("pageerror", lambda e: errs.append(str(e)))
+            pg.on("console", lambda m: errs.append(m.text) if m.type == "error" else None)
+            pg.goto(BASE + f"/{lang}teacher/", wait_until="domcontentloaded", timeout=45000)
+            pg.wait_for_selector("#fEx option", state="attached", timeout=10000)
+            tag = f"{lang or 'en/'}teacher"
+            info = pg.evaluate("() => ({ h1: document.querySelector('h1').textContent, dir: document.documentElement.dir, over: document.documentElement.scrollWidth - document.documentElement.clientWidth, foot: !!document.querySelector('footer a[href*=\"teacher/\"]') })")
+            if lang:
+                check(info["h1"] != "For teachers", f"{tag}: title translated ({info['h1']})")
+            check(info["over"] <= 1, f"{tag}: 390px no overflow")
+            check(info["foot"], f"{tag}: footer links to the teacher page")
+            if lang == "ar/":
+                check(info["dir"] == "rtl", f"{tag}: RTL")
+            pg.goto(BASE + f"/{lang}trade/" + link[link.index("?"):], wait_until="domcontentloaded", timeout=45000)
+            pg.wait_for_function("typeof replay !== 'undefined' && replay !== null", timeout=15000)
+            s = pg.evaluate("() => ({ txt: document.getElementById('taskProgress').textContent, over: document.documentElement.scrollWidth - document.documentElement.clientWidth, dir: document.documentElement.dir })")
+            if lang:
+                check(" of 30" not in s["txt"], f"{lang}trade task: banner translated ({s['txt']})")
+            check(s["over"] <= 1, f"{lang or 'en/'}trade task: 390px no overflow")
+            if lang == "ar/":
+                check(s["dir"] == "rtl", "ar trade task: RTL")
+            if SHOT_DIR and lang in ("de/", "ar/"):
+                pg.screenshot(path=f"{SHOT_DIR}/student-{lang.strip('/')}-banner.png")
+                pg.goto(BASE + f"/{lang}teacher/", wait_until="domcontentloaded")
+                pg.wait_for_selector("#fEx option", state="attached", timeout=10000)
+                pg.screenshot(path=f"{SHOT_DIR}/teacher-{lang.strip('/')}.png")
+            check(wss_free(errs) == [], f"{tag}: no console errors: {wss_free(errs)[:2]}")
+            ctx.close()
+        b.close()
+
 print("=== v1.8.0 learn"); run_v180_learn()
 print("=== v1.8.1 learn"); run_v181_learn()
+print("=== v1.9.0 teacher"); run_v190_teacher()
 print("FAILED:", check.failed); sys.exit(1 if check.failed else 0)

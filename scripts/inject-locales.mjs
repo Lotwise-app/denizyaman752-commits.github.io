@@ -16,7 +16,7 @@ const LANGS = ["ar", "es", "ru", "pt"];
 
 /** Keys from common.json that belong on every page (not markets-only). */
 const SHARED_COMMON = new Set([
-  "navCalc", "navTrade", "navJournal", "navLearn", "navMarkets", "navContact", "navPrivacy",
+  "navCalc", "navTrade", "navJournal", "navLearn", "navMarkets", "navContact", "navPrivacy", "navTeacher",
   "free", "bug", "changes", "reportTranslation",
   "langSuggest", "langKeep", "langSwitch",
   "safetyNoSignals", "safetyVirtual", "safetyNoOrders",
@@ -210,6 +210,7 @@ mergePage(path.join("trade", "index.html"), "trade.json", common);
 mergePage(path.join("journal", "index.html"), "journal.json", common);
 mergePage(path.join("kontakt", "index.html"), "kontakt.json", common);
 mergePage(path.join("datenschutz", "index.html"), "datenschutz.json", common);
+mergePage(path.join("teacher", "index.html"), "teacher.json", common);
 mergeMarkets(common);
 mergeLearn(common);
 mergeHelp(helpExtra);

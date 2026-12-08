@@ -80,7 +80,7 @@ function localScriptFiles(htmlRel) {
     const clean = src.split("?")[0].split("#")[0];
     if (!/\.js$/i.test(clean)) continue;
     // Resolve relative to the HTML file's directory
-    const abs = path.normalize(path.join(path.dirname(path.join(ROOT, htmlRel)), clean));
+    const abs = clean.startsWith("/") ? path.join(ROOT, clean) : path.normalize(path.join(path.dirname(path.join(ROOT, htmlRel)), clean));
     const rel = path.relative(ROOT, abs);
     out.push(rel);
   }

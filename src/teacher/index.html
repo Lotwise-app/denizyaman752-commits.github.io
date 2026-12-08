@@ -1,0 +1,1306 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lotwise – For teachers</title>
+<meta name="description" content="Teacher mode for trading schools: create a Replay practice task as a link, students send back a result file. No server, nothing is uploaded.">
+<link rel="canonical" href="https://lotwise-app.github.io/teacher/">
+<link rel="alternate" hreflang="en" href="https://lotwise-app.github.io/teacher/">
+<link rel="alternate" hreflang="de" href="https://lotwise-app.github.io/de/teacher/">
+<link rel="alternate" hreflang="tr" href="https://lotwise-app.github.io/tr/teacher/">
+<link rel="alternate" hreflang="ar" href="https://lotwise-app.github.io/ar/teacher/">
+<link rel="alternate" hreflang="es" href="https://lotwise-app.github.io/es/teacher/">
+<link rel="alternate" hreflang="ru" href="https://lotwise-app.github.io/ru/teacher/">
+<link rel="alternate" hreflang="pt-BR" href="https://lotwise-app.github.io/pt/teacher/">
+<link rel="alternate" hreflang="x-default" href="https://lotwise-app.github.io/teacher/">
+<style>
+:root{--bg:#0B1220;--panel:#111A2E;--panel2:#16213A;--line:#24314F;--ink:#E6ECF7;--muted:#93A2C0;--accent:#3B82F6;--good:#22C55E;--bad:#F43F5E;--warn:#F59E0B}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:980px;margin:0 auto;padding:0 max(4vw,16px)}
+header{border-bottom:1px solid var(--line);padding:22px 0}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;color:var(--ink);text-decoration:none}
+.logo{width:32px;height:32px;border-radius:8px;background:var(--accent);display:grid;place-items:center}
+.nav{display:flex;gap:4px;flex-wrap:wrap}
+.nav a{color:var(--muted);text-decoration:none;padding:6px 10px;border-radius:8px;font-weight:600;font-size:14px}
+main{padding:32px 0 48px}
+h1{font-size:clamp(28px,4vw,40px);margin:0 0 12px;letter-spacing:-.01em}
+h2{font-size:20px;margin:0 0 6px}
+h3{font-size:16px;margin:18px 0 8px}
+.lead{color:var(--muted);margin:0 0 18px;max-width:70ch}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 18px}
+.tabs a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font-weight:600;text-decoration:none}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px;margin-bottom:16px;min-width:0}
+.note{background:rgba(59,130,246,.10);border:1px solid rgba(59,130,246,.35);border-radius:10px;padding:10px 12px;color:var(--ink);font-size:14px;margin:0 0 14px}
+.muted{color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px 16px}
+.full{grid-column:1/-1}
+label.f{display:flex;flex-direction:column;gap:4px;font-size:14px;font-weight:600;min-width:0}
+label.f small{font-weight:400;color:var(--muted)}
+input,select,textarea{font:inherit;color:var(--ink);background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:9px 10px;min-height:44px;width:100%;min-width:0}
+textarea{min-height:96px;resize:vertical}
+input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.check{display:flex;align-items:center;gap:10px;font-size:14px;font-weight:600;min-height:44px}
+.check input{width:20px;height:20px;min-height:0}
+.colors{display:flex;gap:8px;flex-wrap:wrap;border:0;padding:0;margin:0}
+.colors legend{font-size:14px;font-weight:600;margin-bottom:4px;padding:0}
+.sw{position:relative;display:inline-flex}
+.sw input{position:absolute;opacity:0;width:44px;height:44px;margin:0;cursor:pointer}
+.sw span{width:44px;height:44px;border-radius:10px;border:3px solid transparent;display:block}
+.sw input:checked+span{border-color:#fff}
+.sw input:focus-visible+span{outline:2px solid var(--accent);outline-offset:2px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 16px;border-radius:10px;background:var(--accent);color:#fff;font:600 15px/1.2 Inter,system-ui,sans-serif;border:0;cursor:pointer;text-decoration:none}
+.btn.ghost{background:var(--panel2);border:1px solid var(--line);color:var(--ink)}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.err{color:#FCA5A5;font-weight:600;min-height:1.4em;margin:8px 0 0}
+.out{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;align-items:start;margin-top:16px}
+.out textarea{min-height:110px;font:13px/1.4 ui-monospace,Menlo,Consolas,monospace;word-break:break-all;direction:ltr}
+.qr{background:#fff;border-radius:10px;padding:8px;width:220px;max-width:100%}
+.qr svg{display:block;width:100%;height:auto}
+.count{font-weight:400;color:var(--muted);font-size:12px}
+.warns{list-style:none;padding:0;margin:10px 0 0}
+.warns li{background:rgba(245,158,11,.12);border:1px solid rgba(245,158,11,.4);border-radius:8px;padding:8px 10px;margin-bottom:6px;font-size:14px}
+.warns li.bad{background:rgba(244,63,94,.12);border-color:rgba(244,63,94,.45)}
+.tablewrap{overflow-x:auto;margin-top:12px;border:1px solid var(--line);border-radius:10px}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:start;white-space:nowrap}
+td.num,th.num{text-align:end;font-variant-numeric:tabular-nums}
+th button{all:unset;cursor:pointer;font-weight:700;display:inline-flex;gap:4px;align-items:center;min-height:32px}
+th button:focus-visible{outline:2px solid var(--accent)}
+tbody tr.pick{cursor:pointer}
+tbody tr.pick:hover,tbody tr.pick[aria-selected=true]{background:var(--panel2)}
+.pos{color:var(--good)}.neg{color:var(--bad)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:10px;margin-top:10px}
+.stat{background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:10px}
+.stat b{display:block;font-size:18px}
+.stat span{font-size:12px;color:var(--muted)}
+.chart{width:100%;overflow:hidden;border:1px solid var(--line);border-radius:10px;background:#0E1628;margin-top:10px}
+.chart svg{display:block;width:100%;height:auto}
+.tag{display:inline-block;border-radius:6px;padding:2px 8px;font-size:12px;font-weight:700;background:rgba(244,63,94,.18);color:#FDA4AF;margin:2px}
+footer{border-top:1px solid var(--line);padding:22px 0 40px;color:var(--muted);font-size:14px}
+footer a{color:var(--ink)}
+[hidden]{display:none!important}
+@media (max-width:620px){.out{grid-template-columns:1fr}.qr{width:200px}}
+@media print{
+  header,footer,#create,.tabs,.lead,.noprint,.lw-help-btn,.lw-pwa,#lwHelpBtn{display:none!important}
+  body{background:#fff;color:#000}.card{border:0;background:#fff;padding:0}
+  .tablewrap{border:0;overflow:visible}th,td{border-bottom:1px solid #999;color:#000}
+  .stat{background:#fff;border:1px solid #999}.stat span,.muted{color:#333}.pos,.neg{color:#000}
+  .chart{background:#fff}
+}
+</style>
+
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#0B1220">
+<link rel="icon" type="image/png" sizes="192x192" href="/img/icon-192.png">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<link rel="stylesheet" href="../lotwise-fonts.css">
+<link rel="stylesheet" href="../lotwise-rtl.css">
+<link rel="stylesheet" href="../lotwise-chrome.css">
+<style>.lang-select{appearance:none;background:var(--panel2,#16213A);border:1px solid var(--line,#24314F);border-radius:8px;color:var(--ink,#E6ECF7);padding:6px 28px 6px 10px;font:600 13px/1.2 Inter,system-ui,sans-serif;min-height:36px;cursor:pointer}.lang{background:transparent;border:0;padding:0}.visually-hidden{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);border:0}</style>
+</head>
+<body>
+<header>
+  <div class="wrap top">
+    <a class="brand" href="../"><span class="logo"><svg width="18" height="18" viewBox="0 0 20 20" fill="none"><path d="M3 14l4-5 3 3 6-8" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Lotwise</a>
+    <nav class="nav">
+      <a href="../" data-i18n="navCalc">Calculator</a>
+      <a href="../trade/" data-i18n="navTrade">Practice</a>
+      <a href="../journal/" data-i18n="navJournal">Journal</a>
+      <a href="../learn/" data-i18n="navLearn">Learn</a>
+      <a href="../markets/" data-i18n="navMarkets">Markets today</a>
+      <a href="../news/" data-i18n="navNews">News</a>
+    </nav>
+    <div class="lang"><label class="lang-label"><span class="visually-hidden" data-i18n="langAria">Language</span>
+        <select id="langSelect" class="lang-select" aria-label="Language" data-i18n-aria="langAria" data-en-path="/teacher/">
+          <option value="en" lang="en" hreflang="en" selected>English</option>
+          <option value="de" lang="de" hreflang="de">Deutsch</option>
+          <option value="tr" lang="tr" hreflang="tr">Türkçe</option>
+          <option value="ar" lang="ar" hreflang="ar">العربية</option>
+          <option value="es" lang="es" hreflang="es">Español</option>
+          <option value="ru" lang="ru" hreflang="ru">Русский</option>
+          <option value="pt" lang="pt-BR" hreflang="pt-BR">Português (Brasil)</option>
+        </select></label></div>
+  </div>
+</header>
+<main class="wrap">
+  <h1 data-i18n="title">For teachers</h1>
+  <p class="lead" data-i18n="lead">Create a practice task as a link. Your students trade on past charts (Replay) with virtual money and send you a result file. No server and no account: everything runs in the browser.</p>
+  <p class="note" data-i18n="privacyNote">Nothing is uploaded. The task is stored inside the link. Results reach you only as files or codes that your students send you themselves.</p>
+  <nav class="tabs" aria-label="Teacher">
+    <a href="#create" data-i18n="tabCreate">Create a task</a>
+    <a href="#review" data-i18n="tabReview">Review results</a>
+  </nav>
+
+  <section class="card" id="create" aria-labelledby="hCreate">
+    <h2 id="hCreate" data-i18n="tabCreate">Create a task</h2>
+    <p class="muted" data-i18n="createLead">Fill in the rules. Students cannot change these settings.</p>
+    <form id="taskForm" novalidate>
+      <div class="grid">
+        <label class="f full"><span data-i18n="fTitle">Task title</span><input id="fTitle" maxlength="80" required autocomplete="off"></label>
+        <label class="f full"><span><span data-i18n="fInstr">Instruction (plain text)</span> <span class="count" id="instrCount">0/500</span></span><textarea id="fInstr" maxlength="500"></textarea></label>
+        <label class="f"><span data-i18n="fSchool">School or course name</span><input id="fSchool" maxlength="40" autocomplete="organization"></label>
+        <fieldset class="colors" id="fColor"><legend data-i18n="fColor">Accent colour</legend></fieldset>
+        <label class="f"><span data-i18n="fEx">Exchange</span><select id="fEx"></select><small data-i18n="fExHint">Only exchanges with past charts (Replay).</small></label>
+        <label class="f"><span data-i18n="fSym">Market</span><select id="fSym"></select></label>
+        <label class="f"><span data-i18n="fTf">Timeframe (candle length)</span><select id="fTf"></select></label>
+        <label class="f"><span data-i18n="fStart">Start time (UTC)</span><input id="fStart" type="datetime-local" step="60"></label>
+        <label class="f"><span data-i18n="fN">Number of candles</span><input id="fN" type="number" inputmode="numeric" min="20" max="500" step="1" value="100"><small>20–500</small></label>
+        <label class="f"><span data-i18n="fCap">Starting capital (USDT)</span><input id="fCap" type="number" inputmode="decimal" min="100" step="any" value="10000"></label>
+        <label class="f"><span data-i18n="fRisk">Max. risk per trade (% of account)</span><input id="fRisk" type="number" inputmode="decimal" min="0.1" max="10" step="0.1" value="1"></label>
+        <label class="f"><span data-i18n="fLev">Max. leverage</span><input id="fLev" type="number" inputmode="numeric" min="1" max="125" step="1" value="5"></label>
+        <label class="check"><input id="fSlReq" type="checkbox" checked><span data-i18n="fSlReq">Stop-loss (SL) required</span></label>
+        <label class="check"><input id="fOverlay" type="checkbox"><span data-i18n="fOverlay">Learning overlay allowed</span></label>
+        <label class="f"><span data-i18n="fChapter">Learn chapter for a short quiz (optional)</span><select id="fChapter"><option value="" data-i18n="chapterNone">No chapter</option></select></label>
+        <label class="f"><span data-i18n="fDue">Due date (optional, display only)</span><input id="fDue" type="date"></label>
+      </div>
+      <p class="err" id="formErr" role="alert"></p>
+      <button class="btn" type="submit" id="createBtn" data-i18n="create">Create link</button>
+    </form>
+    <div id="outBox" hidden>
+      <h3 data-i18n="outTitle">Your task link</h3>
+      <p class="muted" data-i18n="linkHint">Share this link with your class, for example in your school chat. Anyone with the link can see the task.</p>
+      <div class="out">
+        <div>
+          <label class="visually-hidden" for="outLink" data-i18n="outTitle">Your task link</label>
+          <textarea id="outLink" readonly></textarea>
+          <div class="row" style="margin-top:8px">
+            <button class="btn" type="button" id="copyBtn" data-i18n="copy">Copy link</button>
+            <a class="btn ghost" id="openLink" target="_blank" rel="noopener" data-i18n="open">Open as student</a>
+            <span class="muted" id="copyMsg" role="status"></span>
+          </div>
+          <p class="muted"><span data-i18n="taskIdLbl">Task ID</span>: <code id="outId"></code></p>
+        </div>
+        <div class="qr" id="qr" role="img"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="card" id="review" aria-labelledby="hReview">
+    <h2 id="hReview" data-i18n="tabReview">Review results</h2>
+    <p class="muted" data-i18n="revLead">Add the result files from your students, or paste their text codes. Only results for the same task are counted.</p>
+    <p class="note" data-i18n="nothingUploaded">Nothing is uploaded – files are read only in this browser.</p>
+    <div class="grid noprint">
+      <label class="f full"><span data-i18n="revTask">Task link or task ID</span><input id="revTask" autocomplete="off" spellcheck="false"><small data-i18n="revTaskHint">Empty: the first result decides the task.</small></label>
+      <label class="f"><span data-i18n="revFiles">Result files (.json)</span><input id="revFiles" type="file" accept=".json,application/json" multiple></label>
+      <label class="f full"><span data-i18n="revPaste">Or paste text codes</span><textarea id="revCodes" spellcheck="false" placeholder="LWR1.…"></textarea></label>
+    </div>
+    <div class="row noprint" style="margin-top:10px">
+      <button class="btn" type="button" id="revAdd" data-i18n="revAdd">Add codes</button>
+      <button class="btn ghost" type="button" id="revClear" data-i18n="revClear">Clear list</button>
+      <button class="btn ghost" type="button" id="revCsv" data-i18n="csv">Export CSV</button>
+      <button class="btn ghost" type="button" id="revPrint" data-i18n="print">Print</button>
+    </div>
+    <ul class="warns" id="revWarn" aria-live="polite"></ul>
+    <p class="muted" style="font-size:13px" data-i18n="checksumNote">The checksum only shows accidental changes. It does not protect against cheating.</p>
+    <p class="muted" id="revTaskInfo"></p>
+
+    <h3 data-i18n="classTitle">Class overview</h3>
+    <div id="classBox"><p class="muted" data-i18n="emptyTable">No results yet.</p></div>
+
+    <div class="tablewrap" id="tableWrap" hidden>
+      <table id="resTable">
+        <thead><tr></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+    <p class="muted noprint" style="font-size:13px" id="rowHint" hidden data-i18n="rowHint">Select a row to see trades and the chart.</p>
+
+    <div id="detail" hidden>
+      <h3 id="dTitle"></h3>
+      <div class="stats" id="dStats"></div>
+      <div id="dViol"></div>
+      <h3 data-i18n="dChart">Chart with the student's trades</h3>
+      <div class="chart" id="dChart"><p class="muted" style="padding:12px" data-i18n="chartLoading">Loading chart…</p></div>
+      <p class="muted" style="font-size:13px" data-i18n="chartLegend">▲ entry Long · ▼ entry Short · ● exit · dashed line: stop-loss</p>
+      <h3 data-i18n="dTrades">Trades</h3>
+      <div class="tablewrap"><table id="dTable"><thead></thead><tbody></tbody></table></div>
+    </div>
+  </section>
+</main>
+<footer>
+  <div class="wrap">
+    <div>Lotwise v1.9.0 · <a href="../" data-i18n="navCalc">Calculator</a> · <a href="../trade/" data-i18n="navTrade">Practice</a> · <a href="../journal/" data-i18n="navJournal">Journal</a> · <a href="../learn/" data-i18n="navLearn">Learn</a> · <a href="../markets/" data-i18n="navMarkets">Markets today</a> · <a href="../news/" data-i18n="navNews">News</a> · <a href="../teacher/" data-i18n="navTeacher">For teachers</a> · <a href="../kontakt/" data-i18n="navContact">Contact</a> · <a href="../datenschutz/" data-i18n="navPrivacy">Privacy</a> · <a href="https://github.com/denizyaman752-commits/trading-companion">GitHub</a> · <a href="https://github.com/denizyaman752-commits/trading-companion/issues" data-i18n="bug">Report a bug</a> · <a href="https://github.com/Lotwise-app/lotwise-app.github.io/issues/new?template=translation.yml" data-i18n="reportTranslation">Report a translation issue</a></div>
+  </div>
+</footer>
+<script>
+const T = {
+  en: {
+    navNews: "News",
+    langAria: "Language",
+    navCalc: "Calculator",
+    navTrade: "Practice",
+    navJournal: "Journal",
+    navLearn: "Learn",
+    navMarkets: "Markets today",
+    navTeacher: "For teachers",
+    navContact: "Contact",
+    navPrivacy: "Privacy",
+    bug: "Report a bug",
+    reportTranslation: "Report a translation issue",
+    title: "For teachers",
+    lead: "Create a practice task as a link. Your students trade on past charts (Replay) with virtual money and send you a result file. No server and no account: everything runs in the browser.",
+    privacyNote: "Nothing is uploaded. The task is stored inside the link. Results reach you only as files or codes that your students send you themselves.",
+    tabCreate: "Create a task",
+    tabReview: "Review results",
+    createLead: "Fill in the rules. Students cannot change these settings.",
+    fTitle: "Task title",
+    fInstr: "Instruction (plain text)",
+    fSchool: "School or course name",
+    fColor: "Accent colour",
+    color_blue: "Blue",
+    color_green: "Green",
+    color_violet: "Violet",
+    color_amber: "Amber",
+    color_rose: "Rose",
+    color_teal: "Teal",
+    fEx: "Exchange",
+    fExHint: "Only exchanges with past charts (Replay).",
+    fSym: "Market",
+    fTf: "Timeframe (candle length)",
+    fStart: "Start time (UTC)",
+    fN: "Number of candles",
+    fCap: "Starting capital (USDT)",
+    fRisk: "Max. risk per trade (% of account)",
+    fLev: "Max. leverage",
+    fSlReq: "Stop-loss (SL) required",
+    fOverlay: "Learning overlay allowed (structure, FVG, order blocks)",
+    fChapter: "Learn chapter for a short quiz (optional)",
+    chapterNone: "No chapter",
+    fDue: "Due date (optional, display only)",
+    create: "Create link",
+    outTitle: "Your task link",
+    linkHint: "Share this link with your class, for example in your school chat. Anyone with the link can see the task.",
+    copy: "Copy link",
+    copied: "Copied.",
+    copyFail: "Could not copy – select the text and copy it by hand.",
+    open: "Open as student",
+    taskIdLbl: "Task ID",
+    qrAlt: "QR code with the task link",
+    errTITLE: "Please enter a title (max. 80 characters).",
+    errINSTR: "The instruction can have at most 500 characters.",
+    errSCHOOL: "The school name can have at most 40 characters.",
+    errCOLOR: "Please choose an accent colour.",
+    errEXCHANGE: "This exchange has no past charts (Replay). Please choose another one.",
+    errMARKET: "This market is not available on this exchange.",
+    errTIMEFRAME: "Please choose a timeframe.",
+    errSTART: "Please choose a valid start time.",
+    errSTART_FUTURE: "The start time plus all candles must lie in the past.",
+    errCANDLES: "Number of candles: a whole number from 20 to 500.",
+    errCAPITAL: "Starting capital: 100 to 10,000,000 USDT.",
+    errRISK: "Max. risk: 0.1 to 10 %.",
+    errLEVERAGE: "Max. leverage: a whole number from 1 to 125.",
+    errCHAPTER: "Please choose a chapter from the list.",
+    errDUE: "Please enter a valid date.",
+    errFORMAT: "Something is wrong with the input.",
+    errQr: "The link is too long for a QR code. Copy the link instead.",
+    revLead: "Add the result files from your students, or paste their text codes. Only results for the same task are counted.",
+    nothingUploaded: "Nothing is uploaded – files are read only in this browser.",
+    revTask: "Task link or task ID",
+    revTaskHint: "Empty: the first result decides the task.",
+    revFiles: "Result files (.json)",
+    revPaste: "Or paste text codes",
+    revAdd: "Add codes",
+    revClear: "Clear list",
+    csv: "Export CSV",
+    print: "Print",
+    checksumNote: "The checksum only shows accidental changes. It does not protect against cheating.",
+    taskInfo: "Task: %t (ID %i)",
+    taskInfoId: "Task ID: %i",
+    taskFromFirst: "The task was taken from the first result.",
+    warnOther: "%n: belongs to a different task (ID %i) – not counted.",
+    warnBad: "%n: this is not a valid Lotwise result.",
+    warnChecksum: "%n: the checksum does not match – the result was changed after export.",
+    warnDup: "%n: already in the list – replaced.",
+    warnTask: "This is not a valid task link or task ID.",
+    classTitle: "Class overview",
+    emptyTable: "No results yet.",
+    clsStudents: "Students",
+    clsAvg: "Class average",
+    clsTop: "Most common rule breaks",
+    clsNone: "No rule breaks.",
+    colName: "Name",
+    colTrades: "Trades",
+    colWin: "Win rate",
+    colAvgR: "Avg R",
+    colNet: "Net",
+    colDd: "Max DD",
+    colViol: "Rule breaks",
+    colQuiz: "Quiz %",
+    sortBy: "Sort by %s",
+    rowHint: "Select a row to see trades and the chart.",
+    dChart: "Chart with the student's trades",
+    chartLoading: "Loading chart…",
+    chartFail: "The chart could not be loaded. It needs an internet connection to the exchange.",
+    chartNoTask: "The chart needs the task data. Enter the task link above.",
+    chartLegend: "▲ entry Long · ▼ entry Short · ● exit · dashed line: stop-loss",
+    dTrades: "Trades",
+    dFinished: "Handed in",
+    dCandles: "Candles seen",
+    dEnd: "Final capital",
+    dPf: "Profit factor",
+    dChecksum: "Checksum",
+    checksumOk: "ok",
+    checksumBad: "does not match",
+    dSide: "Side",
+    dEntry: "Entry",
+    dExit: "Exit",
+    dSl: "SL",
+    dTp: "TP",
+    dQty: "Size",
+    dLev: "Leverage",
+    dNet: "Result",
+    dR: "R",
+    dNote: "Note",
+    long: "Long",
+    short: "Short",
+    noTrades: "No trades.",
+    v_noSl: "No stop-loss",
+    v_riskOver: "Risk above the limit",
+    v_levOver: "Leverage above the limit",
+    v_slWidened: "Stop-loss moved further away",
+    v_noNote: "Trade without a note",
+    trade: "Trade %s",
+    csvFile: "lotwise-class"
+  },
+  de: {
+    navNews: "News",
+    langAria: "Sprache",
+    navCalc: "Rechner",
+    navTrade: "Üben",
+    navJournal: "Journal",
+    navLearn: "Lernen",
+    navMarkets: "Markt heute",
+    navTeacher: "Für Lehrer",
+    navContact: "Kontakt",
+    navPrivacy: "Datenschutz",
+    bug: "Fehler melden",
+    reportTranslation: "Übersetzungsfehler melden",
+    title: "Für Lehrer",
+    lead: "Erstelle eine Übungsaufgabe als Link. Deine Schüler handeln auf vergangenen Charts (Replay) mit Spielgeld und schicken dir eine Ergebnis-Datei. Kein Server und kein Konto: Alles läuft im Browser.",
+    privacyNote: "Es wird nichts hochgeladen. Die Aufgabe steckt im Link selbst. Ergebnisse bekommst du nur als Datei oder Code, den deine Schüler dir selbst schicken.",
+    tabCreate: "Aufgabe erstellen",
+    tabReview: "Ergebnisse auswerten",
+    createLead: "Lege die Regeln fest. Schüler können diese Einstellungen nicht ändern.",
+    fTitle: "Titel der Aufgabe",
+    fInstr: "Anweisung (nur Text)",
+    fSchool: "Name der Schule oder des Kurses",
+    fColor: "Akzentfarbe",
+    color_blue: "Blau",
+    color_green: "Grün",
+    color_violet: "Violett",
+    color_amber: "Bernstein",
+    color_rose: "Rosa",
+    color_teal: "Türkis",
+    fEx: "Börse",
+    fExHint: "Nur Börsen mit vergangenen Charts (Replay).",
+    fSym: "Markt",
+    fTf: "Zeiteinheit (Länge einer Kerze)",
+    fStart: "Startzeit (UTC)",
+    fN: "Anzahl Kerzen",
+    fCap: "Startkapital (USDT)",
+    fRisk: "Max. Risiko pro Trade (% vom Konto)",
+    fLev: "Max. Hebel",
+    fSlReq: "Stop-Loss (SL) ist Pflicht",
+    fOverlay: "Lern-Overlay erlaubt (Struktur, FVG, Order Blocks)",
+    fChapter: "Lernkapitel für ein kurzes Quiz (optional)",
+    chapterNone: "Kein Kapitel",
+    fDue: "Abgabedatum (optional, nur Anzeige)",
+    create: "Link erstellen",
+    outTitle: "Dein Aufgaben-Link",
+    linkHint: "Teile diesen Link mit deiner Klasse, zum Beispiel im Schul-Chat. Jeder mit dem Link sieht die Aufgabe.",
+    copy: "Link kopieren",
+    copied: "Kopiert.",
+    copyFail: "Kopieren nicht möglich – markiere den Text und kopiere ihn selbst.",
+    open: "Als Schüler öffnen",
+    taskIdLbl: "Aufgaben-ID",
+    qrAlt: "QR-Code mit dem Aufgaben-Link",
+    errTITLE: "Bitte gib einen Titel ein (max. 80 Zeichen).",
+    errINSTR: "Die Anweisung darf höchstens 500 Zeichen haben.",
+    errSCHOOL: "Der Schulname darf höchstens 40 Zeichen haben.",
+    errCOLOR: "Bitte wähle eine Akzentfarbe.",
+    errEXCHANGE: "Diese Börse hat keine vergangenen Charts (Replay). Bitte wähle eine andere.",
+    errMARKET: "Diesen Markt gibt es bei dieser Börse nicht.",
+    errTIMEFRAME: "Bitte wähle eine Zeiteinheit.",
+    errSTART: "Bitte wähle eine gültige Startzeit.",
+    errSTART_FUTURE: "Startzeit plus alle Kerzen müssen in der Vergangenheit liegen.",
+    errCANDLES: "Anzahl Kerzen: ganze Zahl von 20 bis 500.",
+    errCAPITAL: "Startkapital: 100 bis 10.000.000 USDT.",
+    errRISK: "Max. Risiko: 0,1 bis 10 %.",
+    errLEVERAGE: "Max. Hebel: ganze Zahl von 1 bis 125.",
+    errCHAPTER: "Bitte wähle ein Kapitel aus der Liste.",
+    errDUE: "Bitte gib ein gültiges Datum ein.",
+    errFORMAT: "Mit der Eingabe stimmt etwas nicht.",
+    errQr: "Der Link ist zu lang für einen QR-Code. Kopiere stattdessen den Link.",
+    revLead: "Füge die Ergebnis-Dateien deiner Schüler hinzu oder füge ihre Text-Codes ein. Es zählen nur Ergebnisse zur selben Aufgabe.",
+    nothingUploaded: "Es wird nichts hochgeladen – die Dateien werden nur in diesem Browser gelesen.",
+    revTask: "Aufgaben-Link oder Aufgaben-ID",
+    revTaskHint: "Leer: Das erste Ergebnis legt die Aufgabe fest.",
+    revFiles: "Ergebnis-Dateien (.json)",
+    revPaste: "Oder Text-Codes einfügen",
+    revAdd: "Codes hinzufügen",
+    revClear: "Liste leeren",
+    csv: "CSV exportieren",
+    print: "Drucken",
+    checksumNote: "Die Prüfsumme zeigt nur versehentliche Änderungen. Sie ist kein Schutz gegen Betrug.",
+    taskInfo: "Aufgabe: %t (ID %i)",
+    taskInfoId: "Aufgaben-ID: %i",
+    taskFromFirst: "Die Aufgabe wurde aus dem ersten Ergebnis übernommen.",
+    warnOther: "%n: gehört zu einer anderen Aufgabe (ID %i) – wird nicht gezählt.",
+    warnBad: "%n: Das ist kein gültiges Lotwise-Ergebnis.",
+    warnChecksum: "%n: Die Prüfsumme passt nicht – das Ergebnis wurde nach dem Export verändert.",
+    warnDup: "%n: war schon in der Liste – ersetzt.",
+    warnTask: "Das ist kein gültiger Aufgaben-Link und keine gültige Aufgaben-ID.",
+    classTitle: "Klassen-Übersicht",
+    emptyTable: "Noch keine Ergebnisse.",
+    clsStudents: "Schüler",
+    clsAvg: "Klassen-Durchschnitt",
+    clsTop: "Häufigste Regelverstöße",
+    clsNone: "Keine Regelverstöße.",
+    colName: "Name",
+    colTrades: "Trades",
+    colWin: "Trefferquote",
+    colAvgR: "Ø R",
+    colNet: "Netto",
+    colDd: "Max. DD",
+    colViol: "Verstöße",
+    colQuiz: "Quiz %",
+    sortBy: "Sortieren nach %s",
+    rowHint: "Wähle eine Zeile, um Trades und Chart zu sehen.",
+    dChart: "Chart mit den Trades des Schülers",
+    chartLoading: "Chart wird geladen…",
+    chartFail: "Der Chart konnte nicht geladen werden. Dafür braucht es eine Internetverbindung zur Börse.",
+    chartNoTask: "Für den Chart braucht es die Aufgabendaten. Gib oben den Aufgaben-Link ein.",
+    chartLegend: "▲ Einstieg Long · ▼ Einstieg Short · ● Ausstieg · gestrichelt: Stop-Loss",
+    dTrades: "Trades",
+    dFinished: "Abgegeben",
+    dCandles: "Gesehene Kerzen",
+    dEnd: "Endkapital",
+    dPf: "Profit Factor",
+    dChecksum: "Prüfsumme",
+    checksumOk: "ok",
+    checksumBad: "passt nicht",
+    dSide: "Richtung",
+    dEntry: "Einstieg",
+    dExit: "Ausstieg",
+    dSl: "SL",
+    dTp: "TP",
+    dQty: "Menge",
+    dLev: "Hebel",
+    dNet: "Ergebnis",
+    dR: "R",
+    dNote: "Notiz",
+    long: "Long",
+    short: "Short",
+    noTrades: "Keine Trades.",
+    v_noSl: "Kein Stop-Loss",
+    v_riskOver: "Risiko über dem Limit",
+    v_levOver: "Hebel über dem Limit",
+    v_slWidened: "Stop-Loss weiter weg gesetzt",
+    v_noNote: "Trade ohne Notiz",
+    trade: "Trade %s",
+    csvFile: "lotwise-klasse"
+  },
+  tr: {
+    navNews: "Haberler",
+    langAria: "Dil",
+    navCalc: "Hesaplayıcı",
+    navTrade: "Pratik",
+    navJournal: "Günlük",
+    navLearn: "Öğren",
+    navMarkets: "Piyasa bugün",
+    navTeacher: "Eğitmenler için",
+    navContact: "İletişim",
+    navPrivacy: "Gizlilik",
+    bug: "Hata bildir",
+    reportTranslation: "Çeviri hatası bildir",
+    title: "Eğitmenler için",
+    lead: "Bir alıştırma görevini bağlantı olarak oluşturun. Öğrencileriniz geçmiş grafiklerde (Replay) sanal parayla işlem yapar ve size bir sonuç dosyası gönderir. Sunucu yok, hesap yok: her şey tarayıcıda çalışır.",
+    privacyNote: "Hiçbir şey yüklenmez. Görev bağlantının içinde saklanır. Sonuçlar size yalnızca öğrencilerinizin kendisinin gönderdiği dosya veya kod olarak ulaşır.",
+    tabCreate: "Görev oluştur",
+    tabReview: "Sonuçları değerlendir",
+    createLead: "Kuralları belirleyin. Öğrenciler bu ayarları değiştiremez.",
+    fTitle: "Görev başlığı",
+    fInstr: "Talimat (yalnızca metin)",
+    fSchool: "Okul veya kurs adı",
+    fColor: "Vurgu rengi",
+    color_blue: "Mavi",
+    color_green: "Yeşil",
+    color_violet: "Mor",
+    color_amber: "Kehribar",
+    color_rose: "Pembe",
+    color_teal: "Turkuaz",
+    fEx: "Borsa",
+    fExHint: "Yalnızca geçmiş grafikleri (Replay) olan borsalar.",
+    fSym: "Piyasa",
+    fTf: "Zaman dilimi (bir mumun süresi)",
+    fStart: "Başlangıç zamanı (UTC)",
+    fN: "Mum sayısı",
+    fCap: "Başlangıç sermayesi (USDT)",
+    fRisk: "İşlem başına maks. risk (hesabın %'si)",
+    fLev: "Maks. kaldıraç",
+    fSlReq: "Stop-loss (SL) zorunlu",
+    fOverlay: "Öğrenme katmanına izin ver (yapı, FVG, order block)",
+    fChapter: "Kısa quiz için ders bölümü (isteğe bağlı)",
+    chapterNone: "Bölüm yok",
+    fDue: "Teslim tarihi (isteğe bağlı, yalnızca gösterim)",
+    create: "Bağlantı oluştur",
+    outTitle: "Görev bağlantınız",
+    linkHint: "Bu bağlantıyı sınıfınızla paylaşın, örneğin okul sohbetinde. Bağlantıya sahip herkes görevi görebilir.",
+    copy: "Bağlantıyı kopyala",
+    copied: "Kopyalandı.",
+    copyFail: "Kopyalanamadı – metni seçip kendiniz kopyalayın.",
+    open: "Öğrenci olarak aç",
+    taskIdLbl: "Görev kimliği",
+    qrAlt: "Görev bağlantısını içeren QR kod",
+    errTITLE: "Lütfen bir başlık girin (en fazla 80 karakter).",
+    errINSTR: "Talimat en fazla 500 karakter olabilir.",
+    errSCHOOL: "Okul adı en fazla 40 karakter olabilir.",
+    errCOLOR: "Lütfen bir vurgu rengi seçin.",
+    errEXCHANGE: "Bu borsada geçmiş grafik (Replay) yok. Lütfen başka bir borsa seçin.",
+    errMARKET: "Bu piyasa bu borsada yok.",
+    errTIMEFRAME: "Lütfen bir zaman dilimi seçin.",
+    errSTART: "Lütfen geçerli bir başlangıç zamanı seçin.",
+    errSTART_FUTURE: "Başlangıç zamanı ve tüm mumlar geçmişte olmalı.",
+    errCANDLES: "Mum sayısı: 20 ile 500 arasında tam sayı.",
+    errCAPITAL: "Başlangıç sermayesi: 100 ile 10.000.000 USDT arası.",
+    errRISK: "Maks. risk: %0,1 ile %10 arası.",
+    errLEVERAGE: "Maks. kaldıraç: 1 ile 125 arasında tam sayı.",
+    errCHAPTER: "Lütfen listeden bir bölüm seçin.",
+    errDUE: "Lütfen geçerli bir tarih girin.",
+    errFORMAT: "Girişte bir sorun var.",
+    errQr: "Bağlantı QR kod için çok uzun. Bunun yerine bağlantıyı kopyalayın.",
+    revLead: "Öğrencilerinizin sonuç dosyalarını ekleyin veya metin kodlarını yapıştırın. Yalnızca aynı göreve ait sonuçlar sayılır.",
+    nothingUploaded: "Hiçbir şey yüklenmez – dosyalar yalnızca bu tarayıcıda okunur.",
+    revTask: "Görev bağlantısı veya görev kimliği",
+    revTaskHint: "Boş: görevi ilk sonuç belirler.",
+    revFiles: "Sonuç dosyaları (.json)",
+    revPaste: "Veya metin kodlarını yapıştırın",
+    revAdd: "Kodları ekle",
+    revClear: "Listeyi temizle",
+    csv: "CSV dışa aktar",
+    print: "Yazdır",
+    checksumNote: "Sağlama toplamı yalnızca yanlışlıkla yapılan değişiklikleri gösterir. Kopyaya karşı koruma değildir.",
+    taskInfo: "Görev: %t (Kimlik %i)",
+    taskInfoId: "Görev kimliği: %i",
+    taskFromFirst: "Görev ilk sonuçtan alındı.",
+    warnOther: "%n: başka bir göreve ait (kimlik %i) – sayılmaz.",
+    warnBad: "%n: geçerli bir Lotwise sonucu değil.",
+    warnChecksum: "%n: sağlama toplamı uyuşmuyor – sonuç dışa aktarıldıktan sonra değiştirilmiş.",
+    warnDup: "%n: zaten listedeydi – değiştirildi.",
+    warnTask: "Bu geçerli bir görev bağlantısı veya görev kimliği değil.",
+    classTitle: "Sınıf özeti",
+    emptyTable: "Henüz sonuç yok.",
+    clsStudents: "Öğrenci",
+    clsAvg: "Sınıf ortalaması",
+    clsTop: "En sık kural ihlalleri",
+    clsNone: "Kural ihlali yok.",
+    colName: "Ad",
+    colTrades: "İşlem",
+    colWin: "Kazanma oranı",
+    colAvgR: "Ort. R",
+    colNet: "Net",
+    colDd: "Maks. DD",
+    colViol: "İhlaller",
+    colQuiz: "Quiz %",
+    sortBy: "%s'e göre sırala",
+    rowHint: "İşlemleri ve grafiği görmek için bir satır seçin.",
+    dChart: "Öğrencinin işlemleriyle grafik",
+    chartLoading: "Grafik yükleniyor…",
+    chartFail: "Grafik yüklenemedi. Bunun için borsaya internet bağlantısı gerekir.",
+    chartNoTask: "Grafik için görev verileri gerekir. Yukarıya görev bağlantısını girin.",
+    chartLegend: "▲ Long giriş · ▼ Short giriş · ● çıkış · kesikli çizgi: stop-loss",
+    dTrades: "İşlemler",
+    dFinished: "Teslim edildi",
+    dCandles: "Görülen mumlar",
+    dEnd: "Son sermaye",
+    dPf: "Profit factor",
+    dChecksum: "Sağlama toplamı",
+    checksumOk: "tamam",
+    checksumBad: "uyuşmuyor",
+    dSide: "Yön",
+    dEntry: "Giriş",
+    dExit: "Çıkış",
+    dSl: "SL",
+    dTp: "TP",
+    dQty: "Miktar",
+    dLev: "Kaldıraç",
+    dNet: "Sonuç",
+    dR: "R",
+    dNote: "Not",
+    long: "Long",
+    short: "Short",
+    noTrades: "İşlem yok.",
+    v_noSl: "Stop-loss yok",
+    v_riskOver: "Risk sınırın üzerinde",
+    v_levOver: "Kaldıraç sınırın üzerinde",
+    v_slWidened: "Stop-loss daha uzağa taşındı",
+    v_noNote: "Notsuz işlem",
+    trade: "İşlem %s",
+    csvFile: "lotwise-sinif"
+  },
+  ar: {
+    navNews: "الأخبار",
+    langAria: "اللغة",
+    navCalc: "الحاسبة",
+    navTrade: "التدريب",
+    navJournal: "اليومية",
+    navLearn: "تعلّم",
+    navMarkets: "الأسواق اليوم",
+    navTeacher: "للمعلّمين",
+    navContact: "اتصل بنا",
+    navPrivacy: "الخصوصية",
+    bug: "الإبلاغ عن خلل",
+    reportTranslation: "الإبلاغ عن مشكلة في الترجمة",
+    title: "للمعلّمين",
+    lead: "أنشئ مهمة تدريب على شكل رابط. يتداول طلابك على رسوم بيانية سابقة (Replay) بأموال افتراضية ثم يرسلون لك ملف النتيجة. لا خادم ولا حساب: كل شيء يعمل في المتصفح.",
+    privacyNote: "لا يُرفع أي شيء. المهمة محفوظة داخل الرابط نفسه. تصلك النتائج فقط كملفات أو رموز يرسلها لك طلابك بأنفسهم.",
+    tabCreate: "إنشاء مهمة",
+    tabReview: "تقييم النتائج",
+    createLead: "حدّد القواعد. لا يستطيع الطلاب تغيير هذه الإعدادات.",
+    fTitle: "عنوان المهمة",
+    fInstr: "التعليمات (نص فقط)",
+    fSchool: "اسم المدرسة أو الدورة",
+    fColor: "لون التمييز",
+    color_blue: "أزرق",
+    color_green: "أخضر",
+    color_violet: "بنفسجي",
+    color_amber: "كهرماني",
+    color_rose: "وردي",
+    color_teal: "فيروزي",
+    fEx: "المنصة",
+    fExHint: "فقط المنصات التي لديها رسوم بيانية سابقة (Replay).",
+    fSym: "السوق",
+    fTf: "الإطار الزمني (مدة الشمعة)",
+    fStart: "وقت البداية (UTC)",
+    fN: "عدد الشموع",
+    fCap: "رأس المال الابتدائي (USDT)",
+    fRisk: "أقصى مخاطرة لكل صفقة (% من الحساب)",
+    fLev: "أقصى رافعة مالية",
+    fSlReq: "وقف الخسارة (SL) إلزامي",
+    fOverlay: "السماح بطبقة التعلّم (البنية، FVG، Order Blocks)",
+    fChapter: "فصل تعليمي لاختبار قصير (اختياري)",
+    chapterNone: "بدون فصل",
+    fDue: "تاريخ التسليم (اختياري، للعرض فقط)",
+    create: "إنشاء الرابط",
+    outTitle: "رابط مهمتك",
+    linkHint: "شارك هذا الرابط مع صفك، مثلًا في محادثة المدرسة. كل من لديه الرابط يرى المهمة.",
+    copy: "نسخ الرابط",
+    copied: "تم النسخ.",
+    copyFail: "تعذّر النسخ – حدّد النص وانسخه يدويًا.",
+    open: "فتح كطالب",
+    taskIdLbl: "معرّف المهمة",
+    qrAlt: "رمز QR يحتوي على رابط المهمة",
+    errTITLE: "أدخل عنوانًا (80 حرفًا كحد أقصى).",
+    errINSTR: "التعليمات 500 حرف كحد أقصى.",
+    errSCHOOL: "اسم المدرسة 40 حرفًا كحد أقصى.",
+    errCOLOR: "اختر لون التمييز.",
+    errEXCHANGE: "هذه المنصة ليس لديها رسوم بيانية سابقة (Replay). اختر منصة أخرى.",
+    errMARKET: "هذا السوق غير متاح في هذه المنصة.",
+    errTIMEFRAME: "اختر إطارًا زمنيًا.",
+    errSTART: "اختر وقت بداية صالحًا.",
+    errSTART_FUTURE: "يجب أن يكون وقت البداية وكل الشموع في الماضي.",
+    errCANDLES: "عدد الشموع: عدد صحيح من 20 إلى 500.",
+    errCAPITAL: "رأس المال الابتدائي: من 100 إلى 10,000,000 USDT.",
+    errRISK: "أقصى مخاطرة: من 0.1 إلى 10 %.",
+    errLEVERAGE: "أقصى رافعة: عدد صحيح من 1 إلى 125.",
+    errCHAPTER: "اختر فصلًا من القائمة.",
+    errDUE: "أدخل تاريخًا صالحًا.",
+    errFORMAT: "هناك خطأ في الإدخال.",
+    errQr: "الرابط طويل جدًا لرمز QR. انسخ الرابط بدلًا من ذلك.",
+    revLead: "أضف ملفات النتائج من طلابك أو الصق رموزهم النصية. تُحتسب فقط النتائج الخاصة بالمهمة نفسها.",
+    nothingUploaded: "لا يُرفع أي شيء – تُقرأ الملفات في هذا المتصفح فقط.",
+    revTask: "رابط المهمة أو معرّفها",
+    revTaskHint: "إذا كان فارغًا: أول نتيجة تحدّد المهمة.",
+    revFiles: "ملفات النتائج (.json)",
+    revPaste: "أو الصق الرموز النصية",
+    revAdd: "إضافة الرموز",
+    revClear: "مسح القائمة",
+    csv: "تصدير CSV",
+    print: "طباعة",
+    checksumNote: "المجموع الاختباري (Checksum) يكشف التغييرات غير المقصودة فقط. وهو ليس حماية من الغش.",
+    taskInfo: "المهمة: %t (المعرّف %i)",
+    taskInfoId: "معرّف المهمة: %i",
+    taskFromFirst: "أُخذت المهمة من أول نتيجة.",
+    warnOther: "%n: تابعة لمهمة أخرى (المعرّف %i) – لا تُحتسب.",
+    warnBad: "%n: ليست نتيجة Lotwise صالحة.",
+    warnChecksum: "%n: المجموع الاختباري لا يطابق – تم تغيير النتيجة بعد التصدير.",
+    warnDup: "%n: موجودة مسبقًا في القائمة – تم استبدالها.",
+    warnTask: "هذا ليس رابط مهمة أو معرّف مهمة صالحًا.",
+    classTitle: "نظرة عامة على الصف",
+    emptyTable: "لا توجد نتائج بعد.",
+    clsStudents: "الطلاب",
+    clsAvg: "متوسط الصف",
+    clsTop: "أكثر مخالفات القواعد",
+    clsNone: "لا مخالفات للقواعد.",
+    colName: "الاسم",
+    colTrades: "الصفقات",
+    colWin: "نسبة الربح",
+    colAvgR: "متوسط R",
+    colNet: "الصافي",
+    colDd: "أقصى تراجع (DD)",
+    colViol: "المخالفات",
+    colQuiz: "الاختبار %",
+    sortBy: "ترتيب حسب %s",
+    rowHint: "اختر صفًا لرؤية الصفقات والرسم البياني.",
+    dChart: "الرسم البياني مع صفقات الطالب",
+    chartLoading: "جارٍ تحميل الرسم البياني…",
+    chartFail: "تعذّر تحميل الرسم البياني. يحتاج إلى اتصال بالإنترنت مع المنصة.",
+    chartNoTask: "يحتاج الرسم البياني إلى بيانات المهمة. أدخل رابط المهمة في الأعلى.",
+    chartLegend: "▲ دخول Long · ▼ دخول Short · ● خروج · خط متقطع: وقف الخسارة",
+    dTrades: "الصفقات",
+    dFinished: "تم التسليم",
+    dCandles: "الشموع المعروضة",
+    dEnd: "رأس المال النهائي",
+    dPf: "Profit Factor",
+    dChecksum: "المجموع الاختباري",
+    checksumOk: "سليم",
+    checksumBad: "لا يطابق",
+    dSide: "الاتجاه",
+    dEntry: "الدخول",
+    dExit: "الخروج",
+    dSl: "SL",
+    dTp: "TP",
+    dQty: "الكمية",
+    dLev: "الرافعة",
+    dNet: "النتيجة",
+    dR: "R",
+    dNote: "ملاحظة",
+    long: "Long",
+    short: "Short",
+    noTrades: "لا صفقات.",
+    v_noSl: "بدون وقف خسارة",
+    v_riskOver: "المخاطرة فوق الحد",
+    v_levOver: "الرافعة فوق الحد",
+    v_slWidened: "تم إبعاد وقف الخسارة",
+    v_noNote: "صفقة بدون ملاحظة",
+    trade: "الصفقة %s",
+    csvFile: "lotwise-class",
+    free: "مجاني ومفتوح المصدر",
+    changes: "سجل التغييرات",
+    langSuggest: "تفضّل %s؟",
+    langKeep: "البقاء على هذه اللغة",
+    langSwitch: "تبديل",
+    safetyNoSignals: "لا إشارات ولا نصائح استثمارية",
+    safetyVirtual: "أموال افتراضية",
+    safetyNoOrders: "لا أوامر حقيقية",
+    install: "تثبيت التطبيق",
+    later: "لاحقًا",
+    banner: "ثبّت Lotwise كتطبيق للوصول السريع.",
+    update: "يتوفر تحديث – أعد التحميل",
+    iosTitle: "التثبيت على iPhone",
+    iosBody: "اضغط مشاركة، ثم «إضافة إلى الشاشة الرئيسية».",
+    close: "إغلاق",
+    ask: "أسئلة؟",
+    askShort: "؟",
+    helpTitle: "المساعدة",
+    placeholder: "اسأل عن المخاطرة أو Replay أو اليومية…",
+    send: "اسأل",
+    empty: "ليس لدي إجابة على ذلك. راسلنا من صفحة اتصل بنا.",
+    refuse: "لا يقدّم Lotwise توصيات تداول أو إشارات. يمكنني أن أشرح كيف تحسب مخاطرتك بدلًا من ذلك."
+  },
+  es: {
+    navNews: "Noticias",
+    langAria: "Idioma",
+    navCalc: "Calculadora",
+    navTrade: "Práctica",
+    navJournal: "Diario",
+    navLearn: "Aprender",
+    navMarkets: "Mercados hoy",
+    navTeacher: "Para profesores",
+    navContact: "Contacto",
+    navPrivacy: "Privacidad",
+    bug: "Reportar un error",
+    reportTranslation: "Reportar un problema de traducción",
+    title: "Para profesores",
+    lead: "Crea una tarea de práctica como enlace. Tus alumnos operan sobre gráficos pasados (Replay) con dinero virtual y te envían un archivo de resultado. Sin servidor y sin cuenta: todo funciona en el navegador.",
+    privacyNote: "No se sube nada. La tarea va dentro del enlace. Los resultados te llegan solo como archivos o códigos que tus alumnos te envían ellos mismos.",
+    tabCreate: "Crear tarea",
+    tabReview: "Evaluar resultados",
+    createLead: "Define las reglas. Los alumnos no pueden cambiar estos ajustes.",
+    fTitle: "Título de la tarea",
+    fInstr: "Instrucción (solo texto)",
+    fSchool: "Nombre de la escuela o del curso",
+    fColor: "Color de acento",
+    color_blue: "Azul",
+    color_green: "Verde",
+    color_violet: "Violeta",
+    color_amber: "Ámbar",
+    color_rose: "Rosa",
+    color_teal: "Turquesa",
+    fEx: "Exchange",
+    fExHint: "Solo exchanges con gráficos pasados (Replay).",
+    fSym: "Mercado",
+    fTf: "Temporalidad (duración de una vela)",
+    fStart: "Hora de inicio (UTC)",
+    fN: "Número de velas",
+    fCap: "Capital inicial (USDT)",
+    fRisk: "Riesgo máx. por operación (% de la cuenta)",
+    fLev: "Apalancamiento máx.",
+    fSlReq: "Stop-loss (SL) obligatorio",
+    fOverlay: "Capa de aprendizaje permitida (estructura, FVG, order blocks)",
+    fChapter: "Capítulo para un quiz corto (opcional)",
+    chapterNone: "Sin capítulo",
+    fDue: "Fecha de entrega (opcional, solo se muestra)",
+    create: "Crear enlace",
+    outTitle: "El enlace de tu tarea",
+    linkHint: "Comparte este enlace con tu clase, por ejemplo en el chat de la escuela. Cualquiera con el enlace puede ver la tarea.",
+    copy: "Copiar enlace",
+    copied: "Copiado.",
+    copyFail: "No se pudo copiar: selecciona el texto y cópialo tú.",
+    open: "Abrir como alumno",
+    taskIdLbl: "ID de la tarea",
+    qrAlt: "Código QR con el enlace de la tarea",
+    errTITLE: "Escribe un título (máx. 80 caracteres).",
+    errINSTR: "La instrucción puede tener como máximo 500 caracteres.",
+    errSCHOOL: "El nombre de la escuela puede tener como máximo 40 caracteres.",
+    errCOLOR: "Elige un color de acento.",
+    errEXCHANGE: "Este exchange no tiene gráficos pasados (Replay). Elige otro.",
+    errMARKET: "Este mercado no está disponible en este exchange.",
+    errTIMEFRAME: "Elige una temporalidad.",
+    errSTART: "Elige una hora de inicio válida.",
+    errSTART_FUTURE: "La hora de inicio y todas las velas deben estar en el pasado.",
+    errCANDLES: "Número de velas: un número entero de 20 a 500.",
+    errCAPITAL: "Capital inicial: de 100 a 10.000.000 USDT.",
+    errRISK: "Riesgo máx.: de 0,1 a 10 %.",
+    errLEVERAGE: "Apalancamiento máx.: un número entero de 1 a 125.",
+    errCHAPTER: "Elige un capítulo de la lista.",
+    errDUE: "Escribe una fecha válida.",
+    errFORMAT: "Algo no está bien en los datos.",
+    errQr: "El enlace es demasiado largo para un código QR. Copia el enlace.",
+    revLead: "Añade los archivos de resultado de tus alumnos o pega sus códigos de texto. Solo cuentan los resultados de la misma tarea.",
+    nothingUploaded: "No se sube nada: los archivos se leen solo en este navegador.",
+    revTask: "Enlace o ID de la tarea",
+    revTaskHint: "Vacío: el primer resultado define la tarea.",
+    revFiles: "Archivos de resultado (.json)",
+    revPaste: "O pega los códigos de texto",
+    revAdd: "Añadir códigos",
+    revClear: "Vaciar lista",
+    csv: "Exportar CSV",
+    print: "Imprimir",
+    checksumNote: "La suma de control (checksum) solo muestra cambios accidentales. No protege contra trampas.",
+    taskInfo: "Tarea: %t (ID %i)",
+    taskInfoId: "ID de la tarea: %i",
+    taskFromFirst: "La tarea se tomó del primer resultado.",
+    warnOther: "%n: pertenece a otra tarea (ID %i) – no cuenta.",
+    warnBad: "%n: no es un resultado válido de Lotwise.",
+    warnChecksum: "%n: la suma de control no coincide – el resultado se cambió después de exportarlo.",
+    warnDup: "%n: ya estaba en la lista – reemplazado.",
+    warnTask: "No es un enlace ni un ID de tarea válido.",
+    classTitle: "Resumen de la clase",
+    emptyTable: "Aún no hay resultados.",
+    clsStudents: "Alumnos",
+    clsAvg: "Promedio de la clase",
+    clsTop: "Faltas a las reglas más frecuentes",
+    clsNone: "Sin faltas a las reglas.",
+    colName: "Nombre",
+    colTrades: "Operaciones",
+    colWin: "Tasa de acierto",
+    colAvgR: "R medio",
+    colNet: "Neto",
+    colDd: "DD máx.",
+    colViol: "Faltas",
+    colQuiz: "Quiz %",
+    sortBy: "Ordenar por %s",
+    rowHint: "Elige una fila para ver las operaciones y el gráfico.",
+    dChart: "Gráfico con las operaciones del alumno",
+    chartLoading: "Cargando gráfico…",
+    chartFail: "No se pudo cargar el gráfico. Necesita conexión a internet con el exchange.",
+    chartNoTask: "El gráfico necesita los datos de la tarea. Escribe arriba el enlace de la tarea.",
+    chartLegend: "▲ entrada Long · ▼ entrada Short · ● salida · línea discontinua: stop-loss",
+    dTrades: "Operaciones",
+    dFinished: "Entregado",
+    dCandles: "Velas vistas",
+    dEnd: "Capital final",
+    dPf: "Profit factor",
+    dChecksum: "Suma de control",
+    checksumOk: "ok",
+    checksumBad: "no coincide",
+    dSide: "Dirección",
+    dEntry: "Entrada",
+    dExit: "Salida",
+    dSl: "SL",
+    dTp: "TP",
+    dQty: "Cantidad",
+    dLev: "Apalancamiento",
+    dNet: "Resultado",
+    dR: "R",
+    dNote: "Nota",
+    long: "Long",
+    short: "Short",
+    noTrades: "Sin operaciones.",
+    v_noSl: "Sin stop-loss",
+    v_riskOver: "Riesgo por encima del límite",
+    v_levOver: "Apalancamiento por encima del límite",
+    v_slWidened: "Stop-loss alejado",
+    v_noNote: "Operación sin nota",
+    trade: "Operación %s",
+    csvFile: "lotwise-clase",
+    free: "gratis y de código abierto",
+    changes: "Cambios",
+    langSuggest: "¿Prefieres %s?",
+    langKeep: "Quedarse en este idioma",
+    langSwitch: "Cambiar",
+    safetyNoSignals: "Sin señales ni asesoramiento de inversión",
+    safetyVirtual: "dinero virtual",
+    safetyNoOrders: "sin órdenes reales",
+    install: "Instalar app",
+    later: "Más tarde",
+    banner: "Instala Lotwise como app para acceso rápido.",
+    update: "Actualización disponible – recargar",
+    iosTitle: "Instalar en iPhone",
+    iosBody: "Toca Compartir y luego «Añadir a pantalla de inicio».",
+    close: "Cerrar",
+    ask: "¿Preguntas?",
+    askShort: "?",
+    helpTitle: "Ayuda",
+    placeholder: "Pregunta sobre riesgo, Replay, diario…",
+    send: "Preguntar",
+    empty: "No tengo respuesta para eso. Escríbenos en la página de Contacto.",
+    refuse: "Lotwise no da recomendaciones ni señales de trading. Puedo explicarte cómo calcular tu riesgo."
+  },
+  ru: {
+    navNews: "Новости",
+    langAria: "Язык",
+    navCalc: "Калькулятор",
+    navTrade: "Практика",
+    navJournal: "Журнал",
+    navLearn: "Обучение",
+    navMarkets: "Рынки сегодня",
+    navTeacher: "Для преподавателей",
+    navContact: "Контакты",
+    navPrivacy: "Конфиденциальность",
+    bug: "Сообщить об ошибке",
+    reportTranslation: "Сообщить о проблеме с переводом",
+    title: "Для преподавателей",
+    lead: "Создайте учебное задание в виде ссылки. Ученики торгуют на прошлых графиках (Replay) виртуальными деньгами и присылают вам файл с результатом. Без сервера и без аккаунта: всё работает в браузере.",
+    privacyNote: "Ничего не загружается на сервер. Задание хранится в самой ссылке. Результаты приходят к вам только как файлы или коды, которые ученики сами вам отправляют.",
+    tabCreate: "Создать задание",
+    tabReview: "Проверить результаты",
+    createLead: "Задайте правила. Ученики не могут менять эти настройки.",
+    fTitle: "Название задания",
+    fInstr: "Инструкция (только текст)",
+    fSchool: "Название школы или курса",
+    fColor: "Цвет акцента",
+    color_blue: "Синий",
+    color_green: "Зелёный",
+    color_violet: "Фиолетовый",
+    color_amber: "Янтарный",
+    color_rose: "Розовый",
+    color_teal: "Бирюзовый",
+    fEx: "Биржа",
+    fExHint: "Только биржи с прошлыми графиками (Replay).",
+    fSym: "Рынок",
+    fTf: "Таймфрейм (длина свечи)",
+    fStart: "Время начала (UTC)",
+    fN: "Количество свечей",
+    fCap: "Стартовый капитал (USDT)",
+    fRisk: "Макс. риск на сделку (% счёта)",
+    fLev: "Макс. плечо",
+    fSlReq: "Стоп-лосс (SL) обязателен",
+    fOverlay: "Учебный слой разрешён (структура, FVG, order blocks)",
+    fChapter: "Глава курса для короткого теста (необязательно)",
+    chapterNone: "Без главы",
+    fDue: "Срок сдачи (необязательно, только для показа)",
+    create: "Создать ссылку",
+    outTitle: "Ссылка на задание",
+    linkHint: "Поделитесь ссылкой с классом, например в школьном чате. Любой, у кого есть ссылка, видит задание.",
+    copy: "Копировать ссылку",
+    copied: "Скопировано.",
+    copyFail: "Не удалось скопировать – выделите текст и скопируйте вручную.",
+    open: "Открыть как ученик",
+    taskIdLbl: "ID задания",
+    qrAlt: "QR-код со ссылкой на задание",
+    errTITLE: "Введите название (макс. 80 символов).",
+    errINSTR: "Инструкция – не более 500 символов.",
+    errSCHOOL: "Название школы – не более 40 символов.",
+    errCOLOR: "Выберите цвет акцента.",
+    errEXCHANGE: "У этой биржи нет прошлых графиков (Replay). Выберите другую.",
+    errMARKET: "Этого рынка нет на этой бирже.",
+    errTIMEFRAME: "Выберите таймфрейм.",
+    errSTART: "Выберите корректное время начала.",
+    errSTART_FUTURE: "Время начала и все свечи должны быть в прошлом.",
+    errCANDLES: "Количество свечей: целое число от 20 до 500.",
+    errCAPITAL: "Стартовый капитал: от 100 до 10 000 000 USDT.",
+    errRISK: "Макс. риск: от 0,1 до 10 %.",
+    errLEVERAGE: "Макс. плечо: целое число от 1 до 125.",
+    errCHAPTER: "Выберите главу из списка.",
+    errDUE: "Введите корректную дату.",
+    errFORMAT: "Во вводе что-то не так.",
+    errQr: "Ссылка слишком длинная для QR-кода. Скопируйте ссылку.",
+    revLead: "Добавьте файлы результатов учеников или вставьте их текстовые коды. Учитываются только результаты по тому же заданию.",
+    nothingUploaded: "Ничего не загружается – файлы читаются только в этом браузере.",
+    revTask: "Ссылка или ID задания",
+    revTaskHint: "Пусто: задание определяет первый результат.",
+    revFiles: "Файлы результатов (.json)",
+    revPaste: "Или вставьте текстовые коды",
+    revAdd: "Добавить коды",
+    revClear: "Очистить список",
+    csv: "Экспорт CSV",
+    print: "Печать",
+    checksumNote: "Контрольная сумма (checksum) показывает только случайные изменения. Это не защита от списывания.",
+    taskInfo: "Задание: %t (ID %i)",
+    taskInfoId: "ID задания: %i",
+    taskFromFirst: "Задание взято из первого результата.",
+    warnOther: "%n: относится к другому заданию (ID %i) – не учитывается.",
+    warnBad: "%n: это не корректный результат Lotwise.",
+    warnChecksum: "%n: контрольная сумма не совпадает – результат изменён после экспорта.",
+    warnDup: "%n: уже был в списке – заменён.",
+    warnTask: "Это не корректная ссылка или ID задания.",
+    classTitle: "Обзор класса",
+    emptyTable: "Результатов пока нет.",
+    clsStudents: "Ученики",
+    clsAvg: "Среднее по классу",
+    clsTop: "Частые нарушения правил",
+    clsNone: "Нарушений правил нет.",
+    colName: "Имя",
+    colTrades: "Сделки",
+    colWin: "Доля прибыльных",
+    colAvgR: "Средний R",
+    colNet: "Итог",
+    colDd: "Макс. DD",
+    colViol: "Нарушения",
+    colQuiz: "Тест %",
+    sortBy: "Сортировать по: %s",
+    rowHint: "Выберите строку, чтобы увидеть сделки и график.",
+    dChart: "График со сделками ученика",
+    chartLoading: "Загрузка графика…",
+    chartFail: "Не удалось загрузить график. Нужно интернет-соединение с биржей.",
+    chartNoTask: "Для графика нужны данные задания. Введите ссылку на задание выше.",
+    chartLegend: "▲ вход Long · ▼ вход Short · ● выход · пунктир: стоп-лосс",
+    dTrades: "Сделки",
+    dFinished: "Сдано",
+    dCandles: "Просмотрено свечей",
+    dEnd: "Итоговый капитал",
+    dPf: "Profit factor",
+    dChecksum: "Контрольная сумма",
+    checksumOk: "ок",
+    checksumBad: "не совпадает",
+    dSide: "Направление",
+    dEntry: "Вход",
+    dExit: "Выход",
+    dSl: "SL",
+    dTp: "TP",
+    dQty: "Объём",
+    dLev: "Плечо",
+    dNet: "Результат",
+    dR: "R",
+    dNote: "Заметка",
+    long: "Long",
+    short: "Short",
+    noTrades: "Сделок нет.",
+    v_noSl: "Без стоп-лосса",
+    v_riskOver: "Риск выше лимита",
+    v_levOver: "Плечо выше лимита",
+    v_slWidened: "Стоп-лосс отодвинут дальше",
+    v_noNote: "Сделка без заметки",
+    trade: "Сделка %s",
+    csvFile: "lotwise-klass",
+    free: "бесплатно и с открытым исходным кодом",
+    changes: "Изменения",
+    langSuggest: "Предпочитаете %s?",
+    langKeep: "Остаться на этом языке",
+    langSwitch: "Переключить",
+    safetyNoSignals: "Без сигналов и инвестиционных рекомендаций",
+    safetyVirtual: "виртуальные деньги",
+    safetyNoOrders: "без реальных ордеров",
+    install: "Установить приложение",
+    later: "Позже",
+    banner: "Установите Lotwise как приложение для быстрого доступа.",
+    update: "Доступно обновление – перезагрузить",
+    iosTitle: "Установка на iPhone",
+    iosBody: "Нажмите «Поделиться», затем «На экран „Домой“».",
+    close: "Закрыть",
+    ask: "Вопросы?",
+    askShort: "?",
+    helpTitle: "Справка",
+    placeholder: "Спросите о риске, Replay, журнале…",
+    send: "Спросить",
+    empty: "У меня нет ответа на это. Напишите нам на странице «Контакты».",
+    refuse: "Lotwise не даёт торговых рекомендаций и сигналов. Могу объяснить, как рассчитать риск."
+  },
+  pt: {
+    navNews: "Notícias",
+    langAria: "Idioma",
+    navCalc: "Calculadora",
+    navTrade: "Prática",
+    navJournal: "Diário",
+    navLearn: "Aprender",
+    navMarkets: "Mercados hoje",
+    navTeacher: "Para professores",
+    navContact: "Contato",
+    navPrivacy: "Privacidade",
+    bug: "Reportar um bug",
+    reportTranslation: "Reportar problema de tradução",
+    title: "Para professores",
+    lead: "Crie uma tarefa de prática como link. Seus alunos operam em gráficos passados (Replay) com dinheiro virtual e enviam a você um arquivo de resultado. Sem servidor e sem conta: tudo roda no navegador.",
+    privacyNote: "Nada é enviado. A tarefa fica dentro do próprio link. Os resultados chegam a você só como arquivos ou códigos que os alunos enviam por conta própria.",
+    tabCreate: "Criar tarefa",
+    tabReview: "Avaliar resultados",
+    createLead: "Defina as regras. Os alunos não podem mudar essas configurações.",
+    fTitle: "Título da tarefa",
+    fInstr: "Instrução (só texto)",
+    fSchool: "Nome da escola ou do curso",
+    fColor: "Cor de destaque",
+    color_blue: "Azul",
+    color_green: "Verde",
+    color_violet: "Violeta",
+    color_amber: "Âmbar",
+    color_rose: "Rosa",
+    color_teal: "Turquesa",
+    fEx: "Corretora",
+    fExHint: "Só corretoras com gráficos passados (Replay).",
+    fSym: "Mercado",
+    fTf: "Tempo gráfico (duração de um candle)",
+    fStart: "Horário de início (UTC)",
+    fN: "Número de candles",
+    fCap: "Capital inicial (USDT)",
+    fRisk: "Risco máx. por trade (% da conta)",
+    fLev: "Alavancagem máx.",
+    fSlReq: "Stop-loss (SL) obrigatório",
+    fOverlay: "Camada de aprendizado permitida (estrutura, FVG, order blocks)",
+    fChapter: "Capítulo para um quiz curto (opcional)",
+    chapterNone: "Sem capítulo",
+    fDue: "Prazo de entrega (opcional, só exibição)",
+    create: "Criar link",
+    outTitle: "O link da sua tarefa",
+    linkHint: "Compartilhe este link com sua turma, por exemplo no chat da escola. Qualquer pessoa com o link vê a tarefa.",
+    copy: "Copiar link",
+    copied: "Copiado.",
+    copyFail: "Não foi possível copiar – selecione o texto e copie manualmente.",
+    open: "Abrir como aluno",
+    taskIdLbl: "ID da tarefa",
+    qrAlt: "QR code com o link da tarefa",
+    errTITLE: "Digite um título (máx. 80 caracteres).",
+    errINSTR: "A instrução pode ter no máximo 500 caracteres.",
+    errSCHOOL: "O nome da escola pode ter no máximo 40 caracteres.",
+    errCOLOR: "Escolha uma cor de destaque.",
+    errEXCHANGE: "Esta corretora não tem gráficos passados (Replay). Escolha outra.",
+    errMARKET: "Este mercado não está disponível nesta corretora.",
+    errTIMEFRAME: "Escolha um tempo gráfico.",
+    errSTART: "Escolha um horário de início válido.",
+    errSTART_FUTURE: "O horário de início e todos os candles precisam estar no passado.",
+    errCANDLES: "Número de candles: número inteiro de 20 a 500.",
+    errCAPITAL: "Capital inicial: de 100 a 10.000.000 USDT.",
+    errRISK: "Risco máx.: de 0,1 a 10 %.",
+    errLEVERAGE: "Alavancagem máx.: número inteiro de 1 a 125.",
+    errCHAPTER: "Escolha um capítulo da lista.",
+    errDUE: "Digite uma data válida.",
+    errFORMAT: "Há algo errado nos dados.",
+    errQr: "O link é longo demais para um QR code. Copie o link.",
+    revLead: "Adicione os arquivos de resultado dos alunos ou cole os códigos de texto. Só contam resultados da mesma tarefa.",
+    nothingUploaded: "Nada é enviado – os arquivos são lidos só neste navegador.",
+    revTask: "Link ou ID da tarefa",
+    revTaskHint: "Vazio: o primeiro resultado define a tarefa.",
+    revFiles: "Arquivos de resultado (.json)",
+    revPaste: "Ou cole os códigos de texto",
+    revAdd: "Adicionar códigos",
+    revClear: "Limpar lista",
+    csv: "Exportar CSV",
+    print: "Imprimir",
+    checksumNote: "A soma de verificação (checksum) só mostra mudanças acidentais. Não é proteção contra cola.",
+    taskInfo: "Tarefa: %t (ID %i)",
+    taskInfoId: "ID da tarefa: %i",
+    taskFromFirst: "A tarefa foi tirada do primeiro resultado.",
+    warnOther: "%n: pertence a outra tarefa (ID %i) – não conta.",
+    warnBad: "%n: não é um resultado válido da Lotwise.",
+    warnChecksum: "%n: a soma de verificação não confere – o resultado foi alterado depois da exportação.",
+    warnDup: "%n: já estava na lista – substituído.",
+    warnTask: "Não é um link nem um ID de tarefa válido.",
+    classTitle: "Visão geral da turma",
+    emptyTable: "Ainda sem resultados.",
+    clsStudents: "Alunos",
+    clsAvg: "Média da turma",
+    clsTop: "Quebras de regra mais comuns",
+    clsNone: "Nenhuma quebra de regra.",
+    colName: "Nome",
+    colTrades: "Trades",
+    colWin: "Taxa de acerto",
+    colAvgR: "R médio",
+    colNet: "Líquido",
+    colDd: "DD máx.",
+    colViol: "Quebras de regra",
+    colQuiz: "Quiz %",
+    sortBy: "Ordenar por %s",
+    rowHint: "Escolha uma linha para ver os trades e o gráfico.",
+    dChart: "Gráfico com os trades do aluno",
+    chartLoading: "Carregando gráfico…",
+    chartFail: "Não foi possível carregar o gráfico. É preciso conexão com a internet até a corretora.",
+    chartNoTask: "O gráfico precisa dos dados da tarefa. Cole o link da tarefa acima.",
+    chartLegend: "▲ entrada Long · ▼ entrada Short · ● saída · linha tracejada: stop-loss",
+    dTrades: "Trades",
+    dFinished: "Entregue",
+    dCandles: "Candles vistos",
+    dEnd: "Capital final",
+    dPf: "Profit factor",
+    dChecksum: "Soma de verificação",
+    checksumOk: "ok",
+    checksumBad: "não confere",
+    dSide: "Direção",
+    dEntry: "Entrada",
+    dExit: "Saída",
+    dSl: "SL",
+    dTp: "TP",
+    dQty: "Quantidade",
+    dLev: "Alavancagem",
+    dNet: "Resultado",
+    dR: "R",
+    dNote: "Nota",
+    long: "Long",
+    short: "Short",
+    noTrades: "Sem trades.",
+    v_noSl: "Sem stop-loss",
+    v_riskOver: "Risco acima do limite",
+    v_levOver: "Alavancagem acima do limite",
+    v_slWidened: "Stop-loss afastado",
+    v_noNote: "Trade sem nota",
+    trade: "Trade %s",
+    csvFile: "lotwise-turma",
+    free: "grátis e código aberto",
+    changes: "Alterações",
+    langSuggest: "Prefere %s?",
+    langKeep: "Permanecer neste idioma",
+    langSwitch: "Trocar",
+    safetyNoSignals: "Sem sinais nem recomendação de investimento",
+    safetyVirtual: "dinheiro virtual",
+    safetyNoOrders: "sem ordens reais",
+    install: "Instalar app",
+    later: "Depois",
+    banner: "Instale o Lotwise como app para acesso rápido.",
+    update: "Atualização disponível – recarregar",
+    iosTitle: "Instalar no iPhone",
+    iosBody: "Toque em Compartilhar e depois em «Adicionar à Tela de Início».",
+    close: "Fechar",
+    ask: "Dúvidas?",
+    askShort: "?",
+    helpTitle: "Ajuda",
+    placeholder: "Pergunte sobre risco, Replay, diário…",
+    send: "Perguntar",
+    empty: "Não tenho resposta para isso. Escreva na página de Contato.",
+    refuse: "O Lotwise não dá recomendações nem sinais de trading. Posso explicar como calcular seu risco."
+  }
+};
+let pageLang = (document.documentElement.getAttribute("lang") || "en").toLowerCase();
+if (pageLang.indexOf("pt") === 0) pageLang = "pt"; else pageLang = pageLang.slice(0, 2);
+let lang = T[pageLang] ? pageLang : "en";
+try { localStorage.setItem("tc_lang", lang); } catch (e) {}
+const t = k => (T[lang] && T[lang][k]) || T.en[k] || k;
+document.querySelectorAll("[data-i18n]").forEach(el => { el.textContent = t(el.dataset.i18n); });
+</script>
+
+<script src="../lotwise-lang.js"></script>
+<script src="../migrate.js"></script>
+<script src="../lotwise-pwa.js"></script>
+<script src="../lotwise-native.js"></script>
+<script src="../engine.js"></script>
+<script src="../paper.js"></script>
+<script src="../teacher-core.js"></script>
+<script src="../vendor/qrcode.js"></script>
+<script src="/teacher/teacher-app.js"></script>
+<script src="../lotwise-config.js"></script>
+<script src="../help-data.js"></script>
+<script src="../lotwise-chat.js"></script>
+<script src="../lotwise-help.js"></script>
+</body>
+</html>
