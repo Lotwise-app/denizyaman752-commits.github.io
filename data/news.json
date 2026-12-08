@@ -1,7 +1,142 @@
 {
-  "fetchedAt": "2026-12-08T10:59:24.441Z",
+  "fetchedAt": "2026-12-08T12:00:46.119Z",
   "count": 100,
   "items": [
+    {
+      "title": "EU Proposes Ban on KuCoin in New Russia Sanctions Package: Report",
+      "source": "Decrypt",
+      "sourceId": "decrypt",
+      "link": "https://decrypt.co/384809/eu-proposes-ban-on-kucoin-in-new-russia-sanctions-package-report",
+      "publishedAt": "2026-12-08T11:59:29.000Z",
+      "lang": "en",
+      "topics": [
+        "regulation"
+      ]
+    },
+    {
+      "title": "Fed Kararı Öncesi Bitcoin ve Ethereum’da Düşüşe Karşı Korunma Pahalılaştı",
+      "source": "Koin Bülteni",
+      "sourceId": "koinbulteni",
+      "link": "https://koinbulteni.com/fed-karari-oncesi-bitcoin-ve-ethereumda-dususe-karsi-korunma-pahalilasti-294398.html",
+      "publishedAt": "2026-12-08T11:54:29.000Z",
+      "lang": "tr",
+      "topics": [
+        "btc",
+        "eth",
+        "macro"
+      ]
+    },
+    {
+      "title": "XRP Ledger's quantum-security push reaches third signature system in five days",
+      "source": "CoinDesk",
+      "sourceId": "coindesk",
+      "link": "https://www.coindesk.com/tech/2026/12/08/xrp-ledger-s-quantum-security-push-reaches-third-signature-system-in-five-days",
+      "publishedAt": "2026-12-08T11:39:43.000Z",
+      "lang": "en",
+      "topics": [
+        "altcoins"
+      ]
+    },
+    {
+      "title": "Vazamento na carteira de Bitcoin Bitkey expõe 1.108 endereços de clientes, além de telefones e e-mails",
+      "source": "Livecoins",
+      "sourceId": "livecoins",
+      "link": "https://livecoins.com.br/vazamento-na-carteira-de-bitcoin-bitkey-expoe-1-108-enderecos-de-clientes-alem-de-telefones-e-e-mails",
+      "publishedAt": "2026-12-08T11:38:30.000Z",
+      "lang": "pt",
+      "topics": [
+        "btc"
+      ]
+    },
+    {
+      "title": "Bitcoin little changed as ETF inflows return and fear lingers in options before Fed decision",
+      "source": "CoinDesk",
+      "sourceId": "coindesk",
+      "link": "https://www.coindesk.com/markets/2026/12/08/bitcoin-little-changed-as-etf-inflows-return-and-fear-lingers-in-options-before-fed-decision",
+      "publishedAt": "2026-12-08T11:37:00.000Z",
+      "lang": "en",
+      "topics": [
+        "btc",
+        "macro"
+      ]
+    },
+    {
+      "title": "Mining Americas Announces Mineral Resource Update for Open Pit Mineralization at the Copperstone Gold Project",
+      "source": "Yahoo Finance GC=F",
+      "sourceId": "yahoo-gcf",
+      "link": "https://finance.yahoo.com/markets/commodities/articles/mining-americas-announces-mineral-open-113000035.html?.tsrc=rss",
+      "publishedAt": "2026-12-08T11:30:00.000Z",
+      "lang": "en",
+      "topics": [
+        "gold"
+      ]
+    },
+    {
+      "title": "DBS выпустил токенизированное золото для розничных клиентов",
+      "source": "ForkLog",
+      "sourceId": "forklog",
+      "link": "https://forklog.com/dbs-vypustil-tokenizirovannoe-zoloto-dlya-roznichnyh-klientov",
+      "publishedAt": "2026-12-08T11:30:00.000Z",
+      "lang": "ru",
+      "topics": [
+        "gold"
+      ]
+    },
+    {
+      "title": "While bitcoin races to address quantum risk , only 8% of European banks have a plan in motion",
+      "source": "CoinDesk",
+      "sourceId": "coindesk",
+      "link": "https://www.coindesk.com/markets/2026/12/08/while-bitcoin-races-to-address-quantum-risk-only-8-of-european-banks-have-a-plan-in-motion",
+      "publishedAt": "2026-12-08T11:15:07.000Z",
+      "lang": "en",
+      "topics": [
+        "btc"
+      ]
+    },
+    {
+      "title": "Gold Price Today on December 08, 2026",
+      "source": "Yahoo Finance GC=F",
+      "sourceId": "yahoo-gcf",
+      "link": "https://www.usatoday.com/story/money/investing/2026/12/08/gold-price-on-december-08-2026/93141103007/?.tsrc=rss",
+      "publishedAt": "2026-12-08T11:09:21.000Z",
+      "lang": "en",
+      "topics": [
+        "gold"
+      ]
+    },
+    {
+      "title": "ApeChain plans restart after $9.9M exploit and OpenAI security checks",
+      "source": "Cointelegraph",
+      "sourceId": "cointelegraph",
+      "link": "https://cointelegraph.com/news/apechain-restart-following-ai-cybersecurity-checks?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "publishedAt": "2026-12-08T11:00:47.000Z",
+      "lang": "en",
+      "topics": [
+        "exchanges"
+      ]
+    },
+    {
+      "title": "Southern Cross Gold Drills 0.9 m @ 17.4 g/t Gold, 1.6 km Below Surface at Rising Sun",
+      "source": "Yahoo Finance GC=F",
+      "sourceId": "yahoo-gcf",
+      "link": "https://finance.yahoo.com/markets/commodities/articles/southern-cross-gold-drills-0-110000781.html?.tsrc=rss",
+      "publishedAt": "2026-12-08T11:00:00.000Z",
+      "lang": "en",
+      "topics": [
+        "gold"
+      ]
+    },
+    {
+      "title": "La Capa Base: Estoy cansado de escuchar que Bitcoin ha muerto… Otra vez",
+      "source": "CriptoNoticias",
+      "sourceId": "criptonoticias",
+      "link": "https://www.criptonoticias.com/opinion/capa-base-estoy-cansado-escuchar-bitcoin-ha-muerto",
+      "publishedAt": "2026-12-08T11:00:00.000Z",
+      "lang": "es",
+      "topics": [
+        "btc"
+      ]
+    },
     {
       "title": "Jack Dorsey-Backed Bitcoin Wallet Bitkey Hit by Shipping Partner Data Breach",
       "source": "Decrypt",
@@ -393,6 +528,17 @@
       "lang": "en",
       "topics": [
         "silver",
+        "macro"
+      ]
+    },
+    {
+      "title": "US Dollar Price Forecast: DXY Holds 104.56 Before the Fed as EUR/USD, GBP/USD Stall",
+      "source": "Yahoo Finance GC=F",
+      "sourceId": "yahoo-gcf",
+      "link": "https://finance.yahoo.com/markets/currencies/articles/us-dollar-price-forecast-dxy-064500110.html?.tsrc=rss",
+      "publishedAt": "2026-12-08T06:45:00.000Z",
+      "lang": "en",
+      "topics": [
         "macro"
       ]
     },
@@ -978,152 +1124,6 @@
       "lang": "en",
       "topics": [
         "btc"
-      ]
-    },
-    {
-      "title": "Zcash desafía la caída de bitcoin y acumula dos años de ganancias",
-      "source": "CriptoNoticias",
-      "sourceId": "criptonoticias",
-      "link": "https://www.criptonoticias.com/mercados/zcash-desafia-caida-bitcoin-acumula-dos-anos-ganancias",
-      "publishedAt": "2026-12-07T19:46:40.000Z",
-      "lang": "es",
-      "topics": [
-        "btc"
-      ]
-    },
-    {
-      "title": "Poland outbuys China for gold in 2026 as Russia and Turkey sell",
-      "source": "Yahoo Finance GC=F",
-      "sourceId": "yahoo-gcf",
-      "link": "https://www.intellinews.com/poland-outbuys-china-for-gold-in-2026-as-russia-and-turkey-sell/?.tsrc=rss",
-      "publishedAt": "2026-12-07T19:36:34.000Z",
-      "lang": "en",
-      "topics": [
-        "gold"
-      ]
-    },
-    {
-      "title": "Nestlé Probes Breach as Hackers Demand $80 Million in Bitcoin or Monero",
-      "source": "Decrypt",
-      "sourceId": "decrypt",
-      "link": "https://decrypt.co/384761/nestle-probes-breach-hackers-demand-80-million-bitcoin-monero",
-      "publishedAt": "2026-12-07T19:33:43.000Z",
-      "lang": "en",
-      "topics": [
-        "btc",
-        "exchanges"
-      ]
-    },
-    {
-      "title": "Bitcoin treasury firm Empery Digital sells remaining BTC to prioritize AI investments",
-      "source": "The Block",
-      "sourceId": "theblock",
-      "link": "https://www.theblock.co/news/business/2026-12-07-bitcoin-treasury-firm-empery-digital-sells-remaining-btc-451139",
-      "publishedAt": "2026-12-07T19:33:03.000Z",
-      "lang": "en",
-      "topics": [
-        "btc",
-        "macro"
-      ]
-    },
-    {
-      "title": "Too early for Supreme Court intervention, Kalshi says, citing CFTC rulemakings",
-      "source": "CoinDesk",
-      "sourceId": "coindesk",
-      "link": "https://www.coindesk.com/policy/2026/12/07/too-early-for-supreme-court-intervention-kalshi-says-citing-cftc-rulemakings",
-      "publishedAt": "2026-12-07T19:09:10.000Z",
-      "lang": "en",
-      "topics": [
-        "regulation"
-      ]
-    },
-    {
-      "title": "Creador de BitTorrent propone firmas poscuánticas más pequeñas para Bitcoin",
-      "source": "CriptoNoticias",
-      "sourceId": "criptonoticias",
-      "link": "https://www.criptonoticias.com/tecnologia/creador-bittorrent-firmas-poscuanticas-pequenas-bitcoin",
-      "publishedAt": "2026-12-07T18:57:52.000Z",
-      "lang": "es",
-      "topics": [
-        "btc"
-      ]
-    },
-    {
-      "title": "Bitcoin já caiu mais de 50% em sete ocasiões, mas se recuperou em seis delas, lembra especialista da Bloomberg em ETFs",
-      "source": "Livecoins",
-      "sourceId": "livecoins",
-      "link": "https://livecoins.com.br/bitcoin-ja-caiu-mais-de-50-em-sete-ocasioes-mas-se-recuperou-em-seis-delas-lembra-especialista-da-bloomberg-em-etfs",
-      "publishedAt": "2026-12-07T18:43:14.000Z",
-      "lang": "pt",
-      "topics": [
-        "btc"
-      ]
-    },
-    {
-      "title": "Bitcoin’de Kuantuma Karşı 1 Dolarlık Deneme: İşlem Ana Ağda Yapıldı",
-      "source": "Koin Bülteni",
-      "sourceId": "koinbulteni",
-      "link": "https://koinbulteni.com/bitcoinde-kuantuma-karsi-1-dolarlik-deneme-islem-ana-agda-yapildi-294317.html",
-      "publishedAt": "2026-12-07T18:42:00.000Z",
-      "lang": "tr",
-      "topics": [
-        "btc"
-      ]
-    },
-    {
-      "title": "DeFi Development extends Solana buying streak to 13 weeks as DFDV shares fall",
-      "source": "The Block",
-      "sourceId": "theblock",
-      "link": "https://www.theblock.co/news/business/2026-12-07-defi-development-extends-solana-buying-streak-13-weeks-dfdv-shares-fall-451134",
-      "publishedAt": "2026-12-07T18:40:03.000Z",
-      "lang": "en",
-      "topics": [
-        "altcoins"
-      ]
-    },
-    {
-      "title": "«Ahora me quedé sin stablecoins»: fundador de Binance acumula bitcoin en plena crisis",
-      "source": "CriptoNoticias",
-      "sourceId": "criptonoticias",
-      "link": "https://www.criptonoticias.com/mercados/ahora-stablecoins-fundador-binance-bitcoin",
-      "publishedAt": "2026-12-07T18:29:27.000Z",
-      "lang": "es",
-      "topics": [
-        "btc",
-        "exchanges"
-      ]
-    },
-    {
-      "title": "Quantum-safe bitcoin payments now cost about $1, down from as much as $200",
-      "source": "CoinDesk",
-      "sourceId": "coindesk",
-      "link": "https://www.coindesk.com/tech/2026/12/07/quantum-safe-bitcoin-payments-now-cost-about-usd1-down-from-as-much-as-usd200",
-      "publishedAt": "2026-12-07T18:23:11.000Z",
-      "lang": "en",
-      "topics": [
-        "btc"
-      ]
-    },
-    {
-      "title": "Tesla Stock Crashes as SpaceX Merger Talks End—What Happens to Their $1.4 Billion in Bitcoin?",
-      "source": "Decrypt",
-      "sourceId": "decrypt",
-      "link": "https://decrypt.co/384723/tesla-stock-crashes-spacex-merger-talks-end-what-happens-bitcoin",
-      "publishedAt": "2026-12-07T18:16:03.000Z",
-      "lang": "en",
-      "topics": [
-        "btc"
-      ]
-    },
-    {
-      "title": "How to Identify Gold Scams: What Consumers Should Know Before Buying Gold",
-      "source": "Yahoo Finance GC=F",
-      "sourceId": "yahoo-gcf",
-      "link": "https://finance.yahoo.com/markets/commodities/articles/identify-gold-scams-consumers-know-181600853.html?.tsrc=rss",
-      "publishedAt": "2026-12-07T18:16:00.000Z",
-      "lang": "en",
-      "topics": [
-        "gold"
       ]
     }
   ]
