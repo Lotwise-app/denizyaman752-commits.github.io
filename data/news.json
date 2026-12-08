@@ -1,7 +1,141 @@
 {
-  "fetchedAt": "2026-12-08T13:48:10.007Z",
+  "fetchedAt": "2026-12-08T14:55:19.835Z",
   "count": 100,
   "items": [
+    {
+      "title": "Ethena to lend USDT against bitcoin, ether and gold as Tether plans investment",
+      "source": "The Block",
+      "sourceId": "theblock",
+      "link": "https://www.theblock.co/news/business/2026-12-08-ethena-to-lend-usdt-against-bitcoin-ether-and-gold-as-tether-plans-investment-451491",
+      "publishedAt": "2026-12-08T14:43:16.000Z",
+      "lang": "en",
+      "topics": [
+        "btc",
+        "eth",
+        "gold"
+      ]
+    },
+    {
+      "title": "La banca europea estrena stablecoin en Ethereum: lo que revela su «letra pequeña»",
+      "source": "CriptoNoticias",
+      "sourceId": "criptonoticias",
+      "link": "https://www.criptonoticias.com/regulacion/banca-europea-estrena-stablecoin-ethereum-qivalis-eurqi-letra-pequena",
+      "publishedAt": "2026-12-08T14:40:44.000Z",
+      "lang": "es",
+      "topics": [
+        "eth"
+      ]
+    },
+    {
+      "title": "Canada’s trade surplus shrinks as aircraft and gold exports drive October decline",
+      "source": "Yahoo Finance GC=F",
+      "sourceId": "yahoo-gcf",
+      "link": "https://finance.yahoo.com/economy/policy/articles/canada-trade-surplus-shrinks-aircraft-143210251.html?.tsrc=rss",
+      "publishedAt": "2026-12-08T14:32:10.000Z",
+      "lang": "en",
+      "topics": [
+        "gold"
+      ]
+    },
+    {
+      "title": "Energy minister invites international gold mining companies to invest in Turkey",
+      "source": "Yahoo Finance GC=F",
+      "sourceId": "yahoo-gcf",
+      "link": "https://www.intellinews.com/energy-minister-invites-international-gold-mining-companies-to-invest-in-turkey/?.tsrc=rss",
+      "publishedAt": "2026-12-08T14:21:27.000Z",
+      "lang": "en",
+      "topics": [
+        "gold"
+      ]
+    },
+    {
+      "title": "ECB to start Pontes testing on May 3, 2027, as participants reach 34",
+      "source": "Cointelegraph",
+      "sourceId": "cointelegraph",
+      "link": "https://cointelegraph.com/news/ecb-sets-may-2027-testing-campaign-pontes?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "publishedAt": "2026-12-08T14:20:01.000Z",
+      "lang": "en",
+      "topics": [
+        "macro"
+      ]
+    },
+    {
+      "title": "Binance anuncia remoção de quatro criptomoedas e dá prazo para retirada",
+      "source": "Livecoins",
+      "sourceId": "livecoins",
+      "link": "https://livecoins.com.br/binance-anuncia-remocao-de-quatro-criptomoedas-e-da-prazo-para-retirada",
+      "publishedAt": "2026-12-08T14:19:35.000Z",
+      "lang": "pt",
+      "topics": [
+        "exchanges"
+      ]
+    },
+    {
+      "title": "Gold Prices Today: What Investors Need to Know About Gold’s Latest Move",
+      "source": "Yahoo Finance GC=F",
+      "sourceId": "yahoo-gcf",
+      "link": "https://247wallst.com/investing/2026/12/08/gold-prices-today-what-investors-need-to-know-about-golds-latest-move/?.tsrc=rss",
+      "publishedAt": "2026-12-08T14:18:14.000Z",
+      "lang": "en",
+      "topics": [
+        "gold"
+      ]
+    },
+    {
+      "title": "Why Iamgold Owners Should Worry If Gold Keeps Falling",
+      "source": "Yahoo Finance GC=F",
+      "sourceId": "yahoo-gcf",
+      "link": "https://www.trefis.com/stock/iag/articles/632120/why-iamgold-owners-should-worry-if-gold-keeps-falling/2026-12-08?.tsrc=rss",
+      "publishedAt": "2026-12-08T14:12:51.000Z",
+      "lang": "en",
+      "topics": [
+        "gold"
+      ]
+    },
+    {
+      "title": "Gold Faces Downside Risks as Trump’s Iran Exit Strategy Remains Unclear",
+      "source": "Investing.com Commodities",
+      "sourceId": "investing-commodities",
+      "link": "https://www.investing.com/analysis/gold-faces-downside-risks-as-trumps-iran-exit-strategy-remains-unclear-200693128",
+      "publishedAt": "2026-12-08T14:11:00.000Z",
+      "lang": "en",
+      "topics": [
+        "gold"
+      ]
+    },
+    {
+      "title": "Bitcoin está perdiendo algo más que su precio",
+      "source": "CriptoNoticias",
+      "sourceId": "criptonoticias",
+      "link": "https://www.criptonoticias.com/mercados/bitcoin-esta-perdiendo-algo-mas-su-precio",
+      "publishedAt": "2026-12-08T14:08:25.000Z",
+      "lang": "es",
+      "topics": [
+        "btc"
+      ]
+    },
+    {
+      "title": "Xtra-Gold Intersects 89.0 m at 0.97 g/t Au and 53.5 m at 0.90 g/t Au in Resource Expansion Drilling at the Gold Mountain Deposit, Kibi Gold Project, Ghana",
+      "source": "Yahoo Finance GC=F",
+      "sourceId": "yahoo-gcf",
+      "link": "https://finance.yahoo.com/markets/commodities/articles/xtra-gold-intersects-89-0-140000033.html?.tsrc=rss",
+      "publishedAt": "2026-12-08T14:00:00.000Z",
+      "lang": "en",
+      "topics": [
+        "gold"
+      ]
+    },
+    {
+      "title": "Tether plans to bring stablecoins and tokenized gold deeper into DeFi with Ethena investment",
+      "source": "CoinDesk",
+      "sourceId": "coindesk",
+      "link": "https://www.coindesk.com/business/2026/12/08/tether-plans-to-bring-stablecoins-and-tokenized-gold-deeper-into-defi-with-ethena-investment",
+      "publishedAt": "2026-12-08T13:56:53.000Z",
+      "lang": "en",
+      "topics": [
+        "gold"
+      ]
+    },
     {
       "title": "Bitcoin ETF’lerinde Kâğıt Üzerindeki Zarar Rekor Kırdı: 38 Milyar Dolar",
       "source": "Koin Bülteni",
@@ -11,6 +145,17 @@
       "lang": "tr",
       "topics": [
         "btc"
+      ]
+    },
+    {
+      "title": "Gold.com (GOLD) Is Considered a Good Investment by Brokers: Is That True?",
+      "source": "Yahoo Finance GC=F",
+      "sourceId": "yahoo-gcf",
+      "link": "https://finance.yahoo.com/markets/stocks/articles/gold-com-gold-considered-good-133004283.html?.tsrc=rss",
+      "publishedAt": "2026-12-08T13:30:04.000Z",
+      "lang": "en",
+      "topics": [
+        "gold"
       ]
     },
     {
@@ -976,152 +1121,6 @@
       "lang": "en",
       "topics": [
         "macro"
-      ]
-    },
-    {
-      "title": "Kriptografi Tartışmasında Yeni Ayrıntı: Bitcoin ve Ethereum’un İmza Teknolojisi Gündemde",
-      "source": "Koin Bülteni",
-      "sourceId": "koinbulteni",
-      "link": "https://koinbulteni.com/kriptografi-tartismasinda-yeni-ayrinti-bitcoin-ve-ethereumun-imza-teknolojisi-gundemde-294350.html",
-      "publishedAt": "2026-12-08T05:28:20.000Z",
-      "lang": "tr",
-      "topics": [
-        "btc",
-        "eth"
-      ]
-    },
-    {
-      "title": "Bitcoin crash prompted four firms to sell or hand over 1,100 BTC to repay loans",
-      "source": "CoinDesk",
-      "sourceId": "coindesk",
-      "link": "https://www.coindesk.com/markets/2026/12/08/bitcoin-crash-prompted-four-firms-to-sell-or-hand-over-1-100-btc-to-repay-loans",
-      "publishedAt": "2026-12-08T05:21:11.000Z",
-      "lang": "en",
-      "topics": [
-        "btc"
-      ]
-    },
-    {
-      "title": "Bitcoin developers detail post-quantum upgrade as industry giants pledge support for security efforts",
-      "source": "The Block",
-      "sourceId": "theblock",
-      "link": "https://www.theblock.co/news/ecosystems/2026-12-08-bitcoin-developers-post-quantum-upgrade-proposal-451186",
-      "publishedAt": "2026-12-08T05:11:37.000Z",
-      "lang": "en",
-      "topics": [
-        "btc"
-      ]
-    },
-    {
-      "title": "Bitcoin devs pitch high-level design for upgrading Bitcoin’s cryptography",
-      "source": "Cointelegraph",
-      "sourceId": "cointelegraph",
-      "link": "https://cointelegraph.com/news/bitcoin-devs-pitch-high-level-design-for-upgrading-bitcoins-cryptography?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-      "publishedAt": "2026-12-08T04:57:35.000Z",
-      "lang": "en",
-      "topics": [
-        "btc"
-      ]
-    },
-    {
-      "title": "China overtakes France and Italy in gold reserves",
-      "source": "Yahoo Finance GC=F",
-      "sourceId": "yahoo-gcf",
-      "link": "https://www.intellinews.com/china-overtakes-france-and-italy-in-gold-reserves/?.tsrc=rss",
-      "publishedAt": "2026-12-08T04:51:18.000Z",
-      "lang": "en",
-      "topics": [
-        "gold"
-      ]
-    },
-    {
-      "title": "Gold Tests $3,802 VC PMI Pivot Ahead of the Fed Decision",
-      "source": "Investing.com Commodities",
-      "sourceId": "investing-commodities",
-      "link": "https://www.investing.com/analysis/gold-tests-3802-vc-pmi-pivot-ahead-of-the-fed-decision-200693082",
-      "publishedAt": "2026-12-08T04:41:00.000Z",
-      "lang": "en",
-      "topics": [
-        "gold",
-        "macro"
-      ]
-    },
-    {
-      "title": "Vitalik Buterin Ethereum’da Kuantum Hazırlığını Hızlandırmak İstiyor: Gözler Doğrulayıcı İmzalarında",
-      "source": "Koin Bülteni",
-      "sourceId": "koinbulteni",
-      "link": "https://koinbulteni.com/vitalik-buterin-ethereumda-kuantum-hazirligini-hizlandirmak-istiyor-gozler-dogrulayici-imzalarinda-294346.html",
-      "publishedAt": "2026-12-08T04:20:34.000Z",
-      "lang": "tr",
-      "topics": [
-        "eth"
-      ]
-    },
-    {
-      "title": "Resolution Minerals hits 375m of gold mineralisation",
-      "source": "Yahoo Finance GC=F",
-      "sourceId": "yahoo-gcf",
-      "link": "https://finance.yahoo.com/video/resolution-minerals-hits-375m-gold-041028838.html?.tsrc=rss",
-      "publishedAt": "2026-12-08T04:10:28.000Z",
-      "lang": "en",
-      "topics": [
-        "gold"
-      ]
-    },
-    {
-      "title": "Ethereum Foundation warns Tornado Cash users to withdraw funds, but $400 million remains",
-      "source": "CoinDesk",
-      "sourceId": "coindesk",
-      "link": "https://www.coindesk.com/tech/2026/12/08/ethereum-foundation-warns-tornado-cash-users-to-withdraw-funds-but-usd400-million-remains",
-      "publishedAt": "2026-12-08T04:02:52.000Z",
-      "lang": "en",
-      "topics": [
-        "eth"
-      ]
-    },
-    {
-      "title": "XRP Ledger testet den Umstieg auf quantensichere Signaturen im laufenden Betrieb",
-      "source": "BTC-ECHO",
-      "sourceId": "btc-echo",
-      "link": "https://www.btc-echo.de/news/xrp-ledger-testet-den-umstieg-auf-quantensichere-signaturen-im-laufenden-betrieb-242202",
-      "publishedAt": "2026-12-08T03:30:00.000Z",
-      "lang": "de",
-      "topics": [
-        "altcoins"
-      ]
-    },
-    {
-      "title": "Tempo forms post-quantum alliance with Stripe, Coinbase, Uniswap",
-      "source": "Cointelegraph",
-      "sourceId": "cointelegraph",
-      "link": "https://cointelegraph.com/news/tempo-forms-post-quantum-alliance-with-stripe-coinbase-uniswap?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-      "publishedAt": "2026-12-08T03:22:43.000Z",
-      "lang": "en",
-      "topics": [
-        "exchanges"
-      ]
-    },
-    {
-      "title": "Bu 4 Altcoin Binance’ten Tamamen Delist Edilecek: Biri Yüzde 23 Düştü",
-      "source": "Koin Bülteni",
-      "sourceId": "koinbulteni",
-      "link": "https://koinbulteni.com/bu-4-altcoin-binanceten-tamamen-delist-edilecek-biri-yuzde-23-dustu-294342.html",
-      "publishedAt": "2026-12-08T03:07:19.000Z",
-      "lang": "tr",
-      "topics": [
-        "altcoins",
-        "exchanges"
-      ]
-    },
-    {
-      "title": "Gibt es für Bitcoin doch noch Hoffnung? Das spricht gegen die Quanten-Panik",
-      "source": "BTC-ECHO",
-      "sourceId": "btc-echo",
-      "link": "https://www.btc-echo.de/news/gibt-es-fuer-bitcoin-doch-noch-hoffnung-das-spricht-gegen-die-quanten-panik-242166",
-      "publishedAt": "2026-12-08T03:00:00.000Z",
-      "lang": "de",
-      "topics": [
-        "btc"
       ]
     }
   ]
