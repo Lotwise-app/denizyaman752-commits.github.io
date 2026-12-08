@@ -1,7 +1,51 @@
 {
-  "fetchedAt": "2026-12-08T18:15:26.781Z",
+  "fetchedAt": "2026-12-08T19:32:23.415Z",
   "count": 100,
   "items": [
+    {
+      "title": "Solana on track to ‘smash’ its post-quantum security deadlines, Anza CEO says",
+      "source": "The Block",
+      "sourceId": "theblock",
+      "link": "https://www.theblock.co/news/ecosystems/2026-12-08-solana-track-smash-post-quantum-security-deadlines-anza-ceo-says-451564",
+      "publishedAt": "2026-12-08T18:56:21.000Z",
+      "lang": "en",
+      "topics": [
+        "altcoins"
+      ]
+    },
+    {
+      "title": "Estados Unidos da luz verde a bitcoin en los planes de jubilación 401(k)",
+      "source": "CriptoNoticias",
+      "sourceId": "criptonoticias",
+      "link": "https://www.criptonoticias.com/comunidad/adopcion/estados-unidos-luz-verde-bitcoin-jubilacion",
+      "publishedAt": "2026-12-08T18:53:46.000Z",
+      "lang": "es",
+      "topics": [
+        "btc"
+      ]
+    },
+    {
+      "title": "MetaMask lança serviço no Brasil que permite receber pagamentos via Pix e ganhar rendimentos em dólar digital",
+      "source": "Livecoins",
+      "sourceId": "livecoins",
+      "link": "https://livecoins.com.br/metamask-lanca-servico-no-brasil-que-permite-receber-pagamentos-via-pix-e-ganhar-rendimentos-em-dolar-digital",
+      "publishedAt": "2026-12-08T18:53:31.000Z",
+      "lang": "pt",
+      "topics": [
+        "macro"
+      ]
+    },
+    {
+      "title": "Coinbase, Robinhood ve Uniswap’tan DeFi’ye 1,1 Milyar Dolar: Kredi Riskini Kim Taşıyor?",
+      "source": "Koin Bülteni",
+      "sourceId": "koinbulteni",
+      "link": "https://koinbulteni.com/coinbase-robinhood-ve-uniswaptan-defiye-11-milyar-dolar-kredi-riskini-kim-tasiyor-294451.html",
+      "publishedAt": "2026-12-08T18:42:43.000Z",
+      "lang": "tr",
+      "topics": [
+        "exchanges"
+      ]
+    },
     {
       "title": "SEC propõe novas regras para facilitar custódia de Bitcoin e outras criptomoedas por corretoras tradicionais",
       "source": "Livecoins",
@@ -584,15 +628,14 @@
       ]
     },
     {
-      "title": "Live updates: Bitcoin slips as quantum upgrade debated, markets brace for Fed rate hike",
+      "title": "Live updates: Bitcoin rises from lows as Anthropic bans Claude from working on cryptography break",
       "source": "CoinDesk",
       "sourceId": "coindesk",
       "link": "https://www.coindesk.com/tech/2026/12/08/live-updates-bitcoin-holding-near-usd47-000-as-quantum-upgrade-proposal-gets-debated",
       "publishedAt": "2026-12-08T12:44:07.000Z",
       "lang": "en",
       "topics": [
-        "btc",
-        "macro"
+        "btc"
       ]
     },
     {
@@ -1076,53 +1119,6 @@
       "lang": "en",
       "topics": [
         "gold"
-      ]
-    },
-    {
-      "title": "What If the US Treasury Valued Its Gold at $5,000 an Ounce?",
-      "source": "Investing.com Commodities",
-      "sourceId": "investing-commodities",
-      "link": "https://www.investing.com/analysis/what-if-the-us-treasury-valued-its-gold-at-5000-an-ounce-200693111",
-      "publishedAt": "2026-12-08T09:28:00.000Z",
-      "lang": "en",
-      "topics": [
-        "gold",
-        "macro"
-      ]
-    },
-    {
-      "title": "Can Hong Kong Set a Yuan Benchmark for Gold?",
-      "source": "Investing.com Commodities",
-      "sourceId": "investing-commodities",
-      "link": "https://www.investing.com/analysis/can-hong-kong-set-a-yuan-benchmark-for-gold-200693108",
-      "publishedAt": "2026-12-08T09:26:00.000Z",
-      "lang": "en",
-      "topics": [
-        "gold"
-      ]
-    },
-    {
-      "title": "Why Couldn’t Gold Hold Its Gains as the US Dollar Weakened?",
-      "source": "Investing.com Commodities",
-      "sourceId": "investing-commodities",
-      "link": "https://www.investing.com/analysis/why-couldnt-gold-hold-its-gains-as-the-us-dollar-weakened-200693107",
-      "publishedAt": "2026-12-08T09:24:00.000Z",
-      "lang": "en",
-      "topics": [
-        "gold",
-        "macro"
-      ]
-    },
-    {
-      "title": "Bitcoin abajo de USD 50.000 espera la decisión de la FED sobre tasas de interés",
-      "source": "CriptoNoticias",
-      "sourceId": "criptonoticias",
-      "link": "https://www.criptonoticias.com/mercados/bitcoin-espera-decision-fed-abajo-usd-50000",
-      "publishedAt": "2026-12-08T09:20:45.000Z",
-      "lang": "es",
-      "topics": [
-        "btc",
-        "macro"
       ]
     }
   ]
