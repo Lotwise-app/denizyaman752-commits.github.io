@@ -1,7 +1,343 @@
 {
-  "fetchedAt": "2026-12-08T12:00:46.119Z",
+  "fetchedAt": "2026-12-08T13:48:10.007Z",
   "count": 100,
   "items": [
+    {
+      "title": "Bitcoin ETF’lerinde Kâğıt Üzerindeki Zarar Rekor Kırdı: 38 Milyar Dolar",
+      "source": "Koin Bülteni",
+      "sourceId": "koinbulteni",
+      "link": "https://koinbulteni.com/bitcoin-etflerinde-kagit-uzerindeki-zarar-rekor-kirdi-38-milyar-dolar-294410.html",
+      "publishedAt": "2026-12-08T13:31:15.000Z",
+      "lang": "tr",
+      "topics": [
+        "btc"
+      ]
+    },
+    {
+      "title": "Higher interest rates will hurt AI, gold and Bitcoin: Alice Liu",
+      "source": "Cointelegraph",
+      "sourceId": "cointelegraph",
+      "link": "https://cointelegraph.com/magazine/higher-interest-rates-will-hurt-ai-gold-and-bitcoin-alice-liu?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "publishedAt": "2026-12-08T13:30:00.000Z",
+      "lang": "en",
+      "topics": [
+        "btc",
+        "gold"
+      ]
+    },
+    {
+      "title": "CEO.CA's Inside the Boardroom: Namib Minerals: Two Producing Gold Mines in Zimbabwe and a Path to 300,000 Oz",
+      "source": "Yahoo Finance GC=F",
+      "sourceId": "yahoo-gcf",
+      "link": "https://finance.yahoo.com/markets/commodities/articles/ceo-cas-inside-boardroom-namib-133000962.html?.tsrc=rss",
+      "publishedAt": "2026-12-08T13:30:00.000Z",
+      "lang": "en",
+      "topics": [
+        "gold"
+      ]
+    },
+    {
+      "title": "Northern Discovery Metals Concludes Fall Geophysical Fieldwork at the Cibola Copper-Gold Project",
+      "source": "Yahoo Finance GC=F",
+      "sourceId": "yahoo-gcf",
+      "link": "https://finance.yahoo.com/markets/commodities/articles/northern-discovery-metals-concludes-fall-132100245.html?.tsrc=rss",
+      "publishedAt": "2026-12-08T13:21:00.000Z",
+      "lang": "en",
+      "topics": [
+        "gold"
+      ]
+    },
+    {
+      "title": "Canadian Gold Resources Identifies Six Exploration Areas Across Its Gaspé Gold Project and Outlines 2027 Drilling Strategy",
+      "source": "Yahoo Finance GC=F",
+      "sourceId": "yahoo-gcf",
+      "link": "https://finance.yahoo.com/markets/commodities/articles/canadian-gold-resources-identifies-six-132000152.html?.tsrc=rss",
+      "publishedAt": "2026-12-08T13:20:00.000Z",
+      "lang": "en",
+      "topics": [
+        "gold"
+      ]
+    },
+    {
+      "title": "Morning Minute: The Institutions Back Bitcoin’s Quantum Defense Plan",
+      "source": "Decrypt",
+      "sourceId": "decrypt",
+      "link": "https://decrypt.co/384812/morning-minute-the-institutions-back-bitcoins-quantum-defense-plan",
+      "publishedAt": "2026-12-08T13:18:00.000Z",
+      "lang": "en",
+      "topics": [
+        "btc"
+      ]
+    },
+    {
+      "title": "Has China overtaken France and Italy to become world's third-largest gold holder?",
+      "source": "Yahoo Finance GC=F",
+      "sourceId": "yahoo-gcf",
+      "link": "https://www.euronews.com/2026/12/08/has-china-overtaken-france-and-italy-to-become-worlds-third-largest-gold-holder?.tsrc=rss",
+      "publishedAt": "2026-12-08T13:17:31.000Z",
+      "lang": "en",
+      "topics": [
+        "gold"
+      ]
+    },
+    {
+      "title": "Bitcoin’de Dört Yıl Sonra Dip Sinyali: Bitfinex Teyit İçin Üç Seansı İzliyor",
+      "source": "Koin Bülteni",
+      "sourceId": "koinbulteni",
+      "link": "https://koinbulteni.com/bitcoinde-dort-yil-sonra-dip-sinyali-bitfinex-teyit-icin-uc-seansi-izliyor-294406.html",
+      "publishedAt": "2026-12-08T13:16:15.000Z",
+      "lang": "tr",
+      "topics": [
+        "btc"
+      ]
+    },
+    {
+      "title": "EU policy makers propose ban on crypto exchange KuCoin in latest Russia sanctions",
+      "source": "CoinDesk",
+      "sourceId": "coindesk",
+      "link": "https://www.coindesk.com/policy/2026/12/08/eu-policy-makers-propose-ban-on-crypto-exchange-kucoin-in-latest-russia-sanctions",
+      "publishedAt": "2026-12-08T13:15:42.000Z",
+      "lang": "en",
+      "topics": [
+        "regulation",
+        "exchanges"
+      ]
+    },
+    {
+      "title": "Analysts split on bitcoin outlook as year-end rally hopes meet warnings of further losses",
+      "source": "The Block",
+      "sourceId": "theblock",
+      "link": "https://www.theblock.co/news/markets/2026-12-08-analysts-split-on-bitcoin-outlook-as-year-end-rally-hopes-meet-warnings-of-further-losses-451245",
+      "publishedAt": "2026-12-08T13:10:21.000Z",
+      "lang": "en",
+      "topics": [
+        "btc"
+      ]
+    },
+    {
+      "title": "Copper Vs. US Dollar: The Battle of 2 Economic Barometers",
+      "source": "Investing.com Commodities",
+      "sourceId": "investing-commodities",
+      "link": "https://www.investing.com/analysis/copper-vs-us-dollar-the-battle-of-2-economic-barometers-200693123",
+      "publishedAt": "2026-12-08T13:10:00.000Z",
+      "lang": "en",
+      "topics": [
+        "macro"
+      ]
+    },
+    {
+      "title": "Silver Rebounds From the 0.236 Support Arc Despite Bearish Momentum",
+      "source": "Investing.com Commodities",
+      "sourceId": "investing-commodities",
+      "link": "https://www.investing.com/analysis/silver-rebounds-from-the-0236-support-arc-despite-bearish-momentum-200693122",
+      "publishedAt": "2026-12-08T12:59:00.000Z",
+      "lang": "en",
+      "topics": [
+        "silver"
+      ]
+    },
+    {
+      "title": "Inside Bitcoin developers' new plan to protect BTC if its signatures are broken",
+      "source": "CoinDesk",
+      "sourceId": "coindesk",
+      "link": "https://www.coindesk.com/tech/2026/12/08/inside-bitcoin-developers-new-plan-to-protect-btc-if-its-signatures-are-broken",
+      "publishedAt": "2026-12-08T12:49:16.000Z",
+      "lang": "en",
+      "topics": [
+        "btc"
+      ]
+    },
+    {
+      "title": "Live updates: Bitcoin holding near $47,000 as quantum upgrade proposal gets debated",
+      "source": "CoinDesk",
+      "sourceId": "coindesk",
+      "link": "https://www.coindesk.com/tech/2026/12/08/live-updates-bitcoin-holding-near-usd47-000-as-quantum-upgrade-proposal-gets-debated",
+      "publishedAt": "2026-12-08T12:44:07.000Z",
+      "lang": "en",
+      "topics": [
+        "btc"
+      ]
+    },
+    {
+      "title": "Wells Fargo senkt Goldpreis-Prognose um 900 Dollar",
+      "source": "Goldreporter",
+      "sourceId": "goldreporter",
+      "link": "https://www.goldreporter.de/wells-fargo-senkt-goldpreis-prognose-2027/news/263655",
+      "publishedAt": "2026-12-08T12:39:15.000Z",
+      "lang": "de",
+      "topics": [
+        "gold",
+        "macro"
+      ]
+    },
+    {
+      "title": "3 Gold Mining Stocks for 2027 as Investors Weigh Inflation and Rates",
+      "source": "Yahoo Finance GC=F",
+      "sourceId": "yahoo-gcf",
+      "link": "https://finance.yahoo.com/markets/commodities/articles/3-gold-mining-stocks-2027-123800219.html?.tsrc=rss",
+      "publishedAt": "2026-12-08T12:38:00.000Z",
+      "lang": "en",
+      "topics": [
+        "gold",
+        "macro"
+      ]
+    },
+    {
+      "title": "CEO da Cloudflare sugere quebra do Bitcoin: “não vai precisar nem de computador quântico”",
+      "source": "Livecoins",
+      "sourceId": "livecoins",
+      "link": "https://livecoins.com.br/ceo-da-cloudflare-sugere-quebra-do-bitcoin-nao-vai-precisar-nem-de-computador-quantico",
+      "publishedAt": "2026-12-08T12:33:35.000Z",
+      "lang": "pt",
+      "topics": [
+        "btc"
+      ]
+    },
+    {
+      "title": "Qivalis begins euro stablecoin rollout on Ethereum with select partners",
+      "source": "Cointelegraph",
+      "sourceId": "cointelegraph",
+      "link": "https://cointelegraph.com/news/qivalis-euro-stablecoin-rollout-ethereum-partners?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "publishedAt": "2026-12-08T12:33:11.000Z",
+      "lang": "en",
+      "topics": [
+        "eth"
+      ]
+    },
+    {
+      "title": "Daura Gold Intersects 26.35 Metres at 18.40 g/t Gold and 6.70 Metres at 20.91 g/t Gold in First Drill Program at La Flora, Argentina",
+      "source": "Yahoo Finance GC=F",
+      "sourceId": "yahoo-gcf",
+      "link": "https://finance.yahoo.com/markets/commodities/articles/daura-gold-intersects-26-35-123000679.html?.tsrc=rss",
+      "publishedAt": "2026-12-08T12:30:00.000Z",
+      "lang": "en",
+      "topics": [
+        "gold"
+      ]
+    },
+    {
+      "title": "Scottie Resources Intercepts 9.1 g/t Gold over 9.00 m Beyond Existing Vein Models at Blueberry Contact Zone",
+      "source": "Yahoo Finance GC=F",
+      "sourceId": "yahoo-gcf",
+      "link": "https://finance.yahoo.com/markets/commodities/articles/scottie-resources-intercepts-9-1-123000150.html?.tsrc=rss",
+      "publishedAt": "2026-12-08T12:30:00.000Z",
+      "lang": "en",
+      "topics": [
+        "gold"
+      ]
+    },
+    {
+      "title": "Gold price today, Tuesday, December 8, 2026: Gold prices open lower ahead of Fed meeting later today",
+      "source": "Yahoo Finance GC=F",
+      "sourceId": "yahoo-gcf",
+      "link": "https://finance.yahoo.com/personal-finance/investing/article/gold-price-today-tuesday-december-8-2026-gold-prices-open-lower-ahead-of-fed-meeting-later-today-121910396.html?.tsrc=rss",
+      "publishedAt": "2026-12-08T12:19:10.000Z",
+      "lang": "en",
+      "topics": [
+        "gold",
+        "macro"
+      ]
+    },
+    {
+      "title": "Coinbase verlagert europäische Kundenkonten: Was das für deutsche Anleger bedeutet",
+      "source": "BTC-ECHO",
+      "sourceId": "btc-echo",
+      "link": "https://www.btc-echo.de/news/coinbase-verlagert-europaeische-kundenkonten-was-das-fuer-deutsche-anleger-bedeutet-242229",
+      "publishedAt": "2026-12-08T12:17:00.000Z",
+      "lang": "de",
+      "topics": [
+        "exchanges"
+      ]
+    },
+    {
+      "title": "Bitcoin and the dollar are scrapping their usual fourth-quarter playbooks",
+      "source": "CoinDesk",
+      "sourceId": "coindesk",
+      "link": "https://www.coindesk.com/daybook-us/2026/12/08/bitcoin-and-the-dollar-are-scrapping-their-usual-fourth-quarter-playbooks",
+      "publishedAt": "2026-12-08T12:15:00.000Z",
+      "lang": "en",
+      "topics": [
+        "btc",
+        "macro"
+      ]
+    },
+    {
+      "title": "EU weighs KuCoin transaction ban in new Russia sanctions package",
+      "source": "Cointelegraph",
+      "sourceId": "cointelegraph",
+      "link": "https://cointelegraph.com/news/eu-proposes-kucoin-transaction-ban-russia-sanctions-package?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "publishedAt": "2026-12-08T12:11:06.000Z",
+      "lang": "en",
+      "topics": [
+        "regulation"
+      ]
+    },
+    {
+      "title": "XRP Ledger’da Kuantum Hazırlığı: Beş Günde Üç İmza Yöntemi Denendi",
+      "source": "Koin Bülteni",
+      "sourceId": "koinbulteni",
+      "link": "https://koinbulteni.com/xrp-ledgerda-kuantum-hazirligi-bes-gunde-uc-imza-yontemi-denendi-294402.html",
+      "publishedAt": "2026-12-08T12:09:29.000Z",
+      "lang": "tr",
+      "topics": [
+        "altcoins"
+      ]
+    },
+    {
+      "title": "Bitcoin ya tiene un arsenal de defensas poscuánticas sin fork: fortalezas y debilidades",
+      "source": "CriptoNoticias",
+      "sourceId": "criptonoticias",
+      "link": "https://www.criptonoticias.com/tecnologia/bitcoin-arsenal-defensas-poscuanticas-sin-fork-fortalezas-debilidades",
+      "publishedAt": "2026-12-08T12:08:20.000Z",
+      "lang": "es",
+      "topics": [
+        "btc"
+      ]
+    },
+    {
+      "title": "Kingsmen Intersects New Shallow Gold-Rich Sulphide Zone 2.5 km from Known Mineralization at Las Coloradas, Chihuahua, Mexico",
+      "source": "Yahoo Finance GC=F",
+      "sourceId": "yahoo-gcf",
+      "link": "https://finance.yahoo.com/markets/commodities/articles/kingsmen-intersects-shallow-gold-rich-120000727.html?.tsrc=rss",
+      "publishedAt": "2026-12-08T12:00:00.000Z",
+      "lang": "en",
+      "topics": [
+        "gold"
+      ]
+    },
+    {
+      "title": "Aldebaran Reports a Significant Increase in the Mineral Resource Estimate for the Altar Copper-Gold Project in San Juan, Argentina",
+      "source": "Yahoo Finance GC=F",
+      "sourceId": "yahoo-gcf",
+      "link": "https://finance.yahoo.com/markets/commodities/articles/aldebaran-reports-significant-increase-mineral-120000068.html?.tsrc=rss",
+      "publishedAt": "2026-12-08T12:00:00.000Z",
+      "lang": "en",
+      "topics": [
+        "gold"
+      ]
+    },
+    {
+      "title": "Latin Metals Reports La Flora Drill Results including 26.35m grading 18.40 g/t Gold and 6.70m grading 20.91 g/t Gold at La Flora Project, Santa Cruz Project",
+      "source": "Yahoo Finance GC=F",
+      "sourceId": "yahoo-gcf",
+      "link": "https://finance.yahoo.com/markets/commodities/articles/latin-metals-reports-la-flora-120000760.html?.tsrc=rss",
+      "publishedAt": "2026-12-08T12:00:00.000Z",
+      "lang": "en",
+      "topics": [
+        "gold"
+      ]
+    },
+    {
+      "title": "Sirios Intersects 155.11 g/t Au over 2.9 m and 293.6 g/t Au over 1.2 m at its Cheechoo Gold Project",
+      "source": "Yahoo Finance GC=F",
+      "sourceId": "yahoo-gcf",
+      "link": "https://finance.yahoo.com/markets/commodities/articles/sirios-intersects-155-11-g-120000698.html?.tsrc=rss",
+      "publishedAt": "2026-12-08T12:00:00.000Z",
+      "lang": "en",
+      "topics": [
+        "gold"
+      ]
+    },
     {
       "title": "EU Proposes Ban on KuCoin in New Russia Sanctions Package: Report",
       "source": "Decrypt",
@@ -784,344 +1120,6 @@
       "link": "https://www.btc-echo.de/news/gibt-es-fuer-bitcoin-doch-noch-hoffnung-das-spricht-gegen-die-quanten-panik-242166",
       "publishedAt": "2026-12-08T03:00:00.000Z",
       "lang": "de",
-      "topics": [
-        "btc"
-      ]
-    },
-    {
-      "title": "OKX Kurucusundan Bitcoin Önerisine Sert Tepki: Eski Coinleri Dağıtmak Güveni Sarsar",
-      "source": "Koin Bülteni",
-      "sourceId": "koinbulteni",
-      "link": "https://koinbulteni.com/okx-kurucusundan-bitcoin-onerisine-sert-tepki-eski-coinleri-dagitmak-guveni-sarsar-294338.html",
-      "publishedAt": "2026-12-08T02:50:13.000Z",
-      "lang": "tr",
-      "topics": [
-        "btc",
-        "exchanges"
-      ]
-    },
-    {
-      "title": "Lightning Minerals accelerates gold exploration with AI",
-      "source": "Yahoo Finance GC=F",
-      "sourceId": "yahoo-gcf",
-      "link": "https://finance.yahoo.com/video/lightning-minerals-accelerates-gold-exploration-021520883.html?.tsrc=rss",
-      "publishedAt": "2026-12-08T02:15:20.000Z",
-      "lang": "en",
-      "topics": [
-        "gold"
-      ]
-    },
-    {
-      "title": "Bitcoin Madencisi 175 Milyon Dolarlık BTC Sattı: Madencilikten Çıkmaya Hazırlanıyor",
-      "source": "Koin Bülteni",
-      "sourceId": "koinbulteni",
-      "link": "https://koinbulteni.com/bitcoin-madencisi-175-milyon-dolarlik-btc-satti-madencilikten-cikmaya-hazirlaniyor-294334.html",
-      "publishedAt": "2026-12-08T02:14:03.000Z",
-      "lang": "tr",
-      "topics": [
-        "btc"
-      ]
-    },
-    {
-      "title": "Northern Star rejects Gold Fields’ sweetened $25.9 bln takeover bid",
-      "source": "Yahoo Finance GC=F",
-      "sourceId": "yahoo-gcf",
-      "link": "https://finance.yahoo.com/markets/stocks/articles/northern-star-rejects-gold-fields-020538742.html?.tsrc=rss",
-      "publishedAt": "2026-12-08T02:05:38.000Z",
-      "lang": "en",
-      "topics": [
-        "gold"
-      ]
-    },
-    {
-      "title": "Bitcoin Geliştiricilerinden İki Yollu Güvenlik Önerisi: Biri Devre Dışı Kalırsa Diğeri Kullanılabilecek",
-      "source": "Koin Bülteni",
-      "sourceId": "koinbulteni",
-      "link": "https://koinbulteni.com/bitcoin-gelistiricilerinden-iki-yollu-guvenlik-onerisi-biri-devre-disi-kalirsa-digeri-kullanilabilecek-294330.html",
-      "publishedAt": "2026-12-08T01:49:57.000Z",
-      "lang": "tr",
-      "topics": [
-        "btc"
-      ]
-    },
-    {
-      "title": "Gold prices mixed as investors weigh Fed outlook ahead of policy meeting",
-      "source": "Yahoo Finance GC=F",
-      "sourceId": "yahoo-gcf",
-      "link": "https://finance.yahoo.com/markets/commodities/articles/gold-prices-mixed-investors-weigh-013418893.html?.tsrc=rss",
-      "publishedAt": "2026-12-08T01:34:18.000Z",
-      "lang": "en",
-      "topics": [
-        "gold",
-        "macro"
-      ]
-    },
-    {
-      "title": "Bitcoin developers propose new security upgrade as cryptography fears rock markets",
-      "source": "CoinDesk",
-      "sourceId": "coindesk",
-      "link": "https://www.coindesk.com/business/2026/12/07/bitcoin-developers-propose-new-security-upgrade-as-cryptography-fears-rock-markets",
-      "publishedAt": "2026-12-08T01:27:08.000Z",
-      "lang": "en",
-      "topics": [
-        "btc"
-      ]
-    },
-    {
-      "title": "Bank of America resets gold price target for 2027",
-      "source": "Yahoo Finance GC=F",
-      "sourceId": "yahoo-gcf",
-      "link": "https://www.thestreet.com/investing/bank-of-america-cuts-gold-price-target-for-2027?.tsrc=rss",
-      "publishedAt": "2026-12-08T01:03:00.000Z",
-      "lang": "en",
-      "topics": [
-        "gold"
-      ]
-    },
-    {
-      "title": "Tornado Cash bleeds $44M after Ethereum’s cryptography warning",
-      "source": "Cointelegraph",
-      "sourceId": "cointelegraph",
-      "link": "https://cointelegraph.com/news/tornado-cash-bleeds-44m-after-ethereums-cryptography-warning?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-      "publishedAt": "2026-12-08T00:57:41.000Z",
-      "lang": "en",
-      "topics": [
-        "eth"
-      ]
-    },
-    {
-      "title": "Bitcoin prepara una actualización híbrida para protegerse de los ataques cuánticos",
-      "source": "CriptoNoticias",
-      "sourceId": "criptonoticias",
-      "link": "https://www.criptonoticias.com/tecnologia/bitcoin-prepara-actualizacion-hibrida-protegerse-ataques-cuanticos",
-      "publishedAt": "2026-12-08T00:47:42.000Z",
-      "lang": "es",
-      "topics": [
-        "btc"
-      ]
-    },
-    {
-      "title": "ABD’de Kripto Kurallarını Yazan İki Kuruma Dört Yeni Üye: CFTC’de Tek Üyeli Dönem Bitiyor",
-      "source": "Koin Bülteni",
-      "sourceId": "koinbulteni",
-      "link": "https://koinbulteni.com/abdde-kripto-kurallarini-yazan-iki-kuruma-dort-yeni-uye-cftcde-tek-uyeli-donem-bitiyor-294326.html",
-      "publishedAt": "2026-12-07T23:49:42.000Z",
-      "lang": "tr",
-      "topics": [
-        "regulation"
-      ]
-    },
-    {
-      "title": "La decisión de la Fed podría cambiar el rumbo de bitcoin: esto espera el mercado",
-      "source": "CriptoNoticias",
-      "sourceId": "criptonoticias",
-      "link": "https://www.criptonoticias.com/mercados/decision-fed-podria-cambiar-rumbo-bitcoin-mercado",
-      "publishedAt": "2026-12-07T23:38:49.000Z",
-      "lang": "es",
-      "topics": [
-        "btc",
-        "macro"
-      ]
-    },
-    {
-      "title": "U.S. Senate advances new SEC, CFTC commissioners to final confirmation vote",
-      "source": "CoinDesk",
-      "sourceId": "coindesk",
-      "link": "https://www.coindesk.com/policy/2026/12/07/u-s-senate-confirms-new-sec-cftc-commissioners-including-one-democrat-each",
-      "publishedAt": "2026-12-07T23:21:40.000Z",
-      "lang": "en",
-      "topics": [
-        "regulation"
-      ]
-    },
-    {
-      "title": "Strive supera a Twenty One y se convierte en la segunda mayor tesorería de bitcoin",
-      "source": "CriptoNoticias",
-      "sourceId": "criptonoticias",
-      "link": "https://www.criptonoticias.com/mercados/strive-supera-twenty-one-convierte-segunda-tesoreria-bitcoin",
-      "publishedAt": "2026-12-07T23:06:23.000Z",
-      "lang": "es",
-      "topics": [
-        "btc"
-      ]
-    },
-    {
-      "title": "Centerra Gold: 3 Key Takeaways for Long-Term Investors",
-      "source": "Yahoo Finance GC=F",
-      "sourceId": "yahoo-gcf",
-      "link": "https://www.fool.com/earnings/takeaways/2026/12/07/centerra-gold-3-key-takeaways-for-long-term-investors/?.tsrc=rss",
-      "publishedAt": "2026-12-07T22:37:44.000Z",
-      "lang": "en",
-      "topics": [
-        "gold"
-      ]
-    },
-    {
-      "title": "Bitcoin OG Who Called Craig Wright a Fraud Moves $714 Million as Dormant BTC Awakens",
-      "source": "Decrypt",
-      "sourceId": "decrypt",
-      "link": "https://decrypt.co/384774/bitcoin-og-craig-wright-fraud-moves-714-million-dormant-btc",
-      "publishedAt": "2026-12-07T22:31:03.000Z",
-      "lang": "en",
-      "topics": [
-        "btc"
-      ]
-    },
-    {
-      "title": "Bitcoin treasury firms split on strategy amid market downturn",
-      "source": "Cointelegraph",
-      "sourceId": "cointelegraph",
-      "link": "https://cointelegraph.com/news/bitcoin-treasury-firms-split-strategy-market-downturn?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-      "publishedAt": "2026-12-07T22:18:21.000Z",
-      "lang": "en",
-      "topics": [
-        "btc",
-        "macro"
-      ]
-    },
-    {
-      "title": "El riesgo cuántico va mucho más allá de Bitcoin, dice BlackRock",
-      "source": "CriptoNoticias",
-      "sourceId": "criptonoticias",
-      "link": "https://www.criptonoticias.com/tecnologia/riesgo-cuantico-va-mucho-mas-alla-bitcoin-blackrock",
-      "publishedAt": "2026-12-07T22:06:07.000Z",
-      "lang": "es",
-      "topics": [
-        "btc"
-      ]
-    },
-    {
-      "title": "Ciudadela Interior XI: el miedo roba tu bitcoin antes que la cuántica",
-      "source": "CriptoNoticias",
-      "sourceId": "criptonoticias",
-      "link": "https://www.criptonoticias.com/opinion/ciudadela-interior-xi-miedo-roba-bitcoin",
-      "publishedAt": "2026-12-07T22:00:00.000Z",
-      "lang": "es",
-      "topics": [
-        "btc"
-      ]
-    },
-    {
-      "title": "Bitcoin regains ground as investors weigh quantum risks, Fed decision",
-      "source": "Cointelegraph",
-      "sourceId": "cointelegraph",
-      "link": "https://cointelegraph.com/news/bitcoin-regains-ground-investors-weigh-quantum-risks-fed-decision?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-      "publishedAt": "2026-12-07T21:21:48.000Z",
-      "lang": "en",
-      "topics": [
-        "btc",
-        "macro"
-      ]
-    },
-    {
-      "title": "Kalshi urges Supreme Court to pump the brakes on New Jersey’s prediction market challenge",
-      "source": "The Block",
-      "sourceId": "theblock",
-      "link": "https://www.theblock.co/news/regulation/2026-12-07-kalshi-urges-supreme-court-pump-brakes-new-jersey-prediction-market-challenge-451152",
-      "publishedAt": "2026-12-07T21:01:03.000Z",
-      "lang": "en",
-      "topics": [
-        "regulation"
-      ]
-    },
-    {
-      "title": "Hackers le exigen a Nestlé USD 80 millones en bitcoin o monero",
-      "source": "CriptoNoticias",
-      "sourceId": "criptonoticias",
-      "link": "https://www.criptonoticias.com/seguridad-bitcoin/hackers-exigen-nestle-usd-80-millones-bitcoin-monero",
-      "publishedAt": "2026-12-07T20:53:51.000Z",
-      "lang": "es",
-      "topics": [
-        "btc"
-      ]
-    },
-    {
-      "title": "THE WORLD IS WATCHING: Sovereign Crown Vault's Nearly $1 Million Holiday Gold & Silver Spectacular Goes Global Ahead of Tonight's Grand Finale",
-      "source": "Yahoo Finance GC=F",
-      "sourceId": "yahoo-gcf",
-      "link": "https://finance.yahoo.com/markets/commodities/articles/world-watching-sovereign-crown-vaults-204800070.html?.tsrc=rss",
-      "publishedAt": "2026-12-07T20:48:00.000Z",
-      "lang": "en",
-      "topics": [
-        "silver",
-        "gold"
-      ]
-    },
-    {
-      "title": "Ningún plan poscuántico protege los BTC inactivos sin decidir por sus dueños",
-      "source": "CriptoNoticias",
-      "sourceId": "criptonoticias",
-      "link": "https://www.criptonoticias.com/tecnologia/ningun-plan-poscuantico-protege-bitcoin-inactivos-sin-decidir-duenos",
-      "publishedAt": "2026-12-07T20:34:07.000Z",
-      "lang": "es",
-      "topics": [
-        "btc"
-      ]
-    },
-    {
-      "title": "Binance Moves $15 Billion in Bitcoin to New Wallets Amid AI, Quantum Security Fears",
-      "source": "Decrypt",
-      "sourceId": "decrypt",
-      "link": "https://decrypt.co/384764/binance-moves-15-billion-bitcoin-wallets-ai-quantum-security-fears",
-      "publishedAt": "2026-12-07T20:33:41.000Z",
-      "lang": "en",
-      "topics": [
-        "btc",
-        "exchanges"
-      ]
-    },
-    {
-      "title": "Lions Bay Resources to Start Gold Processing at Barbrook Under Agreement with Business Rescue Practitioner",
-      "source": "Yahoo Finance GC=F",
-      "sourceId": "yahoo-gcf",
-      "link": "https://finance.yahoo.com/markets/commodities/articles/lions-bay-resources-start-gold-202400603.html?.tsrc=rss",
-      "publishedAt": "2026-12-07T20:24:00.000Z",
-      "lang": "en",
-      "topics": [
-        "gold"
-      ]
-    },
-    {
-      "title": "Kalshi asks Supreme Court to hold off on sports betting case",
-      "source": "Cointelegraph",
-      "sourceId": "cointelegraph",
-      "link": "https://cointelegraph.com/news/kalshi-supreme-court-new-jersey-sports-betting-case?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-      "publishedAt": "2026-12-07T20:21:25.000Z",
-      "lang": "en",
-      "topics": [
-        "regulation"
-      ]
-    },
-    {
-      "title": "Ethereum tiene una prueba que no puede darse el lujo de reprobar",
-      "source": "CriptoNoticias",
-      "sourceId": "criptonoticias",
-      "link": "https://www.criptonoticias.com/opinion/ethereum-tiene-prueba-no-puede-darse-lujo-reprobar",
-      "publishedAt": "2026-12-07T20:09:20.000Z",
-      "lang": "es",
-      "topics": [
-        "eth"
-      ]
-    },
-    {
-      "title": "BC-Gold-Silver",
-      "source": "Yahoo Finance GC=F",
-      "sourceId": "yahoo-gcf",
-      "link": "https://finance.yahoo.com/markets/commodities/articles/bc-gold-silver-200013694.html?.tsrc=rss",
-      "publishedAt": "2026-12-07T20:00:13.000Z",
-      "lang": "en",
-      "topics": [
-        "silver",
-        "gold"
-      ]
-    },
-    {
-      "title": "BlackRock, Fidelity back plan to shield Bitcoin from quantum attacks",
-      "source": "Cointelegraph",
-      "sourceId": "cointelegraph",
-      "link": "https://cointelegraph.com/news/blackrock-fidelity-back-plan-bitcoin-quantum-attack?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-      "publishedAt": "2026-12-07T19:56:18.000Z",
-      "lang": "en",
       "topics": [
         "btc"
       ]
