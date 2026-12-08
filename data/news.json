@@ -1,7 +1,142 @@
 {
-  "fetchedAt": "2026-12-08T10:00:15.962Z",
+  "fetchedAt": "2026-12-08T10:59:24.441Z",
   "count": 100,
   "items": [
+    {
+      "title": "Jack Dorsey-Backed Bitcoin Wallet Bitkey Hit by Shipping Partner Data Breach",
+      "source": "Decrypt",
+      "sourceId": "decrypt",
+      "link": "https://decrypt.co/384801/jack-dorsey-backed-bitcoin-wallet-bitkey-hit-by-shipping-partner-data-breach",
+      "publishedAt": "2026-12-08T10:52:16.000Z",
+      "lang": "en",
+      "topics": [
+        "btc",
+        "exchanges"
+      ]
+    },
+    {
+      "title": "Cuando atacar Ethereum se vuelve rentable: la preocupación de Vitalik Buterin",
+      "source": "CriptoNoticias",
+      "sourceId": "criptonoticias",
+      "link": "https://www.criptonoticias.com/seguridad-bitcoin/atacar-ethereum-rentable-preocupacion-vitalik-buterin",
+      "publishedAt": "2026-12-08T10:38:25.000Z",
+      "lang": "es",
+      "topics": [
+        "eth"
+      ]
+    },
+    {
+      "title": "Singapore’s largest bank opens its gold vault to retail with 1-gram tokens",
+      "source": "Cointelegraph",
+      "sourceId": "cointelegraph",
+      "link": "https://cointelegraph.com/news/dbs-launches-tokenized-physical-gold-singaporean-retail-investors?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "publishedAt": "2026-12-08T10:31:57.000Z",
+      "lang": "en",
+      "topics": [
+        "gold"
+      ]
+    },
+    {
+      "title": "Ionic Digital sells entire bitcoin treasury for $175 million to fund AI expansion",
+      "source": "The Block",
+      "sourceId": "theblock",
+      "link": "https://www.theblock.co/news/business/2026-12-08-ionic-digital-sells-entire-bitcoin-treasury-for-175-million-to-fund-ai-expansion-451236",
+      "publishedAt": "2026-12-08T10:31:52.000Z",
+      "lang": "en",
+      "topics": [
+        "btc",
+        "macro"
+      ]
+    },
+    {
+      "title": "West Red Lake Gold Intersects 17.00 g/t Au over 0.65 Metres and 17.50 g/t Au over 0.5 Metres at Starratt-Olsen",
+      "source": "Yahoo Finance GC=F",
+      "sourceId": "yahoo-gcf",
+      "link": "https://finance.yahoo.com/markets/commodities/articles/west-red-lake-gold-intersects-103000018.html?.tsrc=rss",
+      "publishedAt": "2026-12-08T10:30:00.000Z",
+      "lang": "en",
+      "topics": [
+        "gold"
+      ]
+    },
+    {
+      "title": "Gold Prices Mixed Ahead of Federal Reserve Rate Decision as Investors Assess Monetary Policy Outlook",
+      "source": "Yahoo Finance GC=F",
+      "sourceId": "yahoo-gcf",
+      "link": "https://investorshub.advfn.com/market-news/article/41387/gold-prices-mixed-ahead-of-federal-reserve-rate-decision-as-investors-assess-monetary-policy-outlook?.tsrc=rss",
+      "publishedAt": "2026-12-08T10:18:29.000Z",
+      "lang": "en",
+      "topics": [
+        "gold",
+        "macro"
+      ]
+    },
+    {
+      "title": "300.000 US-Dollar betroffen: IOTA legt Netzwerk lahm",
+      "source": "BTC-ECHO",
+      "sourceId": "btc-echo",
+      "link": "https://www.btc-echo.de/news/300-000-us-dollar-betroffen-iota-legt-netzwerk-lahm-242221",
+      "publishedAt": "2026-12-08T10:11:15.000Z",
+      "lang": "de",
+      "topics": [
+        "macro"
+      ]
+    },
+    {
+      "title": "Bond pros prefer buying Treasury notes with the 10-year yield above 5%",
+      "source": "CoinDesk",
+      "sourceId": "coindesk",
+      "link": "https://www.coindesk.com/markets/2026/12/08/bond-pros-prefer-buying-treasury-notes-with-the-10-year-yield-above-5",
+      "publishedAt": "2026-12-08T10:06:51.000Z",
+      "lang": "en",
+      "topics": [
+        "macro"
+      ]
+    },
+    {
+      "title": "BitTorrent creator proposes 41% smaller post-quantum Bitcoin signatures",
+      "source": "Cointelegraph",
+      "sourceId": "cointelegraph",
+      "link": "https://cointelegraph.com/news/bittorrent-creator-proposes-smaller-quantum-resistant-signatures-bitcoin?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "publishedAt": "2026-12-08T10:03:06.000Z",
+      "lang": "en",
+      "topics": [
+        "btc"
+      ]
+    },
+    {
+      "title": "P2 Gold Reports Final Gabbs Project Drill Results for Updated 2026 Mineral Resource Estimate",
+      "source": "Yahoo Finance GC=F",
+      "sourceId": "yahoo-gcf",
+      "link": "https://finance.yahoo.com/news/p2-gold-reports-final-gabbs-100000450.html?.tsrc=rss",
+      "publishedAt": "2026-12-08T10:00:00.000Z",
+      "lang": "en",
+      "topics": [
+        "gold"
+      ]
+    },
+    {
+      "title": "Elon Musks Megafusion mit Tesla und SpaceX geplatzt: Was passiert mit 30.221 Bitcoin?",
+      "source": "BTC-ECHO",
+      "sourceId": "btc-echo",
+      "link": "https://www.btc-echo.de/news/elon-musks-megafusion-mit-tesla-und-spacex-geplatzt-was-passiert-mit-30-221-bitcoin-242208",
+      "publishedAt": "2026-12-08T10:00:00.000Z",
+      "lang": "de",
+      "topics": [
+        "btc"
+      ]
+    },
+    {
+      "title": "Why UBS Cut Its Gold Forecast but Kept Its $5,000 Target",
+      "source": "Investing.com Commodities",
+      "sourceId": "investing-commodities",
+      "link": "https://www.investing.com/analysis/why-ubs-cut-its-gold-forecast-but-kept-its-5000-target-200693114",
+      "publishedAt": "2026-12-08T09:59:00.000Z",
+      "lang": "en",
+      "topics": [
+        "gold"
+      ]
+    },
     {
       "title": "Tempo launches post-quantum security group with Coinbase, Stripe and others",
       "source": "The Block",
@@ -33,6 +168,18 @@
       "lang": "en",
       "topics": [
         "gold"
+      ]
+    },
+    {
+      "title": "What If the US Treasury Valued Its Gold at $5,000 an Ounce?",
+      "source": "Investing.com Commodities",
+      "sourceId": "investing-commodities",
+      "link": "https://www.investing.com/analysis/what-if-the-us-treasury-valued-its-gold-at-5000-an-ounce-200693111",
+      "publishedAt": "2026-12-08T09:28:00.000Z",
+      "lang": "en",
+      "topics": [
+        "gold",
+        "macro"
       ]
     },
     {
@@ -977,151 +1124,6 @@
       "lang": "en",
       "topics": [
         "gold"
-      ]
-    },
-    {
-      "title": "Bank of America revamps silver price target for 2027",
-      "source": "Yahoo Finance GC=F",
-      "sourceId": "yahoo-gcf",
-      "link": "https://www.thestreet.com/investing/bank-of-america-cuts-silver-price-target-for-2027?.tsrc=rss",
-      "publishedAt": "2026-12-07T18:07:00.000Z",
-      "lang": "en",
-      "topics": [
-        "silver"
-      ]
-    },
-    {
-      "title": "“Bitcoin war schon immer ein Risiko-Asset”: Arthur Hayes über Crash-Gefahr, KI und Hebel",
-      "source": "BTC-ECHO",
-      "sourceId": "btc-echo",
-      "link": "https://www.btc-echo.de/news/arthur-hayes-was-der-bitcoin-crash-bedeutet-242164",
-      "publishedAt": "2026-12-07T18:00:00.000Z",
-      "lang": "de",
-      "topics": [
-        "btc"
-      ]
-    },
-    {
-      "title": "BlackRock, Coinbase and Galaxy Throw Weight Behind Bitcoin Quantum Defense Plan",
-      "source": "Decrypt",
-      "sourceId": "decrypt",
-      "link": "https://decrypt.co/384739/blackrock-coinbase-galaxy-bitcoin-quantum-defense-plan",
-      "publishedAt": "2026-12-07T17:46:04.000Z",
-      "lang": "en",
-      "topics": [
-        "btc",
-        "exchanges"
-      ]
-    },
-    {
-      "title": "Gold Could Touch Ceiling of $4,200, Says Broker Garner",
-      "source": "Yahoo Finance GC=F",
-      "sourceId": "yahoo-gcf",
-      "link": "https://finance.yahoo.com/video/carly-garners-warning-gold-174136076.html?.tsrc=rss",
-      "publishedAt": "2026-12-07T17:41:36.000Z",
-      "lang": "en",
-      "topics": [
-        "gold"
-      ]
-    },
-    {
-      "title": "Gold’s Downturn Could Deepen if Iran Breaks the US Blockade",
-      "source": "Investing.com Commodities",
-      "sourceId": "investing-commodities",
-      "link": "https://www.investing.com/analysis/golds-downturn-could-deepen-if-iran-breaks-the-us-blockade-200693056",
-      "publishedAt": "2026-12-07T17:35:00.000Z",
-      "lang": "en",
-      "topics": [
-        "gold"
-      ]
-    },
-    {
-      "title": "Strategy, BlackRock, Coinbase e outras gigantes declaram apoio a assinaturas pós-quânticas no Bitcoin",
-      "source": "Livecoins",
-      "sourceId": "livecoins",
-      "link": "https://livecoins.com.br/strategy-blackrock-coinbase-e-outras-gigantes-declaram-apoio-a-assinaturas-pos-quanticas-no-bitcoin",
-      "publishedAt": "2026-12-07T17:26:07.000Z",
-      "lang": "pt",
-      "topics": [
-        "btc",
-        "exchanges"
-      ]
-    },
-    {
-      "title": "Bitcoin hovers below $50K as Tesla stock slides after SpaceX merger talks collapse",
-      "source": "Cointelegraph",
-      "sourceId": "cointelegraph",
-      "link": "https://cointelegraph.com/markets/bitcoin-hovers-below-50k-tesla-stock-drops-spacex-merger-breakdown?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-      "publishedAt": "2026-12-07T17:17:35.000Z",
-      "lang": "en",
-      "topics": [
-        "btc"
-      ]
-    },
-    {
-      "title": "Bitcoin 41 Bin Doların Altını Gördü: Vadeli İşlemlerde 5,6 Milyar Dolarlık Tasfiye",
-      "source": "Koin Bülteni",
-      "sourceId": "koinbulteni",
-      "link": "https://koinbulteni.com/bitcoin-41-bin-dolarin-altini-gordu-vadeli-islemlerde-56-milyar-dolarlik-tasfiye-294309.html",
-      "publishedAt": "2026-12-07T17:05:54.000Z",
-      "lang": "tr",
-      "topics": [
-        "btc"
-      ]
-    },
-    {
-      "title": "Esconderán 10.000 dólares en bitcoin entre 1.000 bolsas de basura",
-      "source": "CriptoNoticias",
-      "sourceId": "criptonoticias",
-      "link": "https://www.criptonoticias.com/comunidad/esconderan-10000-dolares-bitcoin-1000-basura",
-      "publishedAt": "2026-12-07T16:56:41.000Z",
-      "lang": "es",
-      "topics": [
-        "btc"
-      ]
-    },
-    {
-      "title": "Bitcoin selloff triggers biggest liquidations since 2021 as losses hit records",
-      "source": "CoinDesk",
-      "sourceId": "coindesk",
-      "link": "https://www.coindesk.com/markets/2026/12/07/bitcoin-selloff-triggers-biggest-liquidations-since-2021-as-losses-hit-records",
-      "publishedAt": "2026-12-07T16:47:27.000Z",
-      "lang": "en",
-      "topics": [
-        "btc"
-      ]
-    },
-    {
-      "title": "Bitcoin Bounces as Crypto Market Fear Hits All-Time High: Is the Worst Over?",
-      "source": "Decrypt",
-      "sourceId": "decrypt",
-      "link": "https://decrypt.co/384686/bitcoin-price-bounces-crypto-market-fear-all-time-high",
-      "publishedAt": "2026-12-07T16:46:02.000Z",
-      "lang": "en",
-      "topics": [
-        "btc"
-      ]
-    },
-    {
-      "title": "BlackRock, Strategy y otros 7 gigantes respaldan el plan poscuántico de Bitcoin",
-      "source": "CriptoNoticias",
-      "sourceId": "criptonoticias",
-      "link": "https://www.criptonoticias.com/tecnologia/blackrock-strategy-gigantes-poscuantico-bitcoin",
-      "publishedAt": "2026-12-07T16:39:15.000Z",
-      "lang": "es",
-      "topics": [
-        "btc"
-      ]
-    },
-    {
-      "title": "Uzun Vadeli Bitcoin Sahiplerinden Borsalara 5 Milyar Dolar: Üç Günde Rekor Transfer",
-      "source": "Koin Bülteni",
-      "sourceId": "koinbulteni",
-      "link": "https://koinbulteni.com/uzun-vadeli-bitcoin-sahiplerinden-borsalara-5-milyar-dolar-uc-gunde-rekor-transfer-294300.html",
-      "publishedAt": "2026-12-07T16:31:43.000Z",
-      "lang": "tr",
-      "topics": [
-        "btc"
       ]
     }
   ]
