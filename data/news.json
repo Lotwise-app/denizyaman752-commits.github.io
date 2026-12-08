@@ -1,7 +1,18 @@
 {
-  "fetchedAt": "2026-12-07T23:50:07.113Z",
+  "fetchedAt": "2026-12-08T00:55:35.322Z",
   "count": 100,
   "items": [
+    {
+      "title": "Bitcoin prepara una actualización híbrida para protegerse de los ataques cuánticos",
+      "source": "CriptoNoticias",
+      "sourceId": "criptonoticias",
+      "link": "https://www.criptonoticias.com/tecnologia/bitcoin-prepara-actualizacion-hibrida-protegerse-ataques-cuanticos",
+      "publishedAt": "2026-12-08T00:47:42.000Z",
+      "lang": "es",
+      "topics": [
+        "btc"
+      ]
+    },
     {
       "title": "ABD’de Kripto Kurallarını Yazan İki Kuruma Dört Yeni Üye: CFTC’de Tek Üyeli Dönem Bitiyor",
       "source": "Koin Bülteni",
@@ -1110,18 +1121,6 @@
       "lang": "en",
       "topics": [
         "gold"
-      ]
-    },
-    {
-      "title": "Bitcoin erholt sich nach historischem Crash: Jetzt entscheidet die Fed",
-      "source": "BTC-ECHO",
-      "sourceId": "btc-echo",
-      "link": "https://www.btc-echo.de/news/bitcoin-erholt-sich-nach-historischem-crash-jetzt-entscheidet-die-fed-242141",
-      "publishedAt": "2026-12-07T08:06:30.000Z",
-      "lang": "de",
-      "topics": [
-        "btc",
-        "macro"
       ]
     }
   ]
