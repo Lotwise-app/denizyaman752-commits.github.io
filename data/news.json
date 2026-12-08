@@ -1,7 +1,73 @@
 {
-  "fetchedAt": "2026-12-08T22:50:48.403Z",
+  "fetchedAt": "2026-12-08T23:51:29.790Z",
   "count": 100,
   "items": [
+    {
+      "title": "GameStop empties Bitcoin holdings less than 18 months after first buy",
+      "source": "Cointelegraph",
+      "sourceId": "cointelegraph",
+      "link": "https://cointelegraph.com/news/gamestop-empties-bitcoin-holdings-less-than-18-months-after-first-buy?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "publishedAt": "2026-12-08T23:35:03.000Z",
+      "lang": "en",
+      "topics": [
+        "btc"
+      ]
+    },
+    {
+      "title": "Fundador de Cardano llama «enemiga de la humanidad» a Microsoft por su plan para la IA",
+      "source": "CriptoNoticias",
+      "sourceId": "criptonoticias",
+      "link": "https://www.criptonoticias.com/comunidad/fundador-cardano-llama-enemiga-humanidad-microsoft",
+      "publishedAt": "2026-12-08T23:32:25.000Z",
+      "lang": "es",
+      "topics": [
+        "altcoins"
+      ]
+    },
+    {
+      "title": "Bitcoin 42 Bin Dolara Gerilerken Ethena Yüzde 24 Yükseldi: Santiment’in Gözü 50 Binde",
+      "source": "Koin Bülteni",
+      "sourceId": "koinbulteni",
+      "link": "https://koinbulteni.com/bitcoin-42-bin-dolara-gerilerken-ethena-yuzde-24-yukseldi-santimentin-gozu-50-binde-294467.html",
+      "publishedAt": "2026-12-08T23:20:41.000Z",
+      "lang": "tr",
+      "topics": [
+        "btc"
+      ]
+    },
+    {
+      "title": "Franco-Nevada to Pay $2.75 Billion for Silver Stream on Rio Tinto's Kennecott Mine",
+      "source": "Yahoo Finance GC=F",
+      "sourceId": "yahoo-gcf",
+      "link": "https://finance.yahoo.com/markets/commodities/articles/franco-nevada-pay-2-75-230650410.html?.tsrc=rss",
+      "publishedAt": "2026-12-08T23:06:50.000Z",
+      "lang": "en",
+      "topics": [
+        "silver"
+      ]
+    },
+    {
+      "title": "GameStop Bitcoin Pozisyonunu Kapattı: 3.858 BTC’den 328,7 Milyon Dolar",
+      "source": "Koin Bülteni",
+      "sourceId": "koinbulteni",
+      "link": "https://koinbulteni.com/gamestop-bitcoin-pozisyonunu-kapatti-3-858-btcden-3287-milyon-dolar-294461.html",
+      "publishedAt": "2026-12-08T23:05:41.000Z",
+      "lang": "tr",
+      "topics": [
+        "btc"
+      ]
+    },
+    {
+      "title": "GameStop exits its entire bitcoin position at nearly 20% below purchase price",
+      "source": "CoinDesk",
+      "sourceId": "coindesk",
+      "link": "https://www.coindesk.com/business/2026/12/08/gamestop-exits-all-of-its-bitcoin-position-at-nearly-20-below-purchase-price",
+      "publishedAt": "2026-12-08T22:50:56.000Z",
+      "lang": "en",
+      "topics": [
+        "btc"
+      ]
+    },
     {
       "title": "Strategy’den Bitcoin’in Kuantum Geçişi İçin Takvim: Asıl Zorluk Borsalar ve Cüzdanlarda",
       "source": "Koin Bülteni",
@@ -69,6 +135,17 @@
       ]
     },
     {
+      "title": "'Can You Shut Up Already?': Crypto World Turns on Cloudflare's 'Serial Vagueposter' Over Another Bitcoin Warning",
+      "source": "Decrypt",
+      "sourceId": "decrypt",
+      "link": "https://decrypt.co/384853/cloudflare-ceo-bitcoin-quantum-warning-backlash",
+      "publishedAt": "2026-12-08T21:46:03.000Z",
+      "lang": "en",
+      "topics": [
+        "btc"
+      ]
+    },
+    {
       "title": "Disputa na Brasil Bitcoin gera multa pessoal de R$ 5 milhões a gestores e prazo de 48h ao Stark Bank",
       "source": "Livecoins",
       "sourceId": "livecoins",
@@ -97,6 +174,17 @@
       "link": "https://www.criptonoticias.com/tecnologia/nuevo-chip-cuantico-china-pone-cifras-reales-amenaza-bitcoin",
       "publishedAt": "2026-12-08T21:07:38.000Z",
       "lang": "es",
+      "topics": [
+        "btc"
+      ]
+    },
+    {
+      "title": "Bitcoin Developers Have a Plan B if AI or Quantum Computers Break Its Future Security",
+      "source": "Decrypt",
+      "sourceId": "decrypt",
+      "link": "https://decrypt.co/384846/bitcoin-developers-plan-b-quantum-computers-break-future-security",
+      "publishedAt": "2026-12-08T20:36:02.000Z",
+      "lang": "en",
       "topics": [
         "btc"
       ]
@@ -157,6 +245,17 @@
       "topics": [
         "btc",
         "gold"
+      ]
+    },
+    {
+      "title": "The Fed Will Decide on Interest Rates Tomorrow: Here’s What to Expect",
+      "source": "Decrypt",
+      "sourceId": "decrypt",
+      "link": "https://decrypt.co/384837/fed-decide-interest-rates-heres-what-expect",
+      "publishedAt": "2026-12-08T19:16:03.000Z",
+      "lang": "en",
+      "topics": [
+        "macro"
       ]
     },
     {
@@ -235,6 +334,19 @@
       "lang": "de",
       "topics": [
         "altcoins"
+      ]
+    },
+    {
+      "title": "ETH, HYPE, BTC, SILVER, NVDA: Most Traded Perps On Decrypt",
+      "source": "Decrypt",
+      "sourceId": "decrypt",
+      "link": "https://decrypt.co/384815/eth-hype-btc-silver-nvda-most-traded-perps-on-decrypt",
+      "publishedAt": "2026-12-08T17:54:43.000Z",
+      "lang": "en",
+      "topics": [
+        "btc",
+        "eth",
+        "silver"
       ]
     },
     {
@@ -357,6 +469,17 @@
       "lang": "en",
       "topics": [
         "regulation"
+      ]
+    },
+    {
+      "title": "Bitcoin Holders Are $177 Billion Underwater, the Largest Paper Loss in History",
+      "source": "Decrypt",
+      "sourceId": "decrypt",
+      "link": "https://decrypt.co/384824/bitcoin-holders-underwater-btc-below-long-term-price-trend",
+      "publishedAt": "2026-12-08T16:17:19.000Z",
+      "lang": "en",
+      "topics": [
+        "btc"
       ]
     },
     {
@@ -997,129 +1120,6 @@
         "btc",
         "eth",
         "macro"
-      ]
-    },
-    {
-      "title": "XRP Ledger's quantum-security push reaches third signature system in five days",
-      "source": "CoinDesk",
-      "sourceId": "coindesk",
-      "link": "https://www.coindesk.com/tech/2026/12/08/xrp-ledger-s-quantum-security-push-reaches-third-signature-system-in-five-days",
-      "publishedAt": "2026-12-08T11:39:43.000Z",
-      "lang": "en",
-      "topics": [
-        "altcoins"
-      ]
-    },
-    {
-      "title": "Vazamento na carteira de Bitcoin Bitkey expõe 1.108 endereços de clientes, além de telefones e e-mails",
-      "source": "Livecoins",
-      "sourceId": "livecoins",
-      "link": "https://livecoins.com.br/vazamento-na-carteira-de-bitcoin-bitkey-expoe-1-108-enderecos-de-clientes-alem-de-telefones-e-e-mails",
-      "publishedAt": "2026-12-08T11:38:30.000Z",
-      "lang": "pt",
-      "topics": [
-        "btc"
-      ]
-    },
-    {
-      "title": "Bitcoin little changed as ETF inflows return and fear lingers in options before Fed decision",
-      "source": "CoinDesk",
-      "sourceId": "coindesk",
-      "link": "https://www.coindesk.com/markets/2026/12/08/bitcoin-little-changed-as-etf-inflows-return-and-fear-lingers-in-options-before-fed-decision",
-      "publishedAt": "2026-12-08T11:37:00.000Z",
-      "lang": "en",
-      "topics": [
-        "btc",
-        "macro"
-      ]
-    },
-    {
-      "title": "Mining Americas Announces Mineral Resource Update for Open Pit Mineralization at the Copperstone Gold Project",
-      "source": "Yahoo Finance GC=F",
-      "sourceId": "yahoo-gcf",
-      "link": "https://finance.yahoo.com/markets/commodities/articles/mining-americas-announces-mineral-open-113000035.html?.tsrc=rss",
-      "publishedAt": "2026-12-08T11:30:00.000Z",
-      "lang": "en",
-      "topics": [
-        "gold"
-      ]
-    },
-    {
-      "title": "DBS выпустил токенизированное золото для розничных клиентов",
-      "source": "ForkLog",
-      "sourceId": "forklog",
-      "link": "https://forklog.com/dbs-vypustil-tokenizirovannoe-zoloto-dlya-roznichnyh-klientov",
-      "publishedAt": "2026-12-08T11:30:00.000Z",
-      "lang": "ru",
-      "topics": [
-        "gold"
-      ]
-    },
-    {
-      "title": "While bitcoin races to address quantum risk , only 8% of European banks have a plan in motion",
-      "source": "CoinDesk",
-      "sourceId": "coindesk",
-      "link": "https://www.coindesk.com/markets/2026/12/08/while-bitcoin-races-to-address-quantum-risk-only-8-of-european-banks-have-a-plan-in-motion",
-      "publishedAt": "2026-12-08T11:15:07.000Z",
-      "lang": "en",
-      "topics": [
-        "btc"
-      ]
-    },
-    {
-      "title": "Gold Price Today on December 08, 2026",
-      "source": "Yahoo Finance GC=F",
-      "sourceId": "yahoo-gcf",
-      "link": "https://www.usatoday.com/story/money/investing/2026/12/08/gold-price-on-december-08-2026/93141103007/?.tsrc=rss",
-      "publishedAt": "2026-12-08T11:09:21.000Z",
-      "lang": "en",
-      "topics": [
-        "gold"
-      ]
-    },
-    {
-      "title": "ApeChain plans restart after $9.9M exploit and OpenAI security checks",
-      "source": "Cointelegraph",
-      "sourceId": "cointelegraph",
-      "link": "https://cointelegraph.com/news/apechain-restart-following-ai-cybersecurity-checks?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-      "publishedAt": "2026-12-08T11:00:47.000Z",
-      "lang": "en",
-      "topics": [
-        "exchanges"
-      ]
-    },
-    {
-      "title": "Southern Cross Gold Drills 0.9 m @ 17.4 g/t Gold, 1.6 km Below Surface at Rising Sun",
-      "source": "Yahoo Finance GC=F",
-      "sourceId": "yahoo-gcf",
-      "link": "https://finance.yahoo.com/markets/commodities/articles/southern-cross-gold-drills-0-110000781.html?.tsrc=rss",
-      "publishedAt": "2026-12-08T11:00:00.000Z",
-      "lang": "en",
-      "topics": [
-        "gold"
-      ]
-    },
-    {
-      "title": "La Capa Base: Estoy cansado de escuchar que Bitcoin ha muerto… Otra vez",
-      "source": "CriptoNoticias",
-      "sourceId": "criptonoticias",
-      "link": "https://www.criptonoticias.com/opinion/capa-base-estoy-cansado-escuchar-bitcoin-ha-muerto",
-      "publishedAt": "2026-12-08T11:00:00.000Z",
-      "lang": "es",
-      "topics": [
-        "btc"
-      ]
-    },
-    {
-      "title": "Jack Dorsey-Backed Bitcoin Wallet Bitkey Hit by Shipping Partner Data Breach",
-      "source": "Decrypt",
-      "sourceId": "decrypt",
-      "link": "https://decrypt.co/384801/jack-dorsey-backed-bitcoin-wallet-bitkey-hit-by-shipping-partner-data-breach",
-      "publishedAt": "2026-12-08T10:52:16.000Z",
-      "lang": "en",
-      "topics": [
-        "btc",
-        "exchanges"
       ]
     }
   ]
