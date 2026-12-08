@@ -1,7 +1,62 @@
 {
-  "fetchedAt": "2026-12-08T03:30:43.974Z",
+  "fetchedAt": "2026-12-08T04:58:24.819Z",
   "count": 100,
   "items": [
+    {
+      "title": "China overtakes France and Italy in gold reserves",
+      "source": "Yahoo Finance GC=F",
+      "sourceId": "yahoo-gcf",
+      "link": "https://www.intellinews.com/china-overtakes-france-and-italy-in-gold-reserves/?.tsrc=rss",
+      "publishedAt": "2026-12-08T04:51:18.000Z",
+      "lang": "en",
+      "topics": [
+        "gold"
+      ]
+    },
+    {
+      "title": "Vitalik Buterin Ethereum’da Kuantum Hazırlığını Hızlandırmak İstiyor: Gözler Doğrulayıcı İmzalarında",
+      "source": "Koin Bülteni",
+      "sourceId": "koinbulteni",
+      "link": "https://koinbulteni.com/vitalik-buterin-ethereumda-kuantum-hazirligini-hizlandirmak-istiyor-gozler-dogrulayici-imzalarinda-294346.html",
+      "publishedAt": "2026-12-08T04:20:34.000Z",
+      "lang": "tr",
+      "topics": [
+        "eth"
+      ]
+    },
+    {
+      "title": "Resolution Minerals hits 375m of gold mineralisation",
+      "source": "Yahoo Finance GC=F",
+      "sourceId": "yahoo-gcf",
+      "link": "https://finance.yahoo.com/video/resolution-minerals-hits-375m-gold-041028838.html?.tsrc=rss",
+      "publishedAt": "2026-12-08T04:10:28.000Z",
+      "lang": "en",
+      "topics": [
+        "gold"
+      ]
+    },
+    {
+      "title": "Ethereum Foundation warns Tornado Cash users to withdraw funds, but $400 million remains",
+      "source": "CoinDesk",
+      "sourceId": "coindesk",
+      "link": "https://www.coindesk.com/tech/2026/12/08/ethereum-foundation-warns-tornado-cash-users-to-withdraw-funds-but-usd400-million-remains",
+      "publishedAt": "2026-12-08T04:02:52.000Z",
+      "lang": "en",
+      "topics": [
+        "eth"
+      ]
+    },
+    {
+      "title": "XRP Ledger testet den Umstieg auf quantensichere Signaturen im laufenden Betrieb",
+      "source": "BTC-ECHO",
+      "sourceId": "btc-echo",
+      "link": "https://www.btc-echo.de/news/xrp-ledger-testet-den-umstieg-auf-quantensichere-signaturen-im-laufenden-betrieb-242202",
+      "publishedAt": "2026-12-08T03:30:00.000Z",
+      "lang": "de",
+      "topics": [
+        "altcoins"
+      ]
+    },
     {
       "title": "Tempo forms post-quantum alliance with Stripe, Coinbase, Uniswap",
       "source": "Cointelegraph",
@@ -1063,62 +1118,6 @@
       "lang": "ru",
       "topics": [
         "btc"
-      ]
-    },
-    {
-      "title": "Bitcoin’s price crash may be nearing bottom as it drops through key Fibonacci level",
-      "source": "CoinDesk",
-      "sourceId": "coindesk",
-      "link": "https://www.coindesk.com/daybook-us/2026/12/07/bitcoin-s-price-crash-may-be-nearing-bottom-as-it-drops-through-key-fibonacci-level",
-      "publishedAt": "2026-12-07T12:27:04.000Z",
-      "lang": "en",
-      "topics": [
-        "btc"
-      ]
-    },
-    {
-      "title": "Live updates: Bitcoin buoyed by hopes for quantum-resistant plan",
-      "source": "CoinDesk",
-      "sourceId": "coindesk",
-      "link": "https://www.coindesk.com/tech/2026/12/07/live-news-bitcoin-recovers-from-weekend-rout-as-tech-futures-slip",
-      "publishedAt": "2026-12-07T11:49:40.000Z",
-      "lang": "en",
-      "topics": [
-        "btc"
-      ]
-    },
-    {
-      "title": "Bitcoin bounces after hitting two-year low as AI firms play down encryption threat",
-      "source": "CoinDesk",
-      "sourceId": "coindesk",
-      "link": "https://www.coindesk.com/markets/2026/12/07/bitcoin-bounces-after-hitting-two-year-low-as-ai-firms-play-down-encryption-threat",
-      "publishedAt": "2026-12-07T11:41:50.000Z",
-      "lang": "en",
-      "topics": [
-        "btc"
-      ]
-    },
-    {
-      "title": "Quantum-exposed Bitcoin supply falls 3.7% as early miner moves $714M",
-      "source": "Cointelegraph",
-      "sourceId": "cointelegraph",
-      "link": "https://cointelegraph.com/news/quantum-exposed-bitcoin-falls-miner-moves-galaxy?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-      "publishedAt": "2026-12-07T11:38:28.000Z",
-      "lang": "en",
-      "topics": [
-        "btc"
-      ]
-    },
-    {
-      "title": "Coinbase Borcunu Kapatmak İçin 805 Bitcoin Sattı: Hazinesi Yüzde 28 Küçüldü",
-      "source": "Koin Bülteni",
-      "sourceId": "koinbulteni",
-      "link": "https://koinbulteni.com/coinbase-borcunu-kapatmak-icin-805-bitcoin-satti-hazinesi-yuzde-28-kuculdu-294268.html",
-      "publishedAt": "2026-12-07T11:29:03.000Z",
-      "lang": "tr",
-      "topics": [
-        "btc",
-        "exchanges"
       ]
     }
   ]
