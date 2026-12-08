@@ -1,7 +1,65 @@
 {
-  "fetchedAt": "2026-12-08T19:32:23.415Z",
+  "fetchedAt": "2026-12-08T20:46:43.883Z",
   "count": 100,
   "items": [
+    {
+      "title": "Gold Is Down This Year and Up More Than 200% Over 10. Which Number Matters More For a Retiree Weighing Gold In Their IRA?",
+      "source": "Yahoo Finance GC=F",
+      "sourceId": "yahoo-gcf",
+      "link": "https://247wallst.com/personal-finance/2026/12/08/gold-is-down-this-year-and-up-more-than-200-over-10-which-number-matters-more-for-a-retiree-weighing-gold-in-their-ira/?.tsrc=rss",
+      "publishedAt": "2026-12-08T20:17:45.000Z",
+      "lang": "en",
+      "topics": [
+        "gold"
+      ]
+    },
+    {
+      "title": "Gold’s CPI-Day Gains Offer Little Assurance of a Lasting Recovery",
+      "source": "Investing.com Commodities",
+      "sourceId": "investing-commodities",
+      "link": "https://www.investing.com/analysis/golds-cpiday-gains-offer-little-assurance-of-a-lasting-recovery-200693154",
+      "publishedAt": "2026-12-08T20:06:00.000Z",
+      "lang": "en",
+      "topics": [
+        "gold",
+        "macro"
+      ]
+    },
+    {
+      "title": "BC-Gold-Silver",
+      "source": "Yahoo Finance GC=F",
+      "sourceId": "yahoo-gcf",
+      "link": "https://finance.yahoo.com/markets/commodities/articles/bc-gold-silver-200014743.html?.tsrc=rss",
+      "publishedAt": "2026-12-08T20:00:14.000Z",
+      "lang": "en",
+      "topics": [
+        "silver",
+        "gold"
+      ]
+    },
+    {
+      "title": "La caída de ether expone las debilidades del modelo de BitMine",
+      "source": "CriptoNoticias",
+      "sourceId": "criptonoticias",
+      "link": "https://www.criptonoticias.com/mercados/caida-ether-expone-debilidades-modelo-bitmine",
+      "publishedAt": "2026-12-08T19:53:23.000Z",
+      "lang": "es",
+      "topics": [
+        "eth"
+      ]
+    },
+    {
+      "title": "Does the drop in Bitcoin mean it’s time to buy gold?",
+      "source": "Yahoo Finance GC=F",
+      "sourceId": "yahoo-gcf",
+      "link": "https://nypost.com/2026/12/08/business/does-bitcoin-dropping-mean-its-time-to-buy-gold/?.tsrc=rss",
+      "publishedAt": "2026-12-08T19:27:46.000Z",
+      "lang": "en",
+      "topics": [
+        "btc",
+        "gold"
+      ]
+    },
     {
       "title": "Solana on track to ‘smash’ its post-quantum security deadlines, Anza CEO says",
       "source": "The Block",
@@ -1061,61 +1119,6 @@
       "sourceId": "yahoo-gcf",
       "link": "https://finance.yahoo.com/news/p2-gold-reports-final-gabbs-100000450.html?.tsrc=rss",
       "publishedAt": "2026-12-08T10:00:00.000Z",
-      "lang": "en",
-      "topics": [
-        "gold"
-      ]
-    },
-    {
-      "title": "Elon Musks Megafusion mit Tesla und SpaceX geplatzt: Was passiert mit 30.221 Bitcoin?",
-      "source": "BTC-ECHO",
-      "sourceId": "btc-echo",
-      "link": "https://www.btc-echo.de/news/elon-musks-megafusion-mit-tesla-und-spacex-geplatzt-was-passiert-mit-30-221-bitcoin-242208",
-      "publishedAt": "2026-12-08T10:00:00.000Z",
-      "lang": "de",
-      "topics": [
-        "btc"
-      ]
-    },
-    {
-      "title": "Why UBS Cut Its Gold Forecast but Kept Its $5,000 Target",
-      "source": "Investing.com Commodities",
-      "sourceId": "investing-commodities",
-      "link": "https://www.investing.com/analysis/why-ubs-cut-its-gold-forecast-but-kept-its-5000-target-200693114",
-      "publishedAt": "2026-12-08T09:59:00.000Z",
-      "lang": "en",
-      "topics": [
-        "gold"
-      ]
-    },
-    {
-      "title": "Tempo launches post-quantum security group with Coinbase, Stripe and others",
-      "source": "The Block",
-      "sourceId": "theblock",
-      "link": "https://www.theblock.co/news/business/2026-12-08-tempo-post-quantum-group-451229",
-      "publishedAt": "2026-12-08T09:48:52.000Z",
-      "lang": "en",
-      "topics": [
-        "exchanges"
-      ]
-    },
-    {
-      "title": "Goldmarkt: China zieht bei Goldpreis-Erholung wieder mit",
-      "source": "Goldreporter",
-      "sourceId": "goldreporter",
-      "link": "https://www.goldreporter.de/goldmarkt-china-goldpreis-erholung-07-12-2026/marktbericht-gold/263648",
-      "publishedAt": "2026-12-08T09:35:13.000Z",
-      "lang": "de",
-      "topics": [
-        "gold"
-      ]
-    },
-    {
-      "title": "Eldorado Gold begins shipments of Skouries concentrate to Bulgaria",
-      "source": "Yahoo Finance GC=F",
-      "sourceId": "yahoo-gcf",
-      "link": "https://www.mining-technology.com/news/eldorado-skouries-concentrate-shipments-bulgaria/?.tsrc=rss",
-      "publishedAt": "2026-12-08T09:34:00.000Z",
       "lang": "en",
       "topics": [
         "gold"
