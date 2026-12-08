@@ -1,7 +1,130 @@
 {
-  "fetchedAt": "2026-12-08T17:00:48.592Z",
+  "fetchedAt": "2026-12-08T18:15:26.781Z",
   "count": 100,
   "items": [
+    {
+      "title": "SEC propõe novas regras para facilitar custódia de Bitcoin e outras criptomoedas por corretoras tradicionais",
+      "source": "Livecoins",
+      "sourceId": "livecoins",
+      "link": "https://livecoins.com.br/sec-propoe-novas-regras-para-facilitar-custodia-de-bitcoin-e-outras-criptomoedas-por-corretoras-tradicionais",
+      "publishedAt": "2026-12-08T18:11:32.000Z",
+      "lang": "pt",
+      "topics": [
+        "btc",
+        "regulation"
+      ]
+    },
+    {
+      "title": "Solana-based prediction markets platform Proto raises $5 million to offer up to 10x leverage",
+      "source": "The Block",
+      "sourceId": "theblock",
+      "link": "https://www.theblock.co/news/deals/2026-12-08-solana-prediction-markets-platform-proto-10x-leverage-funding-451576",
+      "publishedAt": "2026-12-08T18:09:18.000Z",
+      "lang": "en",
+      "topics": [
+        "altcoins"
+      ]
+    },
+    {
+      "title": "XRP-Kurs: Welche Argumente für ein Ende der Korrektur sprechen könnten",
+      "source": "BTC-ECHO",
+      "sourceId": "btc-echo",
+      "link": "https://www.btc-echo.de/news/xrp-kurs-diese-psychologische-kursmarke-entscheidet-alles-2-242241",
+      "publishedAt": "2026-12-08T18:00:00.000Z",
+      "lang": "de",
+      "topics": [
+        "altcoins"
+      ]
+    },
+    {
+      "title": "Gold’s Bullish Fundamentals Do Not Necessarily Justify Buying Now",
+      "source": "Investing.com Commodities",
+      "sourceId": "investing-commodities",
+      "link": "https://www.investing.com/analysis/golds-bullish-fundamentals-do-not-necessarily-justify-buying-now-200693147",
+      "publishedAt": "2026-12-08T17:51:00.000Z",
+      "lang": "en",
+      "topics": [
+        "gold"
+      ]
+    },
+    {
+      "title": "Trump Bağlantılı Kripto Şirketi İçin SEC Belgesi Ortaya Çıktı: Ön İnceleme Kapatılmış",
+      "source": "Koin Bülteni",
+      "sourceId": "koinbulteni",
+      "link": "https://koinbulteni.com/trump-baglantili-kripto-sirketi-icin-sec-belgesi-ortaya-cikti-on-inceleme-kapatilmis-294441.html",
+      "publishedAt": "2026-12-08T17:50:12.000Z",
+      "lang": "tr",
+      "topics": [
+        "regulation"
+      ]
+    },
+    {
+      "title": "China Nears Historic Gold Milestone Amid Price Slump",
+      "source": "Yahoo Finance GC=F",
+      "sourceId": "yahoo-gcf",
+      "link": "https://finance.yahoo.com/markets/commodities/articles/china-nears-historic-gold-milestone-174155840.html?.tsrc=rss",
+      "publishedAt": "2026-12-08T17:41:55.000Z",
+      "lang": "en",
+      "topics": [
+        "gold"
+      ]
+    },
+    {
+      "title": "Stock Market Midday, Dec. 8: Tesla Extends 10% Rout as Nasdaq Struggles Ahead of Fed Decision",
+      "source": "Yahoo Finance GC=F",
+      "sourceId": "yahoo-gcf",
+      "link": "https://www.fool.com/coverage/stock-market-today/2026/12/08/stock-market-midday-dec-8-tesla-extends-10-rout-as-nasdaq-struggles-ahead-of-fed-decision/?.tsrc=rss",
+      "publishedAt": "2026-12-08T17:30:12.000Z",
+      "lang": "en",
+      "topics": [
+        "macro"
+      ]
+    },
+    {
+      "title": "SEC closed an inquiry into Trump-backed World Liberty Financial weeks after inauguration, report finds",
+      "source": "The Block",
+      "sourceId": "theblock",
+      "link": "https://www.theblock.co/news/regulation/2026-12-08-sec-closed-inquiry-into-trump-world-liberty-financial-weeks-after-inauguration-report-451566",
+      "publishedAt": "2026-12-08T17:21:09.000Z",
+      "lang": "en",
+      "topics": [
+        "regulation"
+      ]
+    },
+    {
+      "title": "Ethereum Vakfı Kuantum Güvenliğini Öne Aldı: Hegotá İçin İlk Çeyrek Hedefi",
+      "source": "Koin Bülteni",
+      "sourceId": "koinbulteni",
+      "link": "https://koinbulteni.com/ethereum-vakfi-kuantum-guvenligini-one-aldi-hegota-icin-ilk-ceyrek-hedefi-294435.html",
+      "publishedAt": "2026-12-08T17:20:12.000Z",
+      "lang": "tr",
+      "topics": [
+        "eth"
+      ]
+    },
+    {
+      "title": "Bitcoin consolidates near $47K as traders await Fed’s tone on rates",
+      "source": "Cointelegraph",
+      "sourceId": "cointelegraph",
+      "link": "https://cointelegraph.com/markets/bitcoin-consolidates-47k-traders-feds-tone-rates?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "publishedAt": "2026-12-08T17:01:59.000Z",
+      "lang": "en",
+      "topics": [
+        "btc",
+        "macro"
+      ]
+    },
+    {
+      "title": "Bitcoin pre cuántico: entre sobreventa histórica y presión bajista",
+      "source": "CriptoNoticias",
+      "sourceId": "criptonoticias",
+      "link": "https://www.criptonoticias.com/mercados/bitcoin-pre-cuantico-entre-sobreventa-historica-presion-bajista",
+      "publishedAt": "2026-12-08T17:01:08.000Z",
+      "lang": "es",
+      "topics": [
+        "btc"
+      ]
+    },
     {
       "title": "Desarrolladores de Bitcoin Core diseñan una salida al dilema cuántico de congelar BTC",
       "source": "CriptoNoticias",
@@ -1000,127 +1123,6 @@
       "topics": [
         "btc",
         "macro"
-      ]
-    },
-    {
-      "title": "Will Gold Get Back to $5,000 in 2027?",
-      "source": "Yahoo Finance GC=F",
-      "sourceId": "yahoo-gcf",
-      "link": "https://www.fool.com/investing/2026/12/08/will-gold-get-back-to-5-000-in-2027/?.tsrc=rss",
-      "publishedAt": "2026-12-08T09:20:12.000Z",
-      "lang": "en",
-      "topics": [
-        "gold"
-      ]
-    },
-    {
-      "title": "Binance Spot Piyasada 3 Yeni Listeleme: İşlemler Başlıyor",
-      "source": "Koin Bülteni",
-      "sourceId": "koinbulteni",
-      "link": "https://koinbulteni.com/binance-spot-piyasada-3-yeni-listeleme-islemler-basliyor-294386.html",
-      "publishedAt": "2026-12-08T09:04:54.000Z",
-      "lang": "tr",
-      "topics": [
-        "exchanges"
-      ]
-    },
-    {
-      "title": "Peter Schiff Calls Bitcoin 'Tokenized Nothing' At $47K — Says Investors Should Keep Selling",
-      "source": "Yahoo Finance GC=F",
-      "sourceId": "yahoo-gcf",
-      "link": "https://stocktwits.com/news-articles/markets/cryptocurrency/peter-schiff-calls-bitcoin-tokenized-nothing-at-47-k-says-investors-should-keep-selling/cN50SSyR9uC?.tsrc=rss",
-      "publishedAt": "2026-12-08T08:58:00.000Z",
-      "lang": "en",
-      "topics": [
-        "btc"
-      ]
-    },
-    {
-      "title": "Fidelity’s $340M haul drags Bitcoin ETFs out of slump",
-      "source": "Cointelegraph",
-      "sourceId": "cointelegraph",
-      "link": "https://cointelegraph.com/markets/fidelitys-340m-haul-bitcoin-etfs-out-slump?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-      "publishedAt": "2026-12-08T08:31:57.000Z",
-      "lang": "en",
-      "topics": [
-        "btc"
-      ]
-    },
-    {
-      "title": "DBS launches tokenized physical gold from as little as 1 gram",
-      "source": "The Block",
-      "sourceId": "theblock",
-      "link": "https://www.theblock.co/news/business/2026-12-08-dbs-tokenized-physical-gold-451224",
-      "publishedAt": "2026-12-08T08:15:56.000Z",
-      "lang": "en",
-      "topics": [
-        "gold"
-      ]
-    },
-    {
-      "title": "Binance Marjin’de 2 Altcoinin Delist Tarihini Erteledi: Biri Yüzde 13 Düştü",
-      "source": "Koin Bülteni",
-      "sourceId": "koinbulteni",
-      "link": "https://koinbulteni.com/binance-marjinde-2-altcoinin-delist-tarihini-erteledi-biri-yuzde-13-dustu-294378.html",
-      "publishedAt": "2026-12-08T08:10:40.000Z",
-      "lang": "tr",
-      "topics": [
-        "exchanges"
-      ]
-    },
-    {
-      "title": "Bybit TR, kullanıcı varlıklarını Paribu Custody’nin teknolojisi ColdShield® ile saklayacak",
-      "source": "BTC Haber",
-      "sourceId": "btchaber",
-      "link": "https://www.btchaber.com/bybit-tr-kullanici-varliklarini-paribu-custodynin-teknolojisi-coldshield-ile-saklayacak",
-      "publishedAt": "2026-12-08T08:09:11.000Z",
-      "lang": "tr",
-      "topics": [
-        "exchanges"
-      ]
-    },
-    {
-      "title": "Yapay zeka söylentileri ve rekor fon çıkışları Bitcoin’i 41 bin dolara çekti",
-      "source": "BTC Haber",
-      "sourceId": "btchaber",
-      "link": "https://www.btchaber.com/yapay-zeka-soylentileri-ve-rekor-fon-cikislari-bitcoini-41-bin-dolara-cekti",
-      "publishedAt": "2026-12-08T08:08:33.000Z",
-      "lang": "tr",
-      "topics": [
-        "btc"
-      ]
-    },
-    {
-      "title": "Bitcoin’in İlk Yıllarından Kalan Cüzdanlar Harekete Geçti: 879 Milyon Dolarlık Transfer",
-      "source": "Koin Bülteni",
-      "sourceId": "koinbulteni",
-      "link": "https://koinbulteni.com/bitcoinin-ilk-yillarindan-kalan-cuzdanlar-harekete-gecti-879-milyon-dolarlik-transfer-294374.html",
-      "publishedAt": "2026-12-08T07:55:40.000Z",
-      "lang": "tr",
-      "topics": [
-        "btc"
-      ]
-    },
-    {
-      "title": "Ionic Digital sells remaining Bitcoin for $175M to fund data center push",
-      "source": "Cointelegraph",
-      "sourceId": "cointelegraph",
-      "link": "https://cointelegraph.com/news/ionic-digital-sells-bitcoin-data-center-push?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-      "publishedAt": "2026-12-08T07:43:49.000Z",
-      "lang": "en",
-      "topics": [
-        "btc"
-      ]
-    },
-    {
-      "title": "Upbit Bu Altcoin İçin İşlem Uyarısı Verdi: Yatırma İşlemleri Durduruldu!",
-      "source": "Koin Bülteni",
-      "sourceId": "koinbulteni",
-      "link": "https://koinbulteni.com/upbit-bu-altcoin-icin-islem-uyarisi-verdi-yatirma-islemleri-durduruldu-12-294370.html",
-      "publishedAt": "2026-12-08T07:40:40.000Z",
-      "lang": "tr",
-      "topics": [
-        "altcoins"
       ]
     }
   ]
