@@ -2,11 +2,24 @@
 
 Honest flags for human review before shipping ar / es / ru / pt locales.
 
+## v1.8.1 Learn course rewrite
+
+| Language | Key / area | Note |
+|----------|------------|------|
+| tr/ar/es/ru/pt | All 44 chapters, quizzes, stage tests, lexicon | Now fully translated (no EN fallback). Written in simple language; a native review is still recommended before calling them final. |
+| de | Wording | Denglisch removed: “Schlusskurs über/unter” (not “Close jenseits”), “Trend” (not “Trendidee”), “Stops sammeln sich”, “Übungs-Ablauf”, “Dein Ergebnis”, “Kapitel als erledigt markieren”. “Range”, “Swing”, “Order Block”, “Sweep” stay English as technical terms with explanation. |
+| all | Inducement | Defined as “small liquidity before the actual zone that is taken first” (de: „kleine Liquidität vor der eigentlichen Zone, die zuerst geholt wird“). |
+| ar | Quiz figures | SVGs stay LTR; the fake-support chat text in figure 7 is right-aligned (RTL). |
+| es | Expectancy | “esperanza (matemática)”; pt “expectativa”; ru “матожидание”; tr “beklenen değer”. |
+| ru | Revenge trading | Rendered as «торговля из мести» – common but informal; alternative «реваншистская торговля». |
+| tr | Seed phrase | Kept as “seed ifadesi” (common in Turkish crypto apps) instead of “kurtarma ifadesi”. |
+| all | Stage tests | Own question bank per stage (9 questions, ≥3 image questions); no longer copies of the chapter mini-quizzes. |
+
 ## v1.8.0 Learn course
 
 | Language | Key / area | Note |
 |----------|------------|------|
-| tr/ar/es/ru/pt | Stage 1–7 chapter bodies | Full EN+DE authored; other langs fall back to EN for many new chapter bodies (spot/futures, indicators, sessions, risk, safety). Prefer native review before calling translations “final”. |
+| tr/ar/es/ru/pt | Stage 1–7 chapter bodies | (Fixed in v1.8.1.) Full EN+DE authored; other langs fell back to EN for many new chapter bodies (spot/futures, indicators, sessions, risk, safety). Prefer native review before calling translations “final”. |
 | all | Technical terms | FVG, BOS, CHoCH, Order Block, RSI, MACD, VWAP, ATR, OTE intentionally stay English with local explanations. |
 | ar | SVG / charts | Page is RTL; SVG candle diagrams force `direction:ltr` so candles are not mirrored. |
 | de | `homeCard` / `learnCourseCard` | “Trading lernen – Kurs für Anfänger →” is the product phrasing for the homepage card. |

@@ -84,7 +84,7 @@
   }
   function candle(x, o, h, l, c, w) {
     w = w || 10;
-    var up = c >= o;
+    var up = c < o;
     var col = up ? "#22C55E" : "#EF4444";
     var top = Math.min(o, c), bot = Math.max(o, c);
     return '<line x1="' + x + '" y1="' + h + '" x2="' + x + '" y2="' + l + '" stroke="' + col + '" stroke-width="1.5" stroke-linecap="round"/><rect x="' + (x - w / 2) + '" y="' + top + '" width="' + w + '" height="' + Math.max(2, bot - top) + '" fill="' + col + '" rx="1"/>';
@@ -92,7 +92,55 @@
   function svgFrame(inner, aria) {
     return '<svg viewBox="0 0 280 140" role="img" aria-label="' + esc(aria || "") + '" direction="ltr" style="direction:ltr"><rect width="280" height="140" fill="#0B1220"/><line x1="16" y1="120" x2="264" y2="120" stroke="#24314F"/><line x1="16" y1="20" x2="16" y2="120" stroke="#24314F"/>' + inner + "</svg>";
   }
+  var FIGTXT = {
+    en: { noBos: "No BOS", noBosCap: "No BOS: wick above, close below the swing high", engulf: "Bullish Engulfing: body covers the previous body", pin: "Pin Bar: long wick, small body", doji: "Doji: open \u2248 close", inside: "Inside Bar: inside the previous range" },
+    de: { noBos: "Kein BOS", noBosCap: "Kein BOS: Docht dar\xFCber, Schlusskurs unter dem Swing-Hoch", engulf: "Bullish Engulfing: K\xF6rper umschlie\xDFt den vorigen K\xF6rper", pin: "Pin Bar: langer Docht, kleiner K\xF6rper", doji: "Doji: Er\xF6ffnung \u2248 Schlusskurs", inside: "Inside Bar: innerhalb der vorigen Kerze" },
+    tr: { noBos: "BOS yok", noBosCap: "BOS yok: fitil yukar\u0131da, kapan\u0131\u015F swing tepesinin alt\u0131nda", engulf: "Bullish Engulfing: g\xF6vde \xF6nceki g\xF6vdeyi tamamen kapsar", pin: "Pin Bar: uzun fitil, k\xFC\xE7\xFCk g\xF6vde", doji: "Doji: a\xE7\u0131l\u0131\u015F \u2248 kapan\u0131\u015F", inside: "Inside Bar: \xF6nceki mumun aral\u0131\u011F\u0131 i\xE7inde" },
+    ar: { noBos: "\u0644\u064A\u0633 BOS", noBosCap: "\u0644\u064A\u0633 BOS: \u0627\u0644\u0630\u064A\u0644 \u0641\u0648\u0642 \u0627\u0644\u0642\u0645\u0629 \u0648\u0627\u0644\u0625\u063A\u0644\u0627\u0642 \u062A\u062D\u062A \u0642\u0645\u0629 \u0627\u0644\u0633\u0648\u064A\u0646\u063A", engulf: "Bullish Engulfing: \u0627\u0644\u062C\u0633\u0645 \u064A\u063A\u0637\u064A \u0627\u0644\u062C\u0633\u0645 \u0627\u0644\u0633\u0627\u0628\u0642", pin: "Pin Bar: \u0630\u064A\u0644 \u0637\u0648\u064A\u0644 \u0648\u062C\u0633\u0645 \u0635\u063A\u064A\u0631", doji: "Doji: \u0627\u0644\u0627\u0641\u062A\u062A\u0627\u062D \u2248 \u0627\u0644\u0625\u063A\u0644\u0627\u0642", inside: "Inside Bar: \u062F\u0627\u062E\u0644 \u0646\u0637\u0627\u0642 \u0627\u0644\u0634\u0645\u0639\u0629 \u0627\u0644\u0633\u0627\u0628\u0642\u0629" },
+    es: { noBos: "No es BOS", noBosCap: "No es BOS: mecha por encima, cierre por debajo del m\xE1ximo de swing", engulf: "Bullish Engulfing: el cuerpo cubre el cuerpo anterior", pin: "Pin Bar: mecha larga, cuerpo peque\xF1o", doji: "Doji: apertura \u2248 cierre", inside: "Inside Bar: dentro del rango anterior" },
+    ru: { noBos: "\u041D\u0435 BOS", noBosCap: "\u041D\u0435 BOS: \u0442\u0435\u043D\u044C \u0432\u044B\u0448\u0435, \u0437\u0430\u043A\u0440\u044B\u0442\u0438\u0435 \u043D\u0438\u0436\u0435 swing-\u043C\u0430\u043A\u0441\u0438\u043C\u0443\u043C\u0430", engulf: "Bullish Engulfing: \u0442\u0435\u043B\u043E \u043F\u0435\u0440\u0435\u043A\u0440\u044B\u0432\u0430\u0435\u0442 \u043F\u0440\u0435\u0434\u044B\u0434\u0443\u0449\u0435\u0435 \u0442\u0435\u043B\u043E", pin: "Pin Bar: \u0434\u043B\u0438\u043D\u043D\u0430\u044F \u0442\u0435\u043D\u044C, \u043C\u0430\u043B\u0435\u043D\u044C\u043A\u043E\u0435 \u0442\u0435\u043B\u043E", doji: "Doji: \u043E\u0442\u043A\u0440\u044B\u0442\u0438\u0435 \u2248 \u0437\u0430\u043A\u0440\u044B\u0442\u0438\u0435", inside: "Inside Bar: \u0432\u043D\u0443\u0442\u0440\u0438 \u0434\u0438\u0430\u043F\u0430\u0437\u043E\u043D\u0430 \u043F\u0440\u043E\u0448\u043B\u043E\u0439 \u0441\u0432\u0435\u0447\u0438" },
+    pt: { noBos: "N\xE3o \xE9 BOS", noBosCap: "N\xE3o \xE9 BOS: pavio acima, fechamento abaixo da m\xE1xima do swing", engulf: "Bullish Engulfing: o corpo cobre o corpo anterior", pin: "Pin Bar: pavio longo, corpo pequeno", doji: "Doji: abertura \u2248 fechamento", inside: "Inside Bar: dentro do range anterior" }
+  };
+  function figTxt(k) {
+    var t = FIGTXT[pageLang()] || FIGTXT.en;
+    return t[k] || FIGTXT.en[k] || "";
+  }
+  var DATA_FIGS = { bos: "bos", choch: "choch", swings: "swings", liq: "liq", fvg: "fvg", disp: "disp", ob: "ob", flow: "flow", candles: "candle" };
+  function dataFigHtml(fig, longL, shortL) {
+    var LF = window.LearnFigs;
+    if (!LF) return null;
+    function one(name2, side, cap, extra) {
+      var svg = LF.render(name2, side, { aria: cap, labels: { noBos: figTxt("noBos") } });
+      return '<div class="fig" data-fig="' + esc(name2 + "-" + side) + '"' + (extra || "") + ">" + svg + '<p class="fig-cap">' + esc(cap) + "</p></div>";
+    }
+    if (fig === "patterns") {
+      return '<div class="quad">' + one("bullEngulfing", "long", figTxt("engulf")) + one("bullPin", "long", figTxt("pin")) + one("doji", "long", figTxt("doji")) + one("insideBar", "long", figTxt("inside")) + "</div>";
+    }
+    var name = DATA_FIGS[fig];
+    if (!name) return null;
+    if (fig === "bos") {
+      return '<div class="trio">' + one("bos", "long", longL) + one("bos", "short", shortL) + one("noBos", "long", figTxt("noBosCap")) + "</div>";
+    }
+    return '<div class="duo">' + one(name, "long", longL) + one(name, "short", shortL) + "</div>";
+  }
+  function quizFigHtml(spec) {
+    if (!spec) return "";
+    var LF = window.LearnFigs;
+    var QF = window.LearnQuizFigs;
+    var svg = null;
+    if (QF && QF[spec.fig]) svg = QF[spec.fig](spec, pageLang());
+    else if (LF) svg = LF.render(spec.fig, spec.side || "long", { bare: spec.bare !== false, letters: spec.letters, labels: { noBos: figTxt("noBos") } });
+    return svg ? '<div class="fig qfig">' + svg + "</div>" : "";
+  }
   function figFor(fig, longL, shortL) {
+    var dataHtml = dataFigHtml(fig, longL, shortL);
+    if (dataHtml) return dataHtml;
+    var QF = window.LearnQuizFigs;
+    var qL = QF && QF.chapterFig(fig, "long", pageLang());
+    var qS = QF && QF.chapterFig(fig, "short", pageLang());
+    if (qL && qS) {
+      return '<div class="duo"><div class="fig" data-fig="' + esc(fig) + '-long">' + qL + '<p class="fig-cap">' + esc(longL) + '</p></div><div class="fig" data-fig="' + esc(fig) + '-short">' + qS + '<p class="fig-cap">' + esc(shortL) + "</p></div></div>";
+    }
     var longInner = "";
     var shortInner = "";
     var f = fig || "generic";
@@ -151,7 +199,7 @@
       (item.a || []).forEach(function(opt, ai) {
         opts += '<label><input type="radio" name="' + name + '" value="' + ai + '"> <span>' + esc(tt(opt)) + "</span></label>";
       });
-      blocks += '<div class="qblock" data-cid="' + esc(chId) + '" data-qi="' + qi + '"><p>' + esc(tt(item.q)) + '</p><div class="qopts">' + opts + '</div><button type="button" class="btn qcheck" data-cid="' + esc(chId) + '" data-qi="' + qi + '">' + esc(ui("check")) + '</button><p class="qmsg" id="qm_' + name + '"></p></div>';
+      blocks += '<div class="qblock" data-cid="' + esc(chId) + '" data-qi="' + qi + '"><p>' + esc(tt(item.q)) + "</p>" + quizFigHtml(item.fig) + '<div class="qopts">' + opts + '</div><button type="button" class="btn qcheck" data-cid="' + esc(chId) + '" data-qi="' + qi + '">' + esc(ui("check")) + '</button><p class="qmsg" id="qm_' + name + '"></p></div>';
     });
     return '<div class="quiz"><h3>' + esc(ui("quiz")) + "</h3>" + blocks + "</div>";
   }
@@ -227,7 +275,7 @@
       }
     };
     if (exp) exp.onclick = function() {
-      var blob = new Blob([JSON.stringify({ lotwise: "learn-plan", version: "1.8.0", plan: ta.value || "" }, null, 2)], { type: "application/json" });
+      var blob = new Blob([JSON.stringify({ lotwise: "learn-plan", version: "1.8.1", plan: ta.value || "" }, null, 2)], { type: "application/json" });
       var a = document.createElement("a");
       a.href = URL.createObjectURL(blob);
       a.download = "lotwise-learn-plan.json";
@@ -270,7 +318,7 @@
       (item.a || []).forEach(function(opt, ai) {
         opts += '<label><input type="radio" name="' + name + '" value="' + ai + '"> <span>' + esc(tt(opt)) + "</span></label>";
       });
-      html += '<div class="qblock"><p>' + (i + 1) + ". " + esc(tt(item.q)) + '</p><div class="qopts">' + opts + "</div></div>";
+      html += '<div class="qblock"><p>' + (i + 1) + ". " + esc(tt(item.q)) + "</p>" + quizFigHtml(item.fig) + '<div class="qopts">' + opts + "</div></div>";
     });
     wrap.innerHTML = html;
     var btn = document.getElementById("submitStageTest");

@@ -45,6 +45,11 @@ h2{font-size:clamp(20px,3vw,26px);margin:22px 0 10px}
 @media(max-width:720px){.duo{grid-template-columns:1fr}}
 .fig{background:#0B1220;border:1px solid var(--line);border-radius:12px;padding:10px}
 .fig svg{display:block;width:100%;height:auto;direction:ltr}
+.trio{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:0 0 14px}
+@media(max-width:720px){.trio{grid-template-columns:1fr}}
+.quad{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:0 0 14px}
+@media(max-width:720px){.quad{grid-template-columns:1fr 1fr}}
+.qfig{max-width:360px;margin:6px 0 8px}
 .fig-cap{font-size:12px;color:var(--muted);margin:8px 0 0;font-weight:600}
 .call{margin:10px 0;padding:10px 12px;border-radius:10px;font-size:14px;background:var(--panel2);border:1px solid var(--line)}
 .call strong{display:block;margin-bottom:4px;color:#93C5FD;font-size:12px;text-transform:uppercase;letter-spacing:.04em}
@@ -87,6 +92,7 @@ footer a{color:var(--ink)}
 </style>
 <link rel="manifest" href="/manifest.webmanifest">
 <meta name="theme-color" content="#0B1220">
+<link rel="icon" type="image/png" sizes="192x192" href="/img/icon-192.png">
 <link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
 <link rel="stylesheet" href="../lotwise-fonts.css">
 <link rel="stylesheet" href="../lotwise-rtl.css">
@@ -124,7 +130,7 @@ footer a{color:var(--ink)}
 </main>
 <footer>
   <div class="wrap">
-    <div>Lotwise v1.8.0 · <a href="../" data-i18n="navCalc">Calculator</a> · <a href="../trade/" data-i18n="navTrade">Practice</a> · <a href="../journal/" data-i18n="navJournal">Journal</a> · <a href="./" data-i18n="navLearn">Learn</a> · <a href="../markets/" data-i18n="navMarkets">Markets today</a> · <a href="../news/" data-i18n="navNews">News</a> · <a href="../kontakt/" data-i18n="navContact">Contact</a> · <a href="../datenschutz/" data-i18n="navPrivacy">Privacy</a> · <a href="https://github.com/denizyaman752-commits/trading-companion">GitHub</a> · <a href="https://github.com/denizyaman752-commits/trading-companion/issues" data-i18n="bug">Report a bug</a> · <a href="https://github.com/Lotwise-app/lotwise-app.github.io/issues/new?template=translation.yml" data-i18n="reportTranslation">Report a translation issue</a></div>
+    <div>Lotwise v1.8.1 · <a href="../" data-i18n="navCalc">Calculator</a> · <a href="../trade/" data-i18n="navTrade">Practice</a> · <a href="../journal/" data-i18n="navJournal">Journal</a> · <a href="./" data-i18n="navLearn">Learn</a> · <a href="../markets/" data-i18n="navMarkets">Markets today</a> · <a href="../news/" data-i18n="navNews">News</a> · <a href="../kontakt/" data-i18n="navContact">Contact</a> · <a href="../datenschutz/" data-i18n="navPrivacy">Privacy</a> · <a href="https://github.com/denizyaman752-commits/trading-companion">GitHub</a> · <a href="https://github.com/denizyaman752-commits/trading-companion/issues" data-i18n="bug">Report a bug</a> · <a href="https://github.com/Lotwise-app/lotwise-app.github.io/issues/new?template=translation.yml" data-i18n="reportTranslation">Report a translation issue</a></div>
   </div>
 </footer>
 <script>
@@ -385,6 +391,9 @@ const T = {
 <script src="../help-data.js"></script>
 <script src="../lotwise-help.js"></script>
 <script src="../lotwise-native.js"></script>
+<script src="/learn-math.js"></script>
+<script src="/learn-figs.js"></script>
+<script src="/learn-quiz-figs.js"></script>
 <script src="/learn/course-data.js"></script>
 <script src="/learn/learn-app.js"></script>
 </body>

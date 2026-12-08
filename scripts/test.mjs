@@ -241,6 +241,20 @@ if (learnMath.stderr) process.stderr.write(learnMath.stderr);
 if (!/\b0 failed\b/.test(learnMath.stdout)) fail('learn_math_test.js did not report "0 failed"');
 console.log('OK: learn_math_test.js reported "0 failed"');
 
+console.log("→ learn_figs_test.js");
+const learnFigs = run(process.execPath, [path.join("tests", "learn_figs_test.js"), "."]);
+process.stdout.write(learnFigs.stdout.split("\n").slice(-2).join("\n"));
+if (learnFigs.stderr) process.stderr.write(learnFigs.stderr);
+if (!/\b0 failed\b/.test(learnFigs.stdout)) fail('learn_figs_test.js did not report "0 failed"');
+console.log('OK: learn_figs_test.js reported "0 failed"');
+
+console.log("→ learn_course_test.js");
+const learnCourse = run(process.execPath, [path.join("tests", "learn_course_test.js"), "."]);
+process.stdout.write(learnCourse.stdout.split("\n").slice(-2).join("\n"));
+if (learnCourse.stderr) process.stderr.write(learnCourse.stderr);
+if (!/\b0 failed\b/.test(learnCourse.stdout)) fail('learn_course_test.js did not report "0 failed"');
+console.log('OK: learn_course_test.js reported "0 failed"');
+
 console.log("→ markets_i18n_test.js");
 const marketsI18n = run(process.execPath, [path.join("tests", "markets_i18n_test.js")]);
 process.stdout.write(marketsI18n.stdout);

@@ -74,21 +74,21 @@
     var lastH = null, lastL = null;
     return (swings || []).map(function (s) {
       var label = null;
+      var ref = false;
       if (s.type === "high") {
+        ref = lastH != null;
         if (lastH == null) label = "HH";
         else label = s.price > lastH.price ? "HH" : "LH";
         lastH = s;
       } else if (s.type === "low") {
+        ref = lastL != null;
         if (lastL == null) label = "HL";
         else label = s.price > lastL.price ? "HL" : "LL";
         lastL = s;
       }
-      return {
-        i: s.i,
-        type: s.type,
-        price: s.price,
-        label: label
-      };
+      // ref=false: first swing of its type has nothing to compare with –
+      // charts should not print its label (it would be a guess).
+      return { i: s.i, type: s.type, price: s.price, label: label, ref: ref };
     });
   }
 
@@ -144,123 +144,78 @@
     var labeled = labelSwings(swings);
     var lastSwingHigh = null;
     var lastSwingLow = null;
-    var lastHL = null; // last higher-low style protective low in uptrend context
-    var lastLH = null;
+    var lastHL = null; // last real higher low (has a reference low)
+    var lastLH = null; // last real lower high
     var trend = "sideways";
     var swingIdx = 0;
+    // Each swing level can be broken only once (no repeated BOS on every
+    // following close beyond the same level).
+    var used = {};
+    var lastBreakI = -1;
 
     function refreshLabelsUpTo(barI) {
+      var changed = false;
       while (swingIdx < labeled.length && labeled[swingIdx].i <= barI) {
         var s = labeled[swingIdx];
         if (s.type === "high") {
           lastSwingHigh = s;
-          if (s.label === "LH") lastLH = s;
+          if (s.label === "LH" && s.ref) lastLH = s;
         } else {
           lastSwingLow = s;
-          if (s.label === "HL") lastHL = s;
+          if (s.label === "HL" && s.ref) lastHL = s;
         }
         swingIdx += 1;
+        changed = true;
       }
-      // Recompute trend from swings known so far
-      var known = labeled.filter(function (x) { return x.i <= barI; });
-      trend = inferTrend(known);
+      // After a break, only swings formed after it may change the trend read
+      if (changed && labeled[swingIdx - 1].i > lastBreakI) {
+        var known = labeled.filter(function (x) { return x.i <= barI; });
+        var t = inferTrend(known);
+        // Keep a trend set by a break until swings clearly say otherwise
+        if (t !== "sideways") trend = t;
+      }
     }
 
-    // Start after first possible confirmed swing (index 2 confirmed at bar 4)
+    function free(s) { return s && !used[s.type + s.i]; }
+    function emit(type, dir, i, s, before) {
+      used[s.type + s.i] = true;
+      lastBreakI = i;
+      events.push({ type: type, dir: dir, i: i, level: s.price, swingI: s.i, trendBefore: before });
+    }
+
     for (var i = 4; i <= end; i++) {
       // Swings confirmed at bar i include pivots up to i-2
       refreshLabelsUpTo(i - 2);
-      var c = candles[i];
-      var close = Number(c.c);
+      var close = Number(candles[i].c);
       if (!isFinite(close)) continue;
 
       if (trend === "up") {
-        // BOS up: close beyond last swing high
-        if (lastSwingHigh && close > lastSwingHigh.price) {
-          events.push({
-            type: "BOS",
-            dir: "up",
-            i: i,
-            level: lastSwingHigh.price,
-            swingI: lastSwingHigh.i,
-            trendBefore: trend
-          });
-          // After BOS, continue; new swings will update levels
-        } else if (lastHL && close < lastHL.price) {
-          // CHoCH: first close below last HL
-          events.push({
-            type: "CHoCH",
-            dir: "down",
-            i: i,
-            level: lastHL.price,
-            swingI: lastHL.i,
-            trendBefore: trend
-          });
-          trend = "sideways"; // first sign of possible reverse – not confirmation
-        } else if (lastSwingLow && !lastHL && close < lastSwingLow.price) {
-          // Fallback: use last swing low if no HL labeled yet
-          events.push({
-            type: "CHoCH",
-            dir: "down",
-            i: i,
-            level: lastSwingLow.price,
-            swingI: lastSwingLow.i,
-            trendBefore: "up"
-          });
-          trend = "sideways";
+        if (free(lastSwingHigh) && close > lastSwingHigh.price) {
+          emit("BOS", "up", i, lastSwingHigh, trend);
+        } else if (free(lastHL) && close < lastHL.price) {
+          emit("CHoCH", "down", i, lastHL, trend);
+          trend = "down";
+        } else if (!lastHL && free(lastSwingLow) && close < lastSwingLow.price) {
+          emit("CHoCH", "down", i, lastSwingLow, trend);
+          trend = "down";
         }
       } else if (trend === "down") {
-        if (lastSwingLow && close < lastSwingLow.price) {
-          events.push({
-            type: "BOS",
-            dir: "down",
-            i: i,
-            level: lastSwingLow.price,
-            swingI: lastSwingLow.i,
-            trendBefore: trend
-          });
-        } else if (lastLH && close > lastLH.price) {
-          events.push({
-            type: "CHoCH",
-            dir: "up",
-            i: i,
-            level: lastLH.price,
-            swingI: lastLH.i,
-            trendBefore: trend
-          });
-          trend = "sideways";
-        } else if (lastSwingHigh && !lastLH && close > lastSwingHigh.price) {
-          events.push({
-            type: "CHoCH",
-            dir: "up",
-            i: i,
-            level: lastSwingHigh.price,
-            swingI: lastSwingHigh.i,
-            trendBefore: "down"
-          });
-          trend = "sideways";
+        if (free(lastSwingLow) && close < lastSwingLow.price) {
+          emit("BOS", "down", i, lastSwingLow, trend);
+        } else if (free(lastLH) && close > lastLH.price) {
+          emit("CHoCH", "up", i, lastLH, trend);
+          trend = "up";
+        } else if (!lastLH && free(lastSwingHigh) && close > lastSwingHigh.price) {
+          emit("CHoCH", "up", i, lastSwingHigh, trend);
+          trend = "up";
         }
       } else {
-        // Sideways / unset: a close beyond last swing can seed structure as BOS
-        if (lastSwingHigh && close > lastSwingHigh.price) {
-          events.push({
-            type: "BOS",
-            dir: "up",
-            i: i,
-            level: lastSwingHigh.price,
-            swingI: lastSwingHigh.i,
-            trendBefore: trend
-          });
+        // Sideways / unset: a close beyond the last swing seeds structure as BOS
+        if (free(lastSwingHigh) && close > lastSwingHigh.price) {
+          emit("BOS", "up", i, lastSwingHigh, trend);
           trend = "up";
-        } else if (lastSwingLow && close < lastSwingLow.price) {
-          events.push({
-            type: "BOS",
-            dir: "down",
-            i: i,
-            level: lastSwingLow.price,
-            swingI: lastSwingLow.i,
-            trendBefore: trend
-          });
+        } else if (free(lastSwingLow) && close < lastSwingLow.price) {
+          emit("BOS", "down", i, lastSwingLow, trend);
           trend = "down";
         }
       }
@@ -361,7 +316,8 @@
     if (end < 6) return out;
 
     var breaks = findStructureBreaks(candles, end);
-    var bos = breaks.filter(function (e) { return e.type === "BOS"; });
+    // any structure break (BOS or CHoCH) after a displacement can leave an OB
+    var bos = breaks;
     var seen = {};
 
     for (var bi = 0; bi < bos.length; bi++) {
@@ -405,7 +361,13 @@
         if (kind === "bear" && cl > top) { valid = false; invalidAt = x; break; }
       }
 
+      var mitigatedAt = null;
+      for (var mx = ev.i + 1; mx <= end; mx++) {
+        if (kind === "bull" && Number(candles[mx].l) <= top) { mitigatedAt = mx; break; }
+        if (kind === "bear" && Number(candles[mx].h) >= bottom) { mitigatedAt = mx; break; }
+      }
       out.push({
+        mitigatedAt: mitigatedAt,
         i: obI,
         kind: kind,
         top: top,
@@ -436,7 +398,8 @@
     if (end < 6) return [];
     // Re-run without filtering invalid for callers that need history
     var breaks = findStructureBreaks(candles, end);
-    var bos = breaks.filter(function (e) { return e.type === "BOS"; });
+    // any structure break (BOS or CHoCH) after a displacement can leave an OB
+    var bos = breaks;
     var seen = {};
     var out = [];
     for (var bi = 0; bi < bos.length; bi++) {
@@ -471,7 +434,13 @@
         if (kind === "bull" && cl < bottom) { valid = false; invalidAt = x; break; }
         if (kind === "bear" && cl > top) { valid = false; invalidAt = x; break; }
       }
+      var mitAt = null;
+      for (var my = ev.i + 1; my <= end; my++) {
+        if (kind === "bull" && Number(candles[my].l) <= top) { mitAt = my; break; }
+        if (kind === "bear" && Number(candles[my].h) >= bottom) { mitAt = my; break; }
+      }
       out.push({
+        mitigatedAt: mitAt,
         i: obI, kind: kind, top: top, bottom: bottom,
         bodyTop: bodyTop, bodyBottom: bodyBottom,
         bosI: ev.i, bosLevel: ev.level, valid: valid, invalidAt: invalidAt
@@ -479,6 +448,120 @@
     }
     out.sort(function (a, b) { return b.i - a.i; });
     return out;
+  }
+
+
+  /**
+   * Liquidity sweep: a later candle trades through a confirmed swing level
+   * (or equal highs/lows) with its wick but CLOSES back inside.
+   * Bull sweep (dir 'up'): Low < swing low level, Close > level.
+   * Bear sweep (dir 'down'): High > swing high level, Close < level.
+   * A level is used once; a close beyond it ends it (that is a break, not a sweep).
+   * tol: relative tolerance for "equal" lows/highs (default 0.001 = 0.1 %).
+   * Returns [{ i, dir, level, swingI, equal }]. asOf-safe.
+   */
+  function findSweeps(candles, lastInclusive, tol) {
+    var end = clampAsOf(candles, lastInclusive);
+    var out = [];
+    if (end < 5) return out;
+    var tolerance = tol == null ? 0.001 : Number(tol);
+    var swings = findSwings(candles, end);
+    swings.forEach(function (s, si) {
+      // equal level: an earlier swing of the same type within tolerance
+      var equal = false;
+      var level = s.price;
+      for (var k = si - 1; k >= 0; k--) {
+        var p = swings[k];
+        if (p.type !== s.type) continue;
+        if (Math.abs(p.price - s.price) <= Math.abs(s.price) * tolerance) {
+          equal = true;
+          level = s.type === "low" ? Math.min(p.price, s.price) : Math.max(p.price, s.price);
+        }
+        break;
+      }
+      // first bar that may sweep: after confirmation (pivot + 2)
+      for (var j = s.i + 3; j <= end; j++) {
+        var c = candles[j];
+        var h = Number(c.h), l = Number(c.l), cl = Number(c.c);
+        if (s.type === "low") {
+          if (cl < level) break; // closed below → broken, not swept
+          if (l < level && cl > level) { out.push({ i: j, dir: "up", level: level, swingI: s.i, equal: equal }); break; }
+        } else {
+          if (cl > level) break;
+          if (h > level && cl < level) { out.push({ i: j, dir: "down", level: level, swingI: s.i, equal: equal }); break; }
+        }
+      }
+    });
+    out.sort(function (a, b) { return a.i - b.i; });
+    return out;
+  }
+
+  // ── Candle patterns (definitions used by Learn stage 2.3) ──
+  function parts(c) {
+    var o = Number(c.o), h = Number(c.h), l = Number(c.l), cl = Number(c.c);
+    var range = h - l;
+    var body = Math.abs(cl - o);
+    return { o: o, h: h, l: l, c: cl, range: range, body: body,
+      upper: h - Math.max(o, cl), lower: Math.min(o, cl) - l };
+  }
+  /** Doji: body at most 10 % of the range. */
+  function isDoji(c) {
+    if (!c) return false;
+    var p = parts(c);
+    return p.range > 0 && p.body <= p.range * 0.1;
+  }
+  /**
+   * Pin bar: small body (≤ 1/3 of range), one wick ≥ 2× body and ≥ 60 % of range,
+   * other wick ≤ 25 % of range. Returns 'bull' (long lower wick), 'bear' or null.
+   */
+  function pinBar(c) {
+    if (!c) return null;
+    var p = parts(c);
+    if (!(p.range > 0) || p.body > p.range / 3) return null;
+    if (p.lower >= 2 * p.body && p.lower >= p.range * 0.6 && p.upper <= p.range * 0.25) return "bull";
+    if (p.upper >= 2 * p.body && p.upper >= p.range * 0.6 && p.lower <= p.range * 0.25) return "bear";
+    return null;
+  }
+  /**
+   * Engulfing: body of cur fully covers body of prev, opposite colours.
+   * Returns 'bull' | 'bear' | null.
+   */
+  function engulfing(prev, cur) {
+    if (!prev || !cur) return null;
+    var a = parts(prev), b = parts(cur);
+    if (!(b.body > a.body)) return null;
+    if (a.c < a.o && b.c > b.o && b.o <= a.c && b.c >= a.o) return "bull";
+    if (a.c > a.o && b.c < b.o && b.o >= a.c && b.c <= a.o) return "bear";
+    return null;
+  }
+  /** Inside bar: High and Low of cur strictly inside the previous candle. */
+  function isInsideBar(prev, cur) {
+    if (!prev || !cur) return false;
+    return Number(cur.h) < Number(prev.h) && Number(cur.l) > Number(prev.l);
+  }
+  /** All pattern names found ending at index i. */
+  function candlePatternsAt(candles, i) {
+    var out = [];
+    var c = candles[i], p = i > 0 ? candles[i - 1] : null;
+    if (!c) return out;
+    var e = engulfing(p, c);
+    if (e) out.push(e === "bull" ? "bullEngulfing" : "bearEngulfing");
+    var pb = pinBar(c);
+    if (pb) out.push(pb === "bull" ? "bullPin" : "bearPin");
+    if (isDoji(c)) out.push("doji");
+    if (isInsideBar(p, c)) out.push("insideBar");
+    return out;
+  }
+
+  /** Index of the bar that fully filled the FVG, or null (asOf-safe). */
+  function fvgFillIndex(candles, fvg, asOf) {
+    if (!fvg || !candles) return null;
+    var end = clampAsOf(candles, asOf);
+    for (var i = fvg.c3 + 1; i <= end; i++) {
+      var h = Number(candles[i].h), l = Number(candles[i].l);
+      if (l <= Number(fvg.bottom) && h >= Number(fvg.top)) return i;
+    }
+    return null;
   }
 
   /**
@@ -518,7 +601,14 @@
     findOpenFvgs: findOpenFvgs,
     findOrderBlocks: findOrderBlocks,
     findOrderBlocksAll: findOrderBlocksAll,
-    analyze: analyze
+    analyze: analyze,
+    findSweeps: findSweeps,
+    isDoji: isDoji,
+    pinBar: pinBar,
+    engulfing: engulfing,
+    isInsideBar: isInsideBar,
+    candlePatternsAt: candlePatternsAt,
+    fvgFillIndex: fvgFillIndex
   };
 
   if (typeof module !== "undefined" && module.exports) module.exports = api;
