@@ -1,7 +1,51 @@
 {
-  "fetchedAt": "2026-12-08T05:58:20.288Z",
+  "fetchedAt": "2026-12-08T07:11:50.909Z",
   "count": 100,
   "items": [
+    {
+      "title": "Bitcoin ETF’lerinde Tarihin İkinci En Büyük Haftalık Çıkışı: 1,8 Milyar Dolar Ayrıldı",
+      "source": "Koin Bülteni",
+      "sourceId": "koinbulteni",
+      "link": "https://koinbulteni.com/bitcoin-etflerinde-tarihin-ikinci-en-buyuk-haftalik-cikisi-18-milyar-dolar-ayrildi-294362.html",
+      "publishedAt": "2026-12-08T06:30:00.000Z",
+      "lang": "tr",
+      "topics": [
+        "btc"
+      ]
+    },
+    {
+      "title": "Из Tornado Cash вывели более $42 млн после предупреждения Ethereum Foundation",
+      "source": "ForkLog",
+      "sourceId": "forklog",
+      "link": "https://forklog.com/iz-tornado-cash-vyveli-bolee-42-mln-posle-preduprezhdeniya-ethereum-foundation",
+      "publishedAt": "2026-12-08T06:30:00.000Z",
+      "lang": "ru",
+      "topics": [
+        "eth"
+      ]
+    },
+    {
+      "title": "Bitcoin ve Altcoinler Ne Durumda: Piyasalara Genel Bakış (8 Aralık 2026)",
+      "source": "Koin Bülteni",
+      "sourceId": "koinbulteni",
+      "link": "https://koinbulteni.com/bitcoin-ve-altcoinler-ne-durumda-piyasalara-genel-bakis-8-aralik-2026-294358.html",
+      "publishedAt": "2026-12-08T06:15:00.000Z",
+      "lang": "tr",
+      "topics": [
+        "btc"
+      ]
+    },
+    {
+      "title": "Can Bitcoin ETFs meet redemptions during a quantum upgrade?",
+      "source": "Cointelegraph",
+      "sourceId": "cointelegraph",
+      "link": "https://cointelegraph.com/news/can-bitcoin-etfs-meet-redemptions-during-a-quantum-upgrade?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "publishedAt": "2026-12-08T05:57:10.000Z",
+      "lang": "en",
+      "topics": [
+        "btc"
+      ]
+    },
     {
       "title": "BlackRock, Strategy и Coinbase профинансируют переход биткоина на постквантовую криптографию",
       "source": "ForkLog",
@@ -20,6 +64,17 @@
       "link": "https://koinbulteni.com/bitcoin-dusunce-dort-sirket-borc-icin-btc-elden-cikardi-bir-alacakli-anaparanin-yuzde-56sini-aldi-294354.html",
       "publishedAt": "2026-12-08T05:43:20.000Z",
       "lang": "tr",
+      "topics": [
+        "btc"
+      ]
+    },
+    {
+      "title": "Musk says bitcoin holders needn’t panic over quantum threats, BlackRock and others back Bitcoin’s security push, and more",
+      "source": "The Block",
+      "sourceId": "theblock",
+      "link": "https://www.theblock.co/newsletters/the-daily/2026-12-08-musk-says-bitcoin-holders-neednt-panic-over-quantum-threats-blackrock-and-others-back-bitcoins-security-push-and-more-451174",
+      "publishedAt": "2026-12-08T05:40:00.000Z",
+      "lang": "en",
       "topics": [
         "btc"
       ]
@@ -1062,61 +1117,6 @@
       "link": "https://forklog.com/strategy-popolnila-rezerv-na-500-btc-i-vykupila-strc-na-293-mln",
       "publishedAt": "2026-12-07T14:00:00.000Z",
       "lang": "ru",
-      "topics": [
-        "btc"
-      ]
-    },
-    {
-      "title": "24 Milliarden im Minus mit Bitcoin: Wofür Michael Saylor sein Geld jetzt ausgibt",
-      "source": "BTC-ECHO",
-      "sourceId": "btc-echo",
-      "link": "https://www.btc-echo.de/news/24-milliarden-im-minus-mit-bitcoin-wofuer-michael-saylor-sein-geld-jetzt-ausgibt-242191",
-      "publishedAt": "2026-12-07T13:59:07.000Z",
-      "lang": "de",
-      "topics": [
-        "btc"
-      ]
-    },
-    {
-      "title": "Strategy Buys $24M in Bitcoin, Says the 'Fear Is Louder Than the Threat'",
-      "source": "Decrypt",
-      "sourceId": "decrypt",
-      "link": "https://decrypt.co/384675/strategy-buys-24m-in-bitcoin-says-the-fear-is-louder-than-the-threat",
-      "publishedAt": "2026-12-07T13:51:41.000Z",
-      "lang": "en",
-      "topics": [
-        "btc"
-      ]
-    },
-    {
-      "title": "BitMine Ethereum Arzının Yüzde 5’ine Dayandı: Staking Hesabı 259 Milyon Dolar",
-      "source": "Koin Bülteni",
-      "sourceId": "koinbulteni",
-      "link": "https://koinbulteni.com/bitmine-ethereum-arzinin-yuzde-5ine-dayandi-staking-hesabi-259-milyon-dolar-294284.html",
-      "publishedAt": "2026-12-07T13:46:56.000Z",
-      "lang": "tr",
-      "topics": [
-        "eth"
-      ]
-    },
-    {
-      "title": "Bitcoin’de 1,5 Milyar Dolarlık Hareket: Kuantum Riski İzlenen Adreslerden 2013’ten Beri En Hızlı Çıkış",
-      "source": "Koin Bülteni",
-      "sourceId": "koinbulteni",
-      "link": "https://koinbulteni.com/bitcoinde-15-milyar-dolarlik-hareket-kuantum-riski-izlenen-adreslerden-2013ten-beri-en-hizli-cikis-294280.html",
-      "publishedAt": "2026-12-07T13:30:32.000Z",
-      "lang": "tr",
-      "topics": [
-        "btc"
-      ]
-    },
-    {
-      "title": "Strategy buys 500 Bitcoin despite $24B in unrealized losses",
-      "source": "Cointelegraph",
-      "sourceId": "cointelegraph",
-      "link": "https://cointelegraph.com/news/strategy-buy-500-bitcoin-unrealized-losses?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-      "publishedAt": "2026-12-07T13:29:45.000Z",
-      "lang": "en",
       "topics": [
         "btc"
       ]
