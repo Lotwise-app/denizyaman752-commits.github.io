@@ -1,7 +1,85 @@
 {
-  "fetchedAt": "2026-12-08T04:58:24.819Z",
+  "fetchedAt": "2026-12-08T05:58:20.288Z",
   "count": 100,
   "items": [
+    {
+      "title": "BlackRock, Strategy и Coinbase профинансируют переход биткоина на постквантовую криптографию",
+      "source": "ForkLog",
+      "sourceId": "forklog",
+      "link": "https://forklog.com/news/blackrock-strategy-i-coinbase-profinansiruyut-postkvantovyj-perehod-bitkoina",
+      "publishedAt": "2026-12-08T05:48:48.000Z",
+      "lang": "ru",
+      "topics": [
+        "exchanges"
+      ]
+    },
+    {
+      "title": "Bitcoin Düşünce Dört Şirket Borç İçin BTC Elden Çıkardı: Bir Alacaklı Anaparanın Yüzde 56’sını Aldı",
+      "source": "Koin Bülteni",
+      "sourceId": "koinbulteni",
+      "link": "https://koinbulteni.com/bitcoin-dusunce-dort-sirket-borc-icin-btc-elden-cikardi-bir-alacakli-anaparanin-yuzde-56sini-aldi-294354.html",
+      "publishedAt": "2026-12-08T05:43:20.000Z",
+      "lang": "tr",
+      "topics": [
+        "btc"
+      ]
+    },
+    {
+      "title": "Fed's December rate hike is priced in. Projections for 2027 are the real test",
+      "source": "CoinDesk",
+      "sourceId": "coindesk",
+      "link": "https://www.coindesk.com/markets/2026/12/08/fed-s-december-rate-hike-is-priced-in-projections-for-2027-are-the-real-test",
+      "publishedAt": "2026-12-08T05:29:43.000Z",
+      "lang": "en",
+      "topics": [
+        "macro"
+      ]
+    },
+    {
+      "title": "Kriptografi Tartışmasında Yeni Ayrıntı: Bitcoin ve Ethereum’un İmza Teknolojisi Gündemde",
+      "source": "Koin Bülteni",
+      "sourceId": "koinbulteni",
+      "link": "https://koinbulteni.com/kriptografi-tartismasinda-yeni-ayrinti-bitcoin-ve-ethereumun-imza-teknolojisi-gundemde-294350.html",
+      "publishedAt": "2026-12-08T05:28:20.000Z",
+      "lang": "tr",
+      "topics": [
+        "btc",
+        "eth"
+      ]
+    },
+    {
+      "title": "Bitcoin crash prompted four firms to sell or hand over 1,100 BTC to repay loans",
+      "source": "CoinDesk",
+      "sourceId": "coindesk",
+      "link": "https://www.coindesk.com/markets/2026/12/08/bitcoin-crash-prompted-four-firms-to-sell-or-hand-over-1-100-btc-to-repay-loans",
+      "publishedAt": "2026-12-08T05:21:11.000Z",
+      "lang": "en",
+      "topics": [
+        "btc"
+      ]
+    },
+    {
+      "title": "Bitcoin developers detail post-quantum upgrade as industry giants pledge support for security efforts",
+      "source": "The Block",
+      "sourceId": "theblock",
+      "link": "https://www.theblock.co/news/ecosystems/2026-12-08-bitcoin-developers-post-quantum-upgrade-proposal-451186",
+      "publishedAt": "2026-12-08T05:11:37.000Z",
+      "lang": "en",
+      "topics": [
+        "btc"
+      ]
+    },
+    {
+      "title": "Bitcoin devs pitch high-level design for upgrading Bitcoin’s cryptography",
+      "source": "Cointelegraph",
+      "sourceId": "cointelegraph",
+      "link": "https://cointelegraph.com/news/bitcoin-devs-pitch-high-level-design-for-upgrading-bitcoins-cryptography?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "publishedAt": "2026-12-08T04:57:35.000Z",
+      "lang": "en",
+      "topics": [
+        "btc"
+      ]
+    },
     {
       "title": "China overtakes France and Italy in gold reserves",
       "source": "Yahoo Finance GC=F",
@@ -1039,83 +1117,6 @@
       "link": "https://cointelegraph.com/news/strategy-buy-500-bitcoin-unrealized-losses?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
       "publishedAt": "2026-12-07T13:29:45.000Z",
       "lang": "en",
-      "topics": [
-        "btc"
-      ]
-    },
-    {
-      "title": "Strategy Düşüşte 500 Bitcoin Daha Aldı: Hisse Satışında Aslan Payı BTC’ye Gitmedi",
-      "source": "Koin Bülteni",
-      "sourceId": "koinbulteni",
-      "link": "https://koinbulteni.com/strategy-dususte-500-bitcoin-daha-aldi-hisse-satisinda-aslan-payi-btcye-gitmedi-294276.html",
-      "publishedAt": "2026-12-07T13:15:32.000Z",
-      "lang": "tr",
-      "topics": [
-        "btc"
-      ]
-    },
-    {
-      "title": "Michael Saylor’s Strategy buys another 500 BTC despite $24 billion in unrealized bitcoin losses amid AI fears",
-      "source": "The Block",
-      "sourceId": "theblock",
-      "link": "https://www.theblock.co/news/business/2026-12-07-michael-saylor-strategy-buys-more-bitcoin-despite-billions-in-unrealized-losses-ai-fears-450894",
-      "publishedAt": "2026-12-07T13:09:43.000Z",
-      "lang": "en",
-      "topics": [
-        "btc"
-      ]
-    },
-    {
-      "title": "Bitcoin’s AI security risks are harder to predict than quantum threats",
-      "source": "Cointelegraph",
-      "sourceId": "cointelegraph",
-      "link": "https://cointelegraph.com/news/bitcoins-ai-security-risk-vs-quantum-threat?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-      "publishedAt": "2026-12-07T13:08:46.000Z",
-      "lang": "en",
-      "topics": [
-        "btc"
-      ]
-    },
-    {
-      "title": "Solana erholt sich um 19 Prozent: Ist die Trendwende in Sicht?",
-      "source": "BTC-ECHO",
-      "sourceId": "btc-echo",
-      "link": "https://www.btc-echo.de/news/solana-erholt-sich-um-19-prozent-ist-die-trendwende-in-sicht-242170",
-      "publishedAt": "2026-12-07T13:00:00.000Z",
-      "lang": "de",
-      "topics": [
-        "altcoins"
-      ]
-    },
-    {
-      "title": "Coinbase Avrupa’daki Nakit Hesaplarını Taşımaya Hazırlanıyor: Yeni Merkez Lüksemburg",
-      "source": "Koin Bülteni",
-      "sourceId": "koinbulteni",
-      "link": "https://koinbulteni.com/coinbase-avrupadaki-nakit-hesaplarini-tasimaya-hazirlaniyor-yeni-merkez-luksemburg-294272.html",
-      "publishedAt": "2026-12-07T12:59:31.000Z",
-      "lang": "tr",
-      "topics": [
-        "exchanges"
-      ]
-    },
-    {
-      "title": "Coinbase to move European cash accounts to Luxembourg, uniting fiat and crypto arms",
-      "source": "CoinDesk",
-      "sourceId": "coindesk",
-      "link": "https://www.coindesk.com/business/2026/12/07/coinbase-to-move-european-cash-accounts-to-luxembourg-uniting-fiat-and-crypto-arms",
-      "publishedAt": "2026-12-07T12:43:01.000Z",
-      "lang": "en",
-      "topics": [
-        "exchanges"
-      ]
-    },
-    {
-      "title": "С ранних адресов переместили 15 800 BTC",
-      "source": "ForkLog",
-      "sourceId": "forklog",
-      "link": "https://forklog.com/news/rannie-majnery-peremestili-15-800-btc",
-      "publishedAt": "2026-12-07T12:27:05.000Z",
-      "lang": "ru",
       "topics": [
         "btc"
       ]
