@@ -1,9 +1,123 @@
 {
-  "fetchedAt": "2026-12-09T06:04:48.559Z",
+  "fetchedAt": "2026-12-09T08:28:58.523Z",
   "count": 100,
   "items": [
     {
-      "title": "Ethereum’s post-quantum testnet hums along for 18 hours and counting",
+      "title": "Bitcoin ETFs draw $632M after six weeks of $7.8B in outflows",
+      "source": "Cointelegraph",
+      "sourceId": "cointelegraph",
+      "link": "https://cointelegraph.com/markets/bitcoin-etfs-632-million-inflow-six-week-selling?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "publishedAt": "2026-12-09T08:20:00.000Z",
+      "lang": "en",
+      "topics": [
+        "btc"
+      ]
+    },
+    {
+      "title": "XRP Ledger catches a flaw that could have charged borrowers twice before lending launch",
+      "source": "CoinDesk",
+      "sourceId": "coindesk",
+      "link": "https://www.coindesk.com/tech/2026/12/09/xrp-ledger-catches-a-flaw-that-could-have-charged-borrowers-twice-before-lending-launch",
+      "publishedAt": "2026-12-09T08:07:41.000Z",
+      "lang": "en",
+      "topics": [
+        "altcoins"
+      ]
+    },
+    {
+      "title": "Goldpreis stabil bei 3.758 USD: Heute entscheidet die Fed",
+      "source": "Goldreporter",
+      "sourceId": "goldreporter",
+      "link": "https://www.goldreporter.de/goldpreis-heute-fed-zinsentscheid-09-12-2026/marktbericht-gold/263670",
+      "publishedAt": "2026-12-09T07:53:16.000Z",
+      "lang": "de",
+      "topics": [
+        "gold",
+        "macro"
+      ]
+    },
+    {
+      "title": "17 Yıl Sonra Hareket Eden Bitcoin’lerde Yeni Ayrıntı: 918 Milyon Doların İzini Sürdüler",
+      "source": "Koin Bülteni",
+      "sourceId": "koinbulteni",
+      "link": "https://koinbulteni.com/17-yil-sonra-hareket-eden-bitcoinlerde-yeni-ayrinti-918-milyon-dolarin-izini-surduler-294504.html",
+      "publishedAt": "2026-12-09T07:27:07.000Z",
+      "lang": "tr",
+      "topics": [
+        "btc"
+      ]
+    },
+    {
+      "title": "Ethereum Foundation enters 'war mode' to protect network against quantum and AI attacks",
+      "source": "CoinDesk",
+      "sourceId": "coindesk",
+      "link": "https://www.coindesk.com/tech/2026/12/09/ethereum-foundation-enters-war-mode-to-protect-network-against-quantum-and-ai-attacks",
+      "publishedAt": "2026-12-09T07:22:00.000Z",
+      "lang": "en",
+      "topics": [
+        "eth"
+      ]
+    },
+    {
+      "title": "Bitcoin Sert Düşerken Binance’e Giriş İki Yılın Zirvesine Çıktı: Analist Ne Görüyor?",
+      "source": "Koin Bülteni",
+      "sourceId": "koinbulteni",
+      "link": "https://koinbulteni.com/bitcoin-sert-duserken-binancee-giris-iki-yilin-zirvesine-cikti-analist-ne-goruyor-294500.html",
+      "publishedAt": "2026-12-09T07:12:07.000Z",
+      "lang": "tr",
+      "topics": [
+        "btc",
+        "exchanges"
+      ]
+    },
+    {
+      "title": "A 2009 miner moved 19,300 bitcoin, and not a single coin went to an exchange",
+      "source": "CoinDesk",
+      "sourceId": "coindesk",
+      "link": "https://www.coindesk.com/markets/2026/12/09/a-2009-miner-moved-19-300-bitcoin-and-not-a-single-coin-went-to-an-exchange",
+      "publishedAt": "2026-12-09T07:09:51.000Z",
+      "lang": "en",
+      "topics": [
+        "btc",
+        "exchanges"
+      ]
+    },
+    {
+      "title": "Silver’s Recovery Test: Square of 9 and VC PMI Converge at $45.73–$45.79",
+      "source": "Investing.com Commodities",
+      "sourceId": "investing-commodities",
+      "link": "https://www.investing.com/analysis/silvers-recovery-test-square-of-9-and-vc-pmi-converge-at-45734579-200693170",
+      "publishedAt": "2026-12-09T07:02:00.000Z",
+      "lang": "en",
+      "topics": [
+        "silver"
+      ]
+    },
+    {
+      "title": "Binance Saldırganı Satışa Devam Ediyor: 24 Saatte 24,8 Milyon Dolarlık Ethereum",
+      "source": "Koin Bülteni",
+      "sourceId": "koinbulteni",
+      "link": "https://koinbulteni.com/binance-saldirgani-satisa-devam-ediyor-24-saatte-248-milyon-dolarlik-ethereum-294492.html",
+      "publishedAt": "2026-12-09T06:31:25.000Z",
+      "lang": "tr",
+      "topics": [
+        "eth",
+        "exchanges"
+      ]
+    },
+    {
+      "title": "Bitcoin ve Altcoinler Ne Durumda: Piyasalara Genel Bakış (9 Aralık 2026)",
+      "source": "Koin Bülteni",
+      "sourceId": "koinbulteni",
+      "link": "https://koinbulteni.com/bitcoin-ve-altcoinler-ne-durumda-piyasalara-genel-bakis-9-aralik-2026-294488.html",
+      "publishedAt": "2026-12-09T06:15:00.000Z",
+      "lang": "tr",
+      "topics": [
+        "btc"
+      ]
+    },
+    {
+      "title": "Ethereum’s post-quantum testnet hums along 18 hours after launch",
       "source": "Cointelegraph",
       "sourceId": "cointelegraph",
       "link": "https://cointelegraph.com/news/ethereums-post-quantum-testnet-hums-along-for-18-hours-and-counting?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
@@ -11,6 +125,29 @@
       "lang": "en",
       "topics": [
         "eth"
+      ]
+    },
+    {
+      "title": "Anthropic bars Claude from cryptography-breaking work, Bitcoin developers outline post-quantum plan, and more",
+      "source": "The Block",
+      "sourceId": "theblock",
+      "link": "https://www.theblock.co/newsletters/the-daily/2026-12-09-anthropic-claude-cryptography-bitcoin-developers-outline-post-quantum-plan-more-crypto-news-451620",
+      "publishedAt": "2026-12-09T05:25:00.000Z",
+      "lang": "en",
+      "topics": [
+        "btc"
+      ]
+    },
+    {
+      "title": "Gold Tests $3,775 as the Fed Decision Looms",
+      "source": "Investing.com Commodities",
+      "sourceId": "investing-commodities",
+      "link": "https://www.investing.com/analysis/gold-tests-3775-as-the-fed-decision-looms-200693171",
+      "publishedAt": "2026-12-09T05:13:00.000Z",
+      "lang": "en",
+      "topics": [
+        "gold",
+        "macro"
       ]
     },
     {
@@ -985,140 +1122,6 @@
       "lang": "en",
       "topics": [
         "gold"
-      ]
-    },
-    {
-      "title": "Higher interest rates will hurt AI, gold and Bitcoin: Alice Liu",
-      "source": "Cointelegraph",
-      "sourceId": "cointelegraph",
-      "link": "https://cointelegraph.com/magazine/higher-interest-rates-will-hurt-ai-gold-and-bitcoin-alice-liu?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-      "publishedAt": "2026-12-08T13:30:00.000Z",
-      "lang": "en",
-      "topics": [
-        "btc",
-        "gold"
-      ]
-    },
-    {
-      "title": "CEO.CA's Inside the Boardroom: Namib Minerals: Two Producing Gold Mines in Zimbabwe and a Path to 300,000 Oz",
-      "source": "Yahoo Finance GC=F",
-      "sourceId": "yahoo-gcf",
-      "link": "https://finance.yahoo.com/markets/commodities/articles/ceo-cas-inside-boardroom-namib-133000962.html?.tsrc=rss",
-      "publishedAt": "2026-12-08T13:30:00.000Z",
-      "lang": "en",
-      "topics": [
-        "gold"
-      ]
-    },
-    {
-      "title": "Northern Discovery Metals Concludes Fall Geophysical Fieldwork at the Cibola Copper-Gold Project",
-      "source": "Yahoo Finance GC=F",
-      "sourceId": "yahoo-gcf",
-      "link": "https://finance.yahoo.com/markets/commodities/articles/northern-discovery-metals-concludes-fall-132100245.html?.tsrc=rss",
-      "publishedAt": "2026-12-08T13:21:00.000Z",
-      "lang": "en",
-      "topics": [
-        "gold"
-      ]
-    },
-    {
-      "title": "Canadian Gold Resources Identifies Six Exploration Areas Across Its Gaspé Gold Project and Outlines 2027 Drilling Strategy",
-      "source": "Yahoo Finance GC=F",
-      "sourceId": "yahoo-gcf",
-      "link": "https://finance.yahoo.com/markets/commodities/articles/canadian-gold-resources-identifies-six-132000152.html?.tsrc=rss",
-      "publishedAt": "2026-12-08T13:20:00.000Z",
-      "lang": "en",
-      "topics": [
-        "gold"
-      ]
-    },
-    {
-      "title": "Morning Minute: The Institutions Back Bitcoin’s Quantum Defense Plan",
-      "source": "Decrypt",
-      "sourceId": "decrypt",
-      "link": "https://decrypt.co/384812/morning-minute-the-institutions-back-bitcoins-quantum-defense-plan",
-      "publishedAt": "2026-12-08T13:18:00.000Z",
-      "lang": "en",
-      "topics": [
-        "btc"
-      ]
-    },
-    {
-      "title": "Has China overtaken France and Italy to become world's third-largest gold holder?",
-      "source": "Yahoo Finance GC=F",
-      "sourceId": "yahoo-gcf",
-      "link": "https://www.euronews.com/2026/12/08/has-china-overtaken-france-and-italy-to-become-worlds-third-largest-gold-holder?.tsrc=rss",
-      "publishedAt": "2026-12-08T13:17:31.000Z",
-      "lang": "en",
-      "topics": [
-        "gold"
-      ]
-    },
-    {
-      "title": "Bitcoin’de Dört Yıl Sonra Dip Sinyali: Bitfinex Teyit İçin Üç Seansı İzliyor",
-      "source": "Koin Bülteni",
-      "sourceId": "koinbulteni",
-      "link": "https://koinbulteni.com/bitcoinde-dort-yil-sonra-dip-sinyali-bitfinex-teyit-icin-uc-seansi-izliyor-294406.html",
-      "publishedAt": "2026-12-08T13:16:15.000Z",
-      "lang": "tr",
-      "topics": [
-        "btc"
-      ]
-    },
-    {
-      "title": "EU policy makers propose ban on crypto exchange KuCoin in latest Russia sanctions",
-      "source": "CoinDesk",
-      "sourceId": "coindesk",
-      "link": "https://www.coindesk.com/policy/2026/12/08/eu-policy-makers-propose-ban-on-crypto-exchange-kucoin-in-latest-russia-sanctions",
-      "publishedAt": "2026-12-08T13:15:42.000Z",
-      "lang": "en",
-      "topics": [
-        "regulation",
-        "exchanges"
-      ]
-    },
-    {
-      "title": "Analysts split on bitcoin outlook as year-end rally hopes meet warnings of further losses",
-      "source": "The Block",
-      "sourceId": "theblock",
-      "link": "https://www.theblock.co/news/markets/2026-12-08-analysts-split-on-bitcoin-outlook-as-year-end-rally-hopes-meet-warnings-of-further-losses-451245",
-      "publishedAt": "2026-12-08T13:10:21.000Z",
-      "lang": "en",
-      "topics": [
-        "btc"
-      ]
-    },
-    {
-      "title": "Copper Vs. US Dollar: The Battle of 2 Economic Barometers",
-      "source": "Investing.com Commodities",
-      "sourceId": "investing-commodities",
-      "link": "https://www.investing.com/analysis/copper-vs-us-dollar-the-battle-of-2-economic-barometers-200693123",
-      "publishedAt": "2026-12-08T13:10:00.000Z",
-      "lang": "en",
-      "topics": [
-        "macro"
-      ]
-    },
-    {
-      "title": "Silver Rebounds From the 0.236 Support Arc Despite Bearish Momentum",
-      "source": "Investing.com Commodities",
-      "sourceId": "investing-commodities",
-      "link": "https://www.investing.com/analysis/silver-rebounds-from-the-0236-support-arc-despite-bearish-momentum-200693122",
-      "publishedAt": "2026-12-08T12:59:00.000Z",
-      "lang": "en",
-      "topics": [
-        "silver"
-      ]
-    },
-    {
-      "title": "Inside Bitcoin developers' new plan to protect BTC if its signatures are broken",
-      "source": "CoinDesk",
-      "sourceId": "coindesk",
-      "link": "https://www.coindesk.com/tech/2026/12/08/inside-bitcoin-developers-new-plan-to-protect-btc-if-its-signatures-are-broken",
-      "publishedAt": "2026-12-08T12:49:16.000Z",
-      "lang": "en",
-      "topics": [
-        "btc"
       ]
     }
   ]
