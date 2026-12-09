@@ -1,7 +1,75 @@
 {
-  "fetchedAt": "2026-12-09T17:55:55.636Z",
+  "fetchedAt": "2026-12-09T18:53:18.608Z",
   "count": 100,
   "items": [
+    {
+      "title": "SEC staff gives Fiat Chain Foundation no-action relief for ‘use it or lose it’ token",
+      "source": "The Block",
+      "sourceId": "theblock",
+      "link": "https://www.theblock.co/news/regulation/2026-12-09-sec-staff-gives-fiat-chain-foundation-no-action-relief-for-use-it-or-lose-it-token-452681",
+      "publishedAt": "2026-12-09T18:43:49.000Z",
+      "lang": "en",
+      "topics": [
+        "regulation"
+      ]
+    },
+    {
+      "title": "Bitcoin and Ethereum’s quantum race will heat up in 2027. Here’s what insiders expect",
+      "source": "CoinDesk",
+      "sourceId": "coindesk",
+      "link": "https://www.coindesk.com/tech/2026/12/09/bitcoin-and-ethereum-s-quantum-race-will-heat-up-in-2027-here-s-what-insiders-expect",
+      "publishedAt": "2026-12-09T18:35:33.000Z",
+      "lang": "en",
+      "topics": [
+        "btc",
+        "eth"
+      ]
+    },
+    {
+      "title": "Prediction markets, digital dollar face new curbs in Senate defense bill",
+      "source": "Cointelegraph",
+      "sourceId": "cointelegraph",
+      "link": "https://cointelegraph.com/news/prediction-markets-digital-dollar-cbdc-curbs-senate-defense-bill?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "publishedAt": "2026-12-09T18:21:30.000Z",
+      "lang": "en",
+      "topics": [
+        "macro"
+      ]
+    },
+    {
+      "title": "Boreal Gold Announces the Acquisition of Cameco's 15% Net-Profits Interest on the Mike 6 Claim (CB 12257) East of Flin Flon, Manitoba",
+      "source": "Yahoo Finance GC=F",
+      "sourceId": "yahoo-gcf",
+      "link": "https://finance.yahoo.com/markets/commodities/articles/boreal-gold-announces-acquisition-camecos-180400658.html?.tsrc=rss",
+      "publishedAt": "2026-12-09T18:04:00.000Z",
+      "lang": "en",
+      "topics": [
+        "gold"
+      ]
+    },
+    {
+      "title": "Binance Güvenlik Açığını Kapattı: 3 Dakikada 63 Binden Fazla Bildirim Görüldü",
+      "source": "Koin Bülteni",
+      "sourceId": "koinbulteni",
+      "link": "https://koinbulteni.com/binance-guvenlik-acigini-kapatti-3-dakikada-63-binden-fazla-bildirim-goruldu-294564.html",
+      "publishedAt": "2026-12-09T18:03:55.000Z",
+      "lang": "tr",
+      "topics": [
+        "exchanges"
+      ]
+    },
+    {
+      "title": "Bitcoin-Prognose: Ist der Turnaround vor der Fed-Entscheidung nachhaltig?",
+      "source": "BTC-ECHO",
+      "sourceId": "btc-echo",
+      "link": "https://www.btc-echo.de/news/bitcoin-prognose-ist-der-turnaround-nachhaltig-242319",
+      "publishedAt": "2026-12-09T18:00:00.000Z",
+      "lang": "de",
+      "topics": [
+        "btc",
+        "macro"
+      ]
+    },
     {
       "title": "Binance patches security flaw that let outsiders see users’ trades and positions in real time",
       "source": "The Block",
@@ -11,6 +79,17 @@
       "lang": "en",
       "topics": [
         "exchanges"
+      ]
+    },
+    {
+      "title": "Minaurum Silver Significantly Grows Alamos Project Inferred Resource by 98% to 109 Million Ounces Silver Equivalent at 328 g/t AgEq",
+      "source": "Yahoo Finance GC=F",
+      "sourceId": "yahoo-gcf",
+      "link": "https://finance.yahoo.com/markets/commodities/articles/minaurum-silver-significantly-grows-alamos-175100285.html?.tsrc=rss",
+      "publishedAt": "2026-12-09T17:51:00.000Z",
+      "lang": "en",
+      "topics": [
+        "silver"
       ]
     },
     {
@@ -1048,84 +1127,6 @@
       "lang": "tr",
       "topics": [
         "btc"
-      ]
-    },
-    {
-      "title": "Spot bitcoin ETFs scoop up $418 million in biggest daily inflow in over a month",
-      "source": "The Block",
-      "sourceId": "theblock",
-      "link": "https://www.theblock.co/news/markets/2026-12-09-spot-bitcoin-etfs-418-million-inflow-452566",
-      "publishedAt": "2026-12-09T09:16:31.000Z",
-      "lang": "en",
-      "topics": [
-        "btc"
-      ]
-    },
-    {
-      "title": "GameStop vendió todos sus bitcoin",
-      "source": "CriptoNoticias",
-      "sourceId": "criptonoticias",
-      "link": "https://www.criptonoticias.com/mercados/gamestop-vendio-todo-bitcoin",
-      "publishedAt": "2026-12-09T09:09:24.000Z",
-      "lang": "es",
-      "topics": [
-        "btc"
-      ]
-    },
-    {
-      "title": "Bitcoin İçin Yeni Akıllı Sözleşme Yolu: Ağın Kurallarını Değiştirmeden Çalışabilir",
-      "source": "Koin Bülteni",
-      "sourceId": "koinbulteni",
-      "link": "https://koinbulteni.com/bitcoin-icin-yeni-akilli-sozlesme-yolu-agin-kurallarini-degistirmeden-calisabilir-294512.html",
-      "publishedAt": "2026-12-09T09:08:22.000Z",
-      "lang": "tr",
-      "topics": [
-        "btc"
-      ]
-    },
-    {
-      "title": "Stanford’s David Tse says new encryption scheme could let Bitcoin enforce complex rules without soft forks",
-      "source": "The Block",
-      "sourceId": "theblock",
-      "link": "https://www.theblock.co/news/ecosystems/2026-12-09-david-tse-bitcoin-encryption-scheme-praxis-452558",
-      "publishedAt": "2026-12-09T09:01:05.000Z",
-      "lang": "en",
-      "topics": [
-        "btc"
-      ]
-    },
-    {
-      "title": "Gold Holds Anticipating Fed’s Decision and Comments",
-      "source": "Investing.com Commodities",
-      "sourceId": "investing-commodities",
-      "link": "https://www.investing.com/analysis/gold-holds-anticipating-feds-decision-and-comments-200693195",
-      "publishedAt": "2026-12-09T09:00:00.000Z",
-      "lang": "en",
-      "topics": [
-        "gold",
-        "macro"
-      ]
-    },
-    {
-      "title": "Llegó el Covid digital a bitcoin",
-      "source": "CriptoNoticias",
-      "sourceId": "criptonoticias",
-      "link": "https://www.criptonoticias.com/opinion/llego-covid-digital-a-bitcoin",
-      "publishedAt": "2026-12-09T09:00:00.000Z",
-      "lang": "es",
-      "topics": [
-        "btc"
-      ]
-    },
-    {
-      "title": "Ethereum Foundation declares ‘war mode’ to fast-track quantum security",
-      "source": "Cointelegraph",
-      "sourceId": "cointelegraph",
-      "link": "https://cointelegraph.com/news/ethereum-foundation-declares-post-quantum-war-mode?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-      "publishedAt": "2026-12-09T08:56:39.000Z",
-      "lang": "en",
-      "topics": [
-        "eth"
       ]
     }
   ]
