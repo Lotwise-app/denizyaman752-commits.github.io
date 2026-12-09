@@ -1,7 +1,74 @@
 {
-  "fetchedAt": "2026-12-09T02:36:17.330Z",
+  "fetchedAt": "2026-12-09T04:17:15.368Z",
   "count": 100,
   "items": [
+    {
+      "title": "GameStop empties bitcoin treasury, selling 3,858 BTC at $85,200 per coin",
+      "source": "The Block",
+      "sourceId": "theblock",
+      "link": "https://www.theblock.co/news/business/2026-12-08-gamestop-exits-bitcoin-treasury-452545",
+      "publishedAt": "2026-12-09T04:14:28.000Z",
+      "lang": "en",
+      "topics": [
+        "btc",
+        "macro"
+      ]
+    },
+    {
+      "title": "How a 50 BTC transfer sparked a dispute over Polymarket's $21 million 'Satoshi moves bitcoin' bet",
+      "source": "CoinDesk",
+      "sourceId": "coindesk",
+      "link": "https://www.coindesk.com/markets/2026/12/09/how-a-50-btc-transfer-sparked-a-dispute-over-polymarket-s-usd21-million-satoshi-moves-bitcoin-bet",
+      "publishedAt": "2026-12-09T04:14:03.000Z",
+      "lang": "en",
+      "topics": [
+        "btc"
+      ]
+    },
+    {
+      "title": "ABD’de Kripto Yasası Beklerken CFTC’den Yeni Hamle: Geliştiricilere Koruma Hazırlığı",
+      "source": "Koin Bülteni",
+      "sourceId": "koinbulteni",
+      "link": "https://koinbulteni.com/abdde-kripto-yasasi-beklerken-cftcden-yeni-hamle-gelistiricilere-koruma-hazirligi-294475.html",
+      "publishedAt": "2026-12-09T03:36:50.000Z",
+      "lang": "tr",
+      "topics": [
+        "regulation"
+      ]
+    },
+    {
+      "title": "USA öffnen die betriebliche Altersvorsorge für Bitcoin-Fonds",
+      "source": "BTC-ECHO",
+      "sourceId": "btc-echo",
+      "link": "https://www.btc-echo.de/news/usa-oeffnen-die-betriebliche-altersvorsorge-fuer-bitcoin-fonds-242279",
+      "publishedAt": "2026-12-09T03:30:00.000Z",
+      "lang": "de",
+      "topics": [
+        "btc"
+      ]
+    },
+    {
+      "title": "CFTC Chair Selig signals more crypto regulation ahead, pledges protections for software developers",
+      "source": "The Block",
+      "sourceId": "theblock",
+      "link": "https://www.theblock.co/news/regulation/2026-12-08-cftc-selig-signals-more-crypto-regulation-452540",
+      "publishedAt": "2026-12-09T03:29:33.000Z",
+      "lang": "en",
+      "topics": [
+        "regulation"
+      ]
+    },
+    {
+      "title": "“Inverse Schaaf Index”: Markiert dieser EZB-Berater erneut den Bitcoin-Boden?",
+      "source": "BTC-ECHO",
+      "sourceId": "btc-echo",
+      "link": "https://www.btc-echo.de/news/markiert-dieser-ezb-berater-erneut-den-bitcoin-boden-242223",
+      "publishedAt": "2026-12-09T03:00:00.000Z",
+      "lang": "de",
+      "topics": [
+        "btc"
+      ]
+    },
     {
       "title": "Why Aya Gold & Silver (TSX:AYA) Is Back In The Spotlight",
       "source": "Yahoo Finance GC=F",
@@ -282,7 +349,7 @@
       ]
     },
     {
-      "title": "Nexo eyes two crypto exchange deals before year-end as funding tightens",
+      "title": "Nexo eyes 2 crypto exchange deals before year-end as funding tightens",
       "source": "Cointelegraph",
       "sourceId": "cointelegraph",
       "link": "https://cointelegraph.com/news/nexo-two-crypto-exchange-deals-year-end-2026-funding-tightens?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
@@ -1050,74 +1117,6 @@
       "link": "https://www.goldreporter.de/wells-fargo-senkt-goldpreis-prognose-2027/news/263655",
       "publishedAt": "2026-12-08T12:39:15.000Z",
       "lang": "de",
-      "topics": [
-        "gold",
-        "macro"
-      ]
-    },
-    {
-      "title": "3 Gold Mining Stocks for 2027 as Investors Weigh Inflation and Rates",
-      "source": "Yahoo Finance GC=F",
-      "sourceId": "yahoo-gcf",
-      "link": "https://finance.yahoo.com/markets/commodities/articles/3-gold-mining-stocks-2027-123800219.html?.tsrc=rss",
-      "publishedAt": "2026-12-08T12:38:00.000Z",
-      "lang": "en",
-      "topics": [
-        "gold",
-        "macro"
-      ]
-    },
-    {
-      "title": "CEO da Cloudflare sugere quebra do Bitcoin: “não vai precisar nem de computador quântico”",
-      "source": "Livecoins",
-      "sourceId": "livecoins",
-      "link": "https://livecoins.com.br/ceo-da-cloudflare-sugere-quebra-do-bitcoin-nao-vai-precisar-nem-de-computador-quantico",
-      "publishedAt": "2026-12-08T12:33:35.000Z",
-      "lang": "pt",
-      "topics": [
-        "btc"
-      ]
-    },
-    {
-      "title": "Qivalis begins euro stablecoin rollout on Ethereum with select partners",
-      "source": "Cointelegraph",
-      "sourceId": "cointelegraph",
-      "link": "https://cointelegraph.com/news/qivalis-euro-stablecoin-rollout-ethereum-partners?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-      "publishedAt": "2026-12-08T12:33:11.000Z",
-      "lang": "en",
-      "topics": [
-        "eth"
-      ]
-    },
-    {
-      "title": "Daura Gold Intersects 26.35 Metres at 18.40 g/t Gold and 6.70 Metres at 20.91 g/t Gold in First Drill Program at La Flora, Argentina",
-      "source": "Yahoo Finance GC=F",
-      "sourceId": "yahoo-gcf",
-      "link": "https://finance.yahoo.com/markets/commodities/articles/daura-gold-intersects-26-35-123000679.html?.tsrc=rss",
-      "publishedAt": "2026-12-08T12:30:00.000Z",
-      "lang": "en",
-      "topics": [
-        "gold"
-      ]
-    },
-    {
-      "title": "Scottie Resources Intercepts 9.1 g/t Gold over 9.00 m Beyond Existing Vein Models at Blueberry Contact Zone",
-      "source": "Yahoo Finance GC=F",
-      "sourceId": "yahoo-gcf",
-      "link": "https://finance.yahoo.com/markets/commodities/articles/scottie-resources-intercepts-9-1-123000150.html?.tsrc=rss",
-      "publishedAt": "2026-12-08T12:30:00.000Z",
-      "lang": "en",
-      "topics": [
-        "gold"
-      ]
-    },
-    {
-      "title": "Gold price today, Tuesday, December 8, 2026: Gold prices open lower ahead of Fed meeting later today",
-      "source": "Yahoo Finance GC=F",
-      "sourceId": "yahoo-gcf",
-      "link": "https://finance.yahoo.com/personal-finance/investing/article/gold-price-today-tuesday-december-8-2026-gold-prices-open-lower-ahead-of-fed-meeting-later-today-121910396.html?.tsrc=rss",
-      "publishedAt": "2026-12-08T12:19:10.000Z",
-      "lang": "en",
       "topics": [
         "gold",
         "macro"
