@@ -1,7 +1,63 @@
 {
-  "fetchedAt": "2026-12-08T23:51:29.790Z",
+  "fetchedAt": "2026-12-09T01:00:46.363Z",
   "count": 100,
   "items": [
+    {
+      "title": "SEC abre la puerta para que brókeres custodien bitcoin y otros activos digitales",
+      "source": "CriptoNoticias",
+      "sourceId": "criptonoticias",
+      "link": "https://www.criptonoticias.com/regulacion/sec-corredores-bolsa-custodien-bitcoin-activos-digitales",
+      "publishedAt": "2026-12-09T00:54:24.000Z",
+      "lang": "es",
+      "topics": [
+        "btc",
+        "regulation"
+      ]
+    },
+    {
+      "title": "Benz Mining Stock Is Up 7.0% Has The Bull Case Changed After New Gold Discovery?",
+      "source": "Yahoo Finance GC=F",
+      "sourceId": "yahoo-gcf",
+      "link": "https://finance.yahoo.com/markets/stocks/articles/benz-mining-stock-7-0-001607486.html?.tsrc=rss",
+      "publishedAt": "2026-12-09T00:16:07.000Z",
+      "lang": "en",
+      "topics": [
+        "gold"
+      ]
+    },
+    {
+      "title": "Alkane Drills 73.3m @ 2.7g/t Gold, Extending the Gold-Antimony Mineral System at Nagambie, Victoria",
+      "source": "Yahoo Finance GC=F",
+      "sourceId": "yahoo-gcf",
+      "link": "https://finance.yahoo.com/markets/commodities/articles/alkane-drills-73-3m-2-000400424.html?.tsrc=rss",
+      "publishedAt": "2026-12-09T00:04:00.000Z",
+      "lang": "en",
+      "topics": [
+        "gold"
+      ]
+    },
+    {
+      "title": "Priority Follow-up Gold Exploration Targets Identified at the Northern Lights Project, Quebec",
+      "source": "Yahoo Finance GC=F",
+      "sourceId": "yahoo-gcf",
+      "link": "https://finance.yahoo.com/markets/commodities/articles/priority-gold-exploration-targets-identified-235400231.html?.tsrc=rss",
+      "publishedAt": "2026-12-08T23:54:00.000Z",
+      "lang": "en",
+      "topics": [
+        "gold"
+      ]
+    },
+    {
+      "title": "Alkane Resources drills 73.3 metres at 2.7g/t gold at Nagambie",
+      "source": "Yahoo Finance GC=F",
+      "sourceId": "yahoo-gcf",
+      "link": "https://www.proactiveinvestors.com/companies/news/1103192/alkane-resources-drills-73-3-metres-at-2-7g-t-gold-at-nagambie-1103192.html?.tsrc=rss",
+      "publishedAt": "2026-12-08T23:39:00.000Z",
+      "lang": "en",
+      "topics": [
+        "gold"
+      ]
+    },
     {
       "title": "GameStop empties Bitcoin holdings less than 18 months after first buy",
       "source": "Cointelegraph",
@@ -44,6 +100,17 @@
       "lang": "en",
       "topics": [
         "silver"
+      ]
+    },
+    {
+      "title": "Gold Gets a Second Look Amid Crypto Jitters",
+      "source": "Yahoo Finance GC=F",
+      "sourceId": "yahoo-gcf",
+      "link": "https://finance.yahoo.com/m/2204836e-7e4a-3ed8-a581-e0162eb9242e/gold-gets-a-second-look-amid.html?.tsrc=rss",
+      "publishedAt": "2026-12-08T23:06:00.000Z",
+      "lang": "en",
+      "topics": [
+        "gold"
       ]
     },
     {
@@ -1052,74 +1119,6 @@
       "lang": "es",
       "topics": [
         "btc"
-      ]
-    },
-    {
-      "title": "Kingsmen Intersects New Shallow Gold-Rich Sulphide Zone 2.5 km from Known Mineralization at Las Coloradas, Chihuahua, Mexico",
-      "source": "Yahoo Finance GC=F",
-      "sourceId": "yahoo-gcf",
-      "link": "https://finance.yahoo.com/markets/commodities/articles/kingsmen-intersects-shallow-gold-rich-120000727.html?.tsrc=rss",
-      "publishedAt": "2026-12-08T12:00:00.000Z",
-      "lang": "en",
-      "topics": [
-        "gold"
-      ]
-    },
-    {
-      "title": "Aldebaran Reports a Significant Increase in the Mineral Resource Estimate for the Altar Copper-Gold Project in San Juan, Argentina",
-      "source": "Yahoo Finance GC=F",
-      "sourceId": "yahoo-gcf",
-      "link": "https://finance.yahoo.com/markets/commodities/articles/aldebaran-reports-significant-increase-mineral-120000068.html?.tsrc=rss",
-      "publishedAt": "2026-12-08T12:00:00.000Z",
-      "lang": "en",
-      "topics": [
-        "gold"
-      ]
-    },
-    {
-      "title": "Latin Metals Reports La Flora Drill Results including 26.35m grading 18.40 g/t Gold and 6.70m grading 20.91 g/t Gold at La Flora Project, Santa Cruz Project",
-      "source": "Yahoo Finance GC=F",
-      "sourceId": "yahoo-gcf",
-      "link": "https://finance.yahoo.com/markets/commodities/articles/latin-metals-reports-la-flora-120000760.html?.tsrc=rss",
-      "publishedAt": "2026-12-08T12:00:00.000Z",
-      "lang": "en",
-      "topics": [
-        "gold"
-      ]
-    },
-    {
-      "title": "Sirios Intersects 155.11 g/t Au over 2.9 m and 293.6 g/t Au over 1.2 m at its Cheechoo Gold Project",
-      "source": "Yahoo Finance GC=F",
-      "sourceId": "yahoo-gcf",
-      "link": "https://finance.yahoo.com/markets/commodities/articles/sirios-intersects-155-11-g-120000698.html?.tsrc=rss",
-      "publishedAt": "2026-12-08T12:00:00.000Z",
-      "lang": "en",
-      "topics": [
-        "gold"
-      ]
-    },
-    {
-      "title": "EU Proposes Ban on KuCoin in New Russia Sanctions Package: Report",
-      "source": "Decrypt",
-      "sourceId": "decrypt",
-      "link": "https://decrypt.co/384809/eu-proposes-ban-on-kucoin-in-new-russia-sanctions-package-report",
-      "publishedAt": "2026-12-08T11:59:29.000Z",
-      "lang": "en",
-      "topics": [
-        "regulation"
-      ]
-    },
-    {
-      "title": "Fed Kararı Öncesi Bitcoin ve Ethereum’da Düşüşe Karşı Korunma Pahalılaştı",
-      "source": "Koin Bülteni",
-      "sourceId": "koinbulteni",
-      "link": "https://koinbulteni.com/fed-karari-oncesi-bitcoin-ve-ethereumda-dususe-karsi-korunma-pahalilasti-294398.html",
-      "publishedAt": "2026-12-08T11:54:29.000Z",
-      "lang": "tr",
-      "topics": [
-        "btc",
-        "eth",
-        "macro"
       ]
     }
   ]
