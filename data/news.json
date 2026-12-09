@@ -1,7 +1,42 @@
 {
-  "fetchedAt": "2026-12-09T01:00:46.363Z",
+  "fetchedAt": "2026-12-09T02:36:17.330Z",
   "count": 100,
   "items": [
+    {
+      "title": "Why Aya Gold & Silver (TSX:AYA) Is Back In The Spotlight",
+      "source": "Yahoo Finance GC=F",
+      "sourceId": "yahoo-gcf",
+      "link": "https://finance.yahoo.com/markets/stocks/articles/why-aya-gold-silver-tsx-020951879.html?.tsrc=rss",
+      "publishedAt": "2026-12-09T02:09:51.000Z",
+      "lang": "en",
+      "topics": [
+        "silver",
+        "gold"
+      ]
+    },
+    {
+      "title": "Gold prices steady as traders await Fed decision, assess 2027 rate outlook",
+      "source": "Yahoo Finance GC=F",
+      "sourceId": "yahoo-gcf",
+      "link": "https://finance.yahoo.com/markets/commodities/articles/gold-prices-steady-traders-await-020738467.html?.tsrc=rss",
+      "publishedAt": "2026-12-09T02:07:38.000Z",
+      "lang": "en",
+      "topics": [
+        "gold",
+        "macro"
+      ]
+    },
+    {
+      "title": "Rio Tinto unlocks $2.75 billion through Kennecott silver streaming deal",
+      "source": "Yahoo Finance GC=F",
+      "sourceId": "yahoo-gcf",
+      "link": "https://www.proactiveinvestors.com/companies/news/1103197/rio-tinto-unlocks-2-75-billion-through-kennecott-silver-streaming-deal-1103197.html?.tsrc=rss",
+      "publishedAt": "2026-12-09T01:16:00.000Z",
+      "lang": "en",
+      "topics": [
+        "silver"
+      ]
+    },
     {
       "title": "SEC abre la puerta para que brókeres custodien bitcoin y otros activos digitales",
       "source": "CriptoNoticias",
@@ -12,6 +47,29 @@
       "topics": [
         "btc",
         "regulation"
+      ]
+    },
+    {
+      "title": "Northern Star shares slide after Gold Fields withdraws $25.9 bln takeover bid",
+      "source": "Yahoo Finance GC=F",
+      "sourceId": "yahoo-gcf",
+      "link": "https://finance.yahoo.com/markets/stocks/articles/northern-star-shares-slide-gold-005336358.html?.tsrc=rss",
+      "publishedAt": "2026-12-09T00:53:36.000Z",
+      "lang": "en",
+      "topics": [
+        "gold"
+      ]
+    },
+    {
+      "title": "Bitcoin Could Lead a Wider Crash in Gold and Stocks, Bloomberg Analyst Warns",
+      "source": "Yahoo Finance GC=F",
+      "sourceId": "yahoo-gcf",
+      "link": "https://beincrypto.com/bloomberg-mcglone-gold-bitcoin-peak-fed/?.tsrc=rss",
+      "publishedAt": "2026-12-09T00:49:42.000Z",
+      "lang": "en",
+      "topics": [
+        "btc",
+        "gold"
       ]
     },
     {
@@ -1063,62 +1121,6 @@
       "topics": [
         "gold",
         "macro"
-      ]
-    },
-    {
-      "title": "Coinbase verlagert europäische Kundenkonten: Was das für deutsche Anleger bedeutet",
-      "source": "BTC-ECHO",
-      "sourceId": "btc-echo",
-      "link": "https://www.btc-echo.de/news/coinbase-verlagert-europaeische-kundenkonten-was-das-fuer-deutsche-anleger-bedeutet-242229",
-      "publishedAt": "2026-12-08T12:17:00.000Z",
-      "lang": "de",
-      "topics": [
-        "exchanges"
-      ]
-    },
-    {
-      "title": "Bitcoin and the dollar are scrapping their usual fourth-quarter playbooks",
-      "source": "CoinDesk",
-      "sourceId": "coindesk",
-      "link": "https://www.coindesk.com/daybook-us/2026/12/08/bitcoin-and-the-dollar-are-scrapping-their-usual-fourth-quarter-playbooks",
-      "publishedAt": "2026-12-08T12:15:00.000Z",
-      "lang": "en",
-      "topics": [
-        "btc",
-        "macro"
-      ]
-    },
-    {
-      "title": "EU weighs KuCoin transaction ban in new Russia sanctions package",
-      "source": "Cointelegraph",
-      "sourceId": "cointelegraph",
-      "link": "https://cointelegraph.com/news/eu-proposes-kucoin-transaction-ban-russia-sanctions-package?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-      "publishedAt": "2026-12-08T12:11:06.000Z",
-      "lang": "en",
-      "topics": [
-        "regulation"
-      ]
-    },
-    {
-      "title": "XRP Ledger’da Kuantum Hazırlığı: Beş Günde Üç İmza Yöntemi Denendi",
-      "source": "Koin Bülteni",
-      "sourceId": "koinbulteni",
-      "link": "https://koinbulteni.com/xrp-ledgerda-kuantum-hazirligi-bes-gunde-uc-imza-yontemi-denendi-294402.html",
-      "publishedAt": "2026-12-08T12:09:29.000Z",
-      "lang": "tr",
-      "topics": [
-        "altcoins"
-      ]
-    },
-    {
-      "title": "Bitcoin ya tiene un arsenal de defensas poscuánticas sin fork: fortalezas y debilidades",
-      "source": "CriptoNoticias",
-      "sourceId": "criptonoticias",
-      "link": "https://www.criptonoticias.com/tecnologia/bitcoin-arsenal-defensas-poscuanticas-sin-fork-fortalezas-debilidades",
-      "publishedAt": "2026-12-08T12:08:20.000Z",
-      "lang": "es",
-      "topics": [
-        "btc"
       ]
     }
   ]
