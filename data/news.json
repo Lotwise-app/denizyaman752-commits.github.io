@@ -1,7 +1,225 @@
 {
-  "fetchedAt": "2026-12-09T18:53:18.608Z",
+  "fetchedAt": "2026-12-09T20:07:51.643Z",
   "count": 100,
   "items": [
+    {
+      "title": "Bitcoin Ortalama Maliyetin Altına İndi: Önceki Ayı Piyasaları Ne Gösteriyor?",
+      "source": "Koin Bülteni",
+      "sourceId": "koinbulteni",
+      "link": "https://koinbulteni.com/bitcoin-ortalama-maliyetin-altina-indi-onceki-ayi-piyasalari-ne-gosteriyor-294576.html",
+      "publishedAt": "2026-12-09T19:58:05.000Z",
+      "lang": "tr",
+      "topics": [
+        "btc"
+      ]
+    },
+    {
+      "title": "Solana Recruits Coinbase, Mastercard and Stripe for a 60-Member Quantum Defense Squad",
+      "source": "Decrypt",
+      "sourceId": "decrypt",
+      "link": "https://decrypt.co/384921/solana-coinbase-mastercard-stripe-quantum-defense-squad",
+      "publishedAt": "2026-12-09T19:46:03.000Z",
+      "lang": "en",
+      "topics": [
+        "altcoins",
+        "exchanges"
+      ]
+    },
+    {
+      "title": "Fed erhöht US-Leitzins und signalisiert weitere Zinsschritte 2027",
+      "source": "Goldreporter",
+      "sourceId": "goldreporter",
+      "link": "https://www.goldreporter.de/fed-zinsentscheid-dezember-2026-zinserhoehungen-2027/fed/263696",
+      "publishedAt": "2026-12-09T19:44:51.000Z",
+      "lang": "de",
+      "topics": [
+        "macro"
+      ]
+    },
+    {
+      "title": "CryptoQuant says bitcoin’s price outlook depends on progress toward quantum resistance",
+      "source": "The Block",
+      "sourceId": "theblock",
+      "link": "https://www.theblock.co/news/markets/2026-12-09-cryptoquant-bitcoin-price-outlook-depends-progress-toward-quantum-resistance-452685",
+      "publishedAt": "2026-12-09T19:41:09.000Z",
+      "lang": "en",
+      "topics": [
+        "btc"
+      ]
+    },
+    {
+      "title": "Fed eleva juros em 0,25 ponto percentual, como esperado pelo mercado, e Bitcoin opera em leve queda",
+      "source": "Livecoins",
+      "sourceId": "livecoins",
+      "link": "https://livecoins.com.br/fed-eleva-juros-em-025-ponto-percentual-como-esperado-pelo-mercado-e-bitcoin-opera-em-leve-queda",
+      "publishedAt": "2026-12-09T19:39:31.000Z",
+      "lang": "pt",
+      "topics": [
+        "btc",
+        "macro"
+      ]
+    },
+    {
+      "title": "Fed Faizi Artırdı: Yetkililerin Çoğu 2027’de İki veya Üç Artış Daha Bekliyor",
+      "source": "Koin Bülteni",
+      "sourceId": "koinbulteni",
+      "link": "https://koinbulteni.com/fed-faizi-artirdi-yetkililerin-cogu-2027de-iki-veya-uc-artis-daha-bekliyor-294572.html",
+      "publishedAt": "2026-12-09T19:32:41.000Z",
+      "lang": "tr",
+      "topics": [
+        "macro"
+      ]
+    },
+    {
+      "title": "Fed raises interest rates as Trump demands a cut - here's what it means",
+      "source": "BBC News (Economy)",
+      "sourceId": "bbc-economy",
+      "link": "https://www.bbc.co.uk/news/articles/cr15jxzv4w24o?at_medium=RSS&at_campaign=rss",
+      "publishedAt": "2026-12-09T19:28:25.000Z",
+      "lang": "en",
+      "topics": [
+        "macro"
+      ]
+    },
+    {
+      "title": "Coinbase, Ripple and a16z Among 83 Crypto Firms Pledging Post-Quantum Roadmaps",
+      "source": "Decrypt",
+      "sourceId": "decrypt",
+      "link": "https://decrypt.co/384906/coinbase-ripple-and-a16z-among-83-crypto-firms-pledging-post-quantum-roadmaps",
+      "publishedAt": "2026-12-09T19:28:03.000Z",
+      "lang": "en",
+      "topics": [
+        "altcoins",
+        "exchanges"
+      ]
+    },
+    {
+      "title": "Coinbase, Ripple and 81 other crypto firms commit to post-quantum security in joint letter",
+      "source": "The Block",
+      "sourceId": "theblock",
+      "link": "https://www.theblock.co/news/regulation/2026-12-09-coinbase-ripple-81-crypto-firms-commit-post-quantum-security-joint-letter-452800",
+      "publishedAt": "2026-12-09T19:27:10.000Z",
+      "lang": "en",
+      "topics": [
+        "altcoins",
+        "exchanges"
+      ]
+    },
+    {
+      "title": "Minaurum Silver Near Doubles Silver Equivalent Ounces in Updated Inferred Resources Estimate",
+      "source": "Yahoo Finance GC=F",
+      "sourceId": "yahoo-gcf",
+      "link": "https://finance.yahoo.com/markets/commodities/articles/minaurum-silver-near-doubles-silver-191732942.html?.tsrc=rss",
+      "publishedAt": "2026-12-09T19:17:32.000Z",
+      "lang": "en",
+      "topics": [
+        "silver"
+      ]
+    },
+    {
+      "title": "Ethereum’da 41,9 Milyon ETH İçin Kuantum Güvenliği: Geçiş Neden Aylar Sürebilir?",
+      "source": "Koin Bülteni",
+      "sourceId": "koinbulteni",
+      "link": "https://koinbulteni.com/ethereumda-419-milyon-eth-icin-kuantum-guvenligi-gecis-neden-aylar-surebilir-294568.html",
+      "publishedAt": "2026-12-09T19:11:46.000Z",
+      "lang": "tr",
+      "topics": [
+        "eth"
+      ]
+    },
+    {
+      "title": "Fed Raises Interest Rates by 25 Basis Points as Bitcoin Again Trades Above $50K",
+      "source": "Decrypt",
+      "sourceId": "decrypt",
+      "link": "https://decrypt.co/384918/fed-raises-interest-rates-25-basis-points-bitcoin-price",
+      "publishedAt": "2026-12-09T19:10:07.000Z",
+      "lang": "en",
+      "topics": [
+        "btc",
+        "macro"
+      ]
+    },
+    {
+      "title": "Fed erhöht den Leitzins erneut: Bitcoin rutscht unter 50.000 US-Dollar",
+      "source": "BTC-ECHO",
+      "sourceId": "btc-echo",
+      "link": "https://www.btc-echo.de/news/fed-erhoeht-den-leitzins-erneut-bitcoin-rutscht-unter-50-000-us-dollar-242334",
+      "publishedAt": "2026-12-09T19:09:49.000Z",
+      "lang": "de",
+      "topics": [
+        "btc",
+        "macro"
+      ]
+    },
+    {
+      "title": "Fed raises rates by 25 basis points, projects further hikes in 2027",
+      "source": "Cointelegraph",
+      "sourceId": "cointelegraph",
+      "link": "https://cointelegraph.com/news/fed-raises-interest-rates-25-basis-points-crypto-investors-eye-2027-outlook?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "publishedAt": "2026-12-09T19:05:45.000Z",
+      "lang": "en",
+      "topics": [
+        "macro"
+      ]
+    },
+    {
+      "title": "La FED eleva las tasas de interés y complica el panorama para bitcoin",
+      "source": "CriptoNoticias",
+      "sourceId": "criptonoticias",
+      "link": "https://www.criptonoticias.com/mercados/fed-eleva-tasas-interes-complica-panorama-bitcoin",
+      "publishedAt": "2026-12-09T19:05:44.000Z",
+      "lang": "es",
+      "topics": [
+        "btc",
+        "macro"
+      ]
+    },
+    {
+      "title": "Fed Raises Rates Despite Trump's Demands, Sending Bitcoin and Gold Lower",
+      "source": "Yahoo Finance GC=F",
+      "sourceId": "yahoo-gcf",
+      "link": "https://beincrypto.com/fed-raises-rates-hikes-2027/?.tsrc=rss",
+      "publishedAt": "2026-12-09T19:03:20.000Z",
+      "lang": "en",
+      "topics": [
+        "btc",
+        "gold",
+        "macro"
+      ]
+    },
+    {
+      "title": "Federal Reserve issues FOMC statement",
+      "source": "Federal Reserve (monetary)",
+      "sourceId": "fed-monetary",
+      "link": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm",
+      "publishedAt": "2026-12-09T19:00:00.000Z",
+      "lang": "en",
+      "topics": [
+        "macro"
+      ]
+    },
+    {
+      "title": "Federal Reserve Board and Federal Open Market Committee release economic projections from the December 8-9 FOMC meeting",
+      "source": "Federal Reserve (monetary)",
+      "sourceId": "fed-monetary",
+      "link": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209b.htm",
+      "publishedAt": "2026-12-09T19:00:00.000Z",
+      "lang": "en",
+      "topics": [
+        "macro"
+      ]
+    },
+    {
+      "title": "Fed raises interest rates by 25 basis points, expects at least two more hikes next year",
+      "source": "CoinDesk",
+      "sourceId": "coindesk",
+      "link": "https://www.coindesk.com/markets/2026/12/09/fed-raises-benchmark-interest-rates-by-25-basis-points-as-expected",
+      "publishedAt": "2026-12-09T18:59:39.000Z",
+      "lang": "en",
+      "topics": [
+        "macro"
+      ]
+    },
     {
       "title": "SEC staff gives Fiat Chain Foundation no-action relief for ‘use it or lose it’ token",
       "source": "The Block",
@@ -23,6 +241,18 @@
       "topics": [
         "btc",
         "eth"
+      ]
+    },
+    {
+      "title": "Gold’s Downside Risks Mount as Expectations of a 50bp Fed Hike Hang in the Balance",
+      "source": "Investing.com Commodities",
+      "sourceId": "investing-commodities",
+      "link": "https://www.investing.com/analysis/golds-downside-risks-mount-as-expectations-of-a-50bp-fed-hike-hang-in-the-balance-200693239",
+      "publishedAt": "2026-12-09T18:32:00.000Z",
+      "lang": "en",
+      "topics": [
+        "gold",
+        "macro"
       ]
     },
     {
@@ -307,17 +537,6 @@
       ]
     },
     {
-      "title": "Fed expected to raise rates as Trump demands a cut - here's what it means",
-      "source": "BBC News (Economy)",
-      "sourceId": "bbc-economy",
-      "link": "https://www.bbc.co.uk/news/articles/cr15jxzv4w24o?at_medium=RSS&at_campaign=rss",
-      "publishedAt": "2026-12-09T16:08:33.000Z",
-      "lang": "en",
-      "topics": [
-        "macro"
-      ]
-    },
-    {
       "title": "Mientras temes a la cuántica, la SEC deja tus bitcoin sin seguro frente a los robos de hoy",
       "source": "CriptoNoticias",
       "sourceId": "criptonoticias",
@@ -564,7 +783,7 @@
       ]
     },
     {
-      "title": "Live updates: Bitcoin climbs above $50,000 ahead of Fed rate hike",
+      "title": "Live updates: Bitcoin slips below $50,000 after Fed hikes, points to further rate increases",
       "source": "CoinDesk",
       "sourceId": "coindesk",
       "link": "https://www.coindesk.com/tech/2026/12/09/live-updates-bitcoin-challenges-usd50-000-ahead-of-fed-rate-hike",
@@ -909,224 +1128,6 @@
       "lang": "en",
       "topics": [
         "gold"
-      ]
-    },
-    {
-      "title": "Auriginal Drills 48.0 m of 2.32 g/t Gold and 134.0 m of 0.50 g/t Gold Outside the 1.39-Million-Ounce Roger Gold Resource",
-      "source": "Yahoo Finance GC=F",
-      "sourceId": "yahoo-gcf",
-      "link": "https://finance.yahoo.com/markets/commodities/articles/auriginal-drills-48-0-m-110000329.html?.tsrc=rss",
-      "publishedAt": "2026-12-09T11:00:00.000Z",
-      "lang": "en",
-      "topics": [
-        "gold"
-      ]
-    },
-    {
-      "title": "Banyan Intersects 1.02 g/t Gold Over 48.2 m; Extends High-Grade at Powerline, AurMac",
-      "source": "Yahoo Finance GC=F",
-      "sourceId": "yahoo-gcf",
-      "link": "https://finance.yahoo.com/markets/commodities/articles/banyan-intersects-1-02-g-110000355.html?.tsrc=rss",
-      "publishedAt": "2026-12-09T11:00:00.000Z",
-      "lang": "en",
-      "topics": [
-        "gold"
-      ]
-    },
-    {
-      "title": "Validadores de Solana y Ethereum en alerta tras hackeo a proveedor de servidores",
-      "source": "CriptoNoticias",
-      "sourceId": "criptonoticias",
-      "link": "https://www.criptonoticias.com/seguridad-bitcoin/validadores-solana-ethereum-alerta-hackeo-proveedor-megaport-latitude",
-      "publishedAt": "2026-12-09T10:54:27.000Z",
-      "lang": "es",
-      "topics": [
-        "eth",
-        "altcoins"
-      ]
-    },
-    {
-      "title": "Bitcoin’de Panik Azaldı: 40 Bin Dolara Dönüşte Hangi Sinyal İzlenecek?",
-      "source": "Koin Bülteni",
-      "sourceId": "koinbulteni",
-      "link": "https://koinbulteni.com/bitcoinde-panik-azaldi-40-bin-dolara-donuste-hangi-sinyal-izlenecek-294524.html",
-      "publishedAt": "2026-12-09T10:49:40.000Z",
-      "lang": "tr",
-      "topics": [
-        "btc"
-      ]
-    },
-    {
-      "title": "Fed’den Faiz Artışı Bekleniyor: Bitcoin İçin Asıl Sürpriz 2027 Mesajında",
-      "source": "Koin Bülteni",
-      "sourceId": "koinbulteni",
-      "link": "https://koinbulteni.com/fedden-faiz-artisi-bekleniyor-bitcoin-icin-asil-surpriz-2027-mesajinda-294520.html",
-      "publishedAt": "2026-12-09T10:34:40.000Z",
-      "lang": "tr",
-      "topics": [
-        "btc",
-        "macro"
-      ]
-    },
-    {
-      "title": "Lundin Gold approves $300m Fruta del Norte expansion in Ecuador",
-      "source": "Yahoo Finance GC=F",
-      "sourceId": "yahoo-gcf",
-      "link": "https://www.mining-technology.com/news/lundin-gold-300m-fruta-del-norte-expansion/?.tsrc=rss",
-      "publishedAt": "2026-12-09T10:29:56.000Z",
-      "lang": "en",
-      "topics": [
-        "gold"
-      ]
-    },
-    {
-      "title": "Gold Coils in Bullish Wedge Ahead of Fed",
-      "source": "Investing.com Commodities",
-      "sourceId": "investing-commodities",
-      "link": "https://www.investing.com/analysis/gold-coils-in-bullish-wedge-ahead-of-fed-200693206",
-      "publishedAt": "2026-12-09T10:29:00.000Z",
-      "lang": "en",
-      "topics": [
-        "gold",
-        "macro"
-      ]
-    },
-    {
-      "title": "Albright Metals targets low-cost gold production as antimony opportunities emerge",
-      "source": "Yahoo Finance GC=F",
-      "sourceId": "yahoo-gcf",
-      "link": "https://finance.yahoo.com/video/albright-metals-targets-low-cost-102541581.html?.tsrc=rss",
-      "publishedAt": "2026-12-09T10:25:41.000Z",
-      "lang": "en",
-      "topics": [
-        "gold"
-      ]
-    },
-    {
-      "title": "Gold vs Silver: What's the Better Buy for 2027?",
-      "source": "Yahoo Finance GC=F",
-      "sourceId": "yahoo-gcf",
-      "link": "https://www.fool.com/investing/2026/12/09/gold-vs-silver-what-s-the-better-buy-for-2027/?.tsrc=rss",
-      "publishedAt": "2026-12-09T10:25:01.000Z",
-      "lang": "en",
-      "topics": [
-        "silver",
-        "gold"
-      ]
-    },
-    {
-      "title": "Gold Prices Recover as Investors Await Federal Reserve Decision and 2027 Interest Rate Projections",
-      "source": "Yahoo Finance GC=F",
-      "sourceId": "yahoo-gcf",
-      "link": "https://investorshub.advfn.com/market-news/article/41509/gold-prices-recover-as-investors-await-federal-reserve-decision-and-2027-interest-rate-projections?.tsrc=rss",
-      "publishedAt": "2026-12-09T10:23:57.000Z",
-      "lang": "en",
-      "topics": [
-        "gold",
-        "macro"
-      ]
-    },
-    {
-      "title": "Bitcoin 'implied volatility' cools after a panic spike to 170%",
-      "source": "CoinDesk",
-      "sourceId": "coindesk",
-      "link": "https://www.coindesk.com/markets/2026/12/09/bitcoin-implied-volatility-retreats-from-a-panic-spike-to-170",
-      "publishedAt": "2026-12-09T10:21:15.000Z",
-      "lang": "en",
-      "topics": [
-        "btc"
-      ]
-    },
-    {
-      "title": "Bitcoin enfrenta un miércoles decisivo con todas las miradas puestas en la FED",
-      "source": "CriptoNoticias",
-      "sourceId": "criptonoticias",
-      "link": "https://www.criptonoticias.com/mercados/bitcoin-miercoles-decisivo-miradas-fed",
-      "publishedAt": "2026-12-09T10:19:22.000Z",
-      "lang": "es",
-      "topics": [
-        "btc",
-        "macro"
-      ]
-    },
-    {
-      "title": "Fed is about to make a big mistake, experts say",
-      "source": "CoinDesk",
-      "sourceId": "coindesk",
-      "link": "https://www.coindesk.com/markets/2026/12/09/fed-is-about-to-make-a-big-mistake-experts-say-bitcoin-tops-usd48-000",
-      "publishedAt": "2026-12-09T10:19:09.000Z",
-      "lang": "en",
-      "topics": [
-        "macro"
-      ]
-    },
-    {
-      "title": "Bitcoin mit Hebel: Wann sich der Kauf auf Kredit wirklich auszahlen könnte",
-      "source": "BTC-ECHO",
-      "sourceId": "btc-echo",
-      "link": "https://www.btc-echo.de/news/bitcoin-preissturz-jetzt-mit-hebel-rendite-maximieren-242276",
-      "publishedAt": "2026-12-09T10:00:00.000Z",
-      "lang": "de",
-      "topics": [
-        "btc"
-      ]
-    },
-    {
-      "title": "Lo que todo inversionista debe aprender del caso GameStop con bitcoin",
-      "source": "CriptoNoticias",
-      "sourceId": "criptonoticias",
-      "link": "https://www.criptonoticias.com/mercados/todo-inversionista-aprender-caso-gamestop-bitcoin",
-      "publishedAt": "2026-12-09T09:56:47.000Z",
-      "lang": "es",
-      "topics": [
-        "btc"
-      ]
-    },
-    {
-      "title": "GameStop Sells $329M in Bitcoin, Exiting the Treasury It Built for $500M",
-      "source": "Decrypt",
-      "sourceId": "decrypt",
-      "link": "https://decrypt.co/384856/gamestop-sells-329m-in-bitcoin-exiting-the-treasury-it-built-for-500m",
-      "publishedAt": "2026-12-09T09:49:02.000Z",
-      "lang": "en",
-      "topics": [
-        "btc",
-        "macro"
-      ]
-    },
-    {
-      "title": "Gold Price Forecast: Can Fed Signals Offset Rising US-Iran Tensions?",
-      "source": "Investing.com Commodities",
-      "sourceId": "investing-commodities",
-      "link": "https://www.investing.com/analysis/gold-price-forecast-can-fed-signals-offset-rising-usiran-tensions-200693199",
-      "publishedAt": "2026-12-09T09:41:00.000Z",
-      "lang": "en",
-      "topics": [
-        "gold",
-        "macro"
-      ]
-    },
-    {
-      "title": "Robert Kiyosaki, Once A Big Bitcoin Bull, Says Dollar Is ‘Fake Money’ Again — But Cash Is ‘King’ For Now",
-      "source": "Yahoo Finance GC=F",
-      "sourceId": "yahoo-gcf",
-      "link": "https://stocktwits.com/news-articles/markets/cryptocurrency/robert-kiyosaki-once-a-big-bitcoin-bull-says-dollar-is-fake-money-again-but-cash-is-king-for-now/cN5jqAUR9wT?.tsrc=rss",
-      "publishedAt": "2026-12-09T09:38:57.000Z",
-      "lang": "en",
-      "topics": [
-        "btc",
-        "macro"
-      ]
-    },
-    {
-      "title": "Bitcoin ETF’lerine 418 Milyon Dolar Girdi: Rekor Çıkışların Ardından En Güçlü Gün",
-      "source": "Koin Bülteni",
-      "sourceId": "koinbulteni",
-      "link": "https://koinbulteni.com/bitcoin-etflerine-418-milyon-dolar-girdi-rekor-cikislarin-ardindan-en-guclu-gun-294516.html",
-      "publishedAt": "2026-12-09T09:28:48.000Z",
-      "lang": "tr",
-      "topics": [
-        "btc"
       ]
     }
   ]
