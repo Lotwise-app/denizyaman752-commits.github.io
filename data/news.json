@@ -1,7 +1,29 @@
 {
-  "fetchedAt": "2026-12-09T04:17:15.368Z",
+  "fetchedAt": "2026-12-09T06:04:48.559Z",
   "count": 100,
   "items": [
+    {
+      "title": "Ethereum’s post-quantum testnet hums along for 18 hours and counting",
+      "source": "Cointelegraph",
+      "sourceId": "cointelegraph",
+      "link": "https://cointelegraph.com/news/ethereums-post-quantum-testnet-hums-along-for-18-hours-and-counting?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "publishedAt": "2026-12-09T05:44:07.000Z",
+      "lang": "en",
+      "topics": [
+        "eth"
+      ]
+    },
+    {
+      "title": "17 Yıl Sonra Hareket Eden 50 Bitcoin, 21 Milyon Dolarlık Satoshi Bahsini Karıştırdı",
+      "source": "Koin Bülteni",
+      "sourceId": "koinbulteni",
+      "link": "https://koinbulteni.com/17-yil-sonra-hareket-eden-50-bitcoin-21-milyon-dolarlik-satoshi-bahsini-karistirdi-294484.html",
+      "publishedAt": "2026-12-09T04:51:11.000Z",
+      "lang": "tr",
+      "topics": [
+        "btc"
+      ]
+    },
     {
       "title": "GameStop empties bitcoin treasury, selling 3,858 BTC at $85,200 per coin",
       "source": "The Block",
@@ -82,7 +104,7 @@
       ]
     },
     {
-      "title": "Gold prices steady as traders await Fed decision, assess 2027 rate outlook",
+      "title": "Gold prices rise as investors await Fed decision, assess rate outlook",
       "source": "Yahoo Finance GC=F",
       "sourceId": "yahoo-gcf",
       "link": "https://finance.yahoo.com/markets/commodities/articles/gold-prices-steady-traders-await-020738467.html?.tsrc=rss",
@@ -1097,29 +1119,6 @@
       "lang": "en",
       "topics": [
         "btc"
-      ]
-    },
-    {
-      "title": "Live updates: Bitcoin rises from lows as Anthropic bans Claude from working on cryptography break",
-      "source": "CoinDesk",
-      "sourceId": "coindesk",
-      "link": "https://www.coindesk.com/tech/2026/12/08/live-updates-bitcoin-holding-near-usd47-000-as-quantum-upgrade-proposal-gets-debated",
-      "publishedAt": "2026-12-08T12:44:07.000Z",
-      "lang": "en",
-      "topics": [
-        "btc"
-      ]
-    },
-    {
-      "title": "Wells Fargo senkt Goldpreis-Prognose um 900 Dollar",
-      "source": "Goldreporter",
-      "sourceId": "goldreporter",
-      "link": "https://www.goldreporter.de/wells-fargo-senkt-goldpreis-prognose-2027/news/263655",
-      "publishedAt": "2026-12-08T12:39:15.000Z",
-      "lang": "de",
-      "topics": [
-        "gold",
-        "macro"
       ]
     }
   ]
