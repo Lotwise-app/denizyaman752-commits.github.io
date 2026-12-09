@@ -1,7 +1,110 @@
 {
-  "fetchedAt": "2026-12-09T20:07:51.643Z",
+  "fetchedAt": "2026-12-09T21:36:11.657Z",
   "count": 100,
   "items": [
+    {
+      "title": "Fed raises interest rates as Trump demands a cut - here's what it means",
+      "source": "BBC News (Economy)",
+      "sourceId": "bbc-economy",
+      "link": "https://www.bbc.co.uk/news/articles/cr15jxzv4w24o?at_medium=RSS&at_campaign=rss",
+      "publishedAt": "2026-12-09T21:05:59.000Z",
+      "lang": "en",
+      "topics": [
+        "macro"
+      ]
+    },
+    {
+      "title": "Federal Reserve hikes US interest rate and signals further rises likely in 2027",
+      "source": "BBC News (Economy)",
+      "sourceId": "bbc-economy",
+      "link": "https://www.bbc.co.uk/news/articles/cxlylp5lg25vo?at_medium=RSS&at_campaign=rss",
+      "publishedAt": "2026-12-09T21:02:37.000Z",
+      "lang": "en",
+      "topics": [
+        "macro"
+      ]
+    },
+    {
+      "title": "Toronto Stock Exchange, Pecoy Copper Corp., The View from the C-Suite",
+      "source": "Yahoo Finance GC=F",
+      "sourceId": "yahoo-gcf",
+      "link": "https://finance.yahoo.com/markets/stocks/articles/toronto-stock-exchange-pecoy-copper-205600483.html?.tsrc=rss",
+      "publishedAt": "2026-12-09T20:56:00.000Z",
+      "lang": "en",
+      "topics": [
+        "exchanges"
+      ]
+    },
+    {
+      "title": "Bitcoin ante un nuevo desafío: Warsh anticipa un endurecimiento monetario mundial",
+      "source": "CriptoNoticias",
+      "sourceId": "criptonoticias",
+      "link": "https://www.criptonoticias.com/mercados/bitcoin-nuevo-desafio-warsh-anticipa-endurecimiento-monetario",
+      "publishedAt": "2026-12-09T20:52:20.000Z",
+      "lang": "es",
+      "topics": [
+        "btc"
+      ]
+    },
+    {
+      "title": "Ethereum Foundation Enters 'War Mode' Against Quantum Threat, Eyes Early 2027 Upgrade",
+      "source": "Decrypt",
+      "sourceId": "decrypt",
+      "link": "https://decrypt.co/384923/ethereum-foundation-war-mode-quantum-threat-2027-upgrade",
+      "publishedAt": "2026-12-09T20:46:04.000Z",
+      "lang": "en",
+      "topics": [
+        "eth"
+      ]
+    },
+    {
+      "title": "Fed Sonrası Bitcoin Yüzde 3 Düştü: Enflasyon Verisi 48 Bin Doları Sınar mı?",
+      "source": "Koin Bülteni",
+      "sourceId": "koinbulteni",
+      "link": "https://koinbulteni.com/fed-sonrasi-bitcoin-yuzde-3-dustu-enflasyon-verisi-48-bin-dolari-sinar-mi-294580.html",
+      "publishedAt": "2026-12-09T20:45:19.000Z",
+      "lang": "tr",
+      "topics": [
+        "btc",
+        "macro"
+      ]
+    },
+    {
+      "title": "Bitcoin, ether walk back gains as Fed raises rates despite Trump demands for cuts",
+      "source": "The Block",
+      "sourceId": "theblock",
+      "link": "https://www.theblock.co/news/markets/2026-12-09-bitcoin-ether-walk-back-gains-fed-raises-rates-despite-trump-demands-cuts-452807",
+      "publishedAt": "2026-12-09T20:23:39.000Z",
+      "lang": "en",
+      "topics": [
+        "btc",
+        "eth",
+        "macro"
+      ]
+    },
+    {
+      "title": "Cloudflare alerta por el futuro de Bitcoin pero ignora su presente lleno de fallas",
+      "source": "CriptoNoticias",
+      "sourceId": "criptonoticias",
+      "link": "https://www.criptonoticias.com/mercados/cloudflare-advierte-futuro-bitcoin-mientras-lidia-su",
+      "publishedAt": "2026-12-09T20:15:17.000Z",
+      "lang": "es",
+      "topics": [
+        "btc"
+      ]
+    },
+    {
+      "title": "BC-Gold-Silver",
+      "source": "Yahoo Finance GC=F",
+      "sourceId": "yahoo-gcf",
+      "link": "https://finance.yahoo.com/markets/commodities/articles/bc-gold-silver-200013736.html?.tsrc=rss",
+      "publishedAt": "2026-12-09T20:00:13.000Z",
+      "lang": "en",
+      "topics": [
+        "silver",
+        "gold"
+      ]
+    },
     {
       "title": "Bitcoin Ortalama Maliyetin Altına İndi: Önceki Ayı Piyasaları Ne Gösteriyor?",
       "source": "Koin Bülteni",
@@ -71,14 +174,14 @@
       ]
     },
     {
-      "title": "Fed raises interest rates as Trump demands a cut - here's what it means",
-      "source": "BBC News (Economy)",
-      "sourceId": "bbc-economy",
-      "link": "https://www.bbc.co.uk/news/articles/cr15jxzv4w24o?at_medium=RSS&at_campaign=rss",
-      "publishedAt": "2026-12-09T19:28:25.000Z",
+      "title": "Mark Cuban, Chamath Palihapitiya and Robert Kiyosaki: Crypto Analyst Says Prominent Figures Are Losing Conviction in Bitcoin",
+      "source": "Yahoo Finance GC=F",
+      "sourceId": "yahoo-gcf",
+      "link": "https://finance.yahoo.com/markets/crypto/articles/mark-cuban-chamath-palihapitiya-robert-193006415.html?.tsrc=rss",
+      "publishedAt": "2026-12-09T19:30:06.000Z",
       "lang": "en",
       "topics": [
-        "macro"
+        "btc"
       ]
     },
     {
@@ -783,7 +886,7 @@
       ]
     },
     {
-      "title": "Live updates: Bitcoin slips below $50,000 after Fed hikes, points to further rate increases",
+      "title": "Live updates: Bitcoin slips to $50,000 after Fed hikes, points to further rate increases",
       "source": "CoinDesk",
       "sourceId": "coindesk",
       "link": "https://www.coindesk.com/tech/2026/12/09/live-updates-bitcoin-challenges-usd50-000-ahead-of-fed-rate-hike",
@@ -1027,106 +1130,6 @@
       "lang": "en",
       "topics": [
         "silver",
-        "gold"
-      ]
-    },
-    {
-      "title": "GoldMining Confirms Additional Drill Holes with Broad Intervals of Gold and Copper Mineralization From Surface at the Yarumalito Project, Colombia",
-      "source": "Yahoo Finance GC=F",
-      "sourceId": "yahoo-gcf",
-      "link": "https://finance.yahoo.com/markets/commodities/articles/goldmining-confirms-additional-drill-holes-113000077.html?.tsrc=rss",
-      "publishedAt": "2026-12-09T11:30:00.000Z",
-      "lang": "en",
-      "topics": [
-        "gold"
-      ]
-    },
-    {
-      "title": "Radisson Announces Latest Drill Results Further Extending High-Grade Gold Mineralization on O'Brien \"Trend 1\"",
-      "source": "Yahoo Finance GC=F",
-      "sourceId": "yahoo-gcf",
-      "link": "https://finance.yahoo.com/markets/commodities/articles/radisson-announces-latest-drill-results-113000524.html?.tsrc=rss",
-      "publishedAt": "2026-12-09T11:30:00.000Z",
-      "lang": "en",
-      "topics": [
-        "gold"
-      ]
-    },
-    {
-      "title": "Cabral Gold Commences Preliminary Economic Assessment on Phase 2 of the Cuiú Cuiú Project, Pará State, Brazil",
-      "source": "Yahoo Finance GC=F",
-      "sourceId": "yahoo-gcf",
-      "link": "https://finance.yahoo.com/markets/commodities/articles/cabral-gold-commences-preliminary-economic-112900909.html?.tsrc=rss",
-      "publishedAt": "2026-12-09T11:29:00.000Z",
-      "lang": "en",
-      "topics": [
-        "gold"
-      ]
-    },
-    {
-      "title": "J.P. Morgan senkt Silber- und Gold-Prognosen für 2027",
-      "source": "Goldreporter",
-      "sourceId": "goldreporter",
-      "link": "https://www.goldreporter.de/jp-morgan-silber-gold-prognose-2027/banken/263677",
-      "publishedAt": "2026-12-09T11:15:29.000Z",
-      "lang": "de",
-      "topics": [
-        "silver",
-        "gold"
-      ]
-    },
-    {
-      "title": "Gold Signals Weakness, Trading Below Levels Tested in September",
-      "source": "Investing.com Commodities",
-      "sourceId": "investing-commodities",
-      "link": "https://www.investing.com/analysis/gold-signals-weakness-trading-below-levels-tested-in-september-200693211",
-      "publishedAt": "2026-12-09T11:13:00.000Z",
-      "lang": "en",
-      "topics": [
-        "gold"
-      ]
-    },
-    {
-      "title": "Bitcoin institutions unlikely to lead quantum-related coin freeze, says privacy expert",
-      "source": "CoinDesk",
-      "sourceId": "coindesk",
-      "link": "https://www.coindesk.com/markets/2026/12/09/bitcoin-institutions-unlikely-to-lead-quantum-related-coin-freeze-says-privacy-expert",
-      "publishedAt": "2026-12-09T11:09:22.000Z",
-      "lang": "en",
-      "topics": [
-        "btc"
-      ]
-    },
-    {
-      "title": "Gold Price Today on December 09, 2026",
-      "source": "Yahoo Finance GC=F",
-      "sourceId": "yahoo-gcf",
-      "link": "https://www.usatoday.com/story/money/investing/2026/12/09/gold-price-on-december-09-2026/93157125007/?.tsrc=rss",
-      "publishedAt": "2026-12-09T11:09:13.000Z",
-      "lang": "en",
-      "topics": [
-        "gold"
-      ]
-    },
-    {
-      "title": "Bitcoin’s realized price fell for a month before crash to $40.8K",
-      "source": "Cointelegraph",
-      "sourceId": "cointelegraph",
-      "link": "https://cointelegraph.com/markets/bitcoins-realized-price-fell-month-before-crash?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-      "publishedAt": "2026-12-09T11:05:16.000Z",
-      "lang": "en",
-      "topics": [
-        "btc"
-      ]
-    },
-    {
-      "title": "Newcore Gold Drilling Intersects 1.25 g/t Gold over 33.0 Metres, Including 3.06 g/t Gold over 10.0 Metres, at the Enchi Gold Project, Ghana",
-      "source": "Yahoo Finance GC=F",
-      "sourceId": "yahoo-gcf",
-      "link": "https://finance.yahoo.com/markets/commodities/articles/newcore-gold-drilling-intersects-1-110200508.html?.tsrc=rss",
-      "publishedAt": "2026-12-09T11:02:00.000Z",
-      "lang": "en",
-      "topics": [
         "gold"
       ]
     }
