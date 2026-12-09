@@ -1,7 +1,97 @@
 {
-  "fetchedAt": "2026-12-09T14:19:11.869Z",
+  "fetchedAt": "2026-12-09T16:06:45.742Z",
   "count": 100,
   "items": [
+    {
+      "title": "Mientras temes a la cuántica, la SEC deja tus bitcoin sin seguro frente a los robos de hoy",
+      "source": "CriptoNoticias",
+      "sourceId": "criptonoticias",
+      "link": "https://www.criptonoticias.com/opinion/mientras-temes-cuantica-sec-deja-tus-bitcoin-sin-defensa",
+      "publishedAt": "2026-12-09T16:02:07.000Z",
+      "lang": "es",
+      "topics": [
+        "btc",
+        "regulation"
+      ]
+    },
+    {
+      "title": "Lohnt sich Bitcoin Mining noch? Das zeigen die Zahlen der Miner",
+      "source": "BTC-ECHO",
+      "sourceId": "btc-echo",
+      "link": "https://www.btc-echo.de/news/lohnt-sich-bitcoin-mining-noch-das-zeigen-die-zahlen-der-miner-242228",
+      "publishedAt": "2026-12-09T16:00:00.000Z",
+      "lang": "de",
+      "topics": [
+        "btc"
+      ]
+    },
+    {
+      "title": "Fed expected to raise rates as Trump demands a cut - here's what it means",
+      "source": "BBC News (Economy)",
+      "sourceId": "bbc-economy",
+      "link": "https://www.bbc.co.uk/news/articles/cr15jxzv4w24o?at_medium=RSS&at_campaign=rss",
+      "publishedAt": "2026-12-09T15:57:11.000Z",
+      "lang": "en",
+      "topics": [
+        "macro"
+      ]
+    },
+    {
+      "title": "Bitcoin retoma os US$ 50.000 após fortes entradas em ETFs e estudo de pesquisadores do Google reduzir temores sobre riscos quânticos",
+      "source": "Livecoins",
+      "sourceId": "livecoins",
+      "link": "https://livecoins.com.br/bitcoin-retoma-os-us-50-000-apos-fortes-entradas-em-etfs-e-estudo-de-pesquisadores-do-google-reduzir-temores-sobre-riscos-quanticos",
+      "publishedAt": "2026-12-09T15:24:04.000Z",
+      "lang": "pt",
+      "topics": [
+        "btc"
+      ]
+    },
+    {
+      "title": "At 73, Her IRA Owed the IRS a Withdrawal. The Only Thing in the IRA Was a Gold Bar.",
+      "source": "Yahoo Finance GC=F",
+      "sourceId": "yahoo-gcf",
+      "link": "https://247wallst.com/personal-finance/2026/12/09/at-73-her-ira-owed-the-irs-a-withdrawal-the-only-thing-in-the-ira-was-a-gold-bar/?.tsrc=rss",
+      "publishedAt": "2026-12-09T15:00:53.000Z",
+      "lang": "en",
+      "topics": [
+        "gold",
+        "exchanges"
+      ]
+    },
+    {
+      "title": "BC-Gold Futures",
+      "source": "Yahoo Finance GC=F",
+      "sourceId": "yahoo-gcf",
+      "link": "https://finance.yahoo.com/markets/commodities/articles/bc-gold-futures-150023045.html?.tsrc=rss",
+      "publishedAt": "2026-12-09T15:00:23.000Z",
+      "lang": "en",
+      "topics": [
+        "gold"
+      ]
+    },
+    {
+      "title": "Una bocanada de aire para bitcoin: aparecen señales de demanda",
+      "source": "CriptoNoticias",
+      "sourceId": "criptonoticias",
+      "link": "https://www.criptonoticias.com/mercados/bocanada-aire-bitcoin-aparecen-senales-demanda",
+      "publishedAt": "2026-12-09T14:19:07.000Z",
+      "lang": "es",
+      "topics": [
+        "btc"
+      ]
+    },
+    {
+      "title": "Google researchers’ Bitcoin quantum attack scenario needs up to 37 machines",
+      "source": "Cointelegraph",
+      "sourceId": "cointelegraph",
+      "link": "https://cointelegraph.com/news/google-researchers-bitcoin-attack-needs-up-to-37-hypothetical-machines?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "publishedAt": "2026-12-09T14:16:46.000Z",
+      "lang": "en",
+      "topics": [
+        "btc"
+      ]
+    },
     {
       "title": "K33 Bitcoin’in Döngü Dibini Gördüğüne Daha Çok Güveniyor: Kaldıraç Ne Anlatıyor?",
       "source": "Koin Bülteni",
@@ -56,6 +146,17 @@
       "topics": [
         "btc",
         "macro"
+      ]
+    },
+    {
+      "title": "Kirkland Lake Discoveries intersects new gold shoot at Mirado South",
+      "source": "Yahoo Finance GC=F",
+      "sourceId": "yahoo-gcf",
+      "link": "https://www.proactiveinvestors.com/companies/news/1103246/kirkland-lake-discoveries-intersects-new-gold-shoot-at-mirado-south-1103246.html?.tsrc=rss",
+      "publishedAt": "2026-12-09T13:45:00.000Z",
+      "lang": "en",
+      "topics": [
+        "gold"
       ]
     },
     {
@@ -159,7 +260,7 @@
       ]
     },
     {
-      "title": "Live updates: Bitcoin challenges $50,000 ahead of Fed rate hike",
+      "title": "Live updates: Bitcoin climbs above $50,000 ahead of Fed rate hike",
       "source": "CoinDesk",
       "sourceId": "coindesk",
       "link": "https://www.coindesk.com/tech/2026/12/09/live-updates-bitcoin-challenges-usd50-000-ahead-of-fed-rate-hike",
@@ -645,14 +746,13 @@
       ]
     },
     {
-      "title": "Fed is about to make a big mistake, experts say. Bitcoin tops $49,000",
+      "title": "Fed is about to make a big mistake, experts say",
       "source": "CoinDesk",
       "sourceId": "coindesk",
       "link": "https://www.coindesk.com/markets/2026/12/09/fed-is-about-to-make-a-big-mistake-experts-say-bitcoin-tops-usd48-000",
       "publishedAt": "2026-12-09T10:19:09.000Z",
       "lang": "en",
       "topics": [
-        "btc",
         "macro"
       ]
     },
@@ -1028,109 +1128,6 @@
       "lang": "tr",
       "topics": [
         "regulation"
-      ]
-    },
-    {
-      "title": "USA öffnen die betriebliche Altersvorsorge für Bitcoin-Fonds",
-      "source": "BTC-ECHO",
-      "sourceId": "btc-echo",
-      "link": "https://www.btc-echo.de/news/usa-oeffnen-die-betriebliche-altersvorsorge-fuer-bitcoin-fonds-242279",
-      "publishedAt": "2026-12-09T03:30:00.000Z",
-      "lang": "de",
-      "topics": [
-        "btc"
-      ]
-    },
-    {
-      "title": "CFTC Chair Selig signals more crypto regulation ahead, pledges protections for software developers",
-      "source": "The Block",
-      "sourceId": "theblock",
-      "link": "https://www.theblock.co/news/regulation/2026-12-08-cftc-selig-signals-more-crypto-regulation-452540",
-      "publishedAt": "2026-12-09T03:29:33.000Z",
-      "lang": "en",
-      "topics": [
-        "regulation"
-      ]
-    },
-    {
-      "title": "“Inverse Schaaf Index”: Markiert dieser EZB-Berater erneut den Bitcoin-Boden?",
-      "source": "BTC-ECHO",
-      "sourceId": "btc-echo",
-      "link": "https://www.btc-echo.de/news/markiert-dieser-ezb-berater-erneut-den-bitcoin-boden-242223",
-      "publishedAt": "2026-12-09T03:00:00.000Z",
-      "lang": "de",
-      "topics": [
-        "btc"
-      ]
-    },
-    {
-      "title": "Why Aya Gold & Silver (TSX:AYA) Is Back In The Spotlight",
-      "source": "Yahoo Finance GC=F",
-      "sourceId": "yahoo-gcf",
-      "link": "https://finance.yahoo.com/markets/stocks/articles/why-aya-gold-silver-tsx-020951879.html?.tsrc=rss",
-      "publishedAt": "2026-12-09T02:09:51.000Z",
-      "lang": "en",
-      "topics": [
-        "silver",
-        "gold"
-      ]
-    },
-    {
-      "title": "Gold prices rise as investors await Fed decision, assess rate outlook",
-      "source": "Yahoo Finance GC=F",
-      "sourceId": "yahoo-gcf",
-      "link": "https://finance.yahoo.com/markets/commodities/articles/gold-prices-steady-traders-await-020738467.html?.tsrc=rss",
-      "publishedAt": "2026-12-09T02:07:38.000Z",
-      "lang": "en",
-      "topics": [
-        "gold",
-        "macro"
-      ]
-    },
-    {
-      "title": "Rio Tinto unlocks $2.75 billion through Kennecott silver streaming deal",
-      "source": "Yahoo Finance GC=F",
-      "sourceId": "yahoo-gcf",
-      "link": "https://www.proactiveinvestors.com/companies/news/1103197/rio-tinto-unlocks-2-75-billion-through-kennecott-silver-streaming-deal-1103197.html?.tsrc=rss",
-      "publishedAt": "2026-12-09T01:16:00.000Z",
-      "lang": "en",
-      "topics": [
-        "silver"
-      ]
-    },
-    {
-      "title": "SEC abre la puerta para que brókeres custodien bitcoin y otros activos digitales",
-      "source": "CriptoNoticias",
-      "sourceId": "criptonoticias",
-      "link": "https://www.criptonoticias.com/regulacion/sec-corredores-bolsa-custodien-bitcoin-activos-digitales",
-      "publishedAt": "2026-12-09T00:54:24.000Z",
-      "lang": "es",
-      "topics": [
-        "btc",
-        "regulation"
-      ]
-    },
-    {
-      "title": "Northern Star shares slide after Gold Fields withdraws $25.9 bln takeover bid",
-      "source": "Yahoo Finance GC=F",
-      "sourceId": "yahoo-gcf",
-      "link": "https://finance.yahoo.com/markets/stocks/articles/northern-star-shares-slide-gold-005336358.html?.tsrc=rss",
-      "publishedAt": "2026-12-09T00:53:36.000Z",
-      "lang": "en",
-      "topics": [
-        "gold"
-      ]
-    },
-    {
-      "title": "Bitcoin Could Lead a Wider Crash in Gold and Stocks, Bloomberg Analyst Warns",
-      "source": "Yahoo Finance GC=F",
-      "sourceId": "yahoo-gcf",
-      "link": "https://beincrypto.com/bloomberg-mcglone-gold-bitcoin-peak-fed/?.tsrc=rss",
-      "publishedAt": "2026-12-09T00:49:42.000Z",
-      "lang": "en",
-      "topics": [
-        "btc",
-        "gold"
       ]
     }
   ]
