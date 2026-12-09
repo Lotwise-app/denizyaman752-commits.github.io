@@ -1,7 +1,212 @@
 {
-  "fetchedAt": "2026-12-09T08:28:58.523Z",
+  "fetchedAt": "2026-12-09T10:20:57.133Z",
   "count": 100,
   "items": [
+    {
+      "title": "Bitcoin enfrenta un miércoles decisivo con todas las miradas puestas en la FED",
+      "source": "CriptoNoticias",
+      "sourceId": "criptonoticias",
+      "link": "https://www.criptonoticias.com/mercados/bitcoin-miercoles-decisivo-miradas-fed",
+      "publishedAt": "2026-12-09T10:19:22.000Z",
+      "lang": "es",
+      "topics": [
+        "btc",
+        "macro"
+      ]
+    },
+    {
+      "title": "Fed is about to make a big mistake, experts say. Bitcoin tops $48,000",
+      "source": "CoinDesk",
+      "sourceId": "coindesk",
+      "link": "https://www.coindesk.com/markets/2026/12/09/fed-is-about-to-make-a-big-mistake-experts-say-bitcoin-tops-usd48-000",
+      "publishedAt": "2026-12-09T10:19:09.000Z",
+      "lang": "en",
+      "topics": [
+        "btc",
+        "macro"
+      ]
+    },
+    {
+      "title": "Bitcoin mit Hebel: Wann sich der Kauf auf Kredit wirklich auszahlen könnte",
+      "source": "BTC-ECHO",
+      "sourceId": "btc-echo",
+      "link": "https://www.btc-echo.de/news/bitcoin-preissturz-jetzt-mit-hebel-rendite-maximieren-242276",
+      "publishedAt": "2026-12-09T10:00:00.000Z",
+      "lang": "de",
+      "topics": [
+        "btc"
+      ]
+    },
+    {
+      "title": "Lo que todo inversionista debe aprender del caso GameStop con bitcoin",
+      "source": "CriptoNoticias",
+      "sourceId": "criptonoticias",
+      "link": "https://www.criptonoticias.com/mercados/todo-inversionista-aprender-caso-gamestop-bitcoin",
+      "publishedAt": "2026-12-09T09:56:47.000Z",
+      "lang": "es",
+      "topics": [
+        "btc"
+      ]
+    },
+    {
+      "title": "GameStop Sells $329M in Bitcoin, Exiting the Treasury It Built for $500M",
+      "source": "Decrypt",
+      "sourceId": "decrypt",
+      "link": "https://decrypt.co/384856/gamestop-sells-329m-in-bitcoin-exiting-the-treasury-it-built-for-500m",
+      "publishedAt": "2026-12-09T09:49:02.000Z",
+      "lang": "en",
+      "topics": [
+        "btc",
+        "macro"
+      ]
+    },
+    {
+      "title": "Gold Price Forecast: Can Fed Signals Offset Rising US-Iran Tensions?",
+      "source": "Investing.com Commodities",
+      "sourceId": "investing-commodities",
+      "link": "https://www.investing.com/analysis/gold-price-forecast-can-fed-signals-offset-rising-usiran-tensions-200693199",
+      "publishedAt": "2026-12-09T09:41:00.000Z",
+      "lang": "en",
+      "topics": [
+        "gold",
+        "macro"
+      ]
+    },
+    {
+      "title": "Robert Kiyosaki, Once A Big Bitcoin Bull, Says Dollar Is ‘Fake Money’ Again — But Cash Is ‘King’ For Now",
+      "source": "Yahoo Finance GC=F",
+      "sourceId": "yahoo-gcf",
+      "link": "https://stocktwits.com/news-articles/markets/cryptocurrency/robert-kiyosaki-once-a-big-bitcoin-bull-says-dollar-is-fake-money-again-but-cash-is-king-for-now/cN5jqAUR9wT?.tsrc=rss",
+      "publishedAt": "2026-12-09T09:38:57.000Z",
+      "lang": "en",
+      "topics": [
+        "btc",
+        "macro"
+      ]
+    },
+    {
+      "title": "Bitcoin ETF’lerine 418 Milyon Dolar Girdi: Rekor Çıkışların Ardından En Güçlü Gün",
+      "source": "Koin Bülteni",
+      "sourceId": "koinbulteni",
+      "link": "https://koinbulteni.com/bitcoin-etflerine-418-milyon-dolar-girdi-rekor-cikislarin-ardindan-en-guclu-gun-294516.html",
+      "publishedAt": "2026-12-09T09:28:48.000Z",
+      "lang": "tr",
+      "topics": [
+        "btc"
+      ]
+    },
+    {
+      "title": "Spot bitcoin ETFs scoop up $418 million in biggest daily inflow in over a month",
+      "source": "The Block",
+      "sourceId": "theblock",
+      "link": "https://www.theblock.co/news/markets/2026-12-09-spot-bitcoin-etfs-418-million-inflow-452566",
+      "publishedAt": "2026-12-09T09:16:31.000Z",
+      "lang": "en",
+      "topics": [
+        "btc"
+      ]
+    },
+    {
+      "title": "GameStop vendió todos sus bitcoin",
+      "source": "CriptoNoticias",
+      "sourceId": "criptonoticias",
+      "link": "https://www.criptonoticias.com/mercados/gamestop-vendio-todo-bitcoin",
+      "publishedAt": "2026-12-09T09:09:24.000Z",
+      "lang": "es",
+      "topics": [
+        "btc"
+      ]
+    },
+    {
+      "title": "Bitcoin İçin Yeni Akıllı Sözleşme Yolu: Ağın Kurallarını Değiştirmeden Çalışabilir",
+      "source": "Koin Bülteni",
+      "sourceId": "koinbulteni",
+      "link": "https://koinbulteni.com/bitcoin-icin-yeni-akilli-sozlesme-yolu-agin-kurallarini-degistirmeden-calisabilir-294512.html",
+      "publishedAt": "2026-12-09T09:08:22.000Z",
+      "lang": "tr",
+      "topics": [
+        "btc"
+      ]
+    },
+    {
+      "title": "Stanford’s David Tse says new encryption scheme could let Bitcoin enforce complex rules without soft forks",
+      "source": "The Block",
+      "sourceId": "theblock",
+      "link": "https://www.theblock.co/news/ecosystems/2026-12-09-david-tse-bitcoin-encryption-scheme-praxis-452558",
+      "publishedAt": "2026-12-09T09:01:05.000Z",
+      "lang": "en",
+      "topics": [
+        "btc"
+      ]
+    },
+    {
+      "title": "Gold Holds Anticipating Fed’s Decision and Comments",
+      "source": "Investing.com Commodities",
+      "sourceId": "investing-commodities",
+      "link": "https://www.investing.com/analysis/gold-holds-anticipating-feds-decision-and-comments-200693195",
+      "publishedAt": "2026-12-09T09:00:00.000Z",
+      "lang": "en",
+      "topics": [
+        "gold",
+        "macro"
+      ]
+    },
+    {
+      "title": "Llegó el Covid digital a bitcoin",
+      "source": "CriptoNoticias",
+      "sourceId": "criptonoticias",
+      "link": "https://www.criptonoticias.com/opinion/llego-covid-digital-a-bitcoin",
+      "publishedAt": "2026-12-09T09:00:00.000Z",
+      "lang": "es",
+      "topics": [
+        "btc"
+      ]
+    },
+    {
+      "title": "Ethereum Foundation declares ‘war mode’ to fast-track quantum security",
+      "source": "Cointelegraph",
+      "sourceId": "cointelegraph",
+      "link": "https://cointelegraph.com/news/ethereum-foundation-declares-post-quantum-war-mode?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "publishedAt": "2026-12-09T08:56:39.000Z",
+      "lang": "en",
+      "topics": [
+        "eth"
+      ]
+    },
+    {
+      "title": "Хакеры атаковали инфраструктурного провайдера валидаторов Solana",
+      "source": "ForkLog",
+      "sourceId": "forklog",
+      "link": "https://forklog.com/news/hakery-atakovali-infrastrukturnogo-provajdera-validatorov-solana",
+      "publishedAt": "2026-12-09T08:37:00.000Z",
+      "lang": "ru",
+      "topics": [
+        "altcoins"
+      ]
+    },
+    {
+      "title": "Bitcoin fängt sich nach Quanten-Panik: Jetzt richtet sich der Blick auf die Fed",
+      "source": "BTC-ECHO",
+      "sourceId": "btc-echo",
+      "link": "https://www.btc-echo.de/news/bitcoin-faengt-sich-nach-quanten-panik-jetzt-richtet-sich-der-blick-auf-die-fed-242282",
+      "publishedAt": "2026-12-09T08:36:14.000Z",
+      "lang": "de",
+      "topics": [
+        "btc",
+        "macro"
+      ]
+    },
+    {
+      "title": "Upbit İki Altcoin’i Listeleyecek: Biri Yüzde 23 Yükseldi!",
+      "source": "Koin Bülteni",
+      "sourceId": "koinbulteni",
+      "link": "https://koinbulteni.com/upbit-iki-altcoini-listeleyecek-biri-yuzde-23-yukseldi-294508.html",
+      "publishedAt": "2026-12-09T08:32:39.000Z",
+      "lang": "tr",
+      "topics": [
+        "altcoins"
+      ]
+    },
     {
       "title": "Bitcoin ETFs draw $632M after six weeks of $7.8B in outflows",
       "source": "Cointelegraph",
@@ -920,207 +1125,6 @@
       "lang": "en",
       "topics": [
         "silver",
-        "gold"
-      ]
-    },
-    {
-      "title": "Largest gold ETFs by market cap: fees, returns and key differences",
-      "source": "Yahoo Finance GC=F",
-      "sourceId": "yahoo-gcf",
-      "link": "https://finance.yahoo.com/markets/commodities/articles/largest-gold-etfs-market-cap-151050945.html?.tsrc=rss",
-      "publishedAt": "2026-12-08T15:10:50.000Z",
-      "lang": "en",
-      "topics": [
-        "gold"
-      ]
-    },
-    {
-      "title": "Gold prices have plunged 30%. Is now the time to buy the dip?",
-      "source": "Yahoo Finance GC=F",
-      "sourceId": "yahoo-gcf",
-      "link": "https://www.usatoday.com/story/money/money-management/investing/2026/12/08/buying-gold-when-prices-drop/93135369007/?.tsrc=rss",
-      "publishedAt": "2026-12-08T15:03:02.000Z",
-      "lang": "en",
-      "topics": [
-        "gold"
-      ]
-    },
-    {
-      "title": "BC-Gold Futures",
-      "source": "Yahoo Finance GC=F",
-      "sourceId": "yahoo-gcf",
-      "link": "https://finance.yahoo.com/markets/commodities/articles/bc-gold-futures-150130880.html?.tsrc=rss",
-      "publishedAt": "2026-12-08T15:01:30.000Z",
-      "lang": "en",
-      "topics": [
-        "gold"
-      ]
-    },
-    {
-      "title": "Ethena Bitcoin ve Altın Teminatıyla USDT Kredisi Verecek: Tether Yatırıma Hazırlanıyor",
-      "source": "Koin Bülteni",
-      "sourceId": "koinbulteni",
-      "link": "https://koinbulteni.com/ethena-bitcoin-ve-altin-teminatiyla-usdt-kredisi-verecek-tether-yatirima-hazirlaniyor-294423.html",
-      "publishedAt": "2026-12-08T14:57:51.000Z",
-      "lang": "tr",
-      "topics": [
-        "btc",
-        "gold"
-      ]
-    },
-    {
-      "title": "Ethena to lend USDT against bitcoin, ether and gold as Tether plans investment",
-      "source": "The Block",
-      "sourceId": "theblock",
-      "link": "https://www.theblock.co/news/business/2026-12-08-ethena-to-lend-usdt-against-bitcoin-ether-and-gold-as-tether-plans-investment-451491",
-      "publishedAt": "2026-12-08T14:43:16.000Z",
-      "lang": "en",
-      "topics": [
-        "btc",
-        "eth",
-        "gold"
-      ]
-    },
-    {
-      "title": "La banca europea estrena stablecoin en Ethereum: lo que revela su «letra pequeña»",
-      "source": "CriptoNoticias",
-      "sourceId": "criptonoticias",
-      "link": "https://www.criptonoticias.com/regulacion/banca-europea-estrena-stablecoin-ethereum-qivalis-eurqi-letra-pequena",
-      "publishedAt": "2026-12-08T14:40:44.000Z",
-      "lang": "es",
-      "topics": [
-        "eth"
-      ]
-    },
-    {
-      "title": "Canada’s trade surplus shrinks as aircraft and gold exports drive October decline",
-      "source": "Yahoo Finance GC=F",
-      "sourceId": "yahoo-gcf",
-      "link": "https://finance.yahoo.com/economy/policy/articles/canada-trade-surplus-shrinks-aircraft-143210251.html?.tsrc=rss",
-      "publishedAt": "2026-12-08T14:32:10.000Z",
-      "lang": "en",
-      "topics": [
-        "gold"
-      ]
-    },
-    {
-      "title": "Energy minister invites international gold mining companies to invest in Turkey",
-      "source": "Yahoo Finance GC=F",
-      "sourceId": "yahoo-gcf",
-      "link": "https://www.intellinews.com/energy-minister-invites-international-gold-mining-companies-to-invest-in-turkey/?.tsrc=rss",
-      "publishedAt": "2026-12-08T14:21:27.000Z",
-      "lang": "en",
-      "topics": [
-        "gold"
-      ]
-    },
-    {
-      "title": "ECB sets May 2027 test for Pontes DLT platform as adoption reaches 34 firms",
-      "source": "Cointelegraph",
-      "sourceId": "cointelegraph",
-      "link": "https://cointelegraph.com/news/ecb-sets-may-2027-testing-campaign-pontes?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-      "publishedAt": "2026-12-08T14:20:01.000Z",
-      "lang": "en",
-      "topics": [
-        "macro"
-      ]
-    },
-    {
-      "title": "Binance anuncia remoção de quatro criptomoedas e dá prazo para retirada",
-      "source": "Livecoins",
-      "sourceId": "livecoins",
-      "link": "https://livecoins.com.br/binance-anuncia-remocao-de-quatro-criptomoedas-e-da-prazo-para-retirada",
-      "publishedAt": "2026-12-08T14:19:35.000Z",
-      "lang": "pt",
-      "topics": [
-        "exchanges"
-      ]
-    },
-    {
-      "title": "Gold Prices Today: What Investors Need to Know About Gold’s Latest Move",
-      "source": "Yahoo Finance GC=F",
-      "sourceId": "yahoo-gcf",
-      "link": "https://247wallst.com/investing/2026/12/08/gold-prices-today-what-investors-need-to-know-about-golds-latest-move/?.tsrc=rss",
-      "publishedAt": "2026-12-08T14:18:14.000Z",
-      "lang": "en",
-      "topics": [
-        "gold"
-      ]
-    },
-    {
-      "title": "Why Iamgold Owners Should Worry If Gold Keeps Falling",
-      "source": "Yahoo Finance GC=F",
-      "sourceId": "yahoo-gcf",
-      "link": "https://www.trefis.com/stock/iag/articles/632120/why-iamgold-owners-should-worry-if-gold-keeps-falling/2026-12-08?.tsrc=rss",
-      "publishedAt": "2026-12-08T14:12:51.000Z",
-      "lang": "en",
-      "topics": [
-        "gold"
-      ]
-    },
-    {
-      "title": "Gold Faces Downside Risks as Trump’s Iran Exit Strategy Remains Unclear",
-      "source": "Investing.com Commodities",
-      "sourceId": "investing-commodities",
-      "link": "https://www.investing.com/analysis/gold-faces-downside-risks-as-trumps-iran-exit-strategy-remains-unclear-200693128",
-      "publishedAt": "2026-12-08T14:11:00.000Z",
-      "lang": "en",
-      "topics": [
-        "gold"
-      ]
-    },
-    {
-      "title": "Bitcoin está perdiendo algo más que su precio",
-      "source": "CriptoNoticias",
-      "sourceId": "criptonoticias",
-      "link": "https://www.criptonoticias.com/mercados/bitcoin-esta-perdiendo-algo-mas-su-precio",
-      "publishedAt": "2026-12-08T14:08:25.000Z",
-      "lang": "es",
-      "topics": [
-        "btc"
-      ]
-    },
-    {
-      "title": "Xtra-Gold Intersects 89.0 m at 0.97 g/t Au and 53.5 m at 0.90 g/t Au in Resource Expansion Drilling at the Gold Mountain Deposit, Kibi Gold Project, Ghana",
-      "source": "Yahoo Finance GC=F",
-      "sourceId": "yahoo-gcf",
-      "link": "https://finance.yahoo.com/markets/commodities/articles/xtra-gold-intersects-89-0-140000033.html?.tsrc=rss",
-      "publishedAt": "2026-12-08T14:00:00.000Z",
-      "lang": "en",
-      "topics": [
-        "gold"
-      ]
-    },
-    {
-      "title": "Tether plans to bring stablecoins and tokenized gold deeper into DeFi with Ethena investment",
-      "source": "CoinDesk",
-      "sourceId": "coindesk",
-      "link": "https://www.coindesk.com/business/2026/12/08/tether-plans-to-bring-stablecoins-and-tokenized-gold-deeper-into-defi-with-ethena-investment",
-      "publishedAt": "2026-12-08T13:56:53.000Z",
-      "lang": "en",
-      "topics": [
-        "gold"
-      ]
-    },
-    {
-      "title": "Bitcoin ETF’lerinde Kâğıt Üzerindeki Zarar Rekor Kırdı: 38 Milyar Dolar",
-      "source": "Koin Bülteni",
-      "sourceId": "koinbulteni",
-      "link": "https://koinbulteni.com/bitcoin-etflerinde-kagit-uzerindeki-zarar-rekor-kirdi-38-milyar-dolar-294410.html",
-      "publishedAt": "2026-12-08T13:31:15.000Z",
-      "lang": "tr",
-      "topics": [
-        "btc"
-      ]
-    },
-    {
-      "title": "Gold.com (GOLD) Is Considered a Good Investment by Brokers: Is That True?",
-      "source": "Yahoo Finance GC=F",
-      "sourceId": "yahoo-gcf",
-      "link": "https://finance.yahoo.com/markets/stocks/articles/gold-com-gold-considered-good-133004283.html?.tsrc=rss",
-      "publishedAt": "2026-12-08T13:30:04.000Z",
-      "lang": "en",
-      "topics": [
         "gold"
       ]
     }
