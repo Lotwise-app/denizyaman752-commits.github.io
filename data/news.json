@@ -1,7 +1,198 @@
 {
-  "fetchedAt": "2026-12-10T09:04:48.286Z",
+  "fetchedAt": "2026-12-10T11:06:33.280Z",
   "count": 100,
   "items": [
+    {
+      "title": "Хоскинсон увидел в Дэвиде Шварце из Ripple черты Сатоши Накамото",
+      "source": "ForkLog",
+      "sourceId": "forklog",
+      "link": "https://forklog.com/news/hoskinson-uvidel-v-devide-shvartse-iz-ripple-cherty-satoshi-nakamoto",
+      "publishedAt": "2026-12-10T11:01:51.000Z",
+      "lang": "ru",
+      "topics": [
+        "altcoins"
+      ]
+    },
+    {
+      "title": "Eldorado Gold Announces Inaugural Inferred Mineral Resources at the Tesla and Bridge Zones, Expanding Growth Potential at McIlvenna Bay Complex",
+      "source": "Yahoo Finance GC=F",
+      "sourceId": "yahoo-gcf",
+      "link": "https://finance.yahoo.com/markets/commodities/articles/eldorado-gold-announces-inaugural-inferred-110100825.html?.tsrc=rss",
+      "publishedAt": "2026-12-10T11:01:00.000Z",
+      "lang": "en",
+      "topics": [
+        "gold"
+      ]
+    },
+    {
+      "title": "Capitan Silver Intersects Multiple Bonanza Grade Silver Equivalent Intercepts in Wide Zone of Mineralization down to 460 m Depth",
+      "source": "Yahoo Finance GC=F",
+      "sourceId": "yahoo-gcf",
+      "link": "https://finance.yahoo.com/markets/commodities/articles/capitan-silver-intersects-multiple-bonanza-110000200.html?.tsrc=rss",
+      "publishedAt": "2026-12-10T11:00:00.000Z",
+      "lang": "en",
+      "topics": [
+        "silver"
+      ]
+    },
+    {
+      "title": "21 segundos para romper Bitcoin: qué dicen especialistas sobre el estudio de Google",
+      "source": "CriptoNoticias",
+      "sourceId": "criptonoticias",
+      "link": "https://www.criptonoticias.com/tecnologia/21-segundos-romper-bitcoin-especialistas-estudio-google",
+      "publishedAt": "2026-12-10T10:58:48.000Z",
+      "lang": "es",
+      "topics": [
+        "btc"
+      ]
+    },
+    {
+      "title": "Coinbase, PayPal among crypto firms pledging to publish quantum security roadmaps",
+      "source": "CoinDesk",
+      "sourceId": "coindesk",
+      "link": "https://www.coindesk.com/business/2026/12/10/coinbase-paypal-among-crypto-firms-pledging-to-publish-quantum-security-roadmaps",
+      "publishedAt": "2026-12-10T10:56:46.000Z",
+      "lang": "en",
+      "topics": [
+        "exchanges"
+      ]
+    },
+    {
+      "title": "Upbit moves bitcoin holdings to new cold wallets in preemptive security measure against cryptographic threats",
+      "source": "The Block",
+      "sourceId": "theblock",
+      "link": "https://www.theblock.co/news/business/2026-12-10-upbit-moves-bitcoin-holdings-to-new-wallets-453197",
+      "publishedAt": "2026-12-10T10:51:39.000Z",
+      "lang": "en",
+      "topics": [
+        "btc"
+      ]
+    },
+    {
+      "title": "KI-Blase: Neue Finanzierungssorgen belasten Aktien und Gold",
+      "source": "Goldreporter",
+      "sourceId": "goldreporter",
+      "link": "https://www.goldreporter.de/ki-blase-finanzierungssorgen-goldpreis/ki/263715",
+      "publishedAt": "2026-12-10T10:35:24.000Z",
+      "lang": "de",
+      "topics": [
+        "gold"
+      ]
+    },
+    {
+      "title": "Blue Lagoon Discovers New High-Grade Gold Zone at Dome Mountain, Intersecting 10.95 g/t Gold Over 4.29 Metres, Including 49.47 g/t Over 0.77 Metres",
+      "source": "Yahoo Finance GC=F",
+      "sourceId": "yahoo-gcf",
+      "link": "https://finance.yahoo.com/markets/commodities/articles/blue-lagoon-discovers-high-grade-103000600.html?.tsrc=rss",
+      "publishedAt": "2026-12-10T10:30:00.000Z",
+      "lang": "en",
+      "topics": [
+        "gold"
+      ]
+    },
+    {
+      "title": "El Salvador lleva su experiencia con Bitcoin a una cumbre sobre el nuevo orden mundial",
+      "source": "CriptoNoticias",
+      "sourceId": "criptonoticias",
+      "link": "https://www.criptonoticias.com/regulacion/salvador-experiencia-bitcoin-cumbre-italia-orden-mundial",
+      "publishedAt": "2026-12-10T10:19:42.000Z",
+      "lang": "es",
+      "topics": [
+        "btc"
+      ]
+    },
+    {
+      "title": "Материнская компания Kraken присоединилась к украинской криптоассоциации",
+      "source": "ForkLog",
+      "sourceId": "forklog",
+      "link": "https://forklog.com/materinskaya-kompaniya-kraken-prisoedinilas-k-ukrainskoj-kriptoassotsiatsii",
+      "publishedAt": "2026-12-10T10:18:00.000Z",
+      "lang": "ru",
+      "topics": [
+        "exchanges"
+      ]
+    },
+    {
+      "title": "Goldpreis 2027: Was taugen die Prognosen des World Gold Council?",
+      "source": "Goldreporter",
+      "sourceId": "goldreporter",
+      "link": "https://www.goldreporter.de/goldpreis-2027-world-gold-council-prognosen/news/263711",
+      "publishedAt": "2026-12-10T09:52:44.000Z",
+      "lang": "de",
+      "topics": [
+        "gold"
+      ]
+    },
+    {
+      "title": "Live updates: Bitcoin trades below $48,000 as markets brace for CPI after Fed hike",
+      "source": "CoinDesk",
+      "sourceId": "coindesk",
+      "link": "https://www.coindesk.com/business/2026/12/10/live-updates-bitcoin-slips-under-usd48-000-as-traders-brace-for-cpi-after-fed-hike",
+      "publishedAt": "2026-12-10T09:52:39.000Z",
+      "lang": "en",
+      "topics": [
+        "btc",
+        "macro"
+      ]
+    },
+    {
+      "title": "Guatemala avanza en la vigilancia de los usuarios de exchanges de bitcoin y criptomonedas",
+      "source": "CriptoNoticias",
+      "sourceId": "criptonoticias",
+      "link": "https://www.criptonoticias.com/regulacion/guatemala-vigilancia-usuarios-exchanges-bitcoin-criptomonedas",
+      "publishedAt": "2026-12-10T09:49:27.000Z",
+      "lang": "es",
+      "topics": [
+        "btc"
+      ]
+    },
+    {
+      "title": "Argentina busca mediante una ley lo que Bitcoin garantiza mediante código",
+      "source": "CriptoNoticias",
+      "sourceId": "criptonoticias",
+      "link": "https://www.criptonoticias.com/regulacion/argentina-busca-ley-bitcoin-garantiza-codigo",
+      "publishedAt": "2026-12-10T09:23:56.000Z",
+      "lang": "es",
+      "topics": [
+        "btc"
+      ]
+    },
+    {
+      "title": "Bitcoin in 21 Sekunden geknackt? Was hinter der Google-Studie steckt",
+      "source": "BTC-ECHO",
+      "sourceId": "btc-echo",
+      "link": "https://www.btc-echo.de/news/bitcoin-in-21-sekunden-geknackt-was-hinter-der-google-studie-steckt-242337",
+      "publishedAt": "2026-12-10T09:09:27.000Z",
+      "lang": "de",
+      "topics": [
+        "btc"
+      ]
+    },
+    {
+      "title": "Fed Delivers Another 25 bps Rate Hike as Markets Assess Hawkish Dot Plot and Warsh",
+      "source": "Investing.com Commodities",
+      "sourceId": "investing-commodities",
+      "link": "https://www.investing.com/analysis/fed-delivers-another-25-bps-rate-hike-as-markets-assess-hawkish-dot-plot-and-warsh-200693290",
+      "publishedAt": "2026-12-10T08:41:00.000Z",
+      "lang": "en",
+      "topics": [
+        "altcoins",
+        "macro"
+      ]
+    },
+    {
+      "title": "Silver Is Falling Faster Than Gold After the Fed Hike - Here’s Why That Matters",
+      "source": "Investing.com Commodities",
+      "sourceId": "investing-commodities",
+      "link": "https://www.investing.com/analysis/silver-is-falling-faster-than-gold-after-the-fed-hike--heres-why-that-matters-200693286",
+      "publishedAt": "2026-12-10T08:38:00.000Z",
+      "lang": "en",
+      "topics": [
+        "silver",
+        "gold",
+        "macro"
+      ]
+    },
     {
       "title": "Gold Sets Sights on 3,853 as Bulls Defend the Ascending Channel",
       "source": "Investing.com Commodities",
@@ -229,7 +420,7 @@
       ]
     },
     {
-      "title": "Bitcoin falls back to $49,000 ahead of U.S. CPI inflation report",
+      "title": "Bitcoin falls below $48,000 ahead of U.S. CPI inflation report",
       "source": "CoinDesk",
       "sourceId": "coindesk",
       "link": "https://www.coindesk.com/markets/2026/12/10/bitcoin-falls-back-to-usd49-000-ahead-of-u-s-cpi-inflation-report",
@@ -944,199 +1135,6 @@
       "lang": "en",
       "topics": [
         "btc"
-      ]
-    },
-    {
-      "title": "Bitcoin’de Korku FTX Çöküşünü Geride Bıraktı: Fiyat O Dönemin 2,5 Katından Yüksek",
-      "source": "Koin Bülteni",
-      "sourceId": "koinbulteni",
-      "link": "https://koinbulteni.com/bitcoinde-korku-ftx-cokusunu-geride-birakti-fiyat-o-donemin-25-katindan-yuksek-294552.html",
-      "publishedAt": "2026-12-09T17:18:55.000Z",
-      "lang": "tr",
-      "topics": [
-        "btc"
-      ]
-    },
-    {
-      "title": "Which ETFs Best Capture China’s Gold Buying Without Just Chasing Bullion?",
-      "source": "Yahoo Finance GC=F",
-      "sourceId": "yahoo-gcf",
-      "link": "https://finance.yahoo.com/markets/commodities/articles/etfs-best-capture-china-gold-171412820.html?.tsrc=rss",
-      "publishedAt": "2026-12-09T17:14:12.000Z",
-      "lang": "en",
-      "topics": [
-        "gold"
-      ]
-    },
-    {
-      "title": "How parody of Cloudflare's CEO's tweets spiraled into speculation of a security breach",
-      "source": "CoinDesk",
-      "sourceId": "coindesk",
-      "link": "https://www.coindesk.com/business/2026/12/09/how-parody-of-cloudflare-s-ceo-s-tweets-spiraled-into-speculation-of-a-security-breach",
-      "publishedAt": "2026-12-09T17:09:04.000Z",
-      "lang": "en",
-      "topics": [
-        "exchanges"
-      ]
-    },
-    {
-      "title": "Starknet Ethereum’dan Bağımsız Ağ İçin İlk Kodu Yayımladı: Sırada Test Ağı Var",
-      "source": "Koin Bülteni",
-      "sourceId": "koinbulteni",
-      "link": "https://koinbulteni.com/starknet-ethereumdan-bagimsiz-ag-icin-ilk-kodu-yayimladi-sirada-test-agi-var-294548.html",
-      "publishedAt": "2026-12-09T17:03:55.000Z",
-      "lang": "tr",
-      "topics": [
-        "eth"
-      ]
-    },
-    {
-      "title": "U.S. OCC, Treasury finishing GENIUS Act stablecoin rules on illicit-finance controls",
-      "source": "CoinDesk",
-      "sourceId": "coindesk",
-      "link": "https://www.coindesk.com/policy/2026/12/09/u-s-occ-treasury-finishing-genius-act-stablecoin-rules-on-illicit-finance-controls",
-      "publishedAt": "2026-12-09T17:01:14.000Z",
-      "lang": "en",
-      "topics": [
-        "macro"
-      ]
-    },
-    {
-      "title": "Coinbase now offers stock rewards on credit card purchases, expanding beyond bitcoin",
-      "source": "The Block",
-      "sourceId": "theblock",
-      "link": "https://www.theblock.co/news/business/2026-12-09-coinbase-stock-rewards-one-credit-card-bitcoin-452656",
-      "publishedAt": "2026-12-09T17:00:00.000Z",
-      "lang": "en",
-      "topics": [
-        "btc",
-        "exchanges"
-      ]
-    },
-    {
-      "title": "De bitcoin a Cloudflare: el temor tecnológico cambia de protagonista",
-      "source": "CriptoNoticias",
-      "sourceId": "criptonoticias",
-      "link": "https://www.criptonoticias.com/mercados/bitcoin-a-cloudflare-temor-tecnologico-cambia-protagonista",
-      "publishedAt": "2026-12-09T16:59:26.000Z",
-      "lang": "es",
-      "topics": [
-        "btc"
-      ]
-    },
-    {
-      "title": "Bitcoin-Kurs zurück über 50.000 US-Dollar: ETF-Anleger kaufen vor Fed-Entscheid",
-      "source": "BTC-ECHO",
-      "sourceId": "btc-echo",
-      "link": "https://www.btc-echo.de/news/bitcoin-kurs-zurueck-ueber-50-000-us-dollar-etf-anleger-kaufen-vor-fed-entscheid-242324",
-      "publishedAt": "2026-12-09T16:38:00.000Z",
-      "lang": "de",
-      "topics": [
-        "btc",
-        "macro"
-      ]
-    },
-    {
-      "title": "FMI compara criptoativos ao ouro contra imposto oculto da repressão financeira, CBDCs e stablecoins pioram cenário da dívida pública",
-      "source": "Livecoins",
-      "sourceId": "livecoins",
-      "link": "https://livecoins.com.br/fmi-compara-criptoativos-ao-ouro-contra-imposto-oculto-da-repressao-financeira-cbdcs-e-stablecoins-pioram-cenario-da-divida-publica",
-      "publishedAt": "2026-12-09T16:29:01.000Z",
-      "lang": "pt",
-      "topics": [
-        "gold"
-      ]
-    },
-    {
-      "title": "Bitcoin reclaims $50K as markets await Fed rate decision",
-      "source": "Cointelegraph",
-      "sourceId": "cointelegraph",
-      "link": "https://cointelegraph.com/markets/bitcoin-passes-50k-btc-price-gains-near-8-fed-rates-decision?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-      "publishedAt": "2026-12-09T16:27:50.000Z",
-      "lang": "en",
-      "topics": [
-        "btc",
-        "macro"
-      ]
-    },
-    {
-      "title": "El ataque cuántico a Bitcoin que Google calcula en 21 segundos exige hardware inexistente",
-      "source": "CriptoNoticias",
-      "sourceId": "criptonoticias",
-      "link": "https://www.criptonoticias.com/tecnologia/ataque-bitcoin-21-segundos-google-exige-maquinas-no-existen",
-      "publishedAt": "2026-12-09T16:18:54.000Z",
-      "lang": "es",
-      "topics": [
-        "btc"
-      ]
-    },
-    {
-      "title": "Google Says 13 Quantum Computers Could Crack a Bitcoin Key in 21 Seconds—But There's a Big If",
-      "source": "Decrypt",
-      "sourceId": "decrypt",
-      "link": "https://decrypt.co/384889/google-13-quantum-computers-crack-bitcoin-21-seconds",
-      "publishedAt": "2026-12-09T16:16:03.000Z",
-      "lang": "en",
-      "topics": [
-        "btc"
-      ]
-    },
-    {
-      "title": "Gold Market at a Turning Point: Fed Policy Could Shape the Next Major Move",
-      "source": "Investing.com Commodities",
-      "sourceId": "investing-commodities",
-      "link": "https://www.investing.com/analysis/gold-market-at-a-turning-point-fed-policy-could-shape-the-next-major-move-200693226",
-      "publishedAt": "2026-12-09T16:06:00.000Z",
-      "lang": "en",
-      "topics": [
-        "gold",
-        "macro"
-      ]
-    },
-    {
-      "title": "Mientras temes a la cuántica, la SEC deja tus bitcoin sin seguro frente a los robos de hoy",
-      "source": "CriptoNoticias",
-      "sourceId": "criptonoticias",
-      "link": "https://www.criptonoticias.com/opinion/mientras-temes-cuantica-sec-deja-tus-bitcoin-sin-defensa",
-      "publishedAt": "2026-12-09T16:02:07.000Z",
-      "lang": "es",
-      "topics": [
-        "btc",
-        "regulation"
-      ]
-    },
-    {
-      "title": "Lohnt sich Bitcoin Mining noch? Das zeigen die Zahlen der Miner",
-      "source": "BTC-ECHO",
-      "sourceId": "btc-echo",
-      "link": "https://www.btc-echo.de/news/lohnt-sich-bitcoin-mining-noch-das-zeigen-die-zahlen-der-miner-242228",
-      "publishedAt": "2026-12-09T16:00:00.000Z",
-      "lang": "de",
-      "topics": [
-        "btc"
-      ]
-    },
-    {
-      "title": "Bitcoin retoma os US$ 50.000 após fortes entradas em ETFs e estudo de pesquisadores do Google reduzir temores sobre riscos quânticos",
-      "source": "Livecoins",
-      "sourceId": "livecoins",
-      "link": "https://livecoins.com.br/bitcoin-retoma-os-us-50-000-apos-fortes-entradas-em-etfs-e-estudo-de-pesquisadores-do-google-reduzir-temores-sobre-riscos-quanticos",
-      "publishedAt": "2026-12-09T15:24:04.000Z",
-      "lang": "pt",
-      "topics": [
-        "btc"
-      ]
-    },
-    {
-      "title": "At 73, Her IRA Owed the IRS a Withdrawal. The Only Thing in the IRA Was a Gold Bar.",
-      "source": "Yahoo Finance GC=F",
-      "sourceId": "yahoo-gcf",
-      "link": "https://247wallst.com/personal-finance/2026/12/09/at-73-her-ira-owed-the-irs-a-withdrawal-the-only-thing-in-the-ira-was-a-gold-bar/?.tsrc=rss",
-      "publishedAt": "2026-12-09T15:00:53.000Z",
-      "lang": "en",
-      "topics": [
-        "gold",
-        "exchanges"
       ]
     }
   ]
