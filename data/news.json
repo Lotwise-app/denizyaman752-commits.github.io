@@ -1,7 +1,120 @@
 {
-  "fetchedAt": "2026-12-10T18:50:03.316Z",
+  "fetchedAt": "2026-12-10T20:19:54.559Z",
   "count": 100,
   "items": [
+    {
+      "title": "Ethereum, BNB Chain, Solana y otras redes: la batalla por la tokenización",
+      "source": "CriptoNoticias",
+      "sourceId": "criptonoticias",
+      "link": "https://www.criptonoticias.com/mercados/ethereum-bnb-chain-solana-otras-redes-batalla-tokenizacion",
+      "publishedAt": "2026-12-10T20:17:23.000Z",
+      "lang": "es",
+      "topics": [
+        "eth",
+        "altcoins"
+      ]
+    },
+    {
+      "title": "Ethereum Ağlarında Ücretlerin Yüzde 90’ı Üç Ağa Gitti: Bir Ağ Daha Kapanmaya Hazırlanıyor",
+      "source": "Koin Bülteni",
+      "sourceId": "koinbulteni",
+      "link": "https://koinbulteni.com/ethereum-aglarinda-ucretlerin-yuzde-90i-uc-aga-gitti-bir-ag-daha-kapanmaya-hazirlaniyor-294676.html",
+      "publishedAt": "2026-12-10T20:15:52.000Z",
+      "lang": "tr",
+      "topics": [
+        "eth"
+      ]
+    },
+    {
+      "title": "BC-Gold-Silver",
+      "source": "Yahoo Finance GC=F",
+      "sourceId": "yahoo-gcf",
+      "link": "https://finance.yahoo.com/markets/commodities/articles/bc-gold-silver-200015126.html?.tsrc=rss",
+      "publishedAt": "2026-12-10T20:00:15.000Z",
+      "lang": "en",
+      "topics": [
+        "silver",
+        "gold"
+      ]
+    },
+    {
+      "title": "Coinbase Aims to Make All Its Stored Bitcoin Quantum-Resistant by January",
+      "source": "Decrypt",
+      "sourceId": "decrypt",
+      "link": "https://decrypt.co/384980/coinbase-stored-bitcoin-quantum-resistant-january",
+      "publishedAt": "2026-12-10T19:46:03.000Z",
+      "lang": "en",
+      "topics": [
+        "btc",
+        "exchanges"
+      ]
+    },
+    {
+      "title": "Metal or Miners? Why Gold Stocks Have Outrun the Gold They Dig Up",
+      "source": "Yahoo Finance GC=F",
+      "sourceId": "yahoo-gcf",
+      "link": "https://247wallst.com/personal-finance/2026/12/10/metal-or-miners-why-gold-stocks-have-outrun-the-gold-they-dig-up/?.tsrc=rss",
+      "publishedAt": "2026-12-10T19:42:00.000Z",
+      "lang": "en",
+      "topics": [
+        "gold"
+      ]
+    },
+    {
+      "title": "Bitcoin’de Yükselişe Oynayanların Tasfiyesi 10 Milyar Dolara Dayandı",
+      "source": "Koin Bülteni",
+      "sourceId": "koinbulteni",
+      "link": "https://koinbulteni.com/bitcoinde-yukselise-oynayanlarin-tasfiyesi-10-milyar-dolara-dayandi-294668.html",
+      "publishedAt": "2026-12-10T19:21:41.000Z",
+      "lang": "tr",
+      "topics": [
+        "btc"
+      ]
+    },
+    {
+      "title": "South Atlantic Gold: Channel Sampling at Mirador Returns Gold in Trench TPB023, With Further Gold in Trenches TPB020 and TPB019",
+      "source": "Yahoo Finance GC=F",
+      "sourceId": "yahoo-gcf",
+      "link": "https://finance.yahoo.com/markets/commodities/articles/south-atlantic-gold-channel-sampling-191731189.html?.tsrc=rss",
+      "publishedAt": "2026-12-10T19:17:31.000Z",
+      "lang": "en",
+      "topics": [
+        "gold"
+      ]
+    },
+    {
+      "title": "Bitcoin’de 5,1 Milyar Dolarlık Rekor Transferin Ardından Borsa Akışı Yavaşladı",
+      "source": "Koin Bülteni",
+      "sourceId": "koinbulteni",
+      "link": "https://koinbulteni.com/bitcoinde-51-milyar-dolarlik-rekor-transferin-ardindan-borsa-akisi-yavasladi-294664.html",
+      "publishedAt": "2026-12-10T19:06:41.000Z",
+      "lang": "tr",
+      "topics": [
+        "btc"
+      ]
+    },
+    {
+      "title": "AmericanFortress pitches free quantum shield for Bitcoin, with blind spots",
+      "source": "Cointelegraph",
+      "sourceId": "cointelegraph",
+      "link": "https://cointelegraph.com/interview/americanfortress-pitches-free-quantum-shield-bitcoin-blind-spots?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "publishedAt": "2026-12-10T19:01:26.000Z",
+      "lang": "en",
+      "topics": [
+        "btc"
+      ]
+    },
+    {
+      "title": "Bitcoin long liquidations near $10 billion in Q4, second-highest on record",
+      "source": "The Block",
+      "sourceId": "theblock",
+      "link": "https://www.theblock.co/news/markets/2026-12-10-bitcoin-long-liquidations-near-10-billion-q4-second-highest-on-record-454274",
+      "publishedAt": "2026-12-10T18:57:02.000Z",
+      "lang": "en",
+      "topics": [
+        "btc"
+      ]
+    },
     {
       "title": "Ethereum shelves non-critical upgrades to race toward quantum-safe consensus, Buterin says",
       "source": "The Block",
@@ -1003,117 +1116,6 @@
       "lang": "ru",
       "topics": [
         "altcoins"
-      ]
-    },
-    {
-      "title": "U.S. CPI fell in November, but core inflation pressures remained well above Fed's 2% target",
-      "source": "CoinDesk",
-      "sourceId": "coindesk",
-      "link": "https://www.coindesk.com/markets/2026/12/10/u-s-cpi-fell-in-november-but-core-inflation-pressures-remained-well-above-fed-s-2-target",
-      "publishedAt": "2026-12-10T11:11:25.000Z",
-      "lang": "en",
-      "topics": [
-        "macro"
-      ]
-    },
-    {
-      "title": "Хоскинсон увидел в Дэвиде Шварце из Ripple черты Сатоши Накамото",
-      "source": "ForkLog",
-      "sourceId": "forklog",
-      "link": "https://forklog.com/news/hoskinson-uvidel-v-devide-shvartse-iz-ripple-cherty-satoshi-nakamoto",
-      "publishedAt": "2026-12-10T11:01:51.000Z",
-      "lang": "ru",
-      "topics": [
-        "altcoins"
-      ]
-    },
-    {
-      "title": "Eldorado Gold Announces Inaugural Inferred Mineral Resources at the Tesla and Bridge Zones, Expanding Growth Potential at McIlvenna Bay Complex",
-      "source": "Yahoo Finance GC=F",
-      "sourceId": "yahoo-gcf",
-      "link": "https://finance.yahoo.com/markets/commodities/articles/eldorado-gold-announces-inaugural-inferred-110100825.html?.tsrc=rss",
-      "publishedAt": "2026-12-10T11:01:00.000Z",
-      "lang": "en",
-      "topics": [
-        "gold"
-      ]
-    },
-    {
-      "title": "Capitan Silver Intersects Multiple Bonanza Grade Silver Equivalent Intercepts in Wide Zone of Mineralization down to 460 m Depth",
-      "source": "Yahoo Finance GC=F",
-      "sourceId": "yahoo-gcf",
-      "link": "https://finance.yahoo.com/markets/commodities/articles/capitan-silver-intersects-multiple-bonanza-110000200.html?.tsrc=rss",
-      "publishedAt": "2026-12-10T11:00:00.000Z",
-      "lang": "en",
-      "topics": [
-        "silver"
-      ]
-    },
-    {
-      "title": "21 segundos para romper Bitcoin: qué dicen especialistas sobre el estudio de Google",
-      "source": "CriptoNoticias",
-      "sourceId": "criptonoticias",
-      "link": "https://www.criptonoticias.com/tecnologia/21-segundos-romper-bitcoin-especialistas-estudio-google",
-      "publishedAt": "2026-12-10T10:58:48.000Z",
-      "lang": "es",
-      "topics": [
-        "btc"
-      ]
-    },
-    {
-      "title": "Coinbase, PayPal among crypto firms pledging to publish quantum security roadmaps",
-      "source": "CoinDesk",
-      "sourceId": "coindesk",
-      "link": "https://www.coindesk.com/business/2026/12/10/coinbase-paypal-among-crypto-firms-pledging-to-publish-quantum-security-roadmaps",
-      "publishedAt": "2026-12-10T10:56:46.000Z",
-      "lang": "en",
-      "topics": [
-        "exchanges"
-      ]
-    },
-    {
-      "title": "Upbit moves bitcoin holdings to new cold wallets in preemptive security measure against cryptographic threats",
-      "source": "The Block",
-      "sourceId": "theblock",
-      "link": "https://www.theblock.co/news/business/2026-12-10-upbit-moves-bitcoin-holdings-to-new-wallets-453197",
-      "publishedAt": "2026-12-10T10:51:39.000Z",
-      "lang": "en",
-      "topics": [
-        "btc"
-      ]
-    },
-    {
-      "title": "Gold Braces for US Inflation Data as Fed Signals Higher Interest Rates in 2027",
-      "source": "Investing.com Commodities",
-      "sourceId": "investing-commodities",
-      "link": "https://www.investing.com/analysis/gold-braces-for-us-inflation-data-as-fed-signals-higher-interest-rates-in-2027-200693299",
-      "publishedAt": "2026-12-10T10:38:00.000Z",
-      "lang": "en",
-      "topics": [
-        "gold",
-        "macro"
-      ]
-    },
-    {
-      "title": "KI-Blase: Neue Finanzierungssorgen belasten Aktien und Gold",
-      "source": "Goldreporter",
-      "sourceId": "goldreporter",
-      "link": "https://www.goldreporter.de/ki-blase-finanzierungssorgen-goldpreis/ki/263715",
-      "publishedAt": "2026-12-10T10:35:24.000Z",
-      "lang": "de",
-      "topics": [
-        "gold"
-      ]
-    },
-    {
-      "title": "Blue Lagoon Discovers New High-Grade Gold Zone at Dome Mountain, Intersecting 10.95 g/t Gold Over 4.29 Metres, Including 49.47 g/t Over 0.77 Metres",
-      "source": "Yahoo Finance GC=F",
-      "sourceId": "yahoo-gcf",
-      "link": "https://finance.yahoo.com/markets/commodities/articles/blue-lagoon-discovers-high-grade-103000600.html?.tsrc=rss",
-      "publishedAt": "2026-12-10T10:30:00.000Z",
-      "lang": "en",
-      "topics": [
-        "gold"
       ]
     },
     {
