@@ -1,7 +1,277 @@
 {
-  "fetchedAt": "2026-12-10T13:01:26.476Z",
+  "fetchedAt": "2026-12-10T15:16:55.691Z",
   "count": 100,
   "items": [
+    {
+      "title": "Bitcoin’de 40 Bin Dolar Korkusu Azaldı: Opsiyonlar Noel İçin Neyi Fiyatlıyor?",
+      "source": "Koin Bülteni",
+      "sourceId": "koinbulteni",
+      "link": "https://koinbulteni.com/bitcoinde-40-bin-dolar-korkusu-azaldi-opsiyonlar-noel-icin-neyi-fiyatliyor-294636.html",
+      "publishedAt": "2026-12-10T15:11:12.000Z",
+      "lang": "tr",
+      "topics": [
+        "btc"
+      ]
+    },
+    {
+      "title": "Coinbase pone fecha para proteger todos sus bitcoin ante la amenaza cuántica",
+      "source": "CriptoNoticias",
+      "sourceId": "criptonoticias",
+      "link": "https://www.criptonoticias.com/seguridad-bitcoin/coinbase-fecha-proteger-bitcoin-cuantica",
+      "publishedAt": "2026-12-10T15:07:26.000Z",
+      "lang": "es",
+      "topics": [
+        "btc",
+        "exchanges"
+      ]
+    },
+    {
+      "title": "Bitwise CIO sees path to new crypto highs as bitcoin Christmas crash bets fall",
+      "source": "The Block",
+      "sourceId": "theblock",
+      "link": "https://www.theblock.co/news/markets/2026-12-10-bitwise-sees-path-new-crypto-highs-bitcoin-christmas-crash-bets-ease-453364",
+      "publishedAt": "2026-12-10T15:01:13.000Z",
+      "lang": "en",
+      "topics": [
+        "btc"
+      ]
+    },
+    {
+      "title": "The Landlords of the Gold Rush: How Royalty Companies Collect on Gold Without Running a Single Mine",
+      "source": "Yahoo Finance GC=F",
+      "sourceId": "yahoo-gcf",
+      "link": "https://247wallst.com/personal-finance/2026/12/10/the-landlords-of-the-gold-rush-how-royalty-companies-collect-on-gold-without-running-a-single-mine/?.tsrc=rss",
+      "publishedAt": "2026-12-10T15:00:48.000Z",
+      "lang": "en",
+      "topics": [
+        "gold"
+      ]
+    },
+    {
+      "title": "BC-Gold Futures",
+      "source": "Yahoo Finance GC=F",
+      "sourceId": "yahoo-gcf",
+      "link": "https://finance.yahoo.com/markets/commodities/articles/bc-gold-futures-150035968.html?.tsrc=rss",
+      "publishedAt": "2026-12-10T15:00:35.000Z",
+      "lang": "en",
+      "topics": [
+        "gold"
+      ]
+    },
+    {
+      "title": "Bybit targets September 2027 for security upgrade against future quantum attacks",
+      "source": "CoinDesk",
+      "sourceId": "coindesk",
+      "link": "https://www.coindesk.com/tech/2026/12/10/bybit-sets-september-2027-deadline-to-upgrade-its-security-against-future-quantum-attacks",
+      "publishedAt": "2026-12-10T14:54:14.000Z",
+      "lang": "en",
+      "topics": [
+        "exchanges"
+      ]
+    },
+    {
+      "title": "Por qué tu banco te expone al riesgo cuántico más que una wallet de Bitcoin",
+      "source": "CriptoNoticias",
+      "sourceId": "criptonoticias",
+      "link": "https://www.criptonoticias.com/regulacion/tu-banco-te-expone-riesgo-cuantico-wallet",
+      "publishedAt": "2026-12-10T14:49:43.000Z",
+      "lang": "es",
+      "topics": [
+        "btc"
+      ]
+    },
+    {
+      "title": "US inflation steady at 3.7% - here's what is happening with prices",
+      "source": "BBC News (Economy)",
+      "sourceId": "bbc-economy",
+      "link": "https://www.bbc.co.uk/news/articles/cwy8lx3pg4k2o?at_medium=RSS&at_campaign=rss",
+      "publishedAt": "2026-12-10T14:37:50.000Z",
+      "lang": "en",
+      "topics": [
+        "macro"
+      ]
+    },
+    {
+      "title": "Coinbase, PayPal и еще 81 компания пообещали раскрыть планы защиты от квантовых угроз",
+      "source": "ForkLog",
+      "sourceId": "forklog",
+      "link": "https://forklog.com/coinbase-paypal-i-eshhe-81-kompaniya-poobeshhali-raskryt-plany-zashhity-ot-kvantovyh-ugroz",
+      "publishedAt": "2026-12-10T14:30:00.000Z",
+      "lang": "ru",
+      "topics": [
+        "exchanges"
+      ]
+    },
+    {
+      "title": "Goldmarkt im Aufwind: Größter Gold-ETF stockt Bestände auf",
+      "source": "Goldreporter",
+      "sourceId": "goldreporter",
+      "link": "https://www.goldreporter.de/goldmarkt-im-aufwind-groesster-gold-etf-stockt-bestaende-auf/etf/263727",
+      "publishedAt": "2026-12-10T14:27:34.000Z",
+      "lang": "de",
+      "topics": [
+        "gold"
+      ]
+    },
+    {
+      "title": "Morning Minute: The Fed Hikes, Provides Forward Guidance",
+      "source": "Decrypt",
+      "sourceId": "decrypt",
+      "link": "https://decrypt.co/384934/morning-minute-the-fed-hikes-provides-forward-guidance",
+      "publishedAt": "2026-12-10T14:11:40.000Z",
+      "lang": "en",
+      "topics": [
+        "macro"
+      ]
+    },
+    {
+      "title": "Deep Boundary Gold Intersections Suggest Significant Depth Potential on Globex’s Kewagama Royalty Claims",
+      "source": "Yahoo Finance GC=F",
+      "sourceId": "yahoo-gcf",
+      "link": "https://finance.yahoo.com/markets/commodities/articles/deep-boundary-gold-intersections-suggest-140400512.html?.tsrc=rss",
+      "publishedAt": "2026-12-10T14:04:00.000Z",
+      "lang": "en",
+      "topics": [
+        "gold"
+      ]
+    },
+    {
+      "title": "La inflación de EE. UU. en máximos de 6 meses complica más a bitcoin",
+      "source": "CriptoNoticias",
+      "sourceId": "criptonoticias",
+      "link": "https://www.criptonoticias.com/mercados/inflacion-eeuu-maximos-6-meses-presiona-bitcoin",
+      "publishedAt": "2026-12-10T14:03:38.000Z",
+      "lang": "es",
+      "topics": [
+        "btc",
+        "macro"
+      ]
+    },
+    {
+      "title": "Another $24M of Irish Drug Dealer's 'Lost' Bitcoin Moves to Coinbase",
+      "source": "Decrypt",
+      "sourceId": "decrypt",
+      "link": "https://decrypt.co/384944/another-24m-of-irish-drug-dealers-lost-bitcoin-moves-to-coinbase",
+      "publishedAt": "2026-12-10T14:02:20.000Z",
+      "lang": "en",
+      "topics": [
+        "btc",
+        "exchanges"
+      ]
+    },
+    {
+      "title": "Leonovus says World Gold Council Digital Gold Research Supports the Design of its Precious Metals Marketplace",
+      "source": "Yahoo Finance GC=F",
+      "sourceId": "yahoo-gcf",
+      "link": "https://finance.yahoo.com/markets/commodities/articles/leonovus-says-world-gold-council-140000738.html?.tsrc=rss",
+      "publishedAt": "2026-12-10T14:00:00.000Z",
+      "lang": "en",
+      "topics": [
+        "gold"
+      ]
+    },
+    {
+      "title": "NYSE taps Clear Street as clearing broker for planned tokenized stock platform using Avalanche",
+      "source": "The Block",
+      "sourceId": "theblock",
+      "link": "https://www.theblock.co/news/markets/2026-12-10-nyse-taps-clear-street-as-clearing-broker-on-upcoming-tokenized-stock-platform-avalanche-453180",
+      "publishedAt": "2026-12-10T14:00:00.000Z",
+      "lang": "en",
+      "topics": [
+        "altcoins"
+      ]
+    },
+    {
+      "title": "В SEC намерены уточнить статус некастодиальных кошельков",
+      "source": "ForkLog",
+      "sourceId": "forklog",
+      "link": "https://forklog.com/v-sec-namereny-utochnit-status-nekastodialnyh-koshelkov",
+      "publishedAt": "2026-12-10T14:00:00.000Z",
+      "lang": "ru",
+      "topics": [
+        "regulation"
+      ]
+    },
+    {
+      "title": "Nasdaq's tokenized stock market gets 2027 launch target with BNY, Kraken parent on board",
+      "source": "CoinDesk",
+      "sourceId": "coindesk",
+      "link": "https://www.coindesk.com/tokenization/2026/12/10/nasdaq-s-tokenized-stock-market-gets-2027-launch-target-with-bny-kraken-parent-on-board",
+      "publishedAt": "2026-12-10T13:55:11.000Z",
+      "lang": "en",
+      "topics": [
+        "exchanges"
+      ]
+    },
+    {
+      "title": "Gold’s Bearish Headwinds Begin to Fade: Is a Recovery Next?",
+      "source": "Investing.com Commodities",
+      "sourceId": "investing-commodities",
+      "link": "https://www.investing.com/analysis/golds-bearish-headwinds-begin-to-fade-is-a-recovery-next-200693317",
+      "publishedAt": "2026-12-10T13:48:00.000Z",
+      "lang": "en",
+      "topics": [
+        "gold"
+      ]
+    },
+    {
+      "title": "ABD Enflasyonu Açıklandı: Bitcoin 48 Bin Dolar Sınırına Geriledi",
+      "source": "Koin Bülteni",
+      "sourceId": "koinbulteni",
+      "link": "https://koinbulteni.com/abd-enflasyonu-aciklandi-bitcoin-48-bin-dolar-sinirina-geriledi-294624.html",
+      "publishedAt": "2026-12-10T13:46:37.000Z",
+      "lang": "tr",
+      "topics": [
+        "btc"
+      ]
+    },
+    {
+      "title": "Bitcoin and Gold Jump on US Inflation Data, But Give It All Back in Minutes",
+      "source": "Yahoo Finance GC=F",
+      "sourceId": "yahoo-gcf",
+      "link": "https://beincrypto.com/us-inflation-bitcoin-gold-reverse/?.tsrc=rss",
+      "publishedAt": "2026-12-10T13:37:00.000Z",
+      "lang": "en",
+      "topics": [
+        "btc",
+        "gold",
+        "macro"
+      ]
+    },
+    {
+      "title": "OG Bitcoin Miner Wakes After 15 Years to Move $27M in BTC",
+      "source": "Decrypt",
+      "sourceId": "decrypt",
+      "link": "https://decrypt.co/384935/og-bitcoin-miner-wakes-after-15-years-to-move-27m-in-btc",
+      "publishedAt": "2026-12-10T13:34:20.000Z",
+      "lang": "en",
+      "topics": [
+        "btc"
+      ]
+    },
+    {
+      "title": "Silver Hammer Fall Exploration Program Expands Surface Gold Anomaly and Grab Samples Return up to 9,102 g/t Silver and 10.84% Copper at the Eliza Silver Project in Nevada",
+      "source": "Yahoo Finance GC=F",
+      "sourceId": "yahoo-gcf",
+      "link": "https://finance.yahoo.com/markets/commodities/articles/silver-hammer-fall-exploration-program-133000637.html?.tsrc=rss",
+      "publishedAt": "2026-12-10T13:30:00.000Z",
+      "lang": "en",
+      "topics": [
+        "silver",
+        "gold"
+      ]
+    },
+    {
+      "title": "Ethereum Foundation sets first Kernel funding review for Q2 2027",
+      "source": "Cointelegraph",
+      "sourceId": "cointelegraph",
+      "link": "https://cointelegraph.com/news/ethereum-foundation-framework-funding-critical-infrastructure?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "publishedAt": "2026-12-10T13:20:33.000Z",
+      "lang": "en",
+      "topics": [
+        "eth"
+      ]
+    },
     {
       "title": "AVAX-Kurs vor dem Sprung? Tochter von Chinas Handelsriese JD setzt auf Avalanche",
       "source": "BTC-ECHO",
@@ -23,6 +293,18 @@
       "topics": [
         "gold",
         "macro"
+      ]
+    },
+    {
+      "title": "Since BlackRock’s Bitcoin ETF Launched, Bitcoin Is Flat. Gold Is Up 89%. Bad News for Strategy",
+      "source": "Yahoo Finance GC=F",
+      "sourceId": "yahoo-gcf",
+      "link": "https://www.tikr.com/blog/since-blackrocks-bitcoin-etf-launched-bitcoin-is-flat-gold-is-up-89-bad-news-for-strategy?ref=yahoofinance&tlnk=yf-261210-9pp77qhf&.tsrc=rss",
+      "publishedAt": "2026-12-10T12:35:31.000Z",
+      "lang": "en",
+      "topics": [
+        "btc",
+        "gold"
       ]
     },
     {
@@ -285,6 +567,17 @@
       ]
     },
     {
+      "title": "U.S. CPI fell in November, but core inflation pressures remained well above Fed's 2% target",
+      "source": "CoinDesk",
+      "sourceId": "coindesk",
+      "link": "https://www.coindesk.com/markets/2026/12/10/u-s-cpi-fell-in-november-but-core-inflation-pressures-remained-well-above-fed-s-2-target",
+      "publishedAt": "2026-12-10T11:11:25.000Z",
+      "lang": "en",
+      "topics": [
+        "macro"
+      ]
+    },
+    {
       "title": "Хоскинсон увидел в Дэвиде Шварце из Ripple черты Сатоши Накамото",
       "source": "ForkLog",
       "sourceId": "forklog",
@@ -418,14 +711,15 @@
       ]
     },
     {
-      "title": "Live updates: U.S. spot bitcoin ETFs attract $803 million over three days",
+      "title": "Live updates: Bitcoin adds to losses following in line CPI report",
       "source": "CoinDesk",
       "sourceId": "coindesk",
       "link": "https://www.coindesk.com/business/2026/12/10/live-updates-bitcoin-slips-under-usd48-000-as-traders-brace-for-cpi-after-fed-hike",
       "publishedAt": "2026-12-10T09:52:39.000Z",
       "lang": "en",
       "topics": [
-        "btc"
+        "btc",
+        "macro"
       ]
     },
     {
@@ -828,310 +1122,14 @@
       ]
     },
     {
-      "title": "Fed’s Warsh holds hawkish line as inflation outlook shows signs of relief",
-      "source": "Cointelegraph",
-      "sourceId": "cointelegraph",
-      "link": "https://cointelegraph.com/news/feds-warsh-signals-changes-to-interest-rate-forecasts-in-2027?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-      "publishedAt": "2026-12-09T22:23:37.000Z",
-      "lang": "en",
-      "topics": [
-        "macro"
-      ]
-    },
-    {
-      "title": "GameStop vs. Strategy: entre el HODL y el hype, vender BTC también es estratégico",
-      "source": "CriptoNoticias",
-      "sourceId": "criptonoticias",
-      "link": "https://www.criptonoticias.com/opinion/gamestop-vs-strategy-hodl-hype-vender-estrategia",
-      "publishedAt": "2026-12-09T22:23:07.000Z",
-      "lang": "es",
-      "topics": [
-        "btc"
-      ]
-    },
-    {
-      "title": "AI threat isn't immediate, but companies and networks should be moving to PQC compliance, CISA official says",
-      "source": "CoinDesk",
-      "sourceId": "coindesk",
-      "link": "https://www.coindesk.com/policy/2026/12/09/ai-threat-isn-t-immediate-but-companies-and-networks-should-be-moving-to-pqc-compliance-cisa-official-says",
-      "publishedAt": "2026-12-09T22:19:59.000Z",
-      "lang": "en",
-      "topics": [
-        "regulation"
-      ]
-    },
-    {
-      "title": "Peter Schiff Reveals Why Gold and Silver Are Up Despite the Most Hawkish Fed",
-      "source": "Yahoo Finance GC=F",
-      "sourceId": "yahoo-gcf",
-      "link": "https://beincrypto.com/peter-schiff-gold-silver-hawkish-fed/?.tsrc=rss",
-      "publishedAt": "2026-12-09T22:03:21.000Z",
-      "lang": "en",
-      "topics": [
-        "silver",
-        "gold",
-        "macro"
-      ]
-    },
-    {
-      "title": "Stock Market Today, Dec. 9: Nasdaq Gains as Micron Soars 11% Despite Fed's Warning of More Rate Hikes",
-      "source": "Yahoo Finance GC=F",
-      "sourceId": "yahoo-gcf",
-      "link": "https://www.fool.com/coverage/stock-market-today/2026/12/09/stock-market-today-dec-9-nasdaq-gains-as-micron-soars-11-despite-fed-s-warning-of-more-rate-hikes/?.tsrc=rss",
-      "publishedAt": "2026-12-09T22:01:02.000Z",
-      "lang": "en",
-      "topics": [
-        "macro"
-      ]
-    },
-    {
-      "title": "Artemis Gold Continues to Extend Gold Mineralization Beyond the Blackwater Reserve Pit and Provides First Phase Exploration Drilling Results at Top Lake",
-      "source": "Yahoo Finance GC=F",
-      "sourceId": "yahoo-gcf",
-      "link": "https://finance.yahoo.com/markets/commodities/articles/artemis-gold-continues-extend-gold-220000652.html?.tsrc=rss",
-      "publishedAt": "2026-12-09T22:00:00.000Z",
+      "title": "A new roadmap for gold mining in India is about to be unveiled.",
+      "source": "World Gold Council",
+      "sourceId": "world-gold-council",
+      "link": "https://www.gold.org/New-Roadmap-For-Gold-Mining-In-India",
+      "publishedAt": "2026-12-09T11:03:06.000Z",
       "lang": "en",
       "topics": [
         "gold"
-      ]
-    },
-    {
-      "title": "Pese a la promesa del BCV de estabilizar el dólar, USDT supera en 17% la tasa oficial",
-      "source": "CriptoNoticias",
-      "sourceId": "criptonoticias",
-      "link": "https://www.criptonoticias.com/mercados/promesa-bcv-estabilizar-dolar-usdt",
-      "publishedAt": "2026-12-09T21:43:24.000Z",
-      "lang": "es",
-      "topics": [
-        "macro"
-      ]
-    },
-    {
-      "title": "Dólar a R$ 6 pode levar inflação acima de 6% em 2027, aponta estudo da EQI Research",
-      "source": "Livecoins",
-      "sourceId": "livecoins",
-      "link": "https://livecoins.com.br/dolar-a-r-6-pode-levar-inflacao-acima-de-6-em-2027-aponta-estudo-da-eqi-research",
-      "publishedAt": "2026-12-09T21:37:24.000Z",
-      "lang": "pt",
-      "topics": [
-        "macro"
-      ]
-    },
-    {
-      "title": "AI Productivity Gains Won’t Prevent More Rate Hikes, Fed Chair Says",
-      "source": "Decrypt",
-      "sourceId": "decrypt",
-      "link": "https://decrypt.co/384925/ai-productivity-gains-rate-hikes-fed",
-      "publishedAt": "2026-12-09T21:36:02.000Z",
-      "lang": "en",
-      "topics": [
-        "macro"
-      ]
-    },
-    {
-      "title": "Fed raises interest rates as Trump demands a cut - here's what it means",
-      "source": "BBC News (Economy)",
-      "sourceId": "bbc-economy",
-      "link": "https://www.bbc.co.uk/news/articles/cr15jxzv4w24o?at_medium=RSS&at_campaign=rss",
-      "publishedAt": "2026-12-09T21:05:59.000Z",
-      "lang": "en",
-      "topics": [
-        "macro"
-      ]
-    },
-    {
-      "title": "Federal Reserve hikes US interest rate and signals further rises likely in 2027",
-      "source": "BBC News (Economy)",
-      "sourceId": "bbc-economy",
-      "link": "https://www.bbc.co.uk/news/articles/cxlylp5lg25vo?at_medium=RSS&at_campaign=rss",
-      "publishedAt": "2026-12-09T21:02:37.000Z",
-      "lang": "en",
-      "topics": [
-        "macro"
-      ]
-    },
-    {
-      "title": "Toronto Stock Exchange, Pecoy Copper Corp., The View from the C-Suite",
-      "source": "Yahoo Finance GC=F",
-      "sourceId": "yahoo-gcf",
-      "link": "https://finance.yahoo.com/markets/stocks/articles/toronto-stock-exchange-pecoy-copper-205600483.html?.tsrc=rss",
-      "publishedAt": "2026-12-09T20:56:00.000Z",
-      "lang": "en",
-      "topics": [
-        "exchanges"
-      ]
-    },
-    {
-      "title": "Bitcoin ante un nuevo desafío: Warsh anticipa un endurecimiento monetario mundial",
-      "source": "CriptoNoticias",
-      "sourceId": "criptonoticias",
-      "link": "https://www.criptonoticias.com/mercados/bitcoin-nuevo-desafio-warsh-anticipa-endurecimiento-monetario",
-      "publishedAt": "2026-12-09T20:52:20.000Z",
-      "lang": "es",
-      "topics": [
-        "btc"
-      ]
-    },
-    {
-      "title": "Ethereum Foundation Enters 'War Mode' Against Quantum Threat, Eyes Early 2027 Upgrade",
-      "source": "Decrypt",
-      "sourceId": "decrypt",
-      "link": "https://decrypt.co/384923/ethereum-foundation-war-mode-quantum-threat-2027-upgrade",
-      "publishedAt": "2026-12-09T20:46:04.000Z",
-      "lang": "en",
-      "topics": [
-        "eth"
-      ]
-    },
-    {
-      "title": "Fed Sonrası Bitcoin Yüzde 3 Düştü: Enflasyon Verisi 48 Bin Doları Sınar mı?",
-      "source": "Koin Bülteni",
-      "sourceId": "koinbulteni",
-      "link": "https://koinbulteni.com/fed-sonrasi-bitcoin-yuzde-3-dustu-enflasyon-verisi-48-bin-dolari-sinar-mi-294580.html",
-      "publishedAt": "2026-12-09T20:45:19.000Z",
-      "lang": "tr",
-      "topics": [
-        "btc",
-        "macro"
-      ]
-    },
-    {
-      "title": "Bitcoin, ether walk back gains as Fed raises rates despite Trump demands for cuts",
-      "source": "The Block",
-      "sourceId": "theblock",
-      "link": "https://www.theblock.co/news/markets/2026-12-09-bitcoin-ether-walk-back-gains-fed-raises-rates-despite-trump-demands-cuts-452807",
-      "publishedAt": "2026-12-09T20:23:39.000Z",
-      "lang": "en",
-      "topics": [
-        "btc",
-        "eth",
-        "macro"
-      ]
-    },
-    {
-      "title": "Cloudflare alerta por el futuro de Bitcoin pero ignora su presente lleno de fallas",
-      "source": "CriptoNoticias",
-      "sourceId": "criptonoticias",
-      "link": "https://www.criptonoticias.com/mercados/cloudflare-advierte-futuro-bitcoin-mientras-lidia-su",
-      "publishedAt": "2026-12-09T20:15:17.000Z",
-      "lang": "es",
-      "topics": [
-        "btc"
-      ]
-    },
-    {
-      "title": "BC-Gold-Silver",
-      "source": "Yahoo Finance GC=F",
-      "sourceId": "yahoo-gcf",
-      "link": "https://finance.yahoo.com/markets/commodities/articles/bc-gold-silver-200013736.html?.tsrc=rss",
-      "publishedAt": "2026-12-09T20:00:13.000Z",
-      "lang": "en",
-      "topics": [
-        "silver",
-        "gold"
-      ]
-    },
-    {
-      "title": "Bitcoin Ortalama Maliyetin Altına İndi: Önceki Ayı Piyasaları Ne Gösteriyor?",
-      "source": "Koin Bülteni",
-      "sourceId": "koinbulteni",
-      "link": "https://koinbulteni.com/bitcoin-ortalama-maliyetin-altina-indi-onceki-ayi-piyasalari-ne-gosteriyor-294576.html",
-      "publishedAt": "2026-12-09T19:58:05.000Z",
-      "lang": "tr",
-      "topics": [
-        "btc"
-      ]
-    },
-    {
-      "title": "Solana Recruits Coinbase, Mastercard and Stripe for a 60-Member Quantum Defense Squad",
-      "source": "Decrypt",
-      "sourceId": "decrypt",
-      "link": "https://decrypt.co/384921/solana-coinbase-mastercard-stripe-quantum-defense-squad",
-      "publishedAt": "2026-12-09T19:46:03.000Z",
-      "lang": "en",
-      "topics": [
-        "altcoins",
-        "exchanges"
-      ]
-    },
-    {
-      "title": "Fed erhöht US-Leitzins und signalisiert weitere Zinsschritte 2027",
-      "source": "Goldreporter",
-      "sourceId": "goldreporter",
-      "link": "https://www.goldreporter.de/fed-zinsentscheid-dezember-2026-zinserhoehungen-2027/fed/263696",
-      "publishedAt": "2026-12-09T19:44:51.000Z",
-      "lang": "de",
-      "topics": [
-        "macro"
-      ]
-    },
-    {
-      "title": "CryptoQuant says bitcoin’s price outlook depends on progress toward quantum resistance",
-      "source": "The Block",
-      "sourceId": "theblock",
-      "link": "https://www.theblock.co/news/markets/2026-12-09-cryptoquant-bitcoin-price-outlook-depends-progress-toward-quantum-resistance-452685",
-      "publishedAt": "2026-12-09T19:41:09.000Z",
-      "lang": "en",
-      "topics": [
-        "btc"
-      ]
-    },
-    {
-      "title": "Fed eleva juros em 0,25 ponto percentual, como esperado pelo mercado, e Bitcoin opera em leve queda",
-      "source": "Livecoins",
-      "sourceId": "livecoins",
-      "link": "https://livecoins.com.br/fed-eleva-juros-em-025-ponto-percentual-como-esperado-pelo-mercado-e-bitcoin-opera-em-leve-queda",
-      "publishedAt": "2026-12-09T19:39:31.000Z",
-      "lang": "pt",
-      "topics": [
-        "btc",
-        "macro"
-      ]
-    },
-    {
-      "title": "Fed Faizi Artırdı: Yetkililerin Çoğu 2027’de İki veya Üç Artış Daha Bekliyor",
-      "source": "Koin Bülteni",
-      "sourceId": "koinbulteni",
-      "link": "https://koinbulteni.com/fed-faizi-artirdi-yetkililerin-cogu-2027de-iki-veya-uc-artis-daha-bekliyor-294572.html",
-      "publishedAt": "2026-12-09T19:32:41.000Z",
-      "lang": "tr",
-      "topics": [
-        "macro"
-      ]
-    },
-    {
-      "title": "Mark Cuban, Chamath Palihapitiya and Robert Kiyosaki: Crypto Analyst Says Prominent Figures Are Losing Conviction in Bitcoin",
-      "source": "Yahoo Finance GC=F",
-      "sourceId": "yahoo-gcf",
-      "link": "https://finance.yahoo.com/markets/crypto/articles/mark-cuban-chamath-palihapitiya-robert-193006415.html?.tsrc=rss",
-      "publishedAt": "2026-12-09T19:30:06.000Z",
-      "lang": "en",
-      "topics": [
-        "btc"
-      ]
-    },
-    {
-      "title": "Coinbase, Ripple and a16z Among 83 Crypto Firms Pledging Post-Quantum Roadmaps",
-      "source": "Decrypt",
-      "sourceId": "decrypt",
-      "link": "https://decrypt.co/384906/coinbase-ripple-and-a16z-among-83-crypto-firms-pledging-post-quantum-roadmaps",
-      "publishedAt": "2026-12-09T19:28:03.000Z",
-      "lang": "en",
-      "topics": [
-        "altcoins",
-        "exchanges"
-      ]
-    },
-    {
-      "title": "Coinbase, Ripple and 81 other crypto firms commit to post-quantum security in joint letter",
-      "source": "The Block",
-      "sourceId": "theblock",
-      "link": "https://www.theblock.co/news/regulation/2026-12-09-coinbase-ripple-81-crypto-firms-commit-post-quantum-security-joint-letter-452800",
-      "publishedAt": "2026-12-09T19:27:10.000Z",
-      "lang": "en",
-      "topics": [
-        "altcoins",
-        "exchanges"
       ]
     }
   ]
