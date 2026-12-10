@@ -1,7 +1,219 @@
 {
-  "fetchedAt": "2026-12-10T17:01:03.651Z",
+  "fetchedAt": "2026-12-10T18:50:03.316Z",
   "count": 100,
   "items": [
+    {
+      "title": "Ethereum shelves non-critical upgrades to race toward quantum-safe consensus, Buterin says",
+      "source": "The Block",
+      "sourceId": "theblock",
+      "link": "https://www.theblock.co/news/ecosystems/2026-12-10-ethereum-shelves-non-critical-upgrades-race-quantum-safe-consensus-buterin-says-454252",
+      "publishedAt": "2026-12-10T18:41:19.000Z",
+      "lang": "en",
+      "topics": [
+        "eth"
+      ]
+    },
+    {
+      "title": "Longview Gold Corp. (Formerly Canoe Mining Ventures Corp.) Announces Completion of Business Combination",
+      "source": "Yahoo Finance GC=F",
+      "sourceId": "yahoo-gcf",
+      "link": "https://finance.yahoo.com/markets/stocks/articles/longview-gold-corp-formerly-canoe-184000098.html?.tsrc=rss",
+      "publishedAt": "2026-12-10T18:40:00.000Z",
+      "lang": "en",
+      "topics": [
+        "gold"
+      ]
+    },
+    {
+      "title": "The Bitcoin Senator's Final Crypto Bill Takes On the Quantum Fork Threat",
+      "source": "Decrypt",
+      "sourceId": "decrypt",
+      "link": "https://decrypt.co/384971/bitcoin-senator-final-crypto-bill-quantum-fork-threat",
+      "publishedAt": "2026-12-10T18:36:04.000Z",
+      "lang": "en",
+      "topics": [
+        "btc"
+      ]
+    },
+    {
+      "title": "US Dollar Sharply Higher Against Canada's Loonie as Federal Reserve Signals More Rate Hikes",
+      "source": "Yahoo Finance GC=F",
+      "sourceId": "yahoo-gcf",
+      "link": "https://finance.yahoo.com/markets/currencies/articles/us-dollar-sharply-higher-against-182544473.html?.tsrc=rss",
+      "publishedAt": "2026-12-10T18:25:44.000Z",
+      "lang": "en",
+      "topics": [
+        "macro"
+      ]
+    },
+    {
+      "title": "What Gold’s Selloff Really Means for Your Retirement Portfolio",
+      "source": "Yahoo Finance GC=F",
+      "sourceId": "yahoo-gcf",
+      "link": "https://247wallst.com/personal-finance/2026/12/10/what-golds-selloff-really-means-for-your-retirement-portfolio/?.tsrc=rss",
+      "publishedAt": "2026-12-10T18:05:00.000Z",
+      "lang": "en",
+      "topics": [
+        "gold"
+      ]
+    },
+    {
+      "title": "Bitcoin entre las tasas de interés y la inflación en Estados Unidos",
+      "source": "CriptoNoticias",
+      "sourceId": "criptonoticias",
+      "link": "https://www.criptonoticias.com/mercados/bitcoin-entre-tasas-interes-inflacion-estados-unidos",
+      "publishedAt": "2026-12-10T18:01:21.000Z",
+      "lang": "es",
+      "topics": [
+        "btc",
+        "macro"
+      ]
+    },
+    {
+      "title": "Dynasty Gold targets 2027 resource update as Thundercloud drilling delivers strong results",
+      "source": "Yahoo Finance GC=F",
+      "sourceId": "yahoo-gcf",
+      "link": "https://finance.yahoo.com/video/dynasty-gold-targets-2027-thundercloud-180045625.html?.tsrc=rss",
+      "publishedAt": "2026-12-10T18:00:45.000Z",
+      "lang": "en",
+      "topics": [
+        "gold"
+      ]
+    },
+    {
+      "title": "“Gefährlicher Präzedenzfall”: ChatGPT über KI-Ängste und die Zukunft von Bitcoin",
+      "source": "BTC-ECHO",
+      "sourceId": "btc-echo",
+      "link": "https://www.btc-echo.de/news/ki-panik-um-bitcoin-wovor-chatgpt-jetzt-warnt-242293",
+      "publishedAt": "2026-12-10T18:00:00.000Z",
+      "lang": "de",
+      "topics": [
+        "btc"
+      ]
+    },
+    {
+      "title": "Bitcoin Falls Below $48,000 as Sticky US Inflation Rattles Global Markets",
+      "source": "Decrypt",
+      "sourceId": "decrypt",
+      "link": "https://decrypt.co/384952/bitcoin-price-below-48000-sticky-us-inflation",
+      "publishedAt": "2026-12-10T17:46:30.000Z",
+      "lang": "en",
+      "topics": [
+        "btc",
+        "macro"
+      ]
+    },
+    {
+      "title": "Stock Market Midday, Dec. 10: Markets Slide on Inflation Data and Caterpillar Falls 6%",
+      "source": "Yahoo Finance GC=F",
+      "sourceId": "yahoo-gcf",
+      "link": "https://www.fool.com/coverage/stock-market-today/2026/12/10/stock-market-midday-dec-10-markets-slide-on-inflation-data-and-caterpillar-falls-6/?.tsrc=rss",
+      "publishedAt": "2026-12-10T17:34:45.000Z",
+      "lang": "en",
+      "topics": [
+        "macro"
+      ]
+    },
+    {
+      "title": "Bitcoin Geliştiricisinden Çarpıcı Çıkış: 2011’den Beri Tuttuğu BTC’leri Satabilir",
+      "source": "Koin Bülteni",
+      "sourceId": "koinbulteni",
+      "link": "https://koinbulteni.com/bitcoin-gelistiricisinden-carpici-cikis-2011den-beri-tuttugu-btcleri-satabilir-294656.html",
+      "publishedAt": "2026-12-10T17:31:17.000Z",
+      "lang": "tr",
+      "topics": [
+        "btc"
+      ]
+    },
+    {
+      "title": "US inflation holds at 3.7%, offers little relief for battered crypto markets",
+      "source": "Cointelegraph",
+      "sourceId": "cointelegraph",
+      "link": "https://cointelegraph.com/news/us-inflation-cpi-november-little-relief-battered-crypto-markets?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "publishedAt": "2026-12-10T17:30:39.000Z",
+      "lang": "en",
+      "topics": [
+        "macro"
+      ]
+    },
+    {
+      "title": "Bitcoin Core developer may sell bitcoin held since 2011 unless security migration advances by March",
+      "source": "The Block",
+      "sourceId": "theblock",
+      "link": "https://www.theblock.co/news/ecosystems/2026-12-10-bitcoin-core-developer-may-sell-bitcoin-held-since-2011-unless-security-migration-advances-by-march-454244",
+      "publishedAt": "2026-12-10T17:15:02.000Z",
+      "lang": "en",
+      "topics": [
+        "btc"
+      ]
+    },
+    {
+      "title": "Bitcoin’e Saldırının Maliyeti Ne Olur? Strive Elektrik Faturasını Hesapladı",
+      "source": "Koin Bülteni",
+      "sourceId": "koinbulteni",
+      "link": "https://koinbulteni.com/bitcoine-saldirinin-maliyeti-ne-olur-strive-elektrik-faturasini-hesapladi-294652.html",
+      "publishedAt": "2026-12-10T17:11:37.000Z",
+      "lang": "tr",
+      "topics": [
+        "btc"
+      ]
+    },
+    {
+      "title": "Anthropic CEO Admitted to Approving Book Piracy, Publishers Claim in $3 Billion Lawsuit",
+      "source": "Decrypt",
+      "sourceId": "decrypt",
+      "link": "https://decrypt.co/384949/anthropic-ceo-book-piracy-3-billion-lawsuit",
+      "publishedAt": "2026-12-10T17:06:15.000Z",
+      "lang": "en",
+      "topics": [
+        "regulation"
+      ]
+    },
+    {
+      "title": "Bitcoin’s 2026 treasury bust leaves Strategy below NAV and rivals heading for the exit",
+      "source": "CoinDesk",
+      "sourceId": "coindesk",
+      "link": "https://www.coindesk.com/markets/2026/11/25/bitcoin-s-2026-treasury-bust-leaves-strategy-below-nav-and-rivals-heading-for-the-exit",
+      "publishedAt": "2026-12-10T17:02:39.000Z",
+      "lang": "en",
+      "topics": [
+        "btc",
+        "macro"
+      ]
+    },
+    {
+      "title": "Wheaton Precious Metals Sinks 5%, Agnico Eagle Down 6% as Gold Miners Slide With the Market",
+      "source": "Yahoo Finance GC=F",
+      "sourceId": "yahoo-gcf",
+      "link": "https://www.tikr.com/blog/wheaton-precious-metals-sinks-5-agnico-eagle-down-6-as-gold-miners-slide-with-the-market?ref=yahoofinance&tlnk=yf-261210-9g3qm863&.tsrc=rss",
+      "publishedAt": "2026-12-10T17:00:40.000Z",
+      "lang": "en",
+      "topics": [
+        "gold"
+      ]
+    },
+    {
+      "title": "Gold Crashes Toward Its Worst Year Since 2013",
+      "source": "Yahoo Finance GC=F",
+      "sourceId": "yahoo-gcf",
+      "link": "https://beincrypto.com/gold-worst-year-since-2013/?.tsrc=rss",
+      "publishedAt": "2026-12-10T17:00:00.000Z",
+      "lang": "en",
+      "topics": [
+        "gold"
+      ]
+    },
+    {
+      "title": "Tokenized Treasuries Now Pay More Yield Than Aave",
+      "source": "The Block",
+      "sourceId": "theblock",
+      "link": "https://www.theblock.co/newsletters/tokenization-briefing/2026-12-10-tokenized-treasuries-pay-more-yield-than-aave-451595",
+      "publishedAt": "2026-12-10T17:00:00.000Z",
+      "lang": "en",
+      "topics": [
+        "macro"
+      ]
+    },
     {
       "title": "Strategy and Strive executives say Bitcoin’s quantum threat is overblown: StoneX",
       "source": "The Block",
@@ -36,6 +248,17 @@
       ]
     },
     {
+      "title": "3 Dividend Stocks Turning Record Gold and Copper Prices Into Passive Income",
+      "source": "Yahoo Finance GC=F",
+      "sourceId": "yahoo-gcf",
+      "link": "https://247wallst.com/investing/2026/12/10/3-dividend-stocks-turning-record-gold-and-copper-prices-into-passive-income/?.tsrc=rss",
+      "publishedAt": "2026-12-10T16:47:09.000Z",
+      "lang": "en",
+      "topics": [
+        "gold"
+      ]
+    },
+    {
       "title": "Bitcoin sinks to $47K as US inflation data, Fed outlook weigh on markets",
       "source": "Cointelegraph",
       "sourceId": "cointelegraph",
@@ -53,6 +276,18 @@
       "sourceId": "yahoo-gcf",
       "link": "https://finance.yahoo.com/markets/commodities/articles/zacatecas-silver-secures-drill-permit-163716598.html?.tsrc=rss",
       "publishedAt": "2026-12-10T16:37:16.000Z",
+      "lang": "en",
+      "topics": [
+        "silver",
+        "gold"
+      ]
+    },
+    {
+      "title": "2 ETFs to Watch for Outsized Volume in Gold & Silver Trading",
+      "source": "Yahoo Finance GC=F",
+      "sourceId": "yahoo-gcf",
+      "link": "https://finance.yahoo.com/markets/commodities/articles/2-etfs-watch-outsized-volume-163600600.html?.tsrc=rss",
+      "publishedAt": "2026-12-10T16:36:00.000Z",
       "lang": "en",
       "topics": [
         "silver",
@@ -90,6 +325,18 @@
       "lang": "en",
       "topics": [
         "gold"
+      ]
+    },
+    {
+      "title": "Gold’s Post-Fed Outlook Hinges on US Government Shutdown Risks",
+      "source": "Investing.com Commodities",
+      "sourceId": "investing-commodities",
+      "link": "https://www.investing.com/analysis/golds-postfed-outlook-hinges-on-us-government-shutdown-risks-200693329",
+      "publishedAt": "2026-12-10T16:12:00.000Z",
+      "lang": "en",
+      "topics": [
+        "gold",
+        "macro"
       ]
     },
     {
@@ -864,256 +1111,6 @@
       "sourceId": "yahoo-gcf",
       "link": "https://finance.yahoo.com/markets/commodities/articles/blue-lagoon-discovers-high-grade-103000600.html?.tsrc=rss",
       "publishedAt": "2026-12-10T10:30:00.000Z",
-      "lang": "en",
-      "topics": [
-        "gold"
-      ]
-    },
-    {
-      "title": "El Salvador lleva su experiencia con Bitcoin a una cumbre sobre el nuevo orden mundial",
-      "source": "CriptoNoticias",
-      "sourceId": "criptonoticias",
-      "link": "https://www.criptonoticias.com/regulacion/salvador-experiencia-bitcoin-cumbre-italia-orden-mundial",
-      "publishedAt": "2026-12-10T10:19:42.000Z",
-      "lang": "es",
-      "topics": [
-        "btc"
-      ]
-    },
-    {
-      "title": "Материнская компания Kraken присоединилась к украинской криптоассоциации",
-      "source": "ForkLog",
-      "sourceId": "forklog",
-      "link": "https://forklog.com/materinskaya-kompaniya-kraken-prisoedinilas-k-ukrainskoj-kriptoassotsiatsii",
-      "publishedAt": "2026-12-10T10:18:00.000Z",
-      "lang": "ru",
-      "topics": [
-        "exchanges"
-      ]
-    },
-    {
-      "title": "Goldpreis 2027: Was taugen die Prognosen des World Gold Council?",
-      "source": "Goldreporter",
-      "sourceId": "goldreporter",
-      "link": "https://www.goldreporter.de/goldpreis-2027-world-gold-council-prognosen/news/263711",
-      "publishedAt": "2026-12-10T09:52:44.000Z",
-      "lang": "de",
-      "topics": [
-        "gold"
-      ]
-    },
-    {
-      "title": "Live updates: Bitcoin adds to losses following in line CPI report",
-      "source": "CoinDesk",
-      "sourceId": "coindesk",
-      "link": "https://www.coindesk.com/business/2026/12/10/live-updates-bitcoin-slips-under-usd48-000-as-traders-brace-for-cpi-after-fed-hike",
-      "publishedAt": "2026-12-10T09:52:39.000Z",
-      "lang": "en",
-      "topics": [
-        "btc",
-        "macro"
-      ]
-    },
-    {
-      "title": "Guatemala avanza en la vigilancia de los usuarios de exchanges de bitcoin y criptomonedas",
-      "source": "CriptoNoticias",
-      "sourceId": "criptonoticias",
-      "link": "https://www.criptonoticias.com/regulacion/guatemala-vigilancia-usuarios-exchanges-bitcoin-criptomonedas",
-      "publishedAt": "2026-12-10T09:49:27.000Z",
-      "lang": "es",
-      "topics": [
-        "btc"
-      ]
-    },
-    {
-      "title": "Argentina busca mediante una ley lo que Bitcoin garantiza mediante código",
-      "source": "CriptoNoticias",
-      "sourceId": "criptonoticias",
-      "link": "https://www.criptonoticias.com/regulacion/argentina-busca-ley-bitcoin-garantiza-codigo",
-      "publishedAt": "2026-12-10T09:23:56.000Z",
-      "lang": "es",
-      "topics": [
-        "btc"
-      ]
-    },
-    {
-      "title": "Bitcoin in 21 Sekunden geknackt? Was hinter der Google-Studie steckt",
-      "source": "BTC-ECHO",
-      "sourceId": "btc-echo",
-      "link": "https://www.btc-echo.de/news/bitcoin-in-21-sekunden-geknackt-was-hinter-der-google-studie-steckt-242337",
-      "publishedAt": "2026-12-10T09:09:27.000Z",
-      "lang": "de",
-      "topics": [
-        "btc"
-      ]
-    },
-    {
-      "title": "Fed Delivers Another 25 bps Rate Hike as Markets Assess Hawkish Dot Plot and Warsh",
-      "source": "Investing.com Commodities",
-      "sourceId": "investing-commodities",
-      "link": "https://www.investing.com/analysis/fed-delivers-another-25-bps-rate-hike-as-markets-assess-hawkish-dot-plot-and-warsh-200693290",
-      "publishedAt": "2026-12-10T08:41:00.000Z",
-      "lang": "en",
-      "topics": [
-        "altcoins",
-        "macro"
-      ]
-    },
-    {
-      "title": "Silver Is Falling Faster Than Gold After the Fed Hike - Here’s Why That Matters",
-      "source": "Investing.com Commodities",
-      "sourceId": "investing-commodities",
-      "link": "https://www.investing.com/analysis/silver-is-falling-faster-than-gold-after-the-fed-hike--heres-why-that-matters-200693286",
-      "publishedAt": "2026-12-10T08:38:00.000Z",
-      "lang": "en",
-      "topics": [
-        "silver",
-        "gold",
-        "macro"
-      ]
-    },
-    {
-      "title": "Gold Sets Sights on 3,853 as Bulls Defend the Ascending Channel",
-      "source": "Investing.com Commodities",
-      "sourceId": "investing-commodities",
-      "link": "https://www.investing.com/analysis/gold-sets-sights-on-3853-as-bulls-defend-the-ascending-channel-200693281",
-      "publishedAt": "2026-12-10T08:17:00.000Z",
-      "lang": "en",
-      "topics": [
-        "gold"
-      ]
-    },
-    {
-      "title": "Gold Faces Rejection at the 100% Resistance Arc",
-      "source": "Investing.com Commodities",
-      "sourceId": "investing-commodities",
-      "link": "https://www.investing.com/analysis/gold-faces-rejection-at-the-100-resistance-arc-200693280",
-      "publishedAt": "2026-12-10T08:15:00.000Z",
-      "lang": "en",
-      "topics": [
-        "gold"
-      ]
-    },
-    {
-      "title": "Bitcoin Aralıkta Yüzde 15 Düştü: Geçmiş Yılların Ortalaması Neyi Gizliyor?",
-      "source": "Koin Bülteni",
-      "sourceId": "koinbulteni",
-      "link": "https://koinbulteni.com/bitcoin-aralikta-yuzde-15-dustu-gecmis-yillarin-ortalamasi-neyi-gizliyor-294612.html",
-      "publishedAt": "2026-12-10T08:00:00.000Z",
-      "lang": "tr",
-      "topics": [
-        "btc"
-      ]
-    },
-    {
-      "title": "Gold Returns Above $3,870 After Fed Decision",
-      "source": "Investing.com Commodities",
-      "sourceId": "investing-commodities",
-      "link": "https://www.investing.com/analysis/gold-returns-above-3870-after-fed-decision-200693274",
-      "publishedAt": "2026-12-10T07:49:00.000Z",
-      "lang": "en",
-      "topics": [
-        "gold",
-        "macro"
-      ]
-    },
-    {
-      "title": "Vitalik Buterin, 2027-2028 için nihai Ethereum hash güncellemesi önerdi",
-      "source": "BTC Haber",
-      "sourceId": "btchaber",
-      "link": "https://www.btchaber.com/vitalik-buterin-2027-2028-icin-nihai-ethereum-hash-guncellemesi-onerdi",
-      "publishedAt": "2026-12-10T07:48:46.000Z",
-      "lang": "tr",
-      "topics": [
-        "eth"
-      ]
-    },
-    {
-      "title": "Goldpreis fällt nach Fed-Rally – jetzt kommen die Inflationsdaten",
-      "source": "Goldreporter",
-      "sourceId": "goldreporter",
-      "link": "https://www.goldreporter.de/goldpreis-fed-rally-us-inflation-dezember-2026/marktbericht-gold/263703",
-      "publishedAt": "2026-12-10T07:45:36.000Z",
-      "lang": "de",
-      "topics": [
-        "gold",
-        "macro"
-      ]
-    },
-    {
-      "title": "Silver VC PMI Outlook — A Reclaim of $45.91 Brings $46.55 Into Focus",
-      "source": "Investing.com Commodities",
-      "sourceId": "investing-commodities",
-      "link": "https://www.investing.com/analysis/silver-vc-pmi-outlook--a-reclaim-of-4591-brings-4655-into-focus-200693254",
-      "publishedAt": "2026-12-10T07:06:00.000Z",
-      "lang": "en",
-      "topics": [
-        "silver"
-      ]
-    },
-    {
-      "title": "Binance Spot Piyasada Yeni Listelemeyle İşlemler Başlıyor: Bu Altcoin Yüzde 14 Geriledi",
-      "source": "Koin Bülteni",
-      "sourceId": "koinbulteni",
-      "link": "https://koinbulteni.com/binance-spot-piyasada-yeni-listelemeyle-islemler-basliyor-bu-altcoin-yuzde-14-geriledi-294604.html",
-      "publishedAt": "2026-12-10T06:45:00.000Z",
-      "lang": "tr",
-      "topics": [
-        "altcoins",
-        "exchanges"
-      ]
-    },
-    {
-      "title": "117,50 Euroluk Bitcoin Cihazı 157 Bin Dolarlık Ödülü Kazanabilir mi?",
-      "source": "Koin Bülteni",
-      "sourceId": "koinbulteni",
-      "link": "https://koinbulteni.com/11750-euroluk-bitcoin-cihazi-157-bin-dolarlik-odulu-kazanabilir-mi-294600.html",
-      "publishedAt": "2026-12-10T06:30:00.000Z",
-      "lang": "tr",
-      "topics": [
-        "btc"
-      ]
-    },
-    {
-      "title": "Bitcoin ve Altcoinler Ne Durumda: Piyasalara Genel Bakış (10 Aralık 2026)",
-      "source": "Koin Bülteni",
-      "sourceId": "koinbulteni",
-      "link": "https://koinbulteni.com/bitcoin-ve-altcoinler-ne-durumda-piyasalara-genel-bakis-10-aralik-2026-294596.html",
-      "publishedAt": "2026-12-10T06:15:00.000Z",
-      "lang": "tr",
-      "topics": [
-        "btc"
-      ]
-    },
-    {
-      "title": "This $137 desktop bitcoin miner offers a one-in-25,400 annual shot at $150,000",
-      "source": "CoinDesk",
-      "sourceId": "coindesk",
-      "link": "https://www.coindesk.com/tech/2026/12/10/this-usd137-desktop-bitcoin-miner-offers-a-one-in-25-400-annual-shot-at-usd150-000",
-      "publishedAt": "2026-12-10T06:03:54.000Z",
-      "lang": "en",
-      "topics": [
-        "btc"
-      ]
-    },
-    {
-      "title": "Gold and Silver Aren’t Done Correcting - My Next Targets Are $3,150 and $36",
-      "source": "Investing.com Commodities",
-      "sourceId": "investing-commodities",
-      "link": "https://www.investing.com/analysis/gold-and-silver-arent-done-correcting--my-next-targets-are-3150-and-36-200693265",
-      "publishedAt": "2026-12-10T06:03:00.000Z",
-      "lang": "en",
-      "topics": [
-        "silver",
-        "gold"
-      ]
-    },
-    {
-      "title": "The Market Is Wounded - Here’s the Gold Price Where I Start Stacking",
-      "source": "Investing.com Commodities",
-      "sourceId": "investing-commodities",
-      "link": "https://www.investing.com/analysis/the-market-is-wounded--heres-the-gold-price-where-i-start-stacking-200693264",
-      "publishedAt": "2026-12-10T06:01:00.000Z",
       "lang": "en",
       "topics": [
         "gold"
