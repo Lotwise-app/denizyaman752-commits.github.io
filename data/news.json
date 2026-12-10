@@ -1,7 +1,289 @@
 {
-  "fetchedAt": "2026-12-10T11:06:33.280Z",
+  "fetchedAt": "2026-12-10T13:01:26.476Z",
   "count": 100,
   "items": [
+    {
+      "title": "AVAX-Kurs vor dem Sprung? Tochter von Chinas Handelsriese JD setzt auf Avalanche",
+      "source": "BTC-ECHO",
+      "sourceId": "btc-echo",
+      "link": "https://www.btc-echo.de/news/avax-kurs-vor-dem-sprung-tochter-von-chinas-handelsriese-jd-setzt-auf-avalanche-242361",
+      "publishedAt": "2026-12-10T13:00:00.000Z",
+      "lang": "de",
+      "topics": [
+        "altcoins"
+      ]
+    },
+    {
+      "title": "TSX futures drop as gold slips after Fed decision",
+      "source": "Yahoo Finance GC=F",
+      "sourceId": "yahoo-gcf",
+      "link": "https://finance.yahoo.com/markets/stocks/articles/tsx-futures-drop-gold-slips-124416577.html?.tsrc=rss",
+      "publishedAt": "2026-12-10T12:44:16.000Z",
+      "lang": "en",
+      "topics": [
+        "gold",
+        "macro"
+      ]
+    },
+    {
+      "title": "Dormant bitcoin whale moves $28 million in BTC for first time in over 15 years",
+      "source": "The Block",
+      "sourceId": "theblock",
+      "link": "https://www.theblock.co/news/markets/2026-12-10-dormant-bitcoin-whale-moves-28-million-in-btc-for-first-time-in-over-15-years-453214",
+      "publishedAt": "2026-12-10T12:31:57.000Z",
+      "lang": "en",
+      "topics": [
+        "btc"
+      ]
+    },
+    {
+      "title": "Gold prices today, Thursday, December 10, 2026: Gold prices open at highest point since Nov. 17 following Fed rate hike",
+      "source": "Yahoo Finance GC=F",
+      "sourceId": "yahoo-gcf",
+      "link": "https://finance.yahoo.com/personal-finance/investing/article/gold-prices-today-thursday-december-10-2026-gold-prices-open-at-highest-point-since-nov-17-following-fed-rate-hike-123142476.html?.tsrc=rss",
+      "publishedAt": "2026-12-10T12:31:42.000Z",
+      "lang": "en",
+      "topics": [
+        "gold",
+        "macro"
+      ]
+    },
+    {
+      "title": "Ethereum katman-2 geliştiricisi OP Labs, iş gücünün yaklaşık yarısını işten çıkardı",
+      "source": "BTC Haber",
+      "sourceId": "btchaber",
+      "link": "https://www.btchaber.com/ethereum-katman-2-gelistiricisi-op-labs-is-gucunun-yaklasik-yarisini-isten-cikardi",
+      "publishedAt": "2026-12-10T12:31:09.000Z",
+      "lang": "tr",
+      "topics": [
+        "eth"
+      ]
+    },
+    {
+      "title": "Tiger Gold Intersects 467.2 m @ 0.5 g/t Au from Surface, Including 6 m at 1.4 g/t Au, at Ceibal",
+      "source": "Yahoo Finance GC=F",
+      "sourceId": "yahoo-gcf",
+      "link": "https://finance.yahoo.com/markets/commodities/articles/tiger-gold-intersects-467-2-123000126.html?.tsrc=rss",
+      "publishedAt": "2026-12-10T12:30:00.000Z",
+      "lang": "en",
+      "topics": [
+        "gold"
+      ]
+    },
+    {
+      "title": "Kripto Borsalarında 1,1 Trilyon Dolarlık İşlem: Bu Piyasa Hacimde Ethereum’u Geçti",
+      "source": "Koin Bülteni",
+      "sourceId": "koinbulteni",
+      "link": "https://koinbulteni.com/kripto-borsalarinda-11-trilyon-dolarlik-islem-bu-piyasa-hacimde-ethereumu-gecti-294620.html",
+      "publishedAt": "2026-12-10T12:28:49.000Z",
+      "lang": "tr",
+      "topics": [
+        "eth"
+      ]
+    },
+    {
+      "title": "Bitcoin traders still have their seat belts on",
+      "source": "CoinDesk",
+      "sourceId": "coindesk",
+      "link": "https://www.coindesk.com/daybook-us/2026/12/10/bitcoin-traders-still-have-their-seat-belts-on",
+      "publishedAt": "2026-12-10T12:22:25.000Z",
+      "lang": "en",
+      "topics": [
+        "btc"
+      ]
+    },
+    {
+      "title": "¿Bitcoin ya tocó fondo? Lo que revelan 4 informes sobre el mercado",
+      "source": "CriptoNoticias",
+      "sourceId": "criptonoticias",
+      "link": "https://www.criptonoticias.com/mercados/bitcoin-toco-fondo-revelan-4-informes",
+      "publishedAt": "2026-12-10T12:22:14.000Z",
+      "lang": "es",
+      "topics": [
+        "btc"
+      ]
+    },
+    {
+      "title": "Gold’s Rebound Now Matches 2013’s, Almost to the Percent",
+      "source": "Investing.com Commodities",
+      "sourceId": "investing-commodities",
+      "link": "https://www.investing.com/analysis/golds-rebound-now-matches-2013s-almost-to-the-percent-200693310",
+      "publishedAt": "2026-12-10T12:10:00.000Z",
+      "lang": "en",
+      "topics": [
+        "gold"
+      ]
+    },
+    {
+      "title": "Nuvau Grows Thundermine from a Historical Gold Showing into an Extensive High-Grade Gold System at Matagami; Latest 2026 Results Include 110.60 g/t Au over 1.25 m and 67.61 g/t Au over 1.40 m",
+      "source": "Yahoo Finance GC=F",
+      "sourceId": "yahoo-gcf",
+      "link": "https://finance.yahoo.com/markets/commodities/articles/nuvau-grows-thundermine-historical-gold-120600113.html?.tsrc=rss",
+      "publishedAt": "2026-12-10T12:06:00.000Z",
+      "lang": "en",
+      "topics": [
+        "gold"
+      ]
+    },
+    {
+      "title": "Silver Acadia Trenching Program Highlights Gold and VMS Potential at Goldstrike and Sedex",
+      "source": "Yahoo Finance GC=F",
+      "sourceId": "yahoo-gcf",
+      "link": "https://finance.yahoo.com/markets/commodities/articles/silver-acadia-trenching-program-highlights-120000581.html?.tsrc=rss",
+      "publishedAt": "2026-12-10T12:00:00.000Z",
+      "lang": "en",
+      "topics": [
+        "silver",
+        "gold"
+      ]
+    },
+    {
+      "title": "Signature Resources Reports High-Grade Gold Results Including 256 g/t Au Across Multiple Exploration Targets West of Lingman Lake Deposit",
+      "source": "Yahoo Finance GC=F",
+      "sourceId": "yahoo-gcf",
+      "link": "https://finance.yahoo.com/markets/commodities/articles/signature-resources-reports-high-grade-120000927.html?.tsrc=rss",
+      "publishedAt": "2026-12-10T12:00:00.000Z",
+      "lang": "en",
+      "topics": [
+        "gold"
+      ]
+    },
+    {
+      "title": "NexGold Announces Positive Feasibility Study Results and Updated Mineral Resource Estimate for the Goldboro Gold Project",
+      "source": "Yahoo Finance GC=F",
+      "sourceId": "yahoo-gcf",
+      "link": "https://finance.yahoo.com/markets/commodities/articles/nexgold-announces-positive-feasibility-study-120000920.html?.tsrc=rss",
+      "publishedAt": "2026-12-10T12:00:00.000Z",
+      "lang": "en",
+      "topics": [
+        "gold"
+      ]
+    },
+    {
+      "title": "Silver Dollar Drills 47.12 g/t Gold, 100 g/t Silver, and 1.06% Copper over 2.83 m Outside the Historic Resource Area at La Joya",
+      "source": "Yahoo Finance GC=F",
+      "sourceId": "yahoo-gcf",
+      "link": "https://finance.yahoo.com/markets/commodities/articles/silver-dollar-drills-47-12-120000673.html?.tsrc=rss",
+      "publishedAt": "2026-12-10T12:00:00.000Z",
+      "lang": "en",
+      "topics": [
+        "silver",
+        "gold",
+        "macro"
+      ]
+    },
+    {
+      "title": "Maple Gold Reports Final Douay Winter Results, Including 2.2 g/t Au over 35 m Within 1.1 g/t Au over 100 m in 200-m Down-Plunge Step-Out at Porphyry Central, Extending Higher-Grade System to Depth",
+      "source": "Yahoo Finance GC=F",
+      "sourceId": "yahoo-gcf",
+      "link": "https://finance.yahoo.com/markets/commodities/articles/maple-gold-reports-final-douay-120000026.html?.tsrc=rss",
+      "publishedAt": "2026-12-10T12:00:00.000Z",
+      "lang": "en",
+      "topics": [
+        "gold"
+      ]
+    },
+    {
+      "title": "Canterra Minerals Reports 12.3 g/t Au in Prospecting Samples at Hill Top and New Drill Targets at the Wilding Gold Project, Newfoundland",
+      "source": "Yahoo Finance GC=F",
+      "sourceId": "yahoo-gcf",
+      "link": "https://finance.yahoo.com/markets/commodities/articles/canterra-minerals-reports-12-3-120000007.html?.tsrc=rss",
+      "publishedAt": "2026-12-10T12:00:00.000Z",
+      "lang": "en",
+      "topics": [
+        "gold"
+      ]
+    },
+    {
+      "title": "Aya Gold & Silver Reports High-Grade Drill Results and New Native-Silver Zone at Boumadine",
+      "source": "Yahoo Finance GC=F",
+      "sourceId": "yahoo-gcf",
+      "link": "https://finance.yahoo.com/markets/commodities/articles/aya-gold-silver-reports-high-120000316.html?.tsrc=rss",
+      "publishedAt": "2026-12-10T12:00:00.000Z",
+      "lang": "en",
+      "topics": [
+        "silver",
+        "gold"
+      ]
+    },
+    {
+      "title": "Patagonia Gold Completes Acquisition of the Don Sixto Gold Project in Mendoza, Argentina",
+      "source": "Yahoo Finance GC=F",
+      "sourceId": "yahoo-gcf",
+      "link": "https://finance.yahoo.com/markets/commodities/articles/patagonia-gold-completes-acquisition-don-120000062.html?.tsrc=rss",
+      "publishedAt": "2026-12-10T12:00:00.000Z",
+      "lang": "en",
+      "topics": [
+        "gold"
+      ]
+    },
+    {
+      "title": "Dormant bitcoin address moves $28 million after 15 years",
+      "source": "CoinDesk",
+      "sourceId": "coindesk",
+      "link": "https://www.coindesk.com/markets/2026/12/10/dormant-bitcoin-address-moves-usd28-million-after-15-years",
+      "publishedAt": "2026-12-10T11:48:21.000Z",
+      "lang": "en",
+      "topics": [
+        "btc"
+      ]
+    },
+    {
+      "title": "Eldorado Gold Reports Inaugural 42.5 Million Tonne Inferred Mineral Resource Estimate at Saskatchewan Project",
+      "source": "Yahoo Finance GC=F",
+      "sourceId": "yahoo-gcf",
+      "link": "https://investorshub.advfn.com/market-news/article/41634/eldorado-gold-reports-inaugural-42-5-million-tonne-inferred-mineral-resource-estimate-at-saskatchewan-project?.tsrc=rss",
+      "publishedAt": "2026-12-10T11:45:44.000Z",
+      "lang": "en",
+      "topics": [
+        "gold"
+      ]
+    },
+    {
+      "title": "RPX Gold Appoints Sean Harvey as Director and Incoming Board Chair",
+      "source": "Yahoo Finance GC=F",
+      "sourceId": "yahoo-gcf",
+      "link": "https://finance.yahoo.com/markets/commodities/articles/rpx-gold-appoints-sean-harvey-114500218.html?.tsrc=rss",
+      "publishedAt": "2026-12-10T11:45:00.000Z",
+      "lang": "en",
+      "topics": [
+        "gold"
+      ]
+    },
+    {
+      "title": "EU Strikes Deal to Create Digital Euro, Ban 'No Cash' Signs",
+      "source": "Decrypt",
+      "sourceId": "decrypt",
+      "link": "https://decrypt.co/384930/eu-strikes-deal-to-create-digital-euro-ban-no-cash-signs",
+      "publishedAt": "2026-12-10T11:41:57.000Z",
+      "lang": "en",
+      "topics": [
+        "regulation"
+      ]
+    },
+    {
+      "title": "Bitcoin loses $50K as ‘all hawkish’ Fed meeting weighs on stock futures",
+      "source": "Cointelegraph",
+      "sourceId": "cointelegraph",
+      "link": "https://cointelegraph.com/markets/bitcoin-loses-50k-all-hawkish-fed-meeting-stock-futures?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "publishedAt": "2026-12-10T11:34:16.000Z",
+      "lang": "en",
+      "topics": [
+        "btc",
+        "macro"
+      ]
+    },
+    {
+      "title": "Хакер взломал портал Cardano-организации Intersect",
+      "source": "ForkLog",
+      "sourceId": "forklog",
+      "link": "https://forklog.com/haker-vzlomal-portal-cardano-organizatsii-intersect",
+      "publishedAt": "2026-12-10T11:30:00.000Z",
+      "lang": "ru",
+      "topics": [
+        "altcoins"
+      ]
+    },
     {
       "title": "Хоскинсон увидел в Дэвиде Шварце из Ripple черты Сатоши Накамото",
       "source": "ForkLog",
@@ -69,6 +351,18 @@
       ]
     },
     {
+      "title": "Gold Braces for US Inflation Data as Fed Signals Higher Interest Rates in 2027",
+      "source": "Investing.com Commodities",
+      "sourceId": "investing-commodities",
+      "link": "https://www.investing.com/analysis/gold-braces-for-us-inflation-data-as-fed-signals-higher-interest-rates-in-2027-200693299",
+      "publishedAt": "2026-12-10T10:38:00.000Z",
+      "lang": "en",
+      "topics": [
+        "gold",
+        "macro"
+      ]
+    },
+    {
       "title": "KI-Blase: Neue Finanzierungssorgen belasten Aktien und Gold",
       "source": "Goldreporter",
       "sourceId": "goldreporter",
@@ -124,15 +418,14 @@
       ]
     },
     {
-      "title": "Live updates: Bitcoin trades below $48,000 as markets brace for CPI after Fed hike",
+      "title": "Live updates: U.S. spot bitcoin ETFs attract $803 million over three days",
       "source": "CoinDesk",
       "sourceId": "coindesk",
       "link": "https://www.coindesk.com/business/2026/12/10/live-updates-bitcoin-slips-under-usd48-000-as-traders-brace-for-cpi-after-fed-hike",
       "publishedAt": "2026-12-10T09:52:39.000Z",
       "lang": "en",
       "topics": [
-        "btc",
-        "macro"
+        "btc"
       ]
     },
     {
@@ -839,302 +1132,6 @@
       "topics": [
         "altcoins",
         "exchanges"
-      ]
-    },
-    {
-      "title": "Minaurum Silver Near Doubles Silver Equivalent Ounces in Updated Inferred Resources Estimate",
-      "source": "Yahoo Finance GC=F",
-      "sourceId": "yahoo-gcf",
-      "link": "https://finance.yahoo.com/markets/commodities/articles/minaurum-silver-near-doubles-silver-191732942.html?.tsrc=rss",
-      "publishedAt": "2026-12-09T19:17:32.000Z",
-      "lang": "en",
-      "topics": [
-        "silver"
-      ]
-    },
-    {
-      "title": "Ethereum’da 41,9 Milyon ETH İçin Kuantum Güvenliği: Geçiş Neden Aylar Sürebilir?",
-      "source": "Koin Bülteni",
-      "sourceId": "koinbulteni",
-      "link": "https://koinbulteni.com/ethereumda-419-milyon-eth-icin-kuantum-guvenligi-gecis-neden-aylar-surebilir-294568.html",
-      "publishedAt": "2026-12-09T19:11:46.000Z",
-      "lang": "tr",
-      "topics": [
-        "eth"
-      ]
-    },
-    {
-      "title": "Fed Raises Interest Rates by 25 Basis Points as Bitcoin Again Trades Above $50K",
-      "source": "Decrypt",
-      "sourceId": "decrypt",
-      "link": "https://decrypt.co/384918/fed-raises-interest-rates-25-basis-points-bitcoin-price",
-      "publishedAt": "2026-12-09T19:10:07.000Z",
-      "lang": "en",
-      "topics": [
-        "btc",
-        "macro"
-      ]
-    },
-    {
-      "title": "Fed erhöht den Leitzins erneut: Bitcoin rutscht unter 50.000 US-Dollar",
-      "source": "BTC-ECHO",
-      "sourceId": "btc-echo",
-      "link": "https://www.btc-echo.de/news/fed-erhoeht-den-leitzins-erneut-bitcoin-rutscht-unter-50-000-us-dollar-242334",
-      "publishedAt": "2026-12-09T19:09:49.000Z",
-      "lang": "de",
-      "topics": [
-        "btc",
-        "macro"
-      ]
-    },
-    {
-      "title": "Fed raises rates by 25 basis points, projects further hikes in 2027",
-      "source": "Cointelegraph",
-      "sourceId": "cointelegraph",
-      "link": "https://cointelegraph.com/news/fed-raises-interest-rates-25-basis-points-crypto-investors-eye-2027-outlook?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-      "publishedAt": "2026-12-09T19:05:45.000Z",
-      "lang": "en",
-      "topics": [
-        "macro"
-      ]
-    },
-    {
-      "title": "La FED eleva las tasas de interés y complica el panorama para bitcoin",
-      "source": "CriptoNoticias",
-      "sourceId": "criptonoticias",
-      "link": "https://www.criptonoticias.com/mercados/fed-eleva-tasas-interes-complica-panorama-bitcoin",
-      "publishedAt": "2026-12-09T19:05:44.000Z",
-      "lang": "es",
-      "topics": [
-        "btc",
-        "macro"
-      ]
-    },
-    {
-      "title": "Fed Raises Rates Despite Trump's Demands, Sending Bitcoin and Gold Lower",
-      "source": "Yahoo Finance GC=F",
-      "sourceId": "yahoo-gcf",
-      "link": "https://beincrypto.com/fed-raises-rates-hikes-2027/?.tsrc=rss",
-      "publishedAt": "2026-12-09T19:03:20.000Z",
-      "lang": "en",
-      "topics": [
-        "btc",
-        "gold",
-        "macro"
-      ]
-    },
-    {
-      "title": "Federal Reserve issues FOMC statement",
-      "source": "Federal Reserve (monetary)",
-      "sourceId": "fed-monetary",
-      "link": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm",
-      "publishedAt": "2026-12-09T19:00:00.000Z",
-      "lang": "en",
-      "topics": [
-        "macro"
-      ]
-    },
-    {
-      "title": "Federal Reserve Board and Federal Open Market Committee release economic projections from the December 8-9 FOMC meeting",
-      "source": "Federal Reserve (monetary)",
-      "sourceId": "fed-monetary",
-      "link": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209b.htm",
-      "publishedAt": "2026-12-09T19:00:00.000Z",
-      "lang": "en",
-      "topics": [
-        "macro"
-      ]
-    },
-    {
-      "title": "Fed raises interest rates by 25 basis points, expects at least two more hikes next year",
-      "source": "CoinDesk",
-      "sourceId": "coindesk",
-      "link": "https://www.coindesk.com/markets/2026/12/09/fed-raises-benchmark-interest-rates-by-25-basis-points-as-expected",
-      "publishedAt": "2026-12-09T18:59:39.000Z",
-      "lang": "en",
-      "topics": [
-        "macro"
-      ]
-    },
-    {
-      "title": "SEC staff gives Fiat Chain Foundation no-action relief for ‘use it or lose it’ token",
-      "source": "The Block",
-      "sourceId": "theblock",
-      "link": "https://www.theblock.co/news/regulation/2026-12-09-sec-staff-gives-fiat-chain-foundation-no-action-relief-for-use-it-or-lose-it-token-452681",
-      "publishedAt": "2026-12-09T18:43:49.000Z",
-      "lang": "en",
-      "topics": [
-        "regulation"
-      ]
-    },
-    {
-      "title": "Bitcoin and Ethereum’s quantum race will heat up in 2027. Here’s what insiders expect",
-      "source": "CoinDesk",
-      "sourceId": "coindesk",
-      "link": "https://www.coindesk.com/tech/2026/12/09/bitcoin-and-ethereum-s-quantum-race-will-heat-up-in-2027-here-s-what-insiders-expect",
-      "publishedAt": "2026-12-09T18:35:33.000Z",
-      "lang": "en",
-      "topics": [
-        "btc",
-        "eth"
-      ]
-    },
-    {
-      "title": "Gold’s Downside Risks Mount as Expectations of a 50bp Fed Hike Hang in the Balance",
-      "source": "Investing.com Commodities",
-      "sourceId": "investing-commodities",
-      "link": "https://www.investing.com/analysis/golds-downside-risks-mount-as-expectations-of-a-50bp-fed-hike-hang-in-the-balance-200693239",
-      "publishedAt": "2026-12-09T18:32:00.000Z",
-      "lang": "en",
-      "topics": [
-        "gold",
-        "macro"
-      ]
-    },
-    {
-      "title": "Prediction markets, digital dollar face new curbs in Senate defense bill",
-      "source": "Cointelegraph",
-      "sourceId": "cointelegraph",
-      "link": "https://cointelegraph.com/news/prediction-markets-digital-dollar-cbdc-curbs-senate-defense-bill?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-      "publishedAt": "2026-12-09T18:21:30.000Z",
-      "lang": "en",
-      "topics": [
-        "macro"
-      ]
-    },
-    {
-      "title": "Boreal Gold Announces the Acquisition of Cameco's 15% Net-Profits Interest on the Mike 6 Claim (CB 12257) East of Flin Flon, Manitoba",
-      "source": "Yahoo Finance GC=F",
-      "sourceId": "yahoo-gcf",
-      "link": "https://finance.yahoo.com/markets/commodities/articles/boreal-gold-announces-acquisition-camecos-180400658.html?.tsrc=rss",
-      "publishedAt": "2026-12-09T18:04:00.000Z",
-      "lang": "en",
-      "topics": [
-        "gold"
-      ]
-    },
-    {
-      "title": "Binance Güvenlik Açığını Kapattı: 3 Dakikada 63 Binden Fazla Bildirim Görüldü",
-      "source": "Koin Bülteni",
-      "sourceId": "koinbulteni",
-      "link": "https://koinbulteni.com/binance-guvenlik-acigini-kapatti-3-dakikada-63-binden-fazla-bildirim-goruldu-294564.html",
-      "publishedAt": "2026-12-09T18:03:55.000Z",
-      "lang": "tr",
-      "topics": [
-        "exchanges"
-      ]
-    },
-    {
-      "title": "Bitcoin-Prognose: Ist der Turnaround vor der Fed-Entscheidung nachhaltig?",
-      "source": "BTC-ECHO",
-      "sourceId": "btc-echo",
-      "link": "https://www.btc-echo.de/news/bitcoin-prognose-ist-der-turnaround-nachhaltig-242319",
-      "publishedAt": "2026-12-09T18:00:00.000Z",
-      "lang": "de",
-      "topics": [
-        "btc",
-        "macro"
-      ]
-    },
-    {
-      "title": "Binance patches security flaw that let outsiders see users’ trades and positions in real time",
-      "source": "The Block",
-      "sourceId": "theblock",
-      "link": "https://www.theblock.co/news/ecosystems/2026-12-09-binance-patches-security-flaw-let-outsiders-see-users-trades-positions-real-time-452665",
-      "publishedAt": "2026-12-09T17:53:01.000Z",
-      "lang": "en",
-      "topics": [
-        "exchanges"
-      ]
-    },
-    {
-      "title": "Minaurum Silver Significantly Grows Alamos Project Inferred Resource by 98% to 109 Million Ounces Silver Equivalent at 328 g/t AgEq",
-      "source": "Yahoo Finance GC=F",
-      "sourceId": "yahoo-gcf",
-      "link": "https://finance.yahoo.com/markets/commodities/articles/minaurum-silver-significantly-grows-alamos-175100285.html?.tsrc=rss",
-      "publishedAt": "2026-12-09T17:51:00.000Z",
-      "lang": "en",
-      "topics": [
-        "silver"
-      ]
-    },
-    {
-      "title": "Michael Burry diz que Charlie Munger estava certo ao chamar Bitcoin de “veneno de rato”",
-      "source": "Livecoins",
-      "sourceId": "livecoins",
-      "link": "https://livecoins.com.br/michael-burry-diz-que-charlie-munger-estava-certo-ao-chamar-bitcoin-de-veneno-de-rato",
-      "publishedAt": "2026-12-09T17:49:53.000Z",
-      "lang": "pt",
-      "topics": [
-        "btc"
-      ]
-    },
-    {
-      "title": "Best gold IRA companies for small investors: Our top 3 picks",
-      "source": "Yahoo Finance GC=F",
-      "sourceId": "yahoo-gcf",
-      "link": "https://www.usatoday.com/story/money/money-management/investing/2026/12/09/best-gold-iras-for-small-investors/93150772007/?.tsrc=rss",
-      "publishedAt": "2026-12-09T17:45:56.000Z",
-      "lang": "en",
-      "topics": [
-        "gold"
-      ]
-    },
-    {
-      "title": "Stock Market Midday, Dec. 9: Investors Await Fed Rate Decision and Chewy Soars Almost 30%",
-      "source": "Yahoo Finance GC=F",
-      "sourceId": "yahoo-gcf",
-      "link": "https://www.fool.com/coverage/stock-market-today/2026/12/09/stock-market-midday-dec-9-investors-await-fed-rate-decision-and-chewy-soars-almost-30/?.tsrc=rss",
-      "publishedAt": "2026-12-09T17:36:49.000Z",
-      "lang": "en",
-      "topics": [
-        "macro"
-      ]
-    },
-    {
-      "title": "Gold Gains Ahead Of Fed Rate Decision — Strategist Says It’s Making Him ‘A Little Nervous’",
-      "source": "Yahoo Finance GC=F",
-      "sourceId": "yahoo-gcf",
-      "link": "https://stocktwits.com/news-articles/markets/equity/gold-gains-ahead-of-fed-rate-decision-strategist-says-it-s-making-him-a-little-nervous/cN5kcgvR9wx?.tsrc=rss",
-      "publishedAt": "2026-12-09T17:31:51.000Z",
-      "lang": "en",
-      "topics": [
-        "gold",
-        "macro"
-      ]
-    },
-    {
-      "title": "Solana aims to get ahead of quantum threats, with Mastercard, Stripe, Coinbase on board",
-      "source": "CoinDesk",
-      "sourceId": "coindesk",
-      "link": "https://www.coindesk.com/business/2026/12/09/solana-aims-to-get-ahead-of-quantum-threats-with-mastercard-stripe-coinbase-on-board",
-      "publishedAt": "2026-12-09T17:23:14.000Z",
-      "lang": "en",
-      "topics": [
-        "altcoins",
-        "exchanges"
-      ]
-    },
-    {
-      "title": "Linux bajo alerta: descubren una falla de seguridad 8 años más antigua que Bitcoin",
-      "source": "CriptoNoticias",
-      "sourceId": "criptonoticias",
-      "link": "https://www.criptonoticias.com/seguridad-bitcoin/linux-alerta-descubren-falla-seguridad-bitcoin",
-      "publishedAt": "2026-12-09T17:19:51.000Z",
-      "lang": "es",
-      "topics": [
-        "btc"
-      ]
-    },
-    {
-      "title": "Cloudflare Stock Slides as Bitcoin Backers Fight FUD With FUD",
-      "source": "Decrypt",
-      "sourceId": "decrypt",
-      "link": "https://decrypt.co/384900/cloudflare-stock-slides-bitcoin-quantum-fud",
-      "publishedAt": "2026-12-09T17:19:04.000Z",
-      "lang": "en",
-      "topics": [
-        "btc"
       ]
     }
   ]
