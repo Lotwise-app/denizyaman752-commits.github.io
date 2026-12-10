@@ -1,7 +1,153 @@
 {
-  "fetchedAt": "2026-12-10T20:19:54.559Z",
+  "fetchedAt": "2026-12-10T21:46:03.235Z",
   "count": 100,
   "items": [
+    {
+      "title": "Coinbase sets January deadline for Bitcoin quantum security upgrades",
+      "source": "Cointelegraph",
+      "sourceId": "cointelegraph",
+      "link": "https://cointelegraph.com/news/coinbase-targets-january-deadline-to-protect-bitcoin-holdings-against-quantum-threats?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "publishedAt": "2026-12-10T21:29:16.000Z",
+      "lang": "en",
+      "topics": [
+        "btc",
+        "exchanges"
+      ]
+    },
+    {
+      "title": "BlackRock, Strategy e Blockstream lideram aliança de US$ 15 milhões para blindar Bitcoin contra IA e quântico",
+      "source": "Livecoins",
+      "sourceId": "livecoins",
+      "link": "https://livecoins.com.br/blackrock-strategy-e-blockstream-lideram-alianca-de-us-15-milhoes-para-blindar-bitcoin-contra-ia-e-quantico",
+      "publishedAt": "2026-12-10T21:17:52.000Z",
+      "lang": "pt",
+      "topics": [
+        "btc"
+      ]
+    },
+    {
+      "title": "Western Copper and Gold Sets Out First Detailed Casino Development Roadmap; Targets Major Licences by 2030",
+      "source": "Yahoo Finance GC=F",
+      "sourceId": "yahoo-gcf",
+      "link": "https://finance.yahoo.com/markets/commodities/articles/western-copper-gold-sets-first-211500520.html?.tsrc=rss",
+      "publishedAt": "2026-12-10T21:15:00.000Z",
+      "lang": "en",
+      "topics": [
+        "gold"
+      ]
+    },
+    {
+      "title": "Gold’s Immunity to Cyberattacks Is Becoming a Strategic Advantage",
+      "source": "Investing.com Commodities",
+      "sourceId": "investing-commodities",
+      "link": "https://www.investing.com/analysis/golds-immunity-to-cyberattacks-is-becoming-a-strategic-advantage-200693348",
+      "publishedAt": "2026-12-10T21:10:00.000Z",
+      "lang": "en",
+      "topics": [
+        "gold"
+      ]
+    },
+    {
+      "title": "Gold’s 33% Drawdown Raises Questions Over the Sustainability of Its Recovery",
+      "source": "Investing.com Commodities",
+      "sourceId": "investing-commodities",
+      "link": "https://www.investing.com/analysis/golds-33-drawdown-raises-questions-over-the-sustainability-of-its-recovery-200693347",
+      "publishedAt": "2026-12-10T21:05:00.000Z",
+      "lang": "en",
+      "topics": [
+        "gold"
+      ]
+    },
+    {
+      "title": "Revival Gold Completes CA$11.7 Million Private Placement With Strategic Investment",
+      "source": "Yahoo Finance GC=F",
+      "sourceId": "yahoo-gcf",
+      "link": "https://finance.yahoo.com/markets/stocks/articles/revival-gold-completes-ca-11-210439387.html?.tsrc=rss",
+      "publishedAt": "2026-12-10T21:04:39.000Z",
+      "lang": "en",
+      "topics": [
+        "gold"
+      ]
+    },
+    {
+      "title": "Solana ensaya una defensa para sus wallets ante la amenaza cuántica",
+      "source": "CriptoNoticias",
+      "sourceId": "criptonoticias",
+      "link": "https://www.criptonoticias.com/tecnologia/solana-ensaya-defensa-wallets-amenaza-cuantica",
+      "publishedAt": "2026-12-10T21:03:18.000Z",
+      "lang": "es",
+      "topics": [
+        "altcoins"
+      ]
+    },
+    {
+      "title": "«Quizás sobrevivamos» o «una absoluta locura»: Bitcoin ante una encrucijada",
+      "source": "CriptoNoticias",
+      "sourceId": "criptonoticias",
+      "link": "https://www.criptonoticias.com/tecnologia/sobrevivamos-absoluta-locura-bitcoin-encrucijada-criptografia-actualizacion",
+      "publishedAt": "2026-12-10T21:01:24.000Z",
+      "lang": "es",
+      "topics": [
+        "btc"
+      ]
+    },
+    {
+      "title": "Ethereum considers consensus overhaul in race against quantum threats",
+      "source": "Cointelegraph",
+      "sourceId": "cointelegraph",
+      "link": "https://cointelegraph.com/news/ethereum-considers-consensus-overhaul-in-race-against-quantum-threats?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "publishedAt": "2026-12-10T20:52:35.000Z",
+      "lang": "en",
+      "topics": [
+        "eth"
+      ]
+    },
+    {
+      "title": "Binance recebe nota A em avaliação anticorrupção da Transparência Internacional",
+      "source": "Livecoins",
+      "sourceId": "livecoins",
+      "link": "https://livecoins.com.br/binance-recebe-nota-a-em-avaliacao-anticorrupcao-da-transparencia-internacional",
+      "publishedAt": "2026-12-10T20:46:11.000Z",
+      "lang": "pt",
+      "topics": [
+        "exchanges"
+      ]
+    },
+    {
+      "title": "Nestlé confirms data breach as hackers demand $80 million in bitcoin, monero",
+      "source": "The Block",
+      "sourceId": "theblock",
+      "link": "https://www.theblock.co/news/business/2026-12-10-nestle-confirms-data-breach-hackers-demand-80-million-bitcoin-monero-454288",
+      "publishedAt": "2026-12-10T20:40:56.000Z",
+      "lang": "en",
+      "topics": [
+        "btc",
+        "exchanges"
+      ]
+    },
+    {
+      "title": "Your Gold ETF Has a Tax Surprise Most Retirees Don’t See Coming",
+      "source": "Yahoo Finance GC=F",
+      "sourceId": "yahoo-gcf",
+      "link": "https://247wallst.com/personal-finance/2026/12/10/your-gold-etf-has-a-tax-surprise-most-retirees-dont-see-coming/?.tsrc=rss",
+      "publishedAt": "2026-12-10T20:26:00.000Z",
+      "lang": "en",
+      "topics": [
+        "gold"
+      ]
+    },
+    {
+      "title": "Newmont Sinks 6% as Gold Slides Below $3,800 on Fed’s Rate-Hike Signal",
+      "source": "Yahoo Finance GC=F",
+      "sourceId": "yahoo-gcf",
+      "link": "https://www.tikr.com/blog/newmont-sinks-6-as-gold-slides-below-3800-on-feds-rate-hike-signal?ref=yahoofinance&tlnk=yf-261210-895q627x&.tsrc=rss",
+      "publishedAt": "2026-12-10T20:18:01.000Z",
+      "lang": "en",
+      "topics": [
+        "gold",
+        "macro"
+      ]
+    },
     {
       "title": "Ethereum, BNB Chain, Solana y otras redes: la batalla por la tokenización",
       "source": "CriptoNoticias",
@@ -202,6 +348,17 @@
       "lang": "de",
       "topics": [
         "btc"
+      ]
+    },
+    {
+      "title": "Gold’s Decline Raises Concerns as Spot Prices Lead Futures Lower",
+      "source": "Investing.com Commodities",
+      "sourceId": "investing-commodities",
+      "link": "https://www.investing.com/analysis/golds-decline-raises-concerns-as-spot-prices-lead-futures-lower-200693336",
+      "publishedAt": "2026-12-10T17:59:00.000Z",
+      "lang": "en",
+      "topics": [
+        "gold"
       ]
     },
     {
@@ -957,165 +1114,6 @@
       "lang": "en",
       "topics": [
         "gold"
-      ]
-    },
-    {
-      "title": "Silver Acadia Trenching Program Highlights Gold and VMS Potential at Goldstrike and Sedex",
-      "source": "Yahoo Finance GC=F",
-      "sourceId": "yahoo-gcf",
-      "link": "https://finance.yahoo.com/markets/commodities/articles/silver-acadia-trenching-program-highlights-120000581.html?.tsrc=rss",
-      "publishedAt": "2026-12-10T12:00:00.000Z",
-      "lang": "en",
-      "topics": [
-        "silver",
-        "gold"
-      ]
-    },
-    {
-      "title": "Signature Resources Reports High-Grade Gold Results Including 256 g/t Au Across Multiple Exploration Targets West of Lingman Lake Deposit",
-      "source": "Yahoo Finance GC=F",
-      "sourceId": "yahoo-gcf",
-      "link": "https://finance.yahoo.com/markets/commodities/articles/signature-resources-reports-high-grade-120000927.html?.tsrc=rss",
-      "publishedAt": "2026-12-10T12:00:00.000Z",
-      "lang": "en",
-      "topics": [
-        "gold"
-      ]
-    },
-    {
-      "title": "NexGold Announces Positive Feasibility Study Results and Updated Mineral Resource Estimate for the Goldboro Gold Project",
-      "source": "Yahoo Finance GC=F",
-      "sourceId": "yahoo-gcf",
-      "link": "https://finance.yahoo.com/markets/commodities/articles/nexgold-announces-positive-feasibility-study-120000920.html?.tsrc=rss",
-      "publishedAt": "2026-12-10T12:00:00.000Z",
-      "lang": "en",
-      "topics": [
-        "gold"
-      ]
-    },
-    {
-      "title": "Silver Dollar Drills 47.12 g/t Gold, 100 g/t Silver, and 1.06% Copper over 2.83 m Outside the Historic Resource Area at La Joya",
-      "source": "Yahoo Finance GC=F",
-      "sourceId": "yahoo-gcf",
-      "link": "https://finance.yahoo.com/markets/commodities/articles/silver-dollar-drills-47-12-120000673.html?.tsrc=rss",
-      "publishedAt": "2026-12-10T12:00:00.000Z",
-      "lang": "en",
-      "topics": [
-        "silver",
-        "gold",
-        "macro"
-      ]
-    },
-    {
-      "title": "Maple Gold Reports Final Douay Winter Results, Including 2.2 g/t Au over 35 m Within 1.1 g/t Au over 100 m in 200-m Down-Plunge Step-Out at Porphyry Central, Extending Higher-Grade System to Depth",
-      "source": "Yahoo Finance GC=F",
-      "sourceId": "yahoo-gcf",
-      "link": "https://finance.yahoo.com/markets/commodities/articles/maple-gold-reports-final-douay-120000026.html?.tsrc=rss",
-      "publishedAt": "2026-12-10T12:00:00.000Z",
-      "lang": "en",
-      "topics": [
-        "gold"
-      ]
-    },
-    {
-      "title": "Canterra Minerals Reports 12.3 g/t Au in Prospecting Samples at Hill Top and New Drill Targets at the Wilding Gold Project, Newfoundland",
-      "source": "Yahoo Finance GC=F",
-      "sourceId": "yahoo-gcf",
-      "link": "https://finance.yahoo.com/markets/commodities/articles/canterra-minerals-reports-12-3-120000007.html?.tsrc=rss",
-      "publishedAt": "2026-12-10T12:00:00.000Z",
-      "lang": "en",
-      "topics": [
-        "gold"
-      ]
-    },
-    {
-      "title": "Aya Gold & Silver Reports High-Grade Drill Results and New Native-Silver Zone at Boumadine",
-      "source": "Yahoo Finance GC=F",
-      "sourceId": "yahoo-gcf",
-      "link": "https://finance.yahoo.com/markets/commodities/articles/aya-gold-silver-reports-high-120000316.html?.tsrc=rss",
-      "publishedAt": "2026-12-10T12:00:00.000Z",
-      "lang": "en",
-      "topics": [
-        "silver",
-        "gold"
-      ]
-    },
-    {
-      "title": "Patagonia Gold Completes Acquisition of the Don Sixto Gold Project in Mendoza, Argentina",
-      "source": "Yahoo Finance GC=F",
-      "sourceId": "yahoo-gcf",
-      "link": "https://finance.yahoo.com/markets/commodities/articles/patagonia-gold-completes-acquisition-don-120000062.html?.tsrc=rss",
-      "publishedAt": "2026-12-10T12:00:00.000Z",
-      "lang": "en",
-      "topics": [
-        "gold"
-      ]
-    },
-    {
-      "title": "Dormant bitcoin address moves $28 million after 15 years",
-      "source": "CoinDesk",
-      "sourceId": "coindesk",
-      "link": "https://www.coindesk.com/markets/2026/12/10/dormant-bitcoin-address-moves-usd28-million-after-15-years",
-      "publishedAt": "2026-12-10T11:48:21.000Z",
-      "lang": "en",
-      "topics": [
-        "btc"
-      ]
-    },
-    {
-      "title": "Eldorado Gold Reports Inaugural 42.5 Million Tonne Inferred Mineral Resource Estimate at Saskatchewan Project",
-      "source": "Yahoo Finance GC=F",
-      "sourceId": "yahoo-gcf",
-      "link": "https://investorshub.advfn.com/market-news/article/41634/eldorado-gold-reports-inaugural-42-5-million-tonne-inferred-mineral-resource-estimate-at-saskatchewan-project?.tsrc=rss",
-      "publishedAt": "2026-12-10T11:45:44.000Z",
-      "lang": "en",
-      "topics": [
-        "gold"
-      ]
-    },
-    {
-      "title": "RPX Gold Appoints Sean Harvey as Director and Incoming Board Chair",
-      "source": "Yahoo Finance GC=F",
-      "sourceId": "yahoo-gcf",
-      "link": "https://finance.yahoo.com/markets/commodities/articles/rpx-gold-appoints-sean-harvey-114500218.html?.tsrc=rss",
-      "publishedAt": "2026-12-10T11:45:00.000Z",
-      "lang": "en",
-      "topics": [
-        "gold"
-      ]
-    },
-    {
-      "title": "EU Strikes Deal to Create Digital Euro, Ban 'No Cash' Signs",
-      "source": "Decrypt",
-      "sourceId": "decrypt",
-      "link": "https://decrypt.co/384930/eu-strikes-deal-to-create-digital-euro-ban-no-cash-signs",
-      "publishedAt": "2026-12-10T11:41:57.000Z",
-      "lang": "en",
-      "topics": [
-        "regulation"
-      ]
-    },
-    {
-      "title": "Bitcoin loses $50K as ‘all hawkish’ Fed meeting weighs on stock futures",
-      "source": "Cointelegraph",
-      "sourceId": "cointelegraph",
-      "link": "https://cointelegraph.com/markets/bitcoin-loses-50k-all-hawkish-fed-meeting-stock-futures?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-      "publishedAt": "2026-12-10T11:34:16.000Z",
-      "lang": "en",
-      "topics": [
-        "btc",
-        "macro"
-      ]
-    },
-    {
-      "title": "Хакер взломал портал Cardano-организации Intersect",
-      "source": "ForkLog",
-      "sourceId": "forklog",
-      "link": "https://forklog.com/haker-vzlomal-portal-cardano-organizatsii-intersect",
-      "publishedAt": "2026-12-10T11:30:00.000Z",
-      "lang": "ru",
-      "topics": [
-        "altcoins"
       ]
     },
     {
