@@ -1,7 +1,30 @@
 {
-  "fetchedAt": "2026-12-09T23:00:32.382Z",
+  "fetchedAt": "2026-12-10T00:33:21.305Z",
   "count": 100,
   "items": [
+    {
+      "title": "Proponen que los ETF de bitcoin retengan activos 180 días ante una bifurcación",
+      "source": "CriptoNoticias",
+      "sourceId": "criptonoticias",
+      "link": "https://www.criptonoticias.com/regulacion/proponen-etf-bitcoin-retengan-activos-180-dias-bifurcacion",
+      "publishedAt": "2026-12-10T00:14:12.000Z",
+      "lang": "es",
+      "topics": [
+        "btc"
+      ]
+    },
+    {
+      "title": "Solana convoca a Coinbase, Tether y Ledger para blindar su red del riesgo cuántico",
+      "source": "CriptoNoticias",
+      "sourceId": "criptonoticias",
+      "link": "https://www.criptonoticias.com/tecnologia/solana-coinbase-tether-ledger-blindar-riesgo-cuantico",
+      "publishedAt": "2026-12-09T23:19:56.000Z",
+      "lang": "es",
+      "topics": [
+        "altcoins",
+        "exchanges"
+      ]
+    },
     {
       "title": "SOL y ETH siguen bajo presión bajista pese al poco impacto del hackeo a Latitude",
       "source": "CriptoNoticias",
@@ -775,6 +798,18 @@
       ]
     },
     {
+      "title": "Gold Market at a Turning Point: Fed Policy Could Shape the Next Major Move",
+      "source": "Investing.com Commodities",
+      "sourceId": "investing-commodities",
+      "link": "https://www.investing.com/analysis/gold-market-at-a-turning-point-fed-policy-could-shape-the-next-major-move-200693226",
+      "publishedAt": "2026-12-09T16:06:00.000Z",
+      "lang": "en",
+      "topics": [
+        "gold",
+        "macro"
+      ]
+    },
+    {
       "title": "Mientras temes a la cuántica, la SEC deja tus bitcoin sin seguro frente a los robos de hoy",
       "source": "CriptoNoticias",
       "sourceId": "criptonoticias",
@@ -1097,40 +1132,6 @@
       "lang": "en",
       "topics": [
         "gold"
-      ]
-    },
-    {
-      "title": "The Economist asks if bitcoin is dead. Its record says otherwise",
-      "source": "CoinDesk",
-      "sourceId": "coindesk",
-      "link": "https://www.coindesk.com/daybook-us/2026/12/09/the-economist-asks-if-bitcoin-is-dead-its-record-says-otherwise",
-      "publishedAt": "2026-12-09T12:25:59.000Z",
-      "lang": "en",
-      "topics": [
-        "btc"
-      ]
-    },
-    {
-      "title": "Gold price today, Wednesday, December 9, 2026: Gold prices open lower ahead of widely expected Fed decision",
-      "source": "Yahoo Finance GC=F",
-      "sourceId": "yahoo-gcf",
-      "link": "https://finance.yahoo.com/personal-finance/investing/article/gold-price-today-wednesday-december-9-2026-gold-prices-open-lower-ahead-of-widely-expected-fed-decision-122106230.html?.tsrc=rss",
-      "publishedAt": "2026-12-09T12:19:59.000Z",
-      "lang": "en",
-      "topics": [
-        "gold",
-        "macro"
-      ]
-    },
-    {
-      "title": "Google reduce a 21 segundos el tiempo estimado de un ataque cuántico a Bitcoin",
-      "source": "CriptoNoticias",
-      "sourceId": "criptonoticias",
-      "link": "https://www.criptonoticias.com/seguridad-bitcoin/google-reduce-21-segundos-tiempo-ataque-cuantico-bitcoin",
-      "publishedAt": "2026-12-09T12:13:03.000Z",
-      "lang": "es",
-      "topics": [
-        "btc"
       ]
     }
   ]
