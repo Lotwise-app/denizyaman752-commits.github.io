@@ -1,7 +1,30 @@
 {
-  "fetchedAt": "2026-12-10T00:33:21.305Z",
+  "fetchedAt": "2026-12-10T02:46:41.441Z",
   "count": 100,
   "items": [
+    {
+      "title": "Gold prices mixed as Fed signals further rate hikes, investors await CPI data",
+      "source": "Yahoo Finance GC=F",
+      "sourceId": "yahoo-gcf",
+      "link": "https://finance.yahoo.com/markets/commodities/articles/gold-prices-mixed-fed-signals-015912115.html?.tsrc=rss",
+      "publishedAt": "2026-12-10T01:59:12.000Z",
+      "lang": "en",
+      "topics": [
+        "gold",
+        "macro"
+      ]
+    },
+    {
+      "title": "Horizon Gold targets first gold at Gum Creek in 2028",
+      "source": "Yahoo Finance GC=F",
+      "sourceId": "yahoo-gcf",
+      "link": "https://finance.yahoo.com/video/horizon-gold-targets-first-gold-015031227.html?.tsrc=rss",
+      "publishedAt": "2026-12-10T01:50:31.000Z",
+      "lang": "en",
+      "topics": [
+        "gold"
+      ]
+    },
     {
       "title": "Proponen que los ETF de bitcoin retengan activos 180 días ante una bifurcación",
       "source": "CriptoNoticias",
@@ -1106,28 +1129,6 @@
       "source": "Yahoo Finance GC=F",
       "sourceId": "yahoo-gcf",
       "link": "https://finance.yahoo.com/markets/commodities/articles/sitka-gold-drills-141-0-123000518.html?.tsrc=rss",
-      "publishedAt": "2026-12-09T12:30:00.000Z",
-      "lang": "en",
-      "topics": [
-        "gold"
-      ]
-    },
-    {
-      "title": "Geomorphic AI Congratulates Daura Gold on High-Grade Gold Discovery at La Flora, Argentina - 26.35 Metres at 18.40 g/t Gold in First Drill Program",
-      "source": "Yahoo Finance GC=F",
-      "sourceId": "yahoo-gcf",
-      "link": "https://finance.yahoo.com/markets/commodities/articles/geomorphic-ai-congratulates-daura-gold-123000772.html?.tsrc=rss",
-      "publishedAt": "2026-12-09T12:30:00.000Z",
-      "lang": "en",
-      "topics": [
-        "gold"
-      ]
-    },
-    {
-      "title": "Omineca Till Sampling Returns 136 Gold Grains, including 116 Pristine Grains, Pointing to a Nearby Lode Gold Source at the Wingdam Hard Rock Discovery",
-      "source": "Yahoo Finance GC=F",
-      "sourceId": "yahoo-gcf",
-      "link": "https://finance.yahoo.com/markets/commodities/articles/omineca-till-sampling-returns-136-123000249.html?.tsrc=rss",
       "publishedAt": "2026-12-09T12:30:00.000Z",
       "lang": "en",
       "topics": [
