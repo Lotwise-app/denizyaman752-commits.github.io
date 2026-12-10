@@ -1,7 +1,96 @@
 {
-  "fetchedAt": "2026-12-10T04:37:58.432Z",
+  "fetchedAt": "2026-12-10T06:40:40.043Z",
   "count": 100,
   "items": [
+    {
+      "title": "117,50 Euroluk Bitcoin Cihazı 157 Bin Dolarlık Ödülü Kazanabilir mi?",
+      "source": "Koin Bülteni",
+      "sourceId": "koinbulteni",
+      "link": "https://koinbulteni.com/11750-euroluk-bitcoin-cihazi-157-bin-dolarlik-odulu-kazanabilir-mi-294600.html",
+      "publishedAt": "2026-12-10T06:30:00.000Z",
+      "lang": "tr",
+      "topics": [
+        "btc"
+      ]
+    },
+    {
+      "title": "Bitcoin ve Altcoinler Ne Durumda: Piyasalara Genel Bakış (10 Aralık 2026)",
+      "source": "Koin Bülteni",
+      "sourceId": "koinbulteni",
+      "link": "https://koinbulteni.com/bitcoin-ve-altcoinler-ne-durumda-piyasalara-genel-bakis-10-aralik-2026-294596.html",
+      "publishedAt": "2026-12-10T06:15:00.000Z",
+      "lang": "tr",
+      "topics": [
+        "btc"
+      ]
+    },
+    {
+      "title": "This $137 desktop bitcoin miner offers a one-in-25,400 annual shot at $150,000",
+      "source": "CoinDesk",
+      "sourceId": "coindesk",
+      "link": "https://www.coindesk.com/tech/2026/12/10/this-usd137-desktop-bitcoin-miner-offers-a-one-in-25-400-annual-shot-at-usd150-000",
+      "publishedAt": "2026-12-10T06:03:54.000Z",
+      "lang": "en",
+      "topics": [
+        "btc"
+      ]
+    },
+    {
+      "title": "New Lummis bill would bar bitcoin ETFs from ditching coins after a quantum fork",
+      "source": "CoinDesk",
+      "sourceId": "coindesk",
+      "link": "https://www.coindesk.com/markets/2026/12/10/new-lummis-bill-would-bar-bitcoin-etfs-from-ditching-coins-after-a-quantum-fork",
+      "publishedAt": "2026-12-10T05:55:04.000Z",
+      "lang": "en",
+      "topics": [
+        "btc"
+      ]
+    },
+    {
+      "title": "ФРС повысила ставку до 4–4,25%. Биткоин и Ethereum отступили после решения",
+      "source": "ForkLog",
+      "sourceId": "forklog",
+      "link": "https://forklog.com/news/frs-povysila-stavku-do-4-4-25-bitkoin-i-ethereum-otstupili-posle-resheniya",
+      "publishedAt": "2026-12-10T05:52:52.000Z",
+      "lang": "ru",
+      "topics": [
+        "eth"
+      ]
+    },
+    {
+      "title": "15 Yılı Aşkın Süredir Uyuyan Bitcoin Cüzdanı Uyandı: 28 Milyon Dolarlık Hareket",
+      "source": "Koin Bülteni",
+      "sourceId": "koinbulteni",
+      "link": "https://koinbulteni.com/15-yili-askin-suredir-uyuyan-bitcoin-cuzdani-uyandi-28-milyon-dolarlik-hareket-294592.html",
+      "publishedAt": "2026-12-10T05:38:36.000Z",
+      "lang": "tr",
+      "topics": [
+        "btc"
+      ]
+    },
+    {
+      "title": "CryptoQuant says Bitcoin’s quantum upgrade could take all of 2027 or longer, 83 crypto firms join forces on post-quantum security, and more",
+      "source": "The Block",
+      "sourceId": "theblock",
+      "link": "https://www.theblock.co/newsletters/the-daily/2026-12-10-cryptoquant-bitcoin-quantum-upgrade-2027-or-longer-83-crypto-firms-post-quantum-security-more-news-453114",
+      "publishedAt": "2026-12-10T05:20:00.000Z",
+      "lang": "en",
+      "topics": [
+        "btc"
+      ]
+    },
+    {
+      "title": "Bitcoin falls back to $49,000 ahead of U.S. CPI inflation report",
+      "source": "CoinDesk",
+      "sourceId": "coindesk",
+      "link": "https://www.coindesk.com/markets/2026/12/10/bitcoin-falls-back-to-usd49-000-ahead-of-u-s-cpi-inflation-report",
+      "publishedAt": "2026-12-10T04:48:57.000Z",
+      "lang": "en",
+      "topics": [
+        "btc",
+        "macro"
+      ]
+    },
     {
       "title": "SEC’s Trading and Markets Division to prioritize framework for self-custodial wallets",
       "source": "The Block",
@@ -1044,96 +1133,6 @@
       "lang": "en",
       "topics": [
         "btc"
-      ]
-    },
-    {
-      "title": "Ethereum Foundation, Bitmine back decentralization policy group as regulators debate DeFi",
-      "source": "Cointelegraph",
-      "sourceId": "cointelegraph",
-      "link": "https://cointelegraph.com/news/ethereum-foundation-bitmine-back-decentralization-research-center-2027?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-      "publishedAt": "2026-12-09T13:30:00.000Z",
-      "lang": "en",
-      "topics": [
-        "eth"
-      ]
-    },
-    {
-      "title": "Los bancos ya ofrecen bitcoin: qué cambia (y qué no) para el inversor",
-      "source": "CriptoNoticias",
-      "sourceId": "criptonoticias",
-      "link": "https://www.criptonoticias.com/comunidad/adopcion/bancos-ofrecen-bitcoin-cambia-no-inversor",
-      "publishedAt": "2026-12-09T13:24:15.000Z",
-      "lang": "es",
-      "topics": [
-        "btc"
-      ]
-    },
-    {
-      "title": "The Economist’in yeni Bitcoin eleştirisi kripto paranın geçmişteki rekor rallilerini yeniden gündeme taşıdı",
-      "source": "BTC Haber",
-      "sourceId": "btchaber",
-      "link": "https://www.btchaber.com/the-economistin-yeni-bitcoin-elestirisi-kripto-paranin-gecmisteki-rekor-rallilerini-yeniden-gundeme-tasidi",
-      "publishedAt": "2026-12-09T13:18:37.000Z",
-      "lang": "tr",
-      "topics": [
-        "btc"
-      ]
-    },
-    {
-      "title": "Google researchers model 21-second quantum-computer attack on Bitcoin keys. But the machines don't exist",
-      "source": "CoinDesk",
-      "sourceId": "coindesk",
-      "link": "https://www.coindesk.com/tech/2026/12/09/google-researchers-model-21-second-quantum-computer-attack-on-bitcoin-keys-but-the-machines-don-t-exist",
-      "publishedAt": "2026-12-09T13:13:39.000Z",
-      "lang": "en",
-      "topics": [
-        "btc"
-      ]
-    },
-    {
-      "title": "XRP bajo la lupa: defensa cuántica, problemas con los préstamos y 3 escenarios de precio",
-      "source": "CriptoNoticias",
-      "sourceId": "criptonoticias",
-      "link": "https://www.criptonoticias.com/mercados/xrp-lupa-defensa-cuantica-problemas-prestamos-precio",
-      "publishedAt": "2026-12-09T13:12:25.000Z",
-      "lang": "es",
-      "topics": [
-        "altcoins"
-      ]
-    },
-    {
-      "title": "Live updates: Bitcoin slips to $50,000 after Fed hikes, points to further rate increases",
-      "source": "CoinDesk",
-      "sourceId": "coindesk",
-      "link": "https://www.coindesk.com/tech/2026/12/09/live-updates-bitcoin-challenges-usd50-000-ahead-of-fed-rate-hike",
-      "publishedAt": "2026-12-09T13:02:02.000Z",
-      "lang": "en",
-      "topics": [
-        "btc",
-        "macro"
-      ]
-    },
-    {
-      "title": "Born2trade's 2027 market outlook: S&P 500, Nasdaq 100, gold and USD/JPY",
-      "source": "Yahoo Finance GC=F",
-      "sourceId": "yahoo-gcf",
-      "link": "https://finance.yahoo.com/markets/stocks/articles/born2trades-2027-market-outlook-p-130200069.html?.tsrc=rss",
-      "publishedAt": "2026-12-09T13:02:00.000Z",
-      "lang": "en",
-      "topics": [
-        "gold"
-      ]
-    },
-    {
-      "title": "Crossroads Gold Completes First Drilling at Steiglitz in 16 Years and Applies for 89km2 Rocky Point Exploration Licence in Victoria, Australia",
-      "source": "Yahoo Finance GC=F",
-      "sourceId": "yahoo-gcf",
-      "link": "https://finance.yahoo.com/markets/commodities/articles/crossroads-gold-completes-first-drilling-130000963.html?.tsrc=rss",
-      "publishedAt": "2026-12-09T13:00:00.000Z",
-      "lang": "en",
-      "topics": [
-        "gold",
-        "regulation"
       ]
     }
   ]
