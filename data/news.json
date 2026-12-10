@@ -1,7 +1,30 @@
 {
-  "fetchedAt": "2026-12-10T02:46:41.441Z",
+  "fetchedAt": "2026-12-10T04:37:58.432Z",
   "count": 100,
   "items": [
+    {
+      "title": "SEC’s Trading and Markets Division to prioritize framework for self-custodial wallets",
+      "source": "The Block",
+      "sourceId": "theblock",
+      "link": "https://www.theblock.co/news/regulation/2026-12-09-sec-framework-for-self-custodial-wallets-453156",
+      "publishedAt": "2026-12-10T03:17:20.000Z",
+      "lang": "en",
+      "topics": [
+        "regulation"
+      ]
+    },
+    {
+      "title": "Binance’den Bu 2 Altcoin İçin Listeleme: Yeni İşlem Çiftleri Ekleniyor!",
+      "source": "Koin Bülteni",
+      "sourceId": "koinbulteni",
+      "link": "https://koinbulteni.com/binanceden-bu-2-altcoin-icin-listeleme-yeni-islem-ciftleri-ekleniyor-294588.html",
+      "publishedAt": "2026-12-10T03:03:14.000Z",
+      "lang": "tr",
+      "topics": [
+        "altcoins",
+        "exchanges"
+      ]
+    },
     {
       "title": "Gold prices mixed as Fed signals further rate hikes, investors await CPI data",
       "source": "Yahoo Finance GC=F",
@@ -1111,28 +1134,6 @@
       "topics": [
         "gold",
         "regulation"
-      ]
-    },
-    {
-      "title": "Forge Resources Announces Intention to Spin-Out Yukon Alotta Gold-Copper Project with Signing of LOI",
-      "source": "Yahoo Finance GC=F",
-      "sourceId": "yahoo-gcf",
-      "link": "https://finance.yahoo.com/markets/stocks/articles/forge-resources-announces-intention-spin-123000943.html?.tsrc=rss",
-      "publishedAt": "2026-12-09T12:30:00.000Z",
-      "lang": "en",
-      "topics": [
-        "gold"
-      ]
-    },
-    {
-      "title": "Sitka Gold Drills 141.0 Metres of 1.00 g/t Gold from Surface, Including 44.2 Metres of 2.09 g/t Gold, at the Rhosgobel Deposit, RC Gold Project, Yukon",
-      "source": "Yahoo Finance GC=F",
-      "sourceId": "yahoo-gcf",
-      "link": "https://finance.yahoo.com/markets/commodities/articles/sitka-gold-drills-141-0-123000518.html?.tsrc=rss",
-      "publishedAt": "2026-12-09T12:30:00.000Z",
-      "lang": "en",
-      "topics": [
-        "gold"
       ]
     }
   ]
