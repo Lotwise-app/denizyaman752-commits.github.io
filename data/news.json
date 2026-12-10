@@ -1,7 +1,74 @@
 {
-  "fetchedAt": "2026-12-10T21:46:03.235Z",
+  "fetchedAt": "2026-12-10T23:04:59.139Z",
   "count": 100,
   "items": [
+    {
+      "title": "Buterin propone cambios para dar más libertad a Bitcoin ante la amenaza cuántica",
+      "source": "CriptoNoticias",
+      "sourceId": "criptonoticias",
+      "link": "https://www.criptonoticias.com/tecnologia/buterin-propone-cambios-bitcoin-amenaza-cuantica",
+      "publishedAt": "2026-12-10T22:41:23.000Z",
+      "lang": "es",
+      "topics": [
+        "btc"
+      ]
+    },
+    {
+      "title": "Justiça nomeia watchdog na Brasil Bitcoin, mas não compromete atuação de administradores",
+      "source": "Livecoins",
+      "sourceId": "livecoins",
+      "link": "https://livecoins.com.br/justica-nomeia-watchdog-na-brasil-bitcoin-mas-nao-compromete-atuacao-de-administradores",
+      "publishedAt": "2026-12-10T22:40:16.000Z",
+      "lang": "pt",
+      "topics": [
+        "btc"
+      ]
+    },
+    {
+      "title": "Stock Market Today, Dec. 10: Stocks Tumble as Hot Inflation Data and AI Spending Doubts Weigh on Markets",
+      "source": "Yahoo Finance GC=F",
+      "sourceId": "yahoo-gcf",
+      "link": "https://www.fool.com/coverage/stock-market-today/2026/12/10/stock-market-today-dec-10-stocks-tumble-as-hot-inflation-data-and-ai-spending-doubts-weigh-on-markets/?.tsrc=rss",
+      "publishedAt": "2026-12-10T22:36:41.000Z",
+      "lang": "en",
+      "topics": [
+        "macro"
+      ]
+    },
+    {
+      "title": "Nestlé confirma filtración de datos tras exigencia de rescate en bitcoin",
+      "source": "CriptoNoticias",
+      "sourceId": "criptonoticias",
+      "link": "https://www.criptonoticias.com/seguridad-bitcoin/nestle-confirma-filtracion-datos-tras-exigencia-rescate-bitcoin",
+      "publishedAt": "2026-12-10T22:27:48.000Z",
+      "lang": "es",
+      "topics": [
+        "btc"
+      ]
+    },
+    {
+      "title": "Bitcoin Düşerken Bu Altcoin Beş Günde Yüzde 60 Yükseldi: Zincir Üstünde Farklı Tablo",
+      "source": "Koin Bülteni",
+      "sourceId": "koinbulteni",
+      "link": "https://koinbulteni.com/bitcoin-duserken-bu-altcoin-bes-gunde-yuzde-60-yukseldi-zincir-ustunde-farkli-tablo-294680.html",
+      "publishedAt": "2026-12-10T22:11:50.000Z",
+      "lang": "tr",
+      "topics": [
+        "btc",
+        "altcoins"
+      ]
+    },
+    {
+      "title": "IAMGOLD Announces Results of Côté Gold Technical Report: Mineral Reserves up 93% to 13.6 Moz, Mine Life Extended to 35 Years",
+      "source": "Yahoo Finance GC=F",
+      "sourceId": "yahoo-gcf",
+      "link": "https://finance.yahoo.com/markets/commodities/articles/iamgold-announces-results-c-t-220000689.html?.tsrc=rss",
+      "publishedAt": "2026-12-10T22:00:00.000Z",
+      "lang": "en",
+      "topics": [
+        "gold"
+      ]
+    },
     {
       "title": "Coinbase sets January deadline for Bitcoin quantum security upgrades",
       "source": "Cointelegraph",
@@ -92,7 +159,7 @@
       ]
     },
     {
-      "title": "Ethereum considers consensus overhaul in race against quantum threats",
+      "title": "Ethereum weighs greater power for large validators to counter quantum threats",
       "source": "Cointelegraph",
       "sourceId": "cointelegraph",
       "link": "https://cointelegraph.com/news/ethereum-considers-consensus-overhaul-in-race-against-quantum-threats?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
@@ -1048,72 +1115,6 @@
       "lang": "tr",
       "topics": [
         "eth"
-      ]
-    },
-    {
-      "title": "Tiger Gold Intersects 467.2 m @ 0.5 g/t Au from Surface, Including 6 m at 1.4 g/t Au, at Ceibal",
-      "source": "Yahoo Finance GC=F",
-      "sourceId": "yahoo-gcf",
-      "link": "https://finance.yahoo.com/markets/commodities/articles/tiger-gold-intersects-467-2-123000126.html?.tsrc=rss",
-      "publishedAt": "2026-12-10T12:30:00.000Z",
-      "lang": "en",
-      "topics": [
-        "gold"
-      ]
-    },
-    {
-      "title": "Kripto Borsalarında 1,1 Trilyon Dolarlık İşlem: Bu Piyasa Hacimde Ethereum’u Geçti",
-      "source": "Koin Bülteni",
-      "sourceId": "koinbulteni",
-      "link": "https://koinbulteni.com/kripto-borsalarinda-11-trilyon-dolarlik-islem-bu-piyasa-hacimde-ethereumu-gecti-294620.html",
-      "publishedAt": "2026-12-10T12:28:49.000Z",
-      "lang": "tr",
-      "topics": [
-        "eth"
-      ]
-    },
-    {
-      "title": "Bitcoin traders still have their seat belts on",
-      "source": "CoinDesk",
-      "sourceId": "coindesk",
-      "link": "https://www.coindesk.com/daybook-us/2026/12/10/bitcoin-traders-still-have-their-seat-belts-on",
-      "publishedAt": "2026-12-10T12:22:25.000Z",
-      "lang": "en",
-      "topics": [
-        "btc"
-      ]
-    },
-    {
-      "title": "¿Bitcoin ya tocó fondo? Lo que revelan 4 informes sobre el mercado",
-      "source": "CriptoNoticias",
-      "sourceId": "criptonoticias",
-      "link": "https://www.criptonoticias.com/mercados/bitcoin-toco-fondo-revelan-4-informes",
-      "publishedAt": "2026-12-10T12:22:14.000Z",
-      "lang": "es",
-      "topics": [
-        "btc"
-      ]
-    },
-    {
-      "title": "Gold’s Rebound Now Matches 2013’s, Almost to the Percent",
-      "source": "Investing.com Commodities",
-      "sourceId": "investing-commodities",
-      "link": "https://www.investing.com/analysis/golds-rebound-now-matches-2013s-almost-to-the-percent-200693310",
-      "publishedAt": "2026-12-10T12:10:00.000Z",
-      "lang": "en",
-      "topics": [
-        "gold"
-      ]
-    },
-    {
-      "title": "Nuvau Grows Thundermine from a Historical Gold Showing into an Extensive High-Grade Gold System at Matagami; Latest 2026 Results Include 110.60 g/t Au over 1.25 m and 67.61 g/t Au over 1.40 m",
-      "source": "Yahoo Finance GC=F",
-      "sourceId": "yahoo-gcf",
-      "link": "https://finance.yahoo.com/markets/commodities/articles/nuvau-grows-thundermine-historical-gold-120600113.html?.tsrc=rss",
-      "publishedAt": "2026-12-10T12:06:00.000Z",
-      "lang": "en",
-      "topics": [
-        "gold"
       ]
     },
     {
