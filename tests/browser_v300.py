@@ -202,6 +202,7 @@ def run_v300(pw, BASE, check, route_apis, route_pro, FAKE_WS, art_dir=None):
         check(sub and "Trading lernen" not in sub and (lang or sub == "Learn trading. Without risking real money."), f"home {lang or 'en/'}: translated sub-line ({sub})")
         if lang == "ar/":
             check(pg.evaluate("document.documentElement.dir") == "rtl", "home ar: RTL")
+            check(pg.evaluate("getComputedStyle(document.querySelector('#heroTitle .tagline')).direction") == "ltr", "home ar: English brand line kept left-to-right (no flipped full stop)")
             if art_dir:
                 shot(pg, "v300-home-ar-rtl-390")
         ctx.close()

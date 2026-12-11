@@ -48,6 +48,7 @@ body{margin:0;font:16px/1.6 var(--lw-font);overflow-x:clip}
 .hero h1{margin:0;line-height:1.05;letter-spacing:-.02em}
 .hero .brandline{display:block;color:var(--lw-green);font:800 clamp(15px,1.6vw,18px)/1.2 var(--lw-font);letter-spacing:.24em;margin-bottom:var(--lw-space-4)}
 .hero .tagline{display:block;color:var(--lw-white);font-size:var(--lw-fs-3xl);font-weight:800}
+[dir=rtl] .hero .brandline,[dir=rtl] .hero .tagline{text-align:right}
 .hero .sub{margin:var(--lw-space-4) 0 0;color:var(--lw-white);font-size:clamp(19px,2.2vw,24px);font-weight:600;line-height:1.35}
 .hero .lead{margin:var(--lw-space-4) 0 0;color:var(--lw-grey);font-size:17px;max-width:600px}
 .ctas{display:flex;flex-wrap:wrap;gap:var(--lw-space-3);margin-top:var(--lw-space-6)}
@@ -124,7 +125,7 @@ html[dir="rtl"] .hero,html[dir="rtl"] .feature,html[dir="rtl"] .section-head{tex
 <main class="wrap" id="main">
   <section class="hero" aria-labelledby="heroTitle">
     <div>
-      <h1 id="heroTitle"><span class="brandline">LOTWISE</span><span class="tagline">Learn. Practice. Improve.</span></h1>
+      <h1 id="heroTitle"><span class="brandline" dir="ltr">LOTWISE</span><span class="tagline" dir="ltr" lang="en">Learn. Practice. Improve.</span></h1>
       <p class="sub" data-i18n="heroSub">Trading lernen. Ohne echtes Geld zu riskieren.</p>
       <p class="lead" data-i18n="heroLead">Positionsgröße berechnen, mit virtuellem Geld auf Live- und historischen Charts üben und Trades im Journal auswerten. Alles läuft in deinem Browser.</p>
       <div class="ctas">
