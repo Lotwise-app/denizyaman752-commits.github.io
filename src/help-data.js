@@ -6014,5 +6014,2720 @@ var LOTWISE_HELP_DATA = [
       "cfd-costs",
       "which-session"
     ]
+  },
+  {
+    "id": "kn-trading-exchange-broker",
+    "q": {
+      "en": "Trading, exchange and broker",
+      "de": "Trading, Börse und Broker",
+      "tr": "Trading, borsa ve aracı kurum",
+      "ar": "التداول والبورصة والوسيط",
+      "es": "Trading, bolsa y bróker",
+      "ru": "Трейдинг, биржа и брокер",
+      "pt": "Trading, bolsa e corretora"
+    },
+    "a": {
+      "en": "An exchange is the marketplace where orders are matched. A broker gives you access – it passes your order on or, as with most CFD brokers, is your counterparty itself.",
+      "de": "Eine Börse (Exchange) ist der Marktplatz, auf dem Orders zusammengeführt werden. Ein Broker gibt dir Zugang – er leitet deine Order weiter oder ist, wie bei den meisten CFD-Brokern, selbst dein Gegenüber.",
+      "tr": "Borsa (exchange), emirlerin eşleştiği pazar yeridir. Aracı kurum (broker) sana erişim sağlar – emrini iletir ya da çoğu CFD aracısında olduğu gibi karşı tarafın kendisidir.",
+      "ar": "البورصة (Exchange) هي السوق التي تُطابَق فيها الأوامر. الوسيط (Broker) يمنحك الوصول – ينقل أمرك أو يكون هو الطرف المقابل كما لدى معظم وسطاء CFD.",
+      "es": "Una bolsa (exchange) es el mercado donde se emparejan las órdenes. Un bróker te da acceso: transmite tu orden o, como la mayoría de brókers de CFD, es tu contraparte.",
+      "ru": "Биржа (exchange) – площадка, где сводятся заявки. Брокер даёт доступ: передаёт вашу заявку дальше или, как большинство CFD-брокеров, сам является вашим контрагентом.",
+      "pt": "Uma bolsa (exchange) é o mercado onde as ordens se encontram. A corretora (broker) dá acesso: repassa a sua ordem ou, como a maioria das corretoras de CFD, é a própria contraparte."
+    },
+    "keywords": {
+      "en": [
+        "trading",
+        "exchange",
+        "broker",
+        "market",
+        "maker",
+        "order",
+        "book",
+        "counterparty",
+        "regulation"
+      ],
+      "de": [
+        "trading",
+        "börse",
+        "broker",
+        "market",
+        "maker",
+        "orderbuch",
+        "gegenpartei",
+        "regulierung"
+      ],
+      "tr": [
+        "trading",
+        "borsa",
+        "aracı",
+        "kurum",
+        "piyasa",
+        "yapıcı",
+        "emir",
+        "defteri",
+        "karşı",
+        "taraf",
+        "düzenleme"
+      ],
+      "ar": [
+        "التداول",
+        "والبورصة",
+        "والوسيط",
+        "بورصة",
+        "وسيط",
+        "صانع",
+        "سوق",
+        "دفتر",
+        "أوامر",
+        "طرف",
+        "مقابل",
+        "تنظيم"
+      ],
+      "es": [
+        "trading",
+        "bolsa",
+        "bróker",
+        "creador",
+        "mercado",
+        "libro",
+        "órdenes",
+        "contraparte",
+        "regulación"
+      ],
+      "ru": [
+        "трейдинг",
+        "биржа",
+        "брокер",
+        "маркетмейкер",
+        "стакан",
+        "контрагент",
+        "регулирование"
+      ],
+      "pt": [
+        "trading",
+        "bolsa",
+        "corretora",
+        "formador",
+        "mercado",
+        "livro",
+        "ofertas",
+        "contraparte",
+        "regulação"
+      ]
+    },
+    "link": {
+      "path": "/knowledge/trading-exchange-broker/",
+      "label": {
+        "en": "Full lesson →",
+        "de": "Ganze Lektion →",
+        "tr": "Tüm ders →",
+        "ar": "الدرس كاملًا ←",
+        "es": "Lección completa →",
+        "ru": "Полный урок →",
+        "pt": "Lição completa →"
+      }
+    },
+    "related": [
+      "kn-cfd",
+      "kn-cryptocurrencies",
+      "kn-market-price-order-types"
+    ]
+  },
+  {
+    "id": "kn-cfd",
+    "q": {
+      "en": "CFD (contract for difference)",
+      "de": "CFD (Differenzkontrakt)",
+      "tr": "CFD (fark sözleşmesi)",
+      "ar": "عقد الفروقات (CFD)",
+      "es": "CFD (contrato por diferencia)",
+      "ru": "CFD (контракт на разницу)",
+      "pt": "CFD (contrato por diferença)"
+    },
+    "a": {
+      "en": "A CFD is a contract with a broker that pays the price change of an asset. You never own the asset; you trade with margin (leverage). In the EU and UK, retail CFDs have leverage limits and negative-balance protection.",
+      "de": "Ein CFD ist ein Vertrag mit einem Broker, der die Kursänderung eines Basiswerts auszahlt. Du besitzt den Basiswert nie; du handelst mit Margin (Hebel). In EU und UK gelten für Privatkunden Hebelgrenzen und Nachschusspflicht-Schutz.",
+      "tr": "CFD, bir varlığın fiyat değişimini ödeyen aracı kurumla yapılan sözleşmedir. Varlığa hiç sahip olmazsın; teminatla (kaldıraç) işlem yaparsın. AB ve İngiltere'de bireysel CFD'lerde kaldıraç sınırları ve negatif bakiye koruması vardır.",
+      "ar": "عقد الفروقات اتفاق مع وسيط يدفع تغيّر سعر أصل ما. لا تمتلك الأصل أبدًا، وتتداول بالهامش (رافعة). في الاتحاد الأوروبي والمملكة المتحدة توجد حدود للرافعة وحماية من الرصيد السالب لعملاء التجزئة.",
+      "es": "Un CFD es un contrato con un bróker que paga la variación de precio de un activo. Nunca posees el activo; operas con margen (apalancamiento). En la UE y el Reino Unido hay límites de apalancamiento y protección frente a saldo negativo para minoristas.",
+      "ru": "CFD – договор с брокером, который выплачивает изменение цены актива. Вы не владеете активом и торгуете с маржой (плечом). В ЕС и Великобритании для розничных клиентов действуют лимиты плеча и защита от отрицательного баланса.",
+      "pt": "Um CFD é um contrato com uma corretora que paga a variação de preço de um ativo. Você nunca possui o ativo; opera com margem (alavancagem). Na UE e no Reino Unido há limites de alavancagem e proteção contra saldo negativo para o varejo."
+    },
+    "keywords": {
+      "en": [
+        "cfd",
+        "contract",
+        "difference",
+        "leverage",
+        "margin",
+        "negative",
+        "balance",
+        "protection",
+        "esma"
+      ],
+      "de": [
+        "cfd",
+        "differenzkontrakt",
+        "hebel",
+        "margin",
+        "nachschusspflicht",
+        "esma"
+      ],
+      "tr": [
+        "cfd",
+        "fark",
+        "sözleşmesi",
+        "kaldıraç",
+        "teminat",
+        "negatif",
+        "bakiye",
+        "esma"
+      ],
+      "ar": [
+        "عقد",
+        "الفروقات",
+        "cfd",
+        "فروقات",
+        "رافعة",
+        "هامش",
+        "رصيد",
+        "سالب",
+        "esma"
+      ],
+      "es": [
+        "cfd",
+        "contrato",
+        "por",
+        "diferencia",
+        "apalancamiento",
+        "margen",
+        "saldo",
+        "negativo",
+        "esma"
+      ],
+      "ru": [
+        "cfd",
+        "контракт",
+        "на",
+        "разницу",
+        "плечо",
+        "маржа",
+        "отрицательный",
+        "баланс",
+        "esma"
+      ],
+      "pt": [
+        "cfd",
+        "contrato",
+        "por",
+        "diferença",
+        "alavancagem",
+        "margem",
+        "saldo",
+        "negativo",
+        "esma"
+      ]
+    },
+    "link": {
+      "path": "/knowledge/cfd/",
+      "label": {
+        "en": "Full lesson →",
+        "de": "Ganze Lektion →",
+        "tr": "Tüm ders →",
+        "ar": "الدرس كاملًا ←",
+        "es": "Lección completa →",
+        "ru": "Полный урок →",
+        "pt": "Lição completa →"
+      }
+    },
+    "related": [
+      "kn-leverage",
+      "kn-margin",
+      "kn-swap-overnight"
+    ]
+  },
+  {
+    "id": "kn-forex",
+    "q": {
+      "en": "Forex (currency trading)",
+      "de": "Forex (Devisenhandel)",
+      "tr": "Forex (döviz ticareti)",
+      "ar": "الفوركس (تداول العملات)",
+      "es": "Forex (mercado de divisas)",
+      "ru": "Форекс (валютный рынок)",
+      "pt": "Forex (mercado de câmbio)"
+    },
+    "a": {
+      "en": "Forex is the trading of one currency against another, quoted as a pair such as EURUSD. The first currency is the base, the second the quote. Price changes are counted in pips.",
+      "de": "Forex ist der Handel einer Währung gegen eine andere, notiert als Paar wie EURUSD. Die erste Währung ist die Basis, die zweite die Kurswährung. Kursänderungen zählt man in Pips.",
+      "tr": "Forex, bir para biriminin diğerine karşı alınıp satılmasıdır; EURUSD gibi çift olarak kote edilir. İlki baz, ikincisi karşı para birimidir. Fiyat değişimi pip ile sayılır.",
+      "ar": "الفوركس هو تداول عملة مقابل أخرى، ويُسعَّر كزوج مثل EURUSD. العملة الأولى هي الأساس والثانية عملة التسعير. تُحسب تغيّرات السعر بالنقاط (pips).",
+      "es": "Forex es el intercambio de una divisa por otra, cotizado como par, por ejemplo EURUSD. La primera es la base y la segunda la cotizada. Los cambios de precio se cuentan en pips.",
+      "ru": "Форекс – торговля одной валютой против другой, котируется парой, например EURUSD. Первая валюта – базовая, вторая – котируемая. Изменения цены считают в пунктах (pips).",
+      "pt": "Forex é a negociação de uma moeda contra outra, cotada como par, por exemplo EURUSD. A primeira é a base, a segunda a de cotação. As variações de preço são contadas em pips."
+    },
+    "keywords": {
+      "en": [
+        "forex",
+        "currency",
+        "trading",
+        "fx",
+        "pair",
+        "base",
+        "quote",
+        "pip",
+        "eurusd"
+      ],
+      "de": [
+        "forex",
+        "devisenhandel",
+        "devisen",
+        "währungspaar",
+        "basis",
+        "kurswährung",
+        "pip",
+        "eurusd"
+      ],
+      "tr": [
+        "forex",
+        "döviz",
+        "ticareti",
+        "çifti",
+        "baz",
+        "karşı",
+        "pip",
+        "eurusd"
+      ],
+      "ar": [
+        "الفوركس",
+        "تداول",
+        "العملات",
+        "فوركس",
+        "عملات",
+        "زوج",
+        "أساس",
+        "تسعير",
+        "نقطة",
+        "eurusd"
+      ],
+      "es": [
+        "forex",
+        "mercado",
+        "divisas",
+        "par",
+        "base",
+        "cotizada",
+        "pip",
+        "eurusd"
+      ],
+      "ru": [
+        "форекс",
+        "валютный",
+        "рынок",
+        "валюта",
+        "пара",
+        "базовая",
+        "котируемая",
+        "пункт",
+        "eurusd"
+      ],
+      "pt": [
+        "forex",
+        "mercado",
+        "câmbio",
+        "par",
+        "base",
+        "cotação",
+        "pip",
+        "eurusd"
+      ]
+    },
+    "link": {
+      "path": "/knowledge/forex/",
+      "label": {
+        "en": "Full lesson →",
+        "de": "Ganze Lektion →",
+        "tr": "Tüm ders →",
+        "ar": "الدرس كاملًا ←",
+        "es": "Lección completa →",
+        "ru": "Полный урок →",
+        "pt": "Lição completa →"
+      }
+    },
+    "related": [
+      "kn-pip-tick",
+      "kn-lot-contract-size",
+      "kn-spread"
+    ]
+  },
+  {
+    "id": "kn-cryptocurrencies",
+    "q": {
+      "en": "Cryptocurrencies",
+      "de": "Kryptowährungen",
+      "tr": "Kripto paralar",
+      "ar": "العملات الرقمية",
+      "es": "Criptomonedas",
+      "ru": "Криптовалюты",
+      "pt": "Criptomoedas"
+    },
+    "a": {
+      "en": "Cryptocurrencies such as Bitcoin are digital assets recorded on a blockchain. They trade 24/7, are very volatile and are often not protected like bank deposits.",
+      "de": "Kryptowährungen wie Bitcoin sind digitale Werte, die auf einer Blockchain verbucht werden. Sie werden rund um die Uhr gehandelt, schwanken stark und sind oft nicht wie Bankeinlagen geschützt.",
+      "tr": "Bitcoin gibi kripto paralar, blokzincirde kayıtlı dijital varlıklardır. 7/24 işlem görür, çok oynaktır ve çoğu zaman banka mevduatı gibi korunmaz.",
+      "ar": "العملات الرقمية مثل البيتكوين أصول رقمية مسجلة على سلسلة كتل (blockchain). تُتداول على مدار الساعة، وهي شديدة التقلب، وغالبًا لا تحظى بحماية الودائع المصرفية.",
+      "es": "Las criptomonedas como Bitcoin son activos digitales registrados en una cadena de bloques (blockchain). Cotizan 24/7, son muy volátiles y a menudo no están protegidas como los depósitos bancarios.",
+      "ru": "Криптовалюты, например биткоин, – цифровые активы, записанные в блокчейне. Они торгуются круглосуточно, очень волатильны и часто не защищены как банковские вклады.",
+      "pt": "Criptomoedas como o Bitcoin são ativos digitais registrados numa blockchain. São negociadas 24/7, muito voláteis e muitas vezes sem a proteção dos depósitos bancários."
+    },
+    "keywords": {
+      "en": [
+        "cryptocurrencies",
+        "crypto",
+        "bitcoin",
+        "btc",
+        "ethereum",
+        "blockchain",
+        "spot",
+        "wallet",
+        "volatility"
+      ],
+      "de": [
+        "kryptowährungen",
+        "krypto",
+        "bitcoin",
+        "btc",
+        "ethereum",
+        "blockchain",
+        "spot",
+        "wallet",
+        "volatilität"
+      ],
+      "tr": [
+        "kripto",
+        "paralar",
+        "bitcoin",
+        "btc",
+        "ethereum",
+        "blokzincir",
+        "spot",
+        "cüzdan",
+        "oynaklık"
+      ],
+      "ar": [
+        "العملات",
+        "الرقمية",
+        "كريبتو",
+        "بيتكوين",
+        "btc",
+        "إيثريوم",
+        "بلوكتشين",
+        "فوري",
+        "محفظة",
+        "تقلب"
+      ],
+      "es": [
+        "criptomonedas",
+        "cripto",
+        "bitcoin",
+        "btc",
+        "ethereum",
+        "blockchain",
+        "contado",
+        "monedero",
+        "volatilidad"
+      ],
+      "ru": [
+        "криптовалюты",
+        "крипто",
+        "биткоин",
+        "btc",
+        "эфириум",
+        "блокчейн",
+        "спот",
+        "кошелёк",
+        "волатильность"
+      ],
+      "pt": [
+        "criptomoedas",
+        "cripto",
+        "bitcoin",
+        "btc",
+        "ethereum",
+        "blockchain",
+        "vista",
+        "carteira",
+        "volatilidade"
+      ]
+    },
+    "link": {
+      "path": "/knowledge/cryptocurrencies/",
+      "label": {
+        "en": "Full lesson →",
+        "de": "Ganze Lektion →",
+        "tr": "Tüm ders →",
+        "ar": "الدرس كاملًا ←",
+        "es": "Lección completa →",
+        "ru": "Полный урок →",
+        "pt": "Lição completa →"
+      }
+    },
+    "related": [
+      "kn-futures",
+      "kn-funding",
+      "kn-liquidation"
+    ]
+  },
+  {
+    "id": "kn-futures",
+    "q": {
+      "en": "Futures and perpetual futures",
+      "de": "Futures und Perpetual Futures",
+      "tr": "Vadeli kontratlar ve perpetual vadeli",
+      "ar": "العقود الآجلة والعقود الدائمة",
+      "es": "Futuros y futuros perpetuos",
+      "ru": "Фьючерсы и бессрочные фьючерсы",
+      "pt": "Futuros e futuros perpétuos"
+    },
+    "a": {
+      "en": "A future is a contract to buy or sell at a set price on a future date. A perpetual future has no expiry; a funding payment between longs and shorts keeps its price near the spot price.",
+      "de": "Ein Future ist ein Vertrag, zu einem festgelegten Preis an einem künftigen Datum zu kaufen oder zu verkaufen. Ein Perpetual Future hat kein Verfallsdatum; eine Funding-Zahlung zwischen Longs und Shorts hält seinen Preis nahe am Spotpreis.",
+      "tr": "Vadeli kontrat, gelecekteki bir tarihte belirlenen fiyattan alma veya satma sözleşmesidir. Perpetual vadelinin vadesi yoktur; long ve short'lar arasındaki funding ödemesi fiyatını spot fiyata yakın tutar.",
+      "ar": "العقد الآجل اتفاق على الشراء أو البيع بسعر محدد في تاريخ مستقبلي. العقد الدائم بلا تاريخ انتهاء؛ ودفعة التمويل بين المراكز الطويلة والقصيرة تُبقي سعره قريبًا من السعر الفوري.",
+      "es": "Un futuro es un contrato para comprar o vender a un precio fijado en una fecha futura. Un futuro perpetuo no vence; un pago de funding entre largos y cortos mantiene su precio cerca del contado.",
+      "ru": "Фьючерс – контракт на покупку или продажу по заданной цене в будущую дату. Бессрочный фьючерс не истекает; платёж фандинга между лонгами и шортами удерживает его цену у спота.",
+      "pt": "Um futuro é um contrato para comprar ou vender a um preço definido numa data futura. Um futuro perpétuo não vence; um pagamento de funding entre compradores e vendedores mantém o preço perto do à vista."
+    },
+    "keywords": {
+      "en": [
+        "futures",
+        "perpetual",
+        "perp",
+        "swap",
+        "expiry",
+        "contract",
+        "mark",
+        "price",
+        "index",
+        "funding"
+      ],
+      "de": [
+        "futures",
+        "perpetual",
+        "perp",
+        "verfall",
+        "kontrakt",
+        "mark",
+        "price",
+        "index",
+        "funding"
+      ],
+      "tr": [
+        "vadeli",
+        "kontratlar",
+        "perpetual",
+        "perp",
+        "vade",
+        "kontrat",
+        "mark",
+        "fiyat",
+        "endeks",
+        "funding"
+      ],
+      "ar": [
+        "العقود",
+        "الآجلة",
+        "والعقود",
+        "الدائمة",
+        "عقود",
+        "آجلة",
+        "دائمة",
+        "انتهاء",
+        "عقد",
+        "سعر",
+        "العلامة",
+        "مؤشر"
+      ],
+      "es": [
+        "futuros",
+        "perpetuos",
+        "vencimiento",
+        "contrato",
+        "precio",
+        "marca",
+        "índice",
+        "funding"
+      ],
+      "ru": [
+        "фьючерсы",
+        "бессрочные",
+        "экспирация",
+        "контракт",
+        "маркировочная",
+        "цена",
+        "индекс",
+        "фандинг"
+      ],
+      "pt": [
+        "futuros",
+        "perpétuos",
+        "vencimento",
+        "contrato",
+        "preço",
+        "marcação",
+        "índice",
+        "funding"
+      ]
+    },
+    "link": {
+      "path": "/knowledge/futures/",
+      "label": {
+        "en": "Full lesson →",
+        "de": "Ganze Lektion →",
+        "tr": "Tüm ders →",
+        "ar": "الدرس كاملًا ←",
+        "es": "Lección completa →",
+        "ru": "Полный урок →",
+        "pt": "Lição completa →"
+      }
+    },
+    "related": [
+      "kn-funding",
+      "kn-liquidation",
+      "kn-margin"
+    ]
+  },
+  {
+    "id": "kn-long-short",
+    "q": {
+      "en": "Long and short",
+      "de": "Long und Short",
+      "tr": "Long ve short",
+      "ar": "الشراء (Long) والبيع (Short)",
+      "es": "Largo y corto",
+      "ru": "Лонг и шорт",
+      "pt": "Comprado e vendido (long e short)"
+    },
+    "a": {
+      "en": "Long = buy first, sell later; you gain if the price rises. Short = sell first, buy back later; you gain if the price falls. A long can lose at most the price going to zero; a short has no such ceiling.",
+      "de": "Long = zuerst kaufen, später verkaufen; Gewinn bei steigendem Kurs. Short = zuerst verkaufen, später zurückkaufen; Gewinn bei fallendem Kurs. Ein Long verliert höchstens bis Kurs null; ein Short hat keine solche Obergrenze.",
+      "tr": "Long = önce al, sonra sat; fiyat yükselirse kazanırsın. Short = önce sat, sonra geri al; fiyat düşerse kazanırsın. Long'un zararı en fazla fiyatın sıfıra inmesidir; short'un böyle bir tavanı yoktur.",
+      "ar": "الشراء (Long) = اشترِ أولًا ثم بِع لاحقًا؛ تربح إذا ارتفع السعر. البيع (Short) = بِع أولًا ثم اشترِ لاحقًا؛ تربح إذا انخفض السعر. أقصى خسارة للشراء هبوط السعر إلى الصفر، أما البيع فلا سقف له.",
+      "es": "Largo = comprar primero y vender después; ganas si el precio sube. Corto = vender primero y recomprar después; ganas si el precio baja. Un largo pierde como mucho hasta precio cero; un corto no tiene ese techo.",
+      "ru": "Лонг = сначала купить, потом продать; прибыль при росте цены. Шорт = сначала продать, потом откупить; прибыль при падении. Лонг теряет максимум до нулевой цены; у шорта такого потолка нет.",
+      "pt": "Comprado = comprar primeiro e vender depois; ganha se o preço subir. Vendido = vender primeiro e recomprar depois; ganha se o preço cair. Uma compra perde no máximo até o preço zero; uma venda não tem esse teto."
+    },
+    "keywords": {
+      "en": [
+        "long",
+        "short",
+        "buy",
+        "sell",
+        "selling",
+        "direction"
+      ],
+      "de": [
+        "long",
+        "short",
+        "kaufen",
+        "verkaufen",
+        "leerverkauf",
+        "richtung"
+      ],
+      "tr": [
+        "long",
+        "short",
+        "al",
+        "sat",
+        "açığa",
+        "satış",
+        "yön"
+      ],
+      "ar": [
+        "الشراء",
+        "long",
+        "والبيع",
+        "short",
+        "شراء",
+        "بيع",
+        "على",
+        "المكشوف",
+        "اتجاه"
+      ],
+      "es": [
+        "largo",
+        "corto",
+        "comprar",
+        "vender",
+        "venta",
+        "en",
+        "dirección"
+      ],
+      "ru": [
+        "лонг",
+        "шорт",
+        "покупка",
+        "продажа",
+        "без",
+        "покрытия",
+        "направление"
+      ],
+      "pt": [
+        "comprado",
+        "vendido",
+        "long",
+        "short",
+        "compra",
+        "venda",
+        "descoberto",
+        "direção"
+      ]
+    },
+    "link": {
+      "path": "/knowledge/long-short/",
+      "label": {
+        "en": "Full lesson →",
+        "de": "Ganze Lektion →",
+        "tr": "Tüm ders →",
+        "ar": "الدرس كاملًا ←",
+        "es": "Lección completa →",
+        "ru": "Полный урок →",
+        "pt": "Lição completa →"
+      }
+    },
+    "related": [
+      "kn-stop-loss",
+      "kn-take-profit",
+      "kn-market-price-order-types"
+    ]
+  },
+  {
+    "id": "kn-market-price-order-types",
+    "q": {
+      "en": "Market price and order types",
+      "de": "Marktpreis und Orderarten",
+      "tr": "Piyasa fiyatı ve emir türleri",
+      "ar": "سعر السوق وأنواع الأوامر",
+      "es": "Precio de mercado y tipos de orden",
+      "ru": "Рыночная цена и типы заявок",
+      "pt": "Preço de mercado e tipos de ordem"
+    },
+    "a": {
+      "en": "Bid is the best price buyers pay, ask the best price sellers want. A market order fills now at the best available price; a limit order only at your price or better; a stop order becomes a market order when its price is reached.",
+      "de": "Bid ist der beste Preis, den Käufer zahlen, Ask der beste, den Verkäufer verlangen. Eine Market-Order wird sofort zum besten verfügbaren Preis ausgeführt; eine Limit-Order nur zu deinem Preis oder besser; eine Stop-Order wird bei Erreichen ihres Preises zur Market-Order.",
+      "tr": "Bid, alıcıların ödediği en iyi fiyat; ask, satıcıların istediği en iyi fiyattır. Piyasa emri hemen mevcut en iyi fiyattan gerçekleşir; limit emri yalnızca senin fiyatından veya daha iyisinden; stop emri fiyatına ulaşınca piyasa emrine dönüşür.",
+      "ar": "سعر العرض (bid) أفضل سعر يدفعه المشترون، وسعر الطلب (ask) أفضل سعر يطلبه البائعون. أمر السوق يُنفَّذ فورًا بأفضل سعر متاح، وأمر الحد بسعرك أو أفضل فقط، وأمر الوقف يصبح أمر سوق عند بلوغ سعره.",
+      "es": "El bid es el mejor precio que pagan los compradores y el ask el mejor que piden los vendedores. Una orden de mercado se ejecuta ya al mejor precio disponible; una limitada solo a tu precio o mejor; una stop se convierte en orden de mercado al alcanzar su precio.",
+      "ru": "Bid – лучшая цена покупателей, ask – лучшая цена продавцов. Рыночная заявка исполняется сразу по лучшей доступной цене; лимитная – только по вашей цене или лучше; стоп-заявка становится рыночной при достижении цены.",
+      "pt": "Bid é o melhor preço que os compradores pagam, ask o melhor que os vendedores pedem. Uma ordem a mercado executa já ao melhor preço disponível; uma limitada só ao seu preço ou melhor; uma stop vira ordem a mercado ao atingir o preço."
+    },
+    "keywords": {
+      "en": [
+        "market",
+        "price",
+        "order",
+        "types",
+        "bid",
+        "ask",
+        "mid",
+        "last",
+        "mark",
+        "limit",
+        "stop",
+        "oco"
+      ],
+      "de": [
+        "marktpreis",
+        "orderarten",
+        "bid",
+        "ask",
+        "mid",
+        "last",
+        "mark",
+        "price",
+        "market",
+        "order",
+        "limit",
+        "stop"
+      ],
+      "tr": [
+        "piyasa",
+        "fiyatı",
+        "emir",
+        "türleri",
+        "bid",
+        "ask",
+        "orta",
+        "son",
+        "mark",
+        "fiyat",
+        "emri",
+        "limit"
+      ],
+      "ar": [
+        "سعر",
+        "السوق",
+        "وأنواع",
+        "الأوامر",
+        "عرض",
+        "طلب",
+        "منتصف",
+        "آخر",
+        "علامة",
+        "أمر",
+        "سوق",
+        "حد"
+      ],
+      "es": [
+        "precio",
+        "mercado",
+        "tipos",
+        "orden",
+        "bid",
+        "ask",
+        "medio",
+        "último",
+        "marca",
+        "limitada",
+        "stop",
+        "limit"
+      ],
+      "ru": [
+        "рыночная",
+        "цена",
+        "типы",
+        "заявок",
+        "бид",
+        "аск",
+        "середина",
+        "последняя",
+        "маркировочная",
+        "лимитная",
+        "стоп",
+        "лимит"
+      ],
+      "pt": [
+        "preço",
+        "mercado",
+        "tipos",
+        "ordem",
+        "bid",
+        "ask",
+        "médio",
+        "último",
+        "marcação",
+        "limitada",
+        "stop",
+        "limit"
+      ]
+    },
+    "link": {
+      "path": "/knowledge/market-price-order-types/",
+      "label": {
+        "en": "Full lesson →",
+        "de": "Ganze Lektion →",
+        "tr": "Tüm ders →",
+        "ar": "الدرس كاملًا ←",
+        "es": "Lección completa →",
+        "ru": "Полный урок →",
+        "pt": "Lição completa →"
+      }
+    },
+    "related": [
+      "kn-spread",
+      "kn-slippage",
+      "kn-stop-loss"
+    ]
+  },
+  {
+    "id": "kn-leverage",
+    "q": {
+      "en": "Leverage",
+      "de": "Hebel (Leverage)",
+      "tr": "Kaldıraç (leverage)",
+      "ar": "الرافعة المالية (Leverage)",
+      "es": "Apalancamiento (leverage)",
+      "ru": "Кредитное плечо (leverage)",
+      "pt": "Alavancagem (leverage)"
+    },
+    "a": {
+      "en": "Leverage = position value ÷ margin. At 10:1, a 1 % price move changes your margin by 10 %. Your real risk is set by position size and stop, not by the leverage number.",
+      "de": "Hebel = Positionswert ÷ Margin. Bei 10:1 verändert 1 % Kursbewegung deine Margin um 10 %. Dein echtes Risiko bestimmen Positionsgröße und Stop, nicht die Hebelzahl.",
+      "tr": "Kaldıraç = pozisyon değeri ÷ teminat. 10:1'de %1'lik fiyat hareketi teminatını %10 değiştirir. Gerçek riskini kaldıraç sayısı değil, pozisyon büyüklüğü ve stop belirler.",
+      "ar": "الرافعة = قيمة المركز ÷ الهامش. عند 10:1 تغيّر حركة سعر 1 % هامشك بنسبة 10 %. مخاطرتك الفعلية يحددها حجم المركز والوقف، لا رقم الرافعة.",
+      "es": "Apalancamiento = valor de la posición ÷ margen. Con 10:1, un movimiento del 1 % cambia tu margen un 10 %. Tu riesgo real lo fijan el tamaño y el stop, no el número de apalancamiento.",
+      "ru": "Плечо = стоимость позиции ÷ маржа. При 10:1 движение цены на 1 % меняет маржу на 10 %. Реальный риск задают размер позиции и стоп, а не число плеча.",
+      "pt": "Alavancagem = valor da posição ÷ margem. Com 10:1, um movimento de 1 % muda a margem em 10 %. O risco real é definido pelo tamanho e pelo stop, não pelo número da alavancagem."
+    },
+    "keywords": {
+      "en": [
+        "leverage",
+        "margin",
+        "ratio",
+        "10x",
+        "100x",
+        "exposure"
+      ],
+      "de": [
+        "hebel",
+        "leverage",
+        "margin",
+        "verhältnis",
+        "10x",
+        "100x",
+        "exposure"
+      ],
+      "tr": [
+        "kaldıraç",
+        "leverage",
+        "teminat",
+        "oran",
+        "10x",
+        "100x"
+      ],
+      "ar": [
+        "الرافعة",
+        "المالية",
+        "leverage",
+        "رافعة",
+        "هامش",
+        "نسبة",
+        "10x",
+        "100x"
+      ],
+      "es": [
+        "apalancamiento",
+        "leverage",
+        "margen",
+        "ratio",
+        "10x",
+        "100x",
+        "exposición"
+      ],
+      "ru": [
+        "кредитное",
+        "плечо",
+        "leverage",
+        "маржа",
+        "10x",
+        "100x"
+      ],
+      "pt": [
+        "alavancagem",
+        "leverage",
+        "margem",
+        "10x",
+        "100x",
+        "exposição"
+      ]
+    },
+    "link": {
+      "path": "/knowledge/leverage/",
+      "label": {
+        "en": "Full lesson →",
+        "de": "Ganze Lektion →",
+        "tr": "Tüm ders →",
+        "ar": "الدرس كاملًا ←",
+        "es": "Lección completa →",
+        "ru": "Полный урок →",
+        "pt": "Lição completa →"
+      }
+    },
+    "related": [
+      "kn-margin",
+      "kn-liquidation",
+      "kn-position-size"
+    ]
+  },
+  {
+    "id": "kn-margin",
+    "q": {
+      "en": "Margin",
+      "de": "Margin",
+      "tr": "Teminat (margin)",
+      "ar": "الهامش (Margin)",
+      "es": "Margen",
+      "ru": "Маржа",
+      "pt": "Margem"
+    },
+    "a": {
+      "en": "Margin is the deposit that keeps a leveraged position open. Initial margin is needed to open, maintenance margin to keep it. If your equity falls below the maintenance level, positions are closed (margin call / liquidation).",
+      "de": "Margin ist die Sicherheit, die eine gehebelte Position offen hält. Initial Margin brauchst du zum Eröffnen, Maintenance Margin zum Halten. Fällt dein Eigenkapital unter das Maintenance-Niveau, werden Positionen geschlossen (Margin Call / Liquidation).",
+      "tr": "Teminat, kaldıraçlı pozisyonu açık tutan güvencedir. Açmak için başlangıç teminatı, tutmak için sürdürme teminatı gerekir. Özsermayen sürdürme seviyesinin altına düşerse pozisyonlar kapatılır (margin call / likidasyon).",
+      "ar": "الهامش هو الضمان الذي يُبقي مركزًا برافعة مفتوحًا. الهامش الأولي مطلوب للفتح وهامش الصيانة للاستمرار. إذا هبطت حقوق ملكيتك تحت مستوى الصيانة تُغلق المراكز (نداء الهامش / التصفية).",
+      "es": "El margen es la garantía que mantiene abierta una posición apalancada. El margen inicial se necesita para abrir y el de mantenimiento para mantenerla. Si tu capital cae por debajo del nivel de mantenimiento, se cierran posiciones (llamada de margen / liquidación).",
+      "ru": "Маржа – залог, который держит позицию с плечом открытой. Начальная маржа нужна для открытия, поддерживающая – для удержания. Если капитал падает ниже поддерживающего уровня, позиции закрываются (маржин-колл / ликвидация).",
+      "pt": "Margem é a garantia que mantém aberta uma posição alavancada. A margem inicial é necessária para abrir e a de manutenção para manter. Se o patrimônio cair abaixo do nível de manutenção, posições são fechadas (chamada de margem / liquidação)."
+    },
+    "keywords": {
+      "en": [
+        "margin",
+        "initial",
+        "maintenance",
+        "free",
+        "level",
+        "call",
+        "isolated",
+        "cross"
+      ],
+      "de": [
+        "margin",
+        "initial",
+        "maintenance",
+        "freie",
+        "level",
+        "call",
+        "isolated",
+        "cross"
+      ],
+      "tr": [
+        "teminat",
+        "margin",
+        "başlangıç",
+        "sürdürme",
+        "serbest",
+        "seviye",
+        "call",
+        "isolated",
+        "cross"
+      ],
+      "ar": [
+        "الهامش",
+        "margin",
+        "هامش",
+        "أولي",
+        "صيانة",
+        "حر",
+        "مستوى",
+        "نداء",
+        "معزول",
+        "مشترك"
+      ],
+      "es": [
+        "margen",
+        "inicial",
+        "mantenimiento",
+        "libre",
+        "nivel",
+        "llamada",
+        "aislado",
+        "cruzado"
+      ],
+      "ru": [
+        "маржа",
+        "начальная",
+        "поддерживающая",
+        "свободная",
+        "уровень",
+        "маржин",
+        "колл",
+        "изолированная",
+        "кросс"
+      ],
+      "pt": [
+        "margem",
+        "inicial",
+        "manutenção",
+        "livre",
+        "nível",
+        "chamada",
+        "isolada",
+        "cruzada"
+      ]
+    },
+    "link": {
+      "path": "/knowledge/margin/",
+      "label": {
+        "en": "Full lesson →",
+        "de": "Ganze Lektion →",
+        "tr": "Tüm ders →",
+        "ar": "الدرس كاملًا ←",
+        "es": "Lección completa →",
+        "ru": "Полный урок →",
+        "pt": "Lição completa →"
+      }
+    },
+    "related": [
+      "kn-leverage",
+      "kn-liquidation",
+      "kn-futures"
+    ]
+  },
+  {
+    "id": "kn-liquidation",
+    "q": {
+      "en": "Liquidation",
+      "de": "Liquidation",
+      "tr": "Likidasyon",
+      "ar": "التصفية (Liquidation)",
+      "es": "Liquidación",
+      "ru": "Ликвидация",
+      "pt": "Liquidação"
+    },
+    "a": {
+      "en": "Liquidation is the forced closing of a leveraged position when equity falls below the maintenance margin. Simplified long estimate: entry × (1 − 1/leverage + maintenance rate). Exchanges use the mark price and their own rules.",
+      "de": "Liquidation ist das Zwangsschließen einer gehebelten Position, wenn die Equity unter die Maintenance Margin fällt. Vereinfachte Long-Schätzung: Einstieg × (1 − 1/Hebel + Maintenance-Rate). Börsen nutzen den Mark Price und eigene Regeln.",
+      "tr": "Likidasyon, özsermaye sürdürme teminatının altına düştüğünde kaldıraçlı pozisyonun zorla kapatılmasıdır. Basitleştirilmiş long tahmini: giriş × (1 − 1/kaldıraç + sürdürme oranı). Borsalar mark fiyatını ve kendi kurallarını kullanır.",
+      "ar": "التصفية هي الإغلاق الإجباري لمركز برافعة عندما تهبط حقوق الملكية تحت هامش الصيانة. تقدير مبسّط للشراء: الدخول × (1 − 1/الرافعة + معدل الصيانة). تستخدم المنصات سعر العلامة وقواعدها الخاصة.",
+      "es": "La liquidación es el cierre forzoso de una posición apalancada cuando el capital cae por debajo del margen de mantenimiento. Estimación simplificada para largos: entrada × (1 − 1/apalancamiento + tasa de mantenimiento). Los exchanges usan el precio de marca y sus propias reglas.",
+      "ru": "Ликвидация – принудительное закрытие позиции с плечом, когда капитал падает ниже поддерживающей маржи. Упрощённая оценка для лонга: вход × (1 − 1/плечо + ставка поддержки). Биржи используют маркировочную цену и свои правила.",
+      "pt": "Liquidação é o fecho forçado de uma posição alavancada quando o patrimônio cai abaixo da margem de manutenção. Estimativa simplificada para compra: entrada × (1 − 1/alavancagem + taxa de manutenção). As exchanges usam o preço de marcação e regras próprias."
+    },
+    "keywords": {
+      "en": [
+        "liquidation",
+        "price",
+        "maintenance",
+        "margin",
+        "mark",
+        "isolated"
+      ],
+      "de": [
+        "liquidation",
+        "liquidationspreis",
+        "maintenance",
+        "margin",
+        "mark",
+        "price",
+        "isolated"
+      ],
+      "tr": [
+        "likidasyon",
+        "fiyatı",
+        "sürdürme",
+        "teminatı",
+        "mark",
+        "fiyat"
+      ],
+      "ar": [
+        "التصفية",
+        "liquidation",
+        "تصفية",
+        "سعر",
+        "هامش",
+        "الصيانة",
+        "العلامة"
+      ],
+      "es": [
+        "liquidación",
+        "precio",
+        "margen",
+        "mantenimiento",
+        "marca"
+      ],
+      "ru": [
+        "ликвидация",
+        "цена",
+        "ликвидации",
+        "поддерживающая",
+        "маржа",
+        "маркировочная"
+      ],
+      "pt": [
+        "liquidação",
+        "preço",
+        "margem",
+        "manutenção",
+        "marcação"
+      ]
+    },
+    "link": {
+      "path": "/knowledge/liquidation/",
+      "label": {
+        "en": "Full lesson →",
+        "de": "Ganze Lektion →",
+        "tr": "Tüm ders →",
+        "ar": "الدرس كاملًا ←",
+        "es": "Lección completa →",
+        "ru": "Полный урок →",
+        "pt": "Lição completa →"
+      }
+    },
+    "related": [
+      "kn-margin",
+      "kn-leverage",
+      "kn-stop-loss"
+    ]
+  },
+  {
+    "id": "kn-stop-loss",
+    "q": {
+      "en": "Stop-loss",
+      "de": "Stop-Loss",
+      "tr": "Zarar durdur (stop-loss)",
+      "ar": "وقف الخسارة (Stop-Loss)",
+      "es": "Stop-loss (límite de pérdidas)",
+      "ru": "Стоп-лосс",
+      "pt": "Stop-loss"
+    },
+    "a": {
+      "en": "A stop-loss is an order that closes your position when the price reaches a set level. Place it where your trade idea is proven wrong – plus a small buffer for spread – and size the position from that distance.",
+      "de": "Ein Stop-Loss ist eine Order, die deine Position schließt, wenn der Kurs ein festgelegtes Niveau erreicht. Setze ihn dort, wo deine Trade-Idee widerlegt ist – plus kleinen Puffer für den Spread – und berechne die Positionsgröße aus diesem Abstand.",
+      "tr": "Stop-loss, fiyat belirlenen seviyeye ulaşınca pozisyonunu kapatan emirdir. İşlem fikrinin çürüdüğü yere – spread için küçük bir tamponla – koy ve pozisyon büyüklüğünü bu mesafeden hesapla.",
+      "ar": "وقف الخسارة أمر يغلق مركزك عند بلوغ السعر مستوى محددًا. ضعه حيث تثبت خطأ فكرة الصفقة – مع هامش صغير للفارق – واحسب حجم المركز من هذه المسافة.",
+      "es": "Un stop-loss es una orden que cierra tu posición cuando el precio llega a un nivel fijado. Colócalo donde tu idea queda invalidada, con un pequeño margen para el spread, y calcula el tamaño a partir de esa distancia.",
+      "ru": "Стоп-лосс – заявка, закрывающая позицию при достижении заданного уровня. Ставьте его там, где идея сделки опровергнута, – плюс небольшой запас на спред – и рассчитывайте размер позиции от этого расстояния.",
+      "pt": "Um stop-loss é uma ordem que fecha a posição quando o preço atinge um nível definido. Coloque-o onde a ideia da operação é invalidada – com uma pequena folga para o spread – e calcule o tamanho a partir dessa distância."
+    },
+    "keywords": {
+      "en": [
+        "stop",
+        "loss",
+        "sl",
+        "order",
+        "exit",
+        "buffer",
+        "hunt"
+      ],
+      "de": [
+        "stop",
+        "loss",
+        "sl",
+        "order",
+        "ausstieg",
+        "puffer",
+        "hunt"
+      ],
+      "tr": [
+        "zarar",
+        "durdur",
+        "stop",
+        "loss",
+        "sl",
+        "emri",
+        "çıkış",
+        "tampon",
+        "avı"
+      ],
+      "ar": [
+        "وقف",
+        "الخسارة",
+        "stop",
+        "loss",
+        "sl",
+        "أمر",
+        "خروج",
+        "هامش",
+        "صيد",
+        "الوقف"
+      ],
+      "es": [
+        "stop",
+        "loss",
+        "límite",
+        "pérdidas",
+        "sl",
+        "orden",
+        "salida",
+        "margen",
+        "caza",
+        "stops"
+      ],
+      "ru": [
+        "стоп",
+        "лосс",
+        "sl",
+        "заявка",
+        "выход",
+        "запас",
+        "охота",
+        "за",
+        "стопами"
+      ],
+      "pt": [
+        "stop",
+        "loss",
+        "sl",
+        "ordem",
+        "saída",
+        "folga",
+        "caça",
+        "aos",
+        "stops"
+      ]
+    },
+    "link": {
+      "path": "/knowledge/stop-loss/",
+      "label": {
+        "en": "Full lesson →",
+        "de": "Ganze Lektion →",
+        "tr": "Tüm ders →",
+        "ar": "الدرس كاملًا ←",
+        "es": "Lección completa →",
+        "ru": "Полный урок →",
+        "pt": "Lição completa →"
+      }
+    },
+    "related": [
+      "kn-take-profit",
+      "kn-position-size",
+      "kn-risk-reward"
+    ]
+  },
+  {
+    "id": "kn-take-profit",
+    "q": {
+      "en": "Take-profit",
+      "de": "Take-Profit",
+      "tr": "Kâr al (take-profit)",
+      "ar": "جني الربح (Take-Profit)",
+      "es": "Take-profit (toma de beneficios)",
+      "ru": "Тейк-профит",
+      "pt": "Take-profit"
+    },
+    "a": {
+      "en": "A take-profit (TP) is a limit order that closes your position at a planned profit level. Choose it from the chart (next opposing zone or swing), then check whether reward ÷ risk is acceptable.",
+      "de": "Ein Take-Profit (TP) ist eine Limit-Order, die deine Position auf einem geplanten Gewinnniveau schließt. Wähle ihn aus dem Chart (nächste gegnerische Zone oder Swing) und prüfe dann, ob Chance ÷ Risiko akzeptabel ist.",
+      "tr": "Take-profit (TP), pozisyonunu planlanan kâr seviyesinde kapatan limit emridir. Grafikten seç (bir sonraki karşıt bölge veya salınım), sonra ödül ÷ risk oranının kabul edilebilir olup olmadığına bak.",
+      "ar": "جني الربح (TP) أمر حد يغلق مركزك عند مستوى ربح مخطط. اختره من الرسم (المنطقة المعاكسة التالية أو التأرجح)، ثم تحقّق من أن العائد ÷ المخاطرة مقبول.",
+      "es": "Un take-profit (TP) es una orden limitada que cierra tu posición en un nivel de beneficio planificado. Elígelo en el gráfico (siguiente zona contraria o giro) y comprueba si recompensa ÷ riesgo es aceptable.",
+      "ru": "Тейк-профит (TP) – лимитная заявка, закрывающая позицию на запланированном уровне прибыли. Выберите его по графику (следующая противоположная зона или экстремум) и проверьте, приемлемо ли отношение прибыли к риску.",
+      "pt": "Um take-profit (TP) é uma ordem limitada que fecha a posição num nível de lucro planejado. Escolha-o no gráfico (próxima zona contrária ou topo/fundo) e confira se recompensa ÷ risco é aceitável."
+    },
+    "keywords": {
+      "en": [
+        "take",
+        "profit",
+        "tp",
+        "target",
+        "exit",
+        "partial"
+      ],
+      "de": [
+        "take",
+        "profit",
+        "tp",
+        "ziel",
+        "ausstieg",
+        "teilverkauf"
+      ],
+      "tr": [
+        "kâr",
+        "al",
+        "take",
+        "profit",
+        "tp",
+        "hedef",
+        "çıkış",
+        "kısmi"
+      ],
+      "ar": [
+        "جني",
+        "الربح",
+        "take",
+        "profit",
+        "tp",
+        "هدف",
+        "خروج",
+        "جزئي"
+      ],
+      "es": [
+        "take",
+        "profit",
+        "toma",
+        "beneficios",
+        "tp",
+        "objetivo",
+        "salida",
+        "parcial"
+      ],
+      "ru": [
+        "тейк",
+        "профит",
+        "tp",
+        "цель",
+        "выход",
+        "частичный"
+      ],
+      "pt": [
+        "take",
+        "profit",
+        "tp",
+        "alvo",
+        "saída",
+        "parcial"
+      ]
+    },
+    "link": {
+      "path": "/knowledge/take-profit/",
+      "label": {
+        "en": "Full lesson →",
+        "de": "Ganze Lektion →",
+        "tr": "Tüm ders →",
+        "ar": "الدرس كاملًا ←",
+        "es": "Lección completa →",
+        "ru": "Полный урок →",
+        "pt": "Lição completa →"
+      }
+    },
+    "related": [
+      "kn-stop-loss",
+      "kn-risk-reward",
+      "kn-supply-demand-zones"
+    ]
+  },
+  {
+    "id": "kn-risk-per-trade",
+    "q": {
+      "en": "Risk per trade",
+      "de": "Risiko pro Trade",
+      "tr": "İşlem başına risk",
+      "ar": "المخاطرة لكل صفقة",
+      "es": "Riesgo por operación",
+      "ru": "Риск на сделку",
+      "pt": "Risco por operação"
+    },
+    "a": {
+      "en": "Risk per trade is the amount you lose if your stop is hit, usually set as a percentage of the account. A common guideline is 1–2 %; it is not advice.",
+      "de": "Risiko pro Trade ist der Betrag, den du verlierst, wenn dein Stop greift – meist als Prozentsatz des Kontos festgelegt. Eine verbreitete Richtlinie sind 1–2 %; keine Beratung.",
+      "tr": "İşlem başına risk, stop'un gerçekleşirse kaybettiğin tutardır; genellikle hesabın yüzdesi olarak belirlenir. Yaygın yönerge %1–2'dir; tavsiye değildir.",
+      "ar": "المخاطرة لكل صفقة هي المبلغ الذي تخسره إذا ضُرب الوقف، وتُحدَّد عادةً كنسبة من الحساب. الإرشاد الشائع 1–2 %، وليس نصيحة.",
+      "es": "El riesgo por operación es lo que pierdes si salta tu stop, normalmente como porcentaje de la cuenta. Una pauta común es 1–2 %; no es un consejo.",
+      "ru": "Риск на сделку – сумма, которую вы теряете при срабатывании стопа, обычно в процентах от счёта. Распространённый ориентир – 1–2 %; это не совет.",
+      "pt": "Risco por operação é o valor que você perde se o stop for atingido, normalmente em porcentagem da conta. Uma diretriz comum é 1–2 %; não é conselho."
+    },
+    "keywords": {
+      "en": [
+        "risk",
+        "per",
+        "trade",
+        "percent",
+        "account",
+        "management",
+        "losing",
+        "streak"
+      ],
+      "de": [
+        "risiko",
+        "pro",
+        "trade",
+        "prozent",
+        "konto",
+        "risikomanagement",
+        "verlustserie"
+      ],
+      "tr": [
+        "i̇şlem",
+        "başına",
+        "risk",
+        "işlem",
+        "yüzde",
+        "hesap",
+        "yönetimi",
+        "kayıp",
+        "serisi"
+      ],
+      "ar": [
+        "المخاطرة",
+        "لكل",
+        "صفقة",
+        "مخاطرة",
+        "نسبة",
+        "حساب",
+        "إدارة",
+        "المخاطر",
+        "سلسلة",
+        "خسائر"
+      ],
+      "es": [
+        "riesgo",
+        "por",
+        "operación",
+        "porcentaje",
+        "cuenta",
+        "gestión",
+        "del",
+        "racha"
+      ],
+      "ru": [
+        "риск",
+        "на",
+        "сделку",
+        "процент",
+        "счёт",
+        "менеджмент",
+        "серия",
+        "убытков"
+      ],
+      "pt": [
+        "risco",
+        "por",
+        "operação",
+        "porcentagem",
+        "conta",
+        "gestão",
+        "sequência"
+      ]
+    },
+    "link": {
+      "path": "/knowledge/risk-per-trade/",
+      "label": {
+        "en": "Full lesson →",
+        "de": "Ganze Lektion →",
+        "tr": "Tüm ders →",
+        "ar": "الدرس كاملًا ←",
+        "es": "Lección completa →",
+        "ru": "Полный урок →",
+        "pt": "Lição completa →"
+      }
+    },
+    "related": [
+      "kn-position-size",
+      "kn-drawdown-risk-of-ruin",
+      "kn-stop-loss"
+    ]
+  },
+  {
+    "id": "kn-risk-reward",
+    "q": {
+      "en": "Risk/reward ratio (R:R) and R-multiple",
+      "de": "Chance-Risiko-Verhältnis (CRV, R:R) und R-Multiple",
+      "tr": "Risk/ödül oranı (R:R) ve R-katı",
+      "ar": "نسبة المخاطرة إلى العائد (R:R) ومضاعف R",
+      "es": "Relación riesgo/recompensa (R:R) y múltiplo R",
+      "ru": "Соотношение риск/прибыль (R:R) и R-мультипликатор",
+      "pt": "Relação risco/retorno (R:R) e múltiplo R"
+    },
+    "a": {
+      "en": "R:R = (target − entry) ÷ (entry − stop). At 1:2 you plan to win twice what you risk. The R-multiple measures the actual result in units of the initial risk (R).",
+      "de": "CRV = (Ziel − Einstieg) ÷ (Einstieg − Stop). Bei 1:2 planst du, das Doppelte des Risikos zu gewinnen. Das R-Multiple misst das tatsächliche Ergebnis in Einheiten des Anfangsrisikos (R).",
+      "tr": "R:R = (hedef − giriş) ÷ (giriş − stop). 1:2'de riske attığının iki katını kazanmayı planlarsın. R-katı, gerçekleşen sonucu başlangıç riski (R) biriminde ölçer.",
+      "ar": "R:R = (الهدف − الدخول) ÷ (الدخول − الوقف). عند 1:2 تخطط لربح ضعف ما تخاطر به. ويقيس مضاعف R النتيجة الفعلية بوحدات المخاطرة الأولية (R).",
+      "es": "R:R = (objetivo − entrada) ÷ (entrada − stop). Con 1:2 planeas ganar el doble de lo que arriesgas. El múltiplo R mide el resultado real en unidades del riesgo inicial (R).",
+      "ru": "R:R = (цель − вход) ÷ (вход − стоп). При 1:2 вы планируете заработать вдвое больше риска. R-мультипликатор измеряет фактический результат в единицах начального риска (R).",
+      "pt": "R:R = (alvo − entrada) ÷ (entrada − stop). Em 1:2 você planeja ganhar o dobro do que arrisca. O múltiplo R mede o resultado real em unidades do risco inicial (R)."
+    },
+    "keywords": {
+      "en": [
+        "risk",
+        "reward",
+        "ratio",
+        "multiple",
+        "rr",
+        "crv",
+        "expectancy",
+        "break",
+        "even",
+        "win",
+        "rate"
+      ],
+      "de": [
+        "chance",
+        "risiko",
+        "verhältnis",
+        "crv",
+        "multiple",
+        "rr",
+        "erwartungswert",
+        "trefferquote"
+      ],
+      "tr": [
+        "risk",
+        "ödül",
+        "oranı",
+        "katı",
+        "rr",
+        "beklenti",
+        "başa",
+        "baş",
+        "kazanma"
+      ],
+      "ar": [
+        "نسبة",
+        "المخاطرة",
+        "إلى",
+        "العائد",
+        "ومضاعف",
+        "rr",
+        "مضاعف",
+        "توقع",
+        "الفوز"
+      ],
+      "es": [
+        "relación",
+        "riesgo",
+        "recompensa",
+        "múltiplo",
+        "rr",
+        "esperanza",
+        "tasa",
+        "acierto"
+      ],
+      "ru": [
+        "соотношение",
+        "риск",
+        "прибыль",
+        "мультипликатор",
+        "rr",
+        "матожидание",
+        "процент",
+        "выигрышей"
+      ],
+      "pt": [
+        "relação",
+        "risco",
+        "retorno",
+        "múltiplo",
+        "rr",
+        "expectativa",
+        "taxa",
+        "acerto"
+      ]
+    },
+    "link": {
+      "path": "/knowledge/risk-reward/",
+      "label": {
+        "en": "Full lesson →",
+        "de": "Ganze Lektion →",
+        "tr": "Tüm ders →",
+        "ar": "الدرس كاملًا ←",
+        "es": "Lección completa →",
+        "ru": "Полный урок →",
+        "pt": "Lição completa →"
+      }
+    },
+    "related": [
+      "kn-take-profit",
+      "kn-stop-loss",
+      "kn-drawdown-risk-of-ruin"
+    ]
+  },
+  {
+    "id": "kn-position-size",
+    "q": {
+      "en": "Position size",
+      "de": "Positionsgröße",
+      "tr": "Pozisyon büyüklüğü",
+      "ar": "حجم المركز",
+      "es": "Tamaño de posición",
+      "ru": "Размер позиции",
+      "pt": "Tamanho da posição"
+    },
+    "a": {
+      "en": "Position size = risk amount ÷ (stop distance × contract multiplier), rounded down to the allowed step. It makes every trade risk the same planned amount, whatever the stop distance.",
+      "de": "Positionsgröße = Risikobetrag ÷ (Stop-Abstand × Kontraktmultiplikator), abgerundet auf die erlaubte Schrittweite. So riskiert jeder Trade denselben geplanten Betrag, egal wie weit der Stop ist.",
+      "tr": "Pozisyon büyüklüğü = risk tutarı ÷ (stop mesafesi × kontrat çarpanı), izin verilen adıma aşağı yuvarlanır. Böylece stop mesafesi ne olursa olsun her işlem aynı planlanan tutarı riske atar.",
+      "ar": "حجم المركز = مبلغ المخاطرة ÷ (مسافة الوقف × مضاعِف العقد) مقرّبًا للأسفل إلى الخطوة المسموحة. هكذا تخاطر كل صفقة بالمبلغ المخطط نفسه مهما كانت مسافة الوقف.",
+      "es": "Tamaño de posición = importe de riesgo ÷ (distancia al stop × multiplicador), redondeado hacia abajo al paso permitido. Así cada operación arriesga la misma cantidad planificada, sea cual sea la distancia al stop.",
+      "ru": "Размер позиции = сумма риска ÷ (расстояние до стопа × множитель контракта), с округлением вниз до допустимого шага. Тогда каждая сделка рискует одной и той же суммой независимо от расстояния до стопа.",
+      "pt": "Tamanho da posição = valor de risco ÷ (distância do stop × multiplicador), arredondado para baixo ao passo permitido. Assim cada operação arrisca o mesmo valor planejado, seja qual for a distância do stop."
+    },
+    "keywords": {
+      "en": [
+        "position",
+        "size",
+        "lot",
+        "sizing",
+        "calculator",
+        "risk",
+        "amount",
+        "stop",
+        "distance"
+      ],
+      "de": [
+        "positionsgröße",
+        "lotgröße",
+        "berechnen",
+        "risikobetrag",
+        "stop",
+        "abstand"
+      ],
+      "tr": [
+        "pozisyon",
+        "büyüklüğü",
+        "lot",
+        "hesaplama",
+        "risk",
+        "tutarı",
+        "stop",
+        "mesafesi"
+      ],
+      "ar": [
+        "حجم",
+        "المركز",
+        "اللوت",
+        "حساب",
+        "مبلغ",
+        "المخاطرة",
+        "مسافة",
+        "الوقف"
+      ],
+      "es": [
+        "tamaño",
+        "posición",
+        "lote",
+        "cálculo",
+        "importe",
+        "riesgo",
+        "distancia",
+        "stop"
+      ],
+      "ru": [
+        "размер",
+        "позиции",
+        "лота",
+        "расчёт",
+        "сумма",
+        "риска",
+        "расстояние",
+        "стопа"
+      ],
+      "pt": [
+        "tamanho",
+        "da",
+        "posição",
+        "do",
+        "lote",
+        "cálculo",
+        "valor",
+        "risco",
+        "distância",
+        "stop"
+      ]
+    },
+    "link": {
+      "path": "/knowledge/position-size/",
+      "label": {
+        "en": "Full lesson →",
+        "de": "Ganze Lektion →",
+        "tr": "Tüm ders →",
+        "ar": "الدرس كاملًا ←",
+        "es": "Lección completa →",
+        "ru": "Полный урок →",
+        "pt": "Lição completa →"
+      }
+    },
+    "related": [
+      "kn-risk-per-trade",
+      "kn-lot-contract-size",
+      "kn-pip-tick"
+    ]
+  },
+  {
+    "id": "kn-drawdown-risk-of-ruin",
+    "q": {
+      "en": "Drawdown and risk of ruin",
+      "de": "Drawdown und Ruinrisiko",
+      "tr": "Düşüş (drawdown) ve iflas riski",
+      "ar": "التراجع (Drawdown) وخطر الإفلاس",
+      "es": "Drawdown y riesgo de ruina",
+      "ru": "Просадка и риск разорения",
+      "pt": "Drawdown e risco de ruína"
+    },
+    "a": {
+      "en": "Drawdown is the fall from an account peak to a low, in %. Recovery needs gain = 1 ÷ (1 − drawdown) − 1. Risk of ruin is the chance of losing so much that you cannot continue; it cannot be calculated reliably for real trading.",
+      "de": "Drawdown ist der Rückgang vom Kontohöchststand zu einem Tief, in %. Zur Erholung nötig: Gewinn = 1 ÷ (1 − Drawdown) − 1. Ruinrisiko ist die Chance, so viel zu verlieren, dass man nicht weitermachen kann; für echtes Trading lässt es sich nicht verlässlich berechnen.",
+      "tr": "Drawdown, hesap zirvesinden bir dibe % düşüştür. Toparlanma için gereken kazanç = 1 ÷ (1 − düşüş) − 1. İflas riski, devam edemeyecek kadar çok kaybetme olasılığıdır; gerçek trading için güvenilir şekilde hesaplanamaz.",
+      "ar": "التراجع هو الهبوط من قمة الحساب إلى قاع بالنسبة المئوية. الربح اللازم للتعافي = 1 ÷ (1 − التراجع) − 1. خطر الإفلاس هو احتمال خسارة الكثير بحيث لا تستطيع الاستمرار، ولا يمكن حسابه بموثوقية للتداول الحقيقي.",
+      "es": "El drawdown es la caída desde el máximo de la cuenta hasta un mínimo, en %. Para recuperar hace falta una ganancia = 1 ÷ (1 − drawdown) − 1. El riesgo de ruina es la probabilidad de perder tanto que no puedas continuar; no se puede calcular de forma fiable para el trading real.",
+      "ru": "Просадка – падение счёта от пика до минимума в %. Для восстановления нужен рост = 1 ÷ (1 − просадка) − 1. Риск разорения – вероятность потерять столько, что продолжать нельзя; для реальной торговли его надёжно не посчитать.",
+      "pt": "Drawdown é a queda do pico da conta até um fundo, em %. Para recuperar é preciso ganho = 1 ÷ (1 − drawdown) − 1. Risco de ruína é a chance de perder tanto que não dá para continuar; não pode ser calculado com confiança no trading real."
+    },
+    "keywords": {
+      "en": [
+        "drawdown",
+        "risk",
+        "ruin",
+        "max",
+        "recovery",
+        "losing",
+        "streak",
+        "probability"
+      ],
+      "de": [
+        "drawdown",
+        "ruinrisiko",
+        "maximaler",
+        "erholung",
+        "verlustserie",
+        "wahrscheinlichkeit"
+      ],
+      "tr": [
+        "düşüş",
+        "drawdown",
+        "iflas",
+        "riski",
+        "azami",
+        "toparlanma",
+        "kayıp",
+        "serisi",
+        "olasılık"
+      ],
+      "ar": [
+        "التراجع",
+        "drawdown",
+        "وخطر",
+        "الإفلاس",
+        "تراجع",
+        "أقصى",
+        "تعافٍ",
+        "خطر",
+        "سلسلة",
+        "خسائر",
+        "احتمال"
+      ],
+      "es": [
+        "drawdown",
+        "riesgo",
+        "ruina",
+        "máximo",
+        "recuperación",
+        "racha",
+        "probabilidad"
+      ],
+      "ru": [
+        "просадка",
+        "риск",
+        "разорения",
+        "максимальная",
+        "восстановление",
+        "серия",
+        "вероятность"
+      ],
+      "pt": [
+        "drawdown",
+        "risco",
+        "ruína",
+        "máximo",
+        "recuperação",
+        "sequência",
+        "probabilidade"
+      ]
+    },
+    "link": {
+      "path": "/knowledge/drawdown-risk-of-ruin/",
+      "label": {
+        "en": "Full lesson →",
+        "de": "Ganze Lektion →",
+        "tr": "Tüm ders →",
+        "ar": "الدرس كاملًا ←",
+        "es": "Lección completa →",
+        "ru": "Полный урок →",
+        "pt": "Lição completa →"
+      }
+    },
+    "related": [
+      "kn-risk-per-trade",
+      "kn-risk-reward",
+      "kn-position-size"
+    ]
+  },
+  {
+    "id": "kn-spread",
+    "q": {
+      "en": "Spread",
+      "de": "Spread",
+      "tr": "Spread (alış-satış farkı)",
+      "ar": "الفارق (Spread)",
+      "es": "Spread (diferencial)",
+      "ru": "Спред",
+      "pt": "Spread"
+    },
+    "a": {
+      "en": "The spread is ask minus bid. You buy at the ask and sell at the bid, so every new position starts slightly negative by the spread. Spread cost = spread × units.",
+      "de": "Der Spread ist Ask minus Bid. Du kaufst zum Ask und verkaufst zum Bid – jede neue Position startet also um den Spread im Minus. Spread-Kosten = Spread × Einheiten.",
+      "tr": "Spread, ask eksi bid'dir. Ask'tan alır, bid'den satarsın; yani her yeni pozisyon spread kadar eksiden başlar. Spread maliyeti = spread × birim.",
+      "ar": "الفارق = سعر الطلب − سعر العرض. تشتري بسعر الطلب وتبيع بسعر العرض، لذا يبدأ كل مركز جديد بخسارة صغيرة بقدر الفارق. تكلفة الفارق = الفارق × الوحدات.",
+      "es": "El spread es ask menos bid. Compras al ask y vendes al bid, así que cada posición nueva empieza ligeramente en negativo por el spread. Coste = spread × unidades.",
+      "ru": "Спред = аск − бид. Вы покупаете по аску и продаёте по биду, поэтому каждая новая позиция начинается с минуса на величину спреда. Затраты = спред × единицы.",
+      "pt": "O spread é ask menos bid. Você compra no ask e vende no bid, então toda posição nova começa um pouco negativa pelo spread. Custo = spread × unidades."
+    },
+    "keywords": {
+      "en": [
+        "spread",
+        "bid",
+        "ask",
+        "cost",
+        "pips",
+        "raw",
+        "variable",
+        "fixed"
+      ],
+      "de": [
+        "spread",
+        "bid",
+        "ask",
+        "kosten",
+        "pips",
+        "raw",
+        "variabel",
+        "fest"
+      ],
+      "tr": [
+        "spread",
+        "alış",
+        "satış",
+        "farkı",
+        "bid",
+        "ask",
+        "maliyet",
+        "pip",
+        "raw",
+        "değişken",
+        "sabit"
+      ],
+      "ar": [
+        "الفارق",
+        "spread",
+        "فارق",
+        "عرض",
+        "طلب",
+        "تكلفة",
+        "نقاط",
+        "خام",
+        "متغير",
+        "ثابت"
+      ],
+      "es": [
+        "spread",
+        "diferencial",
+        "bid",
+        "ask",
+        "coste",
+        "pips",
+        "raw",
+        "variable",
+        "fijo"
+      ],
+      "ru": [
+        "спред",
+        "бид",
+        "аск",
+        "затраты",
+        "пункты",
+        "raw",
+        "плавающий",
+        "фиксированный"
+      ],
+      "pt": [
+        "spread",
+        "bid",
+        "ask",
+        "custo",
+        "pips",
+        "raw",
+        "variável",
+        "fixo"
+      ]
+    },
+    "link": {
+      "path": "/knowledge/spread/",
+      "label": {
+        "en": "Full lesson →",
+        "de": "Ganze Lektion →",
+        "tr": "Tüm ders →",
+        "ar": "الدرس كاملًا ←",
+        "es": "Lección completa →",
+        "ru": "Полный урок →",
+        "pt": "Lição completa →"
+      }
+    },
+    "related": [
+      "kn-commission",
+      "kn-slippage",
+      "kn-market-price-order-types"
+    ]
+  },
+  {
+    "id": "kn-commission",
+    "q": {
+      "en": "Commission and trading fees",
+      "de": "Kommission und Handelsgebühren",
+      "tr": "Komisyon ve işlem ücretleri",
+      "ar": "العمولة ورسوم التداول",
+      "es": "Comisión y tarifas de trading",
+      "ru": "Комиссия и торговые сборы",
+      "pt": "Comissão e taxas de negociação"
+    },
+    "a": {
+      "en": "A commission is a fee per trade: either a fixed amount per lot and side, or a percentage of the position value. Count it twice – on opening and on closing.",
+      "de": "Eine Kommission ist eine Gebühr pro Trade: entweder ein fester Betrag pro Lot und Seite oder ein Prozentsatz des Positionswerts. Rechne sie doppelt – beim Eröffnen und beim Schließen.",
+      "tr": "Komisyon, işlem başına ücrettir: lot ve taraf başına sabit tutar ya da pozisyon değerinin yüzdesi. İki kez say – açılışta ve kapanışta.",
+      "ar": "العمولة رسم لكل صفقة: إما مبلغ ثابت لكل لوت وجهة، أو نسبة من قيمة المركز. احسبها مرتين – عند الفتح وعند الإغلاق.",
+      "es": "La comisión es una tarifa por operación: un importe fijo por lote y lado o un porcentaje del valor de la posición. Cuéntala dos veces: al abrir y al cerrar.",
+      "ru": "Комиссия – плата за сделку: фиксированная сумма за лот и сторону или процент от стоимости позиции. Учитывайте её дважды – при открытии и закрытии.",
+      "pt": "A comissão é uma taxa por operação: um valor fixo por lote e lado ou uma porcentagem do valor da posição. Conte duas vezes – na abertura e no fecho."
+    },
+    "keywords": {
+      "en": [
+        "commission",
+        "trading",
+        "fees",
+        "fee",
+        "maker",
+        "taker",
+        "round",
+        "turn",
+        "per",
+        "lot"
+      ],
+      "de": [
+        "kommission",
+        "handelsgebühren",
+        "gebühr",
+        "maker",
+        "taker",
+        "round",
+        "turn",
+        "pro",
+        "lot"
+      ],
+      "tr": [
+        "komisyon",
+        "işlem",
+        "ücretleri",
+        "ücret",
+        "maker",
+        "taker",
+        "gidiş",
+        "dönüş",
+        "lot",
+        "başına"
+      ],
+      "ar": [
+        "العمولة",
+        "ورسوم",
+        "التداول",
+        "عمولة",
+        "رسوم",
+        "صانع",
+        "آخذ",
+        "دورة",
+        "كاملة",
+        "لكل",
+        "لوت"
+      ],
+      "es": [
+        "comisión",
+        "tarifas",
+        "trading",
+        "tarifa",
+        "maker",
+        "taker",
+        "ida",
+        "vuelta",
+        "por",
+        "lote"
+      ],
+      "ru": [
+        "комиссия",
+        "торговые",
+        "сборы",
+        "сбор",
+        "мейкер",
+        "тейкер",
+        "полный",
+        "круг",
+        "за",
+        "лот"
+      ],
+      "pt": [
+        "comissão",
+        "taxas",
+        "negociação",
+        "taxa",
+        "maker",
+        "taker",
+        "ida",
+        "volta",
+        "por",
+        "lote"
+      ]
+    },
+    "link": {
+      "path": "/knowledge/commission/",
+      "label": {
+        "en": "Full lesson →",
+        "de": "Ganze Lektion →",
+        "tr": "Tüm ders →",
+        "ar": "الدرس كاملًا ←",
+        "es": "Lección completa →",
+        "ru": "Полный урок →",
+        "pt": "Lição completa →"
+      }
+    },
+    "related": [
+      "kn-spread",
+      "kn-slippage",
+      "kn-lot-contract-size"
+    ]
+  },
+  {
+    "id": "kn-pip-tick",
+    "q": {
+      "en": "Pip and tick",
+      "de": "Pip und Tick",
+      "tr": "Pip ve tick",
+      "ar": "النقطة (Pip) والتك (Tick)",
+      "es": "Pip y tick",
+      "ru": "Пункт (pip) и тик",
+      "pt": "Pip e tick"
+    },
+    "a": {
+      "en": "A pip is 0.0001 for most currency pairs (0.01 for JPY pairs). A tick is the smallest price step of a contract. Value = lots × contract size × pip (or tick) size, converted into your account currency.",
+      "de": "Ein Pip ist 0,0001 bei den meisten Währungspaaren (0,01 bei JPY-Paaren). Ein Tick ist der kleinste Kursschritt eines Kontrakts. Wert = Lots × Kontraktgröße × Pip- (oder Tick-)Größe, umgerechnet in die Kontowährung.",
+      "tr": "Pip, çoğu döviz çiftinde 0,0001'dir (JPY çiftlerinde 0,01). Tick, bir kontratın en küçük fiyat adımıdır. Değer = lot × kontrat büyüklüğü × pip (veya tick) büyüklüğü, hesap para birimine çevrilmiş.",
+      "ar": "النقطة 0.0001 لمعظم أزواج العملات (0.01 لأزواج الين). التك أصغر خطوة سعرية للعقد. القيمة = اللوتات × حجم العقد × حجم النقطة (أو التك)، محوّلة إلى عملة الحساب.",
+      "es": "Un pip es 0,0001 en la mayoría de pares (0,01 en los pares con JPY). Un tick es el paso mínimo de precio de un contrato. Valor = lotes × tamaño del contrato × tamaño del pip (o tick), convertido a la divisa de la cuenta.",
+      "ru": "Пункт – 0,0001 для большинства валютных пар (0,01 для пар с JPY). Тик – минимальный шаг цены контракта. Стоимость = лоты × размер контракта × размер пункта (или тика) в валюте счёта.",
+      "pt": "Um pip é 0,0001 na maioria dos pares (0,01 nos pares com JPY). Um tick é o menor passo de preço de um contrato. Valor = lotes × tamanho do contrato × tamanho do pip (ou tick), convertido para a moeda da conta."
+    },
+    "keywords": {
+      "en": [
+        "pip",
+        "tick",
+        "value",
+        "size",
+        "point",
+        "pipette"
+      ],
+      "de": [
+        "pip",
+        "tick",
+        "wert",
+        "größe",
+        "punkt",
+        "pipette"
+      ],
+      "tr": [
+        "pip",
+        "tick",
+        "değeri",
+        "büyüklüğü",
+        "puan"
+      ],
+      "ar": [
+        "النقطة",
+        "pip",
+        "والتك",
+        "tick",
+        "نقطة",
+        "تك",
+        "قيمة",
+        "حجم",
+        "التك"
+      ],
+      "es": [
+        "pip",
+        "tick",
+        "valor",
+        "del",
+        "tamaño",
+        "punto"
+      ],
+      "ru": [
+        "пункт",
+        "pip",
+        "тик",
+        "стоимость",
+        "пункта",
+        "размер",
+        "тика"
+      ],
+      "pt": [
+        "pip",
+        "tick",
+        "valor",
+        "do",
+        "tamanho",
+        "ponto"
+      ]
+    },
+    "link": {
+      "path": "/knowledge/pip-tick/",
+      "label": {
+        "en": "Full lesson →",
+        "de": "Ganze Lektion →",
+        "tr": "Tüm ders →",
+        "ar": "الدرس كاملًا ←",
+        "es": "Lección completa →",
+        "ru": "Полный урок →",
+        "pt": "Lição completa →"
+      }
+    },
+    "related": [
+      "kn-lot-contract-size",
+      "kn-forex",
+      "kn-position-size"
+    ]
+  },
+  {
+    "id": "kn-lot-contract-size",
+    "q": {
+      "en": "Lot and contract size",
+      "de": "Lot und Kontraktgröße",
+      "tr": "Lot ve kontrat büyüklüğü",
+      "ar": "اللوت وحجم العقد",
+      "es": "Lote y tamaño del contrato",
+      "ru": "Лот и размер контракта",
+      "pt": "Lote e tamanho do contrato"
+    },
+    "a": {
+      "en": "A lot is a standard trade size. Units = lots × contract size. In forex 1 lot is usually 100,000 units of the base currency; for gold, indices and crypto CFDs the contract size differs by broker.",
+      "de": "Ein Lot ist eine Standard-Handelsgröße. Einheiten = Lots × Kontraktgröße. Im Forex ist 1 Lot meist 100.000 Einheiten der Basiswährung; bei Gold, Indizes und Krypto-CFDs unterscheidet sich die Kontraktgröße je nach Broker.",
+      "tr": "Lot, standart işlem büyüklüğüdür. Birim = lot × kontrat büyüklüğü. Forex'te 1 lot genellikle baz para biriminin 100.000 birimidir; altın, endeks ve kripto CFD'lerinde kontrat büyüklüğü aracıya göre değişir.",
+      "ar": "اللوت حجم تداول قياسي. الوحدات = اللوتات × حجم العقد. في الفوركس يساوي اللوت عادةً 100,000 وحدة من العملة الأساسية، أما في الذهب والمؤشرات وCFD العملات الرقمية فيختلف حجم العقد حسب الوسيط.",
+      "es": "Un lote es un tamaño de operación estándar. Unidades = lotes × tamaño del contrato. En forex 1 lote suele ser 100.000 unidades de la divisa base; en oro, índices y CFD de cripto el tamaño varía según el bróker.",
+      "ru": "Лот – стандартный объём сделки. Единицы = лоты × размер контракта. На форексе 1 лот обычно 100 000 единиц базовой валюты; для золота, индексов и крипто-CFD размер контракта у брокеров разный.",
+      "pt": "Um lote é um tamanho padrão de operação. Unidades = lotes × tamanho do contrato. No forex 1 lote costuma ser 100.000 unidades da moeda base; em ouro, índices e CFDs de cripto o tamanho varia por corretora."
+    },
+    "keywords": {
+      "en": [
+        "lot",
+        "contract",
+        "size",
+        "standard",
+        "mini",
+        "micro",
+        "units",
+        "volume"
+      ],
+      "de": [
+        "lot",
+        "kontraktgröße",
+        "standard",
+        "mini",
+        "micro",
+        "einheiten",
+        "volumen"
+      ],
+      "tr": [
+        "lot",
+        "kontrat",
+        "büyüklüğü",
+        "standart",
+        "mini",
+        "mikro",
+        "birim",
+        "hacim"
+      ],
+      "ar": [
+        "اللوت",
+        "وحجم",
+        "العقد",
+        "لوت",
+        "قياسي",
+        "ميني",
+        "مايكرو",
+        "حجم",
+        "وحدات"
+      ],
+      "es": [
+        "lote",
+        "tamaño",
+        "del",
+        "contrato",
+        "estándar",
+        "mini",
+        "micro",
+        "unidades",
+        "volumen"
+      ],
+      "ru": [
+        "лот",
+        "размер",
+        "контракта",
+        "стандартный",
+        "мини",
+        "микро",
+        "единицы",
+        "объём"
+      ],
+      "pt": [
+        "lote",
+        "tamanho",
+        "do",
+        "contrato",
+        "padrão",
+        "mini",
+        "micro",
+        "unidades",
+        "volume"
+      ]
+    },
+    "link": {
+      "path": "/knowledge/lot-contract-size/",
+      "label": {
+        "en": "Full lesson →",
+        "de": "Ganze Lektion →",
+        "tr": "Tüm ders →",
+        "ar": "الدرس كاملًا ←",
+        "es": "Lección completa →",
+        "ru": "Полный урок →",
+        "pt": "Lição completa →"
+      }
+    },
+    "related": [
+      "kn-pip-tick",
+      "kn-position-size",
+      "kn-commission"
+    ]
+  },
+  {
+    "id": "kn-slippage",
+    "q": {
+      "en": "Slippage",
+      "de": "Slippage",
+      "tr": "Kayma (slippage)",
+      "ar": "الانزلاق السعري (Slippage)",
+      "es": "Deslizamiento (slippage)",
+      "ru": "Проскальзывание (slippage)",
+      "pt": "Derrapagem (slippage)"
+    },
+    "a": {
+      "en": "Slippage = fill price − expected price (worse for you = cost). It happens with market and stop orders when liquidity is thin or price moves fast.",
+      "de": "Slippage = Ausführungspreis − erwarteter Preis (schlechter für dich = Kosten). Sie tritt bei Market- und Stop-Orders auf, wenn die Liquidität dünn ist oder der Kurs schnell läuft.",
+      "tr": "Slippage = gerçekleşme fiyatı − beklenen fiyat (senin için kötü = maliyet). Likidite zayıfken veya fiyat hızlı hareket ederken piyasa ve stop emirlerinde olur.",
+      "ar": "الانزلاق = سعر التنفيذ − السعر المتوقع (الأسوأ لك = تكلفة). يحدث مع أوامر السوق والوقف عندما تكون السيولة ضعيفة أو يتحرك السعر بسرعة.",
+      "es": "Slippage = precio de ejecución − precio esperado (peor para ti = coste). Ocurre con órdenes de mercado y stop cuando hay poca liquidez o el precio se mueve rápido.",
+      "ru": "Проскальзывание = цена исполнения − ожидаемая цена (хуже для вас = затраты). Бывает у рыночных и стоп-заявок при низкой ликвидности или быстром движении.",
+      "pt": "Slippage = preço de execução − preço esperado (pior para você = custo). Acontece com ordens a mercado e stop quando a liquidez é baixa ou o preço se move rápido."
+    },
+    "keywords": {
+      "en": [
+        "slippage",
+        "fill",
+        "price",
+        "gap",
+        "execution",
+        "liquidity"
+      ],
+      "de": [
+        "slippage",
+        "ausführungspreis",
+        "kurslücke",
+        "ausführung",
+        "liquidität"
+      ],
+      "tr": [
+        "kayma",
+        "slippage",
+        "gerçekleşme",
+        "fiyatı",
+        "boşluk",
+        "likidite"
+      ],
+      "ar": [
+        "الانزلاق",
+        "السعري",
+        "slippage",
+        "انزلاق",
+        "سعر",
+        "التنفيذ",
+        "فجوة",
+        "سيولة"
+      ],
+      "es": [
+        "deslizamiento",
+        "slippage",
+        "precio",
+        "ejecución",
+        "hueco",
+        "liquidez"
+      ],
+      "ru": [
+        "проскальзывание",
+        "slippage",
+        "цена",
+        "исполнения",
+        "гэп",
+        "ликвидность"
+      ],
+      "pt": [
+        "derrapagem",
+        "slippage",
+        "preço",
+        "execução",
+        "gap",
+        "liquidez"
+      ]
+    },
+    "link": {
+      "path": "/knowledge/slippage/",
+      "label": {
+        "en": "Full lesson →",
+        "de": "Ganze Lektion →",
+        "tr": "Tüm ders →",
+        "ar": "الدرس كاملًا ←",
+        "es": "Lección completa →",
+        "ru": "Полный урок →",
+        "pt": "Lição completa →"
+      }
+    },
+    "related": [
+      "kn-spread",
+      "kn-stop-loss",
+      "kn-market-price-order-types"
+    ]
+  },
+  {
+    "id": "kn-funding",
+    "q": {
+      "en": "Funding (perpetual futures)",
+      "de": "Funding (Perpetual Futures)",
+      "tr": "Funding (perpetual vadeli)",
+      "ar": "التمويل (Funding) في العقود الدائمة",
+      "es": "Funding (futuros perpetuos)",
+      "ru": "Фандинг (бессрочные фьючерсы)",
+      "pt": "Funding (futuros perpétuos)"
+    },
+    "a": {
+      "en": "Funding = position value × funding rate, paid every interval (e.g. 1 h or 8 h). With a positive rate longs pay shorts; with a negative rate shorts pay longs.",
+      "de": "Funding = Positionswert × Funding-Rate, gezahlt in jedem Intervall (z. B. 1 h oder 8 h). Bei positiver Rate zahlen Longs an Shorts; bei negativer Rate Shorts an Longs.",
+      "tr": "Funding = pozisyon değeri × funding oranı; her aralıkta ödenir (ör. 1 sa veya 8 sa). Pozitif oranda long'lar short'lara, negatif oranda short'lar long'lara öder.",
+      "ar": "التمويل = قيمة المركز × معدل التمويل، ويُدفع في كل فترة (مثل ساعة أو 8 ساعات). مع معدل موجب يدفع أصحاب المراكز الطويلة للقصيرة، ومع السالب العكس.",
+      "es": "Funding = valor de la posición × tasa de funding, pagado en cada intervalo (p. ej., 1 h u 8 h). Con tasa positiva los largos pagan a los cortos; con tasa negativa, al revés.",
+      "ru": "Фандинг = стоимость позиции × ставка фандинга, платится каждый интервал (например, 1 ч или 8 ч). При положительной ставке лонги платят шортам, при отрицательной – наоборот.",
+      "pt": "Funding = valor da posição × taxa de funding, pago a cada intervalo (ex.: 1 h ou 8 h). Com taxa positiva os comprados pagam aos vendidos; com taxa negativa, o contrário."
+    },
+    "keywords": {
+      "en": [
+        "funding",
+        "perpetual",
+        "futures",
+        "rate",
+        "perp",
+        "premium",
+        "index",
+        "interval"
+      ],
+      "de": [
+        "funding",
+        "perpetual",
+        "futures",
+        "rate",
+        "perp",
+        "prämie",
+        "index",
+        "intervall"
+      ],
+      "tr": [
+        "funding",
+        "perpetual",
+        "vadeli",
+        "oranı",
+        "perp",
+        "prim",
+        "endeks",
+        "aralık"
+      ],
+      "ar": [
+        "التمويل",
+        "funding",
+        "في",
+        "العقود",
+        "الدائمة",
+        "معدل",
+        "دائم",
+        "علاوة",
+        "مؤشر",
+        "فترة"
+      ],
+      "es": [
+        "funding",
+        "futuros",
+        "perpetuos",
+        "tasa",
+        "perpetuo",
+        "prima",
+        "índice",
+        "intervalo"
+      ],
+      "ru": [
+        "фандинг",
+        "бессрочные",
+        "фьючерсы",
+        "ставка",
+        "фандинга",
+        "бессрочный",
+        "премия",
+        "индекс",
+        "интервал"
+      ],
+      "pt": [
+        "funding",
+        "futuros",
+        "perpétuos",
+        "taxa",
+        "perpétuo",
+        "prêmio",
+        "índice",
+        "intervalo"
+      ]
+    },
+    "link": {
+      "path": "/knowledge/funding/",
+      "label": {
+        "en": "Full lesson →",
+        "de": "Ganze Lektion →",
+        "tr": "Tüm ders →",
+        "ar": "الدرس كاملًا ←",
+        "es": "Lección completa →",
+        "ru": "Полный урок →",
+        "pt": "Lição completa →"
+      }
+    },
+    "related": [
+      "kn-futures",
+      "kn-swap-overnight",
+      "kn-liquidation"
+    ]
+  },
+  {
+    "id": "kn-swap-overnight",
+    "q": {
+      "en": "Swap and overnight fees",
+      "de": "Swap und Übernachtgebühren",
+      "tr": "Swap ve gecelik ücretler",
+      "ar": "السواب ورسوم التبييت",
+      "es": "Swap y costes overnight",
+      "ru": "Своп и плата за перенос через ночь",
+      "pt": "Swap e taxas overnight"
+    },
+    "a": {
+      "en": "A swap (overnight fee, rollover) is a daily financing charge or credit for CFD/forex positions held past the rollover time (often 5 pm New York). Brokers show it per lot and night; on one weekday it is usually charged three times.",
+      "de": "Ein Swap (Übernachtgebühr, Rollover) ist eine tägliche Finanzierungsbelastung oder -gutschrift für CFD-/Forex-Positionen, die über die Rollover-Zeit (oft 17 Uhr New York) gehalten werden. Broker zeigen ihn pro Lot und Nacht; an einem Wochentag wird er meist dreifach berechnet.",
+      "tr": "Swap (gecelik ücret, rollover), rollover saatinden (genellikle New York 17:00) sonra tutulan CFD/forex pozisyonları için günlük finansman borcu veya alacağıdır. Aracılar bunu lot ve gece başına gösterir; haftanın bir gününde genellikle üç kat alınır.",
+      "ar": "السواب (رسوم التبييت، rollover) رسم أو إضافة تمويل يومية لمراكز CFD والفوركس المحتفظ بها بعد وقت التبييت (غالبًا 5 مساءً بتوقيت نيويورك). يعرضه الوسطاء لكل لوت وليلة، ويُحتسب عادةً ثلاث مرات في أحد أيام الأسبوع.",
+      "es": "El swap (coste overnight, rollover) es un cargo o abono diario de financiación para posiciones de CFD/forex mantenidas tras la hora de rollover (a menudo las 17:00 de Nueva York). Los brókers lo muestran por lote y noche; un día de la semana suele cobrarse triple.",
+      "ru": "Своп (плата за перенос, ролловер) – ежедневное списание или начисление за CFD-/форекс-позиции, удерживаемые после времени ролловера (часто 17:00 по Нью-Йорку). Брокеры указывают его за лот и ночь; в один из будних дней он обычно тройной.",
+      "pt": "O swap (taxa overnight, rollover) é um débito ou crédito diário de financiamento para posições de CFD/forex mantidas após o horário de rollover (muitas vezes 17h de Nova York). As corretoras mostram por lote e noite; num dia da semana costuma ser cobrado em triplo."
+    },
+    "keywords": {
+      "en": [
+        "swap",
+        "overnight",
+        "fees",
+        "rollover",
+        "fee",
+        "financing",
+        "triple",
+        "tom",
+        "next"
+      ],
+      "de": [
+        "swap",
+        "übernachtgebühren",
+        "rollover",
+        "übernachtgebühr",
+        "finanzierung",
+        "triple",
+        "tom",
+        "next"
+      ],
+      "tr": [
+        "swap",
+        "gecelik",
+        "ücretler",
+        "rollover",
+        "ücret",
+        "finansman",
+        "üçlü",
+        "tom",
+        "next"
+      ],
+      "ar": [
+        "السواب",
+        "ورسوم",
+        "التبييت",
+        "سواب",
+        "تبييت",
+        "رسوم",
+        "ليلية",
+        "تمويل",
+        "ثلاثي"
+      ],
+      "es": [
+        "swap",
+        "costes",
+        "overnight",
+        "rollover",
+        "coste",
+        "financiación",
+        "triple",
+        "tom",
+        "next"
+      ],
+      "ru": [
+        "своп",
+        "плата",
+        "за",
+        "перенос",
+        "через",
+        "ночь",
+        "ролловер",
+        "финансирование",
+        "тройной",
+        "tom",
+        "next"
+      ],
+      "pt": [
+        "swap",
+        "taxas",
+        "overnight",
+        "rollover",
+        "taxa",
+        "financiamento",
+        "triplo",
+        "tom",
+        "next"
+      ]
+    },
+    "link": {
+      "path": "/knowledge/swap-overnight/",
+      "label": {
+        "en": "Full lesson →",
+        "de": "Ganze Lektion →",
+        "tr": "Tüm ders →",
+        "ar": "الدرس كاملًا ←",
+        "es": "Lección completa →",
+        "ru": "Полный урок →",
+        "pt": "Lição completa →"
+      }
+    },
+    "related": [
+      "kn-funding",
+      "kn-cfd",
+      "kn-forex"
+    ]
+  },
+  {
+    "id": "kn-supply-demand-zones",
+    "q": {
+      "en": "Supply and demand zones",
+      "de": "Angebots- und Nachfragezonen (Supply & Demand)",
+      "tr": "Arz ve talep bölgeleri",
+      "ar": "مناطق العرض والطلب",
+      "es": "Zonas de oferta y demanda",
+      "ru": "Зоны спроса и предложения",
+      "pt": "Zonas de oferta e demanda"
+    },
+    "a": {
+      "en": "Supply and demand zones are a chart reading: a short pause (base of 1–3 candles) followed by a strong move away. Many traders mark the base as a zone and plan trades when price returns to it. It is a model, not proof of who traded there; there is no measured hit rate.",
+      "de": "Angebots- und Nachfragezonen sind eine Chart-Lesart: eine kurze Pause (Basis aus 1–3 Kerzen), gefolgt von einer kräftigen Bewegung weg. Viele Trader markieren die Basis als Zone und planen Trades, wenn der Kurs zurückkehrt. Es ist ein Modell, kein Beweis, wer dort gehandelt hat; eine gemessene Trefferquote gibt es nicht.",
+      "tr": "Arz ve talep bölgeleri bir grafik yorumudur: kısa bir duraklama (1–3 mumluk taban) ve ardından güçlü bir uzaklaşma. Birçok trader tabanı bölge olarak işaretler ve fiyat geri döndüğünde işlem planlar. Bu bir modeldir, orada kimin işlem yaptığının kanıtı değildir; ölçülmüş bir isabet oranı yoktur.",
+      "ar": "مناطق العرض والطلب قراءة للرسم: توقف قصير (قاعدة من 1–3 شموع) تتبعه حركة قوية مبتعدة. يحدد كثير من المتداولين القاعدة كمنطقة ويخططون صفقات عند عودة السعر إليها. إنها نموذج، لا دليل على من تداول هناك، ولا توجد نسبة نجاح مقيسة.",
+      "es": "Las zonas de oferta y demanda son una lectura del gráfico: una pausa corta (base de 1–3 velas) seguida de un fuerte alejamiento. Muchos traders marcan la base como zona y planifican operaciones cuando el precio vuelve. Es un modelo, no una prueba de quién operó allí; no hay tasa de acierto medida.",
+      "ru": "Зоны спроса и предложения – интерпретация графика: короткая пауза (база из 1–3 свечей), затем сильный уход цены. Многие трейдеры отмечают базу как зону и планируют сделки при возврате цены. Это модель, а не доказательство того, кто там торговал; измеренного процента попаданий нет.",
+      "pt": "Zonas de oferta e demanda são uma leitura do gráfico: uma pausa curta (base de 1–3 velas) seguida de um forte afastamento. Muitos traders marcam a base como zona e planejam operações quando o preço volta. É um modelo, não prova de quem negociou ali; não há taxa de acerto medida."
+    },
+    "keywords": {
+      "en": [
+        "supply",
+        "demand",
+        "zones",
+        "zone",
+        "rbr",
+        "dbr",
+        "rbd",
+        "dbd",
+        "base",
+        "imbalance",
+        "fvg",
+        "bos"
+      ],
+      "de": [
+        "angebots",
+        "nachfragezonen",
+        "supply",
+        "demand",
+        "angebot",
+        "nachfrage",
+        "zone",
+        "rbr",
+        "dbr",
+        "rbd",
+        "dbd",
+        "basis"
+      ],
+      "tr": [
+        "arz",
+        "talep",
+        "bölgeleri",
+        "bölge",
+        "rbr",
+        "dbr",
+        "rbd",
+        "dbd",
+        "taban",
+        "dengesizlik",
+        "fvg",
+        "bos"
+      ],
+      "ar": [
+        "مناطق",
+        "العرض",
+        "والطلب",
+        "عرض",
+        "طلب",
+        "منطقة",
+        "rbr",
+        "dbr",
+        "rbd",
+        "dbd",
+        "قاعدة",
+        "اختلال"
+      ],
+      "es": [
+        "zonas",
+        "oferta",
+        "demanda",
+        "zona",
+        "rbr",
+        "dbr",
+        "rbd",
+        "dbd",
+        "base",
+        "desequilibrio",
+        "fvg",
+        "bos"
+      ],
+      "ru": [
+        "зоны",
+        "спроса",
+        "предложения",
+        "спрос",
+        "предложение",
+        "зона",
+        "rbr",
+        "dbr",
+        "rbd",
+        "dbd",
+        "база",
+        "дисбаланс"
+      ],
+      "pt": [
+        "zonas",
+        "oferta",
+        "demanda",
+        "zona",
+        "rbr",
+        "dbr",
+        "rbd",
+        "dbd",
+        "base",
+        "desequilíbrio",
+        "fvg",
+        "bos"
+      ]
+    },
+    "link": {
+      "path": "/knowledge/supply-demand-zones/",
+      "label": {
+        "en": "Full lesson →",
+        "de": "Ganze Lektion →",
+        "tr": "Tüm ders →",
+        "ar": "الدرس كاملًا ←",
+        "es": "Lección completa →",
+        "ru": "Полный урок →",
+        "pt": "Lição completa →"
+      }
+    },
+    "related": [
+      "kn-stop-loss",
+      "kn-risk-reward",
+      "kn-position-size"
+    ]
   }
 ];

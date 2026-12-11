@@ -24,7 +24,7 @@ function esc(s) {
   return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 }
 
-function contactT() {
+export function contactT() {
   const html = fs.readFileSync(path.join(SRC, "kontakt", "index.html"), "utf8");
   const m = /const T = (\{[\s\S]*?\n\});/.exec(html);
   if (!m) throw new Error("gen-trust-pages: no T in kontakt/index.html");
