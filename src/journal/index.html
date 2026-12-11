@@ -1653,7 +1653,7 @@ function renderReview() {
   let df;
   try { df = new Intl.DateTimeFormat(locale, { day: "2-digit", month: "2-digit", year: "numeric" }); } catch (e) { df = new Intl.DateTimeFormat("en"); }
   const rbName = id => { const r = Journal.RULE_BREAKS.filter(x => x.id === id)[0]; return r ? t(r.key) : id; };
-  const trLine = tr => tr ? `${esc(tr.side)} ${esc(tr.market || "?")} · <span class="num">${esc(signR(tr.resultR))} R</span>` : "–";
+  const trLine = tr => tr ? `${esc(tr.side)}${tr.market && tr.market !== "–" ? " " + esc(tr.market) : ""}<small class="num">${esc(signR(tr.resultR))} R</small>` : "–";
   let h = `<div class="lwg-wr-nav"><button type="button" class="btn" id="wrPrev">${esc(lwgT("wrPrev"))}</button>` +
     `<h2>${esc(lwgT("wrWeek", { from: df.format(new Date(w.from)), to: df.format(new Date(w.to)) }))}</h2>` +
     `<button type="button" class="btn" id="wrNext"${reviewWeek >= cur ? " disabled" : ""}>${esc(lwgT("wrNext"))}</button></div>`;
@@ -1913,7 +1913,7 @@ function renderStats() {
 
 function updateBackupBanner() {
   const el = $("#backupBanner");
-  if (Journal.needsBackupReminder(store)) { el.hidden = false; el.textContent = t("backupBanner"); }
+  if (!sampleMode && Journal.needsBackupReminder(store)) { el.hidden = false; el.textContent = t("backupBanner"); }
   else el.hidden = true;
 }
 

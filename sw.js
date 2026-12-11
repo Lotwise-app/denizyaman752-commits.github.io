@@ -52,7 +52,7 @@ var PRECACHE = [
   "/trade/chart-tools.js",
   "/lotwise-guide-i18n.js?v=7c0a9bdd",
   "/lotwise-guide-core.js?v=966dea32",
-  "/lotwise-guide.js?v=3a8ef0d6",
+  "/lotwise-guide.js?v=c8bc531b",
   "/search-data.js?v=13952a45",
   "/datenschutz/",
   "/datenschutz/index.html",

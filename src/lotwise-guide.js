@@ -106,8 +106,8 @@
     ".lwg-learns{margin:6px 0}",
     ".lwg-tag{display:inline-block;font-size:11px;font-weight:700;padding:2px 6px;border-radius:6px;background:rgba(167,139,250,.2);color:#C4B5FD;vertical-align:middle}",
     ".lwg-review h2{margin:0;font-size:17px;text-align:center;flex:1 1 auto}",
-    ".lwg-wr-nav{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;margin-bottom:12px}",
-    ".lwg-kv{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin:8px 0 14px}",
+    ".lwg-wr-nav{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;margin-bottom:12px}.lwg-wr-nav h2{flex:1 1 100%;order:-1;margin:0;font-size:18px}",
+    ".lwg-kv{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px;margin:8px 0 14px}",
     ".lwg-kv>div{background:var(--panel2,#16213A);border:1px solid var(--line,#24314F);border-radius:10px;padding:8px 10px}",
     ".lwg-kv span{display:block;color:var(--muted,#93A2C0);font-size:12px}.lwg-kv small{display:block;color:var(--muted,#93A2C0);font-size:12px;margin-top:4px}",
     ".lwg-kv .pos{color:#86EFAC}.lwg-kv .neg{color:#FCA5A5}",
@@ -347,6 +347,8 @@
   function noticeHost() { return $("main") || document.body; }
   function backupReminder() {
     if (!LS || !C.backupReminderDue(LS, now())) return;
+    var old = $("#backupBanner");
+    if (old && !old.hidden) return;
     var last = C.lastBackupAt(LS);
     var text = last === null ? T("mdRemindNever") : T("mdRemind", { d: C.daysSince(last, now()) });
     var n = el("div", { class: "lwg-notice", id: "lwgBackupNotice", role: "status" },

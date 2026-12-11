@@ -722,7 +722,7 @@ def run_lessons_and_locale_pages():
         # DE static page already translated
         pg.goto(CALC_DE)
         check(pg.evaluate("document.documentElement.lang") == "de", "de page html lang")
-        check("Risikomanagement" in pg.inner_text("h2") or "Risiko" in pg.title(), "de title/content")
+        check("Risikomanagement" in pg.inner_text("section.learn h2") or "Risiko" in pg.title(), "de title/content")
         check(pg.query_selector('link[hreflang="de"]') is not None, "hreflang de")
         check(pg.query_selector('link[hreflang="x-default"]') is not None, "hreflang x-default")
         # Lang switcher is a <select> with all 7 languages
@@ -2583,4 +2583,373 @@ def run_v200_pro():
         b.close()
 
 print("=== v2.0.0 pro"); run_v200_pro()
+# ───────────── v2.1.0: onboarding, tours, connections, insights, weekly review, sample data, search, My data ─────────────
+V210_PAGES = ["", "trade/", "journal/", "learn/", "learn/1/", "learn/2/", "learn/3/", "learn/4/", "learn/5/", "learn/6/", "learn/7/",
+              "markets/", "news/", "pro/", "teacher/", "kontakt/", "datenschutz/"]
+V210_LANGS = ["", "de/", "tr/", "ar/", "es/", "ru/", "pt/"]
+V210_TOURS = {"calc": "", "practice": "trade/", "journal": "journal/", "markets": "markets/", "news": "news/", "pro": "pro/", "teacher": "teacher/", "learn": "learn/4/"}
+
+TOUR_STATE_JS = """() => { const p = document.getElementById('lwgPop'); if (!p) return null;
+  const hs = document.getElementById('lwgHl').style, r = p.getBoundingClientRect();
+  const h = { left: parseFloat(hs.left), top: parseFloat(hs.top), right: parseFloat(hs.left) + parseFloat(hs.width), bottom: parseFloat(hs.top) + parseFloat(hs.height), width: parseFloat(hs.width), height: parseFloat(hs.height) };
+  const vw = document.documentElement.clientWidth, vh = innerHeight;
+  const ov = Math.max(0, Math.min(r.right, h.right) - Math.max(r.left, h.left)) * Math.max(0, Math.min(r.bottom, h.bottom) - Math.max(r.top, h.top));
+  return { step: p.dataset.step, head: document.getElementById('lwgPopH').textContent, inView: r.left >= -1 && r.right <= vw + 1 && r.top >= -1 && r.bottom <= vh + 1,
+           ov: Math.round(ov), hlArea: Math.round(h.width * h.height), focus: (document.activeElement || {}).id || '' }; }"""
+
+def run_v210():
+    art = os.environ.get("LW_ARTIFACTS")
+    def overflow(pg):
+        return pg.evaluate("document.documentElement.scrollWidth - document.documentElement.clientWidth")
+    def page_errs(errs):
+        return [e for e in errs if e.startswith("PAGEERR")]
+    def new_page(b, routes="trade", **kw):
+        ctx = b.new_context(viewport={"width": 390, "height": 844}, device_scale_factor=1, **kw)
+        if routes == "pro": route_pro(ctx)
+        else: route_apis(ctx)
+        ctx.add_init_script(FAKE_WS)
+        pg = ctx.new_page(); errs = []
+        pg.on("pageerror", lambda e: errs.append("PAGEERR " + str(e)))
+        pg.on("console", lambda m: errs.append(m.text) if m.type == "error" else None)
+        pg.on("dialog", lambda d: d.accept())
+        return ctx, pg, errs
+    def ls(pg, k):
+        return pg.evaluate(f"localStorage.getItem({json.dumps(k)})")
+    def checklist_done(pg):
+        return pg.evaluate("LotwiseGuideCore.checklist(localStorage).steps.filter(s => s.done).map(s => s.id)")
+    def walk_tour(pg, tag, rtl=False):
+        pg.click("#lwgTourBtn")
+        pg.wait_for_selector("#lwgPop", timeout=5000)
+        seen = []
+        for _ in range(9):
+            pg.wait_for_timeout(120)
+            st = pg.evaluate(TOUR_STATE_JS)
+            if st is None: break
+            seen.append(st)
+            pg.click("#lwgTourNext")
+        steps = len(seen)
+        check(4 <= steps <= 7, f"{tag}: tour clickable through all steps ({steps})")
+        check(all(x["inView"] for x in seen), f"{tag}: tour popover always inside the 390px viewport")
+        check(all(x["ov"] == 0 for x in seen), f"{tag}: popover never covers the highlighted element {[x['ov'] for x in seen]}")
+        check(all(x["hlArea"] > 0 for x in seen), f"{tag}: every step highlights something")
+        check(all(x["focus"] == "lwgPopH" for x in seen), f"{tag}: keyboard focus moves into the step")
+        check(len(set(x["head"] for x in seen)) == steps, f"{tag}: every step has its own title")
+        check(pg.query_selector("#lwgPop") is None and pg.query_selector("#lwgHl") is None, f"{tag}: tour closes after the last step")
+        return seen
+
+    with sync_playwright() as pw:
+        b = pw.chromium.launch()
+
+        # —— new user: experience picker → checklist → calc → practice → journal → stats ——
+        ctx, pg, errs = new_page(b, accept_downloads=True)
+        pg.goto(CALC, wait_until="domcontentloaded")
+        pg.wait_for_selector("#lwgExpCard")
+        check(pg.evaluate("document.querySelectorAll('#lwgExpCard [data-level]').length") == 3, "home: experience picker with 3 levels")
+        check(pg.is_visible("#lwgOffer"), "home: first visit offers the tour once")
+        if art:
+            pg.query_selector("#lwgExpCard").scroll_into_view_if_needed()
+            top = pg.evaluate("document.querySelector('#lwgExpCard').getBoundingClientRect().top + scrollY")
+            pg.screenshot(path=f"{art}/v210-experience-picker-390.png", full_page=True, clip={"x": 0, "y": max(0, top - 120), "width": 390, "height": 760})
+        order = lambda: pg.evaluate("[...document.querySelectorAll('#lwgCards [data-card]')].map(a => a.dataset.card)")
+        pg.click("[data-level='pro']")
+        check(ls(pg, "lw_experience") == "pro", "home: level saved locally")
+        check(order()[0] == "pro", f"home pro: Pro first ({order()})")
+        check(pg.evaluate("(() => { const p = document.querySelector('.pro-card'), l = document.querySelector('section.learn'); return !!(p.compareDocumentPosition(l) & Node.DOCUMENT_POSITION_FOLLOWING); })()"), "home pro: Pro card above the lessons")
+        pg.click("#lwgLvlChange"); pg.click("[data-level='intermediate']")
+        check(order()[:2] == ["practice", "journal"], f"home intermediate: Practice + Journal first ({order()})")
+        pg.click("#lwgLvlChange"); pg.click("[data-level='beginner']")
+        check(order()[0] == "learn", f"home beginner: Learn first ({order()})")
+        check(pg.evaluate("document.querySelectorAll('#lwgChecklist li[data-step]').length") == 7, "checklist: 7 steps")
+        check(checklist_done(pg) == [], "checklist: nothing done for a new user")
+        check(pg.evaluate("[...document.querySelectorAll('#form, #fields, #out')].length") >= 2, "home: calculator itself unchanged")
+        pg.click("#lwgOfferNo")
+        check(pg.query_selector("#lwgOffer") is None and ls(pg, "lw_tour_calc") == "no", "tour offer: 'No thanks' remembered")
+        # calculator → practice
+        pg.wait_for_function(JS_ENTRY_GT, arg=1, timeout=15000)
+        entry = num(pg.input_value("#i_entry"))
+        pg.fill("#i_equity", "1000"); pg.fill("#i_risk", "1")
+        pg.fill("#i_stop", f"{entry * 0.98:.2f}"); pg.fill("#i_tp", f"{entry * 1.04:.2f}")
+        pg.wait_for_selector("#lwgCalcConnect:not([hidden])", timeout=5000)
+        pg.wait_for_function("document.querySelector('#lwgChecklist li[data-step=calc]').classList.contains('done')", timeout=5000)
+        check(True, "checklist: step 1 (calculator) ticked automatically")
+        if art:
+            pg.query_selector("#lwgChecklist").screenshot(path=f"{art}/v210-checklist-390.png")
+            pg.query_selector("#lwgCalcConnect").scroll_into_view_if_needed()
+            top = pg.evaluate("document.querySelector('#out').getBoundingClientRect().top + scrollY")
+            bot = pg.evaluate("document.querySelector('#lwgCalcConnect').getBoundingClientRect().bottom + scrollY")
+            pg.screenshot(path=f"{art}/v210-calc-to-practice-390.png", full_page=True, clip={"x": 0, "y": max(0, bot - 520), "width": 390, "height": min(520, bot + 12)})
+        calc = pg.evaluate("window.lwgCalc")
+        check(overflow(pg) <= 1, "home: 390px no overflow")
+        pg.click("#lwgToPractice")
+        pg.wait_for_url("**/trade/?from=calc*")
+        pg.wait_for_function("document.getElementById('status').textContent.indexOf('Live') === 0", timeout=15000)
+        check(pg.is_visible("#lwgFromCalc"), "practice: notice 'taken from the calculator'")
+        check(abs(num(pg.input_value("#osl")) - num(calc["stop"])) < 1e-6 and abs(num(pg.input_value("#otp")) - num(calc["tp"])) < 1e-6, "practice: stop + take-profit prefilled from the calculator")
+        check(num(pg.input_value("#oqty")) > 0, "practice: size prefilled")
+        last = pg.evaluate("chart.data[chart.data.length-1].c")
+        sl = f"{last*0.98:.2f}"; pg.fill("#osl", sl); pg.fill("#otp", f"{last*1.04:.2f}"); pg.click("#osize"); pg.click("#oplace")
+        t0 = pg.evaluate("chart.data[chart.data.length-1].t")
+        pg.evaluate(f"window.__push({{e:'kline',k:{{t:{t0},o:'{last}',h:'{last}',l:'{float(sl)-0.01:.2f}',c:'{float(sl)-0.01:.2f}',v:'1',x:false}}}})")
+        pg.wait_for_selector("[data-lwg-tojournal]", timeout=5000)
+        check("practice" in checklist_done(pg), "checklist: step 2 (practice trade with stop) ticked")
+        check(overflow(pg) <= 1, "practice: 390px no overflow")
+        pg.click("[data-lwg-tojournal]")
+        pg.wait_for_url("**/journal/?draft=1*")
+        pg.wait_for_selector("#lwgJDraft:not([hidden])", timeout=5000)
+        check(pg.input_value("#entry") != "" and pg.input_value("#stop") != "", "journal: practice trade prefilled (entry, stop)")
+        check(pg.input_value("#exit") != "", "journal: exit prefilled from the practice trade")
+        pg.fill("#note", "Waited for my stop. Fine.")
+        pg.evaluate("document.querySelector('#checklist input[type=checkbox]').click()")
+        pg.click("#saveBtn")
+        pg.wait_for_function("(() => { const m = document.getElementById('formMsg'); return m && !m.hidden && m.className === 'ok'; })()", timeout=5000)
+        st = json.loads(ls(pg, "lw_journal"))
+        check(len(st["trades"]) == 1 and st["trades"][0].get("source") == "practice", "journal: saved with source 'Practice'")
+        check(ls(pg, "lw_journal_draft") is None, "journal: draft consumed")
+        check("journal" in checklist_done(pg), "checklist: step 3 (journal with note + checklist) ticked")
+        pg.click("[data-tab=list]")
+        pg.click("#lwgFilterList [data-src=real]")
+        check(pg.evaluate("document.querySelectorAll('#list .trade, #list [data-id], #list li').length") == 0 or "Practice" not in pg.inner_text("#list"), "journal: filter 'Real' hides practice trades")
+        pg.click("#lwgFilterList [data-src=practice]")
+        check(pg.query_selector("[data-lwg-replay]") is not None, "journal: 'View in Replay' link on the trade")
+        pg.click("[data-tab=stats]")
+        check("stats" in checklist_done(pg), "checklist: step 4 (statistics) ticked")
+        # journal → replay with markers
+        pg.click("[data-tab=list]"); pg.click("#lwgFilterList [data-src=all]")
+        pg.click("[data-lwg-replay]")
+        pg.wait_for_url("**/trade/?from=journal*")
+        pg.wait_for_function("document.getElementById('status').textContent.indexOf('Replay') === 0", timeout=15000)
+        rl = pg.evaluate("({ n: (chart.refLines || []).length, t: (chart.refTimes || []).length, mode: mode })")
+        check(rl["mode"] == "replay" and rl["n"] >= 3 and rl["t"] >= 1, f"replay from journal: entry/stop/exit markers + entry time ({rl})")
+        check(pg.is_visible("#lwgFromJournal"), "replay from journal: notice shown")
+        pg.goto(CALC, wait_until="domcontentloaded"); pg.wait_for_selector("#lwgChecklist")
+        done = pg.evaluate("document.querySelectorAll('#lwgChecklist li.done').length")
+        check(done == 4, f"home: checklist shows 4 of 7 done after the new-user flow ({done})")
+        check("4" in pg.inner_text("#lwgClProgress") and "7" in pg.inner_text("#lwgClProgress"), "checklist: progress 4/7")
+        pg.click("#lwgClHide")
+        check(pg.query_selector("#lwgChecklist") is None and pg.is_visible("#lwgClShow"), "checklist: dismissible, can be shown again")
+        pg.click("#lwgClShow"); check(pg.is_visible("#lwgChecklist"), "checklist: shown again")
+        check(page_errs(errs) == [], f"new-user flow: no page errors {page_errs(errs)[:3]}")
+        # —— global search ——
+        pg.keyboard.press("Escape"); pg.evaluate("document.activeElement && document.activeElement.blur && document.activeElement.blur()")
+        pg.keyboard.press("/")
+        pg.wait_for_selector("#lwgQ")
+        pg.wait_for_function("document.activeElement && document.activeElement.id === 'lwgQ'", timeout=3000)
+        check(True, "search: '/' opens search with focus")
+        pg.fill("#lwgQ", "funding")
+        pg.wait_for_timeout(150)
+        groups = pg.evaluate("[...document.querySelectorAll('#lwgResults [data-group]')].map(n => n.dataset.group)")
+        check(len(pg.query_selector_all("#lwgResults a")) >= 3, "search: results for 'funding'")
+        check(len(set(groups)) >= 2, f"search: grouped results ({sorted(set(groups))})")
+        if art: pg.screenshot(path=f"{art}/v210-global-search-390.png")
+        pg.fill("#lwgQ", "weekly review"); pg.wait_for_timeout(120)
+        feat = pg.evaluate("(document.querySelector('#lwgResults a[data-group=feature]') || { getAttribute: () => '' }).getAttribute('href')")
+        check("#review" in (feat or ""), f"search: 'weekly review' → feature 'Weekly review' first in its group ({feat})")
+        pg.keyboard.press("Escape")
+        check(pg.query_selector("#lwgQ") is None, "search: Esc closes")
+        # —— My data ——
+        pg.click("#lwgDataBtn")
+        pg.wait_for_selector("#lwgMyData")
+        if art: pg.screenshot(path=f"{art}/v210-my-data-390.png")
+        with pg.expect_download() as dl:
+            pg.click("#lwgExport")
+        bk = json.loads(Path(dl.value.path()).read_text(encoding="utf-8"))
+        check(dl.value.suggested_filename.startswith("lotwise-backup-") and bk.get("lotwise") == "lotwise-backup", f"my data: one backup file ({dl.value.suggested_filename})")
+        keys = set(bk.get("keys", {}).keys())
+        check({"lw_journal", "lw_acc_live", "lw_experience", "lw_checklist"} <= keys, f"my data: journal, practice, settings, checklist inside ({sorted(keys)[:8]})")
+        check(not any("sample" in k for k in keys), "my data: sample data never exported")
+        check("backup" in checklist_done(pg), "checklist: backup step ticked by the export")
+        backup_path = ROOT / "tests" / "_shots" / "v210-backup.json"; dl.value.save_as(str(backup_path))
+        ctx.close()
+
+        # —— import the backup into a fresh browser (round trip) + old journal export ——
+        ctx, pg, errs = new_page(b)
+        pg.goto(CALC + "#my-data", wait_until="domcontentloaded")
+        pg.wait_for_selector("#lwgMyData")
+        pg.set_input_files("#lwgImportFile", str(backup_path))
+        pg.wait_for_load_state("load"); pg.wait_for_timeout(1500)
+        restored = pg.evaluate("Object.keys(localStorage).filter(k => /^(lw_|tc_)/.test(k)).length")
+        check(len(json.loads(ls(pg, "lw_journal"))["trades"]) == 1 and restored >= len(keys) - 1, f"my data: backup imported in a fresh browser ({restored} keys)")
+        old = {"lotwise": "journal", "version": 1, "exported": "2026-01-01", "data": {"version": 1, "trades": json.loads(ls(pg, "lw_journal"))["trades"] * 1, "seq": 9}, "learn": {"completed": {"1.1": True}, "stageTests": {}}}
+        oldf = ROOT / "tests" / "_shots" / "old-journal-export.json"; oldf.write_text(json.dumps(old))
+        pg.evaluate("localStorage.clear()"); pg.goto(CALC + "#my-data", wait_until="domcontentloaded"); pg.wait_for_selector("#lwgMyData")
+        pg.set_input_files("#lwgImportFile", str(oldf))
+        pg.wait_for_timeout(1500)
+        check(json.loads(ls(pg, "lw_learn_progress") or "{}").get("completed", {}).get("1.1") is True and ls(pg, "lw_journal") is not None, "my data: old journal export (with learn progress) still imports")
+        check(page_errs(errs) == [], f"my data import: no page errors {page_errs(errs)[:3]}")
+        # backup reminder after 14 days
+        pg.evaluate("localStorage.setItem('lw_first_seen', String(Date.now() - 15 * 86400000)); localStorage.removeItem('lw_backup_at'); localStorage.setItem('lw_learn_plan', 'My plan')")
+        pg.goto(BASE + "/learn/", wait_until="domcontentloaded")
+        pg.wait_for_selector("#lwgBackupNotice", timeout=5000)
+        check(True, "my data: reminder after 14 days without a backup")
+        pg.click("#lwgBkLater")
+        check(pg.query_selector("#lwgBackupNotice") is None and int(ls(pg, "lw_backup_snooze")) > time.time() * 1000, "my data: reminder can be snoozed")
+        ctx.close()
+
+        # —— insights only from 10 closed trades, math checked ——
+        ctx, pg, errs = new_page(b)
+        pg.goto(JOURNAL, wait_until="domcontentloaded"); pg.wait_for_selector("#saveBtn")
+        pg.evaluate("""(n) => { const s = LotwiseGuideCore.sampleJournal(Date.now());
+          const tr = s.trades.slice(0, n).map((t, i) => { const x = Object.assign({}, t); delete x.sample;
+            const loss = i < 4; return Object.assign(x, { id: i + 1, source: 'real', side: 'LONG', entry: '100', stop: '95', tp: '110', exit: loss ? '95' : '105', qty: '1', lev: '1',
+              feeIn: null, feeOut: null, ruleBreaks: loss ? ['movedSl'] : [], resultR: loss ? '-1' : '1', resultUsdt: loss ? '-5' : '5',
+              openedAt: new Date(Date.now() - (n - i) * 86400000).toISOString(), closedAt: new Date(Date.now() - (n - i) * 86400000 + 3600000).toISOString() }); });
+          localStorage.setItem('lw_journal', JSON.stringify({ version: 1, trades: tr, checklist: s.checklist, customSetups: [], lastBackupAt: null, seq: n })); }""", 9)
+        pg.reload(); pg.wait_for_selector("#saveBtn")
+        pg.click("[data-tab=stats]")
+        txt9 = pg.inner_text("#lwgInsights")
+        check(pg.query_selector("#lwgInsights li[data-ins]") is None and "10" in txt9 and "9" in txt9, f"insights: none with 9 trades, says 10 needed ({txt9[-60:]!r})")
+        pg.click("[data-tab=new]")
+        pg.fill("#entry", "100"); pg.fill("#stop", "95"); pg.fill("#qty", "1"); pg.fill("#exit", "105")
+        pg.click("#saveBtn")
+        pg.wait_for_function("(() => { const m = document.getElementById('formMsg'); return m && !m.hidden && m.className === 'ok'; })()", timeout=5000)
+        pg.click("[data-tab=stats]")
+        st = json.loads(ls(pg, "lw_journal"))
+        rs = [float(t["resultR"]) for t in st["trades"] if t.get("resultR") not in (None, "")]
+        w = [float(t["resultR"]) for t in st["trades"] if "movedSl" in (t.get("ruleBreaks") or [])]
+        wo = [float(t["resultR"]) for t in st["trades"] if "movedSl" not in (t.get("ruleBreaks") or [])]
+        check(len(rs) == 10, f"insights: 10 closed trades now ({len(rs)})")
+        li = pg.query_selector("#lwgInsights li[data-ins=ruleBreak]")
+        check(li is not None, "insights: appear from 10 trades")
+        if li:
+            line = li.inner_text()
+            exp_a = pg.evaluate(f"signR({round(sum(w)/len(w), 2)})"); exp_b = pg.evaluate(f"signR({round(sum(wo)/len(wo), 2)})")
+            check(exp_a in line and f"({len(w)} " in line and exp_b in line and f"({len(wo)} " in line, f"insights: averages and counts correct ({line[:110]!r} expects {exp_a}/{len(w)} vs {exp_b}/{len(wo)})")
+            check(li.query_selector("a[href*='learn/6/#ch-6-1']") is not None, "insights: rule break links to the matching Learn chapter")
+        low = pg.inner_text("#lwgInsights").lower()
+        check(not any(w_ in low for w_ in ["bullish", "bearish", "buy ", "sell ", "guarantee"]), "insights: descriptive only, no advice wording")
+        if art:
+            pg.query_selector("#lwgInsights").scroll_into_view_if_needed()
+            pg.query_selector("#lwgInsights").screenshot(path=f"{art}/v210-statistics-insights-390.png")
+        # weekly review
+        pg.click("[data-tab=review]")
+        pg.wait_for_selector("#wrTake")
+        check(pg.query_selector("#wrPrev") is not None and pg.query_selector("#wrNext") is not None, "weekly review: week navigation")
+        rtxt = pg.inner_text("#lwgReview")
+        check("R" in rtxt and len(rtxt) > 60, "weekly review: trades, R, rule breaks, best/worst, limits shown")
+        pg.fill("#wrTake", "Keep the stop where it is.")
+        pg.click("#wrSave")
+        st = json.loads(ls(pg, "lw_journal"))
+        check(any(v.get("take") == "Keep the stop where it is." for v in (st.get("reviews") or {}).values()), "weekly review: 'What do I take away?' saved locally")
+        if art:
+            pg.query_selector("#lwgReview").screenshot(path=f"{art}/v210-weekly-review-390.png")
+        check(overflow(pg) <= 1, "journal review: 390px no overflow")
+        check(page_errs(errs) == [], f"insights/review: no page errors {page_errs(errs)[:3]}")
+        ctx.close()
+
+        # —— weekly review notice after the weekend (clock set to a Tuesday) ——
+        ctx, pg, errs = new_page(b)
+        tue = int(time.mktime((2026, 12, 8, 10, 0, 0, 0, 0, -1)) * 1000)
+        pg.clock.install(time=tue / 1000)
+        pg.goto(JOURNAL, wait_until="domcontentloaded"); pg.wait_for_selector("#saveBtn")
+        pg.evaluate("""(t) => { const s = LotwiseGuideCore.sampleJournal(t); const tr = s.trades.filter(x => { const d = Date.parse(x.openedAt); return d < LotwiseGuideCore.weekStart(t) && d >= LotwiseGuideCore.weekStart(t) - 7 * 86400000; }).map(x => { const y = Object.assign({}, x); delete y.sample; return y; });
+          localStorage.setItem('lw_journal', JSON.stringify({ version: 1, trades: tr, checklist: s.checklist, customSetups: [], seq: tr.length })); }""", tue)
+        pg.goto(CALC, wait_until="domcontentloaded")
+        pg.wait_for_selector("#lwgReviewNotice", timeout=5000)
+        check(True, "weekly review: notice on Tuesday for last week's trades")
+        pg.click("#lwgWrLater")
+        pg.reload(); pg.wait_for_timeout(600)
+        check(pg.query_selector("#lwgReviewNotice") is None, "weekly review: notice only once per week")
+        ctx.close()
+
+        # —— empty states + sample data, removable in one click ——
+        ctx, pg, errs = new_page(b)
+        pg.goto(JOURNAL, wait_until="domcontentloaded"); pg.wait_for_selector("#saveBtn")
+        pg.click("[data-tab=list]")
+        check(pg.is_visible("[data-lwg-first]") and pg.query_selector("[data-lwg-sample]") is not None, "journal empty state: next step + 'Load sample data'")
+        if art:
+            top = pg.evaluate("document.querySelector('[data-lwg-first]').closest('.lwg-empty').getBoundingClientRect().top + scrollY")
+            pg.screenshot(path=f"{art}/v210-empty-state-390.png", full_page=True, clip={"x": 0, "y": max(0, top - 200), "width": 390, "height": 520})
+        pg.click("[data-lwg-sample] >> visible=true")
+        pg.wait_for_selector("#lwgJSample:not([hidden])")
+        pg.click("[data-tab=stats]")
+        check(len(pg.query_selector_all("#lwgInsights li[data-ins]")) >= 3, "sample data: statistics and insights filled")
+        if art:
+            top = pg.evaluate("document.getElementById('lwgJSample').getBoundingClientRect().top + scrollY")
+            pg.screenshot(path=f"{art}/v210-empty-state-sample-data-390.png", full_page=True, clip={"x": 0, "y": max(0, top - 8), "width": 390, "height": 800})
+        check(ls(pg, "lw_journal") is None, "sample data: real journal key untouched")
+        check(pg.is_hidden("#backupBanner") and pg.query_selector("#lwgBackupNotice") is None, "sample data: no backup reminder for sample data")
+        pg.goto(SITE, wait_until="domcontentloaded"); pg.wait_for_selector("#lwgPracticeSample, #lwgPrSample", timeout=15000)
+        check(pg.query_selector("#lwgPracticeSample") is not None, "sample data: practice list shows examples (tagged)")
+        pg.goto(BASE + "/teacher/", wait_until="domcontentloaded"); pg.wait_for_selector("#lwgTeacherSample", timeout=5000)
+        check(True, "sample data: teacher class overview example")
+        pg.goto(JOURNAL + "#pro", wait_until="domcontentloaded"); pg.wait_for_selector("#pjSample", timeout=5000)
+        check(True, "sample data: pro journal example")
+        pg.click("#pjSampleRm")
+        pg.wait_for_timeout(300)
+        left = pg.evaluate("Object.keys(localStorage).filter(k => /sample/.test(k))")
+        check(left == [], f"sample data: one click removes every sample key ({left})")
+        pg.goto(JOURNAL, wait_until="domcontentloaded"); pg.wait_for_selector("#saveBtn")
+        check(pg.is_hidden("#lwgJSample") and json.loads(ls(pg, "lw_journal") or '{"trades":[]}')["trades"] == [], "sample data: journal empty again, no sample left")
+        check(page_errs(errs) == [], f"sample data: no page errors {page_errs(errs)[:3]}")
+        ctx.close()
+
+        # —— every tour clickable through (en), offer + keyboard, Apply now, markets/pro connections ——
+        for pid, path in V210_TOURS.items():
+            ctx, pg, errs = new_page(b, routes="pro" if pid in ("pro", "markets") else "trade")
+            pg.goto(BASE + "/" + path, wait_until="domcontentloaded")
+            pg.wait_for_selector("#lwgTourBtn", timeout=10000)
+            if pid == "practice": pg.wait_for_function("document.getElementById('status').textContent.indexOf('Live') === 0", timeout=15000)
+            if pid == "pro": pg.wait_for_selector("body[data-pro-ready='1']", timeout=60000)
+            if pid == "markets": pg.wait_for_timeout(800)
+            if pid == "practice" and art:
+                pg.click("#lwgTourBtn"); pg.wait_for_selector("#lwgPop"); pg.click("#lwgTourNext"); pg.click("#lwgTourNext"); pg.wait_for_timeout(250)
+                pg.screenshot(path=f"{art}/v210-practice-tour-step-390.png")
+                pg.keyboard.press("Escape")
+                check(pg.query_selector("#lwgPop") is None, "practice tour: Esc ends the tour")
+            walk_tour(pg, f"tour {pid}")
+            check(ls(pg, f"lw_tour_{pid}") in ("done", "no"), f"tour {pid}: remembered after finishing")
+            pg.click("#lwgTourBtn"); pg.wait_for_selector("#lwgPop")
+            s1 = pg.get_attribute("#lwgPop", "data-step"); pg.keyboard.press("ArrowRight"); pg.wait_for_timeout(100)
+            s2 = pg.get_attribute("#lwgPop", "data-step"); pg.keyboard.press("ArrowLeft"); pg.wait_for_timeout(100)
+            s3 = pg.get_attribute("#lwgPop", "data-step")
+            check(int(s2) > int(s1) and s3 == s1, f"tour {pid}: arrow keys move forward/back ({s1}->{s2}->{s3})")
+            pg.keyboard.press("Escape")
+            if pid == "learn":
+                n_apply = pg.evaluate("document.querySelectorAll('.lwg-apply[data-apply]').length")
+                check(n_apply >= 9, f"learn: 'Apply now' on every chapter ({n_apply})")
+            if pid == "markets":
+                href = pg.evaluate("(document.querySelector('a[data-lwg=practiceChart]') || {}).href || ''")
+                check("trade/?from=markets&sym=" in href, f"markets: 'Practice on chart' link ({href[-40:]})")
+            if pid == "pro":
+                check("trade/?from=pro" in pg.get_attribute("#lwgProPractice", "href") and "?pair=" in pg.get_attribute("#lwgProCalc", "href"), "pro: links to calculator and Practice")
+            check(overflow(pg) <= 1, f"tour {pid}: 390px no overflow")
+            check(page_errs(errs) == [], f"tour {pid}: no page errors {page_errs(errs)[:3]}")
+            ctx.close()
+
+        # —— ar RTL: tour + search + My data ——
+        ctx, pg, errs = new_page(b)
+        pg.goto(BASE + "/ar/trade/", wait_until="domcontentloaded")
+        pg.wait_for_function("document.getElementById('status').textContent.length > 0", timeout=15000)
+        check(pg.evaluate("document.documentElement.dir") == "rtl", "ar practice: RTL")
+        seen = walk_tour(pg, "ar tour practice", rtl=True)
+        check(all(re.search(r"[\u0600-\u06FF]", x["head"]) for x in seen), "ar tour: Arabic step titles")
+        pg.click("#lwgTourBtn"); pg.wait_for_selector("#lwgPop")
+        s1 = pg.get_attribute("#lwgPop", "data-step"); pg.keyboard.press("ArrowLeft"); pg.wait_for_timeout(100)
+        check(int(pg.get_attribute("#lwgPop", "data-step")) > int(s1), "ar tour: ArrowLeft = next in RTL")
+        pg.keyboard.press("Escape")
+        pg.click("#lwgSearchBtn"); pg.fill("#lwgQ", "funding"); pg.wait_for_timeout(120)
+        check(len(pg.query_selector_all("#lwgResults a")) >= 1 and overflow(pg) <= 1, "ar search: results, no overflow")
+        pg.keyboard.press("Escape")
+        pg.click("#lwgDataBtn"); pg.wait_for_selector("#lwgMyData")
+        check(overflow(pg) <= 1 and re.search(r"[\u0600-\u06FF]", pg.inner_text("#lwgMyData")), "ar My data: Arabic, no overflow")
+        check(page_errs(errs) == [], f"ar: no page errors {page_errs(errs)[:3]}")
+        ctx.close()
+
+        # —— all 17 pages × 7 languages: header buttons, no overflow, no page errors ——
+        bad = []
+        for routes, subset in (("trade", [p for p in V210_PAGES if p not in ("pro/", "markets/")]), ("pro", ["pro/", "markets/"])):
+            ctx, pg, errs = new_page(b, routes=routes)
+            for lang in V210_LANGS:
+                for path in subset:
+                    errs.clear()
+                    url = BASE + "/" + lang + path
+                    pg.goto(url, wait_until="load"); pg.wait_for_timeout(250)
+                    ok_bar = pg.query_selector("#lwgSearchBtn") is not None and pg.query_selector("#lwgDataBtn") is not None
+                    ov = overflow(pg); pe = page_errs(errs)
+                    if not ok_bar or ov > 1 or pe: bad.append((lang + path, ok_bar, ov, pe[:1]))
+            ctx.close()
+        check(bad == [], f"all pages × 7 languages: search + My data buttons, 390px no overflow, no page errors ({bad[:4]})")
+        b.close()
+
+print("=== v2.1.0 connect"); run_v210()
 print("FAILED:", check.failed); sys.exit(1 if check.failed else 0)

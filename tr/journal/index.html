@@ -599,7 +599,7 @@ footer a{color:var(--ink)}
       const r = Journal.RULE_BREAKS.filter((x) => x.id === id)[0];
       return r ? t(r.key) : id;
     };
-    const trLine = (tr) => tr ? "".concat(esc(tr.side), " ").concat(esc(tr.market || "?"), ' \xB7 <span class="num">').concat(esc(signR2(tr.resultR)), " R</span>") : "\u2013";
+    const trLine = (tr) => tr ? "".concat(esc(tr.side)).concat(tr.market && tr.market !== "\u2013" ? " " + esc(tr.market) : "", '<small class="num">').concat(esc(signR2(tr.resultR)), " R</small>") : "\u2013";
     let h = '<div class="lwg-wr-nav"><button type="button" class="btn" id="wrPrev">'.concat(esc(lwgT("wrPrev")), "</button>") + "<h2>".concat(esc(lwgT("wrWeek", { from: df.format(new Date(w.from)), to: df.format(new Date(w.to)) })), "</h2>") + '<button type="button" class="btn" id="wrNext"'.concat(reviewWeek >= cur ? " disabled" : "", ">").concat(esc(lwgT("wrNext")), "</button></div>");
     if (!w.trades) {
       h += '<div class="lwg-empty"><p>'.concat(esc(lwgT("emReview")), '</p><div class="lwg-row"><button type="button" class="btn primary" data-lwg-first="1">').concat(esc(lwgT("emJournalBtn")), "</button>") + (store.trades.length ? "" : '<button type="button" class="btn" data-lwg-sample="1">'.concat(esc(lwgT("sampleLoad")), "</button>")) + "</div></div>";
@@ -932,7 +932,7 @@ footer a{color:var(--ink)}
     renderCustomSetupSettings2();
   }, updateBackupBanner2 = function() {
     const el = $("#backupBanner");
-    if (Journal.needsBackupReminder(store)) {
+    if (!sampleMode && Journal.needsBackupReminder(store)) {
       el.hidden = false;
       el.textContent = t("backupBanner");
     } else el.hidden = true;
@@ -2194,6 +2194,6 @@ if (/^#(pro|stats|review|list|guide)$/.test(location.hash)) {
 <script src="../../help-data.js?v=b48a2b0a"></script>
 <script src="../../lotwise-chat.js?v=849deb95"></script>
 <script src="../../lotwise-help.js?v=dc5b7e21"></script>
-<script src="/lotwise-guide.js?v=3a8ef0d6"></script>
+<script src="/lotwise-guide.js?v=c8bc531b"></script>
 </body>
 </html>
