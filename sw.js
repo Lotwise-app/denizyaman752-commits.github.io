@@ -72,7 +72,7 @@ var PRECACHE = [
   "/brokers/index.html",
   "/brokers-data.js?v=db393e20",
   "/brokers-page.js?v=08b219e8",
-  "/provider-status.js?v=eb3f37ee",
+  "/provider-status.js?v=5a1398ba",
   "/cfd-math.js?v=1268b85a",
   "/cfd-i18n.js?v=43017e49",
   "/cfd-calc-ui.js?v=8684987a",
