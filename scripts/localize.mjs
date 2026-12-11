@@ -4,6 +4,7 @@
 import vm from "node:vm";
 import path from "node:path";
 import { applyChrome } from "./chrome.mjs";
+import { TRUST_SPECS } from "./gen-trust-pages.mjs";
 
 const SITE = "https://lotwise-app.github.io";
 
@@ -506,6 +507,7 @@ export const PAGE_SPECS = [
       },
     },
   },
+  ...TRUST_SPECS,
 ];
 
 function extractT(html) {

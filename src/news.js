@@ -117,20 +117,57 @@
       .replace(/"/g, "&quot;");
   }
 
+  var ITEM_OLD_MS = 24 * 60 * 60 * 1000;
+  function isOldItem(it, nowMs) {
+    var t = it && it.publishedAt ? Date.parse(it.publishedAt) : NaN;
+    return Number.isFinite(t) && ((nowMs || Date.now()) - t) > ITEM_OLD_MS;
+  }
+
+  /** Absolute local date + time in the page language, e.g. "11 Dec, 14:05". */
+  function absTime(iso) {
+    var t = Date.parse(iso || "");
+    if (!Number.isFinite(t)) return "";
+    var lang = pageLang();
+    try {
+      return new Date(t).toLocaleString(lang === "pt" ? "pt-BR" : lang, { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" });
+    } catch (e) {
+      return new Date(t).toISOString().slice(0, 16).replace("T", " ");
+    }
+  }
+
+  function stT(key, vars) {
+    var ST = root.LotwiseState;
+    return ST ? ST.t(key, vars) : "";
+  }
+
+  var EXT_ICON = "<svg class=\"lw-ext\" viewBox=\"0 0 16 16\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M6 3H3v10h10v-3M9 3h4v4M13 3L7 9\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg>";
+
+  /** One headline: source, relative + absolute time, link to the original (new tab), "older than 24 h" marker. */
+  function itemHtml(it, nowMs, opts) {
+    opts = opts || {};
+    var old = isOldItem(it, nowMs);
+    var rel = relTime(it.publishedAt, nowMs);
+    var abs = absTime(it.publishedAt);
+    var label = esc(it.title) + " – " + esc(stT("openOriginal", { src: it.source || "" }));
+    var topics = opts.topics === false ? "" : (it.topics || []).map(function (tp) {
+      return "<span class=\"ntag\">" + esc(tNews("topic_" + tp) || tp) + "</span>";
+    }).join(" ");
+    return "<li class=\"ncard" + (old ? " is-old" : "") + "\" data-old=\"" + (old ? "1" : "0") + "\">" +
+      "<div class=\"nhead\"><span class=\"nsrc\">" + esc(it.source) + "</span>" +
+      (old ? "<span class=\"lw-stale-badge nold\">" + esc(stT("olderThan24") || "> 24 h") + "</span>" : "") + "</div>" +
+      "<a class=\"ntitle\" href=\"" + esc(it.link) + "\" target=\"_blank\" rel=\"noopener\" aria-label=\"" + label + "\">" + esc(it.title) + EXT_ICON + "</a>" +
+      "<div class=\"meta\">" + (rel ? "<time datetime=\"" + esc(it.publishedAt) + "\" title=\"" + esc(stT("published", { time: abs })) + "\">" +
+        esc(rel) + (abs ? " · " + esc(abs) : "") + "</time>" : "") +
+      (topics ? " " + topics : "") + "</div></li>";
+  }
+
   function renderList(el, items, nowMs) {
     if (!el) return;
     if (!items.length) {
       el.innerHTML = "<p class=\"muted\">" + esc(tNews("empty")) + "</p>";
       return;
     }
-    el.innerHTML = "<ul class=\"news-list\">" + items.map(function (it) {
-      var topics = (it.topics || []).map(function (tp) {
-        return "<span class=\"ntag\">" + esc(tNews("topic_" + tp) || tp) + "</span>";
-      }).join(" ");
-      return "<li><a href=\"" + esc(it.link) + "\" target=\"_blank\" rel=\"noopener\">" + esc(it.title) + "</a>" +
-        "<div class=\"meta\">" + esc(it.source) + " · " + esc(relTime(it.publishedAt, nowMs)) +
-        (topics ? " · " + topics : "") + "</div></li>";
-    }).join("") + "</ul>";
+    el.innerHTML = "<ul class=\"news-list\">" + items.map(function (it) { return itemHtml(it, nowMs); }).join("") + "</ul>";
   }
 
   async function loadNews() {
@@ -205,6 +242,10 @@
     loadNews: loadNews,
     tNews: tNews,
     esc: esc,
+    isOldItem: isOldItem,
+    absTime: absTime,
+    itemHtml: itemHtml,
+    EXT_ICON: EXT_ICON,
     bootPage: bootPage
   };
 

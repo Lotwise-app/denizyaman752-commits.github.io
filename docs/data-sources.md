@@ -1,4 +1,4 @@
-# Lotwise data sources (v3.1.0)
+# Lotwise data sources (v3.2.0)
 
 Lotwise has no server and no API keys. Every price request goes straight from the visitor's browser to a
 public, keyless endpoint that allows cross-origin (CORS) requests. Nothing is proxied, nothing is stored

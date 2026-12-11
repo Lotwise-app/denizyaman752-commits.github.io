@@ -1,3 +1,45 @@
+## v3.2.0 – Journal, academy, trust
+
+Lotwise v3.2.0 turns the journal into a dashboard, rebuilds Learn as an academy with exercises, makes every price and headline say where it comes from and how old it is, and adds plain-language pages about what Lotwise is, what it stores and what it is not. Nothing was removed; storage keys and formats are unchanged (one new additive key, `lw_learn_last`).
+
+### Journal dashboard
+- Key numbers on top: total PnL (plus a line in your own currency when one is set), win rate, profit factor, average R-multiple and max. drawdown. Every number has a “?” popover with a plain explanation and a link to the lexicon or the matching Learn chapter.
+- Equity curve with drawdown shading (account size + cumulative result; cumulative R when no account size was entered).
+- **Fix: max. drawdown** was measured against the PnL sum and could show nonsense such as 423.5 % on the sample data. It is now measured against the account equity at the previous high (6.75 % on the same data), or in R when no account size exists. Covered by unit tests.
+- Rule breaks: count, list and R impact (sum of R of those trades minus what the same number of trades without any rule break averaged).
+- Psychology tags with count and average R; per-strategy table (trades, win rate, avg R, PF, net, sum R). On phones the table becomes stacked rows with labels; readable at 360/390 px.
+
+### Learn academy
+- Overview: overall progress, “Continue where you left off” (`lw_learn_last`), a beginner path 1 → 7, and stage cards with a progress ring, status (new / in progress / done / test passed) and a “recommended” marker.
+- Uniform lesson layout: explanation, figures, takeaway, typical mistake, a comprehension question, the quiz, and a **practical exercise** with a “Practice in Replay” deep link that presets market, timeframe and chart overlays (`/trade/?from=learn&ch=…&sym=…&tf=…&ov=…&mode=replay`). Learn overlays chosen by the link are not saved as your preference.
+- All existing chapters, figures, quizzes and stage tests are kept.
+
+### Markets and news
+- Uniform market cards: source, “Updated hh:mm” in local time, a stale marker (no new price for 2 h, or the page was not refreshed for 10 min), an error message naming the source, and a retry button. No spinner stays forever.
+- New reference cards for EUR/USD, GBP/USD, USD/JPY, US500 and NAS100 from the v3.1 keyless sources (Kraken, Hyperliquid xyz), labelled as reference prices.
+- News cards: source, relative and absolute time, original link (`rel="noopener"`, external icon), an “Older than 24 h” marker, mobile layout and a clear error state.
+
+### Trust pages (7 languages, sitemap + hreflang)
+- `/about/` – what Lotwise is and is not; virtual trading explained (practice, replay, CFD reference prices, why real trading differs).
+- `/faq/` – answers based on what the app actually does, with a button that opens the help assistant.
+- `/storage/` (“Your data”) – a live count of Lotwise entries in this browser, every `localStorage` key per feature, what is never uploaded, export / import / delete via “My data”, and the data sources (from `docs/data-sources.md`).
+- `/legal/` – disclaimer, no investment advice, risk warning for leverage and CFDs, no affiliation with brokers or exchanges, licences. There is no licence file and no published operator information in the repository, so both are **clearly marked placeholders** instead of invented details.
+- Linked from the footer, the “More” menu and the homepage trust row; contact and privacy pages use the same card design and share a “More about Lotwise” block with the new pages.
+- “My data” gained **Delete all Lotwise data** (with confirmation; removes only `lw_` / `tc_` keys).
+
+### Smaller changes
+- Help assistant matches questions in Arabic, Spanish, Russian and Portuguese too (page-language synonyms, Arabic letter variants, question words ignored) and refuses buy/sell/signal requests in all 7 languages. Unit tests per language.
+- The “new address” banner only appears for visitors coming from the old host (or with `?migrate=1`) and is more compact.
+- New app icon, favicons (SVG, 32 px, `favicon.ico`), PWA and native app icons, splash screens and Open Graph images in the v3 palette, generated locally from SVG (`scripts/gen-brand-images.py`).
+- Tap targets of at least 40 px on touch devices (tour buttons, calculator toggles, chart options, Pro tabs, source links).
+- `/brokers/`: the compatibility table keeps its header row and provider column visible while scrolling on phones.
+
+### Tests
+- New Playwright section `tests/browser_v320.py`: journal metrics on a seeded set at 390/1440 px, academy progress / continue / replay deep link, market and news stale and error states with mocked failures, every new page × 7 languages × 390/1440 (no page errors, no overflow, RTL), help assistant in 7 languages, migration banner logic, and v3.1.0 data intact after the upgrade.
+
+### Meta
+- Version and service worker cache `lotwise-v3.2.0`.
+
 ## v3.1.0 – Brokers & markets
 
 Lotwise now covers CFD and forex practice next to crypto. CFD and forex brokers are **profiles with neutral reference prices** – Lotwise never connects to a broker, never sees an account and never sends an order. Every CFD price is labelled “Reference price (source X), not your broker's feed – spread/commission are simulated from the broker profile”. Lotwise is not affiliated with any broker or exchange.

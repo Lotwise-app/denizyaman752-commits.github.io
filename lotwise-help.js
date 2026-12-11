@@ -146,9 +146,130 @@
     }).filter(Boolean);
     if (!t.starters.length && I18N.en.starters) t.starters = I18N.en.starters.slice();
   }
-  var REFUSE_RE = /(?:^|[^a-z0-9])(?:buy|sell|long this|short this|signal|signals|which coin|what coin|will it rise|going to moon|prediction|prognose|forecast|kaufen|verkaufen|welcher coin|welche coin|steigt|signale|empfehlung|satin al|satinal|hangi coin|yukselir|tahmin|sinyal)(?:[^a-z0-9]|$)/;
+  var REFUSE_RE = new RegExp("(?:^|[^a-z0-9\\u00c0-\\u024f\\u0400-\\u04ff\\u0600-\\u06ff])(?:" + [
+    "buy",
+    "sell",
+    "long this",
+    "short this",
+    "signal",
+    "signals",
+    "which coin",
+    "what coin",
+    "will it rise",
+    "going to moon",
+    "prediction",
+    "prognose",
+    "forecast",
+    "kaufen",
+    "verkaufen",
+    "welcher coin",
+    "welche coin",
+    "steigt",
+    "signale",
+    "empfehlung",
+    "satin al",
+    "satinal",
+    "hangi coin",
+    "yukselir",
+    "tahmin",
+    "sinyal",
+    "comprar",
+    "vender",
+    "compro",
+    "vendo",
+    "senal",
+    "senales",
+    "que moneda",
+    "cual moneda",
+    "va a subir",
+    "subira",
+    "prediccion",
+    "pronostico",
+    "recomendacion",
+    "sinal",
+    "sinais",
+    "qual moeda",
+    "vai subir",
+    "previsao",
+    "recomendacao",
+    "\u043A\u0443\u043F\u0438\u0442\u044C",
+    "\u043A\u0443\u043F\u043B\u044E",
+    "\u043F\u0440\u043E\u0434\u0430\u0442\u044C",
+    "\u043F\u0440\u043E\u0434\u0430\u043C",
+    "\u0441\u0438\u0433\u043D\u0430\u043B",
+    "\u0441\u0438\u0433\u043D\u0430\u043B\u044B",
+    "\u043A\u0430\u043A\u0443\u044E \u043C\u043E\u043D\u0435\u0442\u0443",
+    "\u043A\u0430\u043A\u043E\u0439 \u043A\u043E\u0438\u043D",
+    "\u0432\u044B\u0440\u0430\u0441\u0442\u0435\u0442",
+    "\u043F\u0440\u043E\u0433\u043D\u043E\u0437",
+    "\u0440\u0435\u043A\u043E\u043C\u0435\u043D\u0434\u0430\u0446\u0438\u044F",
+    "\u0627\u0634\u062A\u0631\u064A",
+    "\u0634\u0631\u0627\u0621",
+    "\u0627\u0628\u064A\u0639",
+    "\u0628\u064A\u0639",
+    "\u0627\u0634\u0627\u0631\u0647",
+    "\u0627\u0634\u0627\u0631\u0627\u062A",
+    "\u062A\u0648\u0635\u064A\u0647",
+    "\u062A\u0648\u0635\u064A\u0627\u062A",
+    "\u062A\u0648\u0642\u0639",
+    "\u0633\u064A\u0631\u062A\u0641\u0639",
+    "\u0627\u064A \u0639\u0645\u0644\u0647"
+  ].join("|") + ")(?:[^a-z0-9\\u00c0-\\u024f\\u0400-\\u04ff\\u0600-\\u06ff]|$)");
+  function matchLangs() {
+    var out = ["en", "de", "tr"];
+    if (out.indexOf(lang) < 0 && /^(ar|es|ru|pt)$/.test(lang)) out.push(lang);
+    return out;
+  }
+  var SYN = {
+    "\u043F\u043B\u0435\u0447\u043E": "\u043A\u0440\u0435\u0434\u0438\u0442\u043D\u043E\u0435 \u043F\u043B\u0435\u0447\u043E leverage",
+    "\u043F\u043B\u0435\u0447\u0430": "\u043A\u0440\u0435\u0434\u0438\u0442\u043D\u043E\u0435 \u043F\u043B\u0435\u0447\u043E leverage",
+    "\u0441\u0442\u043E\u043F": "\u0441\u0442\u043E\u043F-\u043B\u043E\u0441\u0441 stop-loss",
+    "\u043B\u043E\u0442\u044B": "\u043B\u043E\u0442 lot",
+    "\u043B\u043E\u0442\u043E\u0432": "\u043B\u043E\u0442 lot",
+    "\u043B\u0438\u043A\u0432\u0438\u0434\u0430\u0446\u0438\u044F": "liquidation",
+    "\u043B\u0438\u043A\u0432\u0438\u0434\u0430\u0446\u0438\u0438": "liquidation",
+    "\u0436\u0443\u0440\u043D\u0430\u043B": "journal",
+    "\u0431\u044D\u043A\u0430\u043F": "\u0440\u0435\u0437\u0435\u0440\u0432\u043D\u0430\u044F \u043A\u043E\u043F\u0438\u044F backup",
+    "\u0443\u0447\u0438\u0442\u0435\u043B\u044F": "\u0443\u0447\u0438\u0442\u0435\u043B\u044C teacher",
+    "\u0443\u0447\u0438\u0442\u0435\u043B\u0435\u0439": "\u0443\u0447\u0438\u0442\u0435\u043B\u044C teacher",
+    "\u0443\u0447\u0438\u0442\u0435\u043B\u044C": "teacher",
+    "\u043A\u043E\u043F\u0438\u044F": "\u0440\u0435\u0437\u0435\u0440\u0432\u043D\u0430\u044F \u043A\u043E\u043F\u0438\u044F backup",
+    "apalancamiento": "leverage",
+    "profesor": "teacher",
+    "profesores": "profesor teacher",
+    "palanca": "apalancamiento leverage",
+    "lotes": "lote lot",
+    "copia": "copia de seguridad copia de seguranca backup",
+    "respaldo": "copia de seguridad backup",
+    "alavancagem": "leverage",
+    "professor": "teacher",
+    "professores": "professor teacher",
+    "alavanca": "alavancagem leverage",
+    "\u0633\u062A\u0648\u0628": "\u0648\u0642\u0641 \u0627\u0644\u062E\u0633\u0627\u0631\u0629 stop-loss",
+    "\u0631\u0627\u0641\u0639\u0647": "\u0627\u0644\u0631\u0627\u0641\u0639\u0629 \u0627\u0644\u0645\u0627\u0644\u064A\u0629 leverage",
+    "\u0644\u0648\u062A": "\u0627\u0644\u0644\u0648\u062A lot",
+    "\u062A\u0635\u0641\u064A\u0647": "liquidation",
+    "\u0646\u0633\u062E\u0647": "\u0646\u0633\u062E\u0629 \u0627\u062D\u062A\u064A\u0627\u0637\u064A\u0629 backup",
+    "\u064A\u0648\u0645\u064A\u0627\u062A": "journal",
+    "\u0645\u0639\u0644\u0645": "teacher",
+    "\u0627\u0644\u0645\u0639\u0644\u0645": "teacher",
+    "\u0645\u062F\u0631\u0633": "teacher",
+    "\u0645\u0627\u0631\u062C\u0646": "\u0627\u0644\u0647\u0627\u0645\u0634 margin",
+    "\u0647\u0627\u0645\u0634": "margin"
+  };
   function fold(s) {
-    return String(s || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/ß/g, "ss").replace(/[^\u0030-\u0039a-z\u00c0-\u024f\u0400-\u04ff\u0600-\u06ff%:+.\s\-]/gi, " ").replace(/\s+/g, " ").trim();
+    return String(s || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/ß/g, "ss").replace(/[\u064b-\u065f\u0670\u0640]/g, "").replace(/[\u0622\u0623\u0625\u0671]/g, "\u0627").replace(/\u0629/g, "\u0647").replace(/\u0649/g, "\u064A").replace(/\u0451/g, "\u0435").replace(/[^\u0030-\u0039a-z\u00c0-\u024f\u0400-\u04ff\u0600-\u06ff%:+.\s\-]/gi, " ").replace(/\s+/g, " ").trim().replace(/(^|\s)\u0627\u0644(?=[\u0600-\u06ff]{3})/g, "$1");
+  }
+  var STOP = {};
+  "\u0627\u064A\u0646 \u0643\u064A\u0641 \u0645\u0627\u0630\u0627 \u0644\u0645\u0627\u0630\u0627 \u0645\u062A\u0649 \u0647\u0630\u0627 \u0647\u0630\u0647 \u0647\u0644 \u064A\u0645\u0643\u0646 que como donde cual por para una uno los las del mis porque puedo onde qual uma dos das meus minha meu posso \u0447\u0442\u043E \u043A\u0430\u043A \u0433\u0434\u0435 \u044D\u0442\u043E \u0434\u043B\u044F \u043C\u043E\u0439 \u043C\u043E\u0438 \u043C\u043E\u044F \u043F\u043E\u0447\u0435\u043C\u0443 \u043A\u0430\u043A\u043E\u0439 \u043A\u0430\u043A\u0430\u044F \u043C\u043E\u0436\u043D\u043E".split(" ").forEach(function(w) {
+    STOP[w] = 1;
+  });
+  function withSynonyms(q) {
+    var extra = [];
+    fold(q).split(" ").forEach(function(w) {
+      if (SYN[w]) extra.push(SYN[w]);
+    });
+    return extra.length ? q + " " + extra.join(" ") : q;
   }
   function tokens(s) {
     return fold(s).split(" ").filter(function(w) {
@@ -199,25 +320,33 @@
     return loc + p;
   }
   function entryText(entry) {
+    if (entry.__lwHay) return entry.__lwHay;
     var parts = [];
-    ["en", "de", "tr"].forEach(function(L) {
+    matchLangs().forEach(function(L) {
       if (entry.q && entry.q[L]) parts.push(entry.q[L]);
       if (entry.a && entry.a[L]) parts.push(entry.a[L]);
       var kw = entry.keywords && entry.keywords[L];
       if (kw && kw.length) parts.push(kw.join(" "));
     });
-    return fold(parts.join(" "));
+    var hay = fold(parts.join(" "));
+    try {
+      Object.defineProperty(entry, "__lwHay", { value: hay, enumerable: false });
+    } catch (e) {
+    }
+    return hay;
   }
   function scoreEntry(query, entry) {
     var qFold = fold(query);
     if (!qFold) return 0;
+    var qPad = " " + qFold + " ";
+    var strictKw = /^(ar|es|ru|pt)$/.test(lang);
     var qToks = tokens(query).filter(function(w) {
-      return w.length >= 3;
+      return w.length >= 3 && !STOP[w];
     });
     var hay = entryText(entry);
     var hayToks = hay.split(" ").filter(Boolean);
     var score = 0;
-    ["en", "de", "tr"].forEach(function(L) {
+    matchLangs().forEach(function(L) {
       var qTitle = fold(entry.q && entry.q[L]);
       if (!qTitle) return;
       if (qTitle === qFold) score += 14;
@@ -228,12 +357,12 @@
       var hit = fuzzyTokenHit(qToks[i], hayToks);
       score += hit * (qToks[i].length >= 5 ? 2.2 : 1.2);
     }
-    ["en", "de", "tr"].forEach(function(L) {
+    matchLangs().forEach(function(L) {
       var kw = entry.keywords && entry.keywords[L] || [];
       for (var k = 0; k < kw.length; k++) {
         var kf = fold(kw[k]);
-        if (!kf) continue;
-        if (qFold.indexOf(kf) >= 0) score += 4 + Math.min(3, kf.split(" ").length);
+        if (!kf || STOP[kf]) continue;
+        if (strictKw && kf.length < 5 ? qPad.indexOf(" " + kf + " ") >= 0 : qFold.indexOf(kf) >= 0) score += 4 + Math.min(3, kf.split(" ").length);
         for (var qi = 0; qi < qToks.length; qi++) {
           if (kf.indexOf(" ") >= 0) continue;
           score += fuzzyTokenHit(qToks[qi], [kf]) * 1.6;
@@ -246,7 +375,7 @@
     limit = limit || 5;
     var data = typeof LOTWISE_HELP_DATA !== "undefined" ? LOTWISE_HELP_DATA : [];
     var ranked = data.map(function(e) {
-      return { entry: e, score: scoreEntry(query, e) };
+      return { entry: e, score: scoreEntry(withSynonyms(query), e) };
     }).filter(function(x) {
       return x.score >= 2.5;
     });

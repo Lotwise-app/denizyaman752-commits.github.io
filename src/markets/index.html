@@ -40,8 +40,13 @@ h1{font-size:clamp(28px,4vw,40px);margin:0 0 10px;letter-spacing:-.01em}
 .disclaimer{background:rgba(245,158,11,.1);border:1px solid var(--warn);color:#FDE68A;border-radius:12px;padding:12px 14px;margin:0 0 22px;font-size:14px}
 .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
 @media(max-width:860px){.grid{grid-template-columns:1fr}}
-.mcard{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px 16px 18px}
-.mcard h2{margin:0 0 10px;font-size:18px}
+.mcard,.rcard{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px 16px 18px}
+.mcard h2,.rcard h2{margin:0 0 6px;font-size:18px}
+.mcard.is-stale,.rcard.is-stale{border-color:rgba(245,158,11,.5)}
+.m-stale-note{margin:0 0 10px}
+.ref-sec{margin-top:28px}
+.ref-sec>h2{margin:0 0 6px;font-size:20px}
+.ref-note{font-size:12.5px}
 .price-line{display:flex;flex-wrap:wrap;align-items:baseline;gap:10px 14px;margin-bottom:6px}
 .big{font-size:clamp(26px,4vw,34px);font-weight:600}
 .fx-markets{margin:0 0 14px;font-size:14px;color:var(--muted)}
@@ -98,6 +103,8 @@ footer a{color:var(--ink)}
 </style>
 <link rel="manifest" href="/manifest.webmanifest">
 <meta name="theme-color" content="#101412">
+<link rel="icon" type="image/svg+xml" href="/img/favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="/img/favicon-32.png">
 <link rel="icon" type="image/png" sizes="192x192" href="/img/icon-192.png">
 <link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
 <link rel="stylesheet" href="../lotwise-fonts.css">
@@ -125,6 +132,12 @@ footer a{color:var(--ink)}
     <article class="mcard" data-market="XAG"><h2>XAG/USDT</h2><div class="m-body"><p class="lw-state lw-state-loading" role="status"><span class="lw-spin" aria-hidden="true"></span><span data-i18n="loading">Loading…</span></p></div></article>
   </div>
 
+  <section class="ref-sec" aria-labelledby="refHeading">
+    <h2 id="refHeading" data-i18n="refTitle">Forex &amp; indices (reference prices)</h2>
+    <p class="cal-note" data-i18n="refLead">Neutral reference prices from public sources – not your broker's feed. Past values, not a forecast.</p>
+    <div class="grid" id="refGrid"></div>
+  </section>
+
   <section class="cal" aria-labelledby="corrHeading">
     <h2 id="corrHeading" data-i18n="corrTitle">How do coins follow BTC?</h2>
     <p class="cal-note" data-i18n="corrExplain">Past values, not a forecast. In strong phases, memecoins often move much more than BTC – in both directions. That can change quickly.</p>
@@ -138,12 +151,14 @@ footer a{color:var(--ink)}
 </main>
 <footer>
   <div class="wrap">
-    <div>Lotwise v3.1.0 · <a href="../calculator/" data-i18n="navCalc">Calculator</a> · <a href="../trade/" data-i18n="navTrade">Practice</a> · <a href="../journal/" data-i18n="navJournal">Journal</a> · <a href="../learn/" data-i18n="navLearn">Learn</a> · <a href="../markets/" data-i18n="navMarkets">Markets today</a> · <a href="../news/" data-i18n="navNews">News</a> · <a href="../pro/" data-i18n="navPro">Pro data</a> · <!--LW_BROKERS--><a href="../teacher/" data-i18n="navTeacher">For teachers</a> · <a href="../kontakt/" data-i18n="navContact">Contact</a> · <a href="../datenschutz/" data-i18n="navPrivacy">Privacy</a> · <a href="https://github.com/denizyaman752-commits/trading-companion">GitHub</a> · <a href="https://github.com/denizyaman752-commits/trading-companion/issues" data-i18n="bug">Report a bug</a> · <a href="https://github.com/Lotwise-app/lotwise-app.github.io/issues/new?template=translation.yml" data-i18n="reportTranslation">Report a translation issue</a></div>
+    <div>Lotwise v3.2.0 · <a href="../calculator/" data-i18n="navCalc">Calculator</a> · <a href="../trade/" data-i18n="navTrade">Practice</a> · <a href="../journal/" data-i18n="navJournal">Journal</a> · <a href="../learn/" data-i18n="navLearn">Learn</a> · <a href="../markets/" data-i18n="navMarkets">Markets today</a> · <a href="../news/" data-i18n="navNews">News</a> · <a href="../pro/" data-i18n="navPro">Pro data</a> · <!--LW_BROKERS--><a href="../teacher/" data-i18n="navTeacher">For teachers</a> · <a href="../kontakt/" data-i18n="navContact">Contact</a> · <a href="../datenschutz/" data-i18n="navPrivacy">Privacy</a> · <a href="https://github.com/denizyaman752-commits/trading-companion">GitHub</a> · <a href="https://github.com/denizyaman752-commits/trading-companion/issues" data-i18n="bug">Report a bug</a> · <a href="https://github.com/Lotwise-app/lotwise-app.github.io/issues/new?template=translation.yml" data-i18n="reportTranslation">Report a translation issue</a></div>
   </div>
 </footer>
 <script>
 const T = {
   en: {
+    refTitle: "Forex & indices (reference prices)",
+    refLead: "Neutral reference prices from public sources – not your broker's feed. Past values, not a forecast.",
     brokersCta: "Forex, gold, indices and shares for CFD practice: see which brokers and exchanges work in Lotwise →",
     barsCaption: "Avg on BTC-up vs BTC-down days",
     scatterCaption: "BTC daily change (x) vs coin (y)",
@@ -231,6 +246,8 @@ const T = {
     langAria: "Language"
   },
   de: {
+    refTitle: "Forex & Indizes (Referenzpreise)",
+    refLead: "Neutrale Referenzpreise aus öffentlichen Quellen – nicht der Kurs deines Brokers. Vergangene Werte, keine Prognose.",
     brokersCta: "Forex, Gold, Indizes und Aktien zum CFD-Üben: welche Broker und Börsen in Lotwise funktionieren →",
     barsCaption: "Ø an BTC-Plus- vs. BTC-Minus-Tagen",
     scatterCaption: "BTC-Tagesänderung (x) gegen Coin (y)",
@@ -318,6 +335,8 @@ const T = {
     langAria: "Sprache"
   },
   tr: {
+    refTitle: "Forex ve endeksler (referans fiyatlar)",
+    refLead: "Herkese açık kaynaklardan tarafsız referans fiyatlar – broker'ının fiyat akışı değil. Geçmiş değerler, tahmin değil.",
     brokersCta: "CFD pratiği için forex, altın, endeksler ve hisseler: Lotwise'da hangi aracı kurumlar ve borsalar çalışıyor →",
     barsCaption: "BTC+ günleri vs BTC− günleri ort.",
     scatterCaption: "BTC günlük değişim (x) / coin (y)",
@@ -405,6 +424,8 @@ const T = {
     langAria: "Dil"
   },
   ar: {
+    refTitle: "Forex & indices (reference prices)",
+    refLead: "Neutral reference prices from public sources – not your broker's feed. Past values, not a forecast.",
     brokersCta: "الفوركس والذهب والمؤشرات والأسهم للتدرّب على CFD: اعرف أي الوسطاء والمنصات تعمل في Lotwise ←",
     barsCaption: "المتوسط في أيام صعود/هبوط BTC",
     scatterCaption: "تغيّر BTC اليومي (x) مقابل العملة (y)",
@@ -514,6 +535,8 @@ const T = {
     refuse: "لا يقدّم Lotwise توصيات تداول أو إشارات. يمكنني أن أشرح كيف تحسب مخاطرتك بدلًا من ذلك."
   },
   es: {
+    refTitle: "Forex & indices (reference prices)",
+    refLead: "Neutral reference prices from public sources – not your broker's feed. Past values, not a forecast.",
     brokersCta: "Forex, oro, índices y acciones para practicar CFD: qué brókers y exchanges funcionan en Lotwise →",
     barsCaption: "Media en días BTC+ vs BTC−",
     scatterCaption: "Cambio diario BTC (x) vs coin (y)",
@@ -623,6 +646,8 @@ const T = {
     refuse: "Lotwise no da recomendaciones ni señales de trading. Puedo explicarte cómo calcular tu riesgo."
   },
   ru: {
+    refTitle: "Forex & indices (reference prices)",
+    refLead: "Neutral reference prices from public sources – not your broker's feed. Past values, not a forecast.",
     brokersCta: "Форекс, золото, индексы и акции для практики CFD: какие брокеры и биржи работают в Lotwise →",
     barsCaption: "Среднее в дни BTC+ vs BTC−",
     scatterCaption: "Дневное изменение BTC (x) против монеты (y)",
@@ -732,6 +757,8 @@ const T = {
     refuse: "Lotwise не даёт торговых рекомендаций и сигналов. Могу объяснить, как рассчитать риск."
   },
   pt: {
+    refTitle: "Forex & indices (reference prices)",
+    refLead: "Neutral reference prices from public sources – not your broker's feed. Past values, not a forecast.",
     brokersCta: "Forex, ouro, índices e ações para praticar CFD: quais brokers e exchanges funcionam na Lotwise →",
     barsCaption: "Média em dias BTC+ vs BTC−",
     scatterCaption: "Variação diária BTC (x) vs moeda (y)",
@@ -862,6 +889,8 @@ window.LOTWISE_MARKETS_I18N = T;
 <script src="../calendar-data.js"></script>
 <script src="../lotwise-state.js"></script>
 <script src="../news.js"></script>
+<script src="../brokers-data.js"></script>
+<script src="../refdata.js"></script>
 <script src="../markets.js"></script>
 <script src="../lotwise-lang.js"></script>
 <script src="../migrate.js"></script>

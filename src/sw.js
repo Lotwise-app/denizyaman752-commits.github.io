@@ -1,5 +1,5 @@
 /* Lotwise service worker – cache app shell; never cache market-data APIs. */
-var CACHE = "lotwise-v3.1.0";
+var CACHE = "lotwise-v3.2.0";
 var PRECACHE = [
   "/",
   "/index.html",
@@ -27,11 +27,21 @@ var PRECACHE = [
   "/learn/7/index.html",
   "/learn/course-data.js",
   "/learn/learn-app.js",
+  "/learn/academy-data.js",
+  "/learn/academy.css",
   "/markets/",
   "/markets/index.html",
   "/news.js",
   "/news/index.html",
   "/news/",
+  "/about/",
+  "/about/index.html",
+  "/faq/",
+  "/faq/index.html",
+  "/storage/",
+  "/storage/index.html",
+  "/legal/",
+  "/legal/index.html",
   "/kontakt/",
   "/kontakt/index.html",
   "/teacher/",
@@ -71,6 +81,7 @@ var PRECACHE = [
   "/paper.js",
   "/migrate.js",
   "/journal.js",
+  "/journal-dash.js",
   "/learn-math.js",
   "/learn-figs.js",
   "/learn-quiz-figs.js",
@@ -100,7 +111,9 @@ var PRECACHE = [
   "/img/icon-192.png",
   "/img/icon-512.png",
   "/img/icon-512-maskable.png",
-  "/img/apple-touch-icon.png"
+  "/img/apple-touch-icon.png",
+  "/img/favicon.svg",
+  "/img/favicon-32.png"
 ];
 
 var MARKET_HOSTS = [

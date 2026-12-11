@@ -373,7 +373,7 @@
     }
     var calcHref = (lang === "en" ? "/" : "/" + lang + "/") + "calculator/?pair=" + encodeURIComponent(mkt.id) + "&entry=" + encodeURIComponent(String(last));
     var practiceHref = (lang === "en" ? "/" : "/" + lang + "/") + "trade/?from=markets&sym=" + encodeURIComponent(mkt.id);
-    el.querySelector(".m-body").innerHTML = '<div class="price-line"><span class="big num">' + fmtPrice(last) + '</span><span class="chg ' + chgCls + '">' + fmtPct(chg) + " <small>" + t("sinceUtc") + '</small></span></div><div class="fx-slot">' + fxPriceHtml(mkt, last) + '</div><p class="src">' + t("dataFrom") + " " + (data.source || "") + "</p>" + hlRow(t("prevDay"), data.prevDay, "close") + hlRow(t("thisWeek"), data.week, "current") + hlRow(t("thisMonth"), data.month, "current") + '<div class="sess-wrap"><div class="sess-title">' + t("sessions") + "</div>" + sessions + "</div>" + fundHtml + '<canvas class="mini" height="140" aria-label="' + mkt.label + ' chart"></canvas><div class="lwg-row"><a class="btn" href="' + calcHref + '">' + t("openCalc") + '</a><a class="btn" data-lwg="practiceChart" href="' + practiceHref + '">' + (typeof lwgT === "function" ? lwgT("practiceChart") : "") + "</a></div>";
+    el.querySelector(".m-body").innerHTML = metaLine(data.source, data.now, data.lastT) + '<div class="price-line"><span class="big num">' + fmtPrice(last) + '</span><span class="chg ' + chgCls + '">' + fmtPct(chg) + " <small>" + t("sinceUtc") + '</small></span></div><div class="fx-slot">' + fxPriceHtml(mkt, last) + "</div>" + hlRow(t("prevDay"), data.prevDay, "close") + hlRow(t("thisWeek"), data.week, "current") + hlRow(t("thisMonth"), data.month, "current") + '<div class="sess-wrap"><div class="sess-title">' + t("sessions") + "</div>" + sessions + "</div>" + fundHtml + '<canvas class="mini" height="140" aria-label="' + mkt.label + ' chart"></canvas><div class="lwg-row"><a class="btn" href="' + calcHref + '">' + t("openCalc") + '</a><a class="btn" data-lwg="practiceChart" href="' + practiceHref + '">' + (typeof lwgT === "function" ? lwgT("practiceChart") : "") + "</a></div>";
     var canvas = el.querySelector("canvas.mini");
     drawMiniChart(canvas, data.chart, [
       { label: t("linePrevH"), value: data.prevDay && data.prevDay.high, color: "#F59E0B" },
@@ -388,6 +388,132 @@
       } catch (e) {
       }
     });
+    wireStale(el, function() {
+      loadCard(mkt);
+    });
+  }
+  var STALE_PRICE_MS = 2 * 36e5;
+  var STALE_PAGE_MS = 10 * 6e4;
+  function metaLine(source, fetchedAt, lastT) {
+    var html = ST ? ST.metaHtml({ source, updated: fetchedAt }) : '<p class="src">' + t("dataFrom") + " " + (source || "") + "</p>";
+    return html.replace("data-lw-meta", 'data-lw-meta data-last-t="' + (isFinite(lastT) ? lastT : "") + '"') + '<div class="m-stale-note" hidden></div>';
+  }
+  function checkStale(card) {
+    if (!ST || !card) return;
+    var meta = card.querySelector("[data-lw-meta]");
+    var note = card.querySelector(".m-stale-note");
+    if (!meta || !note) return;
+    var now = Date.now();
+    var fetched = Number(meta.getAttribute("data-updated"));
+    var lastT = Number(meta.getAttribute("data-last-t") || NaN);
+    var msg = "";
+    if (isFinite(lastT) && lastT > 0 && now - lastT > STALE_PRICE_MS) msg = ST.t("noNewPrice", { time: ST.fmtTime(lastT) });
+    else if (isFinite(fetched) && now - fetched > STALE_PAGE_MS) msg = ST.t("stale", { time: ST.fmtTime(fetched) });
+    var badge = meta.querySelector("[data-lw-stale]");
+    if (badge) badge.hidden = !msg;
+    card.classList.toggle("is-stale", !!msg);
+    if (!msg) {
+      note.hidden = true;
+      note.innerHTML = "";
+      return;
+    }
+    if (note.getAttribute("data-msg") === msg && !note.hidden) return;
+    note.setAttribute("data-msg", msg);
+    note.hidden = false;
+    note.innerHTML = '<div class="lw-state lw-state-stale" role="status" data-lw-state="stale"><span class="lw-state-msg">' + ST.esc(msg) + '</span><button type="button" class="lw-btn lw-btn-secondary lw-btn-sm" data-lw-retry>' + ST.esc(ST.t("retry")) + "</button></div>";
+    var btn = note.querySelector("[data-lw-retry]");
+    if (btn && typeof card._lwRetry === "function") btn.addEventListener("click", card._lwRetry);
+  }
+  function wireStale(card, retry) {
+    if (!card) return;
+    card._lwRetry = retry;
+    checkStale(card);
+  }
+  function checkAllStale() {
+    var cards = document.querySelectorAll(".mcard, .rcard");
+    for (var i = 0; i < cards.length; i++) checkStale(cards[i]);
+  }
+  window.LotwiseMarketsStale = { check: checkAllStale, STALE_PRICE_MS, STALE_PAGE_MS };
+  var Ref = typeof LotwiseRef !== "undefined" ? LotwiseRef : null;
+  var REF_MARKETS = [
+    { id: "EURUSD", label: "EUR/USD" },
+    { id: "GBPUSD", label: "GBP/USD" },
+    { id: "USDJPY", label: "USD/JPY" },
+    { id: "US500", label: "US500" },
+    { id: "NAS100", label: "NAS100" }
+  ];
+  async function fetchRefCandles(id) {
+    var req = Ref.adapter.klinesUrl(id, "1h", { limit: 80 });
+    if (!req) throw new Error("NO_SYMBOL");
+    var res;
+    if (typeof req === "string") res = ST ? await ST.fetchTimeout(req, { cache: "no-store" }, 8e3) : await fetch(req, { cache: "no-store" });
+    else {
+      var o = { method: req.method, headers: req.headers, body: req.body, cache: "no-store" };
+      res = ST ? await ST.fetchTimeout(req.url, o, 8e3) : await fetch(req.url, o);
+    }
+    if (!res.ok) throw new Error("HTTP " + res.status);
+    var rows = Ref.adapter.parseKlines(await res.json());
+    return rows.map(function(k) {
+      return { t: k.t, o: Number(k.o), h: Number(k.h), l: Number(k.l), c: Number(k.c) };
+    }).filter(function(k) {
+      return isFinite(k.c) && k.c > 0;
+    });
+  }
+  function refSourceName(id) {
+    var src = Ref && Ref.adapter.source(id);
+    return src ? src.name : "";
+  }
+  function renderRefCard(r, candles, fetchedAt) {
+    var el = document.querySelector('.rcard[data-ref="' + r.id + '"]');
+    if (!el) return;
+    var body = el.querySelector(".m-body");
+    var sym = LotwiseBrokers.symbol(r.id);
+    var digits = sym && sym.digits != null ? sym.digits : 2;
+    var last = candles[candles.length - 1].c;
+    var lastT = candles[candles.length - 1].t;
+    var chg = MathH.changeSinceUtcMidnight(candles, last, fetchedAt);
+    var prev = MathH.prevDayStats(candles, fetchedAt);
+    var chgCls = chg > 0 ? "up" : chg < 0 ? "down" : "";
+    var isKraken = sym && sym.ref && sym.ref.src === "kraken";
+    var practiceHref = (lang === "en" ? "/" : "/" + lang + "/") + "trade/?sym=" + encodeURIComponent(r.id);
+    body.innerHTML = metaLine(refSourceName(r.id), fetchedAt, lastT) + '<div class="price-line"><span class="big num">' + fmtNumber(last, digits) + '</span><span class="chg ' + chgCls + '">' + fmtPct(chg) + " <small>" + t("sinceUtc") + '</small></span></div><p class="muted ref-note">' + (ST ? ST.esc(ST.t("refNote") + " " + ST.t(isKraken ? "refKraken" : "refHl")) : "") + "</p>" + (prev ? '<div class="row"><span>' + t("prevDay") + '</span><span class="num">' + t("lblHigh") + " " + fmtNumber(prev.high, digits) + " \xB7 " + t("lblLow") + " " + fmtNumber(prev.low, digits) + "</span></div>" : "") + '<canvas class="mini" height="140" aria-label="' + r.label + ' chart"></canvas><div class="lwg-row"><a class="btn" data-lwg="practiceChart" href="' + practiceHref + '">' + (typeof lwgT === "function" ? lwgT("practiceChart") : "") + "</a></div>";
+    drawMiniChart(body.querySelector("canvas.mini"), MathH.chartWindow(candles, fetchedAt, 3), [
+      { label: t("linePrevH"), value: prev && prev.high, color: "#F59E0B" },
+      { label: t("linePrevL"), value: prev && prev.low, color: "#F59E0B" }
+    ]);
+    wireStale(el, function() {
+      loadRefCard(r);
+    });
+  }
+  async function loadRefCard(r) {
+    var el = document.querySelector('.rcard[data-ref="' + r.id + '"] .m-body');
+    if (!el) return;
+    showLoading(el);
+    try {
+      var candles = ST ? await ST.withTimeout(fetchRefCandles(r.id), 12e3) : await fetchRefCandles(r.id);
+      if (!candles.length) throw new Error("no data");
+      renderRefCard(r, candles, Date.now());
+    } catch (e) {
+      if (!ST) {
+        el.innerHTML = '<p class="err">' + t("loadFail") + "</p>";
+        return;
+      }
+      ST.show(el, "error", { source: refSourceName(r.id), onRetry: function() {
+        loadRefCard(r);
+      } });
+    }
+  }
+  function bootRef() {
+    var box = document.getElementById("refGrid");
+    if (!box) return;
+    if (!Ref || typeof LotwiseBrokers === "undefined") {
+      box.closest("section").hidden = true;
+      return;
+    }
+    box.innerHTML = REF_MARKETS.map(function(r) {
+      return '<article class="rcard" data-ref="' + r.id + '"><h2>' + r.label + '</h2><div class="m-body"></div></article>';
+    }).join("");
+    return Promise.all(REF_MARKETS.map(loadRefCard));
   }
   async function loadMarket(mkt) {
     var now = Date.now();
@@ -403,6 +529,7 @@
     var funding = await fetchFunding(mkt);
     return {
       now,
+      lastT: c1h.length ? c1h[c1h.length - 1].t : NaN,
       last,
       source,
       changePct: MathH.changeSinceUtcMidnight(c1h.length ? c1h : candles1d, last, now),
@@ -628,9 +755,9 @@
     if (!list.length) {
       html += '<p class="muted">' + emptyMsg + "</p>";
     } else {
-      html += "<ul>";
+      html += '<ul class="news-list">';
       list.forEach(function(it) {
-        html += '<li><a href="' + it.link + '" target="_blank" rel="noopener">' + newsApi.esc(it.title) + '</a><div class="nmeta">' + newsApi.esc(it.source) + " \xB7 " + newsApi.esc(newsApi.relTime(it.publishedAt)) + "</div></li>";
+        html += newsApi.itemHtml(it, Date.now(), { topics: false });
       });
       html += "</ul>";
     }
@@ -652,6 +779,8 @@
     }
     renderCalendar();
     renderCorrelation();
+    bootRef();
+    setInterval(checkAllStale, 6e4);
     var newsApi = typeof LotwiseNews !== "undefined" ? LotwiseNews : null;
     var newsItems = [];
     if (newsApi) {

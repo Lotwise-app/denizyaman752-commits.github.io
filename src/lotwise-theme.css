@@ -213,6 +213,19 @@ html body input::placeholder, html body textarea::placeholder { color: var(--lw-
 .lw-state-stale { color: var(--lw-text); background: rgba(245, 158, 11, .1); border: 1px solid rgba(245, 158, 11, .45); }
 .lw-state-info { color: var(--lw-text); background: var(--lw-emerald); border: 1px solid rgba(53, 201, 130, .4); }
 .lw-state .lw-btn { min-height: 40px; padding: 8px 14px; font-size: 14px; }
+.lw-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; margin: 0 0 10px; font-size: 12.5px; color: var(--lw-grey); }
+.lw-meta-upd::before { content: "\25F7"; margin-inline-end: 4px; opacity: .8; }
+.lw-stale-badge { display: inline-flex; align-items: center; min-height: 22px; padding: 1px 8px; border-radius: 99px; font-size: 12px; font-weight: 700; color: #FDE68A; background: rgba(245, 158, 11, .12); border: 1px solid rgba(245, 158, 11, .5); }
+.lw-stale-badge[hidden] { display: none; }
+.lw-ext { display: inline-block; width: .85em; height: .85em; margin-inline-start: 4px; vertical-align: -1px; }
+[dir="rtl"] .lw-ext { transform: scaleX(-1); }
+.news-list .ncard { display: block; padding: 12px 14px; margin: 0 0 10px; border: 1px solid var(--lw-border); border-radius: 12px; background: var(--lw-surface-1); }
+.news-list .ncard.is-old { border-style: dashed; }
+.ncard .nhead { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 10px; margin: 0 0 4px; font-size: 12px; font-weight: 700; color: var(--lw-grey); letter-spacing: .02em; }
+.ncard .ntitle { display: block; color: var(--lw-text); font-weight: 600; line-height: 1.4; text-decoration: none; overflow-wrap: anywhere; padding: 2px 0; }
+.ncard .ntitle:hover, .ncard .ntitle:focus-visible { color: #7FE0B0; text-decoration: underline; }
+.ncard .meta { margin-top: 6px; font-size: 12.5px; color: var(--lw-grey); }
+.ncard time { white-space: normal; }
 .lw-spin {
   width: 18px; height: 18px; flex: 0 0 18px; border-radius: 50%;
   border: 2px solid var(--lw-border-strong); border-top-color: var(--lw-green); animation: lw-spin .8s linear infinite;
@@ -233,9 +246,28 @@ footer a:hover { color: var(--lw-green-soft); }
   .hbtn, .qbtn, .ct-sw { position: relative; }
   .hbtn::after, .qbtn::after, .ct-sw::after { content: ""; position: absolute; inset: -9px; }
   .ct-sw::after { inset: -8px -3px; }
+  html body .lwg-pill, html body .lwg-offer .btn, html body .lwg-btn, html body .lwg-level button,
+  html body main button:not(.hbtn):not(.qbtn):not(.ct-sw), html body main select { min-height: 40px; }
+  html body main summary { padding-block: 11px; }
+  html body main .ct-opts select { height: 40px; }
+  html body .lwg-cl li { min-height: 40px; }
+  html body .lwg-cl a, html body .ex a, main dd a, main .learn-link { display: inline-flex; align-items: center; min-height: 40px; }
+  main nav.toc a { display: inline-flex; align-items: center; min-height: 40px; }
+  main .checks label, main .qopts label { min-height: 40px; }
+  main .setup-learn { position: relative; }
+  main .setup-learn::after { content: ""; position: absolute; inset: -11px; }
+  .ncard .ntitle { padding: 9px 0; }
 }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition: none !important; scroll-behavior: auto !important; }
   .lw-spin { animation: none; border-top-color: var(--lw-green); }
 }
+
+/* v3.2.0 trust pages: "More about Lotwise" block (about, faq, storage, legal, contact, privacy) */
+.lw-trustnav { margin: 22px 0 0; padding: 16px; border: 1px solid var(--lw-border); border-radius: 14px; background: var(--lw-surface-1); }
+.lw-trustnav h2 { margin: 0 0 10px; font-size: 15px; color: var(--lw-grey); }
+.lw-trustnav div { display: flex; flex-wrap: wrap; gap: 8px; }
+.lw-trustnav a { display: inline-flex; align-items: center; min-height: 40px; padding: 0 12px; border: 1px solid var(--lw-border); border-radius: 10px; color: var(--lw-text); font-size: 14px; font-weight: 600; text-decoration: none; }
+.lw-trustnav a:hover { border-color: var(--lw-green); }
+.lw-trustnav a[aria-current="page"] { border-color: var(--lw-green); background: rgba(53, 201, 130, .1); }

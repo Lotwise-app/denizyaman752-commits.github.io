@@ -265,6 +265,13 @@ function at(day, hour) { return new Date(2026, 10, day, hour, 0, 0).toISOString(
   eq(JSON.stringify(C.sampleJournal(1e12)), JSON.stringify(C.sampleJournal(1e12)), "sample deterministic");
 }
 
+/* ── My data: delete everything Lotwise stored, nothing else ── */
+{
+  const s = mem({ lw_journal: "J", tc_lang: "de", lw_sample_journal: "S", lw_install_dismiss_until: "1", other_app: "keep" });
+  ok(C.wipeAll(s) === 4, "wipeAll removes every lw_/tc_ key");
+  eq(s.dump(), { other_app: "keep" }, "foreign keys stay untouched");
+}
+
 /* ── connections ── */
 {
   const p = C.replayParams({ openedAt: "2026-11-03T10:15:00.000Z", exchange: "Binance", market: "btc/usdt", side: "SHORT", entry: "60000", stop: "60600", tp: "58800", exit: "59000" });

@@ -212,6 +212,15 @@ var LotwiseGuideCore = (function () {
     });
     return { lotwise: BACKUP_KIND, format: 1, app: appVersion || "", exported: new Date(nowMs || Date.now()).toISOString(), keys: keys };
   }
+  /** Removes every Lotwise key (lw_ / tc_) from this browser. Returns how many were removed. */
+  function wipeAll(storage) {
+    var n = 0;
+    storageKeys(storage).forEach(function (k) {
+      if (!/^(lw_|tc_)/.test(k)) return;
+      try { storage.removeItem(k); n += 1; } catch (e) {}
+    });
+    return n;
+  }
   function summarize(keys) {
     var c = { journal: 0, practice: 0, learn: 0, plan: 0, drawings: 0, teacher: 0, pro: 0, settings: 0 };
     Object.keys(keys || {}).forEach(function (k) { if (isDataKey(k)) c[category(k)] += 1; });
@@ -549,7 +558,7 @@ var LotwiseGuideCore = (function () {
     MIN_INSIGHT_TRADES: MIN_INSIGHT_TRADES, RULE_BREAK_IDS: RULE_BREAK_IDS, STEPS: STEPS, SAMPLE: SAMPLE,
     insights: insights, closedTrades: closedTrades, filterSource: filterSource, sourceOf: sourceOf,
     weekStart: weekStart, weekly: weekly, weekKey: weekKey, addDays: addDays, reviewNoticeDue: reviewNoticeDue,
-    isDataKey: isDataKey, category: category, collect: collect, summarize: summarize, restore: restore, detectKind: detectKind,
+    isDataKey: isDataKey, category: category, collect: collect, wipeAll: wipeAll, summarize: summarize, restore: restore, detectKind: detectKind,
     lastBackupAt: lastBackupAt, hasUserData: hasUserData, backupReminderDue: backupReminderDue, daysSince: daysSince,
     fold: fold, buildIndex: buildIndex, search: search,
     checklist: checklist, tick: tick, setHidden: setHidden,

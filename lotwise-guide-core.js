@@ -253,6 +253,18 @@ var LotwiseGuideCore = (function() {
     });
     return { lotwise: BACKUP_KIND, format: 1, app: appVersion || "", exported: new Date(nowMs || Date.now()).toISOString(), keys };
   }
+  function wipeAll(storage) {
+    var n = 0;
+    storageKeys(storage).forEach(function(k) {
+      if (!/^(lw_|tc_)/.test(k)) return;
+      try {
+        storage.removeItem(k);
+        n += 1;
+      } catch (e) {
+      }
+    });
+    return n;
+  }
   function summarize(keys) {
     var c = { journal: 0, practice: 0, learn: 0, plan: 0, drawings: 0, teacher: 0, pro: 0, settings: 0 };
     Object.keys(keys || {}).forEach(function(k) {
@@ -766,6 +778,7 @@ var LotwiseGuideCore = (function() {
     isDataKey,
     category,
     collect,
+    wipeAll,
     summarize,
     restore,
     detectKind,

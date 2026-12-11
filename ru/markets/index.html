@@ -41,8 +41,13 @@ h1{font-size:clamp(28px,4vw,40px);margin:0 0 10px;letter-spacing:-.01em}
 .disclaimer{background:rgba(245,158,11,.1);border:1px solid var(--warn);color:#FDE68A;border-radius:12px;padding:12px 14px;margin:0 0 22px;font-size:14px}
 .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
 @media(max-width:860px){.grid{grid-template-columns:1fr}}
-.mcard{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px 16px 18px}
-.mcard h2{margin:0 0 10px;font-size:18px}
+.mcard,.rcard{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px 16px 18px}
+.mcard h2,.rcard h2{margin:0 0 6px;font-size:18px}
+.mcard.is-stale,.rcard.is-stale{border-color:rgba(245,158,11,.5)}
+.m-stale-note{margin:0 0 10px}
+.ref-sec{margin-top:28px}
+.ref-sec>h2{margin:0 0 6px;font-size:20px}
+.ref-note{font-size:12.5px}
 .price-line{display:flex;flex-wrap:wrap;align-items:baseline;gap:10px 14px;margin-bottom:6px}
 .big{font-size:clamp(26px,4vw,34px);font-weight:600}
 .fx-markets{margin:0 0 14px;font-size:14px;color:var(--muted)}
@@ -99,17 +104,19 @@ footer a{color:var(--ink)}
 </style>
 <link rel="manifest" href="/manifest.webmanifest">
 <meta name="theme-color" content="#101412">
+<link rel="icon" type="image/svg+xml" href="/img/favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="/img/favicon-32.png">
 <link rel="icon" type="image/png" sizes="192x192" href="/img/icon-192.png">
 <link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
 <link rel="stylesheet" href="../../lotwise-fonts.css?v=1181694d">
 <link rel="stylesheet" href="../../lotwise-rtl.css?v=b9464d18">
 <link rel="stylesheet" href="../../lotwise-chrome.css?v=2f11cffe">
-<link rel="stylesheet" href="../../lotwise-theme.css?v=860b6332">
+<link rel="stylesheet" href="../../lotwise-theme.css?v=b316b0c2">
 <style>.lang-select{appearance:none;background:var(--panel2,#1B2420);border:1px solid var(--line,#2A3630);border-radius:8px;color:var(--ink,#E4E8E5);padding:6px 28px 6px 10px;font:600 13px/1.2 Inter,system-ui,sans-serif;min-height:36px;cursor:pointer}.lang{background:transparent;border:0;padding:0}.visually-hidden{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);border:0}</style>
 </head>
 <body>
 <header>
-  <div class="wrap lw-hwrap"><div class="lw-top"><a class="brand" href="../" aria-label="Lotwise – Главная"><span class="logo"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M3 14l4-5 3 3 6-8" stroke="#35C982" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="brand-name">Lotwise</span></a><div class="lw-menu" id="lwMenu"><div class="lw-menu-head"><span class="lw-menu-title">Меню</span><button type="button" class="lw-menu-close" id="lwMenuClose" aria-label="Закрыть меню"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><nav class="nav lw-nav" aria-label="Основная навигация"><a href="../" data-nav="home">Главная</a><a href="../trade/" data-nav="trade">Торговля</a><a href="../learn/" data-nav="learn">Обучение</a><a href="../journal/" data-nav="journal">Журнал</a><a href="../markets/" data-nav="markets" aria-current="page">Рынки</a><a href="../news/" data-nav="news">Новости</a><a href="../teacher/" data-nav="teacher">Для преподавателей</a><a href="../kontakt/" data-nav="contact">Контакты</a><div class="lw-more"><button type="button" class="lw-more-btn" id="lwMoreBtn" aria-expanded="false" aria-controls="lwMoreMenu">Ещё<svg viewBox="0 0 12 12" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M3 4.5l3 3 3-3"/></svg></button><div class="lw-more-menu" id="lwMoreMenu"><a href="../calculator/" data-nav="calc">Калькулятор</a><a href="../brokers/" data-nav="brokers">Брокеры и биржи</a><a href="../pro/" data-nav="pro">Pro-данные</a><a href="../datenschutz/" data-nav="privacy">Конфиденциальность</a></div></div></nav><div class="lw-settings"><span class="lw-settings-title">Язык и валюта</span><div class="lang"><label class="lang-label"><span class="visually-hidden">Язык</span><select id="langSelect" class="lang-select" aria-label="Язык" data-i18n-aria="langAria" data-en-path="/markets/"><option value="en" lang="en" hreflang="en">English</option><option value="de" lang="de" hreflang="de">Deutsch</option><option value="tr" lang="tr" hreflang="tr">Türkçe</option><option value="ar" lang="ar" hreflang="ar">العربية</option><option value="es" lang="es" hreflang="es">Español</option><option value="ru" lang="ru" hreflang="ru" selected>Русский</option><option value="pt" lang="pt-BR" hreflang="pt-BR">Português (Brasil)</option></select></label></div></div></div><div class="lw-tools" id="lwTools"></div><button type="button" class="lw-burger" id="lwBurger" aria-expanded="false" aria-controls="lwMenu" aria-label="Меню"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button></div></div>
+  <div class="wrap lw-hwrap"><div class="lw-top"><a class="brand" href="../" aria-label="Lotwise – Главная"><span class="logo"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M3 14l4-5 3 3 6-8" stroke="#35C982" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="brand-name">Lotwise</span></a><div class="lw-menu" id="lwMenu"><div class="lw-menu-head"><span class="lw-menu-title">Меню</span><button type="button" class="lw-menu-close" id="lwMenuClose" aria-label="Закрыть меню"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><nav class="nav lw-nav" aria-label="Основная навигация"><a href="../" data-nav="home">Главная</a><a href="../trade/" data-nav="trade">Торговля</a><a href="../learn/" data-nav="learn">Обучение</a><a href="../journal/" data-nav="journal">Журнал</a><a href="../markets/" data-nav="markets" aria-current="page">Рынки</a><a href="../news/" data-nav="news">Новости</a><a href="../teacher/" data-nav="teacher">Для преподавателей</a><a href="../kontakt/" data-nav="contact">Контакты</a><div class="lw-more"><button type="button" class="lw-more-btn" id="lwMoreBtn" aria-expanded="false" aria-controls="lwMoreMenu">Ещё<svg viewBox="0 0 12 12" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M3 4.5l3 3 3-3"/></svg></button><div class="lw-more-menu" id="lwMoreMenu"><a href="../calculator/" data-nav="calc">Калькулятор</a><a href="../brokers/" data-nav="brokers">Брокеры и биржи</a><a href="../pro/" data-nav="pro">Pro-данные</a><a href="../about/" data-nav="about">О Lotwise</a><a href="../faq/" data-nav="faq">Вопросы и ответы</a><a href="../storage/" data-nav="storage">Ваши данные</a><a href="../legal/" data-nav="legal">Правовая информация</a><a href="../datenschutz/" data-nav="privacy">Конфиденциальность</a></div></div></nav><div class="lw-settings"><span class="lw-settings-title">Язык и валюта</span><div class="lang"><label class="lang-label"><span class="visually-hidden">Язык</span><select id="langSelect" class="lang-select" aria-label="Язык" data-i18n-aria="langAria" data-en-path="/markets/"><option value="en" lang="en" hreflang="en">English</option><option value="de" lang="de" hreflang="de">Deutsch</option><option value="tr" lang="tr" hreflang="tr">Türkçe</option><option value="ar" lang="ar" hreflang="ar">العربية</option><option value="es" lang="es" hreflang="es">Español</option><option value="ru" lang="ru" hreflang="ru" selected>Русский</option><option value="pt" lang="pt-BR" hreflang="pt-BR">Português (Brasil)</option></select></label></div></div></div><div class="lw-tools" id="lwTools"></div><button type="button" class="lw-burger" id="lwBurger" aria-expanded="false" aria-controls="lwMenu" aria-label="Меню"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button></div></div>
 </header>
 <main class="wrap" id="marketsRoot">
   <h1 data-i18n="title">Рынки сегодня</h1>
@@ -126,6 +133,12 @@ footer a{color:var(--ink)}
     <article class="mcard" data-market="XAG"><h2>XAG/USDT</h2><div class="m-body"><p class="lw-state lw-state-loading" role="status"><span class="lw-spin" aria-hidden="true"></span><span data-i18n="loading">Загрузка…</span></p></div></article>
   </div>
 
+  <section class="ref-sec" aria-labelledby="refHeading">
+    <h2 id="refHeading" data-i18n="refTitle">Forex & indices (reference prices)</h2>
+    <p class="cal-note" data-i18n="refLead">Neutral reference prices from public sources – not your broker's feed. Past values, not a forecast.</p>
+    <div class="grid" id="refGrid"></div>
+  </section>
+
   <section class="cal" aria-labelledby="corrHeading">
     <h2 id="corrHeading" data-i18n="corrTitle">Как монеты следуют за BTC?</h2>
     <p class="cal-note" data-i18n="corrExplain">Прошлые значения, не прогноз. Мемкоины часто двигаются сильнее BTC — вверх И вниз. Корреляции могут меняться в любой момент.</p>
@@ -139,12 +152,14 @@ footer a{color:var(--ink)}
 </main>
 <footer>
   <div class="wrap">
-    <div>Lotwise v3.1.0 · <a href="../calculator/" data-i18n="navCalc">Калькулятор</a> · <a href="../trade/" data-i18n="navTrade">Практика</a> · <a href="../journal/" data-i18n="navJournal">Журнал</a> · <a href="../learn/" data-i18n="navLearn">Обучение</a> · <a href="../markets/" data-i18n="navMarkets">Рынки сегодня</a> · <a href="../news/" data-i18n="navNews">Новости</a> · <a href="../pro/" data-i18n="navPro">Pro-данные</a> · <a href="../brokers/" data-foot="brokers">Брокеры и биржи</a> · <a href="../teacher/" data-i18n="navTeacher">Для преподавателей</a> · <a href="../kontakt/" data-i18n="navContact">Контакты</a> · <a href="../datenschutz/" data-i18n="navPrivacy">Конфиденциальность</a> · <a href="https://github.com/denizyaman752-commits/trading-companion">GitHub</a> · <a href="https://github.com/denizyaman752-commits/trading-companion/issues" data-i18n="bug">Сообщить об ошибке</a> · <a href="https://github.com/Lotwise-app/lotwise-app.github.io/issues/new?template=translation.yml" data-i18n="reportTranslation">Сообщить о проблеме с переводом</a></div>
+    <div>Lotwise v3.2.0 · <a href="../calculator/" data-i18n="navCalc">Калькулятор</a> · <a href="../trade/" data-i18n="navTrade">Практика</a> · <a href="../journal/" data-i18n="navJournal">Журнал</a> · <a href="../learn/" data-i18n="navLearn">Обучение</a> · <a href="../markets/" data-i18n="navMarkets">Рынки сегодня</a> · <a href="../news/" data-i18n="navNews">Новости</a> · <a href="../pro/" data-i18n="navPro">Pro-данные</a> · <a href="../brokers/" data-foot="brokers">Брокеры и биржи</a> · <a href="../about/" data-foot="about">О Lotwise</a> · <a href="../faq/" data-foot="faq">Вопросы и ответы</a> · <a href="../storage/" data-foot="storage">Ваши данные</a> · <a href="../legal/" data-foot="legal">Правовая информация</a> · <a href="../teacher/" data-i18n="navTeacher">Для преподавателей</a> · <a href="../kontakt/" data-i18n="navContact">Контакты</a> · <a href="../datenschutz/" data-i18n="navPrivacy">Конфиденциальность</a> · <a href="https://github.com/denizyaman752-commits/trading-companion">GitHub</a> · <a href="https://github.com/denizyaman752-commits/trading-companion/issues" data-i18n="bug">Сообщить об ошибке</a> · <a href="https://github.com/Lotwise-app/lotwise-app.github.io/issues/new?template=translation.yml" data-i18n="reportTranslation">Сообщить о проблеме с переводом</a></div>
   </div>
 </footer>
 <script>
 const T = {
   en: {
+    refTitle: "Forex & indices (reference prices)",
+    refLead: "Neutral reference prices from public sources \u2013 not your broker's feed. Past values, not a forecast.",
     brokersCta: "Forex, gold, indices and shares for CFD practice: see which brokers and exchanges work in Lotwise \u2192",
     barsCaption: "Avg on BTC-up vs BTC-down days",
     scatterCaption: "BTC daily change (x) vs coin (y)",
@@ -232,6 +247,8 @@ const T = {
     langAria: "Language"
   },
   de: {
+    refTitle: "Forex & Indizes (Referenzpreise)",
+    refLead: "Neutrale Referenzpreise aus \xF6ffentlichen Quellen \u2013 nicht der Kurs deines Brokers. Vergangene Werte, keine Prognose.",
     brokersCta: "Forex, Gold, Indizes und Aktien zum CFD-\xDCben: welche Broker und B\xF6rsen in Lotwise funktionieren \u2192",
     barsCaption: "\xD8 an BTC-Plus- vs. BTC-Minus-Tagen",
     scatterCaption: "BTC-Tages\xE4nderung (x) gegen Coin (y)",
@@ -319,6 +336,8 @@ const T = {
     langAria: "Sprache"
   },
   tr: {
+    refTitle: "Forex ve endeksler (referans fiyatlar)",
+    refLead: "Herkese a\xE7\u0131k kaynaklardan tarafs\u0131z referans fiyatlar \u2013 broker'\u0131n\u0131n fiyat ak\u0131\u015F\u0131 de\u011Fil. Ge\xE7mi\u015F de\u011Ferler, tahmin de\u011Fil.",
     brokersCta: "CFD prati\u011Fi i\xE7in forex, alt\u0131n, endeksler ve hisseler: Lotwise'da hangi arac\u0131 kurumlar ve borsalar \xE7al\u0131\u015F\u0131yor \u2192",
     barsCaption: "BTC+ g\xFCnleri vs BTC\u2212 g\xFCnleri ort.",
     scatterCaption: "BTC g\xFCnl\xFCk de\u011Fi\u015Fim (x) / coin (y)",
@@ -406,6 +425,8 @@ const T = {
     langAria: "Dil"
   },
   ar: {
+    refTitle: "Forex & indices (reference prices)",
+    refLead: "Neutral reference prices from public sources \u2013 not your broker's feed. Past values, not a forecast.",
     brokersCta: "\u0627\u0644\u0641\u0648\u0631\u0643\u0633 \u0648\u0627\u0644\u0630\u0647\u0628 \u0648\u0627\u0644\u0645\u0624\u0634\u0631\u0627\u062A \u0648\u0627\u0644\u0623\u0633\u0647\u0645 \u0644\u0644\u062A\u062F\u0631\u0651\u0628 \u0639\u0644\u0649 CFD: \u0627\u0639\u0631\u0641 \u0623\u064A \u0627\u0644\u0648\u0633\u0637\u0627\u0621 \u0648\u0627\u0644\u0645\u0646\u0635\u0627\u062A \u062A\u0639\u0645\u0644 \u0641\u064A Lotwise \u2190",
     barsCaption: "\u0627\u0644\u0645\u062A\u0648\u0633\u0637 \u0641\u064A \u0623\u064A\u0627\u0645 \u0635\u0639\u0648\u062F/\u0647\u0628\u0648\u0637 BTC",
     scatterCaption: "\u062A\u063A\u064A\u0651\u0631 BTC \u0627\u0644\u064A\u0648\u0645\u064A (x) \u0645\u0642\u0627\u0628\u0644 \u0627\u0644\u0639\u0645\u0644\u0629 (y)",
@@ -515,6 +536,8 @@ const T = {
     refuse: "\u0644\u0627 \u064A\u0642\u062F\u0651\u0645 Lotwise \u062A\u0648\u0635\u064A\u0627\u062A \u062A\u062F\u0627\u0648\u0644 \u0623\u0648 \u0625\u0634\u0627\u0631\u0627\u062A. \u064A\u0645\u0643\u0646\u0646\u064A \u0623\u0646 \u0623\u0634\u0631\u062D \u0643\u064A\u0641 \u062A\u062D\u0633\u0628 \u0645\u062E\u0627\u0637\u0631\u062A\u0643 \u0628\u062F\u0644\u064B\u0627 \u0645\u0646 \u0630\u0644\u0643."
   },
   es: {
+    refTitle: "Forex & indices (reference prices)",
+    refLead: "Neutral reference prices from public sources \u2013 not your broker's feed. Past values, not a forecast.",
     brokersCta: "Forex, oro, \xEDndices y acciones para practicar CFD: qu\xE9 br\xF3kers y exchanges funcionan en Lotwise \u2192",
     barsCaption: "Media en d\xEDas BTC+ vs BTC\u2212",
     scatterCaption: "Cambio diario BTC (x) vs coin (y)",
@@ -624,6 +647,8 @@ const T = {
     refuse: "Lotwise no da recomendaciones ni se\xF1ales de trading. Puedo explicarte c\xF3mo calcular tu riesgo."
   },
   ru: {
+    refTitle: "Forex & indices (reference prices)",
+    refLead: "Neutral reference prices from public sources \u2013 not your broker's feed. Past values, not a forecast.",
     brokersCta: "\u0424\u043E\u0440\u0435\u043A\u0441, \u0437\u043E\u043B\u043E\u0442\u043E, \u0438\u043D\u0434\u0435\u043A\u0441\u044B \u0438 \u0430\u043A\u0446\u0438\u0438 \u0434\u043B\u044F \u043F\u0440\u0430\u043A\u0442\u0438\u043A\u0438 CFD: \u043A\u0430\u043A\u0438\u0435 \u0431\u0440\u043E\u043A\u0435\u0440\u044B \u0438 \u0431\u0438\u0440\u0436\u0438 \u0440\u0430\u0431\u043E\u0442\u0430\u044E\u0442 \u0432 Lotwise \u2192",
     barsCaption: "\u0421\u0440\u0435\u0434\u043D\u0435\u0435 \u0432 \u0434\u043D\u0438 BTC+ vs BTC\u2212",
     scatterCaption: "\u0414\u043D\u0435\u0432\u043D\u043E\u0435 \u0438\u0437\u043C\u0435\u043D\u0435\u043D\u0438\u0435 BTC (x) \u043F\u0440\u043E\u0442\u0438\u0432 \u043C\u043E\u043D\u0435\u0442\u044B (y)",
@@ -733,6 +758,8 @@ const T = {
     refuse: "Lotwise \u043D\u0435 \u0434\u0430\u0451\u0442 \u0442\u043E\u0440\u0433\u043E\u0432\u044B\u0445 \u0440\u0435\u043A\u043E\u043C\u0435\u043D\u0434\u0430\u0446\u0438\u0439 \u0438 \u0441\u0438\u0433\u043D\u0430\u043B\u043E\u0432. \u041C\u043E\u0433\u0443 \u043E\u0431\u044A\u044F\u0441\u043D\u0438\u0442\u044C, \u043A\u0430\u043A \u0440\u0430\u0441\u0441\u0447\u0438\u0442\u0430\u0442\u044C \u0440\u0438\u0441\u043A."
   },
   pt: {
+    refTitle: "Forex & indices (reference prices)",
+    refLead: "Neutral reference prices from public sources \u2013 not your broker's feed. Past values, not a forecast.",
     brokersCta: "Forex, ouro, \xEDndices e a\xE7\xF5es para praticar CFD: quais brokers e exchanges funcionam na Lotwise \u2192",
     barsCaption: "M\xE9dia em dias BTC+ vs BTC\u2212",
     scatterCaption: "Varia\xE7\xE3o di\xE1ria BTC (x) vs moeda (y)",
@@ -862,20 +889,22 @@ window.LOTWISE_MARKETS_I18N = T;
 <script src="../../lotwise-currency.js?v=35dbffb2"></script>
 <script src="../../markets-math.js?v=a016d97c"></script>
 <script src="../../calendar-data.js?v=5ced9074"></script>
-<script src="../../lotwise-state.js?v=7efcf4a5"></script>
-<script src="../../news.js?v=e268652c"></script>
-<script src="../../markets.js?v=22f5f815"></script>
+<script src="../../lotwise-state.js?v=f3e599c1"></script>
+<script src="../../news.js?v=e2272067"></script>
+<script src="../../brokers-data.js?v=db393e20"></script>
+<script src="../../refdata.js?v=6a98307b"></script>
+<script src="../../markets.js?v=691a54b6"></script>
 <script src="../../lotwise-lang.js?v=d55ebacc"></script>
 <script src="../../migrate.js?v=76c3bda3"></script>
-<script src="../../lotwise-pwa.js?v=23830013"></script>
+<script src="../../lotwise-pwa.js?v=9ff1a437"></script>
 <script src="../../lotwise-config.js?v=f416a5ed"></script>
 <script src="../../help-data.js?v=ae0737a0"></script>
 <script src="../../lotwise-chat.js?v=a4fbc3a9"></script>
-<script src="../../lotwise-help.js?v=d698364b"></script>
-<script src="/lotwise-guide-i18n.js?v=c68c8bab"></script>
-<script src="/lotwise-guide-core.js?v=6bbbc1df"></script>
+<script src="../../lotwise-help.js?v=295b79b3"></script>
+<script src="/lotwise-guide-i18n.js?v=71f495e2"></script>
+<script src="/lotwise-guide-core.js?v=5aec28c1"></script>
 <script src="/search-data.js?v=28f47c18"></script>
-<script src="/lotwise-guide.js?v=2ccb0489"></script>
+<script src="/lotwise-guide.js?v=874886e2"></script>
 <script src="/lotwise-nav.js?v=36efdbb6"></script>
 </body>
 </html>

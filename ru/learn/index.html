@@ -94,16 +94,19 @@ footer a{color:var(--ink)}
 </style>
 <link rel="manifest" href="/manifest.webmanifest">
 <meta name="theme-color" content="#101412">
+<link rel="icon" type="image/svg+xml" href="/img/favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="/img/favicon-32.png">
 <link rel="icon" type="image/png" sizes="192x192" href="/img/icon-192.png">
 <link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
 <link rel="stylesheet" href="../../lotwise-fonts.css?v=1181694d">
 <link rel="stylesheet" href="../../lotwise-rtl.css?v=b9464d18">
 <link rel="stylesheet" href="../../lotwise-chrome.css?v=2f11cffe">
-<link rel="stylesheet" href="../../lotwise-theme.css?v=860b6332">
+<link rel="stylesheet" href="../../lotwise-theme.css?v=b316b0c2">
+<link rel="stylesheet" href="/learn/academy.css?v=c2bc6a91">
 </head>
 <body data-learn-page="overview">
 <header>
-  <div class="wrap lw-hwrap"><div class="lw-top"><a class="brand" href="../" aria-label="Lotwise – Главная"><span class="logo"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M3 14l4-5 3 3 6-8" stroke="#35C982" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="brand-name">Lotwise</span></a><div class="lw-menu" id="lwMenu"><div class="lw-menu-head"><span class="lw-menu-title">Меню</span><button type="button" class="lw-menu-close" id="lwMenuClose" aria-label="Закрыть меню"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><nav class="nav lw-nav" aria-label="Основная навигация"><a href="../" data-nav="home">Главная</a><a href="../trade/" data-nav="trade">Торговля</a><a href="../learn/" data-nav="learn" aria-current="page">Обучение</a><a href="../journal/" data-nav="journal">Журнал</a><a href="../markets/" data-nav="markets">Рынки</a><a href="../news/" data-nav="news">Новости</a><a href="../teacher/" data-nav="teacher">Для преподавателей</a><a href="../kontakt/" data-nav="contact">Контакты</a><div class="lw-more"><button type="button" class="lw-more-btn" id="lwMoreBtn" aria-expanded="false" aria-controls="lwMoreMenu">Ещё<svg viewBox="0 0 12 12" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M3 4.5l3 3 3-3"/></svg></button><div class="lw-more-menu" id="lwMoreMenu"><a href="../calculator/" data-nav="calc">Калькулятор</a><a href="../brokers/" data-nav="brokers">Брокеры и биржи</a><a href="../pro/" data-nav="pro">Pro-данные</a><a href="../datenschutz/" data-nav="privacy">Конфиденциальность</a></div></div></nav><div class="lw-settings"><span class="lw-settings-title">Язык и валюта</span><div class="lang"><label class="lang-label"><span class="visually-hidden">Язык</span><select id="langSelect" class="lang-select" aria-label="Язык" data-i18n-aria="langAria" data-en-path="/learn/"><option value="en" lang="en" hreflang="en">English</option><option value="de" lang="de" hreflang="de">Deutsch</option><option value="tr" lang="tr" hreflang="tr">Türkçe</option><option value="ar" lang="ar" hreflang="ar">العربية</option><option value="es" lang="es" hreflang="es">Español</option><option value="ru" lang="ru" hreflang="ru" selected>Русский</option><option value="pt" lang="pt-BR" hreflang="pt-BR">Português (Brasil)</option></select></label></div></div></div><div class="lw-tools" id="lwTools"></div><button type="button" class="lw-burger" id="lwBurger" aria-expanded="false" aria-controls="lwMenu" aria-label="Меню"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button></div></div>
+  <div class="wrap lw-hwrap"><div class="lw-top"><a class="brand" href="../" aria-label="Lotwise – Главная"><span class="logo"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M3 14l4-5 3 3 6-8" stroke="#35C982" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="brand-name">Lotwise</span></a><div class="lw-menu" id="lwMenu"><div class="lw-menu-head"><span class="lw-menu-title">Меню</span><button type="button" class="lw-menu-close" id="lwMenuClose" aria-label="Закрыть меню"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><nav class="nav lw-nav" aria-label="Основная навигация"><a href="../" data-nav="home">Главная</a><a href="../trade/" data-nav="trade">Торговля</a><a href="../learn/" data-nav="learn" aria-current="page">Обучение</a><a href="../journal/" data-nav="journal">Журнал</a><a href="../markets/" data-nav="markets">Рынки</a><a href="../news/" data-nav="news">Новости</a><a href="../teacher/" data-nav="teacher">Для преподавателей</a><a href="../kontakt/" data-nav="contact">Контакты</a><div class="lw-more"><button type="button" class="lw-more-btn" id="lwMoreBtn" aria-expanded="false" aria-controls="lwMoreMenu">Ещё<svg viewBox="0 0 12 12" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M3 4.5l3 3 3-3"/></svg></button><div class="lw-more-menu" id="lwMoreMenu"><a href="../calculator/" data-nav="calc">Калькулятор</a><a href="../brokers/" data-nav="brokers">Брокеры и биржи</a><a href="../pro/" data-nav="pro">Pro-данные</a><a href="../about/" data-nav="about">О Lotwise</a><a href="../faq/" data-nav="faq">Вопросы и ответы</a><a href="../storage/" data-nav="storage">Ваши данные</a><a href="../legal/" data-nav="legal">Правовая информация</a><a href="../datenschutz/" data-nav="privacy">Конфиденциальность</a></div></div></nav><div class="lw-settings"><span class="lw-settings-title">Язык и валюта</span><div class="lang"><label class="lang-label"><span class="visually-hidden">Язык</span><select id="langSelect" class="lang-select" aria-label="Язык" data-i18n-aria="langAria" data-en-path="/learn/"><option value="en" lang="en" hreflang="en">English</option><option value="de" lang="de" hreflang="de">Deutsch</option><option value="tr" lang="tr" hreflang="tr">Türkçe</option><option value="ar" lang="ar" hreflang="ar">العربية</option><option value="es" lang="es" hreflang="es">Español</option><option value="ru" lang="ru" hreflang="ru" selected>Русский</option><option value="pt" lang="pt-BR" hreflang="pt-BR">Português (Brasil)</option></select></label></div></div></div><div class="lw-tools" id="lwTools"></div><button type="button" class="lw-burger" id="lwBurger" aria-expanded="false" aria-controls="lwMenu" aria-label="Меню"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button></div></div>
 </header>
 <main class="wrap">
   <h1 data-learn-ui="title">Learn trading – beginner course</h1>
@@ -114,7 +117,7 @@ footer a{color:var(--ink)}
 </main>
 <footer>
   <div class="wrap">
-    <div>Lotwise v3.1.0 · <a href="../calculator/" data-i18n="navCalc">Калькулятор</a> · <a href="../trade/" data-i18n="navTrade">Практика</a> · <a href="../journal/" data-i18n="navJournal">Журнал</a> · <a href="./" data-i18n="navLearn">Обучение</a> · <a href="../markets/" data-i18n="navMarkets">Рынки сегодня</a> · <a href="../news/" data-i18n="navNews">Новости</a> · <a href="../pro/" data-i18n="navPro">Pro-данные</a> · <a href="../brokers/" data-foot="brokers">Брокеры и биржи</a> · <a href="../teacher/" data-i18n="navTeacher">Для преподавателей</a> · <a href="../kontakt/" data-i18n="navContact">Контакты</a> · <a href="../datenschutz/" data-i18n="navPrivacy">Конфиденциальность</a> · <a href="https://github.com/denizyaman752-commits/trading-companion">GitHub</a> · <a href="https://github.com/denizyaman752-commits/trading-companion/issues" data-i18n="bug">Сообщить об ошибке</a> · <a href="https://github.com/Lotwise-app/lotwise-app.github.io/issues/new?template=translation.yml" data-i18n="reportTranslation">Сообщить о проблеме с переводом</a></div>
+    <div>Lotwise v3.2.0 · <a href="../calculator/" data-i18n="navCalc">Калькулятор</a> · <a href="../trade/" data-i18n="navTrade">Практика</a> · <a href="../journal/" data-i18n="navJournal">Журнал</a> · <a href="./" data-i18n="navLearn">Обучение</a> · <a href="../markets/" data-i18n="navMarkets">Рынки сегодня</a> · <a href="../news/" data-i18n="navNews">Новости</a> · <a href="../pro/" data-i18n="navPro">Pro-данные</a> · <a href="../brokers/" data-foot="brokers">Брокеры и биржи</a> · <a href="../about/" data-foot="about">О Lotwise</a> · <a href="../faq/" data-foot="faq">Вопросы и ответы</a> · <a href="../storage/" data-foot="storage">Ваши данные</a> · <a href="../legal/" data-foot="legal">Правовая информация</a> · <a href="../teacher/" data-i18n="navTeacher">Для преподавателей</a> · <a href="../kontakt/" data-i18n="navContact">Контакты</a> · <a href="../datenschutz/" data-i18n="navPrivacy">Конфиденциальность</a> · <a href="https://github.com/denizyaman752-commits/trading-companion">GitHub</a> · <a href="https://github.com/denizyaman752-commits/trading-companion/issues" data-i18n="bug">Сообщить об ошибке</a> · <a href="https://github.com/Lotwise-app/lotwise-app.github.io/issues/new?template=translation.yml" data-i18n="reportTranslation">Сообщить о проблеме с переводом</a></div>
   </div>
 </footer>
 <script>
@@ -390,20 +393,21 @@ const T = {
 <script src="../../lotwise-lang.js?v=d55ebacc"></script>
 <script src="../../lotwise-currency.js?v=35dbffb2"></script>
 <script src="../../lotwise-config.js?v=f416a5ed"></script>
-<script src="../../lotwise-pwa.js?v=23830013"></script>
+<script src="../../lotwise-pwa.js?v=9ff1a437"></script>
 <script src="../../lotwise-chat.js?v=a4fbc3a9"></script>
 <script src="../../help-data.js?v=ae0737a0"></script>
-<script src="../../lotwise-help.js?v=d698364b"></script>
+<script src="../../lotwise-help.js?v=295b79b3"></script>
 <script src="../../lotwise-native.js?v=2638d06c"></script>
 <script src="/learn-math.js?v=3bed3160"></script>
 <script src="/learn-figs.js?v=c660aead"></script>
 <script src="/learn-quiz-figs.js?v=4c455be0"></script>
 <script src="/learn/course-data.js?v=c9a4d4fd"></script>
-<script src="/learn/learn-app.js?v=75eead5a"></script>
-<script src="/lotwise-guide-i18n.js?v=c68c8bab"></script>
-<script src="/lotwise-guide-core.js?v=6bbbc1df"></script>
+<script src="/learn/academy-data.js?v=5cef2b89"></script>
+<script src="/learn/learn-app.js?v=195a1b70"></script>
+<script src="/lotwise-guide-i18n.js?v=71f495e2"></script>
+<script src="/lotwise-guide-core.js?v=5aec28c1"></script>
 <script src="/search-data.js?v=28f47c18"></script>
-<script src="/lotwise-guide.js?v=2ccb0489"></script>
+<script src="/lotwise-guide.js?v=874886e2"></script>
 <script src="/lotwise-nav.js?v=36efdbb6"></script>
 </body>
 </html>

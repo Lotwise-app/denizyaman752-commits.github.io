@@ -213,10 +213,22 @@
   function markMigrateSeen() {
     try { localStorage.setItem(MIGRATE_KEY, "1"); } catch (e) {}
   }
+  /* The "new address" hint only makes sense for people who arrive from the old host (or ask for it with ?migrate=1).
+     The flag is kept for the browser session so it survives the first click inside the site. */
+  var OLD_HOST = "denizyaman752-commits.github.io";
+  var MIGRATE_CTX = "lw_migrate_ctx";
+  function migrateRelevant(ref, search) {
+    var r = String(ref || "").toLowerCase();
+    if (r.indexOf("//" + OLD_HOST) >= 0) return true;
+    if (/[?&]migrate=1(?:&|$)/.test(String(search || ""))) return true;
+    try { return sessionStorage.getItem(MIGRATE_CTX) === "1"; } catch (e) { return false; }
+  }
   function shouldShowMigrateHint() {
     try {
       if (localStorage.getItem(MIGRATE_KEY) === "1") return false;
     } catch (e) {}
+    if (!migrateRelevant(document.referrer, location.search)) return false;
+    try { sessionStorage.setItem(MIGRATE_CTX, "1"); } catch (e) {}
     var host = (location.hostname || "").toLowerCase();
     if (host && host !== "lotwise-app.github.io" && host !== "localhost" && host !== "127.0.0.1") {
       return false;
@@ -233,8 +245,12 @@
     "font:14px/1.4 Inter,system-ui,sans-serif}",
     "#lwInstallBanner[hidden],#lwMigrateBanner[hidden]{display:none!important}",
     "#lwInstallBanner .msg,#lwMigrateBanner .msg{flex:1;min-width:160px;color:#C9CFCB}",
+    "#lwMigrateBanner{padding:6px 10px;gap:6px 8px;font-size:12.5px;flex-wrap:nowrap}",
+    "#lwMigrateBanner .msg{min-width:0;line-height:1.35}",
+    "#lwMigrateBanner button{flex:0 0 auto}",
+    "#lwMigrateBanner #lwMigrateDismiss{width:40px;padding:0;font-size:20px;line-height:1}",
     "#lwInstallBanner button,#lwMigrateBanner button,#lwFooterInstall,#lwPwaIos button,#lwUpdateBar button{",
-    "min-height:36px;padding:6px 12px;border-radius:10px;border:1px solid #2A3630;",
+    "min-height:40px;padding:6px 12px;border-radius:10px;border:1px solid #2A3630;",
     "background:#101412;color:#E4E8E5;font:600 13px Inter,system-ui,sans-serif;cursor:pointer}",
     "#lwInstallBanner .go,#lwMigrateBanner .go,#lwFooterInstall.go{background:#35C982;border-color:#35C982;color:#101412}",
     "#lwFooterInstall{display:inline-block;margin:0}",
@@ -318,7 +334,9 @@
     '<input id="lwMigrateFile" type="file" accept="application/json,.json" hidden>';
   migrateBanner.querySelector(".msg").textContent = mt.msg;
   migrateBanner.querySelector("#lwMigrateImport").textContent = mt.importBtn;
-  migrateBanner.querySelector("#lwMigrateDismiss").textContent = mt.dismiss;
+  migrateBanner.querySelector("#lwMigrateDismiss").textContent = "\u00d7";
+  migrateBanner.querySelector("#lwMigrateDismiss").setAttribute("aria-label", mt.dismiss);
+  migrateBanner.querySelector("#lwMigrateDismiss").setAttribute("title", mt.dismiss);
 
   function activateMigrate(done) {
     migrateBanner.hidden = false;

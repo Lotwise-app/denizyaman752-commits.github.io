@@ -86,6 +86,36 @@ header{border-bottom:1px solid var(--line);background:linear-gradient(180deg,#10
 .statcards .v{font-size:20px;font-weight:700;margin-top:4px}
 .statcards .fxstat{grid-column:1/-1}
 #equityCurve{width:100%;height:220px;display:block;background:var(--bg);border-radius:10px;border:1px solid var(--line)}
+.jd-top{color:var(--muted);font-size:13px;margin:0 0 10px}
+.jd-cards{grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr))}
+.jd-card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:10px 12px 12px;display:flex;flex-direction:column;gap:2px}
+.jd-card.jd-wide{grid-column:span 2}
+@media(max-width:340px){.jd-card.jd-wide{grid-column:auto}}
+.jd-head{display:flex;align-items:center;justify-content:space-between;gap:4px;min-height:40px}
+.jd-label{color:var(--muted);font-size:13px;line-height:1.3}
+.jd-v{font-size:22px;font-weight:700;line-height:1.2;overflow-wrap:anywhere}
+.jd-v.pos{color:var(--long)}.jd-v.neg{color:#FCA5A5}
+.jd-sub{color:var(--muted);font-size:12px;overflow-wrap:anywhere}
+.jd-q{flex:0 0 auto;width:40px;height:40px;margin:-6px -8px -6px 0;display:inline-grid;place-items:center;border:0;background:none;cursor:pointer;color:var(--muted);padding:0}
+.jd-q span{width:22px;height:22px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;font-weight:700;font-size:12px;color:#7FE0B0}
+.jd-q[aria-expanded=true] span{background:var(--accent);color:#101412;border-color:var(--accent)}
+[dir=rtl] .jd-q{margin:-6px 0 -6px -8px}
+.jd-pop{margin-top:6px;padding:8px 10px;border-radius:10px;background:var(--panel2);border:1px solid var(--line);font-size:13px;color:var(--ink)}
+.jd-pop p{margin:0 0 4px;color:var(--ink)}
+.jd-pop a{color:#7FE0B0;font-weight:600}
+.jd-sec-head{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.jd-sec-head h2{margin:0}
+.jd-legend{margin:6px 0 0;color:var(--muted);font-size:12px}
+.jd-table{width:100%;border-collapse:collapse;font-size:13px;min-width:420px}
+.jd-table td.num,.jd-table th.num{text-align:end;white-space:nowrap}
+@media(max-width:560px){.jd-table{min-width:0}.jd-table thead{display:none}.jd-table tr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 12px;padding:10px 0;border-bottom:1px solid var(--line)}
+.jd-table td{border:0;padding:0;text-align:start!important}.jd-table td:first-child{grid-column:1/-1;font-weight:700}
+.jd-table td[data-l]::before{content:attr(data-l);display:block;color:var(--muted);font-size:11px;font-family:Inter,system-ui,sans-serif;font-weight:400}}
+.jd-tag{display:inline-block;padding:2px 8px;border-radius:999px;background:var(--panel2);border:1px solid var(--line);font-size:12px}
+.jd-muted{color:var(--muted);font-size:13px;margin:6px 0}
+.jd-impact{font-weight:700}
+.jd-rb-list{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:6px}
+.jd-rb-list li{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 10px;padding:8px 10px;border:1px solid var(--line);border-radius:10px;font-size:14px}
 .section{margin-top:18px}
 .section h2{font-size:17px;margin:0 0 8px}
 .guide h2{margin-top:22px}
@@ -104,18 +134,20 @@ footer a{color:var(--ink)}
 
 <link rel="manifest" href="/manifest.webmanifest">
 <meta name="theme-color" content="#101412">
+<link rel="icon" type="image/svg+xml" href="/img/favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="/img/favicon-32.png">
 <link rel="icon" type="image/png" sizes="192x192" href="/img/icon-192.png">
 <link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
 <link rel="stylesheet" href="../../lotwise-fonts.css?v=1181694d">
 <link rel="stylesheet" href="../../lotwise-rtl.css?v=b9464d18">
 <link rel="stylesheet" href="../../lotwise-chrome.css?v=2f11cffe">
-<link rel="stylesheet" href="../../lotwise-theme.css?v=860b6332">
+<link rel="stylesheet" href="../../lotwise-theme.css?v=b316b0c2">
 <style>.lang-select{appearance:none;background:var(--panel2,#1B2420);border:1px solid var(--line,#2A3630);border-radius:8px;color:var(--ink,#E4E8E5);padding:6px 28px 6px 10px;font:600 13px/1.2 Inter,system-ui,sans-serif;min-height:36px;cursor:pointer}.lang{background:transparent;border:0;padding:0}.visually-hidden{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);border:0}</style>
 </head>
 <body>
 <header>
   <div class="wrap">
-    <div class="lw-top"><a class="brand" href="../" aria-label="Lotwise – Inicio"><span class="logo"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M3 14l4-5 3 3 6-8" stroke="#35C982" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="brand-name">Lotwise</span></a><div class="lw-menu" id="lwMenu"><div class="lw-menu-head"><span class="lw-menu-title">Menú</span><button type="button" class="lw-menu-close" id="lwMenuClose" aria-label="Cerrar menú"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><nav class="nav lw-nav" aria-label="Navegación principal"><a href="../" data-nav="home">Inicio</a><a href="../trade/" data-nav="trade">Trading</a><a href="../learn/" data-nav="learn">Aprender</a><a href="../journal/" data-nav="journal" aria-current="page">Diario</a><a href="../markets/" data-nav="markets">Mercados</a><a href="../news/" data-nav="news">Noticias</a><a href="../teacher/" data-nav="teacher">Para profesores</a><a href="../kontakt/" data-nav="contact">Contacto</a><div class="lw-more"><button type="button" class="lw-more-btn" id="lwMoreBtn" aria-expanded="false" aria-controls="lwMoreMenu">Más<svg viewBox="0 0 12 12" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M3 4.5l3 3 3-3"/></svg></button><div class="lw-more-menu" id="lwMoreMenu"><a href="../calculator/" data-nav="calc">Calculadora</a><a href="../brokers/" data-nav="brokers">Brókers y exchanges</a><a href="../pro/" data-nav="pro">Datos Pro</a><a href="../datenschutz/" data-nav="privacy">Privacidad</a></div></div></nav><div class="lw-settings"><span class="lw-settings-title">Idioma y moneda</span><div class="lang"><label class="lang-label"><span class="visually-hidden">Idioma</span><select id="langSelect" class="lang-select" aria-label="Idioma" data-i18n-aria="langAria" data-en-path="/journal/"><option value="en" lang="en" hreflang="en">English</option><option value="de" lang="de" hreflang="de">Deutsch</option><option value="tr" lang="tr" hreflang="tr">Türkçe</option><option value="ar" lang="ar" hreflang="ar">العربية</option><option value="es" lang="es" hreflang="es" selected>Español</option><option value="ru" lang="ru" hreflang="ru">Русский</option><option value="pt" lang="pt-BR" hreflang="pt-BR">Português (Brasil)</option></select></label></div></div></div><div class="lw-tools" id="lwTools"></div><button type="button" class="lw-burger" id="lwBurger" aria-expanded="false" aria-controls="lwMenu" aria-label="Menú"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button></div>
+    <div class="lw-top"><a class="brand" href="../" aria-label="Lotwise – Inicio"><span class="logo"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M3 14l4-5 3 3 6-8" stroke="#35C982" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="brand-name">Lotwise</span></a><div class="lw-menu" id="lwMenu"><div class="lw-menu-head"><span class="lw-menu-title">Menú</span><button type="button" class="lw-menu-close" id="lwMenuClose" aria-label="Cerrar menú"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><nav class="nav lw-nav" aria-label="Navegación principal"><a href="../" data-nav="home">Inicio</a><a href="../trade/" data-nav="trade">Trading</a><a href="../learn/" data-nav="learn">Aprender</a><a href="../journal/" data-nav="journal" aria-current="page">Diario</a><a href="../markets/" data-nav="markets">Mercados</a><a href="../news/" data-nav="news">Noticias</a><a href="../teacher/" data-nav="teacher">Para profesores</a><a href="../kontakt/" data-nav="contact">Contacto</a><div class="lw-more"><button type="button" class="lw-more-btn" id="lwMoreBtn" aria-expanded="false" aria-controls="lwMoreMenu">Más<svg viewBox="0 0 12 12" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M3 4.5l3 3 3-3"/></svg></button><div class="lw-more-menu" id="lwMoreMenu"><a href="../calculator/" data-nav="calc">Calculadora</a><a href="../brokers/" data-nav="brokers">Brókers y exchanges</a><a href="../pro/" data-nav="pro">Datos Pro</a><a href="../about/" data-nav="about">Sobre Lotwise</a><a href="../faq/" data-nav="faq">Preguntas frecuentes</a><a href="../storage/" data-nav="storage">Tus datos</a><a href="../legal/" data-nav="legal">Aviso legal</a><a href="../datenschutz/" data-nav="privacy">Privacidad</a></div></div></nav><div class="lw-settings"><span class="lw-settings-title">Idioma y moneda</span><div class="lang"><label class="lang-label"><span class="visually-hidden">Idioma</span><select id="langSelect" class="lang-select" aria-label="Idioma" data-i18n-aria="langAria" data-en-path="/journal/"><option value="en" lang="en" hreflang="en">English</option><option value="de" lang="de" hreflang="de">Deutsch</option><option value="tr" lang="tr" hreflang="tr">Türkçe</option><option value="ar" lang="ar" hreflang="ar">العربية</option><option value="es" lang="es" hreflang="es" selected>Español</option><option value="ru" lang="ru" hreflang="ru">Русский</option><option value="pt" lang="pt-BR" hreflang="pt-BR">Português (Brasil)</option></select></label></div></div></div><div class="lw-tools" id="lwTools"></div><button type="button" class="lw-burger" id="lwBurger" aria-expanded="false" aria-controls="lwMenu" aria-label="Menú"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button></div>
     <div class="hero">
       <h1 data-i18n="title">Diario de operaciones reales y psicología</h1>
       <p data-i18n="lead">Registra tus operaciones reales solo en este dispositivo. Listas de control, costo de romper reglas y estadísticas — sin login ni servidor.</p>
@@ -175,6 +207,8 @@ footer a{color:var(--ink)}
           <label class="f" style="margin-top:10px"><span data-i18n="feeling">Sensación previa</span><select id="feeling"></select></label>
           <p style="margin:12px 0 6px;color:var(--muted);font-size:13px" data-i18n="rbLead">Romper reglas</p>
           <div class="chips" id="ruleBreaks"></div>
+          <p style="margin:12px 0 6px;color:var(--muted);font-size:13px" id="tagsLead"></p>
+          <div class="chips" id="psychTags"></div>
           <label class="f span2" style="margin-top:10px"><span data-i18n="note">¿Qué aprendí?</span><textarea id="note" maxlength="2000"></textarea></label>
         </div>
         <div class="tools">
@@ -206,13 +240,18 @@ footer a{color:var(--ink)}
   <section id="panel_stats" hidden>
     <div class="lwg-empty" id="lwgEmptyStats" hidden></div>
     <div class="lwg-filter" id="lwgFilterStats"></div>
-    <div class="statcards" id="statCards"></div>
-    <div class="card section lwg-insights" id="lwgInsights"></div>
-    <div class="card section">
-      <h2 data-i18n="equityTitle">Curva de equity</h2>
-      <canvas id="equityCurve" width="1000" height="220" aria-label="Equity curve"></canvas>
+    <div class="jd-top" id="jdTop"></div>
+    <div class="statcards jd-cards" id="statCards"></div>
+    <div class="card section" id="jdEquityCard">
+      <div id="jdEquityHead"><h2 data-i18n="equityTitle">Curva de equity</h2></div>
+      <canvas id="equityCurve" width="1000" height="260" aria-label="Equity curve"></canvas>
+      <p class="jd-legend" id="jdEquityLegend"></p>
       <p class="equity-empty" id="equityEmpty" hidden data-i18n="equityNeed2">La curva aparece a partir de 2 operaciones</p>
     </div>
+    <div class="card section" id="jdStrategy"></div>
+    <div class="card section" id="jdPsych"></div>
+    <div class="card section" id="jdRules"></div>
+    <div class="card section lwg-insights" id="lwgInsights"></div>
     <div class="card section setup-settings" id="setupSettingsCard">
       <h2 data-i18n="customSetupsTitle">Setups personalizados</h2>
       <p style="color:var(--muted);font-size:14px;margin:0 0 8px" data-i18n="customSetupsLead">Elimina setups personalizados que ninguna operación usa.</p>
@@ -258,16 +297,17 @@ footer a{color:var(--ink)}
 <footer>
   <div class="wrap">
     <div data-i18n="disclaimer">Los datos del diario permanecen en este navegador (localStorage). Exporta respaldos con frecuencia. Safari puede borrar datos tras 7 días — añade Lotwise a la pantalla de inicio.</div>
-    <div>Lotwise v3.1.0 · <a href="../calculator/" data-i18n="navCalc">Calculadora</a> · <a href="../trade/" data-i18n="navTrade">Práctica</a> · <a href="../journal/" data-i18n="navJournal">Diario</a> · <a href="../learn/" data-i18n="navLearn">Aprender</a> · <a href="../markets/" data-i18n="navMarkets">Mercados hoy</a> · <a href="../news/" data-i18n="navNews">Noticias</a> · <a href="../pro/" data-i18n="navPro">Datos Pro</a> · <a href="../brokers/" data-foot="brokers">Brókers y exchanges</a> · <a href="../teacher/" data-i18n="navTeacher">Para profesores</a> · <a href="../kontakt/" data-i18n="navContact">Contacto</a> · <a href="../datenschutz/" data-i18n="navPrivacy">Privacidad</a> · <a href="https://github.com/denizyaman752-commits/trading-companion">GitHub</a> · <a href="https://github.com/denizyaman752-commits/trading-companion/issues" data-i18n="bug">Reportar un error</a> · <a href="https://github.com/Lotwise-app/lotwise-app.github.io/issues/new?template=translation.yml" data-i18n="reportTranslation">Reportar un problema de traducción</a></div>
+    <div>Lotwise v3.2.0 · <a href="../calculator/" data-i18n="navCalc">Calculadora</a> · <a href="../trade/" data-i18n="navTrade">Práctica</a> · <a href="../journal/" data-i18n="navJournal">Diario</a> · <a href="../learn/" data-i18n="navLearn">Aprender</a> · <a href="../markets/" data-i18n="navMarkets">Mercados hoy</a> · <a href="../news/" data-i18n="navNews">Noticias</a> · <a href="../pro/" data-i18n="navPro">Datos Pro</a> · <a href="../brokers/" data-foot="brokers">Brókers y exchanges</a> · <a href="../about/" data-foot="about">Sobre Lotwise</a> · <a href="../faq/" data-foot="faq">Preguntas frecuentes</a> · <a href="../storage/" data-foot="storage">Tus datos</a> · <a href="../legal/" data-foot="legal">Aviso legal</a> · <a href="../teacher/" data-i18n="navTeacher">Para profesores</a> · <a href="../kontakt/" data-i18n="navContact">Contacto</a> · <a href="../datenschutz/" data-i18n="navPrivacy">Privacidad</a> · <a href="https://github.com/denizyaman752-commits/trading-companion">GitHub</a> · <a href="https://github.com/denizyaman752-commits/trading-companion/issues" data-i18n="bug">Reportar un error</a> · <a href="https://github.com/Lotwise-app/lotwise-app.github.io/issues/new?template=translation.yml" data-i18n="reportTranslation">Reportar un problema de traducción</a></div>
   </div>
 </footer>
 
 <script src="../../engine.js?v=c8d100cb"></script>
 <script src="../../paper.js?v=c738c915"></script>
 <script src="../../migrate.js?v=76c3bda3"></script>
-<script src="../../journal.js?v=9e6e2c1b"></script>
-<script src="/lotwise-guide-i18n.js?v=c68c8bab"></script>
-<script src="/lotwise-guide-core.js?v=6bbbc1df"></script>
+<script src="../../journal.js?v=a243ee33"></script>
+<script src="../../journal-dash.js?v=f55c7201"></script>
+<script src="/lotwise-guide-i18n.js?v=71f495e2"></script>
+<script src="/lotwise-guide-core.js?v=5aec28c1"></script>
 <script src="/search-data.js?v=28f47c18"></script>
 <script src="../../lotwise-currency.js?v=35dbffb2"></script>
 <script>
@@ -307,6 +347,9 @@ footer a{color:var(--ink)}
     $("#feeling").innerHTML = Journal.FEELINGS.map((f) => '<option value="'.concat(f, '">').concat(esc(t("feel_" + f)), "</option>")).join("");
     $("#checklist").innerHTML = store.checklist.map((c) => '<label><input type="checkbox" data-chk="'.concat(c.id, '"> <span>').concat(esc(t(c.key)), "</span></label>")).join("");
     $("#ruleBreaks").innerHTML = Journal.RULE_BREAKS.map((r) => '<label><input type="checkbox" data-rb="'.concat(r.id, '"> ').concat(esc(t(r.key)), "</label>")).join("");
+    const keepTags = Array.prototype.filter.call(document.querySelectorAll("[data-tag]"), (c) => c.checked).map((c) => c.dataset.tag);
+    $("#tagsLead").textContent = jdT2("tagsLead");
+    $("#psychTags").innerHTML = Journal.PSYCH_TAGS.map((id) => '<label><input type="checkbox" data-tag="'.concat(id, '"').concat(keepTags.indexOf(id) >= 0 ? " checked" : "", "> ").concat(esc(jdT2("tag_" + id)), "</label>")).join("");
     if (!$("#openedAt").value) {
       const d = /* @__PURE__ */ new Date();
       d.setMinutes(d.getMinutes() - d.getTimezoneOffset());
@@ -419,6 +462,10 @@ footer a{color:var(--ink)}
     document.querySelectorAll("[data-rb]").forEach((c) => {
       if (c.checked) ruleBreaks.push(c.dataset.rb);
     });
+    const tags = [];
+    document.querySelectorAll("[data-tag]").forEach((c) => {
+      if (c.checked) tags.push(c.dataset.tag);
+    });
     const exSel = $("#exchange").value;
     const exOther = v2("#exchangeOther");
     const exRaw = exSel === "__other__" ? exOther : (exSel || "").trim();
@@ -442,6 +489,7 @@ footer a{color:var(--ink)}
       source: formSource,
       checklist,
       ruleBreaks,
+      tags,
       note: $("#note").value.trim().slice(0, 2e3),
       screenshot: v2("#screenshot"),
       closedAt: v2("#exit") ? (/* @__PURE__ */ new Date()).toISOString() : null
@@ -745,7 +793,7 @@ footer a{color:var(--ink)}
     $("#feeIn").value = "0.05";
     $("#feeOut").value = "0.05";
     $("#lev").value = "10";
-    document.querySelectorAll("[data-chk],[data-rb]").forEach((c) => {
+    document.querySelectorAll("[data-chk],[data-rb],[data-tag]").forEach((c) => {
       c.checked = false;
     });
     editingId = null;
@@ -808,6 +856,9 @@ footer a{color:var(--ink)}
     document.querySelectorAll("[data-rb]").forEach((c) => {
       c.checked = (tr.ruleBreaks || []).indexOf(c.dataset.rb) >= 0;
     });
+    document.querySelectorAll("[data-tag]").forEach((c) => {
+      c.checked = (tr.tags || []).indexOf(c.dataset.tag) >= 0;
+    });
     document.querySelector('[data-tab="new"]').click();
     renderMetrics2();
   }, renderList2 = function() {
@@ -841,43 +892,25 @@ footer a{color:var(--ink)}
       renderStats2();
       renderReview2();
     });
-  }, drawEquity2 = function(curve) {
+  }, jdT2 = function(k, vars) {
+    return JD ? JD.t(lang, k, vars) : k;
+  }, drawEquity2 = function(st) {
     const cv = $("#equityCurve");
     const empty = $("#equityEmpty");
+    const legend = $("#jdEquityLegend");
+    const curve = st.equityCurve;
     if (!curve || curve.length < 2) {
       cv.hidden = true;
+      if (legend) legend.hidden = true;
       empty.hidden = false;
       empty.textContent = t("equityNeed2");
       return;
     }
     cv.hidden = false;
+    if (legend) legend.hidden = false;
     empty.hidden = true;
-    const g = cv.getContext("2d");
-    const W = cv.width, H = cv.height;
-    g.clearRect(0, 0, W, H);
-    const vals = curve.map((c) => Number(c.bal));
-    let lo = Math.min(0, ...vals), hi = Math.max(0, ...vals);
-    if (lo === hi) {
-      hi += 1;
-      lo -= 1;
-    }
-    const pad = 16;
-    const x = (i) => pad + i * ((W - 2 * pad) / Math.max(1, curve.length - 1));
-    const y = (v3) => H - pad - (v3 - lo) * ((H - 2 * pad) / (hi - lo));
-    g.strokeStyle = "#2A3630";
-    g.beginPath();
-    g.moveTo(pad, y(0));
-    g.lineTo(W - pad, y(0));
-    g.stroke();
-    g.strokeStyle = "#35C982";
-    g.lineWidth = 2;
-    g.beginPath();
-    curve.forEach((c, i) => {
-      const X = x(i), Y = y(Number(c.bal));
-      if (i === 0) g.moveTo(X, Y);
-      else g.lineTo(X, Y);
-    });
-    g.stroke();
+    if (legend) legend.textContent = jdT2(st.drawdownBasis === "equity" ? "equityLegend" : "equityLegendR");
+    if (JD) JD.drawEquity(cv, st);
   }, tableHTML2 = function(title, rows) {
     if (!rows.length) return "";
     let h = '<h3 style="font-size:14px;margin:14px 0 6px">'.concat(esc(title), "</h3><table><thead><tr><th></th><th>").concat(esc(t("trades")), "</th><th>").concat(esc(t("winRate")), "</th><th>").concat(esc(t("total")), "</th><th>").concat(esc(t("avgR")), "</th></tr></thead><tbody>");
@@ -885,6 +918,49 @@ footer a{color:var(--ink)}
       h += "<tr><td>".concat(esc(r.key), '</td><td class="num">').concat(r.count, '</td><td class="num">').concat(r.winRate == null ? "\u2013" : fmt2(r.winRate, 1) + " %", '</td><td class="num">').concat(fmt2(r.total, 2), '</td><td class="num">').concat(r.avgR == null ? "\u2013" : fmt2(r.avgR, 2), "</td></tr>");
     });
     return h + "</tbody></table>";
+  }, rbLabel2 = function(id) {
+    const r = Journal.RULE_BREAKS.filter((x) => x.id === id)[0];
+    return r ? t(r.key) : id;
+  }, signedR2 = function(x, d) {
+    if (x === null || x === void 0 || x === "") return "\u2013";
+    const n = Number(x);
+    return (n > 0 ? "+" : "") + fmt2(x, d == null ? 2 : d) + " R";
+  }, clsOf2 = function(x) {
+    const n = Number(x);
+    return !isFinite(n) || n === 0 ? "" : n > 0 ? "pos" : "neg";
+  }, renderDashboard2 = function(list, st) {
+    if (!JD) return;
+    const top = $("#jdTop");
+    top.hidden = !st.trades;
+    top.textContent = st.trades ? jdT2("dashNote") : "";
+    const rb = Journal.ruleBreakSummary(list);
+    let dd = "\u2013", ddSub = "";
+    if (st.drawdownBasis === "equity") {
+      dd = fmt2(st.maxDrawdown, 1) + " %";
+      ddSub = '<div class="jd-sub">'.concat(esc(jdT2("ddAbs", { v: fmt2(st.maxDrawdownUsdt, 2) })), "</div>");
+    } else if (st.drawdownBasis === "r") {
+      dd = fmt2(st.maxDrawdownR, 2) + " R";
+      ddSub = '<div class="jd-sub">'.concat(esc(jdT2("ddHint")), "</div>");
+    }
+    const fxT = st.trades ? fxSub2(st.total) : "";
+    $("#statCards").innerHTML = JD.card(lang, "total", jdT2("kTotal"), (Number(st.total) > 0 ? "+" : "") + fmt2(st.total, 2) + " USDT", "xTotal", { wide: true, stat: "total", cls: clsOf2(st.total), sub: fxT }) + JD.card(lang, "winRate", jdT2("kWinRate"), st.winRate == null ? "\u2013" : fmt2(st.winRate, 1) + " %", "xWinRate", { sub: st.trades ? '<div class="jd-sub">'.concat(st.wins, " / ").concat(st.trades, "</div>") : "" }) + JD.card(lang, "pf", jdT2("kPf"), st.profitFactor == null ? "\u2013" : fmt2(st.profitFactor, 2), "xPf") + JD.card(lang, "avgR", jdT2("kAvgR"), st.avgR == null ? "\u2013" : signedR2(st.avgR), "xAvgR", { cls: clsOf2(st.avgR) }) + JD.card(lang, "maxDd", jdT2("kMaxDd"), dd, "xMaxDd", { sub: ddSub }) + JD.card(lang, "trades", jdT2("kTrades"), String(st.trades), "xTrades") + JD.card(lang, "ruleBreaks", jdT2("kRuleBreaks"), String(rb.instances), "xRuleBreaks", { sub: rb.impactR != null ? '<div class="jd-sub">'.concat(esc(signedR2(rb.impactR)), "</div>") : "" }) + JD.card(lang, "expectancy", jdT2("kExpectancy"), st.expectancy == null ? "\u2013" : fmt2(st.expectancy, 2) + " USDT", "xExpectancy", { stat: "avg", sub: st.expectancy == null ? "" : fxSub2(st.expectancy) }) + (FX && FX.active() && st.trades ? '<div class="fxstat">'.concat(FX.rateHtml(), "</div>") : "");
+    JD.wire($("#statCards"));
+    $("#jdEquityHead").innerHTML = JD.sectionHead(lang, "equity", t("equityTitle"), "xEquity");
+    JD.wire($("#jdEquityHead"));
+    const strat = Journal.strategyStats(list, (tr) => setupLabel2(tr.setup));
+    const sBox = $("#jdStrategy");
+    sBox.hidden = !strat.length;
+    sBox.innerHTML = strat.length ? JD.sectionHead(lang, "strategy", jdT2("stratTitle"), "xStrategy") + '<div class="tablewrap" style="overflow-x:auto"><table class="jd-table" id="jdStratTable"><thead><tr><th>'.concat(esc(jdT2("thSetup")), '</th><th class="num">').concat(esc(jdT2("thTrades")), '</th><th class="num">').concat(esc(jdT2("thWinRate")), '</th><th class="num">').concat(esc(jdT2("thAvgR")), '</th><th class="num">').concat(esc(jdT2("thPf")), '</th><th class="num">').concat(esc(jdT2("thNet")), "</th></tr></thead><tbody>") + strat.map((r) => '<tr data-setup="'.concat(esc(r.key), '"><td>').concat(esc(r.key), '</td><td class="num" data-l="').concat(esc(jdT2("thTrades")), '">').concat(r.trades, '</td><td class="num" data-l="').concat(esc(jdT2("thWinRate")), '">').concat(r.winRate == null ? "\u2013" : fmt2(r.winRate, 1) + " %", "</td>") + '<td class="num '.concat(clsOf2(r.avgR), '" data-l="').concat(esc(jdT2("thAvgR")), '">').concat(esc(signedR2(r.avgR)), '</td><td class="num" data-l="').concat(esc(jdT2("kPf")), '">').concat(r.profitFactor == null ? "\u2013" : fmt2(r.profitFactor, 2), '</td><td class="num ').concat(clsOf2(r.net), '" data-l="').concat(esc(jdT2("thNet")), '">').concat(esc(fmt2(r.net, 2)), "</td></tr>")).join("") + "</tbody></table></div>" : "";
+    JD.wire(sBox);
+    const ps = Journal.psychologyStats(list);
+    const pBox = $("#jdPsych");
+    pBox.hidden = !st.trades;
+    pBox.innerHTML = !st.trades ? "" : JD.sectionHead(lang, "psych", jdT2("psTitle"), "xPsych") + (ps.rows.length ? '<div class="tablewrap" style="overflow-x:auto"><table class="jd-table" id="jdPsychTable"><thead><tr><th>'.concat(esc(jdT2("thTag")), '</th><th class="num">').concat(esc(jdT2("thTrades")), '</th><th class="num">').concat(esc(jdT2("thWinRate")), '</th><th class="num">').concat(esc(jdT2("thAvgR")), '</th><th class="num">').concat(esc(jdT2("thSumR")), "</th></tr></thead><tbody>") + ps.rows.map((r) => '<tr data-tag="'.concat(r.tag, '"><td><span class="jd-tag">').concat(esc(jdT2("tag_" + r.tag)), '</span></td><td class="num" data-l="').concat(esc(jdT2("thTrades")), '">').concat(r.count, '</td><td class="num" data-l="').concat(esc(jdT2("thWinRate")), '">').concat(fmt2(r.winRate, 1), ' %</td><td class="num ').concat(clsOf2(r.avgR), '" data-l="').concat(esc(jdT2("thAvgR")), '">').concat(esc(signedR2(r.avgR)), '</td><td class="num ').concat(clsOf2(r.sumR), '" data-l="').concat(esc(jdT2("thSumR")), '">').concat(esc(signedR2(r.sumR)), "</td></tr>")).join("") + '</tbody></table></div><p class="jd-muted">'.concat(esc(jdT2("psUntagged", { n: ps.untaggedCount, r: ps.untaggedAvgR == null ? "\u2013" : signedR2(ps.untaggedAvgR) })), "</p>") : '<p class="jd-muted">'.concat(esc(jdT2("psNone")), "</p>"));
+    JD.wire(pBox);
+    const rBox = $("#jdRules");
+    rBox.hidden = !st.trades;
+    rBox.innerHTML = !st.trades ? "" : JD.sectionHead(lang, "ruleBreaks", jdT2("rbTitle"), "xRuleBreaks") + (rb.rows.length ? '<p class="jd-muted" id="jdRbCount">'.concat(esc(jdT2("rbCount", { n: rb.tradesWithBreak, m: rb.closed, k: rb.instances })), "</p>") + '<p class="jd-muted">'.concat(esc(jdT2("rbClean", { n: rb.cleanTrades, r: rb.cleanAvgR == null ? "\u2013" : signedR2(rb.cleanAvgR) })), "</p>") + '<ul class="jd-rb-list" id="jdRbList">' + rb.rows.map((r) => '<li data-rb="'.concat(r.id, '"><span><strong>').concat(esc(rbLabel2(r.id)), "</strong> \xD7").concat(r.count, "</span>") + "<span>".concat(esc(jdT2("thSumR")), ' <b class="num">').concat(esc(signedR2(r.sumR)), "</b> \xB7 ").concat(esc(jdT2("rbImpact")), ': <b class="num jd-impact ').concat(clsOf2(r.impactR), '">').concat(esc(signedR2(r.impactR)), "</b></span>") + '<span style="flex-basis:100%">'.concat(learnLink2(G.BREAK_CHAPTER[r.id]), "</span></li>")).join("") + "</ul>" + (rb.impactR != null ? '<p class="jd-muted"><strong>'.concat(esc(jdT2("rbTotal", { v: signedR2(rb.impactR).replace(/ R$/, "") })), "</strong> \xB7 ").concat(esc(jdT2("rbImpactX")), "</p>") : "") : '<p class="jd-muted">'.concat(esc(jdT2("rbNone")), "</p>"));
+    JD.wire(rBox);
   }, renderStats2 = function() {
     const list = shown2();
     const em = $("#lwgEmptyStats");
@@ -895,17 +971,8 @@ footer a{color:var(--ink)}
     }
     renderInsights2(list);
     const st = Journal.overallStats(list);
-    const cards = [
-      [t("trades"), st.trades],
-      [t("winRate"), st.winRate == null ? "\u2013" : fmt2(st.winRate, 1) + " %"],
-      [t("avgR"), st.avgR == null ? "\u2013" : fmt2(st.avgR, 2)],
-      [t("expectancy"), st.expectancy == null ? "\u2013" : fmt2(st.expectancy, 2), st.expectancy == null ? "" : fxSub2(st.expectancy), "avg"],
-      [t("pf"), st.profitFactor == null ? "\u2013" : fmt2(st.profitFactor, 2)],
-      [t("maxDd"), st.maxDrawdown == null ? "\u2013" : fmt2(st.maxDrawdown, 1) + " %"],
-      [t("total"), fmt2(st.total, 2) + " USDT", fxSub2(st.total), "total"]
-    ];
-    $("#statCards").innerHTML = cards.map(([k, v3, fx, id]) => '<div class="card"'.concat(id ? ' data-stat="'.concat(id, '"') : "", '><div style="color:var(--muted);font-size:13px">').concat(esc(k), '</div><div class="v num">').concat(esc(String(v3)), "</div>").concat(fx || "", "</div>")).join("") + (FX && FX.active() ? '<div class="fxstat">'.concat(FX.rateHtml(), "</div>") : "");
-    drawEquity2(st.equityCurve);
+    renderDashboard2(list, st);
+    drawEquity2(st);
     const breaks = Journal.allRuleBreakCosts(list);
     $("#breakStats").innerHTML = breaks.length ? breaks.map((b) => {
       const name = t(Journal.RULE_BREAKS.filter((r) => r.id === b.breakId)[0].key);
@@ -955,7 +1022,7 @@ footer a{color:var(--ink)}
       msg.textContent = t("backupOk");
     }
   };
-  var fmt = fmt2, v = v2, fxSub = fxSub2, setupLabel = setupLabel2, fillSetupSelect = fillSetupSelect2, fillStatic = fillStatic2, renderCustomSetupSettings = renderCustomSetupSettings2, setupLearnHref = setupLearnHref2, syncSetupLearn = syncSetupLearn2, onSetupChange = onSetupChange2, applyLang = applyLang2, collectForm = collectForm2, renderMetrics = renderMetrics2, persist = persist2, chapterTitle = chapterTitle2, learnLink = learnLink2, signR = signR2, leaveSample = leaveSample2, removeSampleData = removeSampleData2, loadSampleData = loadSampleData2, renderSampleBanner = renderSampleBanner2, emptyBox = emptyBox2, wireEmpty = wireEmpty2, shown = shown2, renderFilters = renderFilters2, renderInsights = renderInsights2, renderReview = renderReview2, applyDraft = applyDraft2, showSaveOk = showSaveOk2, saveTrade = saveTrade2, restoreEquityField = restoreEquityField2, persistEquityField = persistEquityField2, resetForm = resetForm2, loadTrade = loadTrade2, renderList = renderList2, drawEquity = drawEquity2, tableHTML = tableHTML2, renderStats = renderStats2, updateBackupBanner = updateBackupBanner2, download = download2;
+  var fmt = fmt2, v = v2, fxSub = fxSub2, setupLabel = setupLabel2, fillSetupSelect = fillSetupSelect2, fillStatic = fillStatic2, renderCustomSetupSettings = renderCustomSetupSettings2, setupLearnHref = setupLearnHref2, syncSetupLearn = syncSetupLearn2, onSetupChange = onSetupChange2, applyLang = applyLang2, collectForm = collectForm2, renderMetrics = renderMetrics2, persist = persist2, chapterTitle = chapterTitle2, learnLink = learnLink2, signR = signR2, leaveSample = leaveSample2, removeSampleData = removeSampleData2, loadSampleData = loadSampleData2, renderSampleBanner = renderSampleBanner2, emptyBox = emptyBox2, wireEmpty = wireEmpty2, shown = shown2, renderFilters = renderFilters2, renderInsights = renderInsights2, renderReview = renderReview2, applyDraft = applyDraft2, showSaveOk = showSaveOk2, saveTrade = saveTrade2, restoreEquityField = restoreEquityField2, persistEquityField = persistEquityField2, resetForm = resetForm2, loadTrade = loadTrade2, renderList = renderList2, jdT = jdT2, drawEquity = drawEquity2, tableHTML = tableHTML2, rbLabel = rbLabel2, signedR = signedR2, clsOf = clsOf2, renderDashboard = renderDashboard2, renderStats = renderStats2, updateBackupBanner = updateBackupBanner2, download = download2;
   const T = {
     en: {
       navNews: "News",
@@ -2072,6 +2139,7 @@ footer a{color:var(--ink)}
     reviewWeek = null;
     applyLang2();
   };
+  const JD = typeof JournalDash !== "undefined" ? JournalDash : null;
   document.querySelectorAll("[data-side]").forEach((b) => b.addEventListener("click", () => {
     side = b.dataset.side;
     document.querySelectorAll("[data-side]").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
@@ -2196,14 +2264,14 @@ if (/^#(pro|stats|review|list|guide)$/.test(location.hash)) {
 </script>
 
 <script src="../../lotwise-lang.js?v=d55ebacc"></script>
-<script src="../../lotwise-pwa.js?v=23830013"></script>
+<script src="../../lotwise-pwa.js?v=9ff1a437"></script>
 <script src="../../lotwise-native.js?v=2638d06c"></script>
 
 <script src="../../lotwise-config.js?v=f416a5ed"></script>
 <script src="../../help-data.js?v=ae0737a0"></script>
 <script src="../../lotwise-chat.js?v=a4fbc3a9"></script>
-<script src="../../lotwise-help.js?v=d698364b"></script>
-<script src="/lotwise-guide.js?v=2ccb0489"></script>
+<script src="../../lotwise-help.js?v=295b79b3"></script>
+<script src="/lotwise-guide.js?v=874886e2"></script>
 <script src="/lotwise-nav.js?v=36efdbb6"></script>
 </body>
 </html>

@@ -1,0 +1,574 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lotwise – About: what Lotwise is and is not</title>
+<meta name="description" content="Lotwise is a free browser tool to learn and practise trading with virtual money. Not a broker, no real orders, no signals, no account.">
+<meta property="og:title" content="Lotwise – About: what Lotwise is and is not">
+<meta property="og:description" content="Lotwise is a free browser tool to learn and practise trading with virtual money. Not a broker, no real orders, no signals, no account.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://lotwise-app.github.io/about/">
+<meta property="og:image" content="https://lotwise-app.github.io/img/lotwise.png">
+<link rel="canonical" href="https://lotwise-app.github.io/about/">
+<link rel="alternate" hreflang="en" href="https://lotwise-app.github.io/about/">
+<link rel="alternate" hreflang="de" href="https://lotwise-app.github.io/de/about/">
+<link rel="alternate" hreflang="tr" href="https://lotwise-app.github.io/tr/about/">
+<link rel="alternate" hreflang="ar" href="https://lotwise-app.github.io/ar/about/">
+<link rel="alternate" hreflang="es" href="https://lotwise-app.github.io/es/about/">
+<link rel="alternate" hreflang="ru" href="https://lotwise-app.github.io/ru/about/">
+<link rel="alternate" hreflang="pt-BR" href="https://lotwise-app.github.io/pt/about/">
+<link rel="alternate" hreflang="x-default" href="https://lotwise-app.github.io/about/">
+<style>
+:root{--bg:#101412;--panel:#151B18;--panel2:#1B2420;--line:#2A3630;--ink:#E4E8E5;--muted:#A1AAA3;--accent:#35C982;--warn:#F59E0B}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:760px;margin:0 auto;padding:0 max(4vw,16px)}
+main{padding:36px 0 48px}
+h1{font-size:clamp(28px,4vw,40px);margin:0 0 12px;letter-spacing:-.01em}
+.lead{color:var(--muted);margin:0 0 20px}
+.toc{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 20px}
+.toc a{display:inline-flex;align-items:center;min-height:40px;padding:0 12px;border:1px solid var(--line);border-radius:10px;background:var(--panel);color:var(--muted);font-size:14px;font-weight:600;text-decoration:none}
+.toc a:hover{color:var(--ink);border-color:var(--accent)}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px;margin-bottom:14px;scroll-margin-top:16px}
+.card h2{margin:0 0 10px;font-size:19px}
+.card p{margin:0 0 12px;color:var(--muted)}
+.tl{margin:0 0 12px;padding-inline-start:20px;color:var(--muted)}
+.tl li{margin:0 0 8px}
+.links{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
+.btn{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 16px;border-radius:10px;border:1px solid var(--line);background:var(--panel2);color:var(--ink);font:600 15px Inter,system-ui,sans-serif;text-decoration:none;cursor:pointer}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#101412}
+.btn:hover{border-color:var(--accent)}
+.ph{margin:0 0 12px;padding:12px 14px;border:1px dashed var(--warn);border-radius:12px;background:rgba(245,158,11,.08)}
+.ph strong{display:block;margin-bottom:4px;color:#FDE68A;font-size:12px;text-transform:uppercase;letter-spacing:.05em}
+.ph p{margin:0;color:var(--ink)}
+.qa{border-top:1px solid var(--line);padding:4px 0}
+.qa:first-of-type{border-top:0}
+.qa summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:600;color:var(--ink);list-style-position:inside}
+.qa p{margin:0 0 12px}
+.live{font-weight:600;color:var(--ink)!important}
+.tbl-wrap{margin:0 0 12px}
+.keys{width:100%;border-collapse:collapse;font-size:14px}
+.keys th,.keys td{text-align:start;vertical-align:top;padding:10px 8px;border-bottom:1px solid var(--line)}
+.keys thead th{color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.04em}
+.keys tbody th{color:var(--ink);font-weight:600;white-space:nowrap}
+.keys td{color:var(--muted)}
+.keys code{font:12.5px/1.5 "JetBrains Mono",ui-monospace,Menlo,monospace;color:#C9CFCB;overflow-wrap:anywhere;word-break:break-word;unicode-bidi:isolate}
+@media(max-width:640px){.keys thead{display:none}.keys,.keys tbody,.keys tr,.keys th,.keys td{display:block;width:100%}
+.keys tr{padding:10px 0;border-bottom:1px solid var(--line)}.keys th,.keys td{border:0;padding:2px 0}.keys tbody th{white-space:normal}}
+footer{border-top:1px solid var(--line);padding:22px 0 40px;color:var(--muted);font-size:14px}
+footer a{color:var(--ink)}
+</style>
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#101412">
+<link rel="icon" type="image/svg+xml" href="/img/favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="/img/favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/img/icon-192.png">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<link rel="stylesheet" href="../lotwise-fonts.css">
+<link rel="stylesheet" href="../lotwise-rtl.css">
+<link rel="stylesheet" href="../lotwise-chrome.css">
+<link rel="stylesheet" href="../lotwise-theme.css">
+<style>.lang-select{appearance:none;background:var(--panel2,#1B2420);border:1px solid var(--line,#2A3630);border-radius:8px;color:var(--ink,#E4E8E5);padding:6px 28px 6px 10px;font:600 13px/1.2 Inter,system-ui,sans-serif;min-height:36px;cursor:pointer}.lang{background:transparent;border:0;padding:0}.visually-hidden{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);border:0}</style>
+</head>
+<body data-trust="about">
+<!-- Generated by scripts/gen-trust-pages.mjs from scripts/trust-content.mjs – edit the content module, not this file -->
+<header>
+  <div class="wrap lw-hwrap"><!--LW_HEADER--></div>
+</header>
+<main class="wrap">
+  <h1 data-i18n="title">About Lotwise</h1>
+  <p class="lead" data-i18n="lead">Lotwise is a free tool in your browser to learn trading step by step and to practise it with virtual money.</p>
+  <nav class="toc" aria-label="About Lotwise"><a href="#is" data-i18n="is_h">What Lotwise is</a><a href="#isnot" data-i18n="isnot_h">What Lotwise is not</a><a href="#virtual" data-i18n="virtual_h">How virtual trading works</a><a href="#who" data-i18n="who_h">Who is behind Lotwise</a></nav>
+  <section class="card" id="is" aria-labelledby="isH">
+    <h2 id="isH" data-i18n="is_h">What Lotwise is</h2>
+    <ul class="tl"><li data-i18n="is_0_0">A position size calculator: how big a trade may be for the risk you choose.</li><li data-i18n="is_0_1">Practice trading with virtual money, on live prices or in Replay (past charts, candle by candle).</li><li data-i18n="is_0_2">A trading journal with a dashboard: equity curve, win rate, profit factor, average R, rule breaks and psychology tags – calculated only from your own trades.</li><li data-i18n="is_0_3">A Learn academy in 7 stages with quizzes and exercises, plus a lexicon of trading terms.</li><li data-i18n="is_0_4">Overviews of markets and news: past highs and lows, sessions, a US calendar and headlines with links to the original sources.</li></ul>
+  </section>
+  <section class="card" id="isnot" aria-labelledby="isnotH">
+    <h2 id="isnotH" data-i18n="isnot_h">What Lotwise is not</h2>
+    <ul class="tl"><li data-i18n="isnot_0_0">Not a broker and not an exchange. Lotwise never places real orders and never asks for API keys.</li><li data-i18n="isnot_0_1">No signals, no recommendations, no investment advice and no forecasts. Models such as Smart Money Concepts (SMC) are shown as one way to read a chart – not as facts.</li><li data-i18n="isnot_0_2">No account, no login, no server that stores your trades. Your data stays in your browser.</li><li data-i18n="isnot_0_3">Not affiliated with any broker, exchange or data provider shown in Lotwise.</li></ul>
+  </section>
+  <section class="card" id="virtual" aria-labelledby="virtualH">
+    <h2 id="virtualH" data-i18n="virtual_h">How virtual trading works</h2>
+    <p data-i18n="virtual_0">On the practice page you trade with a virtual account. Prices come from public exchange data; orders, fees and results are only simulated in your browser.</p>
+    <ul class="tl"><li data-i18n="virtual_1_0">Live: current prices, your order is filled by the simulation – nothing reaches the exchange.</li><li data-i18n="virtual_1_1">Replay: you pick a start time in the past and step forward candle by candle. Future candles stay hidden.</li><li data-i18n="virtual_1_2">CFD and forex practice uses neutral reference prices plus the spread and commission from the broker profile – not your broker's own feed.</li><li data-i18n="virtual_1_3">Real trading can differ: slippage, partial fills, outages and your own emotions with real money are not fully simulated.</li></ul>
+    <div class="links"><a class="btn" href="../trade/"><span data-i18n="virtual_2_0">Open the practice page</span></a><a class="btn" href="../learn/"><span data-i18n="virtual_2_1">Start with Learn</span></a></div>
+  </section>
+  <section class="card" id="who" aria-labelledby="whoH">
+    <h2 id="whoH" data-i18n="who_h">Who is behind Lotwise</h2>
+    <p data-i18n="who_0">Lotwise is an independent project. The source code is public on GitHub, and you can report bugs or translation issues there. Operator details are listed on the legal page.</p>
+    <div class="links"><a class="btn" href="../legal/"><span data-i18n="who_1_0">Legal notice &amp; disclaimer</span></a><a class="btn" href="https://github.com/Lotwise-app/lotwise-app.github.io" target="_blank" rel="noopener"><span data-i18n="who_1_1">Source code on GitHub</span><svg class="lw-ext" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M6 3H3v10h10v-3M9 3h4v4M13 3L7 9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
+  </section>
+  <!--LW_TRUSTNAV-->
+</main>
+<footer>
+  <div class="wrap">
+    <div>Lotwise v3.2.0 · <a href="../calculator/" data-i18n="navCalc">Calculator</a> · <a href="../trade/" data-i18n="navTrade">Practice</a> · <a href="../journal/" data-i18n="navJournal">Journal</a> · <a href="../learn/" data-i18n="navLearn">Learn</a> · <a href="../markets/" data-i18n="navMarkets">Markets today</a> · <a href="../news/" data-i18n="navNews">News</a> · <a href="../pro/" data-i18n="navPro">Pro data</a> · <!--LW_BROKERS--><a href="../teacher/" data-i18n="navTeacher">For teachers</a> · <a href="../kontakt/" data-i18n="navContact">Contact</a> · <a href="../datenschutz/" data-i18n="navPrivacy">Privacy</a> · <a href="https://github.com/denizyaman752-commits/trading-companion">GitHub</a> · <a href="https://github.com/denizyaman752-commits/trading-companion/issues" data-i18n="bug">Report a bug</a> · <a href="https://github.com/Lotwise-app/lotwise-app.github.io/issues/new?template=translation.yml" data-i18n="reportTranslation">Report a translation issue</a></div>
+  </div>
+</footer>
+<script>
+const T = {
+  en: {
+    "navCalc": "Calculator",
+    "navTrade": "Practice",
+    "navJournal": "Journal",
+    "navLearn": "Learn",
+    "navMarkets": "Markets today",
+    "navContact": "Contact",
+    "navPrivacy": "Privacy",
+    "navTeacher": "For teachers",
+    "navNews": "News",
+    "navPro": "Pro data",
+    "langAria": "Language",
+    "bug": "Report a bug",
+    "reportTranslation": "Report a translation issue",
+    "title": "About Lotwise",
+    "lead": "Lotwise is a free tool in your browser to learn trading step by step and to practise it with virtual money.",
+    "related": "More about Lotwise",
+    "phLabel": "Placeholder",
+    "thFeature": "Feature",
+    "thKeys": "Storage keys",
+    "thWhat": "What is stored",
+    "liveCount": "This browser currently stores {n} Lotwise entries.",
+    "openMyData": "Open “My data” (export, import, delete)",
+    "openHelp": "Ask the help assistant",
+    "is_h": "What Lotwise is",
+    "is_0_0": "A position size calculator: how big a trade may be for the risk you choose.",
+    "is_0_1": "Practice trading with virtual money, on live prices or in Replay (past charts, candle by candle).",
+    "is_0_2": "A trading journal with a dashboard: equity curve, win rate, profit factor, average R, rule breaks and psychology tags – calculated only from your own trades.",
+    "is_0_3": "A Learn academy in 7 stages with quizzes and exercises, plus a lexicon of trading terms.",
+    "is_0_4": "Overviews of markets and news: past highs and lows, sessions, a US calendar and headlines with links to the original sources.",
+    "isnot_h": "What Lotwise is not",
+    "isnot_0_0": "Not a broker and not an exchange. Lotwise never places real orders and never asks for API keys.",
+    "isnot_0_1": "No signals, no recommendations, no investment advice and no forecasts. Models such as Smart Money Concepts (SMC) are shown as one way to read a chart – not as facts.",
+    "isnot_0_2": "No account, no login, no server that stores your trades. Your data stays in your browser.",
+    "isnot_0_3": "Not affiliated with any broker, exchange or data provider shown in Lotwise.",
+    "virtual_h": "How virtual trading works",
+    "virtual_0": "On the practice page you trade with a virtual account. Prices come from public exchange data; orders, fees and results are only simulated in your browser.",
+    "virtual_1_0": "Live: current prices, your order is filled by the simulation – nothing reaches the exchange.",
+    "virtual_1_1": "Replay: you pick a start time in the past and step forward candle by candle. Future candles stay hidden.",
+    "virtual_1_2": "CFD and forex practice uses neutral reference prices plus the spread and commission from the broker profile – not your broker's own feed.",
+    "virtual_1_3": "Real trading can differ: slippage, partial fills, outages and your own emotions with real money are not fully simulated.",
+    "virtual_2_0": "Open the practice page",
+    "virtual_2_1": "Start with Learn",
+    "who_h": "Who is behind Lotwise",
+    "who_0": "Lotwise is an independent project. The source code is public on GitHub, and you can report bugs or translation issues there. Operator details are listed on the legal page.",
+    "who_1_0": "Legal notice & disclaimer",
+    "who_1_1": "Source code on GitHub"
+  },
+  de: {
+    "navCalc": "Rechner",
+    "navTrade": "Üben",
+    "navJournal": "Journal",
+    "navLearn": "Lernen",
+    "navMarkets": "Markt heute",
+    "navContact": "Kontakt",
+    "navPrivacy": "Datenschutz",
+    "navTeacher": "Für Lehrer",
+    "navNews": "News",
+    "navPro": "Pro-Daten",
+    "langAria": "Sprache",
+    "bug": "Fehler melden",
+    "reportTranslation": "Übersetzungsfehler melden",
+    "title": "Über Lotwise",
+    "lead": "Lotwise ist ein kostenloses Werkzeug im Browser, um Trading Schritt für Schritt zu lernen und mit virtuellem Geld zu üben.",
+    "related": "Mehr über Lotwise",
+    "phLabel": "Platzhalter",
+    "thFeature": "Funktion",
+    "thKeys": "Speicher-Schlüssel",
+    "thWhat": "Was gespeichert wird",
+    "liveCount": "Dieser Browser speichert gerade {n} Lotwise-Einträge.",
+    "openMyData": "„Meine Daten“ öffnen (Export, Import, Löschen)",
+    "openHelp": "Den Hilfe-Assistenten fragen",
+    "is_h": "Was Lotwise ist",
+    "is_0_0": "Ein Positionsgrößen-Rechner: wie groß ein Trade für das gewählte Risiko sein darf.",
+    "is_0_1": "Trading üben mit virtuellem Geld, mit Live-Kursen oder im Replay (vergangene Charts, Kerze für Kerze).",
+    "is_0_2": "Ein Trading-Journal mit Dashboard: Kapitalkurve, Trefferquote, Profit-Faktor, Ø R, Regelbrüche und Psychologie-Tags – nur aus deinen eigenen Trades berechnet.",
+    "is_0_3": "Eine Lern-Akademie in 7 Stufen mit Quiz und Übungen, dazu ein Lexikon der Trading-Begriffe.",
+    "is_0_4": "Überblicke zu Märkten und News: vergangene Hochs und Tiefs, Sessions, ein US-Kalender und Schlagzeilen mit Links zu den Originalquellen.",
+    "isnot_h": "Was Lotwise nicht ist",
+    "isnot_0_0": "Kein Broker und keine Börse. Lotwise platziert nie echte Orders und fragt nie nach API-Schlüsseln.",
+    "isnot_0_1": "Keine Signale, keine Empfehlungen, keine Anlageberatung und keine Prognosen. Modelle wie Smart Money Concepts (SMC) werden als eine Lesart des Charts gezeigt – nicht als Fakten.",
+    "isnot_0_2": "Kein Konto, kein Login, kein Server, der deine Trades speichert. Deine Daten bleiben in deinem Browser.",
+    "isnot_0_3": "Nicht verbunden mit Brokern, Börsen oder Datenanbietern, die in Lotwise vorkommen.",
+    "virtual_h": "So funktioniert virtuelles Trading",
+    "virtual_0": "Auf der Übungsseite handelst du mit einem virtuellen Konto. Die Kurse kommen aus öffentlichen Börsendaten; Orders, Gebühren und Ergebnisse werden nur in deinem Browser simuliert.",
+    "virtual_1_0": "Live: aktuelle Kurse, deine Order wird von der Simulation ausgeführt – nichts erreicht die Börse.",
+    "virtual_1_1": "Replay: du wählst eine Startzeit in der Vergangenheit und gehst Kerze für Kerze vorwärts. Zukünftige Kerzen bleiben verborgen.",
+    "virtual_1_2": "CFD- und Forex-Übung nutzt neutrale Referenzpreise plus Spread und Kommission aus dem Broker-Profil – nicht den Kurs deines Brokers.",
+    "virtual_1_3": "Echtes Trading kann abweichen: Slippage, Teilausführungen, Ausfälle und deine eigenen Gefühle mit echtem Geld werden nicht vollständig simuliert.",
+    "virtual_2_0": "Übungsseite öffnen",
+    "virtual_2_1": "Mit Lernen starten",
+    "who_h": "Wer hinter Lotwise steht",
+    "who_0": "Lotwise ist ein unabhängiges Projekt. Der Quellcode ist öffentlich auf GitHub; dort kannst du Fehler oder Übersetzungsprobleme melden. Angaben zum Betreiber stehen auf der Rechtsseite.",
+    "who_1_0": "Rechtliches & Haftungsausschluss",
+    "who_1_1": "Quellcode auf GitHub"
+  },
+  tr: {
+    "navCalc": "Hesaplayıcı",
+    "navTrade": "Pratik",
+    "navJournal": "Günlük",
+    "navLearn": "Öğren",
+    "navMarkets": "Piyasa bugün",
+    "navContact": "İletişim",
+    "navPrivacy": "Gizlilik",
+    "navTeacher": "Eğitmenler için",
+    "navNews": "Haberler",
+    "navPro": "Pro veriler",
+    "langAria": "Dil",
+    "bug": "Hata bildir",
+    "reportTranslation": "Çeviri hatası bildir",
+    "title": "Lotwise hakkında",
+    "lead": "Lotwise, trading'i adım adım öğrenmek ve sanal parayla pratik yapmak için tarayıcında çalışan ücretsiz bir araçtır.",
+    "related": "Lotwise hakkında daha fazlası",
+    "phLabel": "Yer tutucu",
+    "thFeature": "Özellik",
+    "thKeys": "Depolama anahtarları",
+    "thWhat": "Ne saklanır",
+    "liveCount": "Bu tarayıcı şu anda {n} Lotwise kaydı saklıyor.",
+    "openMyData": "“Verilerim”i aç (dışa aktar, içe aktar, sil)",
+    "openHelp": "Yardım asistanına sor",
+    "is_h": "Lotwise nedir",
+    "is_0_0": "Pozisyon büyüklüğü hesaplayıcı: seçtiğin risk için bir işlemin ne kadar büyük olabileceği.",
+    "is_0_1": "Sanal parayla işlem pratiği; canlı fiyatlarla veya Replay'de (geçmiş grafikler, mum mum).",
+    "is_0_2": "Panelli bir trading günlüğü: sermaye eğrisi, kazanma oranı, profit factor, ort. R, kural ihlalleri ve psikoloji etiketleri – yalnızca kendi işlemlerinden hesaplanır.",
+    "is_0_3": "Quiz ve alıştırmalı 7 aşamalı bir öğrenme akademisi ve trading terimleri sözlüğü.",
+    "is_0_4": "Piyasa ve haber özetleri: geçmiş tepe ve dipler, seanslar, ABD takvimi ve orijinal kaynaklara bağlantılı başlıklar.",
+    "isnot_h": "Lotwise ne değildir",
+    "isnot_0_0": "Broker ya da borsa değildir. Lotwise asla gerçek emir vermez ve asla API anahtarı istemez.",
+    "isnot_0_1": "Sinyal yok, tavsiye yok, yatırım danışmanlığı yok, tahmin yok. Smart Money Concepts (SMC) gibi modeller grafiği okumanın bir yolu olarak gösterilir – gerçek olarak değil.",
+    "isnot_0_2": "Hesap yok, giriş yok, işlemlerini saklayan sunucu yok. Verilerin tarayıcında kalır.",
+    "isnot_0_3": "Lotwise'da gösterilen hiçbir broker, borsa veya veri sağlayıcıyla bağlantılı değildir.",
+    "virtual_h": "Sanal işlem nasıl çalışır",
+    "virtual_0": "Pratik sayfasında sanal bir hesapla işlem yaparsın. Fiyatlar herkese açık borsa verilerinden gelir; emirler, ücretler ve sonuçlar yalnızca tarayıcında simüle edilir.",
+    "virtual_1_0": "Canlı: güncel fiyatlar, emrin simülasyon tarafından gerçekleştirilir – borsaya hiçbir şey ulaşmaz.",
+    "virtual_1_1": "Replay: geçmişte bir başlangıç zamanı seçer ve mum mum ilerlersin. Gelecekteki mumlar gizli kalır.",
+    "virtual_1_2": "CFD ve forex pratiği tarafsız referans fiyatları ve broker profilindeki spread ile komisyonu kullanır – broker'ının kendi fiyat akışını değil.",
+    "virtual_1_3": "Gerçek işlem farklı olabilir: kayma (slippage), kısmi gerçekleşmeler, kesintiler ve gerçek parayla yaşadığın duygular tam olarak simüle edilmez.",
+    "virtual_2_0": "Pratik sayfasını aç",
+    "virtual_2_1": "Öğren ile başla",
+    "who_h": "Lotwise'ın arkasında kim var",
+    "who_0": "Lotwise bağımsız bir projedir. Kaynak kodu GitHub'da herkese açıktır; hataları veya çeviri sorunlarını orada bildirebilirsin. İşletmeci bilgileri yasal sayfada yer alır.",
+    "who_1_0": "Yasal bilgiler ve sorumluluk reddi",
+    "who_1_1": "GitHub'da kaynak kodu"
+  },
+  ar: {
+    "navCalc": "الحاسبة",
+    "navTrade": "التدريب",
+    "navJournal": "اليومية",
+    "navLearn": "تعلّم",
+    "navMarkets": "الأسواق اليوم",
+    "navContact": "اتصل بنا",
+    "navPrivacy": "الخصوصية",
+    "navTeacher": "للمعلّمين",
+    "navNews": "الأخبار",
+    "navPro": "بيانات Pro",
+    "langAria": "اللغة",
+    "bug": "الإبلاغ عن خلل",
+    "reportTranslation": "الإبلاغ عن مشكلة في الترجمة",
+    "free": "مجاني ومفتوح المصدر",
+    "changes": "سجل التغييرات",
+    "langSuggest": "تفضّل %s؟",
+    "langKeep": "البقاء على هذه اللغة",
+    "langSwitch": "تبديل",
+    "safetyNoSignals": "لا إشارات ولا نصائح استثمارية",
+    "safetyVirtual": "أموال افتراضية",
+    "safetyNoOrders": "لا أوامر حقيقية",
+    "install": "تثبيت التطبيق",
+    "later": "لاحقًا",
+    "banner": "ثبّت Lotwise كتطبيق للوصول السريع.",
+    "update": "يتوفر تحديث – أعد التحميل",
+    "iosTitle": "التثبيت على iPhone",
+    "iosBody": "اضغط مشاركة، ثم «إضافة إلى الشاشة الرئيسية».",
+    "close": "إغلاق",
+    "ask": "أسئلة؟",
+    "askShort": "؟",
+    "helpTitle": "المساعدة",
+    "placeholder": "اسأل عن المخاطرة أو Replay أو اليومية…",
+    "send": "اسأل",
+    "empty": "ليس لدي إجابة على ذلك. راسلنا من صفحة اتصل بنا.",
+    "refuse": "لا يقدّم Lotwise توصيات تداول أو إشارات. يمكنني أن أشرح كيف تحسب مخاطرتك بدلًا من ذلك.",
+    "title": "عن Lotwise",
+    "lead": "Lotwise أداة مجانية في متصفحك لتعلّم التداول خطوة بخطوة والتدرّب عليه بأموال افتراضية.",
+    "related": "المزيد عن Lotwise",
+    "phLabel": "عنصر نائب",
+    "thFeature": "الميزة",
+    "thKeys": "مفاتيح التخزين",
+    "thWhat": "ما يُخزَّن",
+    "liveCount": "يخزّن هذا المتصفح حاليًا {n} من إدخالات Lotwise.",
+    "openMyData": "افتح «بياناتي» (تصدير، استيراد، حذف)",
+    "openHelp": "اسأل مساعد المساعدة",
+    "is_h": "ما هو Lotwise",
+    "is_0_0": "حاسبة حجم الصفقة: ما الحجم المسموح للصفقة وفق المخاطرة التي تختارها.",
+    "is_0_1": "تداول تدريبي بأموال افتراضية، على أسعار حيّة أو في Replay (رسوم سابقة، شمعة بشمعة).",
+    "is_0_2": "يومية تداول مع لوحة: منحنى رأس المال ونسبة الربح وعامل الربح ومتوسط R وكسر القواعد ووسوم نفسية – محسوبة من صفقاتك فقط.",
+    "is_0_3": "أكاديمية تعلّم من 7 مراحل مع اختبارات وتمارين، ومعجم لمصطلحات التداول.",
+    "is_0_4": "نظرات عامة على الأسواق والأخبار: قمم وقيعان سابقة وجلسات وتقويم أمريكي وعناوين بروابط إلى المصادر الأصلية.",
+    "isnot_h": "ما ليس Lotwise",
+    "isnot_0_0": "ليس وسيطًا ولا منصة تداول. لا يضع Lotwise أوامر حقيقية أبدًا ولا يطلب مفاتيح API أبدًا.",
+    "isnot_0_1": "لا إشارات ولا توصيات ولا نصائح استثمارية ولا توقعات. النماذج مثل Smart Money Concepts (SMC) تُعرض كطريقة لقراءة الرسم – لا كحقائق.",
+    "isnot_0_2": "لا حساب ولا تسجيل دخول ولا خادم يخزّن صفقاتك. تبقى بياناتك في متصفحك.",
+    "isnot_0_3": "غير تابع لأي وسيط أو منصة أو مزوّد بيانات يظهر في Lotwise.",
+    "virtual_h": "كيف يعمل التداول الافتراضي",
+    "virtual_0": "في صفحة التدريب تتداول بحساب افتراضي. تأتي الأسعار من بيانات منصات عامة؛ أما الأوامر والرسوم والنتائج فتُحاكى في متصفحك فقط.",
+    "virtual_1_0": "مباشر: أسعار حالية، وتنفّذ المحاكاة أمرك – لا يصل شيء إلى المنصة.",
+    "virtual_1_1": "Replay: تختار وقت بدء في الماضي وتتقدّم شمعة بشمعة. تبقى الشموع المستقبلية مخفية.",
+    "virtual_1_2": "يستخدم التدرّب على CFD والفوركس أسعارًا مرجعية محايدة مع السبريد والعمولة من ملف الوسيط – لا أسعار وسيطك نفسه.",
+    "virtual_1_3": "قد يختلف التداول الحقيقي: الانزلاق السعري والتنفيذ الجزئي والانقطاعات ومشاعرك مع المال الحقيقي لا تُحاكى بالكامل.",
+    "virtual_2_0": "افتح صفحة التدريب",
+    "virtual_2_1": "ابدأ بالتعلّم",
+    "who_h": "من وراء Lotwise",
+    "who_0": "Lotwise مشروع مستقل. الشيفرة المصدرية منشورة على GitHub، ويمكنك الإبلاغ هناك عن الأخطاء أو مشاكل الترجمة. بيانات المشغّل مذكورة في الصفحة القانونية.",
+    "who_1_0": "المعلومات القانونية وإخلاء المسؤولية",
+    "who_1_1": "الشيفرة المصدرية على GitHub"
+  },
+  es: {
+    "navCalc": "Calculadora",
+    "navTrade": "Práctica",
+    "navJournal": "Diario",
+    "navLearn": "Aprender",
+    "navMarkets": "Mercados hoy",
+    "navContact": "Contacto",
+    "navPrivacy": "Privacidad",
+    "navTeacher": "Para profesores",
+    "navNews": "Noticias",
+    "navPro": "Datos Pro",
+    "langAria": "Idioma",
+    "bug": "Reportar un error",
+    "reportTranslation": "Reportar un problema de traducción",
+    "free": "gratis y de código abierto",
+    "changes": "Cambios",
+    "langSuggest": "¿Prefieres %s?",
+    "langKeep": "Quedarse en este idioma",
+    "langSwitch": "Cambiar",
+    "safetyNoSignals": "Sin señales ni asesoramiento de inversión",
+    "safetyVirtual": "dinero virtual",
+    "safetyNoOrders": "sin órdenes reales",
+    "install": "Instalar app",
+    "later": "Más tarde",
+    "banner": "Instala Lotwise como app para acceso rápido.",
+    "update": "Actualización disponible – recargar",
+    "iosTitle": "Instalar en iPhone",
+    "iosBody": "Toca Compartir y luego «Añadir a pantalla de inicio».",
+    "close": "Cerrar",
+    "ask": "¿Preguntas?",
+    "askShort": "?",
+    "helpTitle": "Ayuda",
+    "placeholder": "Pregunta sobre riesgo, Replay, diario…",
+    "send": "Preguntar",
+    "empty": "No tengo respuesta para eso. Escríbenos en la página de Contacto.",
+    "refuse": "Lotwise no da recomendaciones ni señales de trading. Puedo explicarte cómo calcular tu riesgo.",
+    "title": "Sobre Lotwise",
+    "lead": "Lotwise es una herramienta gratuita en tu navegador para aprender trading paso a paso y practicarlo con dinero virtual.",
+    "related": "Más sobre Lotwise",
+    "phLabel": "Marcador de posición",
+    "thFeature": "Función",
+    "thKeys": "Claves de almacenamiento",
+    "thWhat": "Qué se guarda",
+    "liveCount": "Este navegador guarda ahora {n} entradas de Lotwise.",
+    "openMyData": "Abrir «Mis datos» (exportar, importar, borrar)",
+    "openHelp": "Preguntar al asistente de ayuda",
+    "is_h": "Qué es Lotwise",
+    "is_0_0": "Una calculadora de tamaño de posición: qué tamaño puede tener un trade para el riesgo que eliges.",
+    "is_0_1": "Trading de práctica con dinero virtual, con precios en vivo o en Replay (gráficos pasados, vela a vela).",
+    "is_0_2": "Un diario de trading con panel: curva de capital, tasa de acierto, profit factor, R medio, reglas rotas y etiquetas de psicología, calculado solo con tus propios trades.",
+    "is_0_3": "Una academia en 7 etapas con tests y ejercicios, y un glosario de términos de trading.",
+    "is_0_4": "Resúmenes de mercados y noticias: máximos y mínimos pasados, sesiones, un calendario de EE. UU. y titulares con enlace a la fuente original.",
+    "isnot_h": "Qué no es Lotwise",
+    "isnot_0_0": "No es un bróker ni un exchange. Lotwise nunca envía órdenes reales y nunca pide claves API.",
+    "isnot_0_1": "Sin señales, sin recomendaciones, sin asesoramiento de inversión y sin previsiones. Modelos como Smart Money Concepts (SMC) se muestran como una forma de leer el gráfico, no como hechos.",
+    "isnot_0_2": "Sin cuenta, sin login y sin servidor que guarde tus trades. Tus datos se quedan en tu navegador.",
+    "isnot_0_3": "Sin relación con ningún bróker, exchange o proveedor de datos que aparezca en Lotwise.",
+    "virtual_h": "Cómo funciona el trading virtual",
+    "virtual_0": "En la página de práctica operas con una cuenta virtual. Los precios vienen de datos públicos de exchanges; órdenes, comisiones y resultados solo se simulan en tu navegador.",
+    "virtual_1_0": "En vivo: precios actuales, la simulación ejecuta tu orden; nada llega al exchange.",
+    "virtual_1_1": "Replay: eliges una hora de inicio en el pasado y avanzas vela a vela. Las velas futuras permanecen ocultas.",
+    "virtual_1_2": "La práctica de CFD y forex usa precios de referencia neutrales más el spread y la comisión del perfil del bróker, no la cotización de tu bróker.",
+    "virtual_1_3": "El trading real puede ser distinto: slippage, ejecuciones parciales, caídas y tus emociones con dinero real no se simulan del todo.",
+    "virtual_2_0": "Abrir la página de práctica",
+    "virtual_2_1": "Empezar con Aprender",
+    "who_h": "Quién está detrás de Lotwise",
+    "who_0": "Lotwise es un proyecto independiente. El código fuente es público en GitHub y allí puedes reportar errores o problemas de traducción. Los datos del responsable están en la página legal.",
+    "who_1_0": "Aviso legal y descargo",
+    "who_1_1": "Código fuente en GitHub"
+  },
+  ru: {
+    "navCalc": "Калькулятор",
+    "navTrade": "Практика",
+    "navJournal": "Журнал",
+    "navLearn": "Обучение",
+    "navMarkets": "Рынки сегодня",
+    "navContact": "Контакты",
+    "navPrivacy": "Конфиденциальность",
+    "navTeacher": "Для преподавателей",
+    "navNews": "Новости",
+    "navPro": "Pro-данные",
+    "langAria": "Язык",
+    "bug": "Сообщить об ошибке",
+    "reportTranslation": "Сообщить о проблеме с переводом",
+    "free": "бесплатно и с открытым исходным кодом",
+    "changes": "Изменения",
+    "langSuggest": "Предпочитаете %s?",
+    "langKeep": "Остаться на этом языке",
+    "langSwitch": "Переключить",
+    "safetyNoSignals": "Без сигналов и инвестиционных рекомендаций",
+    "safetyVirtual": "виртуальные деньги",
+    "safetyNoOrders": "без реальных ордеров",
+    "install": "Установить приложение",
+    "later": "Позже",
+    "banner": "Установите Lotwise как приложение для быстрого доступа.",
+    "update": "Доступно обновление – перезагрузить",
+    "iosTitle": "Установка на iPhone",
+    "iosBody": "Нажмите «Поделиться», затем «На экран „Домой“».",
+    "close": "Закрыть",
+    "ask": "Вопросы?",
+    "askShort": "?",
+    "helpTitle": "Справка",
+    "placeholder": "Спросите о риске, Replay, журнале…",
+    "send": "Спросить",
+    "empty": "У меня нет ответа на это. Напишите нам на странице «Контакты».",
+    "refuse": "Lotwise не даёт торговых рекомендаций и сигналов. Могу объяснить, как рассчитать риск.",
+    "title": "О Lotwise",
+    "lead": "Lotwise – бесплатный инструмент в браузере, чтобы шаг за шагом изучать трейдинг и тренироваться на виртуальных деньгах.",
+    "related": "Подробнее о Lotwise",
+    "phLabel": "Заглушка",
+    "thFeature": "Функция",
+    "thKeys": "Ключи хранилища",
+    "thWhat": "Что хранится",
+    "liveCount": "Сейчас в этом браузере хранится записей Lotwise: {n}.",
+    "openMyData": "Открыть «Мои данные» (экспорт, импорт, удаление)",
+    "openHelp": "Спросить помощника",
+    "is_h": "Что такое Lotwise",
+    "is_0_0": "Калькулятор размера позиции: каким может быть размер сделки при выбранном риске.",
+    "is_0_1": "Учебная торговля на виртуальные деньги – на живых ценах или в Replay (прошлые графики, свеча за свечой).",
+    "is_0_2": "Торговый журнал с панелью: кривая капитала, доля прибыльных, profit factor, средний R, нарушения правил и психологические метки – только по вашим сделкам.",
+    "is_0_3": "Учебная академия из 7 ступеней с тестами и упражнениями, плюс словарь терминов.",
+    "is_0_4": "Обзоры рынков и новостей: прошлые максимумы и минимумы, сессии, календарь США и заголовки со ссылками на источники.",
+    "isnot_h": "Чем Lotwise не является",
+    "isnot_0_0": "Не брокер и не биржа. Lotwise никогда не отправляет реальные ордера и не запрашивает API-ключи.",
+    "isnot_0_1": "Без сигналов, рекомендаций, инвестиционных советов и прогнозов. Модели вроде Smart Money Concepts (SMC) показаны как один из способов прочитать график – не как факты.",
+    "isnot_0_2": "Без аккаунта, без входа и без сервера, хранящего ваши сделки. Данные остаются в браузере.",
+    "isnot_0_3": "Не связан ни с одним брокером, биржей или поставщиком данных, упомянутыми в Lotwise.",
+    "virtual_h": "Как работает виртуальная торговля",
+    "virtual_0": "На странице практики вы торгуете виртуальным счётом. Цены берутся из открытых данных бирж; ордера, комиссии и результаты только моделируются в браузере.",
+    "virtual_1_0": "Live: текущие цены, ордер исполняет симуляция – на биржу ничего не уходит.",
+    "virtual_1_1": "Replay: вы выбираете момент в прошлом и идёте вперёд свеча за свечой. Будущие свечи скрыты.",
+    "virtual_1_2": "Практика CFD и форекс использует нейтральные справочные цены плюс спред и комиссию из профиля брокера – не котировки вашего брокера.",
+    "virtual_1_3": "Реальная торговля может отличаться: проскальзывание, частичное исполнение, сбои и ваши эмоции с реальными деньгами моделируются не полностью.",
+    "virtual_2_0": "Открыть страницу практики",
+    "virtual_2_1": "Начать с обучения",
+    "who_h": "Кто стоит за Lotwise",
+    "who_0": "Lotwise – независимый проект. Исходный код открыт на GitHub, там же можно сообщить об ошибке или проблеме с переводом. Данные об операторе – на странице с правовой информацией.",
+    "who_1_0": "Правовая информация и отказ от ответственности",
+    "who_1_1": "Исходный код на GitHub"
+  },
+  pt: {
+    "navCalc": "Calculadora",
+    "navTrade": "Prática",
+    "navJournal": "Diário",
+    "navLearn": "Aprender",
+    "navMarkets": "Mercados hoje",
+    "navContact": "Contato",
+    "navPrivacy": "Privacidade",
+    "navTeacher": "Para professores",
+    "navNews": "Notícias",
+    "navPro": "Dados Pro",
+    "langAria": "Idioma",
+    "bug": "Reportar um bug",
+    "reportTranslation": "Reportar problema de tradução",
+    "free": "grátis e código aberto",
+    "changes": "Alterações",
+    "langSuggest": "Prefere %s?",
+    "langKeep": "Permanecer neste idioma",
+    "langSwitch": "Trocar",
+    "safetyNoSignals": "Sem sinais nem recomendação de investimento",
+    "safetyVirtual": "dinheiro virtual",
+    "safetyNoOrders": "sem ordens reais",
+    "install": "Instalar app",
+    "later": "Depois",
+    "banner": "Instale o Lotwise como app para acesso rápido.",
+    "update": "Atualização disponível – recarregar",
+    "iosTitle": "Instalar no iPhone",
+    "iosBody": "Toque em Compartilhar e depois em «Adicionar à Tela de Início».",
+    "close": "Fechar",
+    "ask": "Dúvidas?",
+    "askShort": "?",
+    "helpTitle": "Ajuda",
+    "placeholder": "Pergunte sobre risco, Replay, diário…",
+    "send": "Perguntar",
+    "empty": "Não tenho resposta para isso. Escreva na página de Contato.",
+    "refuse": "O Lotwise não dá recomendações nem sinais de trading. Posso explicar como calcular seu risco.",
+    "title": "Sobre o Lotwise",
+    "lead": "O Lotwise é uma ferramenta gratuita no seu navegador para aprender trading passo a passo e praticar com dinheiro virtual.",
+    "related": "Mais sobre o Lotwise",
+    "phLabel": "Espaço reservado",
+    "thFeature": "Recurso",
+    "thKeys": "Chaves de armazenamento",
+    "thWhat": "O que é guardado",
+    "liveCount": "Este navegador guarda agora {n} itens do Lotwise.",
+    "openMyData": "Abrir «Meus dados» (exportar, importar, apagar)",
+    "openHelp": "Perguntar ao assistente de ajuda",
+    "is_h": "O que o Lotwise é",
+    "is_0_0": "Uma calculadora de tamanho de posição: qual o tamanho de um trade para o risco que você escolhe.",
+    "is_0_1": "Trading de prática com dinheiro virtual, com preços ao vivo ou no Replay (gráficos passados, vela a vela).",
+    "is_0_2": "Um diário de trading com painel: curva de capital, taxa de acerto, profit factor, R médio, quebras de regra e tags de psicologia – calculado só com os seus trades.",
+    "is_0_3": "Uma academia em 7 etapas com quizzes e exercícios, e um glossário de termos de trading.",
+    "is_0_4": "Visões gerais de mercados e notícias: máximas e mínimas passadas, sessões, um calendário dos EUA e manchetes com link para a fonte original.",
+    "isnot_h": "O que o Lotwise não é",
+    "isnot_0_0": "Não é corretora nem exchange. O Lotwise nunca envia ordens reais e nunca pede chaves de API.",
+    "isnot_0_1": "Sem sinais, sem recomendações, sem aconselhamento de investimento e sem previsões. Modelos como Smart Money Concepts (SMC) aparecem como uma forma de ler o gráfico – não como fatos.",
+    "isnot_0_2": "Sem conta, sem login e sem servidor que guarde seus trades. Seus dados ficam no seu navegador.",
+    "isnot_0_3": "Sem vínculo com nenhuma corretora, exchange ou provedor de dados mostrado no Lotwise.",
+    "virtual_h": "Como funciona o trading virtual",
+    "virtual_0": "Na página de prática você opera com uma conta virtual. Os preços vêm de dados públicos das exchanges; ordens, taxas e resultados são apenas simulados no seu navegador.",
+    "virtual_1_0": "Ao vivo: preços atuais, a simulação executa sua ordem – nada chega à exchange.",
+    "virtual_1_1": "Replay: você escolhe um horário no passado e avança vela a vela. As velas futuras ficam ocultas.",
+    "virtual_1_2": "A prática de CFD e forex usa preços de referência neutros mais o spread e a comissão do perfil da corretora – não a cotação da sua corretora.",
+    "virtual_1_3": "O trading real pode ser diferente: slippage, execuções parciais, falhas e suas emoções com dinheiro real não são totalmente simulados.",
+    "virtual_2_0": "Abrir a página de prática",
+    "virtual_2_1": "Começar pelo Aprender",
+    "who_h": "Quem está por trás do Lotwise",
+    "who_0": "O Lotwise é um projeto independente. O código-fonte é público no GitHub, onde você pode reportar bugs ou problemas de tradução. Os dados do responsável estão na página legal.",
+    "who_1_0": "Aviso legal e isenção",
+    "who_1_1": "Código-fonte no GitHub"
+  }
+};
+let pageLang = (document.documentElement.getAttribute("lang") || "en").toLowerCase();
+if (pageLang.indexOf("pt") === 0) pageLang = "pt"; else pageLang = pageLang.slice(0, 2);
+let lang = T[pageLang] ? pageLang : "en";
+try { localStorage.setItem("tc_lang", lang); } catch (e) {}
+const t = k => T[lang][k] || T.en[k] || k;
+document.querySelectorAll("[data-i18n]").forEach(el => { el.textContent = t(el.dataset.i18n); });
+(function () {
+  var live = document.getElementById("lwLiveCount");
+  function countKeys() {
+    var n = 0;
+    try { for (var i = 0; i < localStorage.length; i++) { var k = localStorage.key(i); if (k && /^(lw_|tc_)/.test(k)) n += 1; } } catch (e) {}
+    return n;
+  }
+  if (live) live.textContent = t("liveCount").replace("{n}", String(countKeys()));
+  var md = document.getElementById("lwOpenMyData");
+  if (md) md.addEventListener("click", function () {
+    if (window.LotwiseGuide && LotwiseGuide.openMyData) LotwiseGuide.openMyData();
+    else { var b = document.getElementById("lwgDataBtn"); if (b) b.click(); }
+  });
+  var hb = document.getElementById("lwOpenHelp");
+  if (hb) hb.addEventListener("click", function () { var b = document.getElementById("lwHelpBtn"); if (b) b.click(); });
+  window.addEventListener("storage", function () { if (live) live.textContent = t("liveCount").replace("{n}", String(countKeys())); });
+})();
+</script>
+<script src="../lotwise-lang.js"></script>
+<script src="../lotwise-currency.js"></script>
+<script src="../migrate.js"></script>
+<script src="../lotwise-pwa.js"></script>
+<script src="../lotwise-native.js"></script>
+<script src="../lotwise-config.js"></script>
+<script src="../help-data.js"></script>
+<script src="../lotwise-chat.js"></script>
+<script src="../lotwise-help.js"></script>
+<script src="/lotwise-guide-i18n.js"></script>
+<script src="/lotwise-guide-core.js"></script>
+<script src="/search-data.js"></script>
+<script src="/lotwise-guide.js"></script>
+<script src="/lotwise-nav.js"></script>
+</body>
+</html>

@@ -18,7 +18,7 @@ MORE_NAV = ["calc", "brokers", "pro", "privacy"]
 EXTERNAL = ["https://fapi.binance.com/**", "https://www.okx.com/**", "https://api.bybit.com/**", "https://api.bitget.com/**",
             "https://api.gateio.ws/**", "https://api.hyperliquid.xyz/**", "https://data-api.binance.vision/**",
             "https://api.frankfurter.dev/**", "https://api.frankfurter.app/**", "https://api.mexc.com/**",
-            "https://contract.mexc.com/**", "https://open-api.bingx.com/**", "https://api.binance.com/**"]
+            "https://contract.mexc.com/**", "https://open-api.bingx.com/**", "https://api.binance.com/**", "https://api.kraken.com/**"]
 FIXTURE = Path(__file__).resolve().parent / "fixtures" / "v220-storage.json"
 
 
@@ -59,7 +59,7 @@ def run_v300(pw, BASE, check, route_apis, route_pro, FAKE_WS, art_dir=None):
                     pg.goto(BASE + "/" + lang + path, wait_until="load")
                     pg.wait_for_timeout(200)
                     ov = overflow(pg)
-                    hdr = pg.evaluate("!!document.querySelector('.lw-top .brand') && document.querySelectorAll('.lw-nav a[data-nav]').length === 12")
+                    hdr = pg.evaluate("!!document.querySelector('.lw-top .brand') && document.querySelectorAll('.lw-nav a[data-nav]').length === 16")
                     if ov > 1 or errs or not hdr:
                         bad.append((lang + path, ov, errs[:1], hdr))
             ctx.close()
