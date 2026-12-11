@@ -220,5 +220,49 @@ function loadHelp(lang, opts) {
   }
 }
 
+// v3.2: native-language questions in all 7 languages (synonyms, Arabic letter variants, question words)
+{
+  const cases = [
+    ["en", "How do I calculate position size?", "position-size"],
+    ["de", "Wie berechne ich die Positionsgröße?", "position-size"],
+    ["tr", "Pozisyon büyüklüğünü nasıl hesaplarım?", "position-size"],
+    ["ar", "كيف أحسب حجم المركز؟", "position-size"],
+    ["ar", "ما هي التصفية؟", "liquidation"],
+    ["ar", "الرافعة المالية", "leverage-vs-risk"],
+    ["ar", "أين تُحفظ بياناتي؟", "privacy-local"],
+    ["ar", "نسخة احتياطية", "my-data"],
+    ["es", "¿Cómo calculo el tamaño de la posición?", "position-size"],
+    ["es", "qué es la liquidación", "liquidation"],
+    ["es", "apalancamiento", "leverage-vs-risk"],
+    ["es", "copia de seguridad de mis datos", "my-data"],
+    ["es", "modo profesor", "teacher-mode"],
+    ["es", "horario de trading fin de semana", "cfd-hours"],
+    ["ru", "как рассчитать размер позиции", "position-size"],
+    ["ru", "что такое ликвидация", "liquidation"],
+    ["ru", "плечо", "leverage-vs-risk"],
+    ["ru", "резервная копия", "my-data"],
+    ["ru", "режим учителя", "teacher-mode"],
+    ["pt", "como calcular o tamanho da posição", "position-size"],
+    ["pt", "o que é liquidação", "liquidation"],
+    ["pt", "alavancagem", "leverage-vs-risk"],
+    ["pt", "backup dos meus dados", "my-data"],
+    ["pt", "modo professor", "teacher-mode"]
+  ];
+  for (const [lang, q, id] of cases) {
+    const r = loadHelp(lang).LotwiseHelp.ask(q);
+    ok(r.type === "hit" && r.entry && r.entry.id === id, "v3.2 " + lang + " '" + q + "' → " + id + " (got " + (r.entry && r.entry.id) + ")");
+    ok(!r.link || r.link.href.indexOf(lang === "en" ? "/" : "/" + lang + "/") === 0, "v3.2 " + lang + " '" + q + "' link stays in " + lang);
+  }
+  const refuse = [
+    ["ar", "هل يجب أن أشتري البيتكوين؟"], ["ar", "أعطني إشارة"], ["es", "¿Debo comprar bitcoin?"], ["es", "dame una señal"],
+    ["ru", "стоит ли купить биткоин"], ["ru", "дай сигнал"], ["pt", "devo comprar bitcoin?"], ["pt", "me dá um sinal"]
+  ];
+  for (const [lang, q] of refuse) {
+    const r = loadHelp(lang).LotwiseHelp.ask(q);
+    ok(r.type === "refuse" && r.answer && r.answer.trim(), "v3.2 refuse " + lang + " '" + q + "' (got " + r.type + ")");
+  }
+  ok(loadHelp("ru").LotwiseHelp.ask("сигнализация").type !== "refuse", "v3.2 ru: a longer word containing сигнал is not a signal request");
+}
+
 console.log(passed + " passed, " + failed + " failed");
 process.exit(failed ? 1 : 0);
