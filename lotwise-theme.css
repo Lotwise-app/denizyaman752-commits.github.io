@@ -226,6 +226,15 @@ footer { border-top: 1px solid var(--lw-border) !important; color: var(--lw-grey
 footer a { color: var(--lw-text); }
 footer a:hover { color: var(--lw-green-soft); }
 
+/* ───────── touch: tap targets ≥ 40 px (small icons get an invisible hit area) ───────── */
+@media (max-width: 760px), (pointer: coarse) {
+  .lwg-pill, .lwg-offer .btn, main .btn, main .ctb { min-height: 40px; }
+  main .ctb { min-width: 40px; }
+  .hbtn, .qbtn, .ct-sw { position: relative; }
+  .hbtn::after, .qbtn::after, .ct-sw::after { content: ""; position: absolute; inset: -9px; }
+  .ct-sw::after { inset: -8px -3px; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition: none !important; scroll-behavior: auto !important; }
   .lw-spin { animation: none; border-top-color: var(--lw-green); }
