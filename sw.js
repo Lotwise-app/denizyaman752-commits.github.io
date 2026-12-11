@@ -1,5 +1,5 @@
 /* Generated from src/ – do not edit, run npm run build */
-var CACHE = "lotwise-v3.2.1";
+var CACHE = "lotwise-v3.3.0";
 var PRECACHE = [
   "/",
   "/index.html",
@@ -65,7 +65,7 @@ var PRECACHE = [
   "/trade/sd-exercise.js",
   "/lotwise-guide-i18n.js?v=bfc7adaf",
   "/lotwise-guide-core.js?v=e00cbb3c",
-  "/lotwise-guide.js?v=931803e9",
+  "/lotwise-guide.js?v=92ef3eec",
   "/search-data.js?v=a8baaf54",
   "/datenschutz/",
   "/datenschutz/index.html",
