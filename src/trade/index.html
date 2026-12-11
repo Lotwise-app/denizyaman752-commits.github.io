@@ -3290,8 +3290,21 @@ function lwgOpenJournalReplay() {
   setMode("replay");
   loadReplay();
 }
+/* ?from=learn: a Learn exercise opens Replay with market + timeframe preset (overlays: see initLearnOverlay) */
+function lwgOpenLearnReplay() {
+  lwgSelectMarket(lwgQ.ex, lwgQ.sym);
+  if (ex().capabilities && !ex().capabilities.replay) {
+    lwgSelectMarket(Paper.FALLBACK_EX || "okx", lwgQ.sym);
+    window.lwgTrade.exSwapped = ex().name;
+  }
+  if (lwgQ.tf && lwgHasOpt("#tf", lwgQ.tf)) $("#tf").value = lwgQ.tf;
+  $("#rstart").value = toLocalInput(defaultStart());
+  setMode("replay");
+  loadReplay();
+}
 if (/[?&]task=/.test(location.search)) { /* student mode: task-mode.js takes over */ }
 else if (lwgQ.from === "journal" && isFinite(Number(lwgQ.at)) && Number(lwgQ.at) > 0) lwgOpenJournalReplay();
+else if (lwgQ.from === "learn" && lwgQ.sym) lwgOpenLearnReplay();
 else if (location.hash === "#replay") setMode("replay"); else setMode("live");
 
 /* —— Learning aid overlay toggles (Structure / FVG / Order Blocks) + ?learn=1 —— */
@@ -3328,7 +3341,10 @@ else if (location.hash === "#replay") setMode("replay"); else setMode("live");
   let flags = loadFlags();
   let qs = {};
   try { qs = Object.fromEntries(new URLSearchParams(location.search)); } catch (e) {}
-  if (qs.learn === "1" || qs.learn === "true") {
+  if (qs.from === "learn" && typeof qs.ov === "string" && /^(none|[sfo]{1,3})$/.test(qs.ov)) {
+    /* preset from a Learn exercise – applied for this visit only, the saved choice stays untouched */
+    flags = { s: qs.ov.indexOf("s") >= 0, f: qs.ov.indexOf("f") >= 0, o: qs.ov.indexOf("o") >= 0 };
+  } else if (qs.learn === "1" || qs.learn === "true") {
     flags = { s: true, f: true, o: true };
     try { localStorage.setItem("lw_learn_overlay", JSON.stringify({ struct: true, fvg: true, ob: true })); } catch (e) {}
     if (qs.mode === "replay" || location.hash === "#replay") {

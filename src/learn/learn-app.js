@@ -8,6 +8,8 @@
   var COURSE = typeof LotwiseLearnCourse !== "undefined" ? LotwiseLearnCourse : null;
   var PROGRESS_KEY = "lw_learn_progress";
   var PLAN_KEY = "lw_learn_plan";
+  var LAST_KEY = "lw_learn_last";
+  var ACAD = typeof LotwiseAcademy !== "undefined" ? LotwiseAcademy : null;
 
   function pageLang() {
     var l = (document.documentElement.getAttribute("lang") || "en").toLowerCase();
@@ -27,6 +29,111 @@
     if (!COURSE || !COURSE.ui) return key;
     var pack = COURSE.ui[pageLang()] || COURSE.ui.en;
     return (pack && pack[key] != null) ? pack[key] : ((COURSE.ui.en && COURSE.ui.en[key]) || key);
+  }
+
+  function A(key, vars) {
+    return ACAD ? ACAD.ui(pageLang(), key, vars) : key;
+  }
+
+  function loadLast() {
+    try {
+      var j = JSON.parse(localStorage.getItem(LAST_KEY) || "null");
+      return j && typeof j.ch === "string" && COURSE && COURSE.chapters[j.ch] ? j : null;
+    } catch (e) { return null; }
+  }
+
+  function saveLast(id) {
+    try { localStorage.setItem(LAST_KEY, JSON.stringify({ ch: id, at: new Date().toISOString() })); } catch (e) {}
+  }
+
+  function stageOfChapter(id) {
+    return parseInt(String(id).split(".")[0], 10);
+  }
+
+  function chapterHref(id) {
+    return learnRoot() + stageOfChapter(id) + "/#ch-" + id.replace(".", "-");
+  }
+
+  /** Next lesson to open: the last opened one if still open, else the next open lesson after it, else the first open one. */
+  function continueTarget(prog) {
+    var ids = allChapterIds();
+    var last = loadLast();
+    var open = ids.filter(function (id) { return !prog.completed[id]; });
+    if (!open.length) return { id: null, fresh: false, last: last };
+    if (last && !prog.completed[last.ch]) return { id: last.ch, fresh: false, last: last };
+    if (last) {
+      var after = ids.slice(ids.indexOf(last.ch) + 1).filter(function (id) { return !prog.completed[id]; });
+      if (after.length) return { id: after[0], fresh: false, last: last };
+    }
+    var any = ids.some(function (id) { return prog.completed[id]; });
+    return { id: open[0], fresh: !any && !last, last: last };
+  }
+
+  function ringHtml(pct, cls) {
+    pct = Math.max(0, Math.min(100, Math.round(pct)));
+    return '<span class="ac-ring' + (cls ? " " + cls : "") + '" style="--p:' + pct + '" role="img" aria-label="' + pct + ' %" data-pct="' + pct + '"><span>' + pct + "%</span></span>";
+  }
+
+  function stageCounts(st, prog) {
+    var d = 0;
+    (st.chapters || []).forEach(function (id) { if (prog.completed[id]) d += 1; });
+    return { x: d, y: (st.chapters || []).length };
+  }
+
+  function stageStatus(st, prog) {
+    var c = stageCounts(st, prog);
+    var test = prog.stageTests[String(st.n)];
+    if (test && test.passed) return "test";
+    if (c.x >= c.y && c.y) return "done";
+    return c.x ? "progress" : "new";
+  }
+
+  function exerciseHtml(ch) {
+    if (!ACAD) return "";
+    var e = ACAD.exercise(ch.id);
+    if (!e) return "";
+    var html = '<section class="ac-ex" data-ex="' + esc(e.kind) + '"><h3>' + esc(A("exTitle")) + "</h3>";
+    html += '<p class="ac-ex-task">' + esc(A("ex_" + e.kind)) + "</p>";
+    if (e.journal) {
+      html += '<div class="actions"><a class="btn primary ac-ex-btn" href="' + basePrefix() + 'journal/">' + esc(A("exJournalBtn")) + "</a></div>";
+    } else {
+      var ov = [];
+      if (e.ov.indexOf("s") >= 0) ov.push(A("ovS"));
+      if (e.ov.indexOf("f") >= 0) ov.push(A("ovF"));
+      if (e.ov.indexOf("o") >= 0) ov.push(A("ovO"));
+      html += '<p class="ac-preset"><span>' + esc(A("exPreset", { sym: e.sym, tf: e.tf })) + "</span>" +
+        (ov.length ? '<span class="ac-preset-ov">' + esc(A("exOv", { list: ov.join(", ") })) + "</span>" : "") + "</p>";
+      html += '<div class="actions"><a class="btn primary ac-ex-btn" data-ex-ch="' + esc(ch.id) + '" href="' + basePrefix() + "trade/?" + ACAD.replayQuery(e) + '">' +
+        esc(A("exBtn")) + "</a></div>";
+    }
+    html += '<p class="ac-note">' + esc(A("exNote")) + "</p></section>";
+    return html;
+  }
+
+  function comprehensionHtml(ch) {
+    if (!ACAD || !ch.mistake) return "";
+    var id = esc(ch.id);
+    return '<section class="ac-comp" data-cid="' + id + '"><h3>' + esc(A("comprehension")) + "</h3>" +
+      '<p class="ac-comp-q">' + esc(A("compQ")) + "</p><blockquote>" + esc(tt(ch.mistake)) + "</blockquote>" +
+      '<div class="actions"><button type="button" class="btn ac-comp-btn" data-cid="' + id + '" data-ans="yes">' + esc(A("compYes")) +
+      '</button><button type="button" class="btn ac-comp-btn" data-cid="' + id + '" data-ans="no">' + esc(A("compNo")) + "</button></div>" +
+      '<p class="qmsg ac-comp-msg" aria-live="polite"></p></section>';
+  }
+
+  function wireComprehension(root) {
+    root.querySelectorAll(".ac-comp-btn").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var cid = btn.getAttribute("data-cid");
+        var ch = COURSE.chapters[cid];
+        var box = btn.closest(".ac-comp");
+        if (!ch || !box) return;
+        var ok = btn.getAttribute("data-ans") === "no";
+        box.querySelectorAll(".ac-comp-btn").forEach(function (b) { b.setAttribute("aria-pressed", b === btn ? "true" : "false"); });
+        var msg = box.querySelector(".ac-comp-msg");
+        msg.className = "qmsg ac-comp-msg " + (ok ? "ok" : "bad");
+        msg.textContent = A(ok ? "compRight" : "compWrong") + " " + tt(ch.takeaway);
+      });
+    });
   }
 
   function esc(s) {
@@ -305,15 +412,24 @@
   function chapterArticle(ch, prog) {
     var anchor = "ch-" + ch.id.replace(".", "-");
     var done = !!(prog.completed && prog.completed[ch.id]);
-    var html = '<article class="chapter" id="' + anchor + '" data-ch="' + esc(ch.id) + '">';
+    var html = '<article class="chapter ac-lesson" id="' + anchor + '" data-ch="' + esc(ch.id) + '">';
+    if (ACAD) {
+      html += '<div class="ac-lhead"><span class="ac-kicker">' + esc(A("lessonOf", { id: ch.id })) + '</span><span class="ac-status ' + (done ? "is-done" : "") +
+        '" data-status>' + esc(done ? A("chDone") : A("chOpen")) + "</span></div>";
+    }
     html += "<h2>" + esc(ch.id + " · " + tt(ch.title)) + (done ? ' <span class="done-mark" title="' + esc(ui("done")) + '">✓</span>' : "") + "</h2>";
+    if (ACAD) html += '<h3 class="ac-sec">' + esc(A("secExplain")) + "</h3>";
     html += '<p class="ch-lead">' + esc(tt(ch.lead)) + "</p>";
     html += '<p class="ch-body">' + esc(tt(ch.body)) + "</p>";
     html += figFor(ch.fig, tt(ch.longLbl), tt(ch.shortLbl));
     html += '<div class="call"><strong>' + esc(ui("takeaway")) + "</strong>" + esc(tt(ch.takeaway)) + "</div>";
     html += '<div class="call mistake"><strong>' + esc(ui("mistake")) + "</strong>" + esc(tt(ch.mistake)) + "</div>";
+    html += comprehensionHtml(ch);
+    html += quizHtml(ch.id, ch.quiz);
+    html += exerciseHtml(ch);
     html += '<div class="actions">';
-    if (ch.practice !== false) {
+    var exr = ACAD && ACAD.exercise(ch.id);
+    if (ch.practice !== false && !(exr && !exr.journal)) {
       html += '<a class="btn primary" href="' + tradeHref() + '">' + esc(ui("practice")) + "</a>";
     }
     if (ch.calc) {
@@ -322,7 +438,6 @@
     html += '<button type="button" class="btn mark-done" data-ch="' + esc(ch.id) + '">' + esc(done ? ui("done") : ui("markDone")) + "</button>";
     html += "</div>";
     html += '<p class="ch-lead" style="font-size:13px">' + esc(ui("overlayHint")) + "</p>";
-    html += quizHtml(ch.id, ch.quiz);
     if (ch.id === "6.3") {
       html += planWidget();
     }
@@ -444,6 +559,12 @@
         if (art && !art.querySelector(".done-mark")) {
           art.insertAdjacentHTML("beforeend", ' <span class="done-mark">✓</span>');
         }
+        var chip = root.querySelector('article[data-ch="' + id + '"] [data-status]');
+        if (chip) { chip.textContent = A("chDone"); chip.classList.add("is-done"); }
+        var toc = root.querySelector('.toc a[data-toc="' + id + '"]');
+        if (toc) toc.classList.add("is-done");
+        updateStageRing(prog);
+        saveLast(id);
       });
     });
   }
@@ -500,6 +621,25 @@
     if (!root || !COURSE) return;
     var c = progressCounts(prog);
     var html = "";
+    var target = continueTarget(prog);
+    var recStage = target.id ? stageOfChapter(target.id) : null;
+    if (ACAD) {
+      var passed = 0;
+      COURSE.stages.forEach(function (st) { var t = prog.stageTests[String(st.n)]; if (t && t.passed) passed += 1; });
+      html += '<section class="ac-hero"><div class="ac-overall">' + ringHtml(c.y ? (c.x / c.y) * 100 : 0, "ac-ring-lg") +
+        '<div><h2>' + esc(A("overall")) + '</h2><p id="acDone">' + esc(A("chaptersDone", { x: c.x, y: c.y })) + "</p><p>" +
+        esc(A("testsPassed", { x: passed, y: COURSE.stages.length })) + "</p></div></div>";
+      html += '<div class="ac-continue"><h2>' + esc(A("continueTitle")) + "</h2>";
+      if (target.id) {
+        var tch = COURSE.chapters[target.id];
+        html += '<a class="btn primary" id="acContinue" data-ch="' + esc(target.id) + '" href="' + chapterHref(target.id) + '">' +
+          esc(target.fresh ? A("startBtn") : A("continueBtn", { ch: target.id + " " + tt(tch.title) })) + "</a>";
+      } else {
+        html += '<p id="acContinue" data-ch="">' + esc(A("allDone")) + "</p>";
+      }
+      html += "</div>";
+      html += '<p class="ac-path">' + esc(A("beginnerPath")) + "</p></section>";
+    }
     html += '<div class="progress-wrap"><div class="progress-label" id="learnProgress">' + esc(fmt(ui("progress"), c)) +
       '</div><div class="progress-track"><div class="progress-bar" id="learnProgressBar" style="width:' +
       (c.y ? Math.round((c.x / c.y) * 100) : 0) + '%"></div></div>';
@@ -512,7 +652,14 @@
       var doneCh = 0;
       (st.chapters || []).forEach(function (id) { if (prog.completed[id]) doneCh += 1; });
       var test = prog.stageTests[String(st.n)];
-      html += '<a class="stage-card" href="' + learnRoot() + st.n + '/"><span class="stage-n">' +
+      var status = stageStatus(st, prog);
+      var top = "";
+      if (ACAD) {
+        top = '<span class="ac-stage-top">' + ringHtml(st.chapters.length ? (doneCh / st.chapters.length) * 100 : 0) +
+          '<span class="ac-chip ac-st-' + status + '">' + esc(A({ "new": "stNew", progress: "stProgress", done: "stDone", test: "stTest" }[status])) + "</span>" +
+          (recStage === st.n ? '<span class="ac-chip ac-rec">' + esc(A("recommended")) + "</span>" : "") + "</span>";
+      }
+      html += '<a class="stage-card' + (recStage === st.n ? " is-rec" : "") + '" data-stage="' + st.n + '" data-status="' + status + '" href="' + learnRoot() + st.n + '/">' + top + '<span class="stage-n">' +
         esc(fmt(ui("stageOf"), { n: st.n })) + "</span><strong>" + esc(tt(st.title)) +
         '</strong><span class="stage-lead">' + esc(tt(st.lead)) + '</span><span class="stage-meta">' +
         doneCh + "/" + st.chapters.length +
@@ -570,12 +717,19 @@
       '</div><div class="progress-track"><div class="progress-bar" id="learnProgressBar" style="width:' +
       (c.y ? Math.round((c.x / c.y) * 100) : 0) + '%"></div></div></div>';
     html += '<p><a class="btn" href="' + learnRoot() + '">' + esc(ui("overview")) + "</a></p>";
+    var sc = stageCounts(st, prog);
+    var last = loadLast();
+    if (ACAD) html += '<div class="ac-stagehead">' + ringHtml(sc.y ? (sc.x / sc.y) * 100 : 0, "ac-ring-lg") + "<div>";
     html += "<h1>" + esc(fmt(ui("stageOf"), { n: st.n }) + " · " + tt(st.title)) + "</h1>";
+    if (ACAD) html += '<p class="ac-stage-count" id="acStageCount">' + esc(A("stageLessons", sc)) + "</p></div></div>";
     html += '<p class="lead">' + esc(tt(st.lead)) + "</p>";
-    html += '<nav class="toc">';
+    if (ACAD) html += '<h2 class="ac-toc-h">' + esc(A("chapterList")) + "</h2>";
+    html += '<nav class="toc' + (ACAD ? " ac-toc" : "") + '">';
     st.chapters.forEach(function (id) {
       var ch = COURSE.chapters[id];
-      html += '<a href="#ch-' + id.replace(".", "-") + '">' + esc(id + " " + tt(ch && ch.title)) + "</a>";
+      var cls = (prog.completed[id] ? "is-done" : "") + (last && last.ch === id ? " is-last" : "");
+      html += '<a href="#ch-' + id.replace(".", "-") + '" data-toc="' + esc(id) + '" class="' + cls.trim() + '" title="' + esc(last && last.ch === id ? A("chLast") : "") + '">' +
+        '<span class="ac-dot" aria-hidden="true"></span>' + esc(id + " " + tt(ch && ch.title)) + "</a>";
     });
     html += "</nav><div id=\"chapters\">";
     var map = {};
@@ -593,9 +747,54 @@
     html += "</div>";
     root.innerHTML = html;
     wireQuizzes(root, map);
+    wireComprehension(root);
     wireMarkDone(root, prog);
+    wireLastSeen(root, st);
     wirePlan();
     renderStageTest(stageN, prog);
+  }
+
+  function updateStageRing(prog) {
+    var stageN = parseInt(document.body.getAttribute("data-stage"), 10);
+    var st = COURSE.stages.find(function (s) { return s.n === stageN; });
+    var ring = document.querySelector(".ac-stagehead .ac-ring");
+    if (!st || !ring) return;
+    var sc = stageCounts(st, prog);
+    var pct = sc.y ? Math.round((sc.x / sc.y) * 100) : 0;
+    ring.style.setProperty("--p", pct);
+    ring.setAttribute("data-pct", pct);
+    ring.setAttribute("aria-label", pct + " %");
+    ring.firstChild.textContent = pct + "%";
+    var cnt = document.getElementById("acStageCount");
+    if (cnt) cnt.textContent = A("stageLessons", sc);
+  }
+
+  function markLast(root, id) {
+    saveLast(id);
+    root.querySelectorAll(".toc a.is-last").forEach(function (a) { a.classList.remove("is-last"); a.title = ""; });
+    var a = root.querySelector('.toc a[data-toc="' + id + '"]');
+    if (a) { a.classList.add("is-last"); a.title = A("chLast"); }
+  }
+
+  /** Remember the lesson the reader is in (hash, interaction, or scrolled to the middle of the screen). */
+  function wireLastSeen(root, st) {
+    var m = /^#ch-(\d+)-(\d+)$/.exec(location.hash || "");
+    if (m && st.chapters.indexOf(m[1] + "." + m[2]) >= 0) markLast(root, m[1] + "." + m[2]);
+    root.addEventListener("click", function (e) {
+      var art = e.target && e.target.closest ? e.target.closest("article[data-ch]") : null;
+      if (art) markLast(root, art.getAttribute("data-ch"));
+    });
+    if (typeof IntersectionObserver === "undefined") return;
+    var timer = null;
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (!en.isIntersecting) return;
+        var id = en.target.getAttribute("data-ch");
+        clearTimeout(timer);
+        timer = setTimeout(function () { markLast(root, id); }, 1200);
+      });
+    }, { rootMargin: "-45% 0px -50% 0px" });
+    root.querySelectorAll("article[data-ch]").forEach(function (a) { io.observe(a); });
   }
 
   function applyChromeI18n() {

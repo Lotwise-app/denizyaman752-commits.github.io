@@ -3948,8 +3948,20 @@ function lwgOpenJournalReplay() {
   setMode("replay");
   loadReplay();
 }
+function lwgOpenLearnReplay() {
+  lwgSelectMarket(lwgQ.ex, lwgQ.sym);
+  if (ex().capabilities && !ex().capabilities.replay) {
+    lwgSelectMarket(Paper.FALLBACK_EX || "okx", lwgQ.sym);
+    window.lwgTrade.exSwapped = ex().name;
+  }
+  if (lwgQ.tf && lwgHasOpt("#tf", lwgQ.tf)) $("#tf").value = lwgQ.tf;
+  $("#rstart").value = toLocalInput(defaultStart());
+  setMode("replay");
+  loadReplay();
+}
 if (/[?&]task=/.test(location.search)) {
 } else if (lwgQ.from === "journal" && isFinite(Number(lwgQ.at)) && Number(lwgQ.at) > 0) lwgOpenJournalReplay();
+else if (lwgQ.from === "learn" && lwgQ.sym) lwgOpenLearnReplay();
 else if (location.hash === "#replay") setMode("replay");
 else setMode("live");
 (function initLearnOverlay() {
@@ -3995,7 +4007,9 @@ else setMode("live");
     qs = Object.fromEntries(new URLSearchParams(location.search));
   } catch (e) {
   }
-  if (qs.learn === "1" || qs.learn === "true") {
+  if (qs.from === "learn" && typeof qs.ov === "string" && /^(none|[sfo]{1,3})$/.test(qs.ov)) {
+    flags = { s: qs.ov.indexOf("s") >= 0, f: qs.ov.indexOf("f") >= 0, o: qs.ov.indexOf("o") >= 0 };
+  } else if (qs.learn === "1" || qs.learn === "true") {
     flags = { s: true, f: true, o: true };
     try {
       localStorage.setItem("lw_learn_overlay", JSON.stringify({ struct: true, fvg: true, ob: true }));
