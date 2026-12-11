@@ -1,7 +1,129 @@
 {
-  "fetchedAt": "2026-12-11T08:31:31.109Z",
+  "fetchedAt": "2026-12-11T10:34:50.816Z",
   "count": 100,
   "items": [
+    {
+      "title": "Krypto-Anleger in Sorge: Wie sich Coinbase und Co. gegen Quantencomputer wappnen",
+      "source": "BTC-ECHO",
+      "sourceId": "btc-echo",
+      "link": "https://www.btc-echo.de/news/krypto-anleger-in-sorge-wie-sich-coinbase-und-co-gegen-quantencomputer-wappnen-242375",
+      "publishedAt": "2026-12-11T10:30:00.000Z",
+      "lang": "de",
+      "topics": [
+        "exchanges"
+      ]
+    },
+    {
+      "title": "Live news: oil slides 4% as bitcoin trades around $48,000",
+      "source": "CoinDesk",
+      "sourceId": "coindesk",
+      "link": "https://www.coindesk.com/markets/2026/12/11/live-news-oil-slides-4-as-bitcoin-trades-around-usd48-000",
+      "publishedAt": "2026-12-11T10:27:34.000Z",
+      "lang": "en",
+      "topics": [
+        "btc"
+      ]
+    },
+    {
+      "title": "Blockchain.com among first crypto exchanges registered by Nigerian SEC",
+      "source": "Cointelegraph",
+      "sourceId": "cointelegraph",
+      "link": "https://cointelegraph.com/news/blockchaincom-secures-nigerian-sec-registration?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "publishedAt": "2026-12-11T10:02:35.000Z",
+      "lang": "en",
+      "topics": [
+        "regulation"
+      ]
+    },
+    {
+      "title": "Bitcoin kaufen oder warten? So geht ein Trading-Experte beim Vermögensaufbau vor",
+      "source": "BTC-ECHO",
+      "sourceId": "btc-echo",
+      "link": "https://www.btc-echo.de/news/bitcoin-trading-im-crash-das-raet-ein-experte-242360",
+      "publishedAt": "2026-12-11T10:00:00.000Z",
+      "lang": "de",
+      "topics": [
+        "btc"
+      ]
+    },
+    {
+      "title": "Texas kauft 334 Goldbarren – Misstrauen gegenüber dem US-Dollar",
+      "source": "Goldreporter",
+      "sourceId": "goldreporter",
+      "link": "https://www.goldreporter.de/texas-kauft-gold-500-millionen-dollar/goldreserven/263769",
+      "publishedAt": "2026-12-11T09:41:22.000Z",
+      "lang": "de",
+      "topics": [
+        "macro"
+      ]
+    },
+    {
+      "title": "Ledger bajo alerta: se reportan robos de bitcoin en direcciones Taproot",
+      "source": "CriptoNoticias",
+      "sourceId": "criptonoticias",
+      "link": "https://www.criptonoticias.com/seguridad-bitcoin/ledger-alerta-robos-bitcoin-direcciones-taproot",
+      "publishedAt": "2026-12-11T09:28:46.000Z",
+      "lang": "es",
+      "topics": [
+        "btc"
+      ]
+    },
+    {
+      "title": "Washington state judge rules Coinbase staking is not a security",
+      "source": "Cointelegraph",
+      "sourceId": "cointelegraph",
+      "link": "https://cointelegraph.com/news/washington-judge-rules-coinbase-staking-service-not-securities?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "publishedAt": "2026-12-11T09:14:53.000Z",
+      "lang": "en",
+      "topics": [
+        "exchanges"
+      ]
+    },
+    {
+      "title": "Zacatecas Silver secures Cumaro drill permit in Mexico",
+      "source": "Yahoo Finance GC=F",
+      "sourceId": "yahoo-gcf",
+      "link": "https://www.mining-technology.com/news/zacatecas-silver-cumaro-drill-permit-mexico/?.tsrc=rss",
+      "publishedAt": "2026-12-11T09:14:37.000Z",
+      "lang": "en",
+      "topics": [
+        "silver"
+      ]
+    },
+    {
+      "title": "Инвестиции SBI в XRP-казначейство Evernorth обесценились на $111 млн",
+      "source": "ForkLog",
+      "sourceId": "forklog",
+      "link": "https://forklog.com/news/investitsii-sbi-v-xrp-kaznachejstvo-evernorth-obestsenilis-na-111-mln",
+      "publishedAt": "2026-12-11T09:10:00.000Z",
+      "lang": "ru",
+      "topics": [
+        "altcoins"
+      ]
+    },
+    {
+      "title": "Japanese conglomerate SBI’s stake in XRP treasury firm Evernorth plunges 57% in value",
+      "source": "The Block",
+      "sourceId": "theblock",
+      "link": "https://www.theblock.co/news/business/2026-12-11-japans-sbi-paper-loss-evernorth-454689",
+      "publishedAt": "2026-12-11T09:01:13.000Z",
+      "lang": "en",
+      "topics": [
+        "altcoins",
+        "macro"
+      ]
+    },
+    {
+      "title": "Bitcoin seit 2011 gehalten: Warum ein Core-Entwickler jetzt den Verkauf erwägt",
+      "source": "BTC-ECHO",
+      "sourceId": "btc-echo",
+      "link": "https://www.btc-echo.de/news/bitcoin-seit-2011-gehalten-warum-ein-core-entwickler-jetzt-den-verkauf-erwaegt-242398",
+      "publishedAt": "2026-12-11T09:00:00.000Z",
+      "lang": "de",
+      "topics": [
+        "btc"
+      ]
+    },
     {
       "title": "Bitcoin’de tasfiye dalgası, eski cüzdan hareketleri ve Ethereum balina transferleri",
       "source": "BTC Haber",
@@ -984,130 +1106,6 @@
       "sourceId": "yahoo-gcf",
       "link": "https://beincrypto.com/gold-worst-year-since-2013/?.tsrc=rss",
       "publishedAt": "2026-12-10T17:00:00.000Z",
-      "lang": "en",
-      "topics": [
-        "gold"
-      ]
-    },
-    {
-      "title": "Tokenized Treasuries Now Pay More Yield Than Aave",
-      "source": "The Block",
-      "sourceId": "theblock",
-      "link": "https://www.theblock.co/newsletters/tokenization-briefing/2026-12-10-tokenized-treasuries-pay-more-yield-than-aave-451595",
-      "publishedAt": "2026-12-10T17:00:00.000Z",
-      "lang": "en",
-      "topics": [
-        "macro"
-      ]
-    },
-    {
-      "title": "Strategy and Strive executives say Bitcoin’s quantum threat is overblown: StoneX",
-      "source": "The Block",
-      "sourceId": "theblock",
-      "link": "https://www.theblock.co/news/markets/2026-12-10-strategy-strive-executives-bitcoin-quantum-threat-overblown-stonex-454239",
-      "publishedAt": "2026-12-10T16:58:31.000Z",
-      "lang": "en",
-      "topics": [
-        "btc"
-      ]
-    },
-    {
-      "title": "Los mineros de Bitcoin encontraron en la IA otra mina",
-      "source": "CriptoNoticias",
-      "sourceId": "criptonoticias",
-      "link": "https://www.criptonoticias.com/opinion/mineros-bitcoin-encontraron-ia-otra-mina",
-      "publishedAt": "2026-12-10T16:52:27.000Z",
-      "lang": "es",
-      "topics": [
-        "btc"
-      ]
-    },
-    {
-      "title": "QUANTUM THREATS PUT BITCOIN SECURITY IN THE SPOTLIGHT",
-      "source": "Yahoo Finance GC=F",
-      "sourceId": "yahoo-gcf",
-      "link": "https://finance.yahoo.com/video/quantum-threats-put-bitcoin-security-in-the-spotlight-164855356.html?.tsrc=rss",
-      "publishedAt": "2026-12-10T16:48:55.000Z",
-      "lang": "en",
-      "topics": [
-        "btc"
-      ]
-    },
-    {
-      "title": "3 Dividend Stocks Turning Record Gold and Copper Prices Into Passive Income",
-      "source": "Yahoo Finance GC=F",
-      "sourceId": "yahoo-gcf",
-      "link": "https://247wallst.com/investing/2026/12/10/3-dividend-stocks-turning-record-gold-and-copper-prices-into-passive-income/?.tsrc=rss",
-      "publishedAt": "2026-12-10T16:47:09.000Z",
-      "lang": "en",
-      "topics": [
-        "gold"
-      ]
-    },
-    {
-      "title": "Bitcoin sinks to $47K as US inflation data, Fed outlook weigh on markets",
-      "source": "Cointelegraph",
-      "sourceId": "cointelegraph",
-      "link": "https://cointelegraph.com/markets/bitcoin-sinks-47k-us-inflation-data-fed-outlook-markets?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-      "publishedAt": "2026-12-10T16:45:07.000Z",
-      "lang": "en",
-      "topics": [
-        "btc",
-        "macro"
-      ]
-    },
-    {
-      "title": "Zacatecas Silver Secures Drill Permit, Finalizes Maiden Diamond-Drill Program at Cumaro Gold-Silver Project",
-      "source": "Yahoo Finance GC=F",
-      "sourceId": "yahoo-gcf",
-      "link": "https://finance.yahoo.com/markets/commodities/articles/zacatecas-silver-secures-drill-permit-163716598.html?.tsrc=rss",
-      "publishedAt": "2026-12-10T16:37:16.000Z",
-      "lang": "en",
-      "topics": [
-        "silver",
-        "gold"
-      ]
-    },
-    {
-      "title": "2 ETFs to Watch for Outsized Volume in Gold & Silver Trading",
-      "source": "Yahoo Finance GC=F",
-      "sourceId": "yahoo-gcf",
-      "link": "https://finance.yahoo.com/markets/commodities/articles/2-etfs-watch-outsized-volume-163600600.html?.tsrc=rss",
-      "publishedAt": "2026-12-10T16:36:00.000Z",
-      "lang": "en",
-      "topics": [
-        "silver",
-        "gold"
-      ]
-    },
-    {
-      "title": "Ethereum Geliştiricileri Yükseltmeyi Daraltıyor: Kuantum Güvenliği Nasıl Hızlanacak?",
-      "source": "Koin Bülteni",
-      "sourceId": "koinbulteni",
-      "link": "https://koinbulteni.com/ethereum-gelistiricileri-yukseltmeyi-daraltiyor-kuantum-guvenligi-nasil-hizlanacak-294644.html",
-      "publishedAt": "2026-12-10T16:24:59.000Z",
-      "lang": "tr",
-      "topics": [
-        "eth"
-      ]
-    },
-    {
-      "title": "Blindarse contra la cuántica puede dejar a Ethereum más expuesta a los hackers de hoy",
-      "source": "CriptoNoticias",
-      "sourceId": "criptonoticias",
-      "link": "https://www.criptonoticias.com/tecnologia/blindarse-contra-cuantica-dejar-ethereum-mas-expuesta-hackers",
-      "publishedAt": "2026-12-10T16:18:17.000Z",
-      "lang": "es",
-      "topics": [
-        "eth"
-      ]
-    },
-    {
-      "title": "Revival Gold Completes Strategic Investment by North American Gold Producer and Associated EMR Anti-Dilution Right",
-      "source": "Yahoo Finance GC=F",
-      "sourceId": "yahoo-gcf",
-      "link": "https://finance.yahoo.com/markets/stocks/articles/revival-gold-completes-strategic-investment-161400665.html?.tsrc=rss",
-      "publishedAt": "2026-12-10T16:14:00.000Z",
       "lang": "en",
       "topics": [
         "gold"
