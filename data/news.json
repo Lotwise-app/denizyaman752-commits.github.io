@@ -1,7 +1,18 @@
 {
-  "fetchedAt": "2026-12-11T21:34:24.470Z",
+  "fetchedAt": "2026-12-11T22:57:30.165Z",
   "count": 100,
   "items": [
+    {
+      "title": "US lawmaker moves to block CFTC’s prediction market framework",
+      "source": "Cointelegraph",
+      "sourceId": "cointelegraph",
+      "link": "https://cointelegraph.com/news/us-lawmaker-seeks-overturn-cftcs-new-prediction-market-rule?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "publishedAt": "2026-12-11T21:52:25.000Z",
+      "lang": "en",
+      "topics": [
+        "regulation"
+      ]
+    },
     {
       "title": "Riesgo de ataque cuántico: ¿qué debo hacer con mis bitcoin?",
       "source": "CriptoNoticias",
@@ -1098,19 +1109,6 @@
       "lang": "tr",
       "topics": [
         "altcoins"
-      ]
-    },
-    {
-      "title": "Gold, Silver Outlook: US Dollar Breaks Ranks as AI Trade Unravels",
-      "source": "Investing.com Commodities",
-      "sourceId": "investing-commodities",
-      "link": "https://www.investing.com/analysis/gold-silver-outlook-us-dollar-breaks-ranks-as-ai-trade-unravels-200693360",
-      "publishedAt": "2026-12-11T07:02:00.000Z",
-      "lang": "en",
-      "topics": [
-        "silver",
-        "gold",
-        "macro"
       ]
     },
     {
