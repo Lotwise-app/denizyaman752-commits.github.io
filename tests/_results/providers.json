@@ -1,0 +1,810 @@
+{
+ "providers": {
+  "binance": {
+   "calc": {
+    "checks": 1,
+    "status": "ok",
+    "warn": []
+   },
+   "chart": {
+    "checks": 2,
+    "status": "ok",
+    "warn": []
+   },
+   "hours": {
+    "reason": "always_open",
+    "status": "na"
+   },
+   "live": {
+    "checks": 1,
+    "status": "ok",
+    "warn": []
+   },
+   "paper": {
+    "checks": 2,
+    "status": "ok",
+    "warn": []
+   },
+   "replay": {
+    "checks": 1,
+    "status": "ok",
+    "warn": []
+   },
+   "search": {
+    "checks": 1,
+    "status": "ok",
+    "warn": []
+   },
+   "timeframes": {
+    "checks": 1,
+    "status": "ok",
+    "warn": []
+   }
+  },
+  "bingx": {
+   "calc": {
+    "checks": 1,
+    "status": "ok",
+    "warn": []
+   },
+   "chart": {
+    "checks": 3,
+    "status": "warn",
+    "warn": [
+     {
+      "key": "history_other",
+      "vars": {
+       "src": "OKX"
+      }
+     }
+    ]
+   },
+   "hours": {
+    "reason": "always_open",
+    "status": "na"
+   },
+   "live": {
+    "checks": 1,
+    "status": "ok",
+    "warn": []
+   },
+   "paper": {
+    "checks": 2,
+    "status": "ok",
+    "warn": []
+   },
+   "replay": {
+    "checks": 1,
+    "reason": "no_history",
+    "status": "no"
+   },
+   "search": {
+    "checks": 1,
+    "status": "ok",
+    "warn": []
+   },
+   "timeframes": {
+    "checks": 1,
+    "status": "ok",
+    "warn": []
+   }
+  },
+  "bitget": {
+   "calc": {
+    "checks": 1,
+    "status": "ok",
+    "warn": []
+   },
+   "chart": {
+    "checks": 2,
+    "status": "ok",
+    "warn": []
+   },
+   "hours": {
+    "reason": "always_open",
+    "status": "na"
+   },
+   "live": {
+    "checks": 1,
+    "status": "ok",
+    "warn": []
+   },
+   "paper": {
+    "checks": 2,
+    "status": "ok",
+    "warn": []
+   },
+   "replay": {
+    "checks": 1,
+    "status": "ok",
+    "warn": []
+   },
+   "search": {
+    "checks": 1,
+    "status": "ok",
+    "warn": []
+   },
+   "timeframes": {
+    "checks": 1,
+    "status": "ok",
+    "warn": []
+   }
+  },
+  "bybit": {
+   "calc": {
+    "checks": 1,
+    "status": "ok",
+    "warn": []
+   },
+   "chart": {
+    "checks": 3,
+    "status": "warn",
+    "warn": [
+     {
+      "key": "history_other",
+      "vars": {
+       "src": "OKX"
+      }
+     }
+    ]
+   },
+   "hours": {
+    "reason": "always_open",
+    "status": "na"
+   },
+   "live": {
+    "checks": 1,
+    "status": "ok",
+    "warn": []
+   },
+   "paper": {
+    "checks": 2,
+    "status": "ok",
+    "warn": []
+   },
+   "replay": {
+    "checks": 1,
+    "reason": "no_history",
+    "status": "no"
+   },
+   "search": {
+    "checks": 1,
+    "status": "ok",
+    "warn": []
+   },
+   "timeframes": {
+    "checks": 1,
+    "status": "ok",
+    "warn": []
+   }
+  },
+  "exness": {
+   "calc": {
+    "checks": 2,
+    "status": "ok",
+    "warn": []
+   },
+   "chart": {
+    "checks": 2,
+    "status": "warn",
+    "warn": [
+     {
+      "key": "reference_price",
+      "vars": {}
+     }
+    ]
+   },
+   "hours": {
+    "checks": 2,
+    "status": "warn",
+    "warn": [
+     {
+      "key": "hours_partial",
+      "vars": {
+       "n": "0",
+       "total": "24"
+      }
+     }
+    ]
+   },
+   "live": {
+    "checks": 1,
+    "status": "ok",
+    "warn": []
+   },
+   "paper": {
+    "checks": 7,
+    "status": "warn",
+    "warn": [
+     {
+      "key": "spread_partial",
+      "vars": {
+       "n": "1",
+       "total": "24"
+      }
+     },
+     {
+      "key": "comm_partial",
+      "vars": {
+       "n": "15",
+       "total": "24"
+      }
+     }
+    ]
+   },
+   "replay": {
+    "checks": 14,
+    "status": "warn",
+    "warn": [
+     {
+      "key": "replay_depth_kraken",
+      "vars": {
+       "n": "720"
+      }
+     }
+    ]
+   },
+   "search": {
+    "checks": 1,
+    "status": "ok",
+    "warn": []
+   },
+   "timeframes": {
+    "checks": 3,
+    "status": "ok",
+    "warn": []
+   }
+  },
+  "fpmarkets": {
+   "calc": {
+    "checks": 2,
+    "status": "ok",
+    "warn": []
+   },
+   "chart": {
+    "checks": 2,
+    "status": "warn",
+    "warn": [
+     {
+      "key": "reference_price",
+      "vars": {}
+     }
+    ]
+   },
+   "hours": {
+    "checks": 2,
+    "status": "warn",
+    "warn": [
+     {
+      "key": "hours_partial",
+      "vars": {
+       "n": "0",
+       "total": "24"
+      }
+     }
+    ]
+   },
+   "live": {
+    "checks": 1,
+    "status": "ok",
+    "warn": []
+   },
+   "paper": {
+    "checks": 7,
+    "status": "warn",
+    "warn": [
+     {
+      "key": "spread_partial",
+      "vars": {
+       "n": "8",
+       "total": "24"
+      }
+     }
+    ]
+   },
+   "replay": {
+    "checks": 14,
+    "status": "warn",
+    "warn": [
+     {
+      "key": "replay_depth_kraken",
+      "vars": {
+       "n": "720"
+      }
+     }
+    ]
+   },
+   "search": {
+    "checks": 1,
+    "status": "ok",
+    "warn": []
+   },
+   "timeframes": {
+    "checks": 3,
+    "status": "ok",
+    "warn": []
+   }
+  },
+  "gate": {
+   "calc": {
+    "checks": 1,
+    "status": "ok",
+    "warn": []
+   },
+   "chart": {
+    "checks": 2,
+    "status": "ok",
+    "warn": []
+   },
+   "hours": {
+    "reason": "always_open",
+    "status": "na"
+   },
+   "live": {
+    "checks": 1,
+    "status": "ok",
+    "warn": []
+   },
+   "paper": {
+    "checks": 2,
+    "status": "ok",
+    "warn": []
+   },
+   "replay": {
+    "checks": 1,
+    "status": "ok",
+    "warn": []
+   },
+   "search": {
+    "checks": 1,
+    "status": "ok",
+    "warn": []
+   },
+   "timeframes": {
+    "checks": 1,
+    "status": "ok",
+    "warn": []
+   }
+  },
+  "hyperliquid": {
+   "calc": {
+    "checks": 1,
+    "status": "ok",
+    "warn": []
+   },
+   "chart": {
+    "checks": 2,
+    "status": "ok",
+    "warn": []
+   },
+   "hours": {
+    "reason": "always_open",
+    "status": "na"
+   },
+   "live": {
+    "checks": 1,
+    "status": "ok",
+    "warn": []
+   },
+   "paper": {
+    "checks": 2,
+    "status": "ok",
+    "warn": []
+   },
+   "replay": {
+    "checks": 1,
+    "status": "ok",
+    "warn": []
+   },
+   "search": {
+    "checks": 1,
+    "status": "ok",
+    "warn": []
+   },
+   "timeframes": {
+    "checks": 1,
+    "status": "ok",
+    "warn": []
+   }
+  },
+  "icmarkets": {
+   "calc": {
+    "checks": 2,
+    "status": "ok",
+    "warn": []
+   },
+   "chart": {
+    "checks": 4,
+    "status": "warn",
+    "warn": [
+     {
+      "key": "reference_price",
+      "vars": {}
+     }
+    ]
+   },
+   "hours": {
+    "checks": 2,
+    "status": "warn",
+    "warn": [
+     {
+      "key": "hours_partial",
+      "vars": {
+       "n": "19",
+       "total": "24"
+      }
+     }
+    ]
+   },
+   "live": {
+    "checks": 2,
+    "status": "ok",
+    "warn": []
+   },
+   "paper": {
+    "checks": 14,
+    "status": "warn",
+    "warn": [
+     {
+      "key": "spread_partial",
+      "vars": {
+       "n": "4",
+       "total": "24"
+      }
+     },
+     {
+      "key": "comm_partial",
+      "vars": {
+       "n": "17",
+       "total": "24"
+      }
+     }
+    ]
+   },
+   "replay": {
+    "checks": 14,
+    "status": "warn",
+    "warn": [
+     {
+      "key": "replay_depth_kraken",
+      "vars": {
+       "n": "720"
+      }
+     }
+    ]
+   },
+   "search": {
+    "checks": 1,
+    "status": "ok",
+    "warn": []
+   },
+   "timeframes": {
+    "checks": 6,
+    "status": "ok",
+    "warn": []
+   }
+  },
+  "mexc": {
+   "calc": {
+    "checks": 1,
+    "status": "ok",
+    "warn": []
+   },
+   "chart": {
+    "checks": 3,
+    "status": "warn",
+    "warn": [
+     {
+      "key": "history_other",
+      "vars": {
+       "src": "OKX"
+      }
+     }
+    ]
+   },
+   "hours": {
+    "reason": "always_open",
+    "status": "na"
+   },
+   "live": {
+    "checks": 1,
+    "status": "ok",
+    "warn": []
+   },
+   "paper": {
+    "checks": 2,
+    "status": "ok",
+    "warn": []
+   },
+   "replay": {
+    "checks": 1,
+    "reason": "no_history",
+    "status": "no"
+   },
+   "search": {
+    "checks": 1,
+    "status": "ok",
+    "warn": []
+   },
+   "timeframes": {
+    "checks": 1,
+    "status": "ok",
+    "warn": []
+   }
+  },
+  "okx": {
+   "calc": {
+    "checks": 1,
+    "status": "ok",
+    "warn": []
+   },
+   "chart": {
+    "checks": 2,
+    "status": "ok",
+    "warn": []
+   },
+   "hours": {
+    "reason": "always_open",
+    "status": "na"
+   },
+   "live": {
+    "checks": 1,
+    "status": "ok",
+    "warn": []
+   },
+   "paper": {
+    "checks": 2,
+    "status": "ok",
+    "warn": []
+   },
+   "replay": {
+    "checks": 1,
+    "status": "ok",
+    "warn": []
+   },
+   "search": {
+    "checks": 1,
+    "status": "ok",
+    "warn": []
+   },
+   "timeframes": {
+    "checks": 1,
+    "status": "ok",
+    "warn": []
+   }
+  },
+  "pepperstone": {
+   "calc": {
+    "checks": 2,
+    "status": "ok",
+    "warn": []
+   },
+   "chart": {
+    "checks": 4,
+    "status": "warn",
+    "warn": [
+     {
+      "key": "reference_price",
+      "vars": {}
+     }
+    ]
+   },
+   "hours": {
+    "checks": 2,
+    "status": "warn",
+    "warn": [
+     {
+      "key": "hours_partial",
+      "vars": {
+       "n": "0",
+       "total": "24"
+      }
+     }
+    ]
+   },
+   "live": {
+    "checks": 2,
+    "status": "ok",
+    "warn": []
+   },
+   "paper": {
+    "checks": 14,
+    "status": "warn",
+    "warn": [
+     {
+      "key": "spread_partial",
+      "vars": {
+       "n": "2",
+       "total": "24"
+      }
+     },
+     {
+      "key": "comm_partial",
+      "vars": {
+       "n": "18",
+       "total": "24"
+      }
+     }
+    ]
+   },
+   "replay": {
+    "checks": 14,
+    "status": "warn",
+    "warn": [
+     {
+      "key": "replay_depth_kraken",
+      "vars": {
+       "n": "720"
+      }
+     }
+    ]
+   },
+   "search": {
+    "checks": 1,
+    "status": "ok",
+    "warn": []
+   },
+   "timeframes": {
+    "checks": 6,
+    "status": "ok",
+    "warn": []
+   }
+  },
+  "vtmarkets": {
+   "calc": {
+    "checks": 2,
+    "status": "ok",
+    "warn": []
+   },
+   "chart": {
+    "checks": 2,
+    "status": "warn",
+    "warn": [
+     {
+      "key": "reference_price",
+      "vars": {}
+     }
+    ]
+   },
+   "hours": {
+    "checks": 2,
+    "status": "warn",
+    "warn": [
+     {
+      "key": "hours_partial",
+      "vars": {
+       "n": "0",
+       "total": "24"
+      }
+     }
+    ]
+   },
+   "live": {
+    "checks": 1,
+    "status": "ok",
+    "warn": []
+   },
+   "paper": {
+    "checks": 7,
+    "status": "warn",
+    "warn": [
+     {
+      "key": "spread_partial",
+      "vars": {
+       "n": "1",
+       "total": "24"
+      }
+     },
+     {
+      "key": "comm_partial",
+      "vars": {
+       "n": "16",
+       "total": "24"
+      }
+     }
+    ]
+   },
+   "replay": {
+    "checks": 14,
+    "status": "warn",
+    "warn": [
+     {
+      "key": "replay_depth_kraken",
+      "vars": {
+       "n": "720"
+      }
+     }
+    ]
+   },
+   "search": {
+    "checks": 1,
+    "status": "ok",
+    "warn": []
+   },
+   "timeframes": {
+    "checks": 3,
+    "status": "ok",
+    "warn": []
+   }
+  },
+  "xm": {
+   "calc": {
+    "checks": 2,
+    "status": "ok",
+    "warn": []
+   },
+   "chart": {
+    "checks": 2,
+    "status": "warn",
+    "warn": [
+     {
+      "key": "reference_price",
+      "vars": {}
+     }
+    ]
+   },
+   "hours": {
+    "checks": 2,
+    "status": "warn",
+    "warn": [
+     {
+      "key": "hours_partial",
+      "vars": {
+       "n": "0",
+       "total": "24"
+      }
+     }
+    ]
+   },
+   "live": {
+    "checks": 1,
+    "status": "ok",
+    "warn": []
+   },
+   "paper": {
+    "checks": 7,
+    "status": "warn",
+    "warn": [
+     {
+      "key": "spread_partial",
+      "vars": {
+       "n": "0",
+       "total": "24"
+      }
+     },
+     {
+      "key": "comm_partial",
+      "vars": {
+       "n": "0",
+       "total": "24"
+      }
+     }
+    ]
+   },
+   "replay": {
+    "checks": 14,
+    "status": "warn",
+    "warn": [
+     {
+      "key": "replay_depth_kraken",
+      "vars": {
+       "n": "720"
+      }
+     }
+    ]
+   },
+   "search": {
+    "checks": 1,
+    "status": "ok",
+    "warn": []
+   },
+   "timeframes": {
+    "checks": 3,
+    "status": "ok",
+    "warn": []
+   }
+  }
+ },
+ "ran": "2026-12-11T12:04:28Z",
+ "suite": "tests/browser_v310.py"
+}

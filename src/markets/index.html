@@ -36,6 +36,7 @@ header{border-bottom:1px solid var(--line);background:linear-gradient(180deg,#10
 main{padding:28px 0 48px}
 h1{font-size:clamp(28px,4vw,40px);margin:0 0 10px;letter-spacing:-.01em}
 .lead{color:var(--muted);margin:0 0 16px;max-width:720px}
+.brokers-cta{margin:0 0 20px;font-size:14px}.brokers-cta a{color:var(--accent,#35C982);font-weight:600}
 .disclaimer{background:rgba(245,158,11,.1);border:1px solid var(--warn);color:#FDE68A;border-radius:12px;padding:12px 14px;margin:0 0 22px;font-size:14px}
 .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
 @media(max-width:860px){.grid{grid-template-columns:1fr}}
@@ -115,6 +116,7 @@ footer a{color:var(--ink)}
   <p class="disclaimer" data-i18n="disclaimer">Information only. No signals, no investment advice. Highs/lows are past values, not a prediction. Headlines link to external sources that Lotwise does not verify.</p>
   <p id="newsStale" class="news-stale" hidden data-i18n="newsStale">News may be out of date</p>
   <div id="fxMarkets" class="fx-markets" hidden></div>
+  <p class="brokers-cta"><a href="../brokers/" data-i18n="brokersCta">Forex, gold, indices and shares for CFD practice: see which brokers and exchanges work in Lotwise →</a></p>
 
   <div class="grid">
     <article class="mcard" data-market="BTC"><h2>BTC/USDT</h2><div class="m-body"><p class="lw-state lw-state-loading" role="status"><span class="lw-spin" aria-hidden="true"></span><span data-i18n="loading">Loading…</span></p></div></article>
@@ -142,6 +144,7 @@ footer a{color:var(--ink)}
 <script>
 const T = {
   en: {
+    brokersCta: "Forex, gold, indices and shares for CFD practice: see which brokers and exchanges work in Lotwise →",
     barsCaption: "Avg on BTC-up vs BTC-down days",
     scatterCaption: "BTC daily change (x) vs coin (y)",
     onBtcDown: "On days BTC fell: coin avg",
@@ -228,6 +231,7 @@ const T = {
     langAria: "Language"
   },
   de: {
+    brokersCta: "Forex, Gold, Indizes und Aktien zum CFD-Üben: welche Broker und Börsen in Lotwise funktionieren →",
     barsCaption: "Ø an BTC-Plus- vs. BTC-Minus-Tagen",
     scatterCaption: "BTC-Tagesänderung (x) gegen Coin (y)",
     onBtcDown: "An Tagen mit BTC-Minus: Coin Ø",
@@ -314,6 +318,7 @@ const T = {
     langAria: "Sprache"
   },
   tr: {
+    brokersCta: "CFD pratiği için forex, altın, endeksler ve hisseler: Lotwise'da hangi aracı kurumlar ve borsalar çalışıyor →",
     barsCaption: "BTC+ günleri vs BTC− günleri ort.",
     scatterCaption: "BTC günlük değişim (x) / coin (y)",
     onBtcDown: "BTC düştüğü günlerde: coin ort.",
@@ -400,6 +405,7 @@ const T = {
     langAria: "Dil"
   },
   ar: {
+    brokersCta: "الفوركس والذهب والمؤشرات والأسهم للتدرّب على CFD: اعرف أي الوسطاء والمنصات تعمل في Lotwise ←",
     barsCaption: "المتوسط في أيام صعود/هبوط BTC",
     scatterCaption: "تغيّر BTC اليومي (x) مقابل العملة (y)",
     onBtcDown: "في أيام هبوط BTC: متوسط العملة",
@@ -508,6 +514,7 @@ const T = {
     refuse: "لا يقدّم Lotwise توصيات تداول أو إشارات. يمكنني أن أشرح كيف تحسب مخاطرتك بدلًا من ذلك."
   },
   es: {
+    brokersCta: "Forex, oro, índices y acciones para practicar CFD: qué brókers y exchanges funcionan en Lotwise →",
     barsCaption: "Media en días BTC+ vs BTC−",
     scatterCaption: "Cambio diario BTC (x) vs coin (y)",
     onBtcDown: "En días con BTC a la baja: media del coin",
@@ -616,6 +623,7 @@ const T = {
     refuse: "Lotwise no da recomendaciones ni señales de trading. Puedo explicarte cómo calcular tu riesgo."
   },
   ru: {
+    brokersCta: "Форекс, золото, индексы и акции для практики CFD: какие брокеры и биржи работают в Lotwise →",
     barsCaption: "Среднее в дни BTC+ vs BTC−",
     scatterCaption: "Дневное изменение BTC (x) против монеты (y)",
     onBtcDown: "В дни падения BTC: среднее по монете",
@@ -724,6 +732,7 @@ const T = {
     refuse: "Lotwise не даёт торговых рекомендаций и сигналов. Могу объяснить, как рассчитать риск."
   },
   pt: {
+    brokersCta: "Forex, ouro, índices e ações para praticar CFD: quais brokers e exchanges funcionam na Lotwise →",
     barsCaption: "Média em dias BTC+ vs BTC−",
     scatterCaption: "Variação diária BTC (x) vs moeda (y)",
     onBtcDown: "Em dias de queda do BTC: média da moeda",

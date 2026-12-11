@@ -388,6 +388,20 @@ export const PAGE_SPECS = [
     },
   },
   {
+    src: path.join("brokers", "index.html"),
+    key: "brokers",
+    enPath: "/brokers/",
+    meta: {
+      en: { title: "Lotwise – Brokers & exchanges", description: "Which crypto exchanges and CFD/forex brokers work in Lotwise – compatibility from automated tests, broker profiles with sources. Not affiliated, no real orders." },
+      de: { title: "Lotwise – Broker & Börsen", description: "Welche Krypto-Börsen und CFD-/Forex-Broker in Lotwise funktionieren – Kompatibilität aus automatischen Tests, Broker-Profile mit Quellen. Keine Verbindung, keine echten Orders." },
+      tr: { title: "Lotwise – Aracı kurumlar ve borsalar", description: "Lotwise'da hangi kripto borsaları ve CFD/forex aracı kurumları çalışıyor – otomatik testlerden uyumluluk, kaynaklı profiller. Bağlantı yok, gerçek emir yok." },
+      ar: { title: "Lotwise – الوسطاء والمنصات", description: "أي منصات العملات الرقمية ووسطاء العقود مقابل الفروقات والفوركس تعمل في Lotwise – توافق من اختبارات آلية وملفات بمصادر. غير تابع، بلا أوامر حقيقية." },
+      es: { title: "Lotwise – Brókers y exchanges", description: "Qué exchanges cripto y brókers de CFD/forex funcionan en Lotwise: compatibilidad según pruebas automáticas y perfiles con fuentes. Sin afiliación ni órdenes reales." },
+      ru: { title: "Lotwise – Брокеры и биржи", description: "Какие криптобиржи и CFD/форекс-брокеры работают в Lotwise – совместимость по автотестам, профили с источниками. Без партнёрства и реальных ордеров." },
+      pt: { title: "Lotwise – Brokers e exchanges", description: "Quais exchanges de cripto e brokers de CFD/forex funcionam no Lotwise – compatibilidade por testes automáticos, perfis com fontes. Sem afiliação, sem ordens reais." },
+    },
+  },
+  {
     src: path.join("kontakt", "index.html"),
     key: "kontakt",
     enPath: "/kontakt/",

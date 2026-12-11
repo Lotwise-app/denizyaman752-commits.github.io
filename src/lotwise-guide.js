@@ -31,7 +31,7 @@
   var page = (function () {
     var p = location.pathname.replace(/^\/(de|tr|ar|es|ru|pt)(\/|$)/, "/");
     if (p === "/" || p === "/index.html") return "home";
-    var m = /^\/(calculator|trade|journal|markets|news|pro|teacher|learn|kontakt|datenschutz)\//.exec(p);
+    var m = /^\/(calculator|trade|journal|markets|news|pro|teacher|learn|kontakt|datenschutz|brokers)\//.exec(p);
     if (!m) return "other";
     return { calculator: "calc", trade: "practice", kontakt: "contact", datenschutz: "privacy" }[m[1]] || m[1];
   })();
@@ -183,8 +183,8 @@
 
   /* ───────────── global search ───────────── */
   var PAGES = [["calc", "calculator/"], ["trade", "trade/"], ["journal", "journal/"], ["learn", "learn/"], ["markets", "markets/"], ["news", "news/"],
-    ["pro", "pro/"], ["teacher", "teacher/"], ["contact", "kontakt/"], ["privacy", "datenschutz/"]];
-  var FEATURES = [["posSize", "calculator/"], ["proCalc", "calculator/#pro"], ["replay", "trade/#replay"], ["chartTools", "trade/"], ["overlay", "trade/?mode=replay&learn=1"],
+    ["pro", "pro/"], ["teacher", "teacher/"], ["contact", "kontakt/"], ["privacy", "datenschutz/"], ["brokers", "brokers/"]];
+  var FEATURES = [["posSize", "calculator/"], ["proCalc", "calculator/#pro"], ["cfdCalc", "calculator/#cfd"], ["cfdPractice", "trade/?ex=icmarkets&sym=EURUSD"], ["replay", "trade/#replay"], ["chartTools", "trade/"], ["overlay", "trade/?mode=replay&learn=1"],
     ["stats", "journal/#stats"], ["insights", "journal/#stats"], ["weekly", "journal/#review"], ["ruleBreaks", "journal/#stats"], ["csvImport", "journal/#pro"],
     ["funding", "pro/#funding"], ["oi", "pro/#oi"], ["corr", "pro/#corr"], ["calendar", "markets/#calHeading"], ["sessions", "markets/"],
     ["teacherTask", "teacher/#create"], ["teacherReview", "teacher/#review"], ["plan", "learn/6/#ch-6-3"], ["lexicon", "learn/#lexSearch"],

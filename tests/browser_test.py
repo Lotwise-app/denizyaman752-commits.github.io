@@ -2613,7 +2613,7 @@ def run_v200_pro():
 if _want("v2.0.0 pro"): print("=== v2.0.0 pro"); _safe(lambda: run_v200_pro())
 # ───────────── v2.1.0: onboarding, tours, connections, insights, weekly review, sample data, search, My data ─────────────
 V210_PAGES = ["", "calculator/", "trade/", "journal/", "learn/", "learn/1/", "learn/2/", "learn/3/", "learn/4/", "learn/5/", "learn/6/", "learn/7/",
-              "markets/", "news/", "pro/", "teacher/", "kontakt/", "datenschutz/"]
+              "markets/", "news/", "pro/", "teacher/", "kontakt/", "datenschutz/", "brokers/"]
 V210_LANGS = ["", "de/", "tr/", "ar/", "es/", "ru/", "pt/"]
 V210_TOURS = {"calc": "calculator/", "practice": "trade/", "journal": "journal/", "markets": "markets/", "news": "news/", "pro": "pro/", "teacher": "teacher/", "learn": "learn/4/"}
 

@@ -105,7 +105,8 @@
     "sessAsia": "آسيا",
     "sessLondon": "لندن",
     "sessNewYork": "نيويورك",
-    "navTeacher": "للمعلّمين"
+    "navTeacher": "للمعلّمين",
+    "brokersCta": "الفوركس والذهب والمؤشرات والأسهم للتدرّب على CFD: اعرف أي الوسطاء والمنصات تعمل في Lotwise ←"
   },
   "es": {
     "navCalc": "Calculadora",
@@ -213,7 +214,8 @@
     "sessAsia": "Asia",
     "sessLondon": "Londres",
     "sessNewYork": "Nueva York",
-    "navTeacher": "Para profesores"
+    "navTeacher": "Para profesores",
+    "brokersCta": "Forex, oro, índices y acciones para practicar CFD: qué brókers y exchanges funcionan en Lotwise →"
   },
   "ru": {
     "navCalc": "Калькулятор",
@@ -321,7 +323,8 @@
     "sessAsia": "Азия",
     "sessLondon": "Лондон",
     "sessNewYork": "Нью-Йорк",
-    "navTeacher": "Для преподавателей"
+    "navTeacher": "Для преподавателей",
+    "brokersCta": "Форекс, золото, индексы и акции для практики CFD: какие брокеры и биржи работают в Lotwise →"
   },
   "pt": {
     "navCalc": "Calculadora",
@@ -429,6 +432,7 @@
     "sessAsia": "Ásia",
     "sessLondon": "Londres",
     "sessNewYork": "Nova York",
-    "navTeacher": "Para professores"
+    "navTeacher": "Para professores",
+    "brokersCta": "Forex, ouro, índices e ações para praticar CFD: quais brokers e exchanges funcionam na Lotwise →"
   }
 }

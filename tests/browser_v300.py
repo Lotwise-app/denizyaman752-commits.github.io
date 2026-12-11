@@ -10,11 +10,11 @@ import time
 from pathlib import Path
 
 PAGES = ["", "calculator/", "trade/", "journal/", "learn/", "learn/1/", "learn/2/", "learn/3/", "learn/4/", "learn/5/",
-         "learn/6/", "learn/7/", "markets/", "news/", "pro/", "teacher/", "kontakt/", "datenschutz/"]
+         "learn/6/", "learn/7/", "markets/", "news/", "pro/", "teacher/", "kontakt/", "datenschutz/", "brokers/"]
 LANGS = ["", "de/", "tr/", "ar/", "es/", "ru/", "pt/"]
 PALETTE = {"--lw-black": "#101412", "--lw-emerald": "#153D2B", "--lw-green": "#35C982", "--lw-grey": "#A1AAA3", "--lw-white": "#F2F4F2"}
 MAIN_NAV = ["home", "trade", "learn", "journal", "markets", "news", "teacher", "contact"]
-MORE_NAV = ["calc", "pro", "privacy"]
+MORE_NAV = ["calc", "brokers", "pro", "privacy"]
 EXTERNAL = ["https://fapi.binance.com/**", "https://www.okx.com/**", "https://api.bybit.com/**", "https://api.bitget.com/**",
             "https://api.gateio.ws/**", "https://api.hyperliquid.xyz/**", "https://data-api.binance.vision/**",
             "https://api.frankfurter.dev/**", "https://api.frankfurter.app/**", "https://api.mexc.com/**",
@@ -59,7 +59,7 @@ def run_v300(pw, BASE, check, route_apis, route_pro, FAKE_WS, art_dir=None):
                     pg.goto(BASE + "/" + lang + path, wait_until="load")
                     pg.wait_for_timeout(200)
                     ov = overflow(pg)
-                    hdr = pg.evaluate("!!document.querySelector('.lw-top .brand') && document.querySelectorAll('.lw-nav a[data-nav]').length === 11")
+                    hdr = pg.evaluate("!!document.querySelector('.lw-top .brand') && document.querySelectorAll('.lw-nav a[data-nav]').length === 12")
                     if ov > 1 or errs or not hdr:
                         bad.append((lang + path, ov, errs[:1], hdr))
             ctx.close()
@@ -130,7 +130,7 @@ def run_v300(pw, BASE, check, route_apis, route_pro, FAKE_WS, art_dir=None):
         check(pg.get_attribute("#lwMenu", "role") == "dialog" and pg.get_attribute("#lwMenu", "aria-modal") == "true", f"{lang} drawer: dialog semantics")
         items = MAIN_NAV + MORE_NAV
         vis = pg.evaluate("(ids) => ids.map(id => { const a = document.querySelector('#lwMenu a[data-nav=' + id + ']'); if (!a) return 0; const r = a.getBoundingClientRect(); return r.width > 0 && r.top < innerHeight * 3 ? Math.round(r.height) : 0; })", items)
-        check(all(v >= 40 for v in vis), f"{lang} drawer: all 11 items incl. calculator + Pro, ≥ 40 px ({dict(zip(items, vis))})")
+        check(all(v >= 40 for v in vis), f"{lang} drawer: all 12 items incl. calculator + Pro, ≥ 40 px ({dict(zip(items, vis))})")
         check(pg.get_attribute("#lwMenu a[data-nav=journal]", "aria-current") == "page", f"{lang} drawer: active item marked")
         check(pg.is_visible("#lwMenu #langSelect") and pg.locator("#lwMenu #curSelect").count() == 1, f"{lang} drawer: language + currency inside")
         side = pg.evaluate("(() => { const r = document.getElementById('lwMenu').getBoundingClientRect(); return { l: Math.round(r.left), r: Math.round(innerWidth - r.right) }; })()")

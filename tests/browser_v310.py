@@ -9,8 +9,10 @@ the /brokers/ page and its compatibility table, 390/768/1440 px, Arabic RTL and 
 import json
 import math
 import re
+import time
 import urllib.parse as up
 from datetime import datetime, timezone
+from pathlib import Path
 
 REF_NOW = datetime(2026, 12, 9, 15, 0, tzinfo=timezone.utc)          # Wednesday, FX, metals, indices and US shares open
 REF_SAT = datetime(2026, 12, 12, 12, 0, tzinfo=timezone.utc)         # Saturday, all broker markets closed
@@ -24,6 +26,10 @@ KRAKEN_KEY = {"EURUSD": "ZEURZUSD", "GBPUSD": "ZGBPZUSD", "USDJPY": "ZUSDZJPY", 
 IV_MS = {"1": 60000, "5": 300000, "15": 900000, "60": 3600000, "240": 14400000, "1440": 86400000,
          "1m": 60000, "5m": 300000, "15m": 900000, "1h": 3600000, "4h": 14400000, "1d": 86400000}
 HDR = {"Access-Control-Allow-Origin": "*"}
+RESULTS_FILE = Path(__file__).resolve().parent / "_results" / "providers.json"
+CRYPTO = ["binance", "okx", "bybit", "bitget", "gate", "mexc", "bingx", "hyperliquid"]
+CFD_BROKERS = ["icmarkets", "pepperstone", "vtmarkets", "exness", "fpmarkets", "xm"]
+FEATURES = ["chart", "timeframes", "live", "paper", "replay", "calc", "search", "hours"]
 CALLS = {"kraken": 0, "hlxyz": 0}
 
 
@@ -114,6 +120,28 @@ def route_ref(ctx, route_apis, hyperliquid_fallback):
 
 def run_v310(pw, BASE, check, route_apis, hyperliquid, FAKE_WS, art_dir=None):
     b = pw.chromium.launch()
+    RES = {}
+
+    def entry(pid, feat):
+        return RES.setdefault(pid, {}).setdefault(feat, {"ok": True, "checks": 0, "warn": [], "unsupported": None})
+
+    def pc(pid, feat, cond, msg):
+        """check() that also records the outcome for the /brokers/ compatibility table."""
+        check(cond, msg)
+        e = entry(pid, feat)
+        e["checks"] += 1
+        e["ok"] = e["ok"] and bool(cond)
+
+    def warn(pid, feat, key, **vars):
+        e = entry(pid, feat)
+        if not any(w["key"] == key for w in e["warn"]):
+            e["warn"].append({"key": key, "vars": {k: str(v) for k, v in vars.items()}})
+
+    def unsupported(pid, feat, key):
+        entry(pid, feat)["unsupported"] = key
+
+    def not_applicable(pid, feat, key):
+        entry(pid, feat)["na"] = key
 
     def overflow(pg):
         return pg.evaluate("document.documentElement.scrollWidth - document.documentElement.clientWidth")
@@ -126,7 +154,8 @@ def run_v310(pw, BASE, check, route_apis, hyperliquid, FAKE_WS, art_dir=None):
                             "localStorage.setItem('tc_lang_chosen','1');localStorage.setItem('lw_migrate_hint_seen','1');"
                             "localStorage.setItem('lw_install_dismiss_until', String(Date.now() + 864e5));}catch(e){}" + init)
         pg = ctx.new_page()
-        pg.clock.install(time=when)
+        if when is not None:
+            pg.clock.install(time=when)
         errs = []
         pg.on("pageerror", lambda e: errs.append(str(e)))
         pg.on("dialog", lambda d: d.accept())
@@ -175,13 +204,37 @@ def run_v310(pw, BASE, check, route_apis, hyperliquid, FAKE_WS, art_dir=None):
         pick(pg, ex, sym, acct)
         tag = f"{ex} {sym}"
         n = pg.evaluate("chart.data.length")
-        check(n >= 200, f"v310 {tag}: chart has reference candles ({n})")
+        pc(ex, "chart", n >= 200, f"v310 {tag}: chart has reference candles ({n})")
         info = pg.inner_text("#cfdInfo")
-        check(("Kraken" in info or "Hyperliquid" in info) and "not your broker" in info.lower(), f"v310 {tag}: reference-price label shown")
+        pc(ex, "chart", ("Kraken" in info or "Hyperliquid" in info) and "not your broker" in info.lower(), f"v310 {tag}: reference-price label shown")
+        if not RES.get(ex, {}).get("_profile"):
+            RES.setdefault(ex, {})["_profile"] = True
+            cov = pg.evaluate("""(ex) => {
+              const br = LotwiseBrokers.broker(ex), out = { spread: 0, hours: 0, comm: 0, n: LotwiseBrokers.SYMBOLS.length };
+              LotwiseBrokers.SYMBOLS.forEach(s => {
+                const specs = br.accounts.map(a => LotwiseCfd.resolve(ex, a.id, s.id, { accCcy: 'USD' }));
+                if (specs.some(x => x.spread.basis === 'broker')) out.spread++;
+                if (specs[0].hoursBasis === 'broker') out.hours++;
+                if (specs.every(x => x.comm.basis === 'broker')) out.comm++;
+              });
+              return out;
+            }""", ex)
+            if cov["spread"] < cov["n"]:
+                warn(ex, "paper", "spread_partial", n=cov["spread"], total=cov["n"])
+            if cov["comm"] < cov["n"]:
+                warn(ex, "paper", "comm_partial", n=cov["comm"], total=cov["n"])
+            if cov["hours"] < cov["n"]:
+                warn(ex, "hours", "hours_partial", n=cov["hours"], total=cov["n"])
+            warn(ex, "chart", "reference_price")
         for tf in ("1m", "15m", "1h"):
             pg.select_option("#tf", tf); wait_live(pg); pg.wait_for_timeout(200)
-            check(pg.evaluate("chart.data.length") >= 200, f"v310 {tag}: timeframe {tf} loads")
+            pc(ex, "timeframes", pg.evaluate("chart.data.length") >= 200, f"v310 {tag}: timeframe {tf} loads")
         pg.select_option("#tf", "5m"); wait_live(pg); pg.wait_for_timeout(200)
+        m0 = pg.evaluate("chart.data[chart.data.length-1].c")
+        d = pg.evaluate("(s) => LotwiseBrokers.symbol(s).digits", sym)
+        pushp = round(m0 * 1.0001, d)
+        push_tick(pg, sym, pushp, m0)
+        pc(ex, "live", abs(float(pg.evaluate("chart.data[chart.data.length-1].c")) - pushp) < 1e-9, f"v310 {tag}: live WebSocket tick updates the chart ({pushp})")
         if ex == "pepperstone" and sym == "US500":
             pg.fill("#cfdSpread", "0,4"); pg.press("#cfdSpread", "Tab"); pg.wait_for_timeout(100)
             check("0.4" in pg.inner_text("#cfdInfo") or "0,4" in pg.inner_text("#cfdInfo"), f"v310 {tag}: own spread is used and shown")
@@ -191,26 +244,26 @@ def run_v310(pw, BASE, check, route_apis, hyperliquid, FAKE_WS, art_dir=None):
         pg.fill("#osl", f"{mid * 0.99:.5f}"); pg.fill("#otp", f"{mid * 1.02:.5f}")
         pg.click("#osize"); pg.wait_for_timeout(150)
         lots = float(pg.input_value("#oqty").replace(",", ".") or 0)
-        check(lots > 0, f"v310 {tag}: size by risk gives lots ({lots})")
+        pc(ex, "paper", lots > 0, f"v310 {tag}: size by risk gives lots ({lots})")
         summ = pg.inner_text("#osum")
-        check("Spread" in summ and ("Commission" in summ or "commission" in summ), f"v310 {tag}: order summary lists spread and commission")
+        pc(ex, "paper", "Spread" in summ and ("Commission" in summ or "commission" in summ), f"v310 {tag}: order summary lists spread and commission")
         pg.click("[data-side=LONG]"); pg.click("#oplace"); pg.wait_for_timeout(250)
         pos = pg.evaluate("acc.live.position")
-        check(pos is not None and pos.get("cfd") is not None, f"v310 {tag}: CFD long opened ({'' if pos else pg.inner_text('#omsg')[:120]})")
+        pc(ex, "paper", pos is not None and pos.get("cfd") is not None, f"v310 {tag}: CFD long opened ({'' if pos else pg.inner_text('#omsg')[:120]})")
         if not pos:
             ctx.close(); continue
         if pos:
             if spread > 0:
-                check(float(pos["entry"]) > mid, f"v310 {tag}: long fills at ask above mid ({pos['entry']} > {mid})")
+                pc(ex, "paper", float(pos["entry"]) > mid, f"v310 {tag}: long fills at ask above mid ({pos['entry']} > {mid})")
             else:
-                check(abs(float(pos["entry"]) - mid) < 1e-9, f"v310 {tag}: no published spread → fills at mid ({pos['entry']})")
+                pc(ex, "paper", abs(float(pos["entry"]) - mid) < 1e-9, f"v310 {tag}: no published spread → fills at mid ({pos['entry']})")
             card = pg.inner_text("#posCard")
-            check("Swap" in card and "lot" in card.lower(), f"v310 {tag}: position shows lots and 'swap not modelled'")
+            pc(ex, "paper", "Swap" in card and "lot" in card.lower(), f"v310 {tag}: position shows lots and 'swap not modelled'")
         pg.click("#pclose"); pg.wait_for_timeout(250)
         tr = pg.evaluate("acc.live.trades[acc.live.trades.length-1]")
-        check(tr is not None and tr.get("lots") is not None and (float(tr.get("net", 0)) < 0 if costs else float(tr.get("net", 1)) == 0),
+        pc(ex, "paper", tr is not None and tr.get("lots") is not None and (float(tr.get("net", 0)) < 0 if costs else float(tr.get("net", 1)) == 0),
               f"v310 {tag}: immediate close costs exactly spread + commission ({tr and tr.get('net')})")
-        check(pg.evaluate("localStorage.getItem('lw_acc_cfd_live') !== null"), f"v310 {tag}: CFD account stored under its own key")
+        pc(ex, "paper", pg.evaluate("localStorage.getItem('lw_acc_cfd_live') !== null"), f"v310 {tag}: CFD account stored under its own key")
         check(errs == [], f"v310 {tag}: no page errors {errs[:2]}")
         ctx.close()
 
@@ -258,52 +311,68 @@ def run_v310(pw, BASE, check, route_apis, hyperliquid, FAKE_WS, art_dir=None):
     pg.fill("#symSearch", "btc"); pg.wait_for_timeout(150)
     pg.keyboard.press("Escape")
     check(pg.is_hidden("#symResults"), "v310 search: Escape closes the list")
+    for pid, q, sid in [(x, "eurusd", "EURUSD") for x in CFD_BROKERS] + [(x, "btc", "BTC") for x in CRYPTO]:
+        provs = pg.evaluate("""([q, id]) => { const r = LotwiseRef.search(q, { markets: Paper.MARKETS }).filter(x => x.id === id)[0]; return r ? r.providers : []; }""", [q, sid])
+        pc(pid, "search", pid in provs, f"v310 search {pid}: '{q}' lists this provider")
     check(errs == [], f"v310 search: no page errors {errs[:2]}")
     ctx.close()
 
-    # —— market closed: no orders, no fills ——
+    # —— market closed: no orders, no fills (every broker, Saturday) ——
     ctx, pg, errs = new_page(1440, when=REF_SAT)
     pg.goto(BASE + "/trade/", wait_until="domcontentloaded"); wait_live(pg)
-    pick(pg, "icmarkets", "EURUSD", "raw")
-    check("closed" in pg.inner_text("#cfdInfo").lower(), "v310 closed: info says market closed on Saturday")
-    pg.click("[data-side=LONG]"); pg.click("#oplace"); pg.wait_for_timeout(200)
-    check(pg.evaluate("acc.live.position") is None, "v310 closed: market order refused while closed")
+    for ex in CFD_BROKERS:
+        pick(pg, ex, "EURUSD")
+        pc(ex, "hours", "closed" in pg.inner_text("#cfdInfo").lower(), f"v310 closed {ex}: info says market closed on Saturday")
+        mid = pg.evaluate("chart.data[chart.data.length-1].c")
+        pg.click("[data-side=LONG]"); pg.fill("#osl", f"{mid - 0.002:.5f}"); pg.fill("#otp", ""); pg.fill("#oqty", "0.1")
+        pg.click("#oplace"); pg.wait_for_timeout(200)
+        pc(ex, "hours", pg.evaluate("acc.live.position") is None and pg.inner_text("#omsg").strip() != "", f"v310 closed {ex}: market order refused while closed")
     check(errs == [], f"v310 closed: no page errors {errs[:2]}")
     ctx.close()
 
     # —— replay on FX and on gold: steps, short, back, close ——
-    for ex, sym in (("icmarkets", "EURUSD"), ("pepperstone", "XAUUSD")):
+    for ex, sym in (("icmarkets", "EURUSD"), ("icmarkets", "XAUUSD"), ("pepperstone", "XAUUSD"), ("pepperstone", "AUDUSD"),
+                    ("vtmarkets", "GBPUSD"), ("vtmarkets", "USOIL"), ("exness", "US500"), ("exness", "EURJPY"),
+                    ("fpmarkets", "USDJPY"), ("fpmarkets", "NAS100"), ("xm", "XAGUSD"), ("xm", "EURGBP")):
         ctx, pg, errs = new_page(390)
         pg.goto(BASE + "/trade/", wait_until="domcontentloaded"); wait_live(pg)
         pick(pg, ex, sym)
         pg.click("#mode_replay"); pg.wait_for_timeout(200)
-        start = datetime.fromtimestamp((NOW_MS - 2 * 86400000) / 1000).strftime("%Y-%m-%dT%H:%M")
+        start = datetime.fromtimestamp((NOW_MS - 7 * 86400000) / 1000).strftime("%Y-%m-%dT%H:%M")
         pg.fill("#rstart", start); pg.click("#rload")
         pg.wait_for_function("document.getElementById('status').textContent.indexOf('Replay') === 0", timeout=15000)
-        check(pg.evaluate("replay.remaining()") > 10, f"v310 replay {sym}: future candles loaded but hidden")
+        moved = pg.is_visible("#exNote") and pg.evaluate("document.getElementById('exNote').textContent.length > 0")
+        src = pg.evaluate("(s) => LotwiseBrokers.symbol(s).ref.src", sym)
+        if moved:
+            warn(ex, "replay", "replay_depth_" + src, n=pg.evaluate("(s) => LotwiseRef.adapter.depth(s)", sym))
+        pc(ex, "replay", moved == (src == "kraken"), f"v310 replay {sym}: start 7 days back is {'moved (Kraken keeps 720 candles)' if src == 'kraken' else 'kept'}")
+        pc(ex, "replay", pg.evaluate("replay.remaining()") > 10, f"v310 replay {sym}: future candles loaded but hidden")
         n0 = pg.evaluate("chart.data.length")
         for _ in range(5):
             pg.click("#rstep"); pg.wait_for_timeout(40)
-        check(pg.evaluate("chart.data.length") == n0 + 5, f"v310 replay {sym}: 5 steps → 5 more candles")
+        pc(ex, "replay", pg.evaluate("chart.data.length") == n0 + 5, f"v310 replay {sym}: 5 steps → 5 more candles")
         mid = pg.evaluate("chart.data[chart.data.length-1].c")
         pg.click("[data-side=SHORT]")
         pg.fill("#osl", f"{mid * 1.004:.5f}"); pg.fill("#otp", f"{mid * 0.99:.5f}")
         pg.click("#osize"); pg.wait_for_timeout(100)
+        if float(pg.input_value("#oqty").replace(",", ".") or 0) == 0:
+            pg.fill("#oqty", pg.evaluate("cfdSpec().minLot.v"))
         pg.click("#oplace"); pg.wait_for_timeout(200)
         pos = pg.evaluate("acc.replay.position")
-        check(pos is not None and pos.get("side") == "SHORT" and float(pos["entry"]) < mid,
+        has_spread = float(pg.evaluate("cfdSpec().spread.v")) > 0
+        pc(ex, "replay", pos is not None and pos.get("side") == "SHORT" and (float(pos["entry"]) < mid if has_spread else abs(float(pos["entry"]) - mid) < 1e-9),
               f"v310 replay {sym}: short fills at bid ({pos and pos.get('entry')} < {mid}; {'' if pos else pg.inner_text('#omsg')[:120]})")
         if not pos:
             ctx.close(); continue
-        if sym == "EURUSD":
+        if ex == "icmarkets" and sym == "EURUSD":
             pg.evaluate("document.getElementById('chart').scrollIntoView({block:'start'})"); pg.wait_for_timeout(150)
             shot(pg, "v310-replay-fx-390")
         snap = pg.evaluate("JSON.stringify(acc.replay)")
         pg.click("#rstep"); pg.wait_for_timeout(60); pg.click("#rback"); pg.wait_for_timeout(60)
-        check(pg.evaluate("JSON.stringify(acc.replay)") == snap, f"v310 replay {sym}: back restores the account")
+        pc(ex, "replay", pg.evaluate("JSON.stringify(acc.replay)") == snap, f"v310 replay {sym}: back restores the account")
         pg.click("#pclose"); pg.wait_for_timeout(150)
-        check(pg.evaluate("acc.replay.trades.length") >= 1, f"v310 replay {sym}: trade closed")
-        check(pg.evaluate("localStorage.getItem('lw_acc_cfd_replay') !== null"), f"v310 replay {sym}: CFD replay account stored")
+        pc(ex, "replay", pg.evaluate("acc.replay.trades.length") >= 1, f"v310 replay {sym}: trade closed")
+        pc(ex, "replay", pg.evaluate("localStorage.getItem('lw_acc_cfd_replay') !== null"), f"v310 replay {sym}: CFD replay account stored")
         check(errs == [], f"v310 replay {sym}: no page errors {errs[:2]}")
         ctx.close()
 
@@ -363,6 +432,157 @@ def run_v310(pw, BASE, check, route_apis, hyperliquid, FAKE_WS, art_dir=None):
     check("JPY" in out and "EUR" in out and "Lots" in out, "v310 calc de: USDJPY in EUR account converts and is German")
     check(pg.inner_text("#tab_cfd").strip() == "CFD / Forex", "v310 calc de: tab label")
     check(errs == [], f"v310 calc de: no page errors {errs[:2]}")
+    ctx.close()
+
+    # —— calculator CFD tab: every broker gives lots for EURUSD and XAUUSD ——
+    ctx, pg, errs = new_page(1440, init="try{localStorage.removeItem('lw_cfd_calc');}catch(e){}")
+    pg.goto(BASE + "/calculator/#cfd", wait_until="domcontentloaded")
+    pg.wait_for_selector("#cfdOut .big", timeout=10000)
+    for ex in CFD_BROKERS:
+        for sym, e_, s_ in (("EURUSD", "1.08500", "1.08300"), ("XAUUSD", "2400.00", "2390.00")):
+            calc_set(pg, broker=ex, symbol=sym)
+            pg.wait_for_timeout(250)
+            calc_set(pg, entry=e_, stop=s_, tp="")
+            res = pg.evaluate("window.lwgCfdCalc")
+            ok = bool(res) and res["broker"] == ex and res["symbol"] == sym and float(res["lots"]) > 0
+            pc(ex, "calc", ok, f"v310 calc {ex} {sym}: lots {res and res['lots']}")
+    check(errs == [], f"v310 calc brokers: no page errors {errs[:2]}")
+    ctx.close()
+
+    # —— crypto exchanges (unchanged behaviour): chart, timeframe, live, paper, replay, calculator ——
+    for ex in CRYPTO:
+        ctx, pg, errs = new_page(1440, when=None)
+        pg.goto(BASE + "/trade/", wait_until="domcontentloaded")
+        pg.wait_for_function("document.getElementById('status').textContent.length > 0", timeout=15000)
+        if pg.input_value("#ex") != ex:
+            pg.select_option("#ex", ex)
+        try:
+            wait_live(pg, 20000)
+        except Exception:
+            pass
+        pg.wait_for_timeout(300)
+        n = pg.evaluate("chart.data.length")
+        pc(ex, "chart", n >= 50 and pg.input_value("#ex") == ex, f"v310 crypto {ex}: chart loads ({n} candles)")
+        caps = pg.evaluate("ex().capabilities")
+        if not caps.get("rest"):
+            hm = pg.evaluate("(() => { const m = activeHistMeta(); return m && m.source ? String(m.source) : ''; })()")
+            src_name = pg.evaluate("(id) => (Paper.EXCHANGES[id] || { name: id }).name", hm) if hm else ""
+            pc(ex, "chart", bool(src_name), f"v310 crypto {ex}: history borrowed from {src_name or '?'} (no public REST history)")
+            warn(ex, "chart", "history_other", src=src_name)
+        pg.select_option("#tf", "15m")
+        try:
+            wait_live(pg, 20000)
+        except Exception:
+            pass
+        pg.wait_for_timeout(300)
+        pc(ex, "timeframes", pg.evaluate("chart.data.length") >= 50, f"v310 crypto {ex}: timeframe 15m loads")
+        pg.select_option("#tf", "5m")
+        try:
+            wait_live(pg, 20000)
+        except Exception:
+            pass
+        pg.wait_for_timeout(300)
+        host = pg.evaluate("new URL(ex().wsUrl(base(), tf())).host")
+        pc(ex, "live", pg.evaluate("(h) => window.__ws.some(w => String(w.url).indexOf(h) >= 0)", host), f"v310 crypto {ex}: live WebSocket opened ({host})")
+        last = pg.evaluate("Number(lastPrice || chart.data[chart.data.length-1].c)")
+        pg.click("[data-side=LONG]"); pg.fill("#osl", f"{last * 0.97:.2f}"); pg.fill("#otp", f"{last * 1.05:.2f}")
+        pg.click("#osize"); pg.wait_for_timeout(100); pg.click("#oplace"); pg.wait_for_timeout(250)
+        pos = pg.evaluate("acc.live.position")
+        pc(ex, "paper", pos is not None and pos.get("exchange") == ex and pos.get("cfd") is None, f"v310 crypto {ex}: paper long opened ({'' if pos else pg.inner_text('#omsg')[:100]})")
+        if pos:
+            pg.click("#pclose"); pg.wait_for_timeout(250)
+            tr = pg.evaluate("acc.live.trades[acc.live.trades.length-1]")
+            pc(ex, "paper", tr is not None and float(tr["fees"]) > 0 and tr.get("lots") is None, f"v310 crypto {ex}: closed with exchange fees, no CFD fields")
+        if caps.get("replay"):
+            pg.click("#mode_replay"); pg.wait_for_timeout(200)
+            start = datetime.fromtimestamp(time.time() - 2 * 86400).strftime("%Y-%m-%dT%H:%M")
+            pg.fill("#rstart", start); pg.click("#rload")
+            try:
+                pg.wait_for_function("document.getElementById('status').textContent.indexOf('Replay') === 0", timeout=15000)
+                n0 = pg.evaluate("chart.data.length")
+                for _ in range(3):
+                    pg.click("#rstep"); pg.wait_for_timeout(40)
+                pc(ex, "replay", pg.evaluate("chart.data.length") == n0 + 3 and pg.evaluate("replay.remaining()") > 10, f"v310 crypto {ex}: replay loads and steps")
+            except Exception as e:
+                pc(ex, "replay", False, f"v310 crypto {ex}: replay loads ({str(e)[:80]})")
+        else:
+            unsupported(ex, "replay", "no_history")
+            pc(ex, "replay", pg.is_disabled("#mode_replay"), f"v310 crypto {ex}: Replay button disabled (no public history)")
+        not_applicable(ex, "hours", "always_open")
+        pc(ex, "chart", errs == [], f"v310 crypto {ex}: no page errors {errs[:2]}")
+        ctx.close()
+    ctx, pg, errs = new_page(1440, when=None)
+    pg.goto(BASE + "/calculator/", wait_until="domcontentloaded"); pg.wait_for_selector("#i_exchange")
+    for ex in CRYPTO:
+        has = pg.evaluate("(x) => [...document.querySelectorAll('#i_exchange option')].some(o => o.value === x)", ex)
+        if has:
+            pg.select_option("#i_exchange", ex); pg.wait_for_timeout(150)
+        pc(ex, "calc", has and pg.input_value("#i_feeIn") != "" and pg.query_selector("#out .big") is not None, f"v310 crypto {ex}: futures calculator preset")
+    ctx.close()
+
+    # —— results for the /brokers/ compatibility table (scripts/provider-status.mjs) ——
+    out = {"suite": "tests/browser_v310.py", "ran": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), "providers": {}}
+    for pid in CRYPTO + CFD_BROKERS:
+        row = {}
+        for feat in FEATURES:
+            e = RES.get(pid, {}).get(feat)
+            if not e:
+                row[feat] = {"status": "missing"}
+            elif e.get("na"):
+                row[feat] = {"status": "na", "reason": e["na"]}
+            elif not e["ok"]:
+                row[feat] = {"status": "fail", "checks": e["checks"]}
+            elif e["unsupported"]:
+                row[feat] = {"status": "no", "reason": e["unsupported"], "checks": e["checks"]}
+            else:
+                row[feat] = {"status": "warn" if e["warn"] else "ok", "checks": e["checks"], "warn": e["warn"]}
+        out["providers"][pid] = row
+    complete = all(v["status"] != "missing" for r in out["providers"].values() for v in r.values())
+    check(complete, "v310 results: every provider × feature was tested")
+    if complete:
+        RESULTS_FILE.parent.mkdir(parents=True, exist_ok=True)
+        RESULTS_FILE.write_text(json.dumps(out, indent=1, sort_keys=True) + "\n")
+
+    # —— /brokers/: compatibility table from the generated status file, 7 languages, RTL, no overflow ——
+    status = None
+    for lang in ("", "de/", "tr/", "ar/", "es/", "ru/", "pt/"):
+        for width in (390, 1440):
+            ctx, pg, errs = new_page(width, when=None)
+            pg.goto(f"{BASE}/{lang}brokers/", wait_until="domcontentloaded")
+            pg.wait_for_selector("#compatTable tbody tr[data-provider]", timeout=8000)
+            tag = f"v310 brokers {lang or 'en/'} {width}px"
+            if status is None:
+                status = pg.evaluate("LotwiseProviderStatus")
+            n = pg.evaluate("document.querySelectorAll('#compatTable tbody tr[data-provider]').length")
+            check(n == len(status["providers"]), f"{tag}: one row per provider ({n})")
+            cells = pg.evaluate("[...document.querySelectorAll('#compatTable td[data-status]')].map(td => td.closest('tr').dataset.provider + '|' + td.dataset.feat + '|' + td.dataset.status)")
+            want = [f"{p['id']}|{f}|{p['cells'][f]['s']}" for p in status["providers"] for f in status["features"]]
+            check(sorted(cells) == sorted(want), f"{tag}: every cell matches the generated test results")
+            check(pg.evaluate("[...document.querySelectorAll('#compatTable td[data-status]')].every(td => td.title && td.querySelector('.visually-hidden').textContent.trim())"),
+                  f"{tag}: every cell has a text label + tooltip")
+            warn_cells = sum(1 for c in want if c.endswith("|warn") or c.endswith("|no"))
+            check(pg.evaluate("document.querySelectorAll('#compatNotes li').length") == warn_cells, f"{tag}: every ⚠️/❌ has a reason")
+            check(pg.is_visible("#notAffiliated") and len(pg.inner_text("#notAffiliated")) > 30, f"{tag}: not-affiliated note visible")
+            check(pg.evaluate("document.querySelectorAll('#profilesList details').length") == 6, f"{tag}: six broker profiles")
+            check(pg.evaluate("document.querySelectorAll('#profilesList a[href^=\"https://\"]').length") > 20, f"{tag}: profile values link to sources")
+            check(pg.evaluate("document.querySelectorAll('#notAdded li').length") == 4, f"{tag}: four brokers listed as not added with reason")
+            check(not pg.evaluate("[...document.querySelectorAll('[data-i18n]')].some(e => /^[a-z]+[A-Z_][A-Za-z_]*$/.test(e.textContent.trim()))"), f"{tag}: no raw i18n keys")
+            if lang == "ar/":
+                check(pg.evaluate("document.documentElement.dir") == "rtl", f"{tag}: RTL")
+            check(overflow(pg) <= 1, f"{tag}: no overflow")
+            check(errs == [], f"{tag}: no page errors {errs[:2]}")
+            if art_dir and not lang and width == 390:
+                pg.locator("#compatWrap").screenshot(path=f"{art_dir}/v310-brokers-table-390.png")
+                pg.screenshot(path=f"{art_dir}/v310-brokers-page-390.png")
+            ctx.close()
+    ctx, pg, errs = new_page(390, when=None)
+    pg.goto(f"{BASE}/brokers/#pf_icmarkets", wait_until="domcontentloaded")
+    pg.wait_for_selector("#pf_icmarkets")
+    check(pg.evaluate("document.getElementById('pf_icmarkets').open"), "v310 brokers: #pf_ deep link opens the profile")
+    check("not verified" in pg.inner_text("#pf_icmarkets"), "v310 brokers: unverifiable values are marked not verified")
+    pg.goto(f"{BASE}/markets/", wait_until="domcontentloaded")
+    check(pg.query_selector('.brokers-cta a[href="../brokers/"]') is not None, "v310 markets links to /brokers/")
+    check(pg.query_selector('footer a[data-foot="brokers"]') is not None, "v310 footer links to /brokers/")
     ctx.close()
 
     # —— languages: de/tr/ar CFD texts, RTL, no overflow ——

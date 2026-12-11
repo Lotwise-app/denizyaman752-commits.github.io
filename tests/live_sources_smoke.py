@@ -89,6 +89,21 @@ WS = [
     ("bybit_ws", "Bybit WebSocket", "wss://stream.bybit.com/v5/public/linear",
      json.dumps({"op": "subscribe", "args": ["kline.1.BTCUSDT"]}),
      "m => m && m.topic && m.data && m.data[0] ? 'close ' + m.data[0].close : null"),
+    ("gate_ws", "Gate WebSocket", "wss://fx-ws.gateio.ws/v4/ws/usdt",
+     json.dumps({"time": NOW_MS // 1000, "channel": "futures.candlesticks", "event": "subscribe", "payload": ["1m", "BTC_USDT"]}),
+     "m => m && m.event === 'update' && m.result && m.result[0] ? 'close ' + m.result[0].c : null"),
+    ("bitget_ws", "Bitget WebSocket", "wss://ws.bitget.com/v2/ws/public",
+     json.dumps({"op": "subscribe", "args": [{"instType": "USDT-FUTURES", "channel": "candle1m", "instId": "BTCUSDT"}]}),
+     "m => m && m.data && m.data[0] && m.arg ? 'close ' + m.data[0][4] : null"),
+    ("mexc_ws", "MEXC WebSocket", "wss://contract.mexc.com/edge",
+     json.dumps({"method": "sub.kline", "param": {"symbol": "BTC_USDT", "interval": "Min1"}}),
+     "m => m && m.channel === 'push.kline' && m.data ? 'close ' + m.data.c : null"),
+    ("bingx_ws", "BingX WebSocket (gzip)", "wss://open-api-swap.bingx.com/swap-market",
+     json.dumps({"id": "1", "reqType": "sub", "dataType": "BTC-USDT@kline_1m"}),
+     "m => m && m.dataType && m.data && m.data[0] ? 'close ' + m.data[0].c : null"),
+    ("hl_ws", "Hyperliquid WebSocket (crypto)", "wss://api.hyperliquid.xyz/ws",
+     json.dumps({"method": "subscribe", "subscription": {"type": "candle", "coin": "BTC", "interval": "1m"}}),
+     "m => m && m.channel === 'candle' && m.data ? 'close ' + m.data.c : null"),
 ]
 
 REST_JS = """async ([method, url, body, pick]) => {
@@ -109,7 +124,15 @@ WS_JS = """([url, sub, pick]) => new Promise(res => {
   let ws; try { ws = new WebSocket(url); } catch (e) { return fin({ ok: false, status: 0, detail: String(e) }); }
   const f = (new Function('return ' + pick))();
   ws.onopen = () => { if (sub) ws.send(sub); };
-  ws.onmessage = (ev) => { let m = null; try { m = JSON.parse(ev.data); } catch (e) { return; } const d = f(m); if (d) fin({ ok: true, status: 101, detail: d }); };
+  ws.onmessage = async (ev) => {
+    let txt = ev.data;
+    if (typeof txt !== 'string') {
+      try { txt = await new Response(txt.stream().pipeThrough(new DecompressionStream('gzip'))).text(); } catch (e) { return; }
+    }
+    if (txt === 'Ping' || txt === 'ping') { try { ws.send('Pong'); } catch (e) {} return; }
+    let m = null; try { m = JSON.parse(txt); } catch (e) { return; }
+    const d = f(m); if (d) fin({ ok: true, status: 101, detail: d });
+  };
   ws.onerror = () => fin({ ok: false, status: 0, detail: 'websocket error' });
   ws.onclose = (e) => fin({ ok: false, status: e.code, detail: 'closed ' + e.code });
   setTimeout(() => fin({ ok: false, status: 0, detail: 'no message within 15 s' }), 15000);
@@ -128,6 +151,9 @@ def main():
             rows.append(r)
         for sid, name, url, sub, pick in WS:
             r = page.evaluate(WS_JS, [url, sub, pick])
+            if not r["ok"]:
+                r = page.evaluate(WS_JS, [url, sub, pick])
+                r["retried"] = True
             r.update(id=sid, name=name, kind="ws", url=url)
             rows.append(r)
         b.close()

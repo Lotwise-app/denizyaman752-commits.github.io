@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lotwise – Brokers &amp; exchanges</title>
+<meta name="description" content="Which crypto exchanges and CFD/forex brokers work in Lotwise – compatibility from automated tests, broker profiles with sources. Not affiliated, no real orders.">
+<link rel="canonical" href="https://lotwise-app.github.io/brokers/">
+<link rel="alternate" hreflang="en" href="https://lotwise-app.github.io/brokers/">
+<link rel="alternate" hreflang="de" href="https://lotwise-app.github.io/de/brokers/">
+<link rel="alternate" hreflang="tr" href="https://lotwise-app.github.io/tr/brokers/">
+<link rel="alternate" hreflang="ar" href="https://lotwise-app.github.io/ar/brokers/">
+<link rel="alternate" hreflang="es" href="https://lotwise-app.github.io/es/brokers/">
+<link rel="alternate" hreflang="ru" href="https://lotwise-app.github.io/ru/brokers/">
+<link rel="alternate" hreflang="pt-BR" href="https://lotwise-app.github.io/pt/brokers/">
+<link rel="alternate" hreflang="x-default" href="https://lotwise-app.github.io/brokers/">
+<style>
+:root{--bg:#101412;--panel:#151B18;--panel2:#1B2420;--line:#2A3630;--ink:#E4E8E5;--muted:#A1AAA3;--accent:#35C982;--warn:#F59E0B;--bad:#EF4444}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:1120px;margin:0 auto;padding:0 max(4vw,16px)}
+header{border-bottom:1px solid var(--line);padding:22px 0}
+main{padding:36px 0 48px}
+h1{font-size:clamp(28px,4vw,40px);margin:0 0 12px;letter-spacing:-.01em}
+h2{font-size:clamp(20px,2.6vw,26px);margin:36px 0 8px}
+h3{font-size:17px;margin:20px 0 8px}
+.lead{color:var(--muted);margin:0 0 18px;max-width:760px}
+.notice{background:rgba(53,201,130,.08);border:1px solid var(--accent);border-radius:12px;padding:12px 16px;margin:0 0 18px;max-width:760px}
+.cta{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 8px}
+.cta a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:10px;border:1px solid var(--accent);color:var(--ink);font-weight:600;text-decoration:none;background:rgba(53,201,130,.12)}
+.muted{color:var(--muted);font-size:14px}
+.tscroll{overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--line);border-radius:12px;background:var(--panel)}
+table.compat{border-collapse:separate;border-spacing:0;width:100%;min-width:760px;font-size:14px}
+.compat th,.compat td{position:relative;padding:9px 10px;border-bottom:1px solid var(--line);text-align:center;vertical-align:middle}
+.compat thead th{font-size:12px;color:var(--muted);font-weight:600;background:var(--panel2);position:sticky;top:0}
+.compat th[scope=row]{text-align:start;font-weight:600;white-space:nowrap;position:sticky;inset-inline-start:0;background:var(--panel);z-index:1}
+.compat thead th:first-child{position:sticky;inset-inline-start:0;z-index:2;text-align:start}
+.compat tr.grp th{background:var(--panel2);text-align:start;font-size:13px;color:var(--accent);position:static}
+.compat td .ic{font-size:17px;line-height:1}
+.compat th small{display:block;font-weight:400;color:var(--muted);font-size:11px;white-space:normal}
+.notes{margin:12px 0 0;padding:0;list-style:none;font-size:14px}
+.notes li{padding:6px 0;border-bottom:1px solid var(--line);color:var(--muted)}
+.notes b{color:var(--ink)}
+.how{margin:0;padding-inline-start:20px;color:var(--muted);max-width:820px}
+.how li{margin:0 0 6px}
+.srcs{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.pf .acct{margin:0 0 10px}.pf .acct ul{margin:4px 0 2px;padding-inline-start:18px}.pf .srcl{margin:2px 0 0;font-size:12px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px}
+.card h3{margin:0 0 6px}
+.card p{margin:0 0 6px;color:var(--muted);font-size:14px;overflow-wrap:anywhere}
+.card a{color:var(--ink)}
+details.pf{background:var(--panel);border:1px solid var(--line);border-radius:14px;margin:0 0 10px}
+details.pf>summary{cursor:pointer;padding:14px 16px;font-weight:700;min-height:44px;list-style:none;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+details.pf>summary::-webkit-details-marker{display:none}
+details.pf>summary small{color:var(--muted);font-weight:400}
+.pfbody{padding:0 16px 14px;font-size:14px}
+.pfbody dl{margin:0;display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr);gap:6px 14px}
+.pfbody dt{color:var(--muted)}
+.pfbody dd{margin:0;overflow-wrap:anywhere}
+.pfbody a{color:var(--ink)}
+.nv{color:var(--warn)}
+@media(max-width:560px){.pfbody dl{grid-template-columns:minmax(0,1fr)}.pfbody dt{margin-top:6px}}
+footer{border-top:1px solid var(--line);padding:22px 0 40px;color:var(--muted);font-size:14px}
+footer a{color:var(--ink)}
+</style>
+
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#101412">
+<link rel="icon" type="image/png" sizes="192x192" href="/img/icon-192.png">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<link rel="stylesheet" href="../lotwise-fonts.css">
+<link rel="stylesheet" href="../lotwise-rtl.css">
+<link rel="stylesheet" href="../lotwise-chrome.css">
+<link rel="stylesheet" href="../lotwise-theme.css">
+<style>.lang-select{appearance:none;background:var(--panel2,#1B2420);border:1px solid var(--line,#2A3630);border-radius:8px;color:var(--ink,#E4E8E5);padding:6px 28px 6px 10px;font:600 13px/1.2 Inter,system-ui,sans-serif;min-height:36px;cursor:pointer}.lang{background:transparent;border:0;padding:0}.visually-hidden{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);border:0}</style>
+</head>
+<body>
+<header>
+  <div class="wrap lw-hwrap"><!--LW_HEADER--></div>
+</header>
+<main class="wrap">
+  <h1 data-i18n="title">Brokers &amp; exchanges</h1>
+  <p class="lead" data-i18n="lead">Which providers work in Lotwise, and how well – straight from our automated tests. Crypto exchanges are connected live. CFD and forex brokers are profiles with neutral reference prices.</p>
+  <p class="notice" id="notAffiliated" data-i18n="noteText">Lotwise is not affiliated with any broker or exchange. No real orders, no account access, no API keys – everything stays in your browser.</p>
+  <p class="cta"><a href="../calculator/#cfd" data-i18n="ctaCalc">Open the CFD calculator →</a><a href="../trade/?from=calc&amp;ex=icmarkets&amp;sym=EURUSD" data-i18n="ctaTrade">Practise CFDs with virtual money →</a></p>
+
+  <section id="compat" aria-labelledby="compatTitle">
+  <h2 id="compatTitle" data-i18n="tableTitle">Compatibility</h2>
+  <p class="lead" data-i18n="tableLead">Every cell comes from an automated test, not from a promise. ✅ works · ⚠️ works with limits (reason below) · ❌ not available · — not needed.</p>
+  <p class="muted" id="testedLine"></p>
+  <div class="tscroll" id="compatWrap"><table class="compat" id="compatTable"></table></div>
+  <h3 data-i18n="notesTitle">Limits and reasons</h3>
+  <ul class="notes" id="compatNotes"></ul>
+  </section>
+
+  <h2 data-i18n="howTitle">How CFD and forex practice works</h2>
+  <ul class="how">
+    <li data-i18n="how1">Prices are reference prices from Kraken (forex) and Hyperliquid xyz (metals, oil, indices, shares) – not your broker's feed.</li>
+    <li data-i18n="how2">Spread and commission are simulated from the broker profile: you buy at the ask, sell at the bid and pay commission per lot and side.</li>
+    <li data-i18n="how3">Swap (overnight fee) is not modelled. Your broker charges or pays it in its platform.</li>
+    <li data-i18n="how4">Trading hours follow the broker's published hours. While the broker is closed, Lotwise does not fill orders.</li>
+    <li data-i18n="how5">Profit and loss are shown in USD. Other currencies are converted with reference rates from Kraken and the ECB (Frankfurter).</li>
+  </ul>
+
+  <h2 data-i18n="sourcesTitle">Data sources</h2>
+  <p class="lead" data-i18n="sourcesLead">Public, free and without an API key. Your browser loads them directly.</p>
+  <div class="srcs" id="sources"></div>
+
+  <h2 id="profiles" data-i18n="profilesTitle">Broker profiles</h2>
+  <p class="lead" data-i18n="profilesLead">Each value shows its source and the date we checked it. If we could not verify a value, it says “not verified” – Lotwise then uses a common value or 0, and you can enter your own.</p>
+  <div id="profilesList"></div>
+
+  <h2 data-i18n="notAddedTitle">Not added</h2>
+  <p class="lead" data-i18n="notAddedLead">These brokers were requested, but their data is not publicly readable, so we did not guess.</p>
+  <ul class="notes" id="notAdded"></ul>
+  <h3 data-i18n="missingTitle">Symbols not available</h3>
+  <p class="muted" id="missingSyms"></p>
+</main>
+<footer>
+  <div class="wrap">
+    <div>Lotwise v3.0.0 · <a href="../calculator/" data-i18n="navCalc">Calculator</a> · <a href="../trade/" data-i18n="navTrade">Practice</a> · <a href="../journal/" data-i18n="navJournal">Journal</a> · <a href="../learn/" data-i18n="navLearn">Learn</a> · <a href="../markets/" data-i18n="navMarkets">Markets today</a> · <a href="../news/" data-i18n="navNews">News</a> · <a href="../pro/" data-i18n="navPro">Pro data</a> · <!--LW_BROKERS--><a href="../teacher/" data-i18n="navTeacher">For teachers</a> · <a href="../kontakt/" data-i18n="navContact">Contact</a> · <a href="../datenschutz/" data-i18n="navPrivacy">Privacy</a> · <a href="https://github.com/denizyaman752-commits/trading-companion">GitHub</a> · <a href="https://github.com/denizyaman752-commits/trading-companion/issues" data-i18n="bug">Report a bug</a> · <a href="https://github.com/Lotwise-app/lotwise-app.github.io/issues/new?template=translation.yml" data-i18n="reportTranslation">Report a translation issue</a></div>
+  </div>
+</footer>
+<script>
+const T = {
+  en: {
+    navNews: "News",
+    navPro: "Pro data",
+    langAria: "Language",
+    navCalc: "Calculator",
+    navTrade: "Practice",
+    navJournal: "Journal",
+    navLearn: "Learn",
+    navMarkets: "Markets today",
+    navContact: "Contact",
+    navTeacher: "For teachers",
+    navPrivacy: "Privacy",
+    bug: "Report a bug",
+    reportTranslation: "Report a translation issue",
+    title: "Brokers & exchanges",
+    lead: "Which providers work in Lotwise, and how well – straight from our automated tests. Crypto exchanges are connected live. CFD and forex brokers are profiles with neutral reference prices.",
+    noteText: "Lotwise is not affiliated with any broker or exchange. No real orders, no account access, no API keys – everything stays in your browser.",
+    tableTitle: "Compatibility",
+    tableLead: "Every cell comes from an automated test, not from a promise. ✅ works · ⚠️ works with limits (reason below) · ❌ not available · — not needed.",
+    tested: "Browser tests with recorded data: {d}. Live check of the data sources: {l}.",
+    colProvider: "Provider",
+    notesTitle: "Limits and reasons",
+    howTitle: "How CFD and forex practice works",
+    how1: "Prices are reference prices from Kraken (forex) and Hyperliquid xyz (metals, oil, indices, shares) – not your broker's feed.",
+    how2: "Spread and commission are simulated from the broker profile: you buy at the ask, sell at the bid and pay commission per lot and side.",
+    how3: "Swap (overnight fee) is not modelled. Your broker charges or pays it in its platform.",
+    how4: "Trading hours follow the broker's published hours. While the broker is closed, Lotwise does not fill orders.",
+    how5: "Profit and loss are shown in USD. Other currencies are converted with reference rates from Kraken and the ECB (Frankfurter).",
+    sourcesTitle: "Data sources",
+    sourcesLead: "Public, free and without an API key. Your browser loads them directly.",
+    profilesTitle: "Broker profiles",
+    profilesLead: "Each value shows its source and the date we checked it. If we could not verify a value, it says “not verified” – Lotwise then uses a common value or 0, and you can enter your own.",
+    pfAccounts: "Account types and commission per lot and side",
+    pfCurrencies: "Account currencies",
+    pfLeverage: "Maximum leverage",
+    pfStopOut: "Stop-out level",
+    pfContract: "Contract size per lot",
+    pfSpreads: "Published spreads",
+    pfSwap: "Swap",
+    notAddedTitle: "Not added",
+    notAddedLead: "These brokers were requested, but their data is not publicly readable, so we did not guess.",
+    missingTitle: "Symbols not available",
+    ctaCalc: "Open the CFD calculator →",
+    ctaTrade: "Practise CFDs with virtual money →"
+  },
+  de: {
+    navNews: "News",
+    navPro: "Pro-Daten",
+    langAria: "Sprache",
+    navCalc: "Rechner",
+    navTrade: "Üben",
+    navJournal: "Journal",
+    navLearn: "Lernen",
+    navMarkets: "Markt heute",
+    navContact: "Kontakt",
+    navTeacher: "Für Lehrer",
+    navPrivacy: "Datenschutz",
+    bug: "Fehler melden",
+    reportTranslation: "Übersetzungsfehler melden",
+    title: "Broker & Börsen",
+    lead: "Welche Anbieter in Lotwise funktionieren und wie gut – direkt aus unseren automatischen Tests. Krypto-Börsen sind live angebunden. CFD- und Forex-Broker sind Profile mit neutralen Referenzkursen.",
+    noteText: "Lotwise ist mit keinem Broker und keiner Börse verbunden. Keine echten Orders, kein Kontozugriff, keine API-Schlüssel – alles bleibt in deinem Browser.",
+    tableTitle: "Kompatibilität",
+    tableLead: "Jede Zelle stammt aus einem automatischen Test, nicht aus einem Versprechen. ✅ funktioniert · ⚠️ mit Einschränkungen (Grund unten) · ❌ nicht verfügbar · — nicht nötig.",
+    tested: "Browser-Tests mit aufgezeichneten Daten: {d}. Live-Check der Datenquellen: {l}.",
+    colProvider: "Anbieter",
+    notesTitle: "Einschränkungen und Gründe",
+    howTitle: "So funktioniert das Üben mit CFDs und Forex",
+    how1: "Kurse sind Referenzkurse von Kraken (Forex) und Hyperliquid xyz (Metalle, Öl, Indizes, Aktien) – nicht der Feed deines Brokers.",
+    how2: "Spread und Kommission werden nach dem Broker-Profil simuliert: Du kaufst zum Ask, verkaufst zum Bid und zahlst Kommission pro Lot und Seite.",
+    how3: "Swap (Übernachtgebühr) ist nicht modelliert. Dein Broker berechnet oder zahlt ihn in seiner Plattform.",
+    how4: "Handelszeiten folgen den veröffentlichten Zeiten des Brokers. Solange der Broker geschlossen ist, führt Lotwise keine Orders aus.",
+    how5: "Gewinn und Verlust werden in USD angezeigt. Andere Währungen werden mit Referenzkursen von Kraken und der EZB (Frankfurter) umgerechnet.",
+    sourcesTitle: "Datenquellen",
+    sourcesLead: "Öffentlich, kostenlos und ohne API-Schlüssel. Dein Browser lädt sie direkt.",
+    profilesTitle: "Broker-Profile",
+    profilesLead: "Jeder Wert zeigt seine Quelle und das Prüfdatum. Konnten wir einen Wert nicht prüfen, steht dort „nicht verifiziert“ – Lotwise nutzt dann einen üblichen Wert oder 0, und du kannst deinen eigenen eintragen.",
+    pfAccounts: "Kontotypen und Kommission pro Lot und Seite",
+    pfCurrencies: "Kontowährungen",
+    pfLeverage: "Maximaler Hebel",
+    pfStopOut: "Stop-out-Level",
+    pfContract: "Kontraktgröße pro Lot",
+    pfSpreads: "Veröffentlichte Spreads",
+    pfSwap: "Swap",
+    notAddedTitle: "Nicht aufgenommen",
+    notAddedLead: "Diese Broker wurden gewünscht, aber ihre Daten sind nicht öffentlich lesbar – deshalb haben wir nichts geraten.",
+    missingTitle: "Nicht verfügbare Symbole",
+    ctaCalc: "CFD-Rechner öffnen →",
+    ctaTrade: "CFDs mit Spielgeld üben →"
+  },
+  tr: {
+    navNews: "Haberler",
+    navPro: "Pro veriler",
+    langAria: "Dil",
+    navCalc: "Hesaplayıcı",
+    navTrade: "Pratik",
+    navJournal: "Günlük",
+    navLearn: "Öğren",
+    navMarkets: "Piyasa bugün",
+    navContact: "İletişim",
+    navTeacher: "Eğitmenler için",
+    navPrivacy: "Gizlilik",
+    bug: "Hata bildir",
+    reportTranslation: "Çeviri hatası bildir",
+    title: "Aracı kurumlar ve borsalar",
+    lead: "Lotwise'da hangi sağlayıcıların ne kadar iyi çalıştığı – doğrudan otomatik testlerimizden. Kripto borsaları canlı bağlı. CFD ve forex aracı kurumları, tarafsız referans fiyatlı profillerdir.",
+    noteText: "Lotwise hiçbir aracı kurum veya borsa ile bağlantılı değildir. Gerçek emir yok, hesap erişimi yok, API anahtarı yok – her şey tarayıcında kalır.",
+    tableTitle: "Uyumluluk",
+    tableLead: "Her hücre bir vaatten değil, otomatik bir testten gelir. ✅ çalışıyor · ⚠️ sınırlı (sebep aşağıda) · ❌ mevcut değil · — gerekli değil.",
+    tested: "Kayıtlı verilerle tarayıcı testleri: {d}. Veri kaynaklarının canlı kontrolü: {l}.",
+    colProvider: "Sağlayıcı",
+    notesTitle: "Sınırlar ve sebepler",
+    howTitle: "CFD ve forex pratiği nasıl çalışır",
+    how1: "Fiyatlar Kraken (forex) ve Hyperliquid xyz'den (metaller, petrol, endeksler, hisseler) gelen referans fiyatlardır – aracı kurumunun akışı değildir.",
+    how2: "Spread ve komisyon aracı kurum profiline göre simüle edilir: ask fiyatından alır, bid fiyatından satarsın ve lot ve taraf başına komisyon ödersin.",
+    how3: "Swap (gecelik ücret) modellenmez. Aracı kurumun bunu kendi platformunda tahsil eder veya öder.",
+    how4: "İşlem saatleri aracı kurumun yayınladığı saatlere uyar. Aracı kurum kapalıyken Lotwise emir gerçekleştirmez.",
+    how5: "Kâr ve zarar USD olarak gösterilir. Diğer para birimleri Kraken ve ECB (Frankfurter) referans kurlarıyla çevrilir.",
+    sourcesTitle: "Veri kaynakları",
+    sourcesLead: "Herkese açık, ücretsiz ve API anahtarı gerektirmez. Tarayıcın onları doğrudan yükler.",
+    profilesTitle: "Aracı kurum profilleri",
+    profilesLead: "Her değer kaynağını ve kontrol tarihini gösterir. Bir değeri doğrulayamadıysak “doğrulanmadı” yazar – Lotwise o zaman yaygın bir değer veya 0 kullanır, sen de kendi değerini girebilirsin.",
+    pfAccounts: "Hesap türleri ve lot ve taraf başına komisyon",
+    pfCurrencies: "Hesap para birimleri",
+    pfLeverage: "Azami kaldıraç",
+    pfStopOut: "Stop-out seviyesi",
+    pfContract: "Lot başına sözleşme büyüklüğü",
+    pfSpreads: "Yayınlanan spreadler",
+    pfSwap: "Swap",
+    notAddedTitle: "Eklenmedi",
+    notAddedLead: "Bu aracı kurumlar istendi, ancak verileri herkese açık okunamıyor – bu yüzden tahmin etmedik.",
+    missingTitle: "Mevcut olmayan semboller",
+    ctaCalc: "CFD hesaplayıcısını aç →",
+    ctaTrade: "Sanal parayla CFD pratiği yap →"
+  },
+  ar: {
+    navNews: "الأخبار",
+    navPro: "بيانات Pro",
+    langAria: "اللغة",
+    navCalc: "الحاسبة",
+    navTrade: "التدريب",
+    navJournal: "اليومية",
+    navLearn: "تعلّم",
+    navMarkets: "الأسواق اليوم",
+    navContact: "اتصل بنا",
+    navTeacher: "للمعلّمين",
+    navPrivacy: "الخصوصية",
+    bug: "الإبلاغ عن خلل",
+    reportTranslation: "الإبلاغ عن مشكلة في الترجمة",
+    title: "الوسطاء والمنصات",
+    lead: "أي المزوّدين يعملون في Lotwise ومدى جودتهم – مباشرة من اختباراتنا الآلية. منصات العملات الرقمية متصلة مباشرة. وسطاء العقود مقابل الفروقات والفوركس هم ملفات تعريف بأسعار مرجعية محايدة.",
+    noteText: "Lotwise غير تابع لأي وسيط أو منصة. لا أوامر حقيقية، ولا وصول إلى الحسابات، ولا مفاتيح API – كل شيء يبقى في متصفحك.",
+    tableTitle: "التوافق",
+    tableLead: "كل خانة تأتي من اختبار آلي، لا من وعد. ✅ يعمل · ⚠️ يعمل مع قيود (السبب أدناه) · ❌ غير متاح · — غير مطلوب.",
+    tested: "اختبارات المتصفح ببيانات مسجّلة: {d}. الفحص المباشر لمصادر البيانات: {l}.",
+    colProvider: "المزوّد",
+    notesTitle: "القيود والأسباب",
+    howTitle: "كيف يعمل التدريب على العقود مقابل الفروقات والفوركس",
+    how1: "الأسعار مرجعية من Kraken (فوركس) وHyperliquid xyz (معادن، نفط، مؤشرات، أسهم) – وليست بيانات وسيطك.",
+    how2: "يُحاكى السبريد والعمولة حسب ملف الوسيط: تشتري بسعر الطلب (Ask) وتبيع بسعر العرض (Bid) وتدفع عمولة لكل لوت ولكل جهة.",
+    how3: "السواب (رسوم المبيت) غير محاكى. وسيطك يحتسبه أو يدفعه في منصته.",
+    how4: "ساعات التداول تتبع الساعات المنشورة للوسيط. عندما يكون الوسيط مغلقًا لا ينفّذ Lotwise الأوامر.",
+    how5: "الربح والخسارة يُعرضان بالدولار الأمريكي. تُحوَّل العملات الأخرى بأسعار مرجعية من Kraken والبنك المركزي الأوروبي (Frankfurter).",
+    sourcesTitle: "مصادر البيانات",
+    sourcesLead: "عامة ومجانية وبدون مفتاح API. يحمّلها متصفحك مباشرة.",
+    profilesTitle: "ملفات الوسطاء",
+    profilesLead: "كل قيمة تعرض مصدرها وتاريخ التحقق منها. إن لم نستطع التحقق من قيمة يظهر «غير مؤكد» – عندها يستخدم Lotwise قيمة شائعة أو 0، ويمكنك إدخال قيمتك.",
+    pfAccounts: "أنواع الحسابات والعمولة لكل لوت ولكل جهة",
+    pfCurrencies: "عملات الحساب",
+    pfLeverage: "أقصى رافعة",
+    pfStopOut: "مستوى الإيقاف (Stop-out)",
+    pfContract: "حجم العقد لكل لوت",
+    pfSpreads: "السبريد المنشور",
+    pfSwap: "السواب",
+    notAddedTitle: "غير مضاف",
+    notAddedLead: "طُلب هؤلاء الوسطاء، لكن بياناتهم غير قابلة للقراءة علنًا، لذلك لم نخمّن.",
+    missingTitle: "رموز غير متاحة",
+    ctaCalc: "افتح حاسبة العقود مقابل الفروقات ←",
+    ctaTrade: "تدرّب على العقود مقابل الفروقات بأموال افتراضية ←"
+  },
+  es: {
+    navNews: "Noticias",
+    navPro: "Datos Pro",
+    langAria: "Idioma",
+    navCalc: "Calculadora",
+    navTrade: "Práctica",
+    navJournal: "Diario",
+    navLearn: "Aprender",
+    navMarkets: "Mercados hoy",
+    navContact: "Contacto",
+    navTeacher: "Para profesores",
+    navPrivacy: "Privacidad",
+    bug: "Reportar un error",
+    reportTranslation: "Reportar un problema de traducción",
+    title: "Brókers y exchanges",
+    lead: "Qué proveedores funcionan en Lotwise y cómo de bien – directamente de nuestras pruebas automáticas. Los exchanges cripto están conectados en vivo. Los brókers de CFD y forex son perfiles con precios de referencia neutrales.",
+    noteText: "Lotwise no está afiliado a ningún bróker ni exchange. Sin órdenes reales, sin acceso a cuentas, sin claves API – todo se queda en tu navegador.",
+    tableTitle: "Compatibilidad",
+    tableLead: "Cada celda viene de una prueba automática, no de una promesa. ✅ funciona · ⚠️ con límites (motivo abajo) · ❌ no disponible · — no hace falta.",
+    tested: "Pruebas de navegador con datos grabados: {d}. Prueba en vivo de las fuentes de datos: {l}.",
+    colProvider: "Proveedor",
+    notesTitle: "Límites y motivos",
+    howTitle: "Cómo funciona la práctica con CFD y forex",
+    how1: "Los precios son precios de referencia de Kraken (forex) y Hyperliquid xyz (metales, petróleo, índices, acciones), no el feed de tu bróker.",
+    how2: "El spread y la comisión se simulan según el perfil del bróker: compras al ask, vendes al bid y pagas comisión por lote y lado.",
+    how3: "El swap (comisión nocturna) no se modela. Tu bróker lo cobra o lo paga en su plataforma.",
+    how4: "El horario sigue el horario publicado por el bróker. Mientras el bróker está cerrado, Lotwise no ejecuta órdenes.",
+    how5: "Las ganancias y pérdidas se muestran en USD. Otras monedas se convierten con tipos de referencia de Kraken y del BCE (Frankfurter).",
+    sourcesTitle: "Fuentes de datos",
+    sourcesLead: "Públicas, gratuitas y sin clave API. Tu navegador las carga directamente.",
+    profilesTitle: "Perfiles de brókers",
+    profilesLead: "Cada valor muestra su fuente y la fecha en que lo comprobamos. Si no pudimos verificar un valor, pone «no verificado»: Lotwise usa entonces un valor habitual o 0, y tú puedes poner el tuyo.",
+    pfAccounts: "Tipos de cuenta y comisión por lote y lado",
+    pfCurrencies: "Monedas de la cuenta",
+    pfLeverage: "Apalancamiento máximo",
+    pfStopOut: "Nivel de stop-out",
+    pfContract: "Tamaño del contrato por lote",
+    pfSpreads: "Spreads publicados",
+    pfSwap: "Swap",
+    notAddedTitle: "No añadidos",
+    notAddedLead: "Se pidieron estos brókers, pero sus datos no se pueden leer públicamente, así que no adivinamos.",
+    missingTitle: "Símbolos no disponibles",
+    ctaCalc: "Abrir la calculadora de CFD →",
+    ctaTrade: "Practicar CFD con dinero virtual →"
+  },
+  ru: {
+    navNews: "Новости",
+    navPro: "Pro-данные",
+    langAria: "Язык",
+    navCalc: "Калькулятор",
+    navTrade: "Практика",
+    navJournal: "Журнал",
+    navLearn: "Обучение",
+    navMarkets: "Рынки сегодня",
+    navContact: "Контакты",
+    navTeacher: "Для преподавателей",
+    navPrivacy: "Конфиденциальность",
+    bug: "Сообщить об ошибке",
+    reportTranslation: "Сообщить о проблеме с переводом",
+    title: "Брокеры и биржи",
+    lead: "Какие провайдеры работают в Lotwise и насколько хорошо – прямо из наших автоматических тестов. Криптобиржи подключены вживую. CFD- и форекс-брокеры – это профили с нейтральными референсными ценами.",
+    noteText: "Lotwise не связан ни с одним брокером или биржей. Никаких реальных ордеров, никакого доступа к счетам, никаких API-ключей – всё остаётся в твоём браузере.",
+    tableTitle: "Совместимость",
+    tableLead: "Каждая ячейка – результат автоматического теста, а не обещание. ✅ работает · ⚠️ с ограничениями (причина ниже) · ❌ недоступно · — не нужно.",
+    tested: "Браузерные тесты на записанных данных: {d}. Живая проверка источников данных: {l}.",
+    colProvider: "Провайдер",
+    notesTitle: "Ограничения и причины",
+    howTitle: "Как устроена практика с CFD и форексом",
+    how1: "Цены – референсные, от Kraken (форекс) и Hyperliquid xyz (металлы, нефть, индексы, акции), а не поток твоего брокера.",
+    how2: "Спред и комиссия моделируются по профилю брокера: покупка по ask, продажа по bid и комиссия за лот и сторону.",
+    how3: "Своп (плата за перенос через ночь) не моделируется. Твой брокер начисляет или выплачивает его на своей платформе.",
+    how4: "Часы торговли следуют опубликованным часам брокера. Пока брокер закрыт, Lotwise не исполняет ордера.",
+    how5: "Прибыль и убыток показываются в USD. Другие валюты пересчитываются по референсным курсам Kraken и ЕЦБ (Frankfurter).",
+    sourcesTitle: "Источники данных",
+    sourcesLead: "Публичные, бесплатные и без API-ключа. Браузер загружает их напрямую.",
+    profilesTitle: "Профили брокеров",
+    profilesLead: "У каждого значения указан источник и дата проверки. Если значение проверить не удалось, стоит «не проверено» – тогда Lotwise берёт обычное значение или 0, а ты можешь ввести своё.",
+    pfAccounts: "Типы счетов и комиссия за лот и сторону",
+    pfCurrencies: "Валюты счёта",
+    pfLeverage: "Максимальное плечо",
+    pfStopOut: "Уровень стоп-аута",
+    pfContract: "Размер контракта на лот",
+    pfSpreads: "Опубликованные спреды",
+    pfSwap: "Своп",
+    notAddedTitle: "Не добавлены",
+    notAddedLead: "Этих брокеров просили добавить, но их данные нельзя прочитать публично, поэтому мы ничего не угадывали.",
+    missingTitle: "Недоступные символы",
+    ctaCalc: "Открыть калькулятор CFD →",
+    ctaTrade: "Практика CFD на виртуальные деньги →"
+  },
+  pt: {
+    navNews: "Notícias",
+    navPro: "Dados Pro",
+    langAria: "Idioma",
+    navCalc: "Calculadora",
+    navTrade: "Prática",
+    navJournal: "Diário",
+    navLearn: "Aprender",
+    navMarkets: "Mercados hoje",
+    navContact: "Contato",
+    navTeacher: "Para professores",
+    navPrivacy: "Privacidade",
+    bug: "Reportar um bug",
+    reportTranslation: "Reportar problema de tradução",
+    title: "Brokers e exchanges",
+    lead: "Quais provedores funcionam no Lotwise e quão bem – direto dos nossos testes automáticos. As exchanges de cripto estão conectadas ao vivo. Brokers de CFD e forex são perfis com preços de referência neutros.",
+    noteText: "O Lotwise não é afiliado a nenhum broker ou exchange. Sem ordens reais, sem acesso a contas, sem chaves de API – tudo fica no seu navegador.",
+    tableTitle: "Compatibilidade",
+    tableLead: "Cada célula vem de um teste automático, não de uma promessa. ✅ funciona · ⚠️ com limites (motivo abaixo) · ❌ não disponível · — não necessário.",
+    tested: "Testes de navegador com dados gravados: {d}. Teste ao vivo das fontes de dados: {l}.",
+    colProvider: "Provedor",
+    notesTitle: "Limites e motivos",
+    howTitle: "Como funciona a prática com CFD e forex",
+    how1: "Os preços são preços de referência da Kraken (forex) e da Hyperliquid xyz (metais, petróleo, índices, ações) – não o feed do seu broker.",
+    how2: "Spread e comissão são simulados pelo perfil do broker: você compra no ask, vende no bid e paga comissão por lote e lado.",
+    how3: "O swap (taxa overnight) não é modelado. O seu broker cobra ou paga na plataforma dele.",
+    how4: "O horário segue o horário publicado pelo broker. Enquanto o broker está fechado, o Lotwise não executa ordens.",
+    how5: "Lucro e prejuízo aparecem em USD. Outras moedas são convertidas com taxas de referência da Kraken e do BCE (Frankfurter).",
+    sourcesTitle: "Fontes de dados",
+    sourcesLead: "Públicas, gratuitas e sem chave de API. O seu navegador as carrega diretamente.",
+    profilesTitle: "Perfis de brokers",
+    profilesLead: "Cada valor mostra a fonte e a data em que verificamos. Se não conseguimos verificar um valor, aparece “não verificado” – o Lotwise usa então um valor comum ou 0, e você pode inserir o seu.",
+    pfAccounts: "Tipos de conta e comissão por lote e lado",
+    pfCurrencies: "Moedas da conta",
+    pfLeverage: "Alavancagem máxima",
+    pfStopOut: "Nível de stop-out",
+    pfContract: "Tamanho do contrato por lote",
+    pfSpreads: "Spreads publicados",
+    pfSwap: "Swap",
+    notAddedTitle: "Não adicionados",
+    notAddedLead: "Esses brokers foram pedidos, mas os dados deles não são legíveis publicamente, então não chutamos.",
+    missingTitle: "Símbolos não disponíveis",
+    ctaCalc: "Abrir a calculadora de CFD →",
+    ctaTrade: "Praticar CFD com dinheiro virtual →"
+  }
+};
+let pageLang = (document.documentElement.getAttribute("lang") || "en").toLowerCase();
+  if (pageLang.indexOf("pt") === 0) pageLang = "pt"; else pageLang = pageLang.slice(0, 2);
+let lang = T[pageLang] ? pageLang : "en";
+try { localStorage.setItem("tc_lang", lang); } catch (e) {}
+const t = k => T[lang][k] || T.en[k] || k;
+document.querySelectorAll("[data-i18n]").forEach(el => { el.textContent = t(el.dataset.i18n); });
+</script>
+<script src="../engine.js"></script>
+<script src="../paper.js"></script>
+<script src="../brokers-data.js"></script>
+<script src="../refdata.js"></script>
+<script src="../cfd-i18n.js"></script>
+<script src="../provider-status.js"></script>
+<script src="../brokers-page.js"></script>
+
+<script src="../lotwise-lang.js"></script>
+<script src="../lotwise-currency.js"></script>
+<script src="../migrate.js"></script>
+<script src="../lotwise-pwa.js"></script>
+<script src="../lotwise-native.js"></script>
+<script src="../lotwise-config.js"></script>
+<script src="../help-data.js"></script>
+<script src="../lotwise-chat.js"></script>
+<script src="../lotwise-help.js"></script>
+<script src="/lotwise-guide-i18n.js"></script>
+<script src="/lotwise-guide-core.js"></script>
+<script src="/search-data.js"></script>
+<script src="/lotwise-guide.js"></script>
+<script src="/lotwise-nav.js"></script>
+</body>
+</html>

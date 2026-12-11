@@ -5664,5 +5664,355 @@ var LOTWISE_HELP_DATA = [
       "my-data",
       "position-size"
     ]
+  },
+  {
+    "id": "cfd-brokers",
+    "q": {
+      "en": "Which brokers does Lotwise support, and are the prices from my broker?",
+      "de": "Welche Broker unterstützt Lotwise, und sind die Kurse von meinem Broker?",
+      "tr": "Lotwise hangi aracı kurumları destekliyor, fiyatlar benim aracı kurumumdan mı?",
+      "ar": "ما الوسطاء الذين يدعمهم Lotwise، وهل الأسعار من وسيطي؟",
+      "es": "¿Qué brókers admite Lotwise y los precios son de mi bróker?",
+      "ru": "Каких брокеров поддерживает Lotwise и это цены моего брокера?",
+      "pt": "Quais brokers a Lotwise suporta e os preços são do meu broker?"
+    },
+    "a": {
+      "en": "Crypto exchanges are connected live. CFD and forex brokers (IC Markets, Pepperstone, VT Markets, Exness, FP Markets, XM) are profiles: their published contract sizes, lots, spreads and commissions, each with a source and check date. Prices are neutral reference prices from Kraken and Hyperliquid xyz – not your broker's feed. Lotwise is not affiliated with any broker and never connects to your account.",
+      "de": "Krypto-Börsen sind live angebunden. CFD- und Forex-Broker (IC Markets, Pepperstone, VT Markets, Exness, FP Markets, XM) sind Profile: ihre veröffentlichten Kontraktgrößen, Lots, Spreads und Kommissionen, jeweils mit Quelle und Prüfdatum. Die Kurse sind neutrale Referenzkurse von Kraken und Hyperliquid xyz – nicht der Feed deines Brokers. Lotwise ist mit keinem Broker verbunden und greift nie auf dein Konto zu.",
+      "tr": "Kripto borsaları canlı bağlıdır. CFD ve forex aracı kurumları (IC Markets, Pepperstone, VT Markets, Exness, FP Markets, XM) profildir: yayımladıkları kontrat büyüklükleri, lotlar, spread'ler ve komisyonlar, her biri kaynak ve kontrol tarihiyle. Fiyatlar Kraken ve Hyperliquid xyz'den gelen tarafsız referans fiyatlardır – aracı kurumunuzun akışı değildir. Lotwise hiçbir aracı kurumla bağlantılı değildir ve hesabınıza asla erişmez.",
+      "ar": "منصات العملات الرقمية متصلة مباشرة. وسطاء CFD والفوركس (IC Markets وPepperstone وVT Markets وExness وFP Markets وXM) ملفات تعريف: أحجام العقود واللوتات والـ spread والعمولات المنشورة، كلٌّ بمصدر وتاريخ تحقق. الأسعار أسعار مرجعية محايدة من Kraken وHyperliquid xyz – وليست تغذية وسيطك. Lotwise غير تابع لأي وسيط ولا يتصل بحسابك أبدًا.",
+      "es": "Los exchanges cripto están conectados en vivo. Los brókers de CFD y forex (IC Markets, Pepperstone, VT Markets, Exness, FP Markets, XM) son perfiles: sus tamaños de contrato, lotes, spreads y comisiones publicados, cada uno con fuente y fecha de comprobación. Los precios son precios de referencia neutrales de Kraken y Hyperliquid xyz, no el feed de tu bróker. Lotwise no está afiliado a ningún bróker y nunca se conecta a tu cuenta.",
+      "ru": "Криптобиржи подключены вживую. CFD- и форекс-брокеры (IC Markets, Pepperstone, VT Markets, Exness, FP Markets, XM) – это профили: опубликованные размеры контрактов, лоты, спреды и комиссии, у каждого значения есть источник и дата проверки. Цены – нейтральные референсные котировки Kraken и Hyperliquid xyz, а не поток вашего брокера. Lotwise не связан ни с одним брокером и никогда не подключается к вашему счёту.",
+      "pt": "As exchanges de cripto estão conectadas ao vivo. Brokers de CFD e forex (IC Markets, Pepperstone, VT Markets, Exness, FP Markets, XM) são perfis: tamanhos de contrato, lotes, spreads e comissões publicados, cada um com fonte e data de verificação. Os preços são preços de referência neutros da Kraken e da Hyperliquid xyz – não o feed do seu broker. A Lotwise não é afiliada a nenhum broker e nunca se conecta à sua conta."
+    },
+    "keywords": {
+      "en": [
+        "broker",
+        "cfd",
+        "forex",
+        "ic markets",
+        "pepperstone",
+        "exness",
+        "xm",
+        "vt markets",
+        "fp markets",
+        "supported brokers",
+        "my broker",
+        "broker prices",
+        "reference price"
+      ],
+      "de": [
+        "broker",
+        "cfd",
+        "forex",
+        "ic markets",
+        "pepperstone",
+        "exness",
+        "welche broker",
+        "mein broker",
+        "referenzkurs"
+      ],
+      "tr": [
+        "aracı kurum",
+        "cfd",
+        "forex"
+      ],
+      "ar": [
+        "وسيط",
+        "cfd",
+        "فوركس"
+      ],
+      "es": [
+        "bróker",
+        "broker",
+        "cfd",
+        "forex"
+      ],
+      "ru": [
+        "брокер",
+        "cfd",
+        "форекс"
+      ],
+      "pt": [
+        "broker",
+        "corretora",
+        "cfd",
+        "forex"
+      ]
+    },
+    "link": {
+      "path": "/brokers/",
+      "label": {
+        "en": "Brokers & exchanges",
+        "de": "Broker & Börsen",
+        "tr": "Aracı kurumlar ve borsalar",
+        "ar": "الوسطاء والمنصات",
+        "es": "Brókers y exchanges",
+        "ru": "Брокеры и биржи",
+        "pt": "Corretoras e exchanges"
+      }
+    },
+    "related": [
+      "cfd-lots",
+      "cfd-costs",
+      "cfd-hours"
+    ]
+  },
+  {
+    "id": "cfd-lots",
+    "q": {
+      "en": "How does Lotwise calculate lots for CFDs and forex?",
+      "de": "Wie berechnet Lotwise Lots für CFDs und Forex?",
+      "tr": "Lotwise CFD ve forex için lotu nasıl hesaplar?",
+      "ar": "كيف يحسب Lotwise اللوت في CFD والفوركس؟",
+      "es": "¿Cómo calcula Lotwise los lotes en CFD y forex?",
+      "ru": "Как Lotwise считает лоты для CFD и форекс?",
+      "pt": "Como a Lotwise calcula lotes em CFD e forex?"
+    },
+    "a": {
+      "en": "Choose broker, account and symbol in the CFD / Forex tab of the calculator. Lotwise takes your risk in money, divides it by the stop distance × contract size (converted to your account currency) and rounds down to the broker's lot step. Because of rounding the real risk is often a bit lower – Lotwise shows the exact amount. If even the smallest lot risks more than you chose, you get a warning.",
+      "de": "Wähle im Rechner im Tab CFD / Forex Broker, Konto und Symbol. Lotwise teilt dein Risiko in Geld durch Stop-Abstand × Kontraktgröße (umgerechnet in deine Kontowährung) und rundet auf die Lot-Schrittweite des Brokers ab. Durch das Runden ist das echte Risiko oft etwas kleiner – Lotwise zeigt den genauen Betrag. Riskiert schon das kleinste Lot mehr als gewählt, bekommst du eine Warnung.",
+      "tr": "Hesaplayıcının CFD / Forex sekmesinde aracı kurum, hesap ve sembol seçin. Lotwise para cinsinden riskinizi stop mesafesi × kontrat büyüklüğüne (hesap para biriminize çevrilmiş) böler ve aracı kurumun lot adımına aşağı yuvarlar. Yuvarlama nedeniyle gerçek risk çoğu zaman biraz daha düşüktür – Lotwise tam tutarı gösterir. En küçük lot bile seçtiğinizden fazla risk taşıyorsa uyarı alırsınız.",
+      "ar": "اختر الوسيط والحساب والرمز في تبويب CFD / فوركس في الحاسبة. يقسم Lotwise مخاطرتك بالمال على مسافة الوقف × حجم العقد (محوّلًا إلى عملة حسابك) ويقرّب للأسفل إلى خطوة اللوت لدى الوسيط. بسبب التقريب تكون المخاطرة الفعلية غالبًا أقل قليلًا – ويعرض Lotwise المبلغ الدقيق. إذا كان أصغر لوت يخاطر بأكثر مما اخترت، تظهر لك تحذير.",
+      "es": "Elige bróker, cuenta y símbolo en la pestaña CFD / Forex de la calculadora. Lotwise divide tu riesgo en dinero entre la distancia del stop × tamaño de contrato (convertido a la divisa de tu cuenta) y redondea hacia abajo al paso de lote del bróker. Por el redondeo, el riesgo real suele ser algo menor; Lotwise muestra la cantidad exacta. Si incluso el lote mínimo arriesga más de lo elegido, verás un aviso.",
+      "ru": "Выберите брокера, счёт и символ на вкладке CFD / Форекс в калькуляторе. Lotwise делит ваш риск в деньгах на расстояние до стопа × размер контракта (в валюте счёта) и округляет вниз до шага лота брокера. Из-за округления реальный риск часто чуть меньше – Lotwise показывает точную сумму. Если даже минимальный лот рискует больше выбранного, появится предупреждение.",
+      "pt": "Escolha broker, conta e símbolo na aba CFD / Forex da calculadora. A Lotwise divide seu risco em dinheiro pela distância do stop × tamanho do contrato (convertido para a moeda da conta) e arredonda para baixo até o passo de lote do broker. Pelo arredondamento, o risco real costuma ser um pouco menor – a Lotwise mostra o valor exato. Se até o lote mínimo arriscar mais do que você escolheu, aparece um aviso."
+    },
+    "keywords": {
+      "en": [
+        "lot",
+        "lots",
+        "pip",
+        "pip value",
+        "contract size",
+        "margin",
+        "calculate lots",
+        "how many lots"
+      ],
+      "de": [
+        "lot",
+        "lots",
+        "pip",
+        "pip-wert",
+        "kontraktgröße",
+        "margin",
+        "lots berechnen"
+      ],
+      "tr": [
+        "lot",
+        "pip",
+        "pip değeri",
+        "kontrat"
+      ],
+      "ar": [
+        "لوت",
+        "pip",
+        "حجم العقد",
+        "هامش"
+      ],
+      "es": [
+        "lote",
+        "pip",
+        "valor del pip",
+        "contrato",
+        "margen"
+      ],
+      "ru": [
+        "лот",
+        "пип",
+        "стоимость пипа",
+        "контракт",
+        "маржа"
+      ],
+      "pt": [
+        "lote",
+        "pip",
+        "valor do pip",
+        "contrato",
+        "margem"
+      ]
+    },
+    "link": {
+      "path": "/calculator/#cfd",
+      "label": {
+        "en": "Open CFD calculator",
+        "de": "CFD-Rechner öffnen",
+        "tr": "CFD hesaplayıcıyı aç",
+        "ar": "افتح حاسبة CFD",
+        "es": "Abrir calculadora CFD",
+        "ru": "Открыть калькулятор CFD",
+        "pt": "Abrir calculadora CFD"
+      }
+    },
+    "related": [
+      "cfd-costs",
+      "position-size",
+      "cfd-brokers"
+    ]
+  },
+  {
+    "id": "cfd-costs",
+    "q": {
+      "en": "How are spread, commission and swap handled in CFD practice?",
+      "de": "Wie werden Spread, Kommission und Swap beim CFD-Üben berücksichtigt?",
+      "tr": "CFD pratiğinde spread, komisyon ve swap nasıl ele alınır?",
+      "ar": "كيف يُعامل الـ spread والعمولة والـ swap في تدريب CFD؟",
+      "es": "¿Cómo se tratan spread, comisión y swap en la práctica de CFD?",
+      "ru": "Как учитываются спред, комиссия и своп при практике CFD?",
+      "pt": "Como spread, comissão e swap são tratados na prática de CFD?"
+    },
+    "a": {
+      "en": "You buy at the ask and sell at the bid: the spread comes from the broker profile, or from your own value in the “Your spread” field if the broker publishes none. Commission is charged per lot and side as published. Swap (overnight fee) is not modelled – your broker charges or pays it. The calculator shows spread and commission in money and in R.",
+      "de": "Du kaufst zum Ask und verkaufst zum Bid: Der Spread kommt aus dem Broker-Profil oder aus deinem Wert im Feld „Dein Spread“, wenn der Broker keinen veröffentlicht. Kommission wird wie veröffentlicht pro Lot und Seite berechnet. Swap (Übernachtgebühr) wird nicht abgebildet – dein Broker berechnet oder zahlt ihn. Der Rechner zeigt Spread und Kommission in Geld und in R.",
+      "tr": "Ask'tan alır, bid'den satarsınız: spread aracı kurum profilinden gelir; aracı kurum yayımlamıyorsa “Senin spreadin” alanındaki değeriniz kullanılır. Komisyon yayımlandığı gibi lot ve taraf başına alınır. Swap (gecelik ücret) modellenmez – aracı kurumunuz alır veya öder. Hesaplayıcı spread ve komisyonu para ve R cinsinden gösterir.",
+      "ar": "تشتري بسعر ask وتبيع بسعر bid: يأتي الـ spread من ملف الوسيط، أو من قيمتك في حقل «السبريد الخاص بك» إذا لم ينشر الوسيط قيمة. تُحسب العمولة لكل لوت ولكل جهة كما هي منشورة. لا يحاكي Lotwise الـ swap (رسوم المبيت) – يفرضه وسيطك أو يدفعه. تعرض الحاسبة الـ spread والعمولة بالمال وبـ R.",
+      "es": "Compras al ask y vendes al bid: el spread sale del perfil del bróker, o de tu valor en el campo «Tu spread» si el bróker no publica ninguno. La comisión se cobra por lote y lado según lo publicado. El swap (cargo nocturno) no se modela: lo cobra o paga tu bróker. La calculadora muestra spread y comisión en dinero y en R.",
+      "ru": "Вы покупаете по ask и продаёте по bid: спред берётся из профиля брокера или из вашего значения в поле «Твой спред», если брокер его не публикует. Комиссия списывается за лот и сторону, как опубликовано. Своп (плата за перенос) не моделируется – его списывает или платит брокер. Калькулятор показывает спред и комиссию в деньгах и в R.",
+      "pt": "Você compra no ask e vende no bid: o spread vem do perfil do broker, ou do seu valor no campo “Seu spread” se o broker não publicar. A comissão é cobrada por lote e lado conforme publicado. O swap (taxa noturna) não é modelado – seu broker cobra ou paga. A calculadora mostra spread e comissão em dinheiro e em R."
+    },
+    "keywords": {
+      "en": [
+        "spread",
+        "commission",
+        "swap",
+        "bid",
+        "ask",
+        "overnight fee"
+      ],
+      "de": [
+        "spread",
+        "kommission",
+        "swap",
+        "bid",
+        "ask",
+        "übernachtgebühr"
+      ],
+      "tr": [
+        "spread",
+        "komisyon",
+        "swap"
+      ],
+      "ar": [
+        "spread",
+        "عمولة",
+        "swap"
+      ],
+      "es": [
+        "spread",
+        "comisión",
+        "swap"
+      ],
+      "ru": [
+        "спред",
+        "комиссия",
+        "своп"
+      ],
+      "pt": [
+        "spread",
+        "comissão",
+        "swap"
+      ]
+    },
+    "link": {
+      "path": "/trade/?ex=icmarkets&sym=EURUSD",
+      "label": {
+        "en": "Practise CFDs",
+        "de": "CFDs üben",
+        "tr": "CFD pratiği yap",
+        "ar": "تدرّب على CFD",
+        "es": "Practicar CFD",
+        "ru": "Практика CFD",
+        "pt": "Praticar CFD"
+      }
+    },
+    "related": [
+      "cfd-lots",
+      "fees-eat-r",
+      "cfd-hours"
+    ]
+  },
+  {
+    "id": "cfd-hours",
+    "q": {
+      "en": "Why can't I open a CFD trade right now?",
+      "de": "Warum kann ich gerade keinen CFD-Trade eröffnen?",
+      "tr": "Neden şu anda CFD işlemi açamıyorum?",
+      "ar": "لماذا لا أستطيع فتح صفقة CFD الآن؟",
+      "es": "¿Por qué no puedo abrir una operación CFD ahora?",
+      "ru": "Почему я сейчас не могу открыть сделку CFD?",
+      "pt": "Por que não consigo abrir uma operação de CFD agora?"
+    },
+    "a": {
+      "en": "Lotwise follows the broker's published trading hours. Forex is closed at the weekend, and indices and shares only trade during their sessions. While the broker is closed, practice orders are not filled, even if the reference price still moves. Public holidays are not modelled.",
+      "de": "Lotwise richtet sich nach den veröffentlichten Handelszeiten des Brokers. Forex ist am Wochenende geschlossen, Indizes und Aktien handeln nur in ihren Sitzungen. Solange der Broker geschlossen hat, werden Übungsorders nicht ausgeführt, auch wenn sich der Referenzkurs bewegt. Feiertage werden nicht abgebildet.",
+      "tr": "Lotwise aracı kurumun yayımladığı işlem saatlerine uyar. Forex hafta sonu kapalıdır; endeksler ve hisseler yalnızca seanslarında işlem görür. Aracı kurum kapalıyken referans fiyat hareket etse bile pratik emirleri gerçekleşmez. Resmî tatiller modellenmez.",
+      "ar": "يتبع Lotwise ساعات التداول المنشورة لدى الوسيط. الفوركس مغلق في عطلة نهاية الأسبوع، والمؤشرات والأسهم تُتداول فقط في جلساتها. ما دام الوسيط مغلقًا لا تُنفَّذ أوامر التدريب حتى لو تحرك السعر المرجعي. العطل الرسمية غير محاكاة.",
+      "es": "Lotwise sigue el horario de trading publicado por el bróker. Forex cierra el fin de semana y los índices y acciones solo cotizan en sus sesiones. Mientras el bróker está cerrado, las órdenes de práctica no se ejecutan aunque el precio de referencia se mueva. Los festivos no se modelan.",
+      "ru": "Lotwise следует опубликованным торговым часам брокера. Форекс закрыт в выходные, индексы и акции торгуются только в свои сессии. Пока брокер закрыт, учебные ордера не исполняются, даже если референсная цена движется. Праздники не моделируются.",
+      "pt": "A Lotwise segue o horário de negociação publicado pelo broker. Forex fecha no fim de semana, e índices e ações só negociam nas suas sessões. Enquanto o broker está fechado, ordens de prática não são executadas, mesmo que o preço de referência se mova. Feriados não são modelados."
+    },
+    "keywords": {
+      "en": [
+        "trading hours",
+        "market closed",
+        "weekend",
+        "can not open",
+        "cant open"
+      ],
+      "de": [
+        "handelszeiten",
+        "geschlossen",
+        "wochenende",
+        "kann nicht eröffnen",
+        "handelszeit",
+        "cfd geschlossen",
+        "börse geschlossen"
+      ],
+      "tr": [
+        "işlem saatleri",
+        "kapalı",
+        "hafta sonu"
+      ],
+      "ar": [
+        "ساعات التداول",
+        "مغلق",
+        "عطلة",
+        "ساعات",
+        "التداول",
+        "مغلق الآن"
+      ],
+      "es": [
+        "horario",
+        "cerrado",
+        "fin de semana"
+      ],
+      "ru": [
+        "торговые часы",
+        "закрыт",
+        "выходные"
+      ],
+      "pt": [
+        "horário",
+        "fechado",
+        "fim de semana"
+      ]
+    },
+    "link": {
+      "path": "/brokers/",
+      "label": {
+        "en": "Brokers & exchanges",
+        "de": "Broker & Börsen",
+        "tr": "Aracı kurumlar ve borsalar",
+        "ar": "الوسطاء والمنصات",
+        "es": "Brókers y exchanges",
+        "ru": "Брокеры и биржи",
+        "pt": "Corretoras e exchanges"
+      }
+    },
+    "related": [
+      "cfd-brokers",
+      "cfd-costs",
+      "which-session"
+    ]
   }
 ];

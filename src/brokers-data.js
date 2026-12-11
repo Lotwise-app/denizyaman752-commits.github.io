@@ -269,10 +269,10 @@ var LotwiseBrokers = (function () {
   ];
   /* Brokers we looked at and did not add (no public, machine-readable spec page from the test machine). */
   var NOT_ADDED = [
-    { name: "Admirals", reason: "spec pages refused the request (HTTP 403)" },
-    { name: "OANDA", reason: "spread and margin tables are filled by script after loading; no values in the page" },
-    { name: "IG", reason: "contract details per market need a login or a region-specific page" },
-    { name: "Plus500", reason: "instrument pages refused the request (HTTP 403)" }
+    { name: "Admirals", code: "http403", reason: "spec pages refused the request (HTTP 403)" },
+    { name: "OANDA", code: "script", reason: "spread and margin tables are filled by script after loading; no values in the page" },
+    { name: "IG", code: "login", reason: "contract details per market need a login or a region-specific page" },
+    { name: "Plus500", code: "http403", reason: "instrument pages refused the request (HTTP 403)" }
   ];
 
   function symbol(id) { for (var i = 0; i < SYMBOLS.length; i++) if (SYMBOLS[i].id === id) return SYMBOLS[i]; return null; }

@@ -200,5 +200,25 @@ function loadHelp(lang, opts) {
   }
 }
 
+// v3.1: CFD / broker answers (no signals, link to the right page)
+{
+  const cases = [
+    ["en", "Are the prices from my broker?", "cfd-brokers", "/brokers/"],
+    ["en", "how many lots for forex", "cfd-lots", "/calculator/#cfd"],
+    ["en", "swap commission spread", "cfd-costs", "/trade/?ex=icmarkets&sym=EURUSD"],
+    ["de", "Welche Broker unterstützt Lotwise?", "cfd-brokers", "/de/brokers/"],
+    ["de", "Handelszeiten CFD geschlossen", "cfd-hours", "/de/brokers/"],
+    ["tr", "lot pip değeri", "cfd-lots", "/tr/calculator/#cfd"],
+    ["ar", "trading hours weekend", "cfd-hours", "/ar/brokers/"]
+  ];
+  for (const [lang, q, id, href] of cases) {
+    const ctx = loadHelp(lang);
+    const r = ctx.LotwiseHelp.ask(q);
+    ok(r.type === "hit" && r.entry && r.entry.id === id, lang + " '" + q + "' → " + id + " (got " + (r.entry && r.entry.id) + ")");
+    ok(r.link && r.link.href === href && r.link.label, lang + " '" + q + "' link " + href + " (got " + (r.link && r.link.href) + ")");
+    ok(!/\b(buy|sell) now\b|guarantee|bullish|bearish/i.test(r.answer || ""), lang + " '" + q + "' no signal wording");
+  }
+}
+
 console.log(passed + " passed, " + failed + " failed");
 process.exit(failed ? 1 : 0);

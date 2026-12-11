@@ -27,7 +27,7 @@ const SHARED_COMMON = new Set([
 
 /** Markets page keys from common.json (plus shared). */
 const MARKETS_EXTRA = new Set([
-  "title", "lead", "disclaimer", "loading", "loadFail", "sinceUtc", "dataFrom",
+  "brokersCta", "title", "lead", "disclaimer", "loading", "loadFail", "sinceUtc", "dataFrom",
   "prevDay", "thisWeek", "thisMonth", "sessions", "sess_asia", "sess_london", "sess_newyork",
   "sessAsia", "sessLondon", "sessNewYork", "yourTime",
   "liveSession", "funding", "nextFunding", "openCalc",

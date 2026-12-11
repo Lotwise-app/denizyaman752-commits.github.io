@@ -5661,5 +5661,355 @@ var LOTWISE_HELP_DATA = [
       "my-data",
       "position-size"
     ]
+  },
+  {
+    "id": "cfd-brokers",
+    "q": {
+      "en": "Which brokers does Lotwise support, and are the prices from my broker?",
+      "de": "Welche Broker unterst\xFCtzt Lotwise, und sind die Kurse von meinem Broker?",
+      "tr": "Lotwise hangi arac\u0131 kurumlar\u0131 destekliyor, fiyatlar benim arac\u0131 kurumumdan m\u0131?",
+      "ar": "\u0645\u0627 \u0627\u0644\u0648\u0633\u0637\u0627\u0621 \u0627\u0644\u0630\u064A\u0646 \u064A\u062F\u0639\u0645\u0647\u0645 Lotwise\u060C \u0648\u0647\u0644 \u0627\u0644\u0623\u0633\u0639\u0627\u0631 \u0645\u0646 \u0648\u0633\u064A\u0637\u064A\u061F",
+      "es": "\xBFQu\xE9 br\xF3kers admite Lotwise y los precios son de mi br\xF3ker?",
+      "ru": "\u041A\u0430\u043A\u0438\u0445 \u0431\u0440\u043E\u043A\u0435\u0440\u043E\u0432 \u043F\u043E\u0434\u0434\u0435\u0440\u0436\u0438\u0432\u0430\u0435\u0442 Lotwise \u0438 \u044D\u0442\u043E \u0446\u0435\u043D\u044B \u043C\u043E\u0435\u0433\u043E \u0431\u0440\u043E\u043A\u0435\u0440\u0430?",
+      "pt": "Quais brokers a Lotwise suporta e os pre\xE7os s\xE3o do meu broker?"
+    },
+    "a": {
+      "en": "Crypto exchanges are connected live. CFD and forex brokers (IC Markets, Pepperstone, VT Markets, Exness, FP Markets, XM) are profiles: their published contract sizes, lots, spreads and commissions, each with a source and check date. Prices are neutral reference prices from Kraken and Hyperliquid xyz \u2013 not your broker's feed. Lotwise is not affiliated with any broker and never connects to your account.",
+      "de": "Krypto-B\xF6rsen sind live angebunden. CFD- und Forex-Broker (IC Markets, Pepperstone, VT Markets, Exness, FP Markets, XM) sind Profile: ihre ver\xF6ffentlichten Kontraktgr\xF6\xDFen, Lots, Spreads und Kommissionen, jeweils mit Quelle und Pr\xFCfdatum. Die Kurse sind neutrale Referenzkurse von Kraken und Hyperliquid xyz \u2013 nicht der Feed deines Brokers. Lotwise ist mit keinem Broker verbunden und greift nie auf dein Konto zu.",
+      "tr": "Kripto borsalar\u0131 canl\u0131 ba\u011Fl\u0131d\u0131r. CFD ve forex arac\u0131 kurumlar\u0131 (IC Markets, Pepperstone, VT Markets, Exness, FP Markets, XM) profildir: yay\u0131mlad\u0131klar\u0131 kontrat b\xFCy\xFCkl\xFCkleri, lotlar, spread'ler ve komisyonlar, her biri kaynak ve kontrol tarihiyle. Fiyatlar Kraken ve Hyperliquid xyz'den gelen tarafs\u0131z referans fiyatlard\u0131r \u2013 arac\u0131 kurumunuzun ak\u0131\u015F\u0131 de\u011Fildir. Lotwise hi\xE7bir arac\u0131 kurumla ba\u011Flant\u0131l\u0131 de\u011Fildir ve hesab\u0131n\u0131za asla eri\u015Fmez.",
+      "ar": "\u0645\u0646\u0635\u0627\u062A \u0627\u0644\u0639\u0645\u0644\u0627\u062A \u0627\u0644\u0631\u0642\u0645\u064A\u0629 \u0645\u062A\u0635\u0644\u0629 \u0645\u0628\u0627\u0634\u0631\u0629. \u0648\u0633\u0637\u0627\u0621 CFD \u0648\u0627\u0644\u0641\u0648\u0631\u0643\u0633 (IC Markets \u0648Pepperstone \u0648VT Markets \u0648Exness \u0648FP Markets \u0648XM) \u0645\u0644\u0641\u0627\u062A \u062A\u0639\u0631\u064A\u0641: \u0623\u062D\u062C\u0627\u0645 \u0627\u0644\u0639\u0642\u0648\u062F \u0648\u0627\u0644\u0644\u0648\u062A\u0627\u062A \u0648\u0627\u0644\u0640 spread \u0648\u0627\u0644\u0639\u0645\u0648\u0644\u0627\u062A \u0627\u0644\u0645\u0646\u0634\u0648\u0631\u0629\u060C \u0643\u0644\u064C\u0651 \u0628\u0645\u0635\u062F\u0631 \u0648\u062A\u0627\u0631\u064A\u062E \u062A\u062D\u0642\u0642. \u0627\u0644\u0623\u0633\u0639\u0627\u0631 \u0623\u0633\u0639\u0627\u0631 \u0645\u0631\u062C\u0639\u064A\u0629 \u0645\u062D\u0627\u064A\u062F\u0629 \u0645\u0646 Kraken \u0648Hyperliquid xyz \u2013 \u0648\u0644\u064A\u0633\u062A \u062A\u063A\u0630\u064A\u0629 \u0648\u0633\u064A\u0637\u0643. Lotwise \u063A\u064A\u0631 \u062A\u0627\u0628\u0639 \u0644\u0623\u064A \u0648\u0633\u064A\u0637 \u0648\u0644\u0627 \u064A\u062A\u0635\u0644 \u0628\u062D\u0633\u0627\u0628\u0643 \u0623\u0628\u062F\u064B\u0627.",
+      "es": "Los exchanges cripto est\xE1n conectados en vivo. Los br\xF3kers de CFD y forex (IC Markets, Pepperstone, VT Markets, Exness, FP Markets, XM) son perfiles: sus tama\xF1os de contrato, lotes, spreads y comisiones publicados, cada uno con fuente y fecha de comprobaci\xF3n. Los precios son precios de referencia neutrales de Kraken y Hyperliquid xyz, no el feed de tu br\xF3ker. Lotwise no est\xE1 afiliado a ning\xFAn br\xF3ker y nunca se conecta a tu cuenta.",
+      "ru": "\u041A\u0440\u0438\u043F\u0442\u043E\u0431\u0438\u0440\u0436\u0438 \u043F\u043E\u0434\u043A\u043B\u044E\u0447\u0435\u043D\u044B \u0432\u0436\u0438\u0432\u0443\u044E. CFD- \u0438 \u0444\u043E\u0440\u0435\u043A\u0441-\u0431\u0440\u043E\u043A\u0435\u0440\u044B (IC Markets, Pepperstone, VT Markets, Exness, FP Markets, XM) \u2013 \u044D\u0442\u043E \u043F\u0440\u043E\u0444\u0438\u043B\u0438: \u043E\u043F\u0443\u0431\u043B\u0438\u043A\u043E\u0432\u0430\u043D\u043D\u044B\u0435 \u0440\u0430\u0437\u043C\u0435\u0440\u044B \u043A\u043E\u043D\u0442\u0440\u0430\u043A\u0442\u043E\u0432, \u043B\u043E\u0442\u044B, \u0441\u043F\u0440\u0435\u0434\u044B \u0438 \u043A\u043E\u043C\u0438\u0441\u0441\u0438\u0438, \u0443 \u043A\u0430\u0436\u0434\u043E\u0433\u043E \u0437\u043D\u0430\u0447\u0435\u043D\u0438\u044F \u0435\u0441\u0442\u044C \u0438\u0441\u0442\u043E\u0447\u043D\u0438\u043A \u0438 \u0434\u0430\u0442\u0430 \u043F\u0440\u043E\u0432\u0435\u0440\u043A\u0438. \u0426\u0435\u043D\u044B \u2013 \u043D\u0435\u0439\u0442\u0440\u0430\u043B\u044C\u043D\u044B\u0435 \u0440\u0435\u0444\u0435\u0440\u0435\u043D\u0441\u043D\u044B\u0435 \u043A\u043E\u0442\u0438\u0440\u043E\u0432\u043A\u0438 Kraken \u0438 Hyperliquid xyz, \u0430 \u043D\u0435 \u043F\u043E\u0442\u043E\u043A \u0432\u0430\u0448\u0435\u0433\u043E \u0431\u0440\u043E\u043A\u0435\u0440\u0430. Lotwise \u043D\u0435 \u0441\u0432\u044F\u0437\u0430\u043D \u043D\u0438 \u0441 \u043E\u0434\u043D\u0438\u043C \u0431\u0440\u043E\u043A\u0435\u0440\u043E\u043C \u0438 \u043D\u0438\u043A\u043E\u0433\u0434\u0430 \u043D\u0435 \u043F\u043E\u0434\u043A\u043B\u044E\u0447\u0430\u0435\u0442\u0441\u044F \u043A \u0432\u0430\u0448\u0435\u043C\u0443 \u0441\u0447\u0451\u0442\u0443.",
+      "pt": "As exchanges de cripto est\xE3o conectadas ao vivo. Brokers de CFD e forex (IC Markets, Pepperstone, VT Markets, Exness, FP Markets, XM) s\xE3o perfis: tamanhos de contrato, lotes, spreads e comiss\xF5es publicados, cada um com fonte e data de verifica\xE7\xE3o. Os pre\xE7os s\xE3o pre\xE7os de refer\xEAncia neutros da Kraken e da Hyperliquid xyz \u2013 n\xE3o o feed do seu broker. A Lotwise n\xE3o \xE9 afiliada a nenhum broker e nunca se conecta \xE0 sua conta."
+    },
+    "keywords": {
+      "en": [
+        "broker",
+        "cfd",
+        "forex",
+        "ic markets",
+        "pepperstone",
+        "exness",
+        "xm",
+        "vt markets",
+        "fp markets",
+        "supported brokers",
+        "my broker",
+        "broker prices",
+        "reference price"
+      ],
+      "de": [
+        "broker",
+        "cfd",
+        "forex",
+        "ic markets",
+        "pepperstone",
+        "exness",
+        "welche broker",
+        "mein broker",
+        "referenzkurs"
+      ],
+      "tr": [
+        "arac\u0131 kurum",
+        "cfd",
+        "forex"
+      ],
+      "ar": [
+        "\u0648\u0633\u064A\u0637",
+        "cfd",
+        "\u0641\u0648\u0631\u0643\u0633"
+      ],
+      "es": [
+        "br\xF3ker",
+        "broker",
+        "cfd",
+        "forex"
+      ],
+      "ru": [
+        "\u0431\u0440\u043E\u043A\u0435\u0440",
+        "cfd",
+        "\u0444\u043E\u0440\u0435\u043A\u0441"
+      ],
+      "pt": [
+        "broker",
+        "corretora",
+        "cfd",
+        "forex"
+      ]
+    },
+    "link": {
+      "path": "/brokers/",
+      "label": {
+        "en": "Brokers & exchanges",
+        "de": "Broker & B\xF6rsen",
+        "tr": "Arac\u0131 kurumlar ve borsalar",
+        "ar": "\u0627\u0644\u0648\u0633\u0637\u0627\u0621 \u0648\u0627\u0644\u0645\u0646\u0635\u0627\u062A",
+        "es": "Br\xF3kers y exchanges",
+        "ru": "\u0411\u0440\u043E\u043A\u0435\u0440\u044B \u0438 \u0431\u0438\u0440\u0436\u0438",
+        "pt": "Corretoras e exchanges"
+      }
+    },
+    "related": [
+      "cfd-lots",
+      "cfd-costs",
+      "cfd-hours"
+    ]
+  },
+  {
+    "id": "cfd-lots",
+    "q": {
+      "en": "How does Lotwise calculate lots for CFDs and forex?",
+      "de": "Wie berechnet Lotwise Lots f\xFCr CFDs und Forex?",
+      "tr": "Lotwise CFD ve forex i\xE7in lotu nas\u0131l hesaplar?",
+      "ar": "\u0643\u064A\u0641 \u064A\u062D\u0633\u0628 Lotwise \u0627\u0644\u0644\u0648\u062A \u0641\u064A CFD \u0648\u0627\u0644\u0641\u0648\u0631\u0643\u0633\u061F",
+      "es": "\xBFC\xF3mo calcula Lotwise los lotes en CFD y forex?",
+      "ru": "\u041A\u0430\u043A Lotwise \u0441\u0447\u0438\u0442\u0430\u0435\u0442 \u043B\u043E\u0442\u044B \u0434\u043B\u044F CFD \u0438 \u0444\u043E\u0440\u0435\u043A\u0441?",
+      "pt": "Como a Lotwise calcula lotes em CFD e forex?"
+    },
+    "a": {
+      "en": "Choose broker, account and symbol in the CFD / Forex tab of the calculator. Lotwise takes your risk in money, divides it by the stop distance \xD7 contract size (converted to your account currency) and rounds down to the broker's lot step. Because of rounding the real risk is often a bit lower \u2013 Lotwise shows the exact amount. If even the smallest lot risks more than you chose, you get a warning.",
+      "de": "W\xE4hle im Rechner im Tab CFD / Forex Broker, Konto und Symbol. Lotwise teilt dein Risiko in Geld durch Stop-Abstand \xD7 Kontraktgr\xF6\xDFe (umgerechnet in deine Kontow\xE4hrung) und rundet auf die Lot-Schrittweite des Brokers ab. Durch das Runden ist das echte Risiko oft etwas kleiner \u2013 Lotwise zeigt den genauen Betrag. Riskiert schon das kleinste Lot mehr als gew\xE4hlt, bekommst du eine Warnung.",
+      "tr": "Hesaplay\u0131c\u0131n\u0131n CFD / Forex sekmesinde arac\u0131 kurum, hesap ve sembol se\xE7in. Lotwise para cinsinden riskinizi stop mesafesi \xD7 kontrat b\xFCy\xFCkl\xFC\u011F\xFCne (hesap para biriminize \xE7evrilmi\u015F) b\xF6ler ve arac\u0131 kurumun lot ad\u0131m\u0131na a\u015Fa\u011F\u0131 yuvarlar. Yuvarlama nedeniyle ger\xE7ek risk \xE7o\u011Fu zaman biraz daha d\xFC\u015F\xFCkt\xFCr \u2013 Lotwise tam tutar\u0131 g\xF6sterir. En k\xFC\xE7\xFCk lot bile se\xE7ti\u011Finizden fazla risk ta\u015F\u0131yorsa uyar\u0131 al\u0131rs\u0131n\u0131z.",
+      "ar": "\u0627\u062E\u062A\u0631 \u0627\u0644\u0648\u0633\u064A\u0637 \u0648\u0627\u0644\u062D\u0633\u0627\u0628 \u0648\u0627\u0644\u0631\u0645\u0632 \u0641\u064A \u062A\u0628\u0648\u064A\u0628 CFD / \u0641\u0648\u0631\u0643\u0633 \u0641\u064A \u0627\u0644\u062D\u0627\u0633\u0628\u0629. \u064A\u0642\u0633\u0645 Lotwise \u0645\u062E\u0627\u0637\u0631\u062A\u0643 \u0628\u0627\u0644\u0645\u0627\u0644 \u0639\u0644\u0649 \u0645\u0633\u0627\u0641\u0629 \u0627\u0644\u0648\u0642\u0641 \xD7 \u062D\u062C\u0645 \u0627\u0644\u0639\u0642\u062F (\u0645\u062D\u0648\u0651\u0644\u064B\u0627 \u0625\u0644\u0649 \u0639\u0645\u0644\u0629 \u062D\u0633\u0627\u0628\u0643) \u0648\u064A\u0642\u0631\u0651\u0628 \u0644\u0644\u0623\u0633\u0641\u0644 \u0625\u0644\u0649 \u062E\u0637\u0648\u0629 \u0627\u0644\u0644\u0648\u062A \u0644\u062F\u0649 \u0627\u0644\u0648\u0633\u064A\u0637. \u0628\u0633\u0628\u0628 \u0627\u0644\u062A\u0642\u0631\u064A\u0628 \u062A\u0643\u0648\u0646 \u0627\u0644\u0645\u062E\u0627\u0637\u0631\u0629 \u0627\u0644\u0641\u0639\u0644\u064A\u0629 \u063A\u0627\u0644\u0628\u064B\u0627 \u0623\u0642\u0644 \u0642\u0644\u064A\u0644\u064B\u0627 \u2013 \u0648\u064A\u0639\u0631\u0636 Lotwise \u0627\u0644\u0645\u0628\u0644\u063A \u0627\u0644\u062F\u0642\u064A\u0642. \u0625\u0630\u0627 \u0643\u0627\u0646 \u0623\u0635\u063A\u0631 \u0644\u0648\u062A \u064A\u062E\u0627\u0637\u0631 \u0628\u0623\u0643\u062B\u0631 \u0645\u0645\u0627 \u0627\u062E\u062A\u0631\u062A\u060C \u062A\u0638\u0647\u0631 \u0644\u0643 \u062A\u062D\u0630\u064A\u0631.",
+      "es": "Elige br\xF3ker, cuenta y s\xEDmbolo en la pesta\xF1a CFD / Forex de la calculadora. Lotwise divide tu riesgo en dinero entre la distancia del stop \xD7 tama\xF1o de contrato (convertido a la divisa de tu cuenta) y redondea hacia abajo al paso de lote del br\xF3ker. Por el redondeo, el riesgo real suele ser algo menor; Lotwise muestra la cantidad exacta. Si incluso el lote m\xEDnimo arriesga m\xE1s de lo elegido, ver\xE1s un aviso.",
+      "ru": "\u0412\u044B\u0431\u0435\u0440\u0438\u0442\u0435 \u0431\u0440\u043E\u043A\u0435\u0440\u0430, \u0441\u0447\u0451\u0442 \u0438 \u0441\u0438\u043C\u0432\u043E\u043B \u043D\u0430 \u0432\u043A\u043B\u0430\u0434\u043A\u0435 CFD / \u0424\u043E\u0440\u0435\u043A\u0441 \u0432 \u043A\u0430\u043B\u044C\u043A\u0443\u043B\u044F\u0442\u043E\u0440\u0435. Lotwise \u0434\u0435\u043B\u0438\u0442 \u0432\u0430\u0448 \u0440\u0438\u0441\u043A \u0432 \u0434\u0435\u043D\u044C\u0433\u0430\u0445 \u043D\u0430 \u0440\u0430\u0441\u0441\u0442\u043E\u044F\u043D\u0438\u0435 \u0434\u043E \u0441\u0442\u043E\u043F\u0430 \xD7 \u0440\u0430\u0437\u043C\u0435\u0440 \u043A\u043E\u043D\u0442\u0440\u0430\u043A\u0442\u0430 (\u0432 \u0432\u0430\u043B\u044E\u0442\u0435 \u0441\u0447\u0451\u0442\u0430) \u0438 \u043E\u043A\u0440\u0443\u0433\u043B\u044F\u0435\u0442 \u0432\u043D\u0438\u0437 \u0434\u043E \u0448\u0430\u0433\u0430 \u043B\u043E\u0442\u0430 \u0431\u0440\u043E\u043A\u0435\u0440\u0430. \u0418\u0437-\u0437\u0430 \u043E\u043A\u0440\u0443\u0433\u043B\u0435\u043D\u0438\u044F \u0440\u0435\u0430\u043B\u044C\u043D\u044B\u0439 \u0440\u0438\u0441\u043A \u0447\u0430\u0441\u0442\u043E \u0447\u0443\u0442\u044C \u043C\u0435\u043D\u044C\u0448\u0435 \u2013 Lotwise \u043F\u043E\u043A\u0430\u0437\u044B\u0432\u0430\u0435\u0442 \u0442\u043E\u0447\u043D\u0443\u044E \u0441\u0443\u043C\u043C\u0443. \u0415\u0441\u043B\u0438 \u0434\u0430\u0436\u0435 \u043C\u0438\u043D\u0438\u043C\u0430\u043B\u044C\u043D\u044B\u0439 \u043B\u043E\u0442 \u0440\u0438\u0441\u043A\u0443\u0435\u0442 \u0431\u043E\u043B\u044C\u0448\u0435 \u0432\u044B\u0431\u0440\u0430\u043D\u043D\u043E\u0433\u043E, \u043F\u043E\u044F\u0432\u0438\u0442\u0441\u044F \u043F\u0440\u0435\u0434\u0443\u043F\u0440\u0435\u0436\u0434\u0435\u043D\u0438\u0435.",
+      "pt": "Escolha broker, conta e s\xEDmbolo na aba CFD / Forex da calculadora. A Lotwise divide seu risco em dinheiro pela dist\xE2ncia do stop \xD7 tamanho do contrato (convertido para a moeda da conta) e arredonda para baixo at\xE9 o passo de lote do broker. Pelo arredondamento, o risco real costuma ser um pouco menor \u2013 a Lotwise mostra o valor exato. Se at\xE9 o lote m\xEDnimo arriscar mais do que voc\xEA escolheu, aparece um aviso."
+    },
+    "keywords": {
+      "en": [
+        "lot",
+        "lots",
+        "pip",
+        "pip value",
+        "contract size",
+        "margin",
+        "calculate lots",
+        "how many lots"
+      ],
+      "de": [
+        "lot",
+        "lots",
+        "pip",
+        "pip-wert",
+        "kontraktgr\xF6\xDFe",
+        "margin",
+        "lots berechnen"
+      ],
+      "tr": [
+        "lot",
+        "pip",
+        "pip de\u011Feri",
+        "kontrat"
+      ],
+      "ar": [
+        "\u0644\u0648\u062A",
+        "pip",
+        "\u062D\u062C\u0645 \u0627\u0644\u0639\u0642\u062F",
+        "\u0647\u0627\u0645\u0634"
+      ],
+      "es": [
+        "lote",
+        "pip",
+        "valor del pip",
+        "contrato",
+        "margen"
+      ],
+      "ru": [
+        "\u043B\u043E\u0442",
+        "\u043F\u0438\u043F",
+        "\u0441\u0442\u043E\u0438\u043C\u043E\u0441\u0442\u044C \u043F\u0438\u043F\u0430",
+        "\u043A\u043E\u043D\u0442\u0440\u0430\u043A\u0442",
+        "\u043C\u0430\u0440\u0436\u0430"
+      ],
+      "pt": [
+        "lote",
+        "pip",
+        "valor do pip",
+        "contrato",
+        "margem"
+      ]
+    },
+    "link": {
+      "path": "/calculator/#cfd",
+      "label": {
+        "en": "Open CFD calculator",
+        "de": "CFD-Rechner \xF6ffnen",
+        "tr": "CFD hesaplay\u0131c\u0131y\u0131 a\xE7",
+        "ar": "\u0627\u0641\u062A\u062D \u062D\u0627\u0633\u0628\u0629 CFD",
+        "es": "Abrir calculadora CFD",
+        "ru": "\u041E\u0442\u043A\u0440\u044B\u0442\u044C \u043A\u0430\u043B\u044C\u043A\u0443\u043B\u044F\u0442\u043E\u0440 CFD",
+        "pt": "Abrir calculadora CFD"
+      }
+    },
+    "related": [
+      "cfd-costs",
+      "position-size",
+      "cfd-brokers"
+    ]
+  },
+  {
+    "id": "cfd-costs",
+    "q": {
+      "en": "How are spread, commission and swap handled in CFD practice?",
+      "de": "Wie werden Spread, Kommission und Swap beim CFD-\xDCben ber\xFCcksichtigt?",
+      "tr": "CFD prati\u011Finde spread, komisyon ve swap nas\u0131l ele al\u0131n\u0131r?",
+      "ar": "\u0643\u064A\u0641 \u064A\u064F\u0639\u0627\u0645\u0644 \u0627\u0644\u0640 spread \u0648\u0627\u0644\u0639\u0645\u0648\u0644\u0629 \u0648\u0627\u0644\u0640 swap \u0641\u064A \u062A\u062F\u0631\u064A\u0628 CFD\u061F",
+      "es": "\xBFC\xF3mo se tratan spread, comisi\xF3n y swap en la pr\xE1ctica de CFD?",
+      "ru": "\u041A\u0430\u043A \u0443\u0447\u0438\u0442\u044B\u0432\u0430\u044E\u0442\u0441\u044F \u0441\u043F\u0440\u0435\u0434, \u043A\u043E\u043C\u0438\u0441\u0441\u0438\u044F \u0438 \u0441\u0432\u043E\u043F \u043F\u0440\u0438 \u043F\u0440\u0430\u043A\u0442\u0438\u043A\u0435 CFD?",
+      "pt": "Como spread, comiss\xE3o e swap s\xE3o tratados na pr\xE1tica de CFD?"
+    },
+    "a": {
+      "en": "You buy at the ask and sell at the bid: the spread comes from the broker profile, or from your own value in the \u201CYour spread\u201D field if the broker publishes none. Commission is charged per lot and side as published. Swap (overnight fee) is not modelled \u2013 your broker charges or pays it. The calculator shows spread and commission in money and in R.",
+      "de": "Du kaufst zum Ask und verkaufst zum Bid: Der Spread kommt aus dem Broker-Profil oder aus deinem Wert im Feld \u201EDein Spread\u201C, wenn der Broker keinen ver\xF6ffentlicht. Kommission wird wie ver\xF6ffentlicht pro Lot und Seite berechnet. Swap (\xDCbernachtgeb\xFChr) wird nicht abgebildet \u2013 dein Broker berechnet oder zahlt ihn. Der Rechner zeigt Spread und Kommission in Geld und in R.",
+      "tr": "Ask'tan al\u0131r, bid'den satars\u0131n\u0131z: spread arac\u0131 kurum profilinden gelir; arac\u0131 kurum yay\u0131mlam\u0131yorsa \u201CSenin spreadin\u201D alan\u0131ndaki de\u011Feriniz kullan\u0131l\u0131r. Komisyon yay\u0131mland\u0131\u011F\u0131 gibi lot ve taraf ba\u015F\u0131na al\u0131n\u0131r. Swap (gecelik \xFCcret) modellenmez \u2013 arac\u0131 kurumunuz al\u0131r veya \xF6der. Hesaplay\u0131c\u0131 spread ve komisyonu para ve R cinsinden g\xF6sterir.",
+      "ar": "\u062A\u0634\u062A\u0631\u064A \u0628\u0633\u0639\u0631 ask \u0648\u062A\u0628\u064A\u0639 \u0628\u0633\u0639\u0631 bid: \u064A\u0623\u062A\u064A \u0627\u0644\u0640 spread \u0645\u0646 \u0645\u0644\u0641 \u0627\u0644\u0648\u0633\u064A\u0637\u060C \u0623\u0648 \u0645\u0646 \u0642\u064A\u0645\u062A\u0643 \u0641\u064A \u062D\u0642\u0644 \xAB\u0627\u0644\u0633\u0628\u0631\u064A\u062F \u0627\u0644\u062E\u0627\u0635 \u0628\u0643\xBB \u0625\u0630\u0627 \u0644\u0645 \u064A\u0646\u0634\u0631 \u0627\u0644\u0648\u0633\u064A\u0637 \u0642\u064A\u0645\u0629. \u062A\u064F\u062D\u0633\u0628 \u0627\u0644\u0639\u0645\u0648\u0644\u0629 \u0644\u0643\u0644 \u0644\u0648\u062A \u0648\u0644\u0643\u0644 \u062C\u0647\u0629 \u0643\u0645\u0627 \u0647\u064A \u0645\u0646\u0634\u0648\u0631\u0629. \u0644\u0627 \u064A\u062D\u0627\u0643\u064A Lotwise \u0627\u0644\u0640 swap (\u0631\u0633\u0648\u0645 \u0627\u0644\u0645\u0628\u064A\u062A) \u2013 \u064A\u0641\u0631\u0636\u0647 \u0648\u0633\u064A\u0637\u0643 \u0623\u0648 \u064A\u062F\u0641\u0639\u0647. \u062A\u0639\u0631\u0636 \u0627\u0644\u062D\u0627\u0633\u0628\u0629 \u0627\u0644\u0640 spread \u0648\u0627\u0644\u0639\u0645\u0648\u0644\u0629 \u0628\u0627\u0644\u0645\u0627\u0644 \u0648\u0628\u0640 R.",
+      "es": "Compras al ask y vendes al bid: el spread sale del perfil del br\xF3ker, o de tu valor en el campo \xABTu spread\xBB si el br\xF3ker no publica ninguno. La comisi\xF3n se cobra por lote y lado seg\xFAn lo publicado. El swap (cargo nocturno) no se modela: lo cobra o paga tu br\xF3ker. La calculadora muestra spread y comisi\xF3n en dinero y en R.",
+      "ru": "\u0412\u044B \u043F\u043E\u043A\u0443\u043F\u0430\u0435\u0442\u0435 \u043F\u043E ask \u0438 \u043F\u0440\u043E\u0434\u0430\u0451\u0442\u0435 \u043F\u043E bid: \u0441\u043F\u0440\u0435\u0434 \u0431\u0435\u0440\u0451\u0442\u0441\u044F \u0438\u0437 \u043F\u0440\u043E\u0444\u0438\u043B\u044F \u0431\u0440\u043E\u043A\u0435\u0440\u0430 \u0438\u043B\u0438 \u0438\u0437 \u0432\u0430\u0448\u0435\u0433\u043E \u0437\u043D\u0430\u0447\u0435\u043D\u0438\u044F \u0432 \u043F\u043E\u043B\u0435 \xAB\u0422\u0432\u043E\u0439 \u0441\u043F\u0440\u0435\u0434\xBB, \u0435\u0441\u043B\u0438 \u0431\u0440\u043E\u043A\u0435\u0440 \u0435\u0433\u043E \u043D\u0435 \u043F\u0443\u0431\u043B\u0438\u043A\u0443\u0435\u0442. \u041A\u043E\u043C\u0438\u0441\u0441\u0438\u044F \u0441\u043F\u0438\u0441\u044B\u0432\u0430\u0435\u0442\u0441\u044F \u0437\u0430 \u043B\u043E\u0442 \u0438 \u0441\u0442\u043E\u0440\u043E\u043D\u0443, \u043A\u0430\u043A \u043E\u043F\u0443\u0431\u043B\u0438\u043A\u043E\u0432\u0430\u043D\u043E. \u0421\u0432\u043E\u043F (\u043F\u043B\u0430\u0442\u0430 \u0437\u0430 \u043F\u0435\u0440\u0435\u043D\u043E\u0441) \u043D\u0435 \u043C\u043E\u0434\u0435\u043B\u0438\u0440\u0443\u0435\u0442\u0441\u044F \u2013 \u0435\u0433\u043E \u0441\u043F\u0438\u0441\u044B\u0432\u0430\u0435\u0442 \u0438\u043B\u0438 \u043F\u043B\u0430\u0442\u0438\u0442 \u0431\u0440\u043E\u043A\u0435\u0440. \u041A\u0430\u043B\u044C\u043A\u0443\u043B\u044F\u0442\u043E\u0440 \u043F\u043E\u043A\u0430\u0437\u044B\u0432\u0430\u0435\u0442 \u0441\u043F\u0440\u0435\u0434 \u0438 \u043A\u043E\u043C\u0438\u0441\u0441\u0438\u044E \u0432 \u0434\u0435\u043D\u044C\u0433\u0430\u0445 \u0438 \u0432 R.",
+      "pt": "Voc\xEA compra no ask e vende no bid: o spread vem do perfil do broker, ou do seu valor no campo \u201CSeu spread\u201D se o broker n\xE3o publicar. A comiss\xE3o \xE9 cobrada por lote e lado conforme publicado. O swap (taxa noturna) n\xE3o \xE9 modelado \u2013 seu broker cobra ou paga. A calculadora mostra spread e comiss\xE3o em dinheiro e em R."
+    },
+    "keywords": {
+      "en": [
+        "spread",
+        "commission",
+        "swap",
+        "bid",
+        "ask",
+        "overnight fee"
+      ],
+      "de": [
+        "spread",
+        "kommission",
+        "swap",
+        "bid",
+        "ask",
+        "\xFCbernachtgeb\xFChr"
+      ],
+      "tr": [
+        "spread",
+        "komisyon",
+        "swap"
+      ],
+      "ar": [
+        "spread",
+        "\u0639\u0645\u0648\u0644\u0629",
+        "swap"
+      ],
+      "es": [
+        "spread",
+        "comisi\xF3n",
+        "swap"
+      ],
+      "ru": [
+        "\u0441\u043F\u0440\u0435\u0434",
+        "\u043A\u043E\u043C\u0438\u0441\u0441\u0438\u044F",
+        "\u0441\u0432\u043E\u043F"
+      ],
+      "pt": [
+        "spread",
+        "comiss\xE3o",
+        "swap"
+      ]
+    },
+    "link": {
+      "path": "/trade/?ex=icmarkets&sym=EURUSD",
+      "label": {
+        "en": "Practise CFDs",
+        "de": "CFDs \xFCben",
+        "tr": "CFD prati\u011Fi yap",
+        "ar": "\u062A\u062F\u0631\u0651\u0628 \u0639\u0644\u0649 CFD",
+        "es": "Practicar CFD",
+        "ru": "\u041F\u0440\u0430\u043A\u0442\u0438\u043A\u0430 CFD",
+        "pt": "Praticar CFD"
+      }
+    },
+    "related": [
+      "cfd-lots",
+      "fees-eat-r",
+      "cfd-hours"
+    ]
+  },
+  {
+    "id": "cfd-hours",
+    "q": {
+      "en": "Why can't I open a CFD trade right now?",
+      "de": "Warum kann ich gerade keinen CFD-Trade er\xF6ffnen?",
+      "tr": "Neden \u015Fu anda CFD i\u015Flemi a\xE7am\u0131yorum?",
+      "ar": "\u0644\u0645\u0627\u0630\u0627 \u0644\u0627 \u0623\u0633\u062A\u0637\u064A\u0639 \u0641\u062A\u062D \u0635\u0641\u0642\u0629 CFD \u0627\u0644\u0622\u0646\u061F",
+      "es": "\xBFPor qu\xE9 no puedo abrir una operaci\xF3n CFD ahora?",
+      "ru": "\u041F\u043E\u0447\u0435\u043C\u0443 \u044F \u0441\u0435\u0439\u0447\u0430\u0441 \u043D\u0435 \u043C\u043E\u0433\u0443 \u043E\u0442\u043A\u0440\u044B\u0442\u044C \u0441\u0434\u0435\u043B\u043A\u0443 CFD?",
+      "pt": "Por que n\xE3o consigo abrir uma opera\xE7\xE3o de CFD agora?"
+    },
+    "a": {
+      "en": "Lotwise follows the broker's published trading hours. Forex is closed at the weekend, and indices and shares only trade during their sessions. While the broker is closed, practice orders are not filled, even if the reference price still moves. Public holidays are not modelled.",
+      "de": "Lotwise richtet sich nach den ver\xF6ffentlichten Handelszeiten des Brokers. Forex ist am Wochenende geschlossen, Indizes und Aktien handeln nur in ihren Sitzungen. Solange der Broker geschlossen hat, werden \xDCbungsorders nicht ausgef\xFChrt, auch wenn sich der Referenzkurs bewegt. Feiertage werden nicht abgebildet.",
+      "tr": "Lotwise arac\u0131 kurumun yay\u0131mlad\u0131\u011F\u0131 i\u015Flem saatlerine uyar. Forex hafta sonu kapal\u0131d\u0131r; endeksler ve hisseler yaln\u0131zca seanslar\u0131nda i\u015Flem g\xF6r\xFCr. Arac\u0131 kurum kapal\u0131yken referans fiyat hareket etse bile pratik emirleri ger\xE7ekle\u015Fmez. Resm\xEE tatiller modellenmez.",
+      "ar": "\u064A\u062A\u0628\u0639 Lotwise \u0633\u0627\u0639\u0627\u062A \u0627\u0644\u062A\u062F\u0627\u0648\u0644 \u0627\u0644\u0645\u0646\u0634\u0648\u0631\u0629 \u0644\u062F\u0649 \u0627\u0644\u0648\u0633\u064A\u0637. \u0627\u0644\u0641\u0648\u0631\u0643\u0633 \u0645\u063A\u0644\u0642 \u0641\u064A \u0639\u0637\u0644\u0629 \u0646\u0647\u0627\u064A\u0629 \u0627\u0644\u0623\u0633\u0628\u0648\u0639\u060C \u0648\u0627\u0644\u0645\u0624\u0634\u0631\u0627\u062A \u0648\u0627\u0644\u0623\u0633\u0647\u0645 \u062A\u064F\u062A\u062F\u0627\u0648\u0644 \u0641\u0642\u0637 \u0641\u064A \u062C\u0644\u0633\u0627\u062A\u0647\u0627. \u0645\u0627 \u062F\u0627\u0645 \u0627\u0644\u0648\u0633\u064A\u0637 \u0645\u063A\u0644\u0642\u064B\u0627 \u0644\u0627 \u062A\u064F\u0646\u0641\u064E\u0651\u0630 \u0623\u0648\u0627\u0645\u0631 \u0627\u0644\u062A\u062F\u0631\u064A\u0628 \u062D\u062A\u0649 \u0644\u0648 \u062A\u062D\u0631\u0643 \u0627\u0644\u0633\u0639\u0631 \u0627\u0644\u0645\u0631\u062C\u0639\u064A. \u0627\u0644\u0639\u0637\u0644 \u0627\u0644\u0631\u0633\u0645\u064A\u0629 \u063A\u064A\u0631 \u0645\u062D\u0627\u0643\u0627\u0629.",
+      "es": "Lotwise sigue el horario de trading publicado por el br\xF3ker. Forex cierra el fin de semana y los \xEDndices y acciones solo cotizan en sus sesiones. Mientras el br\xF3ker est\xE1 cerrado, las \xF3rdenes de pr\xE1ctica no se ejecutan aunque el precio de referencia se mueva. Los festivos no se modelan.",
+      "ru": "Lotwise \u0441\u043B\u0435\u0434\u0443\u0435\u0442 \u043E\u043F\u0443\u0431\u043B\u0438\u043A\u043E\u0432\u0430\u043D\u043D\u044B\u043C \u0442\u043E\u0440\u0433\u043E\u0432\u044B\u043C \u0447\u0430\u0441\u0430\u043C \u0431\u0440\u043E\u043A\u0435\u0440\u0430. \u0424\u043E\u0440\u0435\u043A\u0441 \u0437\u0430\u043A\u0440\u044B\u0442 \u0432 \u0432\u044B\u0445\u043E\u0434\u043D\u044B\u0435, \u0438\u043D\u0434\u0435\u043A\u0441\u044B \u0438 \u0430\u043A\u0446\u0438\u0438 \u0442\u043E\u0440\u0433\u0443\u044E\u0442\u0441\u044F \u0442\u043E\u043B\u044C\u043A\u043E \u0432 \u0441\u0432\u043E\u0438 \u0441\u0435\u0441\u0441\u0438\u0438. \u041F\u043E\u043A\u0430 \u0431\u0440\u043E\u043A\u0435\u0440 \u0437\u0430\u043A\u0440\u044B\u0442, \u0443\u0447\u0435\u0431\u043D\u044B\u0435 \u043E\u0440\u0434\u0435\u0440\u0430 \u043D\u0435 \u0438\u0441\u043F\u043E\u043B\u043D\u044F\u044E\u0442\u0441\u044F, \u0434\u0430\u0436\u0435 \u0435\u0441\u043B\u0438 \u0440\u0435\u0444\u0435\u0440\u0435\u043D\u0441\u043D\u0430\u044F \u0446\u0435\u043D\u0430 \u0434\u0432\u0438\u0436\u0435\u0442\u0441\u044F. \u041F\u0440\u0430\u0437\u0434\u043D\u0438\u043A\u0438 \u043D\u0435 \u043C\u043E\u0434\u0435\u043B\u0438\u0440\u0443\u044E\u0442\u0441\u044F.",
+      "pt": "A Lotwise segue o hor\xE1rio de negocia\xE7\xE3o publicado pelo broker. Forex fecha no fim de semana, e \xEDndices e a\xE7\xF5es s\xF3 negociam nas suas sess\xF5es. Enquanto o broker est\xE1 fechado, ordens de pr\xE1tica n\xE3o s\xE3o executadas, mesmo que o pre\xE7o de refer\xEAncia se mova. Feriados n\xE3o s\xE3o modelados."
+    },
+    "keywords": {
+      "en": [
+        "trading hours",
+        "market closed",
+        "weekend",
+        "can not open",
+        "cant open"
+      ],
+      "de": [
+        "handelszeiten",
+        "geschlossen",
+        "wochenende",
+        "kann nicht er\xF6ffnen",
+        "handelszeit",
+        "cfd geschlossen",
+        "b\xF6rse geschlossen"
+      ],
+      "tr": [
+        "i\u015Flem saatleri",
+        "kapal\u0131",
+        "hafta sonu"
+      ],
+      "ar": [
+        "\u0633\u0627\u0639\u0627\u062A \u0627\u0644\u062A\u062F\u0627\u0648\u0644",
+        "\u0645\u063A\u0644\u0642",
+        "\u0639\u0637\u0644\u0629",
+        "\u0633\u0627\u0639\u0627\u062A",
+        "\u0627\u0644\u062A\u062F\u0627\u0648\u0644",
+        "\u0645\u063A\u0644\u0642 \u0627\u0644\u0622\u0646"
+      ],
+      "es": [
+        "horario",
+        "cerrado",
+        "fin de semana"
+      ],
+      "ru": [
+        "\u0442\u043E\u0440\u0433\u043E\u0432\u044B\u0435 \u0447\u0430\u0441\u044B",
+        "\u0437\u0430\u043A\u0440\u044B\u0442",
+        "\u0432\u044B\u0445\u043E\u0434\u043D\u044B\u0435"
+      ],
+      "pt": [
+        "hor\xE1rio",
+        "fechado",
+        "fim de semana"
+      ]
+    },
+    "link": {
+      "path": "/brokers/",
+      "label": {
+        "en": "Brokers & exchanges",
+        "de": "Broker & B\xF6rsen",
+        "tr": "Arac\u0131 kurumlar ve borsalar",
+        "ar": "\u0627\u0644\u0648\u0633\u0637\u0627\u0621 \u0648\u0627\u0644\u0645\u0646\u0635\u0627\u062A",
+        "es": "Br\xF3kers y exchanges",
+        "ru": "\u0411\u0440\u043E\u043A\u0435\u0440\u044B \u0438 \u0431\u0438\u0440\u0436\u0438",
+        "pt": "Corretoras e exchanges"
+      }
+    },
+    "related": [
+      "cfd-brokers",
+      "cfd-costs",
+      "which-session"
+    ]
   }
 ];

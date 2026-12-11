@@ -109,6 +109,7 @@ function snapshotBuilt() {
       path.join("kontakt", "index.html"),
       path.join("datenschutz", "index.html"),
       path.join("pro", "index.html"),
+      path.join("brokers", "index.html"),
     ];
     for (const sub of subs) {
       const rel = path.join(lang, sub);
@@ -219,6 +220,10 @@ function checkLocalePages() {
     path.join("de", "pro", "index.html"),
     path.join("ar", "pro", "index.html"),
     path.join("pt", "pro", "index.html"),
+    path.join("brokers", "index.html"),
+    path.join("de", "brokers", "index.html"),
+    path.join("ar", "brokers", "index.html"),
+    path.join("tr", "brokers", "index.html"),
   ];
   for (const rel of need) {
     const full = path.join(ROOT, rel);
@@ -361,6 +366,15 @@ for (const name of ["pro_math_test.js", "pro_calc_test.js", "pro_journal_test.js
   if (r.stderr) process.stderr.write(r.stderr);
   if (!/\b0 failed\b/.test(r.stdout)) fail(name + ' did not report "0 failed"');
   console.log("OK: " + name + ' reported "0 failed"');
+}
+
+console.log("→ provider_status_test.mjs");
+{
+  const r = run(process.execPath, [path.join("tests", "provider_status_test.mjs")]);
+  process.stdout.write(r.stdout.split("\n").slice(-2).join("\n"));
+  if (r.stderr) process.stderr.write(r.stderr);
+  if (!/\b0 failed\b/.test(r.stdout)) fail('provider_status_test.mjs did not report "0 failed"');
+  console.log('OK: provider_status_test.mjs reported "0 failed"');
 }
 
 // --- 3. no ?? / ?. ---
