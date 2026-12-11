@@ -825,7 +825,7 @@
       var all = document.querySelectorAll(".lw-fx-notice");
       for (var i = 0; i < all.length; i++) all[i].parentNode.removeChild(all[i]);
     });
-    if (window.LotwiseTopBanners) window.LotwiseTopBanners.register("currency", 4, promptEligible, activatePrompt);
+    if (window.LotwiseTopBanners) window.LotwiseTopBanners.register("currency", 2.5, promptEligible, activatePrompt);
     else if (promptEligible()) activatePrompt(function() {
     });
     if (selected() !== "USDT") doRefresh(false);
