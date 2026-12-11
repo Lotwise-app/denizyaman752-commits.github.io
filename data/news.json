@@ -1,7 +1,119 @@
 {
-  "fetchedAt": "2026-12-11T17:20:23.213Z",
+  "fetchedAt": "2026-12-11T18:43:49.987Z",
   "count": 100,
   "items": [
+    {
+      "title": "Bitcoin would recover ‘pretty fast’ if hackers stole and dumped Satoshi’s coins, BitGo CEO says",
+      "source": "The Block",
+      "sourceId": "theblock",
+      "link": "https://www.theblock.co/news/ecosystems/2026-12-11-bitgo-ceo-says-bitcoin-would-recover-pretty-fast-hackers-stole-dumped-satoshis-coins-454761",
+      "publishedAt": "2026-12-11T18:39:21.000Z",
+      "lang": "en",
+      "topics": [
+        "btc"
+      ]
+    },
+    {
+      "title": "Senadora americana apresenta projeto que obriga ETFs a manter moedas de forks do Bitcoin por 180 dias",
+      "source": "Livecoins",
+      "sourceId": "livecoins",
+      "link": "https://livecoins.com.br/senadora-americana-apresenta-projeto-que-obriga-etfs-a-manter-moedas-de-forks-do-bitcoin-por-180-dias",
+      "publishedAt": "2026-12-11T18:04:19.000Z",
+      "lang": "pt",
+      "topics": [
+        "btc"
+      ]
+    },
+    {
+      "title": "Gold’s Resilience Against a Hawkish Fed Suggests Selling Pressure Is Exhausted",
+      "source": "Investing.com Commodities",
+      "sourceId": "investing-commodities",
+      "link": "https://www.investing.com/analysis/golds-resilience-against-a-hawkish-fed-suggests-selling-pressure-is-exhausted-200693423",
+      "publishedAt": "2026-12-11T18:01:00.000Z",
+      "lang": "en",
+      "topics": [
+        "gold",
+        "macro"
+      ]
+    },
+    {
+      "title": "Bitcoin auf null? Was vom Krypto-Space übrig bliebe",
+      "source": "BTC-ECHO",
+      "sourceId": "btc-echo",
+      "link": "https://www.btc-echo.de/news/bitcoin-auf-null-was-vom-krypto-space-uebrig-bliebe-242343",
+      "publishedAt": "2026-12-11T18:00:00.000Z",
+      "lang": "de",
+      "topics": [
+        "btc"
+      ]
+    },
+    {
+      "title": "Migración silenciosa de bitcoin: las primeras medidas ante el riesgo cuántico",
+      "source": "CriptoNoticias",
+      "sourceId": "criptonoticias",
+      "link": "https://www.criptonoticias.com/mercados/migracion-silenciosa-bitcoin-primeras-medidas-ante-riesgo-cuantico",
+      "publishedAt": "2026-12-11T17:53:06.000Z",
+      "lang": "es",
+      "topics": [
+        "btc"
+      ]
+    },
+    {
+      "title": "Goldman Sachs drops plans for Bitcoin Premium Income ETF after NEOS acquisition",
+      "source": "The Block",
+      "sourceId": "theblock",
+      "link": "https://www.theblock.co/news/markets/2026-12-11-goldman-sachs-drops-plans-bitcoin-premium-income-etf-after-neos-acquisition-454762",
+      "publishedAt": "2026-12-11T17:51:22.000Z",
+      "lang": "en",
+      "topics": [
+        "btc"
+      ]
+    },
+    {
+      "title": "Bitcoin eyes $45K as oil tumbles, tech stocks rebound",
+      "source": "Cointelegraph",
+      "sourceId": "cointelegraph",
+      "link": "https://cointelegraph.com/markets/bitcoin-45k-oil-tumbles-tech-stocks-rebound?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "publishedAt": "2026-12-11T17:43:44.000Z",
+      "lang": "en",
+      "topics": [
+        "btc"
+      ]
+    },
+    {
+      "title": "Gold Slides 4% as Hawkish Fed and Stubborn Inflation Rattle Markets",
+      "source": "Yahoo Finance GC=F",
+      "sourceId": "yahoo-gcf",
+      "link": "https://finance.yahoo.com/markets/commodities/articles/gold-slides-4-hawkish-fed-174113150.html?.tsrc=rss",
+      "publishedAt": "2026-12-11T17:41:13.000Z",
+      "lang": "en",
+      "topics": [
+        "gold",
+        "macro"
+      ]
+    },
+    {
+      "title": "“Bitcoin é pó de fada”, dispara CEO da AZ Quest ao citar queda de 68% e perdas de US$ 177 bilhões",
+      "source": "Livecoins",
+      "sourceId": "livecoins",
+      "link": "https://livecoins.com.br/bitcoin-e-po-de-fada-dispara-ceo-da-az-quest-ao-citar-queda-de-68-e-perdas-de-us-177-bilhoes",
+      "publishedAt": "2026-12-11T17:30:12.000Z",
+      "lang": "pt",
+      "topics": [
+        "btc"
+      ]
+    },
+    {
+      "title": "Eldorado Gold And 2 Canadian Growth Stocks To Own",
+      "source": "Yahoo Finance GC=F",
+      "sourceId": "yahoo-gcf",
+      "link": "https://finance.yahoo.com/markets/stocks/articles/eldorado-gold-2-canadian-growth-171350968.html?.tsrc=rss",
+      "publishedAt": "2026-12-11T17:13:50.000Z",
+      "lang": "en",
+      "topics": [
+        "gold"
+      ]
+    },
     {
       "title": "Coinbase Bir Altcoin’i Delist Edecek!",
       "source": "Koin Bülteni",
@@ -111,6 +223,18 @@
       "lang": "es",
       "topics": [
         "btc"
+      ]
+    },
+    {
+      "title": "Gold Isn't Following the Fed's Playbook—and These 4 Stocks Could Benefit",
+      "source": "Yahoo Finance GC=F",
+      "sourceId": "yahoo-gcf",
+      "link": "https://www.marketbeat.com/articles/gold-isnt-following-the-feds-playbookand-these-4-stocks-could-benefit/?utm_source=yahoofinance&utm_medium=yahoofinance&.tsrc=rss",
+      "publishedAt": "2026-12-11T16:05:00.000Z",
+      "lang": "en",
+      "topics": [
+        "gold",
+        "macro"
       ]
     },
     {
@@ -988,128 +1112,6 @@
       "lang": "tr",
       "topics": [
         "btc"
-      ]
-    },
-    {
-      "title": "Is Newmont (NEM) Expensive Following Gold Price Weakness And A Strong Sell Rating?",
-      "source": "Yahoo Finance GC=F",
-      "sourceId": "yahoo-gcf",
-      "link": "https://finance.yahoo.com/markets/stocks/articles/newmont-nem-expensive-following-gold-061114399.html?.tsrc=rss",
-      "publishedAt": "2026-12-11T06:11:14.000Z",
-      "lang": "en",
-      "topics": [
-        "gold"
-      ]
-    },
-    {
-      "title": "Goldman pulls the plug on its Bitcoin income ETF before it ever launches",
-      "source": "CoinDesk",
-      "sourceId": "coindesk",
-      "link": "https://www.coindesk.com/markets/2026/12/11/goldman-pulls-the-plug-on-its-bitcoin-income-etf-before-it-ever-launches",
-      "publishedAt": "2026-12-11T06:06:46.000Z",
-      "lang": "en",
-      "topics": [
-        "btc"
-      ]
-    },
-    {
-      "title": "Washington judge rules Coinbase staking is not a security, ends 3.5-year legal battle",
-      "source": "The Block",
-      "sourceId": "theblock",
-      "link": "https://www.theblock.co/news/business/2026-12-11-washington-coinbase-staking-case-454684",
-      "publishedAt": "2026-12-11T06:00:20.000Z",
-      "lang": "en",
-      "topics": [
-        "exchanges"
-      ]
-    },
-    {
-      "title": "Japon Finans Devinin XRP Bahsi Ters Gitti: 111 Milyon Dolarlık Kâğıt Zararı",
-      "source": "Koin Bülteni",
-      "sourceId": "koinbulteni",
-      "link": "https://koinbulteni.com/japon-finans-devinin-xrp-bahsi-ters-gitti-111-milyon-dolarlik-kagit-zarari-294710.html",
-      "publishedAt": "2026-12-11T05:59:28.000Z",
-      "lang": "tr",
-      "topics": [
-        "altcoins"
-      ]
-    },
-    {
-      "title": "Bitcoin drops nearly 5% to $46,700 as AI fears hammer Asian tech stocks",
-      "source": "CoinDesk",
-      "sourceId": "coindesk",
-      "link": "https://www.coindesk.com/markets/2026/12/11/bitcoin-drops-nearly-5-to-usd46-700-as-ai-fears-hammer-asian-tech-stocks",
-      "publishedAt": "2026-12-11T05:50:37.000Z",
-      "lang": "en",
-      "topics": [
-        "btc"
-      ]
-    },
-    {
-      "title": "Bitcoin long liquidations near $10 billion in Q4, dormant BTC whale moves $28 million after 15 years, and more",
-      "source": "The Block",
-      "sourceId": "theblock",
-      "link": "https://www.theblock.co/newsletters/the-daily/2026-12-11-bitcoin-long-liquidations-near-10-billion-in-q4-dormant-btc-whale-moves-28-million-after-15-years-and-more-454665",
-      "publishedAt": "2026-12-11T05:35:00.000Z",
-      "lang": "en",
-      "topics": [
-        "btc"
-      ]
-    },
-    {
-      "title": "Japan's SBI faces $100 million paper loss on XRP treasury firm Evernorth",
-      "source": "CoinDesk",
-      "sourceId": "coindesk",
-      "link": "https://www.coindesk.com/markets/2026/12/11/japan-s-sbi-faces-usd100-million-paper-loss-on-xrp-treasury-firm-evernorth",
-      "publishedAt": "2026-12-11T05:31:40.000Z",
-      "lang": "en",
-      "topics": [
-        "altcoins",
-        "macro"
-      ]
-    },
-    {
-      "title": "Snowline Gold (TSX:SGD) Expands Yukon Claims, Is The Premium Already Priced In?",
-      "source": "Yahoo Finance GC=F",
-      "sourceId": "yahoo-gcf",
-      "link": "https://finance.yahoo.com/news/snowline-gold-tsx-sgd-expands-052829894.html?.tsrc=rss",
-      "publishedAt": "2026-12-11T05:28:29.000Z",
-      "lang": "en",
-      "topics": [
-        "gold"
-      ]
-    },
-    {
-      "title": "Bitcoin users warned to move funds from older Ledger wallets after reports of stolen coins",
-      "source": "CoinDesk",
-      "sourceId": "coindesk",
-      "link": "https://www.coindesk.com/tech/2026/12/11/bitcoin-users-warned-to-move-funds-from-older-ledger-wallets-after-reports-of-stolen-coins",
-      "publishedAt": "2026-12-11T05:08:46.000Z",
-      "lang": "en",
-      "topics": [
-        "btc"
-      ]
-    },
-    {
-      "title": "Silver Approaches Its December 27 Cycle Window With $40.59 Support in Focus",
-      "source": "Investing.com Commodities",
-      "sourceId": "investing-commodities",
-      "link": "https://www.investing.com/analysis/silver-approaches-its-december-27-cycle-window-with-4059-support-in-focus-200693359",
-      "publishedAt": "2026-12-11T05:04:00.000Z",
-      "lang": "en",
-      "topics": [
-        "silver"
-      ]
-    },
-    {
-      "title": "Gold Rebounds From $3,677 as the $3,734 Weekly Mean Comes Into Focus",
-      "source": "Investing.com Commodities",
-      "sourceId": "investing-commodities",
-      "link": "https://www.investing.com/analysis/gold-rebounds-from-3677-as-the-3734-weekly-mean-comes-into-focus-200693358",
-      "publishedAt": "2026-12-11T05:02:00.000Z",
-      "lang": "en",
-      "topics": [
-        "gold"
       ]
     },
     {
