@@ -543,6 +543,15 @@ def run_v310(pw, BASE, check, route_apis, hyperliquid, FAKE_WS, art_dir=None):
         RESULTS_FILE.parent.mkdir(parents=True, exist_ok=True)
         RESULTS_FILE.write_text(json.dumps(out, indent=1, sort_keys=True) + "\n")
 
+    # —— plain deep link /trade/?ex=&sym= (help + search links) ——
+    ctx, pg, errs = new_page(390)
+    pg.goto(f"{BASE}/trade/?ex=icmarkets&sym=EURUSD", wait_until="domcontentloaded"); wait_live(pg)
+    check(pg.input_value("#ex") == "icmarkets" and pg.input_value("#sym") == "EURUSD" and pg.is_visible("#cfdInfo"), "v310 trade ?ex=icmarkets&sym=EURUSD opens the CFD broker + symbol")
+    pg.goto(f"{BASE}/de/trade/?sym=XAUUSD", wait_until="domcontentloaded"); wait_live(pg)
+    check(pg.input_value("#sym") == "XAUUSD", "v310 trade ?sym=XAUUSD picks a provider that lists it")
+    check(errs == [], f"v310 trade deep links: no page errors {errs[:2]}")
+    ctx.close()
+
     # —— /brokers/: compatibility table from the generated status file, 7 languages, RTL, no overflow ——
     status = None
     for lang in ("", "de/", "tr/", "ar/", "es/", "ru/", "pt/"):

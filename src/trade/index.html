@@ -3245,12 +3245,21 @@ function lwgSelectMarket(exId, sym) {
     const m = Paper.marketById(sym);
     const e2 = m ? m.exchanges.filter(x => lwgHasOpt("#ex", x))[0] : null;
     if (e2) { $("#ex").value = e2; fillSymbols(sym); }
+    else if (typeof LotwiseBrokers !== "undefined" && LotwiseBrokers.symbol(sym)) {
+      const prev = $("#ex").value;
+      const hit = LotwiseBrokers.BROKERS.some(br => {
+        if (!lwgHasOpt("#ex", br.id)) return false;
+        $("#ex").value = br.id; fillSymbols(sym);
+        return lwgHasOpt("#sym", sym);
+      });
+      if (!hit) { $("#ex").value = prev; fillSymbols(); }
+    }
   }
   if (sym && lwgHasOpt("#sym", sym)) $("#sym").value = sym;
   updateReplayAvailability(); updateMetalNote();
 }
 window.lwgTrade = { from: lwgQ.from || "", entry: lwgNum(lwgQ.entry), exSwapped: "" };
-if (lwgQ.from === "calc" || lwgQ.from === "markets" || lwgQ.from === "pro") {
+if (lwgQ.from === "calc" || lwgQ.from === "markets" || lwgQ.from === "pro" || (!lwgQ.from && (lwgQ.ex || lwgQ.sym))) {
   lwgSelectMarket(lwgQ.ex, lwgQ.sym);
   if (lwgQ.side === "LONG" || lwgQ.side === "SHORT") {
     side = lwgQ.side;
