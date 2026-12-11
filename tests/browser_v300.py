@@ -113,7 +113,7 @@ def run_v300(pw, BASE, check, route_apis, route_pro, FAKE_WS, art_dir=None):
     pg.keyboard.press("Enter")
     check(pg.evaluate("document.activeElement.dataset.nav") == "calc", "nav: Enter opens More and focuses the first item")
     pg.keyboard.press("ArrowDown")
-    check(pg.evaluate("document.activeElement.dataset.nav") == "pro", "nav: ArrowDown moves inside the More menu")
+    check(pg.evaluate("document.activeElement.dataset.nav") == "brokers", "nav: ArrowDown moves inside the More menu")
     ctx.close()
 
     # —— mobile navigation: drawer, focus, Esc, active item, RTL ——
