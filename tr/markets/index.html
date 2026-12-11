@@ -44,6 +44,13 @@ h1{font-size:clamp(28px,4vw,40px);margin:0 0 10px;letter-spacing:-.01em}
 .mcard h2{margin:0 0 10px;font-size:18px}
 .price-line{display:flex;flex-wrap:wrap;align-items:baseline;gap:10px 14px;margin-bottom:6px}
 .big{font-size:clamp(26px,4vw,34px);font-weight:600}
+.fx-markets{margin:0 0 14px;font-size:14px;color:var(--muted)}
+.fx-markets label{display:inline-flex;align-items:center;gap:8px;min-height:36px;cursor:pointer}
+.fx-markets input{accent-color:var(--accent);width:18px;height:18px}
+.fx-price{margin:-2px 0 6px;font-size:14px;color:var(--muted)}
+.fx-gram{margin:4px 0 8px;padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:var(--panel2);font-size:14px}
+.fx-gram .fx-gram-val{display:block;font-size:17px;font-weight:600;color:var(--ink)}
+.fx-gram small{display:block;color:var(--muted);font-size:12px}
 .chg{font-weight:700}.chg.up{color:var(--long)}.chg.down{color:var(--short)}.chg small{font-weight:500;color:var(--muted)}
 .src,.muted{color:var(--muted);font-size:13px;margin:0 0 10px}
 .row{display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-bottom:1px solid var(--line);font-size:14px;flex-wrap:wrap}
@@ -118,6 +125,7 @@ footer a{color:var(--ink)}
   <p class="lead" data-i18n="lead">Bitcoin, Ethereum, altın ve gümüş için günlük bilgiler.</p>
   <p class="disclaimer" data-i18n="disclaimer">Yalnızca bilgi. Sinyal yok, yatırım tavsiyesi yok. Yüksek/düşük geçmiş değerlerdir, tahmin değildir. Başlıklar Lotwise’ın doğrulamadığı harici kaynaklara gider.</p>
   <p id="newsStale" class="news-stale" hidden data-i18n="newsStale">Haberler güncel olmayabilir</p>
+  <div id="fxMarkets" class="fx-markets" hidden></div>
 
   <div class="grid">
     <article class="mcard" data-market="BTC"><h2>BTC/USDT</h2><div class="m-body"><p class="muted" data-i18n="loading">Yükleniyor…</p></div></article>
@@ -139,7 +147,7 @@ footer a{color:var(--ink)}
 </main>
 <footer>
   <div class="wrap">
-    <div>Lotwise v1.9.0 · <a href="../" data-i18n="navCalc">Hesaplayıcı</a> · <a href="../trade/" data-i18n="navTrade">Pratik</a> · <a href="../journal/" data-i18n="navJournal">Günlük</a> · <a href="../learn/" data-i18n="navLearn">Öğren</a> · <a href="../markets/" data-i18n="navMarkets">Piyasa bugün</a> · <a href="../news/" data-i18n="navNews">Haberler</a> · <a href="../teacher/" data-i18n="navTeacher">Eğitmenler için</a> · <a href="../kontakt/" data-i18n="navContact">İletişim</a> · <a href="../datenschutz/" data-i18n="navPrivacy">Gizlilik</a> · <a href="https://github.com/denizyaman752-commits/trading-companion">GitHub</a> · <a href="https://github.com/denizyaman752-commits/trading-companion/issues" data-i18n="bug">Hata bildir</a> · <a href="https://github.com/Lotwise-app/lotwise-app.github.io/issues/new?template=translation.yml" data-i18n="reportTranslation">Çeviri hatası bildir</a></div>
+    <div>Lotwise v1.10.0 · <a href="../" data-i18n="navCalc">Hesaplayıcı</a> · <a href="../trade/" data-i18n="navTrade">Pratik</a> · <a href="../journal/" data-i18n="navJournal">Günlük</a> · <a href="../learn/" data-i18n="navLearn">Öğren</a> · <a href="../markets/" data-i18n="navMarkets">Piyasa bugün</a> · <a href="../news/" data-i18n="navNews">Haberler</a> · <a href="../teacher/" data-i18n="navTeacher">Eğitmenler için</a> · <a href="../kontakt/" data-i18n="navContact">İletişim</a> · <a href="../datenschutz/" data-i18n="navPrivacy">Gizlilik</a> · <a href="https://github.com/denizyaman752-commits/trading-companion">GitHub</a> · <a href="https://github.com/denizyaman752-commits/trading-companion/issues" data-i18n="bug">Hata bildir</a> · <a href="https://github.com/Lotwise-app/lotwise-app.github.io/issues/new?template=translation.yml" data-i18n="reportTranslation">Çeviri hatası bildir</a></div>
   </div>
 </footer>
 <script>
@@ -844,10 +852,12 @@ window.LOTWISE_MARKETS_I18N = T;
   });
 })();
 </script>
+<script src="../../engine.js?v=c8d100cb"></script>
+<script src="../../lotwise-currency.js?v=80f9e2db"></script>
 <script src="../../markets-math.js?v=a016d97c"></script>
 <script src="../../calendar-data.js?v=5ced9074"></script>
 <script src="../../news.js?v=fc011103"></script>
-<script src="../../markets.js?v=8cc258c7"></script>
+<script src="../../markets.js?v=2c368a4e"></script>
 <script src="../../lotwise-lang.js?v=0469064a"></script>
 <script src="../../migrate.js?v=76c3bda3"></script>
 <script src="../../lotwise-pwa.js?v=71dd0cda"></script>

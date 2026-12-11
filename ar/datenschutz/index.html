@@ -37,6 +37,7 @@ main a,.ink-link{color:var(--ink);font-weight:600;text-decoration:none}
 main a:hover,.ink-link:hover{text-decoration:underline}
 footer{border-top:1px solid var(--line);padding:22px 0 40px;color:var(--muted);font-size:14px}
 footer a{color:var(--ink)}
+.fx-mydata{background:var(--panel,#111A2E);border:1px solid var(--line,#24314F);border-radius:12px;padding:14px;margin:8px 0 18px}
 </style>
 
 <link rel="manifest" href="/manifest.webmanifest">
@@ -86,13 +87,18 @@ footer a{color:var(--ink)}
   <p data-i18n="pNews">تُحمَّل عناوين الأخبار من ملف JSON يُستضاف مع هذا الموقع على GitHub (يُحدَّث عبر GitHub Action مجدولة من موجزات RSS العامة). يخزّن Lotwise العناوين واسم المصدر والرابط والوقت واللغة والمواضيع فقط — دون نص المقال أو صور. عند النقر على عنوان تغادر Lotwise وتزور موقع الناشر.</p>
   <h2 data-i18n="hTeacher">وضع المعلّم (المهام والنتائج)</h2>
   <p data-i18n="pTeacher">تُحفظ المهمة داخل رابطها فقط (نص مضغوط، بلا خادم). يُحفظ تدريب الطالب على المهمة في localStorage على جهازه، في حساب منفصل. لا تغادر النتيجة الجهاز إلا عندما ينزّل الطالب الملف أو ينسخ الرمز ويرسله بنفسه إلى المعلّم (مثلًا بالبريد الإلكتروني أو محادثة المدرسة). صفحة المعلّم تقرأ ملفات النتائج داخل المتصفح فقط – لا يُرفع أي شيء. الاسم هو ما يكتبه الطالب بنفسه؛ يكفي الاسم الأول أو الأحرف الأولى. المجموع الاختباري في النتيجة يكشف التغييرات غير المقصودة فقط، وليس حماية من الغش. لعرض الرسم البياني التفصيلي يحمّل متصفح المعلّم شموعًا عامة من المنصة، كما في صفحة التدريب.</p>
+  <h2 id="hFx" data-i18n="hFx">أسعار الصرف لـ «عملتي»</h2>
+  <p data-i18n="pFx">إذا اخترت عملتك، يحمّل متصفحك أسعار صرف عامة مباشرة: أسعار USDT الفورية من Binance (data-api.binance.vision) وOKX (www.okx.com)، واحتياطيًا الأسعار المرجعية للبنك المركزي الأوروبي عبر Frankfurter (api.frankfurter.dev). يُرسل عنوان IP الخاص بك إلى هذه الخدمات ضمن الطلب؛ بلا مفتاح API وبلا حساب. تُحفظ الأسعار 10 دقائق في sessionStorage واختيارك في localStorage. مع «عرض USDT فقط» لا تُحمَّل أي أسعار. التحويلات تقريبية – كل الحسابات تبقى بـ USDT.</p>
+  <h2 id="myData" data-i18n="hMyData">بياناتي</h2>
+  <p data-i18n="pMyData">إعدادات تُحفظ في هذا المتصفح فقط.</p>
+  <div id="fxMyData" class="fx-mydata"></div>
   <h2 data-i18n="h5">الاتصال</h2>
   <p data-i18n="p5">نفس القنوات في صفحة الاتصال: GitHub Issues وFiverr والمحادثة الاختيارية. لا هاتف ولا عنوان بريدي.</p>
   <p><a class="ink-link" href="../kontakt/" data-i18n="toContact">اذهب إلى اتصل بنا →</a></p>
 </main>
 <footer>
   <div class="wrap">
-    <div>Lotwise v1.9.0 · <a href="../" data-i18n="navCalc">الحاسبة</a> · <a href="../trade/" data-i18n="navTrade">التدريب</a> · <a href="../journal/" data-i18n="navJournal">اليومية</a> · <a href="../learn/" data-i18n="navLearn">تعلّم</a> · <a href="../markets/" data-i18n="navMarkets">الأسواق اليوم</a> · <a href="../news/" data-i18n="navNews">الأخبار</a> · <a href="../teacher/" data-i18n="navTeacher">للمعلّمين</a> · <a href="../kontakt/" data-i18n="navContact">اتصل بنا</a> · <a href="../datenschutz/" data-i18n="navPrivacy">الخصوصية</a> · <a href="https://github.com/denizyaman752-commits/trading-companion">GitHub</a> · <a href="https://github.com/denizyaman752-commits/trading-companion/issues" data-i18n="bug">الإبلاغ عن خلل</a> · <a href="https://github.com/Lotwise-app/lotwise-app.github.io/issues/new?template=translation.yml" data-i18n="reportTranslation">الإبلاغ عن مشكلة في الترجمة</a></div>
+    <div>Lotwise v1.10.0 · <a href="../" data-i18n="navCalc">الحاسبة</a> · <a href="../trade/" data-i18n="navTrade">التدريب</a> · <a href="../journal/" data-i18n="navJournal">اليومية</a> · <a href="../learn/" data-i18n="navLearn">تعلّم</a> · <a href="../markets/" data-i18n="navMarkets">الأسواق اليوم</a> · <a href="../news/" data-i18n="navNews">الأخبار</a> · <a href="../teacher/" data-i18n="navTeacher">للمعلّمين</a> · <a href="../kontakt/" data-i18n="navContact">اتصل بنا</a> · <a href="../datenschutz/" data-i18n="navPrivacy">الخصوصية</a> · <a href="https://github.com/denizyaman752-commits/trading-companion">GitHub</a> · <a href="https://github.com/denizyaman752-commits/trading-companion/issues" data-i18n="bug">الإبلاغ عن خلل</a> · <a href="https://github.com/Lotwise-app/lotwise-app.github.io/issues/new?template=translation.yml" data-i18n="reportTranslation">الإبلاغ عن مشكلة في الترجمة</a></div>
   </div>
 </footer>
 <script>
@@ -127,6 +133,10 @@ const T = {
     hChat: "Live chat",
     pChat: "Optional live chat is provided by tawk.to. Start it from the Help \u201C?\u201D dialog; the script loads only after you confirm. Your IP address and chat messages are then sent to tawk.to, which may set cookies.",
     p5: "Same channels as on the contact page: GitHub Issues, Fiverr and the optional chat. No phone number, no postal address.",
+    hFx: "Exchange rates for \u201CMy currency\u201D",
+    pFx: "If you choose your own currency, your browser loads public exchange rates directly: USDT spot prices from Binance (data-api.binance.vision) and OKX (www.okx.com), and as a fallback ECB reference rates via Frankfurter (api.frankfurter.dev). Your IP address is sent to these services as part of the request; no API key, no account. Rates are kept for 10 minutes in sessionStorage, your choice in localStorage. With \u201CShow USDT only\u201D no rates are loaded. Conversions are approximate \u2013 all calculations stay in USDT.",
+    hMyData: "My data",
+    pMyData: "Settings that are stored only in this browser.",
     bug: "Report a bug",
     reportTranslation: "Report a translation issue"
   },
@@ -160,6 +170,10 @@ const T = {
     hChat: "Live-Chat",
     pChat: "Optionaler Live-Chat wird von tawk.to bereitgestellt. Starte ihn \xFCber den Hilfe-Dialog \u201E?\u201C; das Script l\xE4dt erst nach deiner Best\xE4tigung. Dabei werden deine IP-Adresse und Chat-Nachrichten an tawk.to \xFCbertragen; tawk.to kann dann Cookies setzen.",
     p5: "Wie auf der Kontaktseite: GitHub Issues, Fiverr und der optionale Chat. Keine Telefonnummer, keine Postadresse.",
+    hFx: "Wechselkurse f\xFCr \u201EMeine W\xE4hrung\u201C",
+    pFx: "Wenn du eine eigene W\xE4hrung w\xE4hlst, l\xE4dt dein Browser \xF6ffentliche Kurse direkt: USDT-Spotkurse von Binance (data-api.binance.vision) und OKX (www.okx.com), ersatzweise EZB-Referenzkurse \xFCber Frankfurter (api.frankfurter.dev). Dabei wird deine IP-Adresse an diese Dienste \xFCbertragen; kein API-Schl\xFCssel, kein Konto. Kurse werden 10 Minuten in sessionStorage gehalten, deine Auswahl in localStorage. Mit \u201ENur USDT anzeigen\u201C werden keine Kurse geladen. Umrechnungen sind ungef\xE4hr \u2013 alle Berechnungen bleiben in USDT.",
+    hMyData: "Meine Daten",
+    pMyData: "Einstellungen, die nur in diesem Browser gespeichert werden.",
     bug: "Fehler melden",
     reportTranslation: "\xDCbersetzungsfehler melden"
   },
@@ -193,6 +207,10 @@ const T = {
     hChat: "Canl\u0131 sohbet",
     pChat: "\u0130ste\u011Fe ba\u011Fl\u0131 canl\u0131 sohbet tawk.to taraf\u0131ndan sa\u011Flan\u0131r. Yard\u0131m \u201C?\u201D penceresinden ba\u015Flat\u0131n; betik yaln\u0131zca onay\u0131n\u0131zdan sonra y\xFCklenir. IP adresiniz ve sohbet mesajlar\u0131n\u0131z tawk.to\u2019ya iletilir; tawk.to \xE7erez koyabilir.",
     p5: "\u0130leti\u015Fim sayfas\u0131ndaki kanallar: GitHub Issues, Fiverr ve iste\u011Fe ba\u011Fl\u0131 sohbet. Telefon numaras\u0131 ve posta adresi yoktur.",
+    hFx: "\u201CPara birimim\u201D i\xE7in d\xF6viz kurlar\u0131",
+    pFx: "Kendi para biriminizi se\xE7erseniz taray\u0131c\u0131n\u0131z herkese a\xE7\u0131k kurlar\u0131 do\u011Frudan y\xFCkler: Binance (data-api.binance.vision) ve OKX (www.okx.com) \xFCzerinden USDT spot fiyatlar\u0131, yedek olarak Frankfurter (api.frankfurter.dev) \xFCzerinden AMB referans kurlar\u0131. Bu istekte IP adresiniz bu hizmetlere iletilir; API anahtar\u0131 ve hesap gerekmez. Kurlar 10 dakika sessionStorage\u2019da, se\xE7iminiz localStorage\u2019da tutulur. \u201CYaln\u0131zca USDT g\xF6ster\u201D se\xE7iliyken kur y\xFCklenmez. \xC7evrimler yakla\u015F\u0131kt\u0131r \u2013 t\xFCm hesaplamalar USDT ile yap\u0131l\u0131r.",
+    hMyData: "Verilerim",
+    pMyData: "Yaln\u0131zca bu taray\u0131c\u0131da saklanan ayarlar.",
     bug: "Hata bildir",
     reportTranslation: "\xC7eviri hatas\u0131 bildir"
   },
@@ -226,6 +244,10 @@ const T = {
     hChat: "\u0645\u062D\u0627\u062F\u062B\u0629 \u0645\u0628\u0627\u0634\u0631\u0629",
     pChat: "\u0645\u062D\u0627\u062F\u062B\u0629 \u0627\u062E\u062A\u064A\u0627\u0631\u064A\u0629 \u0639\u0628\u0631 tawk.to. \u064A\u064F\u062D\u0645\u0651\u064E\u0644 \u0633\u0643\u0631\u0628\u062A \u0627\u0644\u0645\u062D\u0627\u062F\u062B\u0629 \u0641\u0642\u0637 \u0628\u0639\u062F \u0627\u0644\u0646\u0642\u0631 \u0639\u0644\u0649 Chat \u0648\u0627\u0644\u0645\u0648\u0627\u0641\u0642\u0629. \u064A\u064F\u0631\u0633\u0644 \u0639\u0646\u0648\u0627\u0646 IP \u0648\u0631\u0633\u0627\u0626\u0644 \u0627\u0644\u0645\u062D\u0627\u062F\u062B\u0629 \u0625\u0644\u0649 tawk.to\u060C \u0648\u0642\u062F \u062A\u0636\u0639 \u0645\u0644\u0641\u0627\u062A \u062A\u0639\u0631\u064A\u0641 \u0627\u0631\u062A\u0628\u0627\u0637.",
     p5: "\u0646\u0641\u0633 \u0627\u0644\u0642\u0646\u0648\u0627\u062A \u0641\u064A \u0635\u0641\u062D\u0629 \u0627\u0644\u0627\u062A\u0635\u0627\u0644: GitHub Issues \u0648Fiverr \u0648\u0627\u0644\u0645\u062D\u0627\u062F\u062B\u0629 \u0627\u0644\u0627\u062E\u062A\u064A\u0627\u0631\u064A\u0629. \u0644\u0627 \u0647\u0627\u062A\u0641 \u0648\u0644\u0627 \u0639\u0646\u0648\u0627\u0646 \u0628\u0631\u064A\u062F\u064A.",
+    hFx: "\u0623\u0633\u0639\u0627\u0631 \u0627\u0644\u0635\u0631\u0641 \u0644\u0640 \xAB\u0639\u0645\u0644\u062A\u064A\xBB",
+    pFx: "\u0625\u0630\u0627 \u0627\u062E\u062A\u0631\u062A \u0639\u0645\u0644\u062A\u0643\u060C \u064A\u062D\u0645\u0651\u0644 \u0645\u062A\u0635\u0641\u062D\u0643 \u0623\u0633\u0639\u0627\u0631 \u0635\u0631\u0641 \u0639\u0627\u0645\u0629 \u0645\u0628\u0627\u0634\u0631\u0629: \u0623\u0633\u0639\u0627\u0631 USDT \u0627\u0644\u0641\u0648\u0631\u064A\u0629 \u0645\u0646 Binance (data-api.binance.vision) \u0648OKX (www.okx.com)\u060C \u0648\u0627\u062D\u062A\u064A\u0627\u0637\u064A\u064B\u0627 \u0627\u0644\u0623\u0633\u0639\u0627\u0631 \u0627\u0644\u0645\u0631\u062C\u0639\u064A\u0629 \u0644\u0644\u0628\u0646\u0643 \u0627\u0644\u0645\u0631\u0643\u0632\u064A \u0627\u0644\u0623\u0648\u0631\u0648\u0628\u064A \u0639\u0628\u0631 Frankfurter (api.frankfurter.dev). \u064A\u064F\u0631\u0633\u0644 \u0639\u0646\u0648\u0627\u0646 IP \u0627\u0644\u062E\u0627\u0635 \u0628\u0643 \u0625\u0644\u0649 \u0647\u0630\u0647 \u0627\u0644\u062E\u062F\u0645\u0627\u062A \u0636\u0645\u0646 \u0627\u0644\u0637\u0644\u0628\u061B \u0628\u0644\u0627 \u0645\u0641\u062A\u0627\u062D API \u0648\u0628\u0644\u0627 \u062D\u0633\u0627\u0628. \u062A\u064F\u062D\u0641\u0638 \u0627\u0644\u0623\u0633\u0639\u0627\u0631 10 \u062F\u0642\u0627\u0626\u0642 \u0641\u064A sessionStorage \u0648\u0627\u062E\u062A\u064A\u0627\u0631\u0643 \u0641\u064A localStorage. \u0645\u0639 \xAB\u0639\u0631\u0636 USDT \u0641\u0642\u0637\xBB \u0644\u0627 \u062A\u064F\u062D\u0645\u064E\u0651\u0644 \u0623\u064A \u0623\u0633\u0639\u0627\u0631. \u0627\u0644\u062A\u062D\u0648\u064A\u0644\u0627\u062A \u062A\u0642\u0631\u064A\u0628\u064A\u0629 \u2013 \u0643\u0644 \u0627\u0644\u062D\u0633\u0627\u0628\u0627\u062A \u062A\u0628\u0642\u0649 \u0628\u0640 USDT.",
+    hMyData: "\u0628\u064A\u0627\u0646\u0627\u062A\u064A",
+    pMyData: "\u0625\u0639\u062F\u0627\u062F\u0627\u062A \u062A\u064F\u062D\u0641\u0638 \u0641\u064A \u0647\u0630\u0627 \u0627\u0644\u0645\u062A\u0635\u0641\u062D \u0641\u0642\u0637.",
     bug: "\u0627\u0644\u0625\u0628\u0644\u0627\u063A \u0639\u0646 \u062E\u0644\u0644",
     reportTranslation: "\u0627\u0644\u0625\u0628\u0644\u0627\u063A \u0639\u0646 \u0645\u0634\u0643\u0644\u0629 \u0641\u064A \u0627\u0644\u062A\u0631\u062C\u0645\u0629",
     free: "\u0645\u062C\u0627\u0646\u064A \u0648\u0645\u0641\u062A\u0648\u062D \u0627\u0644\u0645\u0635\u062F\u0631",
@@ -281,6 +303,10 @@ const T = {
     hChat: "Chat en vivo",
     pChat: "Chat opcional con tawk.to. El script solo se carga despu\xE9s de pulsar Chat y confirmar. Tu IP y los mensajes se env\xEDan a tawk.to, que puede usar cookies.",
     p5: "Mismos canales que en Contacto: GitHub Issues, Fiverr y el chat opcional. Sin tel\xE9fono ni direcci\xF3n postal.",
+    hFx: "Tipos de cambio para \xABMi moneda\xBB",
+    pFx: "Si eliges tu propia moneda, tu navegador carga tipos de cambio p\xFAblicos directamente: precios spot de USDT de Binance (data-api.binance.vision) y OKX (www.okx.com) y, como respaldo, tipos de referencia del BCE v\xEDa Frankfurter (api.frankfurter.dev). Tu direcci\xF3n IP se env\xEDa a estos servicios como parte de la solicitud; sin clave API ni cuenta. Los tipos se guardan 10 minutos en sessionStorage y tu elecci\xF3n en localStorage. Con \xABMostrar solo USDT\xBB no se carga ning\xFAn tipo. Las conversiones son aproximadas: todos los c\xE1lculos siguen en USDT.",
+    hMyData: "Mis datos",
+    pMyData: "Ajustes que se guardan solo en este navegador.",
     bug: "Reportar un error",
     reportTranslation: "Reportar un problema de traducci\xF3n",
     free: "gratis y de c\xF3digo abierto",
@@ -336,6 +362,10 @@ const T = {
     hChat: "\u041E\u043D\u043B\u0430\u0439\u043D-\u0447\u0430\u0442",
     pChat: "\u041E\u043F\u0446\u0438\u043E\u043D\u0430\u043B\u044C\u043D\u044B\u0439 \u0447\u0430\u0442 \u043E\u0442 tawk.to. \u0421\u043A\u0440\u0438\u043F\u0442 \u0437\u0430\u0433\u0440\u0443\u0436\u0430\u0435\u0442\u0441\u044F \u0442\u043E\u043B\u044C\u043A\u043E \u043F\u043E\u0441\u043B\u0435 \u043D\u0430\u0436\u0430\u0442\u0438\u044F \xAB\u0427\u0430\u0442\xBB \u0438 \u043F\u043E\u0434\u0442\u0432\u0435\u0440\u0436\u0434\u0435\u043D\u0438\u044F. IP \u0438 \u0441\u043E\u043E\u0431\u0449\u0435\u043D\u0438\u044F \u0443\u0445\u043E\u0434\u044F\u0442 \u0432 tawk.to; \u0442\u0430\u043C \u043C\u043E\u0433\u0443\u0442 \u0441\u0442\u0430\u0432\u0438\u0442\u044C\u0441\u044F cookies.",
     p5: "\u0422\u0435 \u0436\u0435 \u043A\u0430\u043D\u0430\u043B\u044B, \u0447\u0442\u043E \u043D\u0430 \u0441\u0442\u0440\u0430\u043D\u0438\u0446\u0435 \u043A\u043E\u043D\u0442\u0430\u043A\u0442\u043E\u0432: GitHub Issues, Fiverr \u0438 \u043E\u043F\u0446\u0438\u043E\u043D\u0430\u043B\u044C\u043D\u044B\u0439 \u0447\u0430\u0442. \u0411\u0435\u0437 \u0442\u0435\u043B\u0435\u0444\u043E\u043D\u0430 \u0438 \u043F\u043E\u0447\u0442\u043E\u0432\u043E\u0433\u043E \u0430\u0434\u0440\u0435\u0441\u0430.",
+    hFx: "\u041A\u0443\u0440\u0441\u044B \u0434\u043B\u044F \xAB\u041C\u043E\u0435\u0439 \u0432\u0430\u043B\u044E\u0442\u044B\xBB",
+    pFx: "\u0415\u0441\u043B\u0438 \u0432\u044B \u0432\u044B\u0431\u0435\u0440\u0435\u0442\u0435 \u0441\u0432\u043E\u044E \u0432\u0430\u043B\u044E\u0442\u0443, \u0431\u0440\u0430\u0443\u0437\u0435\u0440 \u043D\u0430\u043F\u0440\u044F\u043C\u0443\u044E \u0437\u0430\u0433\u0440\u0443\u0436\u0430\u0435\u0442 \u043F\u0443\u0431\u043B\u0438\u0447\u043D\u044B\u0435 \u043A\u0443\u0440\u0441\u044B: \u0441\u043F\u043E\u0442\u043E\u0432\u044B\u0435 \u0446\u0435\u043D\u044B USDT \u0441 Binance (data-api.binance.vision) \u0438 OKX (www.okx.com), \u0430 \u0437\u0430\u043F\u0430\u0441\u043D\u044B\u043C \u0432\u0430\u0440\u0438\u0430\u043D\u0442\u043E\u043C \u2014 \u0441\u043F\u0440\u0430\u0432\u043E\u0447\u043D\u044B\u0435 \u043A\u0443\u0440\u0441\u044B \u0415\u0426\u0411 \u0447\u0435\u0440\u0435\u0437 Frankfurter (api.frankfurter.dev). \u041F\u0440\u0438 \u0437\u0430\u043F\u0440\u043E\u0441\u0435 \u0432\u0430\u0448 IP-\u0430\u0434\u0440\u0435\u0441 \u043F\u0435\u0440\u0435\u0434\u0430\u0451\u0442\u0441\u044F \u044D\u0442\u0438\u043C \u0441\u0435\u0440\u0432\u0438\u0441\u0430\u043C; \u0431\u0435\u0437 API-\u043A\u043B\u044E\u0447\u0430 \u0438 \u0430\u043A\u043A\u0430\u0443\u043D\u0442\u0430. \u041A\u0443\u0440\u0441\u044B \u0445\u0440\u0430\u043D\u044F\u0442\u0441\u044F 10 \u043C\u0438\u043D\u0443\u0442 \u0432 sessionStorage, \u0432\u0430\u0448 \u0432\u044B\u0431\u043E\u0440 \u2014 \u0432 localStorage. \u041F\u0440\u0438 \xAB\u041F\u043E\u043A\u0430\u0437\u044B\u0432\u0430\u0442\u044C \u0442\u043E\u043B\u044C\u043A\u043E USDT\xBB \u043A\u0443\u0440\u0441\u044B \u043D\u0435 \u0437\u0430\u0433\u0440\u0443\u0436\u0430\u044E\u0442\u0441\u044F. \u041F\u0435\u0440\u0435\u0441\u0447\u0451\u0442 \u043F\u0440\u0438\u0431\u043B\u0438\u0437\u0438\u0442\u0435\u043B\u044C\u043D\u044B\u0439 \u2014 \u0432\u0441\u0435 \u0440\u0430\u0441\u0447\u0451\u0442\u044B \u043E\u0441\u0442\u0430\u044E\u0442\u0441\u044F \u0432 USDT.",
+    hMyData: "\u041C\u043E\u0438 \u0434\u0430\u043D\u043D\u044B\u0435",
+    pMyData: "\u041D\u0430\u0441\u0442\u0440\u043E\u0439\u043A\u0438, \u043A\u043E\u0442\u043E\u0440\u044B\u0435 \u0445\u0440\u0430\u043D\u044F\u0442\u0441\u044F \u0442\u043E\u043B\u044C\u043A\u043E \u0432 \u044D\u0442\u043E\u043C \u0431\u0440\u0430\u0443\u0437\u0435\u0440\u0435.",
     bug: "\u0421\u043E\u043E\u0431\u0449\u0438\u0442\u044C \u043E\u0431 \u043E\u0448\u0438\u0431\u043A\u0435",
     reportTranslation: "\u0421\u043E\u043E\u0431\u0449\u0438\u0442\u044C \u043E \u043F\u0440\u043E\u0431\u043B\u0435\u043C\u0435 \u0441 \u043F\u0435\u0440\u0435\u0432\u043E\u0434\u043E\u043C",
     free: "\u0431\u0435\u0441\u043F\u043B\u0430\u0442\u043D\u043E \u0438 \u0441 \u043E\u0442\u043A\u0440\u044B\u0442\u044B\u043C \u0438\u0441\u0445\u043E\u0434\u043D\u044B\u043C \u043A\u043E\u0434\u043E\u043C",
@@ -391,6 +421,10 @@ const T = {
     hChat: "Chat ao vivo",
     pChat: "Chat opcional via tawk.to. O script s\xF3 carrega depois de clicar em Chat e confirmar. Seu IP e as mensagens v\xE3o para o tawk.to, que pode definir cookies.",
     p5: "Mesmos canais da p\xE1gina de contato: GitHub Issues, Fiverr e o chat opcional. Sem telefone nem endere\xE7o postal.",
+    hFx: "C\xE2mbio para \u201CMinha moeda\u201D",
+    pFx: "Se voc\xEA escolher sua pr\xF3pria moeda, o navegador carrega cota\xE7\xF5es p\xFAblicas diretamente: pre\xE7os spot de USDT da Binance (data-api.binance.vision) e da OKX (www.okx.com) e, como alternativa, taxas de refer\xEAncia do BCE via Frankfurter (api.frankfurter.dev). Seu endere\xE7o IP \xE9 enviado a esses servi\xE7os na solicita\xE7\xE3o; sem chave de API e sem conta. As cota\xE7\xF5es ficam 10 minutos no sessionStorage e sua escolha no localStorage. Com \u201CMostrar s\xF3 USDT\u201D nenhuma cota\xE7\xE3o \xE9 carregada. As convers\xF5es s\xE3o aproximadas \u2013 todos os c\xE1lculos continuam em USDT.",
+    hMyData: "Meus dados",
+    pMyData: "Configura\xE7\xF5es salvas apenas neste navegador.",
     bug: "Reportar um bug",
     reportTranslation: "Reportar problema de tradu\xE7\xE3o",
     free: "gr\xE1tis e c\xF3digo aberto",
@@ -432,6 +466,8 @@ document.querySelectorAll("[data-i18n]").forEach((el) => {
 </script>
 
 <script src="../../lotwise-lang.js?v=0469064a"></script>
+<script src="../../engine.js?v=c8d100cb"></script>
+<script src="../../lotwise-currency.js?v=80f9e2db"></script>
 <script src="../../migrate.js?v=76c3bda3"></script>
 <script src="../../lotwise-pwa.js?v=71dd0cda"></script>
 <script src="../../lotwise-native.js?v=476421c7"></script>

@@ -84,6 +84,7 @@ header{border-bottom:1px solid var(--line);background:linear-gradient(180deg,#0E
 .statcards{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin-bottom:14px}
 .statcards .card{padding:12px}
 .statcards .v{font-size:20px;font-weight:700;margin-top:4px}
+.statcards .fxstat{grid-column:1/-1}
 #equityCurve{width:100%;height:220px;display:block;background:var(--bg);border-radius:10px;border:1px solid var(--line)}
 .section{margin-top:18px}
 .section h2{font-size:17px;margin:0 0 8px}
@@ -255,7 +256,7 @@ footer a{color:var(--ink)}
 <footer>
   <div class="wrap">
     <div data-i18n="disclaimer">بيانات اليومية تبقى في هذا المتصفح (localStorage). صدّر نسخًا احتياطية بانتظام. قد يحذف Safari بيانات غير مستخدمة بعد 7 أيام — أضف Lotwise إلى الشاشة الرئيسية.</div>
-    <div>Lotwise v1.9.0 · <a href="../" data-i18n="navCalc">الحاسبة</a> · <a href="../trade/" data-i18n="navTrade">التدريب</a> · <a href="../journal/" data-i18n="navJournal">اليومية</a> · <a href="../learn/" data-i18n="navLearn">تعلّم</a> · <a href="../markets/" data-i18n="navMarkets">الأسواق اليوم</a> · <a href="../news/" data-i18n="navNews">الأخبار</a> · <a href="../teacher/" data-i18n="navTeacher">للمعلّمين</a> · <a href="../kontakt/" data-i18n="navContact">اتصل بنا</a> · <a href="../datenschutz/" data-i18n="navPrivacy">الخصوصية</a> · <a href="https://github.com/denizyaman752-commits/trading-companion">GitHub</a> · <a href="https://github.com/denizyaman752-commits/trading-companion/issues" data-i18n="bug">الإبلاغ عن خلل</a> · <a href="https://github.com/Lotwise-app/lotwise-app.github.io/issues/new?template=translation.yml" data-i18n="reportTranslation">الإبلاغ عن مشكلة في الترجمة</a></div>
+    <div>Lotwise v1.10.0 · <a href="../" data-i18n="navCalc">الحاسبة</a> · <a href="../trade/" data-i18n="navTrade">التدريب</a> · <a href="../journal/" data-i18n="navJournal">اليومية</a> · <a href="../learn/" data-i18n="navLearn">تعلّم</a> · <a href="../markets/" data-i18n="navMarkets">الأسواق اليوم</a> · <a href="../news/" data-i18n="navNews">الأخبار</a> · <a href="../teacher/" data-i18n="navTeacher">للمعلّمين</a> · <a href="../kontakt/" data-i18n="navContact">اتصل بنا</a> · <a href="../datenschutz/" data-i18n="navPrivacy">الخصوصية</a> · <a href="https://github.com/denizyaman752-commits/trading-companion">GitHub</a> · <a href="https://github.com/denizyaman752-commits/trading-companion/issues" data-i18n="bug">الإبلاغ عن خلل</a> · <a href="https://github.com/Lotwise-app/lotwise-app.github.io/issues/new?template=translation.yml" data-i18n="reportTranslation">الإبلاغ عن مشكلة في الترجمة</a></div>
   </div>
 </footer>
 
@@ -263,6 +264,7 @@ footer a{color:var(--ink)}
 <script src="../../paper.js?v=e92fc704"></script>
 <script src="../../migrate.js?v=76c3bda3"></script>
 <script src="../../journal.js?v=9e6e2c1b"></script>
+<script src="../../lotwise-currency.js?v=80f9e2db"></script>
 <script>
 {
   let fmt2 = function(x, p) {
@@ -277,6 +279,8 @@ footer a{color:var(--ink)}
     return (neg ? "\u2212" : "") + i + (f ? dp + f : "");
   }, v2 = function(id) {
     return ($(id).value || "").trim().replace(",", ".");
+  }, fxSub2 = function(x) {
+    return FX && x !== null && x !== void 0 && x !== "" ? FX.subHtml(x) : "";
   }, setupLabel2 = function(id) {
     return Journal.setupName(store, id, t);
   }, fillSetupSelect2 = function(prefer) {
@@ -440,15 +444,16 @@ footer a{color:var(--ink)}
       }
       const m = Journal.computeMetrics(f);
       let html = "";
-      const row = (a, b) => '<div class="row"><span>'.concat(esc(a), '</span><span class="num">').concat(esc(b), "</span></div>");
-      html += row(t("riskUsdt"), fmt2(m.riskUsdt, 4) + " USDT");
+      const row = (a, b, fx) => '<div class="row"><span>'.concat(esc(a), '</span><span class="num">').concat(esc(b)).concat(fx || "", "</span></div>");
+      html += row(t("riskUsdt"), fmt2(m.riskUsdt, 4) + " USDT", fxSub2(m.riskUsdt));
       if (m.riskPercent != null) html += row(t("riskPct"), fmt2(m.riskPercent, 3) + " %");
       if (m.plannedRR != null) html += row(t("plannedRR"), "1 : " + fmt2(m.plannedRR, 2));
       if (m.plannedNetRR != null) html += row(t("plannedNetRR"), "1 : " + fmt2(m.plannedNetRR, 2));
-      if (m.resultUsdt != null) html += row(t("resultUsdt"), fmt2(m.resultUsdt, 4) + " USDT");
+      if (m.resultUsdt != null) html += row(t("resultUsdt"), fmt2(m.resultUsdt, 4) + " USDT", fxSub2(m.resultUsdt));
       if (m.resultR != null) html += row(t("resultR"), fmt2(m.resultR, 2) + " R");
       if (m.liq != null) html += row(t("liq"), fmt2(m.liq, 4));
       if (m.liqBeforeSl) html += '<p class="warn" role="alert">'.concat(esc(t("liqWarn")), "</p>");
+      if (FX && FX.active()) html += FX.rateHtml();
       box.innerHTML = html;
     } catch (e) {
       box.innerHTML = '<div class="err">'.concat(esc(t(e && e.message) !== e.message ? t(e.message) : t("invalid")), "</div>");
@@ -650,12 +655,12 @@ footer a{color:var(--ink)}
       [t("trades"), st.trades],
       [t("winRate"), st.winRate == null ? "\u2013" : fmt2(st.winRate, 1) + " %"],
       [t("avgR"), st.avgR == null ? "\u2013" : fmt2(st.avgR, 2)],
-      [t("expectancy"), st.expectancy == null ? "\u2013" : fmt2(st.expectancy, 2)],
+      [t("expectancy"), st.expectancy == null ? "\u2013" : fmt2(st.expectancy, 2), st.expectancy == null ? "" : fxSub2(st.expectancy), "avg"],
       [t("pf"), st.profitFactor == null ? "\u2013" : fmt2(st.profitFactor, 2)],
       [t("maxDd"), st.maxDrawdown == null ? "\u2013" : fmt2(st.maxDrawdown, 1) + " %"],
-      [t("total"), fmt2(st.total, 2) + " USDT"]
+      [t("total"), fmt2(st.total, 2) + " USDT", fxSub2(st.total), "total"]
     ];
-    $("#statCards").innerHTML = cards.map(([k, v3]) => '<div class="card"><div style="color:var(--muted);font-size:13px">'.concat(esc(k), '</div><div class="v num">').concat(esc(String(v3)), "</div></div>")).join("");
+    $("#statCards").innerHTML = cards.map(([k, v3, fx, id]) => '<div class="card"'.concat(id ? ' data-stat="'.concat(id, '"') : "", '><div style="color:var(--muted);font-size:13px">').concat(esc(k), '</div><div class="v num">').concat(esc(String(v3)), "</div>").concat(fx || "", "</div>")).join("") + (FX && FX.active() ? '<div class="fxstat">'.concat(FX.rateHtml(), "</div>") : "");
     drawEquity2(st.equityCurve);
     const breaks = Journal.allRuleBreakCosts(store.trades);
     $("#breakStats").innerHTML = breaks.length ? breaks.map((b) => {
@@ -706,7 +711,7 @@ footer a{color:var(--ink)}
       msg.textContent = t("backupOk");
     }
   };
-  var fmt = fmt2, v = v2, setupLabel = setupLabel2, fillSetupSelect = fillSetupSelect2, fillStatic = fillStatic2, renderCustomSetupSettings = renderCustomSetupSettings2, setupLearnHref = setupLearnHref2, syncSetupLearn = syncSetupLearn2, onSetupChange = onSetupChange2, applyLang = applyLang2, collectForm = collectForm2, renderMetrics = renderMetrics2, persist = persist2, showSaveOk = showSaveOk2, saveTrade = saveTrade2, restoreEquityField = restoreEquityField2, persistEquityField = persistEquityField2, resetForm = resetForm2, loadTrade = loadTrade2, renderList = renderList2, drawEquity = drawEquity2, tableHTML = tableHTML2, renderStats = renderStats2, updateBackupBanner = updateBackupBanner2, download = download2;
+  var fmt = fmt2, v = v2, fxSub = fxSub2, setupLabel = setupLabel2, fillSetupSelect = fillSetupSelect2, fillStatic = fillStatic2, renderCustomSetupSettings = renderCustomSetupSettings2, setupLearnHref = setupLearnHref2, syncSetupLearn = syncSetupLearn2, onSetupChange = onSetupChange2, applyLang = applyLang2, collectForm = collectForm2, renderMetrics = renderMetrics2, persist = persist2, showSaveOk = showSaveOk2, saveTrade = saveTrade2, restoreEquityField = restoreEquityField2, persistEquityField = persistEquityField2, resetForm = resetForm2, loadTrade = loadTrade2, renderList = renderList2, drawEquity = drawEquity2, tableHTML = tableHTML2, renderStats = renderStats2, updateBackupBanner = updateBackupBanner2, download = download2;
   const T = {
     en: {
       navNews: "News",
@@ -1784,6 +1789,7 @@ footer a{color:var(--ink)}
   const $ = (s) => document.querySelector(s);
   const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
   const t = (k) => T[lang][k] !== void 0 ? T[lang][k] : T.en[k] !== void 0 ? T.en[k] : k;
+  const FX = typeof LotwiseCurrency !== "undefined" ? LotwiseCurrency : null;
   let saveMsgTimer = null, setupPrev = "sweep_choch";
   const SETUP_NEW = "__custom_new__";
   document.querySelectorAll("[data-side]").forEach((b) => b.addEventListener("click", () => {
@@ -1877,6 +1883,10 @@ footer a{color:var(--ink)}
   };
   applyLang2();
   restoreEquityField2();
+  if (FX) FX.onChange(() => {
+    renderMetrics2();
+    renderStats2();
+  });
 }
 </script>
 

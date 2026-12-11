@@ -1,5 +1,5 @@
 /* Lotwise service worker – cache app shell; never cache market-data APIs. */
-var CACHE = "lotwise-v1.9.0";
+var CACHE = "lotwise-v1.10.0";
 var PRECACHE = [
   "/",
   "/index.html",
@@ -56,6 +56,7 @@ var PRECACHE = [
   "/help-data.js",
   "/lotwise-help.js",
   "/lotwise-lang.js",
+  "/lotwise-currency.js",
   "/lotwise-native.js",
   "/glossary.js",
   "/lotwise-fonts.css",
@@ -74,6 +75,9 @@ var PRECACHE = [
 
 var MARKET_HOSTS = [
   "fapi.binance.com",
+  "data-api.binance.vision",
+  "api.frankfurter.dev",
+  "api.frankfurter.app",
   "fstream.binance.com",
   "www.okx.com",
   "ws.okx.com",

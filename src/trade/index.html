@@ -257,12 +257,13 @@ footer a{color:var(--ink)}
 <footer>
   <div class="wrap">
     <p data-i18n="disclaimer">Simulation for learning. No signals, no investment advice. Real fills, fees and liquidation rules differ by exchange. Public market data from Binance, OKX, Bybit and other exchanges.</p>
-    <p>Lotwise v1.9.0 · <a href="../" data-i18n="navCalc">Calculator</a> · <a href="../trade/" data-i18n="navTrade">Practice</a> · <a href="../journal/" data-i18n="navJournal">Journal</a> · <a href="../learn/" data-i18n="navLearn">Learn</a> · <a href="../markets/" data-i18n="navMarkets">Markets today</a> · <a href="../news/" data-i18n="navNews">News</a> · <a href="../teacher/" data-i18n="navTeacher">For teachers</a> · <a href="../kontakt/" data-i18n="navContact">Contact</a> · <a href="../datenschutz/" data-i18n="navPrivacy">Privacy</a> · <a href="https://github.com/denizyaman752-commits/trading-companion">GitHub</a> · <a href="https://github.com/denizyaman752-commits/trading-companion/issues" data-i18n="bug">Report a bug</a> · <a href="https://github.com/Lotwise-app/lotwise-app.github.io/issues/new?template=translation.yml" data-i18n="reportTranslation">Report a translation issue</a></p>
+    <p>Lotwise v1.10.0 · <a href="../" data-i18n="navCalc">Calculator</a> · <a href="../trade/" data-i18n="navTrade">Practice</a> · <a href="../journal/" data-i18n="navJournal">Journal</a> · <a href="../learn/" data-i18n="navLearn">Learn</a> · <a href="../markets/" data-i18n="navMarkets">Markets today</a> · <a href="../news/" data-i18n="navNews">News</a> · <a href="../teacher/" data-i18n="navTeacher">For teachers</a> · <a href="../kontakt/" data-i18n="navContact">Contact</a> · <a href="../datenschutz/" data-i18n="navPrivacy">Privacy</a> · <a href="https://github.com/denizyaman752-commits/trading-companion">GitHub</a> · <a href="https://github.com/denizyaman752-commits/trading-companion/issues" data-i18n="bug">Report a bug</a> · <a href="https://github.com/Lotwise-app/lotwise-app.github.io/issues/new?template=translation.yml" data-i18n="reportTranslation">Report a translation issue</a></p>
   </div>
 </footer>
 
 <script src="../engine.js"></script>
 <script src="../paper.js"></script>
+<script src="../lotwise-currency.js"></script>
 <script src="../migrate.js"></script>
 <script src="../learn-math.js"></script>
 <script>
@@ -2561,6 +2562,11 @@ function ENGrr(o, entry, q) {
 }
 const row = (a, b, cls) => `<div class="row ${cls || ""}"><span>${esc(a)}</span><span>${b}</span></div>`;
 
+/* Own currency: display only. Task mode (teacher) and non-USDT quotes stay USDT only. */
+const FX = (typeof LotwiseCurrency !== "undefined" && !/[?&]task=/.test(location.search)) ? LotwiseCurrency : null;
+function fxOn() { return !!(FX && FX.active() && quoteCcy() === "USDT"); }
+function fxSub(v) { return fxOn() && v !== null && v !== undefined ? FX.subHtml(v) : ""; }
+
 /* ================================================================ rendering ===== */
 let posUiKey = null;
 function positionUiKey(a) {
@@ -2581,6 +2587,8 @@ function updatePositionLive(a, p) {
       upnlEl.textContent = fmt(u, 2) + " " + quoteCcy();
       upnlEl.className = u.lt("0") ? "pnl-neg" : "pnl-pos";
     }
+    const fxEl = $("#posUpnlFx");
+    if (fxEl) fxEl.innerHTML = u === null ? "" : fxSub(u);
   }
   if (fund) fund.textContent = fmt(p.funding, 4);
 }
@@ -2622,10 +2630,11 @@ function renderPosition(force) {
     const upnlHtml = u === null
       ? `<b id="posUpnl">–</b>`
       : `<b id="posUpnl" class="${u.lt("0") ? "pnl-neg" : "pnl-pos"}">${fmt(u, 2)} ${quoteCcy()}</b>`;
+    const upnlFx = `<span id="posUpnlFx">${u === null ? "" : fxSub(u)}</span>`;
     html += `<div class="big ${p.side === "LONG" ? "pnl-pos" : "pnl-neg"}">${p.side} ${esc(p.symbol)} · ${fmt(p.qty, qd())} · ${fmt(p.lev, 0)}×</div><div class="num">` +
       row(t("entry"), fmt(p.entry, pd())) +
       row(t("mark"), `<span id="posMark">${lastPrice ? fmt(lastPrice, pd()) : "–"}</span>`) +
-      row(t("upnl"), upnlHtml) +
+      row(t("upnl"), upnlHtml + upnlFx) +
       row(t("margin"), fmt(p.margin, 2)) + row(t("liq"), fmt(p.liq, pd())) +
       row(t("fundingPaid"), `<span id="posFund">${fmt(p.funding, 4)}</span>`) + `</div>
       <div class="grid2" style="margin-top:8px"><label class="f"><span>${esc(t("sl"))}</span><input id="psl" inputmode="decimal" value="${esc(p.sl || "")}"></label>
@@ -2639,9 +2648,10 @@ function renderPosition(force) {
 function renderAccount() {
   const a = A(), eq = lastPrice && (mode !== "live" || !a.position || sameMarket(a)) ? Paper.equity(a, lastPrice) : null;
   const res = eq ? eq.sub(a.start) : null;
-  let html = row(t("equity"), eq ? fmt(eq, 2) + " " + quoteCcy() : "–") + row(t("cash"), fmt(a.cash, 2) + " " + quoteCcy()) + row(t("startCap").replace(" (USDT)", "").replace("USDT", quoteCcy()), fmt(a.start, 2) + " " + quoteCcy()) +
-    row(t("resultTotal"), res ? `<b class="${res.lt("0") ? "pnl-neg" : "pnl-pos"}">${fmt(res, 2)} ${quoteCcy()}</b>` : "–");
+  let html = row(t("equity"), eq ? fmt(eq, 2) + " " + quoteCcy() + fxSub(eq) : "–") + row(t("cash"), fmt(a.cash, 2) + " " + quoteCcy() + fxSub(a.cash)) + row(t("startCap").replace(" (USDT)", "").replace("USDT", quoteCcy()), fmt(a.start, 2) + " " + quoteCcy()) +
+    row(t("resultTotal"), res ? `<b class="${res.lt("0") ? "pnl-neg" : "pnl-pos"}">${fmt(res, 2)} ${quoteCcy()}</b>${fxSub(res)}` : "–");
   if (mode === "live" && fundingNow && fundingNow.next) html += row("Funding", esc(t("funding", { rate: fmt(D(fundingNow.rate).mul("100"), 4) + " %", time: fmtTime(fundingNow.next) })));
+  if (fxOn()) html += FX.rateHtml();
   $("#accRows").innerHTML = html;
   const s = a.settings;
   $("#s_taker").value = s.takerFee; $("#s_maker").value = s.makerFee; $("#s_slip").value = s.slipBps; $("#s_mmr").value = s.mmr; $("#s_start").value = a.start;
@@ -2736,6 +2746,7 @@ function renderTexts() {
   updateMetalNote();
 }
 function renderAll() { renderTexts(); renderSummary(); renderPosition(); renderAccount(); renderJournal(); if (mode === "replay") renderReplayInfo(); }
+if (FX) FX.onChange(() => { try { renderPosition(); renderAccount(); } catch (e) {} });
 
 /* =================================================================== wiring ===== */
 fillExchangeSelect();

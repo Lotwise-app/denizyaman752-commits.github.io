@@ -312,9 +312,63 @@
       return String(startH).padStart(2, "0") + "–" + String(endH).padStart(2, "0");
     }
   }
+  /* ---- own currency (display only) ---- */
+  var FX = typeof LotwiseCurrency !== "undefined" ? LotwiseCurrency : null;
+  var FX_PREF_KEY = "lw_fx_markets";
+  var lastPrices = {};
+  function fxMarketsOn() {
+    try { return localStorage.getItem(FX_PREF_KEY) !== "0"; } catch (e) { return true; }
+  }
+  /** Price in own currency (optional) and, for XAU, price per gram. */
+  function fxPriceHtml(mkt, last) {
+    if (!FX || last == null || !isFinite(last)) return "";
+    var a = FX.active();
+    var html = "";
+    try {
+      if (a && fxMarketsOn()) {
+        html += "<p class=\"fx-price num\" data-fx-price>≈ " + FX.moneyHtml(FX.toFiat(String(last), a.rate), a.code) + "</p>";
+      }
+      if (mkt.id === "XAU") {
+        var useFiat = !!a;
+        var g = FX.gramPrice(String(last), useFiat ? a.rate : null);
+        html += "<div class=\"fx-gram\" data-fx-gram><span class=\"fx-gram-val num\">1 g ≈ " +
+          FX.moneyHtml(g, useFiat ? a.code : "USDT") + "</span><small>" + FX.esc(FX.t("gram")) + "</small></div>";
+      }
+    } catch (e) { return ""; }
+    return html;
+  }
+  function renderFxToggle() {
+    var box = document.getElementById("fxMarkets");
+    if (!box || !FX) return;
+    var a = FX.active();
+    if (!a) {
+      var hint = FX.rateHtml();
+      box.innerHTML = hint;
+      box.hidden = !hint;
+      return;
+    }
+    box.hidden = false;
+    box.innerHTML = "<label><input type=\"checkbox\" id=\"fxMarketsToggle\"" + (fxMarketsOn() ? " checked" : "") + "> <span>" +
+      FX.esc(FX.t("showMarkets").replace("{cur}", a.code)) + "</span></label>" + FX.rateHtml();
+    var cb = document.getElementById("fxMarketsToggle");
+    cb.addEventListener("change", function () {
+      try { localStorage.setItem(FX_PREF_KEY, cb.checked ? "1" : "0"); } catch (e) {}
+      refreshFxSlots();
+    });
+  }
+  function refreshFxSlots() {
+    for (var i = 0; i < MARKETS.length; i++) {
+      var m = MARKETS[i];
+      var slot = document.querySelector('[data-market="' + m.id + '"] .fx-slot');
+      if (slot && lastPrices[m.id] != null) slot.innerHTML = fxPriceHtml(m, lastPrices[m.id]);
+    }
+  }
+  if (FX) FX.onChange(function () { renderFxToggle(); refreshFxSlots(); });
+
   function renderCard(mkt, data) {
     var el = document.querySelector('[data-market="' + mkt.id + '"]');
     if (!el) return;
+    if (data && !data.error) lastPrices[mkt.id] = data.last;
     if (!data || data.error) {
       el.querySelector(".m-body").innerHTML = "<p class=\"err\">" + t("loadFail") + "</p>";
       return;
@@ -351,6 +405,7 @@
     el.querySelector(".m-body").innerHTML =
       "<div class=\"price-line\"><span class=\"big num\">" + fmtPrice(last) + "</span>" +
       "<span class=\"chg " + chgCls + "\">" + fmtPct(chg) + " <small>" + t("sinceUtc") + "</small></span></div>" +
+      "<div class=\"fx-slot\">" + fxPriceHtml(mkt, last) + "</div>" +
       "<p class=\"src\">" + t("dataFrom") + " " + (data.source || "") + "</p>" +
       hlRow(t("prevDay"), data.prevDay, "close") +
       hlRow(t("thisWeek"), data.week, "current") +
@@ -633,6 +688,7 @@
       document.getElementById("marketsRoot").innerHTML = "<p class=\"err\">math missing</p>";
       return;
     }
+    renderFxToggle();
     for (var j = 0; j < MARKETS.length; j++) {
       var card = document.querySelector('.mcard[data-market="' + MARKETS[j].id + '"] h2');
       if (card) card.textContent = marketTitle(MARKETS[j]);
