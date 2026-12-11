@@ -1,7 +1,51 @@
 {
-  "fetchedAt": "2026-12-11T18:43:49.987Z",
+  "fetchedAt": "2026-12-11T20:18:23.725Z",
   "count": 100,
   "items": [
+    {
+      "title": "Fed’s Waller says ‘DeFi crypto bros’ can’t escape the need for trust",
+      "source": "The Block",
+      "sourceId": "theblock",
+      "link": "https://www.theblock.co/news/defi/2026-12-11-feds-waller-says-defi-crypto-bros-cant-escape-the-need-for-trust-454916",
+      "publishedAt": "2026-12-11T20:16:59.000Z",
+      "lang": "en",
+      "topics": [
+        "macro"
+      ]
+    },
+    {
+      "title": "Venezuela se volvió stablecoiner y olvidó lo realmente importante: Bitcoin",
+      "source": "CriptoNoticias",
+      "sourceId": "criptonoticias",
+      "link": "https://www.criptonoticias.com/opinion/venezuela-se-volvio-stablecoiner-olvido-lo-realmente-importante",
+      "publishedAt": "2026-12-11T20:00:49.000Z",
+      "lang": "es",
+      "topics": [
+        "btc"
+      ]
+    },
+    {
+      "title": "Arkham divulga lista com 14,1 milhões de endereços de Bitcoin vulneráveis a ataques quânticos",
+      "source": "Livecoins",
+      "sourceId": "livecoins",
+      "link": "https://livecoins.com.br/arkham-divulga-lista-com-141-milhoes-de-enderecos-de-bitcoin-vulneraveis-a-ataques-quanticos",
+      "publishedAt": "2026-12-11T19:26:46.000Z",
+      "lang": "pt",
+      "topics": [
+        "btc"
+      ]
+    },
+    {
+      "title": "Gold Stock Agnico Eagle Mines Holds Profit Prospects In A Short Strangle",
+      "source": "Yahoo Finance GC=F",
+      "sourceId": "yahoo-gcf",
+      "link": "https://finance.yahoo.com/m/39636058-6034-3d04-8a8b-aec27fdf957d/gold-stock-agnico-eagle-mines.html?.tsrc=rss",
+      "publishedAt": "2026-12-11T19:24:01.000Z",
+      "lang": "en",
+      "topics": [
+        "gold"
+      ]
+    },
     {
       "title": "Bitcoin would recover ‘pretty fast’ if hackers stole and dumped Satoshi’s coins, BitGo CEO says",
       "source": "The Block",
@@ -1067,51 +1111,6 @@
       "lang": "en",
       "topics": [
         "macro"
-      ]
-    },
-    {
-      "title": "Gold: Persisting US Inflation and Anticipated Rate Hikes May Trigger Selling",
-      "source": "Investing.com Commodities",
-      "sourceId": "investing-commodities",
-      "link": "https://www.investing.com/analysis/gold-persisting-us-inflation-and-anticipated-rate-hikes-may-trigger-selling-200693367",
-      "publishedAt": "2026-12-11T06:43:00.000Z",
-      "lang": "en",
-      "topics": [
-        "gold",
-        "macro"
-      ]
-    },
-    {
-      "title": "Ethereum пожертвует частью обновлений ради квантовой защиты",
-      "source": "ForkLog",
-      "sourceId": "forklog",
-      "link": "https://forklog.com/news/ethereum-pozhertvuet-chastyu-obnovlenij-radi-kvantovoj-zashhity",
-      "publishedAt": "2026-12-11T06:31:01.000Z",
-      "lang": "ru",
-      "topics": [
-        "eth"
-      ]
-    },
-    {
-      "title": "Kriptoda Düşüş Sinyali 2–3 Hafta İçinde Gelebilir: Analistin Bitcoin’de İzlediği Seviye",
-      "source": "Koin Bülteni",
-      "sourceId": "koinbulteni",
-      "link": "https://koinbulteni.com/kriptoda-dusus-sinyali-2-3-hafta-icinde-gelebilir-analistin-bitcoinde-izledigi-seviye-294718.html",
-      "publishedAt": "2026-12-11T06:30:00.000Z",
-      "lang": "tr",
-      "topics": [
-        "btc"
-      ]
-    },
-    {
-      "title": "Bitcoin ve Altcoinler Ne Durumda: Piyasalara Genel Bakış (11 Aralık 2026)",
-      "source": "Koin Bülteni",
-      "sourceId": "koinbulteni",
-      "link": "https://koinbulteni.com/bitcoin-ve-altcoinler-ne-durumda-piyasalara-genel-bakis-11-aralik-2026-294714.html",
-      "publishedAt": "2026-12-11T06:15:00.000Z",
-      "lang": "tr",
-      "topics": [
-        "btc"
       ]
     },
     {
