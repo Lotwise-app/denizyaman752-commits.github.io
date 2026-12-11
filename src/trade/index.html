@@ -1637,25 +1637,37 @@ function Chart(canvas, legend) {
   this.learnOn = false; this._learnCache = null; this._learnAsOf = -1;
   const self = this; let drag = null, pinch = null;
   const idxAt = x => { const n = this.data.length; const k = Math.round((this.plotW() - this.rightPad() - x) / this.bw + this.offset); return n - 1 - k; };
-  canvas.addEventListener("mousedown", e => { drag = { x: e.clientX, off: self.offset }; });
-  window.addEventListener("mouseup", () => { drag = null; });
+  // Optional tool layer (drawings, draggable SL/TP): returns true when it consumed the pointer.
+  const pt = (cx, cy) => { const r = canvas.getBoundingClientRect(); return { x: cx - r.left, y: cy - r.top }; };
+  let toolDrag = false;
+  canvas.addEventListener("mousedown", e => {
+    if (self.tools && self.tools.down(pt(e.clientX, e.clientY), e)) { toolDrag = true; return; }
+    drag = { x: e.clientX, off: self.offset };
+  });
+  window.addEventListener("mouseup", e => { if (toolDrag && self.tools) self.tools.up(pt(e.clientX, e.clientY)); toolDrag = false; drag = null; });
   canvas.addEventListener("mousemove", e => {
     const r = canvas.getBoundingClientRect();
-    if (drag) { self.offset = Math.max(-20, drag.off + (e.clientX - drag.x) / self.bw); }
+    if (self.tools) self.tools.move(pt(e.clientX, e.clientY), toolDrag);
+    if (drag && !toolDrag) { self.offset = Math.max(-20, drag.off + (e.clientX - drag.x) / self.bw); }
     self.hover = { x: e.clientX - r.left, y: e.clientY - r.top, i: idxAt(e.clientX - r.left) }; self.draw();
   });
   canvas.addEventListener("mouseleave", () => { self.hover = null; self.draw(); });
   canvas.addEventListener("wheel", e => { e.preventDefault(); self.zoom(e.deltaY < 0 ? 1.15 : 1 / 1.15); }, { passive: false });
   canvas.addEventListener("touchstart", e => {
+    if (e.touches.length === 1 && self.tools && self.tools.down(pt(e.touches[0].clientX, e.touches[0].clientY), e)) { toolDrag = true; drag = null; return; }
     if (e.touches.length === 1) drag = { x: e.touches[0].clientX, off: self.offset };
     if (e.touches.length === 2) { drag = null; pinch = { d: Math.abs(e.touches[0].clientX - e.touches[1].clientX), bw: self.bw }; }
   }, { passive: true });
   canvas.addEventListener("touchmove", e => {
     e.preventDefault();
+    if (toolDrag && e.touches.length === 1) { self.tools.move(pt(e.touches[0].clientX, e.touches[0].clientY), true); self.draw(); return; }
     if (pinch && e.touches.length === 2) { const d = Math.abs(e.touches[0].clientX - e.touches[1].clientX); self.bw = Math.max(2, Math.min(40, pinch.bw * d / Math.max(20, pinch.d))); self.draw(); }
     else if (drag && e.touches.length === 1) { self.offset = Math.max(-20, drag.off + (e.touches[0].clientX - drag.x) / self.bw); self.draw(); }
   }, { passive: false });
-  canvas.addEventListener("touchend", () => { drag = null; pinch = null; });
+  canvas.addEventListener("touchend", e => {
+    if (toolDrag && self.tools) { const ct = e.changedTouches && e.changedTouches[0]; self.tools.up(ct ? pt(ct.clientX, ct.clientY) : null); }
+    toolDrag = false; drag = null; pinch = null;
+  });
   canvas.addEventListener("dblclick", () => { self.offset = 0; self.draw(); });
   window.addEventListener("resize", () => self.draw());
 }
@@ -1843,6 +1855,8 @@ Chart.prototype.draw = function () {
     g.fillStyle = l.color; g.fillRect(pw, yy - 9, 70, 18); g.fillStyle = "#0B1220"; g.fillText(l.price.toFixed(dec), pw + 4, yy);
     if (l.label) { g.fillStyle = l.color; g.textAlign = "right"; g.fillText(l.label, pw - 6, yy - 8); g.textAlign = "left"; }
   });
+  this.geo = { xOf: xOf, y: y, hi: hi, lo: lo, top: top, h: h, pw: pw, ph: ph, volH: volH, n: n, first: first, last: last, dec: dec, W: W, H: H };
+  if (this.afterDraw) { try { this.afterDraw(g, this.geo); } catch (e) { /* tool layer must never break the chart */ } }
   // crosshair + legend
   let hc = lastC;
   if (this.hover && this.hover.x < pw) {
@@ -1852,7 +1866,7 @@ Chart.prototype.draw = function () {
     g.fillStyle = "#24314F"; g.fillRect(pw, this.hover.y - 9, 70, 18); g.fillStyle = "#E6ECF7"; g.fillText(hp.toFixed(dec), pw + 4, this.hover.y);
     if (this.hover.i >= 0 && this.hover.i < n) hc = this.data[this.hover.i];
   }
-  this.legend.innerHTML = (this.title ? esc(this.title) + "<br>" : "") + esc(fmtTime(hc.t, true)) + " &nbsp;O <b>" + hc.o + "</b> H <b>" + hc.h + "</b> L <b>" + hc.l + "</b> C <b>" + hc.c + "</b>";
+  this.legend.innerHTML = (this.title ? esc(this.title) + "<br>" : "") + esc(fmtTime(hc.t, true)) + " &nbsp;O <b>" + hc.o + "</b> H <b>" + hc.h + "</b> L <b>" + hc.l + "</b> C <b>" + hc.c + "</b>" + (this.legendExtra ? "<br>" + this.legendExtra : "");
 };
 function niceStep(x) { const p = Math.pow(10, Math.floor(Math.log10(x || 1))), m = x / p; return (m < 1.5 ? 1 : m < 3 ? 2 : m < 7 ? 5 : 10) * p; }
 const chart = new Chart($("#chart"), $("#legend"));
@@ -2904,6 +2918,9 @@ else if (location.hash === "#replay") setMode("replay"); else setMode("live");
   };
 })();
 </script>
+<script src="../pro-i18n.js"></script>
+<script src="../pro-math.js"></script>
+<script src="/trade/chart-tools.js"></script>
 <script src="../teacher-core.js"></script>
 <script src="/trade/task-mode.js"></script>
 

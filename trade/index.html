@@ -1680,15 +1680,27 @@ function Chart(canvas, legend) {
     const k = Math.round((this.plotW() - this.rightPad() - x) / this.bw + this.offset);
     return n - 1 - k;
   };
+  const pt = (cx, cy) => {
+    const r = canvas.getBoundingClientRect();
+    return { x: cx - r.left, y: cy - r.top };
+  };
+  let toolDrag = false;
   canvas.addEventListener("mousedown", (e) => {
+    if (self.tools && self.tools.down(pt(e.clientX, e.clientY), e)) {
+      toolDrag = true;
+      return;
+    }
     drag = { x: e.clientX, off: self.offset };
   });
-  window.addEventListener("mouseup", () => {
+  window.addEventListener("mouseup", (e) => {
+    if (toolDrag && self.tools) self.tools.up(pt(e.clientX, e.clientY));
+    toolDrag = false;
     drag = null;
   });
   canvas.addEventListener("mousemove", (e) => {
     const r = canvas.getBoundingClientRect();
-    if (drag) {
+    if (self.tools) self.tools.move(pt(e.clientX, e.clientY), toolDrag);
+    if (drag && !toolDrag) {
       self.offset = Math.max(-20, drag.off + (e.clientX - drag.x) / self.bw);
     }
     self.hover = { x: e.clientX - r.left, y: e.clientY - r.top, i: idxAt(e.clientX - r.left) };
@@ -1703,6 +1715,11 @@ function Chart(canvas, legend) {
     self.zoom(e.deltaY < 0 ? 1.15 : 1 / 1.15);
   }, { passive: false });
   canvas.addEventListener("touchstart", (e) => {
+    if (e.touches.length === 1 && self.tools && self.tools.down(pt(e.touches[0].clientX, e.touches[0].clientY), e)) {
+      toolDrag = true;
+      drag = null;
+      return;
+    }
     if (e.touches.length === 1) drag = { x: e.touches[0].clientX, off: self.offset };
     if (e.touches.length === 2) {
       drag = null;
@@ -1711,6 +1728,11 @@ function Chart(canvas, legend) {
   }, { passive: true });
   canvas.addEventListener("touchmove", (e) => {
     e.preventDefault();
+    if (toolDrag && e.touches.length === 1) {
+      self.tools.move(pt(e.touches[0].clientX, e.touches[0].clientY), true);
+      self.draw();
+      return;
+    }
     if (pinch && e.touches.length === 2) {
       const d = Math.abs(e.touches[0].clientX - e.touches[1].clientX);
       self.bw = Math.max(2, Math.min(40, pinch.bw * d / Math.max(20, pinch.d)));
@@ -1720,7 +1742,12 @@ function Chart(canvas, legend) {
       self.draw();
     }
   }, { passive: false });
-  canvas.addEventListener("touchend", () => {
+  canvas.addEventListener("touchend", (e) => {
+    if (toolDrag && self.tools) {
+      const ct = e.changedTouches && e.changedTouches[0];
+      self.tools.up(ct ? pt(ct.clientX, ct.clientY) : null);
+    }
+    toolDrag = false;
     drag = null;
     pinch = null;
   });
@@ -1991,6 +2018,13 @@ Chart.prototype.draw = function() {
       g.textAlign = "left";
     }
   });
+  this.geo = { xOf, y, hi, lo, top, h, pw, ph, volH, n, first, last, dec, W, H };
+  if (this.afterDraw) {
+    try {
+      this.afterDraw(g, this.geo);
+    } catch (e) {
+    }
+  }
   let hc = lastC;
   if (this.hover && this.hover.x < pw) {
     g.strokeStyle = "rgba(147,162,192,.5)";
@@ -2009,7 +2043,7 @@ Chart.prototype.draw = function() {
     g.fillText(hp.toFixed(dec), pw + 4, this.hover.y);
     if (this.hover.i >= 0 && this.hover.i < n) hc = this.data[this.hover.i];
   }
-  this.legend.innerHTML = (this.title ? esc(this.title) + "<br>" : "") + esc(fmtTime(hc.t, true)) + " &nbsp;O <b>" + hc.o + "</b> H <b>" + hc.h + "</b> L <b>" + hc.l + "</b> C <b>" + hc.c + "</b>";
+  this.legend.innerHTML = (this.title ? esc(this.title) + "<br>" : "") + esc(fmtTime(hc.t, true)) + " &nbsp;O <b>" + hc.o + "</b> H <b>" + hc.h + "</b> L <b>" + hc.l + "</b> C <b>" + hc.c + "</b>" + (this.legendExtra ? "<br>" + this.legendExtra : "");
 };
 function niceStep(x) {
   const p = Math.pow(10, Math.floor(Math.log10(x || 1))), m = x / p;
@@ -3395,6 +3429,9 @@ else setMode("live");
   };
 })();
 </script>
+<script src="../pro-i18n.js?v=da4dbdc2"></script>
+<script src="../pro-math.js?v=ce890884"></script>
+<script src="/trade/chart-tools.js?v=02321421"></script>
 <script src="../teacher-core.js?v=ceb0b2e0"></script>
 <script src="/trade/task-mode.js?v=e25aebf2"></script>
 
