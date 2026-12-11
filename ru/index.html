@@ -175,7 +175,9 @@ button.group{display:flex;align-items:center;gap:8px;width:100%;background:none;
     <button role="tab" id="tab_ps" aria-controls="panel" data-tab="ps" aria-selected="true" tabindex="0" data-i18n="tabPs">Размер позиции + риск/прибыль</button>
     <button role="tab" id="tab_pnl" aria-controls="panel" data-tab="pnl" aria-selected="false" tabindex="-1" data-i18n="tabPnl">PnL сделки</button>
     <button role="tab" id="tab_be" aria-controls="panel" data-tab="be" aria-selected="false" tabindex="-1" data-i18n="tabBe">Break-even</button>
+    <button role="tab" id="tab_pro" aria-controls="proPanel" data-tab="pro" aria-selected="false" tabindex="-1" data-i18n="tabPro">Pro-инструменты</button>
   </div>
+  <div role="tabpanel" id="proPanel" aria-labelledby="tab_pro" hidden></div>
 
   <div class="grid" role="tabpanel" id="panel" aria-labelledby="tab_ps">
     <form class="card" id="form" autocomplete="off" onsubmit="return false">
@@ -192,8 +194,12 @@ button.group{display:flex;align-items:center;gap:8px;width:100%;background:none;
     </section>
   </div>
 </main>
+<section class="wrap pro-card"><a href="pro/" data-i18n="proCard">Для опытных трейдеров: Pro-данные, инструменты графика, Pro-калькулятор →</a></section>
 
 <style>
+.pro-card{padding-top:28px}
+.pro-card a{display:flex;align-items:center;min-height:52px;padding:12px 18px;border-radius:14px;border:1px solid var(--line);background:linear-gradient(90deg,rgba(59,130,246,.16),rgba(167,139,250,.12));color:var(--ink);font-weight:700;text-decoration:none}
+.pro-card a:hover{border-color:var(--accent)}
 .learn{padding-top:56px;padding-bottom:8px}
 .learn h2,.hire h2{font-size:clamp(24px,3vw,32px);margin:0 0 8px;letter-spacing:-.01em}
 .learn .lead{color:var(--muted);margin:0 0 26px;max-width:640px}
@@ -874,6 +880,8 @@ var __spreadProps = (a, b) => __defProps(a, __getOwnPropDescs(b));
       tabPs: "Position size + R:R",
       tabPnl: "Trade PnL",
       tabBe: "Break-even",
+      tabPro: "Pro tools",
+      proCard: "For experienced traders: Pro data, chart tools, pro calculator \u2192",
       equity: "Account size (USDT)",
       risk: "Risk (%)",
       entry: "Entry price",
@@ -1074,6 +1082,8 @@ var __spreadProps = (a, b) => __defProps(a, __getOwnPropDescs(b));
       tabPs: "Positionsgr\xF6\xDFe + R:R",
       tabPnl: "Gewinn/Verlust",
       tabBe: "Break-even",
+      tabPro: "Pro-Werkzeuge",
+      proCard: "F\xFCr erfahrene Trader: Pro-Daten, Chart-Werkzeuge, Pro-Rechner \u2192",
       equity: "Kontogr\xF6\xDFe (USDT)",
       risk: "Risiko (%)",
       entry: "Entry-Preis",
@@ -1274,6 +1284,8 @@ var __spreadProps = (a, b) => __defProps(a, __getOwnPropDescs(b));
       tabPs: "Pozisyon + R:R",
       tabPnl: "K\xE2r/Zarar",
       tabBe: "Ba\u015Faba\u015F",
+      tabPro: "Pro ara\xE7lar",
+      proCard: "Deneyimli trader'lar i\xE7in: Pro veriler, grafik ara\xE7lar\u0131, pro hesaplay\u0131c\u0131 \u2192",
       equity: "Hesap b\xFCy\xFCkl\xFC\u011F\xFC (USDT)",
       risk: "Risk (%)",
       entry: "Giri\u015F fiyat\u0131",
@@ -1474,6 +1486,8 @@ var __spreadProps = (a, b) => __defProps(a, __getOwnPropDescs(b));
       tabPs: "\u062D\u062C\u0645 \u0627\u0644\u0645\u0631\u0643\u0632 + \u0645\u062E\u0627\u0637\u0631\u0629/\u0639\u0627\u0626\u062F",
       tabPnl: "PnL \u0627\u0644\u0635\u0641\u0642\u0629",
       tabBe: "\u0646\u0642\u0637\u0629 \u0627\u0644\u062A\u0639\u0627\u062F\u0644",
+      tabPro: "\u0623\u062F\u0648\u0627\u062A Pro",
+      proCard: "\u0644\u0644\u0645\u062A\u062F\u0627\u0648\u0644\u064A\u0646 \u0630\u0648\u064A \u0627\u0644\u062E\u0628\u0631\u0629: \u0628\u064A\u0627\u0646\u0627\u062A Pro \u0648\u0623\u062F\u0648\u0627\u062A \u0627\u0644\u0631\u0633\u0645 \u0627\u0644\u0628\u064A\u0627\u0646\u064A \u0648\u062D\u0627\u0633\u0628\u0629 Pro \u2190",
       equity: "\u062D\u062C\u0645 \u0627\u0644\u062D\u0633\u0627\u0628 (USDT)",
       risk: "\u0627\u0644\u0645\u062E\u0627\u0637\u0631\u0629 (%)",
       entry: "\u0633\u0639\u0631 \u0627\u0644\u062F\u062E\u0648\u0644",
@@ -1694,6 +1708,8 @@ var __spreadProps = (a, b) => __defProps(a, __getOwnPropDescs(b));
       tabPs: "Tama\xF1o + riesgo/recompensa",
       tabPnl: "PnL de operaci\xF3n",
       tabBe: "Break-even",
+      tabPro: "Herramientas Pro",
+      proCard: "Para traders con experiencia: datos Pro, herramientas de gr\xE1fico, calculadora Pro \u2192",
       equity: "Tama\xF1o de cuenta (USDT)",
       risk: "Riesgo (%)",
       entry: "Precio de entrada",
@@ -1914,6 +1930,8 @@ var __spreadProps = (a, b) => __defProps(a, __getOwnPropDescs(b));
       tabPs: "\u0420\u0430\u0437\u043C\u0435\u0440 \u043F\u043E\u0437\u0438\u0446\u0438\u0438 + \u0440\u0438\u0441\u043A/\u043F\u0440\u0438\u0431\u044B\u043B\u044C",
       tabPnl: "PnL \u0441\u0434\u0435\u043B\u043A\u0438",
       tabBe: "Break-even",
+      tabPro: "Pro-\u0438\u043D\u0441\u0442\u0440\u0443\u043C\u0435\u043D\u0442\u044B",
+      proCard: "\u0414\u043B\u044F \u043E\u043F\u044B\u0442\u043D\u044B\u0445 \u0442\u0440\u0435\u0439\u0434\u0435\u0440\u043E\u0432: Pro-\u0434\u0430\u043D\u043D\u044B\u0435, \u0438\u043D\u0441\u0442\u0440\u0443\u043C\u0435\u043D\u0442\u044B \u0433\u0440\u0430\u0444\u0438\u043A\u0430, Pro-\u043A\u0430\u043B\u044C\u043A\u0443\u043B\u044F\u0442\u043E\u0440 \u2192",
       equity: "\u0420\u0430\u0437\u043C\u0435\u0440 \u0441\u0447\u0451\u0442\u0430 (USDT)",
       risk: "\u0420\u0438\u0441\u043A (%)",
       entry: "\u0426\u0435\u043D\u0430 \u0432\u0445\u043E\u0434\u0430",
@@ -2134,6 +2152,8 @@ var __spreadProps = (a, b) => __defProps(a, __getOwnPropDescs(b));
       tabPs: "Tamanho + risco/recompensa",
       tabPnl: "PnL do trade",
       tabBe: "Break-even",
+      tabPro: "Ferramentas Pro",
+      proCard: "Para traders experientes: dados Pro, ferramentas de gr\xE1fico, calculadora Pro \u2192",
       equity: "Tamanho da conta (USDT)",
       risk: "Risco (%)",
       entry: "Pre\xE7o de entrada",
@@ -2869,11 +2889,28 @@ var __spreadProps = (a, b) => __defProps(a, __getOwnPropDescs(b));
     }
   });
   document.querySelectorAll(".tabs button").forEach((b) => b.addEventListener("click", () => {
-    tab = b.dataset.tab;
+    const isPro = b.dataset.tab === "pro";
     document.querySelectorAll(".tabs button").forEach((x) => {
       x.setAttribute("aria-selected", x === b);
       x.tabIndex = x === b ? 0 : -1;
     });
+    $("#panel").hidden = isPro;
+    $("#proPanel").hidden = !isPro;
+    if (isPro) {
+      if (typeof LotwiseProCalcUI !== "undefined" && LotwiseProCalcUI) LotwiseProCalcUI.show();
+      try {
+        history.replaceState(null, "", "#pro");
+      } catch (e) {
+      }
+      return;
+    }
+    if (location.hash === "#pro") {
+      try {
+        history.replaceState(null, "", location.pathname + location.search);
+      } catch (e) {
+      }
+    }
+    tab = b.dataset.tab;
     $("#panel").setAttribute("aria-labelledby", b.id);
     renderFields2();
     compute2();
@@ -2903,6 +2940,17 @@ var __spreadProps = (a, b) => __defProps(a, __getOwnPropDescs(b));
   if (tab === "ps") {
     loadPairSpec(pair).finally(() => seedExamplePrices(pair));
   }
+}
+</script>
+<script src="../pro-i18n.js?v=da4dbdc2"></script>
+<script src="../pro-math.js?v=ce890884"></script>
+<script src="../pro-data.js?v=9bd8f679"></script>
+<script src="../pro-calc.js?v=0431b529"></script>
+<script src="../pro-calc-ui.js?v=21c36c6a"></script>
+<script>
+if (location.hash === "#pro") {
+  const pb = document.getElementById("tab_pro");
+  if (pb) pb.click();
 }
 </script>
 

@@ -183,7 +183,9 @@ button.group{display:flex;align-items:center;gap:8px;width:100%;background:none;
     <button role="tab" id="tab_ps" aria-controls="panel" data-tab="ps" aria-selected="true" tabindex="0" data-i18n="tabPs">Position size + R:R</button>
     <button role="tab" id="tab_pnl" aria-controls="panel" data-tab="pnl" aria-selected="false" tabindex="-1" data-i18n="tabPnl">Trade PnL</button>
     <button role="tab" id="tab_be" aria-controls="panel" data-tab="be" aria-selected="false" tabindex="-1" data-i18n="tabBe">Break-even</button>
+    <button role="tab" id="tab_pro" aria-controls="proPanel" data-tab="pro" aria-selected="false" tabindex="-1" data-i18n="tabPro">Pro tools</button>
   </div>
+  <div role="tabpanel" id="proPanel" aria-labelledby="tab_pro" hidden></div>
 
   <div class="grid" role="tabpanel" id="panel" aria-labelledby="tab_ps">
     <form class="card" id="form" autocomplete="off" onsubmit="return false">
@@ -200,8 +202,12 @@ button.group{display:flex;align-items:center;gap:8px;width:100%;background:none;
     </section>
   </div>
 </main>
+<section class="wrap pro-card"><a href="pro/" data-i18n="proCard">For experienced traders: Pro data, chart tools, pro calculator →</a></section>
 
 <style>
+.pro-card{padding-top:28px}
+.pro-card a{display:flex;align-items:center;min-height:52px;padding:12px 18px;border-radius:14px;border:1px solid var(--line);background:linear-gradient(90deg,rgba(59,130,246,.16),rgba(167,139,250,.12));color:var(--ink);font-weight:700;text-decoration:none}
+.pro-card a:hover{border-color:var(--accent)}
 .learn{padding-top:56px;padding-bottom:8px}
 .learn h2,.hire h2{font-size:clamp(24px,3vw,32px);margin:0 0 8px;letter-spacing:-.01em}
 .learn .lead{color:var(--muted);margin:0 0 26px;max-width:640px}
@@ -386,6 +392,8 @@ const T = {
     tabPs: "Position size + R:R",
     tabPnl: "Trade PnL",
     tabBe: "Break-even",
+    tabPro: "Pro tools",
+    proCard: "For experienced traders: Pro data, chart tools, pro calculator →",
     equity: "Account size (USDT)",
     risk: "Risk (%)",
     entry: "Entry price",
@@ -586,6 +594,8 @@ const T = {
     tabPs: "Positionsgröße + R:R",
     tabPnl: "Gewinn/Verlust",
     tabBe: "Break-even",
+    tabPro: "Pro-Werkzeuge",
+    proCard: "Für erfahrene Trader: Pro-Daten, Chart-Werkzeuge, Pro-Rechner →",
     equity: "Kontogröße (USDT)",
     risk: "Risiko (%)",
     entry: "Entry-Preis",
@@ -786,6 +796,8 @@ const T = {
     tabPs: "Pozisyon + R:R",
     tabPnl: "Kâr/Zarar",
     tabBe: "Başabaş",
+    tabPro: "Pro araçlar",
+    proCard: "Deneyimli trader'lar için: Pro veriler, grafik araçları, pro hesaplayıcı →",
     equity: "Hesap büyüklüğü (USDT)",
     risk: "Risk (%)",
     entry: "Giriş fiyatı",
@@ -986,6 +998,8 @@ const T = {
     tabPs: "حجم المركز + مخاطرة/عائد",
     tabPnl: "PnL الصفقة",
     tabBe: "نقطة التعادل",
+    tabPro: "أدوات Pro",
+    proCard: "للمتداولين ذوي الخبرة: بيانات Pro وأدوات الرسم البياني وحاسبة Pro ←",
     equity: "حجم الحساب (USDT)",
     risk: "المخاطرة (%)",
     entry: "سعر الدخول",
@@ -1206,6 +1220,8 @@ const T = {
     tabPs: "Tamaño + riesgo/recompensa",
     tabPnl: "PnL de operación",
     tabBe: "Break-even",
+    tabPro: "Herramientas Pro",
+    proCard: "Para traders con experiencia: datos Pro, herramientas de gráfico, calculadora Pro →",
     equity: "Tamaño de cuenta (USDT)",
     risk: "Riesgo (%)",
     entry: "Precio de entrada",
@@ -1426,6 +1442,8 @@ const T = {
     tabPs: "Размер позиции + риск/прибыль",
     tabPnl: "PnL сделки",
     tabBe: "Break-even",
+    tabPro: "Pro-инструменты",
+    proCard: "Для опытных трейдеров: Pro-данные, инструменты графика, Pro-калькулятор →",
     equity: "Размер счёта (USDT)",
     risk: "Риск (%)",
     entry: "Цена входа",
@@ -1646,6 +1664,8 @@ const T = {
     tabPs: "Tamanho + risco/recompensa",
     tabPnl: "PnL do trade",
     tabBe: "Break-even",
+    tabPro: "Ferramentas Pro",
+    proCard: "Para traders experientes: dados Pro, ferramentas de gráfico, calculadora Pro →",
     equity: "Tamanho da conta (USDT)",
     risk: "Risco (%)",
     entry: "Preço de entrada",
@@ -2692,8 +2712,17 @@ $("#copyBtn").addEventListener("click", () => {
          try { document.execCommand("copy"); done(); } catch (err) {} document.body.removeChild(ta); }
 });
 document.querySelectorAll(".tabs button").forEach(b => b.addEventListener("click", () => {
-  tab = b.dataset.tab;
+  const isPro = b.dataset.tab === "pro";
   document.querySelectorAll(".tabs button").forEach(x => { x.setAttribute("aria-selected", x === b); x.tabIndex = x === b ? 0 : -1; });
+  $("#panel").hidden = isPro;
+  $("#proPanel").hidden = !isPro;
+  if (isPro) {
+    if (typeof LotwiseProCalcUI !== "undefined" && LotwiseProCalcUI) LotwiseProCalcUI.show();
+    try { history.replaceState(null, "", "#pro"); } catch (e) {}
+    return;
+  }
+  if (location.hash === "#pro") { try { history.replaceState(null, "", location.pathname + location.search); } catch (e) {} }
+  tab = b.dataset.tab;
   $("#panel").setAttribute("aria-labelledby", b.id);
   renderFields(); compute();
 }));
@@ -2715,6 +2744,14 @@ applyLang();
 if (priceAwaitingLive) { netNote = t("priceLoading"); showNetNote(); compute(); }
 if (tab === "ps") { loadPairSpec(pair).finally(() => seedExamplePrices(pair)); }
 }
+</script>
+<script src="pro-i18n.js"></script>
+<script src="pro-math.js"></script>
+<script src="pro-data.js"></script>
+<script src="pro-calc.js"></script>
+<script src="pro-calc-ui.js"></script>
+<script>
+if (location.hash === "#pro") { const pb = document.getElementById("tab_pro"); if (pb) pb.click(); }
 </script>
 
 <script src="lotwise-lang.js"></script>

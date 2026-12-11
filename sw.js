@@ -46,7 +46,7 @@ var PRECACHE = [
   "/pro-data.js?v=9bd8f679",
   "/pro-charts.js?v=7982c7a8",
   "/pro-calc.js?v=0431b529",
-  "/pro-calc-ui.js?v=64f58a27",
+  "/pro-calc-ui.js?v=21c36c6a",
   "/pro-journal.js?v=423ac579",
   "/journal/pro-journal-ui.js",
   "/trade/chart-tools.js",
