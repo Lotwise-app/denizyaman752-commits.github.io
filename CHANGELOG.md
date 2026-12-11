@@ -13,7 +13,7 @@
 - Every metric has a “?” with a short explanation and a link to the new Learn lexicon entries (Annualized funding, Basis, Correlation, Fibonacci, Liquidation, Long/Short Ratio, Open Interest, Realized volatility; lexicon now sorted A–Z with anchors `#lex-…`).
 
 ### Chart tools on /trade/
-- Drawing toolbar: horizontal line, trendline, rectangle, Fibonacci (0 / 0.236 / 0.382 / 0.5 / 0.618 / 0.705 / 0.79 / 1) and text; select, move, recolour (6 colours), delete, delete all. Saved per exchange, market and timeframe in `localStorage` (Replay drawings separately).
+- Drawing toolbar: horizontal line, trendline, rectangle, Fibonacci (0 / 0.236 / 0.382 / 0.5 / 0.618 / 0.705 / 0.79 / 1) and text; select, move, recolour (6 colours), delete, delete all. Saved per exchange, market and timeframe in `localStorage` (the same drawings appear in Live and Replay).
 - Indicators, all **off by default**: EMA 20 / 50 / 200, VWAP (resets 00:00 UTC), RSI 14 and ATR 14 strips.
 - **Second chart** with a higher timeframe (15m / 1h / 4h / 1d). In Replay it shows only candles complete at the current replay time; the forming candle is built from the visible candles only – no future data.
 - Keyboard shortcuts B (long), S (short), Space (play/pause), → (next candle), Esc, H (horizontal line), ? (list) – ignored while typing in a field.

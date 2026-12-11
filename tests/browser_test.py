@@ -2386,7 +2386,8 @@ def run_v200_pro():
         check(all("unavailable" not in by.get(x, "") for x in ["okx","binance","bitget","gate","hyperliquid"]), "pro: the other 5 exchanges still show funding")
         okx_row = by.get("okx", "")
         check("%" in okx_row and "8" in okx_row, f"pro: OKX row shows rate, interval, annualized: {okx_row[:90]}")
-        check("4" in by.get("binance", ""), "pro: Binance DOGE-style intervals come from fundingInfo")
+        iv = pg.evaluate("ProData.funding('binance').then(r => [r.data.DOGE.intervalH, r.data.BTC.intervalH, r.data.BTC.intervalSrc])")
+        check(iv == [4, 8, "standard"], f"pro: Binance intervals from fundingInfo (DOGE 4h) else standard 8h ({iv})")
         body = pg.inner_text("main")
         for sec in ["#oiBody", "#lsBody", "#liqBody", "#basisBody", "#volBody", "#corrBody"]:
             el = pg.query_selector(sec)
@@ -2477,15 +2478,24 @@ def run_v200_pro():
         pg.wait_for_function("document.getElementById('status').textContent.indexOf('Replay') === 0", timeout=15000)
         pg.select_option("#ctTf2", "1h")
         pg.wait_for_function("window.chart2 && chart2.data && chart2.data.length > 5", timeout=15000)
-        for _ in range(6): pg.evaluate("replayStep()")
-        pg.wait_for_timeout(300)
-        r = pg.evaluate("() => ({ main: replay.current().t, tf: chart.tf || 300000, last2: chart2.data[chart2.data.length-1], n2: chart2.data.length })")
-        last2 = r["last2"]
-        check(last2["t"] <= r["main"], f"replay 2nd chart: last 1h candle starts before the current candle")
+        def step_to(js, n=14):
+            for _ in range(n):
+                pg.evaluate("replayStep()"); pg.wait_for_timeout(60)
+                if pg.evaluate(js): return True
+            return False
+        AT_END = "(replay.current().t + 300000) % 3600000 === 0"
+        check(step_to("!(" + AT_END + ")"), "replay: stepped to a candle inside an hour")
+        pg.wait_for_timeout(200)
+        r = pg.evaluate("() => ({ main: replay.current().t, last2: chart2.data[chart2.data.length-1] })")
+        check(r["last2"]["t"] <= r["main"], "replay 2nd chart: last 1h candle starts before the current candle")
         future_ok = pg.evaluate("""() => { const cur = replay.current(); const l = chart2.data[chart2.data.length-1];
             const inBucket = chart.data.filter(c => c.t >= l.t && c.t <= cur.t);
-            const hi = Math.max.apply(null, inBucket.map(c => Number(c.h))); return Math.abs(Number(l.h) - hi) < 1e-9 && Math.abs(Number(l.c) - Number(cur.c)) < 1e-9; }""")
+            const hi = Math.max.apply(null, inBucket.map(c => Number(c.h))); return !!l.partial && Math.abs(Number(l.h) - hi) < 1e-9 && Math.abs(Number(l.c) - Number(cur.c)) < 1e-9; }""")
         check(future_ok, "replay 2nd chart: forming 1h candle built only from visible candles (no future data)")
+        check(step_to(AT_END), "replay: stepped to the last candle of an hour")
+        pg.wait_for_timeout(200)
+        edge = pg.evaluate("() => { const cur = replay.current(); const l = chart2.data[chart2.data.length-1]; return { done: l.t + 3600000 === cur.t + 300000, num: typeof l.c === 'number', after: chart2.data.some(c => c.t > cur.t) }; }")
+        check(edge["done"] and edge["num"] and not edge["after"], f"replay 2nd chart: at the hour boundary the completed candle is shown, numeric, nothing later ({edge})")
         check(overflow(pg) <= 1, "trade chart tools: 390px no overflow")
         pg.click("[data-tool='trend']"); box = cbox()
         pg.mouse.click(box["x"] + box["width"]*0.15, box["y"] + box["height"]*0.75)

@@ -563,7 +563,9 @@
     var from = needFrom - 30 * ms2, to = needTo;
     fetchRange(from, to, { ex: m.ex, base: m.base, tf: cur }).then(function (rows) {
       S2.loading = false; S2.fetchedAt = Date.now();
-      S2.key = key; S2.higher = rows || []; S2.loadedFrom = from; S2.loadedTo = to; S2.failed = !S2.higher.length;
+      S2.key = key;
+      S2.higher = (rows || []).map(function (c) { return { t: Number(c.t), o: Number(c.o), h: Number(c.h), l: Number(c.l), c: Number(c.c), v: Number(c.v) || 0 }; });
+      S2.loadedFrom = from; S2.loadedTo = to; S2.failed = !S2.higher.length;
       refreshSecondSoon();
     }, function () {
       S2.loading = false; S2.fetchedAt = Date.now(); S2.key = key; S2.higher = []; S2.failed = true;
