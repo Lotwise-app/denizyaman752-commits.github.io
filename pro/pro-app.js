@@ -489,17 +489,22 @@
     var corr = loadDaily().then(renderCorr);
     return Promise.all([fund, per, corr]).then(function() {
       state.busy = false;
+      tick();
       document.body.setAttribute("data-pro-ready", "1");
     }, function() {
       state.busy = false;
+      tick();
     });
   }
   $("refresh").addEventListener("click", function() {
     refresh(true);
   });
-  setInterval(function() {
+  function tick() {
     var s = Math.max(0, Math.ceil((state.nextAt - Date.now()) / 1e3));
     $("nextUp").textContent = state.busy ? t("loading") : t("nextUpdate", { s });
+  }
+  setInterval(function() {
+    tick();
     if (!state.busy && Date.now() >= state.nextAt && !document.hidden) refresh(true);
   }, 1e3);
   window.addEventListener("resize", function() {
