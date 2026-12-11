@@ -1,7 +1,29 @@
 {
-  "fetchedAt": "2026-12-11T20:18:23.725Z",
+  "fetchedAt": "2026-12-11T21:34:24.470Z",
   "count": 100,
   "items": [
+    {
+      "title": "Riesgo de ataque cuántico: ¿qué debo hacer con mis bitcoin?",
+      "source": "CriptoNoticias",
+      "sourceId": "criptonoticias",
+      "link": "https://www.criptonoticias.com/seguridad-bitcoin/riesgo-ataque-cuantico-debo-hacer-mis-bitcoin",
+      "publishedAt": "2026-12-11T21:33:55.000Z",
+      "lang": "es",
+      "topics": [
+        "btc"
+      ]
+    },
+    {
+      "title": "Se viene una nueva temporada de forks de Bitcoin",
+      "source": "CriptoNoticias",
+      "sourceId": "criptonoticias",
+      "link": "https://www.criptonoticias.com/opinion/nueva-temporada-forks-bitcoin",
+      "publishedAt": "2026-12-11T20:51:21.000Z",
+      "lang": "es",
+      "topics": [
+        "btc"
+      ]
+    },
     {
       "title": "Fed’s Waller says ‘DeFi crypto bros’ can’t escape the need for trust",
       "source": "The Block",
@@ -1088,28 +1110,6 @@
       "topics": [
         "silver",
         "gold",
-        "macro"
-      ]
-    },
-    {
-      "title": "Goldman Sachs’tan Bitcoin ETF Hamlesi: Fon Daha Piyasaya Çıkmadan Rafa Kalktı",
-      "source": "Koin Bülteni",
-      "sourceId": "koinbulteni",
-      "link": "https://koinbulteni.com/goldman-sachstan-bitcoin-etf-hamlesi-fon-daha-piyasaya-cikmadan-rafa-kalkti-294722.html",
-      "publishedAt": "2026-12-11T06:49:30.000Z",
-      "lang": "tr",
-      "topics": [
-        "btc"
-      ]
-    },
-    {
-      "title": "US Dollar Price Forecast: DXY Clears 105.43 as EUR/USD, GBP/USD Sit Near One-Year Lows",
-      "source": "Yahoo Finance GC=F",
-      "sourceId": "yahoo-gcf",
-      "link": "https://finance.yahoo.com/markets/currencies/articles/us-dollar-price-forecast-dxy-064500317.html?.tsrc=rss",
-      "publishedAt": "2026-12-11T06:45:00.000Z",
-      "lang": "en",
-      "topics": [
         "macro"
       ]
     },
