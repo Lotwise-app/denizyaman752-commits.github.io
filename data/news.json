@@ -1,7 +1,140 @@
 {
-  "fetchedAt": "2026-12-11T15:57:33.641Z",
+  "fetchedAt": "2026-12-11T17:20:23.213Z",
   "count": 100,
   "items": [
+    {
+      "title": "Coinbase Bir Altcoin’i Delist Edecek!",
+      "source": "Koin Bülteni",
+      "sourceId": "koinbulteni",
+      "link": "https://koinbulteni.com/coinbase-bir-altcoini-delist-edecek-294785.html",
+      "publishedAt": "2026-12-11T17:07:13.000Z",
+      "lang": "tr",
+      "topics": [
+        "altcoins",
+        "exchanges"
+      ]
+    },
+    {
+      "title": "Goldman Sachs scraps Bitcoin income ETF as acquisitions change the playbook",
+      "source": "Cointelegraph",
+      "sourceId": "cointelegraph",
+      "link": "https://cointelegraph.com/news/goldman-sachs-withdraws-bitcoin-income-etf-after-acquisitions?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "publishedAt": "2026-12-11T17:05:44.000Z",
+      "lang": "en",
+      "topics": [
+        "btc"
+      ]
+    },
+    {
+      "title": "Bitcoin miners face revenue squeeze as hashprice falls 63% below 2022 bear market lows",
+      "source": "The Block",
+      "sourceId": "theblock",
+      "link": "https://www.theblock.co/news/ecosystems/2026-12-11-bitcoin-miners-face-revenue-squeeze-hashprice-falls-63-below-2022-bear-market-lows-454729",
+      "publishedAt": "2026-12-11T17:00:11.000Z",
+      "lang": "en",
+      "topics": [
+        "btc"
+      ]
+    },
+    {
+      "title": "La BIP-360 busca proteger a Bitcoin de la cuántica, pero introducía otro riesgo",
+      "source": "CriptoNoticias",
+      "sourceId": "criptonoticias",
+      "link": "https://www.criptonoticias.com/seguridad-bitcoin/bip360-proteger-bitcoin-cuantica-riesgo",
+      "publishedAt": "2026-12-11T16:59:02.000Z",
+      "lang": "es",
+      "topics": [
+        "btc"
+      ]
+    },
+    {
+      "title": "Thistle Resources get approval for Little River Gold acquisition, expanding footprint to 65.9 km",
+      "source": "Yahoo Finance GC=F",
+      "sourceId": "yahoo-gcf",
+      "link": "https://finance.yahoo.com/video/thistle-resources-approval-little-river-165030118.html?.tsrc=rss",
+      "publishedAt": "2026-12-11T16:50:30.000Z",
+      "lang": "en",
+      "topics": [
+        "gold"
+      ]
+    },
+    {
+      "title": "Silver Prices Today: What Investors Need to Know About Silver’s Latest Move",
+      "source": "Yahoo Finance GC=F",
+      "sourceId": "yahoo-gcf",
+      "link": "https://247wallst.com/investing/2026/12/11/silver-prices-today-what-investors-need-to-know-about-silvers-latest-move/?.tsrc=rss",
+      "publishedAt": "2026-12-11T16:46:44.000Z",
+      "lang": "en",
+      "topics": [
+        "silver"
+      ]
+    },
+    {
+      "title": "Bitcoin post alerta cuántica: rebote sin confirmación alcista",
+      "source": "CriptoNoticias",
+      "sourceId": "criptonoticias",
+      "link": "https://www.criptonoticias.com/mercados/bitcoin-post-alerta-cuantica-rebote-sin-confirmacion-alcista",
+      "publishedAt": "2026-12-11T16:41:16.000Z",
+      "lang": "es",
+      "topics": [
+        "btc"
+      ]
+    },
+    {
+      "title": "Bitcoin volta a operar abaixo dos US$ 46.000 após ETFs interromperem compras",
+      "source": "Livecoins",
+      "sourceId": "livecoins",
+      "link": "https://livecoins.com.br/bitcoin-volta-a-operar-abaixo-dos-us-46-000-apos-etfs-interromperem-compras",
+      "publishedAt": "2026-12-11T16:39:22.000Z",
+      "lang": "pt",
+      "topics": [
+        "btc"
+      ]
+    },
+    {
+      "title": "Gold’s Near-Term Outlook Hinges on the Senate’s Efforts to Avert a Shutdown",
+      "source": "Investing.com Commodities",
+      "sourceId": "investing-commodities",
+      "link": "https://www.investing.com/analysis/golds-nearterm-outlook-hinges-on-the-senates-efforts-to-avert-a-shutdown-200693413",
+      "publishedAt": "2026-12-11T16:15:00.000Z",
+      "lang": "en",
+      "topics": [
+        "gold"
+      ]
+    },
+    {
+      "title": "Detectan 3 fallas que amenazaban los bitcoin de usuarios de Lightning Network",
+      "source": "CriptoNoticias",
+      "sourceId": "criptonoticias",
+      "link": "https://www.criptonoticias.com/seguridad-bitcoin/3-fallas-amenaza-bitcoin-usuarios-lightning-network",
+      "publishedAt": "2026-12-11T16:08:57.000Z",
+      "lang": "es",
+      "topics": [
+        "btc"
+      ]
+    },
+    {
+      "title": "Kraken owner Payward offered to buy FalconX for around $2 billion last year",
+      "source": "CoinDesk",
+      "sourceId": "coindesk",
+      "link": "https://www.coindesk.com/business/2026/12/07/kraken-owner-payward-offered-to-buy-falconx-for-around-usd2-billion-last-year",
+      "publishedAt": "2026-12-11T16:03:00.000Z",
+      "lang": "en",
+      "topics": [
+        "exchanges"
+      ]
+    },
+    {
+      "title": "“KI wird dir deinen Job stehlen, lange bevor sie deine Bitcoin stiehlt”",
+      "source": "BTC-ECHO",
+      "sourceId": "btc-echo",
+      "link": "https://www.btc-echo.de/news/ki-stiehlt-deinen-job-lange-vor-deinen-bitcoin-242333",
+      "publishedAt": "2026-12-11T16:00:00.000Z",
+      "lang": "de",
+      "topics": [
+        "btc"
+      ]
+    },
     {
       "title": "AI is solving the math that once seemed impossible. What does that mean for Bitcoin in 2027?",
       "source": "CoinDesk",
@@ -977,140 +1110,6 @@
       "lang": "en",
       "topics": [
         "gold"
-      ]
-    },
-    {
-      "title": "Gold vs silver outlook: which metal has the better 2027 setup",
-      "source": "Yahoo Finance GC=F",
-      "sourceId": "yahoo-gcf",
-      "link": "https://finance.yahoo.com/markets/commodities/articles/gold-vs-silver-outlook-metal-045043751.html?.tsrc=rss",
-      "publishedAt": "2026-12-11T04:50:43.000Z",
-      "lang": "en",
-      "topics": [
-        "silver",
-        "gold"
-      ]
-    },
-    {
-      "title": "Ledger Kullanıcılarına Bitcoin Uyarısı: Hangi Cüzdanlar Risk Altında Olabilir?",
-      "source": "Koin Bülteni",
-      "sourceId": "koinbulteni",
-      "link": "https://koinbulteni.com/ledger-kullanicilarina-bitcoin-uyarisi-hangi-cuzdanlar-risk-altinda-olabilir-294702.html",
-      "publishedAt": "2026-12-11T03:34:12.000Z",
-      "lang": "tr",
-      "topics": [
-        "btc"
-      ]
-    },
-    {
-      "title": "Bitcoin Hard Fork: Lummis will ETF-Anleger vor schnellen Verkäufen schützen",
-      "source": "BTC-ECHO",
-      "sourceId": "btc-echo",
-      "link": "https://www.btc-echo.de/news/bitcoin-hard-fork-lummis-will-etf-anleger-vor-schnellen-verkaeufen-schuetzen-242351",
-      "publishedAt": "2026-12-11T03:30:00.000Z",
-      "lang": "de",
-      "topics": [
-        "btc"
-      ]
-    },
-    {
-      "title": "Coinbase’in Staking Mücadelesinde Kritik Karar: Washington’da 3,5 Yıllık İhtilaf Sona Erdi",
-      "source": "Koin Bülteni",
-      "sourceId": "koinbulteni",
-      "link": "https://koinbulteni.com/coinbasein-staking-mucadelesinde-kritik-karar-washingtonda-35-yillik-ihtilaf-sona-erdi-294698.html",
-      "publishedAt": "2026-12-11T03:11:33.000Z",
-      "lang": "tr",
-      "topics": [
-        "exchanges"
-      ]
-    },
-    {
-      "title": "Bitcoin developer issues ‘urgent security warning’ on older Ledger devices involving Taproot keys",
-      "source": "The Block",
-      "sourceId": "theblock",
-      "link": "https://www.theblock.co/news/web3/2026-12-10-bitcoin-developer-security-warning-ledger-devices-454668",
-      "publishedAt": "2026-12-11T03:06:42.000Z",
-      "lang": "en",
-      "topics": [
-        "btc"
-      ]
-    },
-    {
-      "title": "Texas Buys $500 Million of Gold Bars With Rainy Day Fund",
-      "source": "Yahoo Finance GC=F",
-      "sourceId": "yahoo-gcf",
-      "link": "https://finance.yahoo.com/markets/commodities/articles/texas-buys-500-million-gold-021132152.html?.tsrc=rss",
-      "publishedAt": "2026-12-11T02:11:32.000Z",
-      "lang": "en",
-      "topics": [
-        "gold"
-      ]
-    },
-    {
-      "title": "Bithumb Bu Altcoin İçin İşlem Uyarısı Verdi: Yatırma İşlemleri Durduruldu!",
-      "source": "Koin Bülteni",
-      "sourceId": "koinbulteni",
-      "link": "https://koinbulteni.com/bithumb-bu-altcoin-icin-islem-uyarisi-verdi-yatirma-islemleri-durduruldu-2-294694.html",
-      "publishedAt": "2026-12-11T02:08:15.000Z",
-      "lang": "tr",
-      "topics": [
-        "altcoins"
-      ]
-    },
-    {
-      "title": "10 Yılı Aşkın Süre Sonra 128,5 Milyon Dolarlık Ethereum Hareket Etti",
-      "source": "Koin Bülteni",
-      "sourceId": "koinbulteni",
-      "link": "https://koinbulteni.com/10-yili-askin-sure-sonra-1285-milyon-dolarlik-ethereum-hareket-etti-294690.html",
-      "publishedAt": "2026-12-11T01:46:21.000Z",
-      "lang": "tr",
-      "topics": [
-        "eth"
-      ]
-    },
-    {
-      "title": "Gold prices head for weekly loss as firm dollar, Fed tightening outlook weigh",
-      "source": "Yahoo Finance GC=F",
-      "sourceId": "yahoo-gcf",
-      "link": "https://finance.yahoo.com/markets/commodities/articles/gold-prices-extend-losses-sticky-012628429.html?.tsrc=rss",
-      "publishedAt": "2026-12-11T01:26:28.000Z",
-      "lang": "en",
-      "topics": [
-        "gold",
-        "macro"
-      ]
-    },
-    {
-      "title": "Orezone Gold (TSX:ORE) Following Casa Berardi Drill Results Is The Stock A Bargain Or Priced In",
-      "source": "Yahoo Finance GC=F",
-      "sourceId": "yahoo-gcf",
-      "link": "https://finance.yahoo.com/markets/stocks/articles/orezone-gold-tsx-ore-following-011845612.html?.tsrc=rss",
-      "publishedAt": "2026-12-11T01:18:45.000Z",
-      "lang": "en",
-      "topics": [
-        "gold"
-      ]
-    },
-    {
-      "title": "Triple-leveraged Bitcoin ETF sheds 16.5% on first day of trading",
-      "source": "Cointelegraph",
-      "sourceId": "cointelegraph",
-      "link": "https://cointelegraph.com/news/triple-leveraged-bitcoin-etf-sheds-first-day-trading?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-      "publishedAt": "2026-12-11T00:55:47.000Z",
-      "lang": "en",
-      "topics": [
-        "btc"
-      ]
-    },
-    {
-      "title": "Bitcoin prepara una migración poscuántica: plazos, costos y BTC que podrían quedar fuera",
-      "source": "CriptoNoticias",
-      "sourceId": "criptonoticias",
-      "link": "https://www.criptonoticias.com/tecnologia/bitcoin-prepara-migracion-poscuantica-plazos-costos-btc",
-      "publishedAt": "2026-12-11T00:32:32.000Z",
-      "lang": "es",
-      "topics": [
-        "btc"
       ]
     },
     {
