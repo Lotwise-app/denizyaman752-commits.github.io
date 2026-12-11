@@ -74,7 +74,7 @@ var LOTWISE_HELP_DATA = [
       ]
     },
     "link": {
-      "path": "/#",
+      "path": "/calculator/",
       "label": {
         "en": "Open calculator",
         "de": "Rechner \xF6ffnen",
@@ -154,7 +154,7 @@ var LOTWISE_HELP_DATA = [
       ]
     },
     "link": {
-      "path": "/#lesson6",
+      "path": "/calculator/#lesson6",
       "label": {
         "en": "Lesson 6 \xB7 Leverage & liquidation",
         "de": "Lektion 6 \xB7 Hebel & Liquidation",
@@ -415,7 +415,7 @@ var LOTWISE_HELP_DATA = [
       ]
     },
     "link": {
-      "path": "/#lesson1",
+      "path": "/calculator/#lesson1",
       "label": {
         "en": "Lesson 1",
         "de": "Lektion 1",
@@ -496,7 +496,7 @@ var LOTWISE_HELP_DATA = [
       ]
     },
     "link": {
-      "path": "/#lesson2",
+      "path": "/calculator/#lesson2",
       "label": {
         "en": "Lesson 2",
         "de": "Lektion 2",
@@ -583,7 +583,7 @@ var LOTWISE_HELP_DATA = [
       ]
     },
     "link": {
-      "path": "/#lesson3",
+      "path": "/calculator/#lesson3",
       "label": {
         "en": "Lesson 3",
         "de": "Lektion 3",
@@ -674,7 +674,7 @@ var LOTWISE_HELP_DATA = [
       ]
     },
     "link": {
-      "path": "/#lesson4",
+      "path": "/calculator/#lesson4",
       "label": {
         "en": "Lesson 4",
         "de": "Lektion 4",
@@ -763,7 +763,7 @@ var LOTWISE_HELP_DATA = [
       ]
     },
     "link": {
-      "path": "/#lesson5",
+      "path": "/calculator/#lesson5",
       "label": {
         "en": "Lesson 5",
         "de": "Lektion 5",
@@ -850,7 +850,7 @@ var LOTWISE_HELP_DATA = [
       ]
     },
     "link": {
-      "path": "/#lesson6",
+      "path": "/calculator/#lesson6",
       "label": {
         "en": "Lesson 6",
         "de": "Lektion 6",
@@ -937,7 +937,7 @@ var LOTWISE_HELP_DATA = [
       ]
     },
     "link": {
-      "path": "/#lesson7",
+      "path": "/calculator/#lesson7",
       "label": {
         "en": "Lesson 7",
         "de": "Lektion 7",
@@ -1028,7 +1028,7 @@ var LOTWISE_HELP_DATA = [
       ]
     },
     "link": {
-      "path": "/#lesson8",
+      "path": "/calculator/#lesson8",
       "label": {
         "en": "Lesson 8",
         "de": "Lektion 8",
@@ -1202,7 +1202,7 @@ var LOTWISE_HELP_DATA = [
       ]
     },
     "link": {
-      "path": "/#",
+      "path": "/calculator/",
       "label": {
         "en": "Calculator \xB7 risk field (?)",
         "de": "Rechner \xB7 Risiko-Feld (?)",
@@ -1297,7 +1297,7 @@ var LOTWISE_HELP_DATA = [
       ]
     },
     "link": {
-      "path": "/#",
+      "path": "/calculator/",
       "label": {
         "en": "Calculator",
         "de": "Rechner",
@@ -1388,7 +1388,7 @@ var LOTWISE_HELP_DATA = [
       ]
     },
     "link": {
-      "path": "/#",
+      "path": "/calculator/",
       "label": {
         "en": "Calculator",
         "de": "Rechner",
@@ -1466,7 +1466,7 @@ var LOTWISE_HELP_DATA = [
       ]
     },
     "link": {
-      "path": "/#",
+      "path": "/calculator/",
       "label": {
         "en": "Calculator \xB7 TP (?)",
         "de": "Rechner \xB7 TP (?)",
@@ -1549,7 +1549,7 @@ var LOTWISE_HELP_DATA = [
       ]
     },
     "link": {
-      "path": "/#",
+      "path": "/calculator/",
       "label": {
         "en": "Calculator \xB7 leverage (?)",
         "de": "Rechner \xB7 Hebel (?)",
@@ -1642,7 +1642,7 @@ var LOTWISE_HELP_DATA = [
       ]
     },
     "link": {
-      "path": "/#",
+      "path": "/calculator/",
       "label": {
         "en": "Calculator \xB7 step (?)",
         "de": "Rechner \xB7 Schritt (?)",
@@ -1720,7 +1720,7 @@ var LOTWISE_HELP_DATA = [
       ]
     },
     "link": {
-      "path": "/#",
+      "path": "/calculator/",
       "label": {
         "en": "Calculator \xB7 slippage (?)",
         "de": "Rechner \xB7 Slippage (?)",
@@ -1807,7 +1807,7 @@ var LOTWISE_HELP_DATA = [
       ]
     },
     "link": {
-      "path": "/#",
+      "path": "/calculator/",
       "label": {
         "en": "Calculator",
         "de": "Rechner",
@@ -1899,7 +1899,7 @@ var LOTWISE_HELP_DATA = [
       ]
     },
     "link": {
-      "path": "/#",
+      "path": "/calculator/",
       "label": {
         "en": "Calculator \xB7 Trade PnL",
         "de": "Rechner \xB7 Gewinn/Verlust",
@@ -1982,7 +1982,7 @@ var LOTWISE_HELP_DATA = [
       ]
     },
     "link": {
-      "path": "/#",
+      "path": "/calculator/",
       "label": {
         "en": "Calculator \xB7 Break-even",
         "de": "Rechner \xB7 Break-even",
@@ -2287,7 +2287,7 @@ var LOTWISE_HELP_DATA = [
       ]
     },
     "link": {
-      "path": "/#lesson6",
+      "path": "/calculator/#lesson6",
       "label": {
         "en": "Lesson 6",
         "de": "Lektion 6",
@@ -2641,7 +2641,7 @@ var LOTWISE_HELP_DATA = [
       ]
     },
     "link": {
-      "path": "/#",
+      "path": "/calculator/",
       "label": {
         "en": "Home / calculator",
         "de": "Start / Rechner",
@@ -2727,7 +2727,7 @@ var LOTWISE_HELP_DATA = [
       ]
     },
     "link": {
-      "path": "/#",
+      "path": "/calculator/",
       "label": {
         "en": "Calculator",
         "de": "Rechner",
@@ -3528,7 +3528,7 @@ var LOTWISE_HELP_DATA = [
       ]
     },
     "link": {
-      "path": "/#lesson-11",
+      "path": "/calculator/#lesson-11",
       "label": {
         "en": "Lesson 11",
         "de": "Lektion 11",
@@ -3712,7 +3712,7 @@ var LOTWISE_HELP_DATA = [
       ]
     },
     "link": {
-      "path": "/#lesson-11",
+      "path": "/calculator/#lesson-11",
       "label": {
         "en": "Lesson 11",
         "de": "Lektion 11",
@@ -4926,7 +4926,7 @@ var LOTWISE_HELP_DATA = [
       ]
     },
     "link": {
-      "path": "/#pro",
+      "path": "/calculator/#pro",
       "label": {
         "en": "Open Pro calculator",
         "de": "Pro-Rechner \xF6ffnen",
@@ -5542,7 +5542,7 @@ var LOTWISE_HELP_DATA = [
       ]
     },
     "link": {
-      "path": "/",
+      "path": "/calculator/",
       "label": {
         "en": "Open calculator",
         "de": "Rechner \xF6ffnen",

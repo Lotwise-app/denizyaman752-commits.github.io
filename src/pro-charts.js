@@ -1,7 +1,7 @@
 /* Lotwise pro – tiny canvas charts (line, bars, scatter). No library. */
 var ProCharts = (function () {
   "use strict";
-  var GRID = "#24314F", MUTED = "#93A2C0", INK = "#E6ECF7";
+  var GRID = "#2A3630", MUTED = "#A1AAA3", INK = "#E4E8E5";
 
   function setup(cv) {
     var dpr = window.devicePixelRatio || 1;
@@ -90,7 +90,7 @@ var ProCharts = (function () {
     var zy = top + ph * (r.hi / (r.hi - r.lo));
     list.forEach(function (b, i) {
       var y = top + ((r.hi - b.v) / (r.hi - r.lo)) * ph;
-      ctx.fillStyle = b.color || "#3B82F6";
+      ctx.fillStyle = b.color || "#35C982";
       ctx.fillRect(left + i * bw + 1, Math.min(y, zy), Math.max(1, bw - 2), Math.max(1, Math.abs(zy - y)));
     });
     ctx.fillStyle = MUTED; ctx.textAlign = "center";
@@ -115,7 +115,7 @@ var ProCharts = (function () {
     ctx.beginPath(); ctx.moveTo(X(0), top); ctx.lineTo(X(0), top + ph); ctx.moveTo(left, Y(0)); ctx.lineTo(left + pw, Y(0)); ctx.stroke();
     ctx.setLineDash([]);
     pts.forEach(function (p) {
-      ctx.fillStyle = p.color || "rgba(59,130,246,.75)";
+      ctx.fillStyle = p.color || "rgba(53,201,130,.75)";
       ctx.beginPath(); ctx.arc(X(p.x), Y(p.y), 3, 0, Math.PI * 2); ctx.fill();
     });
     ctx.fillStyle = MUTED;

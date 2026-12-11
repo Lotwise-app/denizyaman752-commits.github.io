@@ -5,7 +5,7 @@
   var P = LotwisePro, D = ProData, M = LotwiseProMath, C = ProCharts;
   var t = P.t, L = P.lang();
   var REFRESH = 6e4;
-  var EX_COLORS = { okx: "#E6ECF7", bybit: "#F59E0B", binance: "#FACC15", bitget: "#22D3EE", gate: "#A78BFA", hyperliquid: "#34D399" };
+  var EX_COLORS = { okx: "#E4E8E5", bybit: "#F59E0B", binance: "#FACC15", bitget: "#22D3EE", gate: "#A1AAA3", hyperliquid: "#35C982" };
   var LEARN = (L === "en" ? "/" : "/" + L + "/") + "learn/#lex-";
   var HELP = {
     funding: { text: "fundExplain", lex: "funding", lex2: "annualized-funding" },
@@ -29,8 +29,13 @@
     return P.esc(s);
   }
   function unavailable() {
-    return '<p class="unav" role="status">' + esc(t("unavailable")) + "</p>";
+    var retry = window.LotwiseState ? ' <button type="button" class="lw-btn lw-btn-secondary lw-btn-sm" data-pro-retry>' + esc(window.LotwiseState.t("retry")) + "</button>" : "";
+    return '<div class="unav lw-state lw-state-error" role="status" data-lw-state="error"><span class="lw-state-msg">' + esc(t("unavailable")) + "</span>" + retry + "</div>";
   }
+  document.addEventListener("click", function(e) {
+    var b = e.target && e.target.closest ? e.target.closest("[data-pro-retry]") : null;
+    if (b) refresh(true);
+  });
   function src(source, ts) {
     return '<p class="src" title="' + esc(P.fmtUtc(ts)) + '">' + esc(t("source", { src: source, time: P.fmtTime(ts, true) })) + " " + esc(t("yourTime")) + "</p>";
   }
@@ -220,7 +225,7 @@
         var c1 = M.changeOver(pts, 1), c24 = M.changeOver(pts, 24);
         h += '<div class="kv"><div><span>' + esc(t("ch1h")) + '</span><b class="num ' + cls(c1) + '">' + pct(c1, 2, true) + "</b></div><div><span>" + esc(t("ch24h")) + '</span><b class="num ' + cls(c24) + '">' + pct(c24, 2, true) + '</b></div></div><canvas class="mini" id="oiChart" aria-label="' + esc(t("oi7d")) + '"></canvas><p class="note">' + esc(t("oi7d")) + "</p>" + src("Gate", pts.length ? pts[pts.length - 1].t : d.histTs) + '<p class="note">' + esc(t("corsNote")) + "</p>";
         el.innerHTML = h;
-        if (!C.line($("oiChart"), [{ color: "#3B82F6", fill: "rgba(59,130,246,.12)", pts }], { fmtY: function(v) {
+        if (!C.line($("oiChart"), [{ color: "#35C982", fill: "rgba(53,201,130,.12)", pts }], { fmtY: function(v) {
           return P.fmtUsd(v, L);
         }, fmtX: function(x) {
           return P.fmtTime(x, true);
@@ -239,7 +244,7 @@
       var d = r.data, last = d[d.length - 1];
       var longShare = last.v / (1 + last.v) * 100;
       el.innerHTML = '<div class="kv"><div><span>' + esc(t("lsNow")) + '</span><b class="num">' + P.fmtNum(last.v, 2, L) + '</b></div></div><p class="note">' + esc(t("lsShare", { l: P.fmtNum(longShare, 0, L), s: P.fmtNum(100 - longShare, 0, L) })) + "</p>" + src(r.source, last.t) + '<canvas class="mini" id="lsChart"></canvas><p class="note">' + esc(t("lsChart", { d: Math.max(1, Math.round(d.length / 24)) })) + '</p><p class="note">' + esc(t("corsNote")) + "</p>";
-      C.line($("lsChart"), [{ color: "#A78BFA", pts: d }], { fmtY: function(v) {
+      C.line($("lsChart"), [{ color: "#A1AAA3", pts: d }], { fmtY: function(v) {
         return P.fmtNum(v, 2, L);
       }, fmtX: function(x) {
         return P.fmtTime(x, true);
@@ -384,9 +389,9 @@
     }));
   }
   function corrColor(r) {
-    if (r == null) return "#24314F";
+    if (r == null) return "#2A3630";
     var a = Math.min(1, Math.abs(r));
-    return r >= 0 ? "rgba(59,130,246," + (0.18 + a * 0.82).toFixed(2) + ")" : "rgba(245,158,11," + (0.18 + a * 0.82).toFixed(2) + ")";
+    return r >= 0 ? "rgba(53,201,130," + (0.18 + a * 0.82).toFixed(2) + ")" : "rgba(245,158,11," + (0.18 + a * 0.82).toFixed(2) + ")";
   }
   function renderCorr() {
     var ids = D.MARKETS.map(function(m) {
@@ -419,7 +424,7 @@
         var txt = r == null ? "\u2014" : P.fmtNum(r, 2, L);
         var sel = state.corrSel && state.corrSel[0] === a && state.corrSel[1] === b;
         var lbl = a + " / " + b + ": " + (r == null ? t("corrNa") : txt);
-        h += '<td><button type="button" data-a="' + a + '" data-b="' + b + '" aria-pressed="' + (sel ? "true" : "false") + '" aria-label="' + esc(lbl) + '" title="' + esc(lbl) + '" style="background:' + corrColor(r) + ";color:" + (r != null && Math.abs(r) > 0.45 ? "#fff" : "#E6ECF7") + '"' + (i === j || r == null ? " disabled" : "") + ">" + txt + "</button></td>";
+        h += '<td><button type="button" data-a="' + a + '" data-b="' + b + '" aria-pressed="' + (sel ? "true" : "false") + '" aria-label="' + esc(lbl) + '" title="' + esc(lbl) + '" style="background:' + corrColor(r) + ";color:" + (r != null && Math.abs(r) > 0.45 ? "#101412" : "#E4E8E5") + '"' + (i === j || r == null ? " disabled" : "") + ">" + txt + "</button></td>";
       });
       h += "</tr>";
     });

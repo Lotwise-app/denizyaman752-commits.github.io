@@ -134,9 +134,12 @@ function loadChain(label, files) {
 {
   const homeScripts = localScriptFiles("index.html");
   ok(homeScripts.length > 0, "index.html has local scripts");
-  const homeCtx = loadChain("index.html chain", homeScripts);
-  if (homeCtx) {
-    ok(vm.runInContext("typeof Paper !== 'undefined' && Paper !== null", homeCtx), "index: Paper defined");
+  ok(!!loadChain("index.html chain", homeScripts), "index: script chain loads");
+  const calcScripts = localScriptFiles(path.join("calculator", "index.html"));
+  ok(calcScripts.length > 0, "calculator/index.html has local scripts");
+  const calcCtx = loadChain("calculator/index.html chain", calcScripts);
+  if (calcCtx) {
+    ok(vm.runInContext("typeof Paper !== 'undefined' && Paper !== null", calcCtx), "calculator: Paper defined");
   }
 }
 {

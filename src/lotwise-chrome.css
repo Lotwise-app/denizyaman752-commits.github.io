@@ -1,4 +1,4 @@
-/* Shared chrome: mobile header/nav – no page-wide horizontal scroll */
+/* Shared chrome: no page-wide horizontal scroll (header + navigation live in lotwise-theme.css) */
 @media (max-width: 760px) {
   html, body {
     overflow-x: clip;
@@ -8,70 +8,13 @@
     padding-inline: max(4vw, 16px);
     max-width: 100%;
   }
-  header .top,
-  .top {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) auto;
-    align-items: center;
-    column-gap: 12px;
-    row-gap: 10px;
-    width: 100%;
-    max-width: 100%;
-  }
-  header .brand,
-  .top > .brand {
-    grid-column: 1;
-    grid-row: 1;
-    min-width: 0;
-  }
-  header .lang,
-  .top > .lang {
-    grid-column: 2;
-    grid-row: 1;
-    justify-self: end;
-    max-width: 100%;
-  }
-  header .nav,
-  .top > .nav {
-    grid-column: 1 / -1;
-    grid-row: 2;
-    display: flex;
-    flex-wrap: nowrap;
-    gap: 4px;
-    overflow-x: auto;
-    overflow-y: hidden;
-    -webkit-overflow-scrolling: touch;
-    scrollbar-width: none;
-    max-width: 100%;
-    width: 100%;
-    min-width: 0;
-    padding-bottom: 2px;
-  }
-  header .nav::-webkit-scrollbar,
-  .top > .nav::-webkit-scrollbar {
-    display: none;
-  }
-  header .nav a,
-  .top > .nav a {
-    flex: 0 0 auto;
-    white-space: nowrap;
-  }
-  .lang-select {
-    max-width: min(46vw, 180px);
-  }
-}
-@media (max-width: 760px) {
-  html[dir="rtl"] header .nav,
-  html[dir="rtl"] .top > .nav {
-    flex-direction: row-reverse;
-  }
 }
 
 /* Dark scrollbars for dense tables / panels (journal, practice, help) */
 .tablewrap,
 #lwHelpPanel,
 #lwHelpLog {
-  scrollbar-color: #24314F #0B1220;
+  scrollbar-color: #2A3630 #101412;
 }
 .tablewrap::-webkit-scrollbar,
 #lwHelpPanel::-webkit-scrollbar,
@@ -82,11 +25,11 @@
 .tablewrap::-webkit-scrollbar-track,
 #lwHelpPanel::-webkit-scrollbar-track,
 #lwHelpLog::-webkit-scrollbar-track {
-  background: #0B1220;
+  background: #101412;
 }
 .tablewrap::-webkit-scrollbar-thumb,
 #lwHelpPanel::-webkit-scrollbar-thumb,
 #lwHelpLog::-webkit-scrollbar-thumb {
-  background: #24314F;
+  background: #2A3630;
   border-radius: 8px;
 }

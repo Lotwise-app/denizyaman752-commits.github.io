@@ -1,0 +1,91 @@
+/**
+ * Shared page chrome (v3.0.0): one header + main navigation for every page and locale.
+ * Source pages contain <!--LW_HEADER--> inside <header>; the build expands it.
+ */
+import path from "node:path";
+
+export const NAV_I18N = {
+  en: { home: "Home", trade: "Trade", learn: "Learn", journal: "Journal", markets: "Markets", news: "News", teacher: "For teachers", contact: "Contact",
+    more: "More", calc: "Calculator", pro: "Pro data", privacy: "Privacy", menu: "Menu", closeMenu: "Close menu", mainNav: "Main navigation", settings: "Language & currency", lang: "Language" },
+  de: { home: "Start", trade: "Trading", learn: "Lernen", journal: "Journal", markets: "Märkte", news: "News", teacher: "Für Lehrer", contact: "Kontakt",
+    more: "Mehr", calc: "Rechner", pro: "Pro-Daten", privacy: "Datenschutz", menu: "Menü", closeMenu: "Menü schließen", mainNav: "Hauptnavigation", settings: "Sprache & Währung", lang: "Sprache" },
+  tr: { home: "Ana sayfa", trade: "İşlem", learn: "Öğren", journal: "Günlük", markets: "Piyasalar", news: "Haberler", teacher: "Eğitmenler için", contact: "İletişim",
+    more: "Daha fazla", calc: "Hesaplayıcı", pro: "Pro veriler", privacy: "Gizlilik", menu: "Menü", closeMenu: "Menüyü kapat", mainNav: "Ana gezinme", settings: "Dil ve para birimi", lang: "Dil" },
+  ar: { home: "الرئيسية", trade: "التداول", learn: "تعلّم", journal: "اليومية", markets: "الأسواق", news: "الأخبار", teacher: "للمعلّمين", contact: "اتصل بنا",
+    more: "المزيد", calc: "الحاسبة", pro: "بيانات Pro", privacy: "الخصوصية", menu: "القائمة", closeMenu: "إغلاق القائمة", mainNav: "التنقل الرئيسي", settings: "اللغة والعملة", lang: "اللغة" },
+  es: { home: "Inicio", trade: "Trading", learn: "Aprender", journal: "Diario", markets: "Mercados", news: "Noticias", teacher: "Para profesores", contact: "Contacto",
+    more: "Más", calc: "Calculadora", pro: "Datos Pro", privacy: "Privacidad", menu: "Menú", closeMenu: "Cerrar menú", mainNav: "Navegación principal", settings: "Idioma y moneda", lang: "Idioma" },
+  ru: { home: "Главная", trade: "Торговля", learn: "Обучение", journal: "Журнал", markets: "Рынки", news: "Новости", teacher: "Для преподавателей", contact: "Контакты",
+    more: "Ещё", calc: "Калькулятор", pro: "Pro-данные", privacy: "Конфиденциальность", menu: "Меню", closeMenu: "Закрыть меню", mainNav: "Основная навигация", settings: "Язык и валюта", lang: "Язык" },
+  pt: { home: "Início", trade: "Trading", learn: "Aprender", journal: "Diário", markets: "Mercados", news: "Notícias", teacher: "Para professores", contact: "Contato",
+    more: "Mais", calc: "Calculadora", pro: "Dados Pro", privacy: "Privacidade", menu: "Menu", closeMenu: "Fechar menu", mainNav: "Navegação principal", settings: "Idioma e moeda", lang: "Idioma" },
+};
+
+/** page spec key → nav id */
+const PAGE_NAV = { home: "home", calc: "calc", trade: "trade", journal: "journal", learn: "learn", markets: "markets", news: "news",
+  kontakt: "contact", teacher: "teacher", pro: "pro", datenschutz: "privacy" };
+
+const MAIN = [["home", ""], ["trade", "trade/"], ["learn", "learn/"], ["journal", "journal/"], ["markets", "markets/"], ["news", "news/"],
+  ["teacher", "teacher/"], ["contact", "kontakt/"]];
+const MORE = [["calc", "calculator/"], ["pro", "pro/"], ["privacy", "datenschutz/"]];
+
+const LANG_OPTS = [
+  ["en", "en", "English"], ["de", "de", "Deutsch"], ["tr", "tr", "Türkçe"], ["ar", "ar", "العربية"],
+  ["es", "es", "Español"], ["ru", "ru", "Русский"], ["pt", "pt-BR", "Português (Brasil)"],
+];
+
+export const LOGO_SVG = '<svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M3 14l4-5 3 3 6-8" stroke="#35C982" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+
+function esc(s) {
+  return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+}
+
+function prefixFor(srcRel) {
+  const depth = srcRel.split(/[/\\]/).length - 1;
+  return depth === 0 ? "./" : "../".repeat(depth);
+}
+
+export function langSelectHtml(enPath, lang) {
+  const L = NAV_I18N[lang] || NAV_I18N.en;
+  const opts = LANG_OPTS.map(([id, hl, label]) =>
+    `<option value="${id}" lang="${hl}" hreflang="${hl}"${id === lang ? " selected" : ""}>${label}</option>`).join("");
+  return `<div class="lang"><label class="lang-label"><span class="visually-hidden">${esc(L.lang)}</span>` +
+    `<select id="langSelect" class="lang-select" aria-label="${esc(L.lang)}" data-i18n-aria="langAria" data-en-path="${enPath}">${opts}</select></label></div>`;
+}
+
+/** Full header inner markup for one page and language. */
+export function headerHtml({ key, srcRel, enPath, lang }) {
+  const L = NAV_I18N[lang] || NAV_I18N.en;
+  const pre = prefixFor(srcRel);
+  const cur = PAGE_NAV[key] || "";
+  const link = ([id, rel], cls) => {
+    const href = rel ? (pre === "./" ? rel : pre + rel) : pre;
+    const here = id === cur ? ' aria-current="page"' : "";
+    return `<a href="${href}" data-nav="${id}"${cls ? ` class="${cls}"` : ""}${here}>${esc(L[id])}</a>`;
+  };
+  const moreActive = MORE.some(([id]) => id === cur);
+  return `<div class="lw-top">` +
+    `<a class="brand" href="${pre}" aria-label="Lotwise – ${esc(L.home)}"><span class="logo">${LOGO_SVG}</span><span class="brand-name">Lotwise</span></a>` +
+    `<div class="lw-menu" id="lwMenu">` +
+      `<div class="lw-menu-head"><span class="lw-menu-title">${esc(L.menu)}</span><button type="button" class="lw-menu-close" id="lwMenuClose" aria-label="${esc(L.closeMenu)}">` +
+        `<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>` +
+      `<nav class="nav lw-nav" aria-label="${esc(L.mainNav)}">` +
+        MAIN.map((m) => link(m)).join("") +
+        `<div class="lw-more${moreActive ? " is-active" : ""}"><button type="button" class="lw-more-btn" id="lwMoreBtn" aria-expanded="false" aria-controls="lwMoreMenu">${esc(L.more)}` +
+          `<svg viewBox="0 0 12 12" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M3 4.5l3 3 3-3"/></svg></button>` +
+          `<div class="lw-more-menu" id="lwMoreMenu">${MORE.map((m) => link(m)).join("")}</div></div>` +
+      `</nav>` +
+      `<div class="lw-settings"><span class="lw-settings-title">${esc(L.settings)}</span>${langSelectHtml(enPath, lang)}</div>` +
+    `</div>` +
+    `<div class="lw-tools" id="lwTools"></div>` +
+    `<button type="button" class="lw-burger" id="lwBurger" aria-expanded="false" aria-controls="lwMenu" aria-label="${esc(L.menu)}">` +
+      `<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>` +
+    `</div>`;
+}
+
+export const HEADER_MARK = "<!--LW_HEADER-->";
+
+export function applyChrome(html, { key, srcRel, enPath, lang }) {
+  if (!html.includes(HEADER_MARK)) return html;
+  return html.split(HEADER_MARK).join(headerHtml({ key, srcRel: srcRel.split(path.sep).join("/"), enPath, lang }));
+}

@@ -226,14 +226,14 @@ var LotwiseProJournalUI = (function() {
     var bins = J.rHistogram(tr, data.riskUnit, 0.5, -3, 5);
     if (typeof ProCharts !== "undefined") {
       ProCharts.bars(box.querySelector("#pjHist"), bins.map(function(b) {
-        return { label: (b.from <= -3 ? "\u2264" : "") + n(b.from, 1), v: b.count, color: b.from >= 0 ? "#22C55E" : "#EF4444" };
+        return { label: (b.from <= -3 ? "\u2264" : "") + n(b.from, 1), v: b.count, color: b.from >= 0 ? "#35C982" : "#EF4444" };
       }), { fmtY: function(v) {
         return String(Math.round(v));
       } });
       var pts = eq.points.map(function(p, i) {
         return { t: i, v: p.eq };
       });
-      ProCharts.line(box.querySelector("#pjEq"), [{ color: "#3B82F6", fill: "rgba(59,130,246,.12)", pts }], { fmtY: function(v) {
+      ProCharts.line(box.querySelector("#pjEq"), [{ color: "#35C982", fill: "rgba(53,201,130,.12)", pts }], { fmtY: function(v) {
         return n(v, 0);
       } });
       ProCharts.line(box.querySelector("#pjDd"), [{ color: "#EF4444", fill: "rgba(239,68,68,.15)", pts: eq.points.map(function(p, i) {
@@ -264,7 +264,7 @@ var LotwiseProJournalUI = (function() {
           return;
         }
         var a = maxAbs ? Math.min(1, Math.abs(c.sumR) / maxAbs) : 0;
-        var bg = c.sumR >= 0 ? "rgba(34,197,94," + (0.2 + a * 0.7).toFixed(2) + ")" : "rgba(239,68,68," + (0.2 + a * 0.7).toFixed(2) + ")";
+        var bg = c.sumR >= 0 ? "rgba(53,201,130," + (0.2 + a * 0.7).toFixed(2) + ")" : "rgba(239,68,68," + (0.2 + a * 0.7).toFixed(2) + ")";
         var tip = t("j_heatCell", { n: c.count, r: n(c.sumR, 2) });
         h += '<td style="background:' + bg + '" title="' + esc(tip) + '" aria-label="' + esc(tip) + '">' + c.count + "</td>";
       });
@@ -327,7 +327,7 @@ var LotwiseProJournalUI = (function() {
       ProCharts.scatter(
         cv,
         rows.map(function(tr) {
-          return { x: mae[tr.id].mae, y: mae[tr.id].mfe, color: Number(tr.pnl) >= 0 ? "rgba(34,197,94,.85)" : "rgba(239,68,68,.85)" };
+          return { x: mae[tr.id].mae, y: mae[tr.id].mfe, color: Number(tr.pnl) >= 0 ? "rgba(53,201,130,.85)" : "rgba(239,68,68,.85)" };
         }),
         { fmtX: function(v) {
           return "MAE " + n(v, 1) + "R";
@@ -366,7 +366,7 @@ var LotwiseProJournalUI = (function() {
     }, 500);
   }
   var css = document.createElement("style");
-  css.textContent = ".pj-card{margin-bottom:16px}.pj-card h2{font-size:18px;margin:0 0 6px}.pj-card h3{font-size:15px;margin:14px 0 6px}.pj-note{color:var(--muted);font-size:13px;margin:4px 0 8px}.pj-how{color:var(--muted);font-size:13px;margin:0 0 10px;padding-inline-start:18px}.pj-row{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end;margin-bottom:8px}.pj-row .f{flex:1 1 200px;margin:0}.pj-map{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px;margin:8px 0}.pj-ok{color:#86EFAC;font-weight:600}.pj-err{color:#FCA5A5;font-weight:600}.pj-warn{color:#FDE68A}.pj-kv{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px;margin:8px 0}.pj-kv div{background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:8px 10px}.pj-kv span{display:block;color:var(--muted);font-size:12px}.pj-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}.pj-cv{display:block;width:100%;height:180px;border:1px solid var(--line);border-radius:10px;background:#0B1220}.pj-dd{height:100px;margin-top:6px}.pj-table{width:100%;border-collapse:collapse;font-size:13px}.pj-table th,.pj-table td{padding:6px 8px;border-bottom:1px solid var(--line);white-space:nowrap;text-align:start}.pj-table .pos,.pj-kv .pos{color:var(--good,#22C55E)}.pj-table .neg,.pj-kv .neg{color:var(--bad,#EF4444)}.pj-heat{border-collapse:separate;border-spacing:2px;font-size:10px}.pj-heat th{color:var(--muted);font-weight:600;padding:0 2px}.pj-heat td{width:20px;height:20px;text-align:center;border-radius:3px;background:rgba(36,49,79,.35);color:#0B1220;font-weight:700}";
+  css.textContent = ".pj-card{margin-bottom:16px}.pj-card h2{font-size:18px;margin:0 0 6px}.pj-card h3{font-size:15px;margin:14px 0 6px}.pj-note{color:var(--muted);font-size:13px;margin:4px 0 8px}.pj-how{color:var(--muted);font-size:13px;margin:0 0 10px;padding-inline-start:18px}.pj-row{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end;margin-bottom:8px}.pj-row .f{flex:1 1 200px;margin:0}.pj-map{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px;margin:8px 0}.pj-ok{color:#7FE0B0;font-weight:600}.pj-err{color:#FCA5A5;font-weight:600}.pj-warn{color:#FDE68A}.pj-kv{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px;margin:8px 0}.pj-kv div{background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:8px 10px}.pj-kv span{display:block;color:var(--muted);font-size:12px}.pj-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}.pj-cv{display:block;width:100%;height:180px;border:1px solid var(--line);border-radius:10px;background:#101412}.pj-dd{height:100px;margin-top:6px}.pj-table{width:100%;border-collapse:collapse;font-size:13px}.pj-table th,.pj-table td{padding:6px 8px;border-bottom:1px solid var(--line);white-space:nowrap;text-align:start}.pj-table .pos,.pj-kv .pos{color:var(--good,#35C982)}.pj-table .neg,.pj-kv .neg{color:var(--bad,#EF4444)}.pj-heat{border-collapse:separate;border-spacing:2px;font-size:10px}.pj-heat th{color:var(--muted);font-weight:600;padding:0 2px}.pj-heat td{width:20px;height:20px;text-align:center;border-radius:3px;background:rgba(42,54,48,.35);color:#101412;font-weight:700}";
   document.head.appendChild(css);
   function show() {
     root = document.getElementById("panel_pro");

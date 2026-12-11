@@ -3,6 +3,7 @@
  */
 import vm from "node:vm";
 import path from "node:path";
+import { applyChrome } from "./chrome.mjs";
 
 const SITE = "https://lotwise-app.github.io";
 
@@ -59,8 +60,50 @@ const LANG_SELECT = (enPath, current) => {
 export const PAGE_SPECS = [
   {
     src: "index.html",
-    key: "calc",
+    key: "home",
     enPath: "/",
+    meta: {
+      en: {
+        title: "Lotwise – Learn. Practice. Improve. Learn trading without risking real money",
+        description:
+          "Lotwise: learn trading without risking real money. Position size calculator and risk management, paper trading with virtual money, historical chart replay and a trading journal. Free, no login, no API keys, data stays in your browser.",
+      },
+      de: {
+        title: "Lotwise – Learn. Practice. Improve. Trading lernen ohne echtes Geld zu riskieren",
+        description:
+          "Lotwise: Trading lernen, ohne echtes Geld zu riskieren. Positionsgrößen-Rechner und Risikomanagement, Paper Trading mit virtuellem Geld, historisches Chart-Replay und Trading-Journal. Kostenlos, ohne Login, ohne API-Keys, Daten bleiben im Browser.",
+      },
+      tr: {
+        title: "Lotwise – Learn. Practice. Improve. Gerçek parayı riske atmadan trading öğrenin",
+        description:
+          "Lotwise: gerçek parayı riske atmadan trading öğrenin. Pozisyon büyüklüğü hesaplayıcı ve risk yönetimi, sanal parayla kâğıt işlem, geçmiş grafik tekrarı ve işlem günlüğü. Ücretsiz, giriş yok, API anahtarı yok, veriler tarayıcınızda kalır.",
+      },
+      ar: {
+        title: "Lotwise – Learn. Practice. Improve. تعلّم التداول دون المخاطرة بأموال حقيقية",
+        description:
+          "Lotwise: تعلّم التداول دون المخاطرة بأموال حقيقية. حاسبة حجم المركز وإدارة المخاطر، تداول ورقي بأموال افتراضية، إعادة تشغيل الرسوم البيانية التاريخية ويومية تداول. مجاني، بلا تسجيل، بلا مفاتيح API، وبياناتك تبقى في متصفحك.",
+      },
+      es: {
+        title: "Lotwise – Learn. Practice. Improve. Aprende trading sin arriesgar dinero real",
+        description:
+          "Lotwise: aprende trading sin arriesgar dinero real. Calculadora de tamaño de posición y gestión del riesgo, paper trading con dinero virtual, replay de gráficos históricos y diario de trading. Gratis, sin login, sin claves API, tus datos se quedan en tu navegador.",
+      },
+      ru: {
+        title: "Lotwise – Learn. Practice. Improve. Учитесь трейдингу без риска для реальных денег",
+        description:
+          "Lotwise: учитесь трейдингу без риска для реальных денег. Калькулятор размера позиции и риск-менеджмент, бумажная торговля на виртуальные деньги, replay исторических графиков и торговый журнал. Бесплатно, без входа, без API-ключей, данные остаются в браузере.",
+      },
+      pt: {
+        title: "Lotwise – Learn. Practice. Improve. Aprenda trading sem arriscar dinheiro real",
+        description:
+          "Lotwise: aprenda trading sem arriscar dinheiro real. Calculadora de tamanho de posição e gestão de risco, paper trading com dinheiro virtual, replay de gráficos históricos e diário de trading. Grátis, sem login, sem chaves de API, seus dados ficam no navegador.",
+      },
+    },
+  },
+  {
+    src: path.join("calculator", "index.html"),
+    key: "calc",
+    enPath: "/calculator/",
     meta: {
       en: {
         title: "Lotwise – Free Position Size Calculator for Crypto Futures",
@@ -620,6 +663,7 @@ export function localizeHtml(srcHtml, spec, lang) {
   html = html.replace(/<meta property="og:url" content="[^"]*">/, `<meta property="og:url" content="${url}">`);
   html = applyDataI18n(html, dict);
   html = fixLangSwitcher(html, lang, spec.enPath);
+  html = applyChrome(html, { key: spec.key, srcRel: spec.src, enPath: spec.enPath, lang });
   html = fixScriptSrc(html, lang, spec.src);
   html = fixLinkHref(html, lang, spec.src);
   return html;

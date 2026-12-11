@@ -136,8 +136,10 @@
     return m + um;
   }
 
+  var ST = typeof LotwiseState !== "undefined" ? LotwiseState : null;
+  var SOURCE = "OKX / Binance";
   async function fetchJson(url) {
-    var res = await fetch(url, { cache: "no-store" });
+    var res = ST ? await ST.fetchTimeout(url, { cache: "no-store" }, 8000) : await fetch(url, { cache: "no-store" });
     if (!res.ok) throw new Error("HTTP " + res.status);
     return res.json();
   }
@@ -217,7 +219,7 @@
     canvas.height = Math.floor(h * dpr);
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     ctx.clearRect(0, 0, w, h);
-    ctx.fillStyle = "#0B1220";
+    ctx.fillStyle = "#101412";
     ctx.fillRect(0, 0, w, h);
 
     var padL = 8, padR = 52, padT = 10, padB = 18;
@@ -242,7 +244,7 @@
     function x(i) { return padL + (i / Math.max(1, candles.length - 1)) * plotW; }
 
     // grid
-    ctx.strokeStyle = "#24314F";
+    ctx.strokeStyle = "#2A3630";
     ctx.lineWidth = 1;
     ctx.beginPath();
     ctx.moveTo(padL, padT); ctx.lineTo(padL, padT + plotH); ctx.lineTo(padL + plotW, padT + plotH);
@@ -253,7 +255,7 @@
     candles.forEach(function (c, i) {
       var cx = x(i);
       var up = c.c >= c.o;
-      ctx.strokeStyle = up ? "#22C55E" : "#EF4444";
+      ctx.strokeStyle = up ? "#35C982" : "#EF4444";
       ctx.fillStyle = ctx.strokeStyle;
       ctx.beginPath();
       ctx.moveTo(cx, y(c.h));
@@ -267,14 +269,14 @@
     (lines || []).forEach(function (ln) {
       if (ln.value == null || !isFinite(ln.value)) return;
       var yy = y(ln.value);
-      ctx.strokeStyle = ln.color || "#93A2C0";
+      ctx.strokeStyle = ln.color || "#A1AAA3";
       ctx.setLineDash([4, 3]);
       ctx.beginPath();
       ctx.moveTo(padL, yy);
       ctx.lineTo(padL + plotW, yy);
       ctx.stroke();
       ctx.setLineDash([]);
-      ctx.fillStyle = ln.color || "#93A2C0";
+      ctx.fillStyle = ln.color || "#A1AAA3";
       ctx.font = "11px Inter,system-ui,sans-serif";
       ctx.textAlign = "left";
       ctx.fillText(ln.label, padL + plotW + 4, yy + 3);
@@ -370,7 +372,7 @@
     if (!el) return;
     if (data && !data.error) lastPrices[mkt.id] = data.last;
     if (!data || data.error) {
-      el.querySelector(".m-body").innerHTML = "<p class=\"err\">" + t("loadFail") + "</p>";
+      showFail(el.querySelector(".m-body"), function () { loadCard(mkt); });
       return;
     }
     var now = data.now;
@@ -399,7 +401,7 @@
         (data.funding && data.funding.next ? fmtLocal(data.funding.next) : "—") + "</span></div>";
     }
 
-    var calcHref = (lang === "en" ? "/" : "/" + lang + "/") + "?pair=" + encodeURIComponent(mkt.id) +
+    var calcHref = (lang === "en" ? "/" : "/" + lang + "/") + "calculator/?pair=" + encodeURIComponent(mkt.id) +
       "&entry=" + encodeURIComponent(String(last));
     var practiceHref = (lang === "en" ? "/" : "/" + lang + "/") + "trade/?from=markets&sym=" + encodeURIComponent(mkt.id);
 
@@ -421,8 +423,8 @@
     drawMiniChart(canvas, data.chart, [
       { label: t("linePrevH"), value: data.prevDay && data.prevDay.high, color: "#F59E0B" },
       { label: t("linePrevL"), value: data.prevDay && data.prevDay.low, color: "#F59E0B" },
-      { label: t("lineWeekH"), value: data.week && data.week.high, color: "#3B82F6" },
-      { label: t("lineWeekL"), value: data.week && data.week.low, color: "#3B82F6" }
+      { label: t("lineWeekH"), value: data.week && data.week.high, color: "#A1AAA3" },
+      { label: t("lineWeekL"), value: data.week && data.week.low, color: "#A1AAA3" }
     ]);
 
     el.querySelector("a.btn").addEventListener("click", function () {
@@ -545,12 +547,12 @@
     if (minY === maxY) { minY -= 1; maxY += 1; }
     function X(v) { return pad + ((v - minX) / (maxX - minX)) * (w - pad * 2); }
     function Y(v) { return h - pad - ((v - minY) / (maxY - minY)) * (h - pad * 2); }
-    ctx.strokeStyle = "#24314F";
+    ctx.strokeStyle = "#2A3630";
     ctx.beginPath();
     ctx.moveTo(pad, Y(0)); ctx.lineTo(w - pad, Y(0));
     ctx.moveTo(X(0), pad); ctx.lineTo(X(0), h - pad);
     ctx.stroke();
-    ctx.fillStyle = "#93C5FD";
+    ctx.fillStyle = "#7FE0B0";
     points.forEach(function (p) {
       ctx.beginPath();
       ctx.arc(X(p.x), Y(p.y), 2.5, 0, Math.PI * 2);
@@ -577,7 +579,7 @@
     var bw = Math.min(64, w * 0.28);
     var gap = bw * 1.4;
     var cx = w / 2 - gap / 2;
-    [[vals[0], "#22C55E"], [vals[1], "#EF4444"]].forEach(function (pair, i) {
+    [[vals[0], "#35C982"], [vals[1], "#EF4444"]].forEach(function (pair, i) {
       var v = pair[0];
       var color = pair[1];
       var barH = (Math.abs(v) / maxAbs) * (h * 0.38);
@@ -585,12 +587,12 @@
       ctx.fillStyle = color;
       if (v >= 0) ctx.fillRect(x, mid - barH, bw, Math.max(2, barH));
       else ctx.fillRect(x, mid, bw, Math.max(2, barH));
-      ctx.fillStyle = "#E6ECF7";
+      ctx.fillStyle = "#E4E8E5";
       ctx.font = "11px Inter,system-ui,sans-serif";
       ctx.textAlign = "center";
       ctx.fillText(fmtPct(v), x + bw / 2, v >= 0 ? mid - barH - 6 : mid + barH + 14);
     });
-    ctx.strokeStyle = "#24314F";
+    ctx.strokeStyle = "#2A3630";
     ctx.beginPath();
     ctx.moveTo(16, mid); ctx.lineTo(w - 16, mid); ctx.stroke();
   }
@@ -605,9 +607,19 @@
     return candles;
   }
 
+  function showLoading(el) {
+    if (el && ST) el.innerHTML = ST.loadingHtml(t("loading"));
+  }
+  function showFail(el, retry) {
+    if (!el) return;
+    if (!ST) { el.innerHTML = "<p class=\"err\">" + t("loadFail") + "</p>"; return; }
+    ST.show(el, "error", { source: SOURCE, onRetry: retry });
+  }
+
   async function renderCorrelation() {
     var box = document.getElementById("corrBox");
     if (!box || !MathH || !MathH.btcFollowStats) return;
+    showLoading(box);
     try {
       var btc = await loadDailySeries("BTC");
       var html = "<div class=\"corr-grid\">";
@@ -624,7 +636,7 @@
         }
       }
       if (!cards.length) {
-        box.innerHTML = "<p class=\"err\">" + t("loadFail") + "</p>";
+        showFail(box, renderCorrelation);
         return;
       }
       cards.forEach(function (card, idx) {
@@ -660,7 +672,7 @@
         drawUpDownBars(el.querySelector("canvas.bd"), card.s30.avgUp, card.s30.avgDown);
       });
     } catch (e) {
-      box.innerHTML = "<p class=\"err\">" + t("loadFail") + "</p>";
+      showFail(box, renderCorrelation);
     }
   }
 
@@ -691,6 +703,7 @@
       return;
     }
     renderFxToggle();
+    MARKETS.forEach(function (mk) { showLoading(document.querySelector('.mcard[data-market="' + mk.id + '"] .m-body')); });
     for (var j = 0; j < MARKETS.length; j++) {
       var card = document.querySelector('.mcard[data-market="' + MARKETS[j].id + '"] h2');
       if (card) card.textContent = marketTitle(MARKETS[j]);
@@ -719,15 +732,20 @@
         newsItems = [];
       }
     }
-    for (var i = 0; i < MARKETS.length; i++) {
-      var m = MARKETS[i];
-      try {
-        var data = await loadMarket(m);
-        renderCard(m, data);
-        renderHeadlines(m, newsItems, newsApi);
-      } catch (e) {
-        renderCard(m, { error: true });
-      }
+    lastNews = { items: newsItems, api: newsApi };
+    await Promise.all(MARKETS.map(function (m) { return loadCard(m); }));
+  }
+
+  var lastNews = { items: [], api: null };
+  async function loadCard(m) {
+    var el = document.querySelector('.mcard[data-market="' + m.id + '"] .m-body');
+    showLoading(el);
+    try {
+      var data = ST ? await ST.withTimeout(loadMarket(m), 25000) : await loadMarket(m);
+      renderCard(m, data);
+      renderHeadlines(m, lastNews.items, lastNews.api);
+    } catch (e) {
+      renderCard(m, { error: true });
     }
   }
 

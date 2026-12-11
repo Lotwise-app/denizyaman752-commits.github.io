@@ -155,18 +155,18 @@
     bar.className = "lw-lang-suggest";
     bar.id = "lwLangBanner";
     bar.setAttribute("role", "status");
-    bar.style.cssText = "display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;padding:10px 16px;background:#16213A;border-bottom:1px solid #24314F;color:#E6ECF7;font:14px/1.4 Inter,system-ui,sans-serif";
+    bar.style.cssText = "display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;padding:10px 16px;background:#1B2420;border-bottom:1px solid #2A3630;color:#E4E8E5;font:14px/1.4 Inter,system-ui,sans-serif";
     var msg = document.createElement("span");
     msg.style.flex = "1";
     msg.textContent = copy.suggest.replace("%s", meta.native);
     var keep = document.createElement("button");
     keep.type = "button";
     keep.textContent = copy.keep;
-    keep.style.cssText = "min-height:36px;padding:6px 12px;border-radius:10px;border:1px solid #24314F;background:#0B1220;color:#E6ECF7;cursor:pointer;font:600 13px Inter,system-ui,sans-serif";
+    keep.style.cssText = "min-height:36px;padding:6px 12px;border-radius:10px;border:1px solid #2A3630;background:#101412;color:#E4E8E5;cursor:pointer;font:600 13px Inter,system-ui,sans-serif";
     var go = document.createElement("button");
     go.type = "button";
     go.textContent = copy.switch + " \xB7 " + meta.native;
-    go.style.cssText = "min-height:36px;padding:6px 12px;border-radius:10px;border:1px solid #3B82F6;background:#3B82F6;color:#fff;cursor:pointer;font:600 13px Inter,system-ui,sans-serif";
+    go.style.cssText = "min-height:36px;padding:6px 12px;border-radius:10px;border:1px solid #35C982;background:#35C982;color:#101412;cursor:pointer;font:600 13px Inter,system-ui,sans-serif";
     function finish() {
       if (bar.parentNode) bar.remove();
       done();

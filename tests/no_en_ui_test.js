@@ -12,6 +12,7 @@ const ROOT = path.resolve(__dirname, "..");
 const LANGS = ["de", "tr", "ar", "es", "ru", "pt"];
 const PAGES = [
   "index.html",
+  path.join("calculator", "index.html"),
   path.join("trade", "index.html"),
   path.join("journal", "index.html"),
   path.join("markets", "index.html"),
@@ -37,6 +38,16 @@ const BANNED = [
   "Important US dates",
   "Loading…",
   "Could not load market data",
+  "Learn trading. Without risking real money.",
+  "Practice for free now",
+  "Data stays in your browser",
+  "What you can do with Lotwise",
+  "Paper trading with virtual money",
+  "Historical chart replay",
+  "Main navigation",
+  "Close menu",
+  "Data currently unavailable",
+  "Try again",
 ];
 
 let failed = 0;

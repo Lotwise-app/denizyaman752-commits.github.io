@@ -16,14 +16,14 @@
 <link rel="alternate" hreflang="pt-BR" href="https://lotwise-app.github.io/pt/journal/">
 <link rel="alternate" hreflang="x-default" href="https://lotwise-app.github.io/journal/">
 <style>
-:root{--bg:#0B1220;--panel:#111A2E;--panel2:#16213A;--line:#24314F;--ink:#E6ECF7;--muted:#93A2C0;--accent:#3B82F6;--long:#22C55E;--short:#EF4444;--warn:#F59E0B}
+:root{--bg:#101412;--panel:#151B18;--panel2:#1B2420;--line:#2A3630;--ink:#E4E8E5;--muted:#A1AAA3;--accent:#35C982;--long:#35C982;--short:#EF4444;--warn:#F59E0B}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,-apple-system,Segoe UI,sans-serif;overflow-x:clip}
 .wrap{max-width:1120px;margin:0 auto;padding:0 max(4vw,16px)}
 button,input,select,textarea{font:inherit;color:inherit}
 :focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .num{font-family:ui-monospace,Menlo,monospace;font-variant-numeric:tabular-nums}
-header{border-bottom:1px solid var(--line);background:linear-gradient(180deg,#0E1730,var(--bg))}
+header{border-bottom:1px solid var(--line);background:linear-gradient(180deg,#101412,var(--bg))}
 .top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 0;flex-wrap:wrap}
 .brand{display:flex;align-items:center;gap:10px;font-weight:700;text-decoration:none;color:var(--ink)}
 .logo{width:30px;height:30px;border-radius:8px;background:var(--accent);display:grid;place-items:center}
@@ -47,7 +47,7 @@ header{border-bottom:1px solid var(--line);background:linear-gradient(180deg,#0E
 .fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 12px;align-items:start}
 @media(max-width:520px){.fields{grid-template-columns:1fr}}
 .f{display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--muted);align-self:start}
-.setup-learn{display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;margin-inline-start:6px;border-radius:50%;border:1px solid var(--line);color:#93C5FD;text-decoration:none;font-weight:700;font-size:12px;vertical-align:middle}
+.setup-learn{display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;margin-inline-start:6px;border-radius:50%;border:1px solid var(--line);color:#7FE0B0;text-decoration:none;font-weight:700;font-size:12px;vertical-align:middle}
 .f > span{display:inline-flex;align-items:center;flex-wrap:wrap;gap:2px}
 .f.span2{grid-column:1/-1}
 .f input,.f select,.f textarea{width:100%;background:var(--bg);border:1px solid var(--line);border-radius:9px;padding:10px 12px;font-size:16px;min-height:44px;box-sizing:border-box}
@@ -56,17 +56,17 @@ header{border-bottom:1px solid var(--line);background:linear-gradient(180deg,#0E
 .f textarea{min-height:88px;height:auto;max-height:none;resize:vertical}
 .side{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .side button{border:1px solid var(--line);background:var(--panel2);border-radius:10px;padding:10px;font-weight:700;cursor:pointer;min-height:44px;color:var(--muted)}
-.side button[aria-pressed=true][data-side=LONG]{background:rgba(34,197,94,.14);border-color:var(--long);color:var(--long)}
+.side button[aria-pressed=true][data-side=LONG]{background:rgba(53,201,130,.14);border-color:var(--long);color:var(--long)}
 .side button[aria-pressed=true][data-side=SHORT]{background:rgba(239,68,68,.14);border-color:var(--short);color:var(--short)}
 .btn{border:1px solid var(--line);background:var(--panel2);border-radius:9px;padding:10px 14px;font-weight:700;cursor:pointer;min-height:44px;color:var(--ink)}
-.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#101412}
 .btn.danger{border-color:var(--short);color:#FCA5A5}
 .tools{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
 .metrics .row,.statgrid .row{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid var(--line);font-size:14px}
 .metrics .row span:first-child,.statgrid .row span:first-child{color:var(--muted)}
 .warn{color:#FCD34D;font-size:13px;margin-top:8px}
 .err{background:rgba(239,68,68,.12);border:1px solid var(--short);color:#FCA5A5;border-radius:10px;padding:10px 12px}
-.ok{background:rgba(34,197,94,.12);border:1px solid var(--long);color:#BBF7D0;border-radius:10px;padding:10px 12px}
+.ok{background:rgba(53,201,130,.12);border:1px solid var(--long);color:#C9F0DC;border-radius:10px;padding:10px 12px}
 .equity-empty{margin:0;padding:28px 16px;text-align:center;color:var(--muted);font-size:14px;background:var(--bg);border-radius:10px;border:1px solid var(--line)}
 .setup-settings{margin-top:14px;padding-top:12px;border-top:1px solid var(--line)}
 .setup-settings ul{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:6px}
@@ -95,38 +95,27 @@ th,td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line)}
 th{color:var(--muted);font-weight:600}
 footer{border-top:1px solid var(--line);padding:22px 0 36px;color:var(--muted);font-size:14px;margin-top:28px}
 footer a{color:var(--ink)}
-#breakdowns,#chkStats,#breakStats,.tablewrap{scrollbar-color:#24314F #0B1220}
+#breakdowns,#chkStats,#breakStats,.tablewrap{scrollbar-color:#2A3630 #101412}
 #breakdowns::-webkit-scrollbar,.tablewrap::-webkit-scrollbar{height:8px;width:8px}
-#breakdowns::-webkit-scrollbar-track,.tablewrap::-webkit-scrollbar-track{background:#0B1220}
-#breakdowns::-webkit-scrollbar-thumb,.tablewrap::-webkit-scrollbar-thumb{background:#24314F;border-radius:8px}
+#breakdowns::-webkit-scrollbar-track,.tablewrap::-webkit-scrollbar-track{background:#101412}
+#breakdowns::-webkit-scrollbar-thumb,.tablewrap::-webkit-scrollbar-thumb{background:#2A3630;border-radius:8px}
 [hidden]{display:none!important}
 </style>
 
 <link rel="manifest" href="/manifest.webmanifest">
-<meta name="theme-color" content="#0B1220">
+<meta name="theme-color" content="#101412">
 <link rel="icon" type="image/png" sizes="192x192" href="/img/icon-192.png">
 <link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
 <link rel="stylesheet" href="../../lotwise-fonts.css">
 <link rel="stylesheet" href="../../lotwise-rtl.css">
 <link rel="stylesheet" href="../../lotwise-chrome.css">
-<style>.lang-select{appearance:none;background:var(--panel2,#16213A);border:1px solid var(--line,#24314F);border-radius:8px;color:var(--ink,#E6ECF7);padding:6px 28px 6px 10px;font:600 13px/1.2 Inter,system-ui,sans-serif;min-height:36px;cursor:pointer}.lang{background:transparent;border:0;padding:0}.visually-hidden{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);border:0}</style>
+<link rel="stylesheet" href="../../lotwise-theme.css">
+<style>.lang-select{appearance:none;background:var(--panel2,#1B2420);border:1px solid var(--line,#2A3630);border-radius:8px;color:var(--ink,#E4E8E5);padding:6px 28px 6px 10px;font:600 13px/1.2 Inter,system-ui,sans-serif;min-height:36px;cursor:pointer}.lang{background:transparent;border:0;padding:0}.visually-hidden{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);border:0}</style>
 </head>
 <body>
 <header>
   <div class="wrap">
-    <div class="top">
-      <a class="brand" href="../"><span class="logo"><svg width="18" height="18" viewBox="0 0 20 20" fill="none"><path d="M3 14l4-5 3 3 6-8" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Lotwise</a>
-      <nav class="nav">
-        <a href="../" data-i18n="navCalc">Hesaplayıcı</a>
-        <a href="../trade/" data-i18n="navTrade">Pratik</a>
-        <a href="./" aria-current="page" data-i18n="navJournal">Günlük</a>
-        <a href="../learn/" data-i18n="navLearn">Öğren</a>
-        <a href="../markets/" data-i18n="navMarkets">Piyasa bugün</a>
-      <a href="../news/" data-i18n="navNews">Haberler</a>
-      <a href="../pro/" data-i18n="navPro">Pro veriler</a>
-      </nav>
-      <div class="lang"><label class="lang-label"><span class="visually-hidden">Dil</span><select id="langSelect" class="lang-select" aria-label="Dil" data-i18n-aria="langAria" data-en-path="/journal/"><option value="en" lang="en" hreflang="en">English</option><option value="de" lang="de" hreflang="de">Deutsch</option><option value="tr" lang="tr" hreflang="tr" selected>Türkçe</option><option value="ar" lang="ar" hreflang="ar">العربية</option><option value="es" lang="es" hreflang="es">Español</option><option value="ru" lang="ru" hreflang="ru">Русский</option><option value="pt" lang="pt-BR" hreflang="pt-BR">Português (Brasil)</option></select></label></div>
-    </div>
+    <div class="lw-top"><a class="brand" href="../" aria-label="Lotwise – Ana sayfa"><span class="logo"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M3 14l4-5 3 3 6-8" stroke="#35C982" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="brand-name">Lotwise</span></a><div class="lw-menu" id="lwMenu"><div class="lw-menu-head"><span class="lw-menu-title">Menü</span><button type="button" class="lw-menu-close" id="lwMenuClose" aria-label="Menüyü kapat"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><nav class="nav lw-nav" aria-label="Ana gezinme"><a href="../" data-nav="home">Ana sayfa</a><a href="../trade/" data-nav="trade">İşlem</a><a href="../learn/" data-nav="learn">Öğren</a><a href="../journal/" data-nav="journal" aria-current="page">Günlük</a><a href="../markets/" data-nav="markets">Piyasalar</a><a href="../news/" data-nav="news">Haberler</a><a href="../teacher/" data-nav="teacher">Eğitmenler için</a><a href="../kontakt/" data-nav="contact">İletişim</a><div class="lw-more"><button type="button" class="lw-more-btn" id="lwMoreBtn" aria-expanded="false" aria-controls="lwMoreMenu">Daha fazla<svg viewBox="0 0 12 12" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M3 4.5l3 3 3-3"/></svg></button><div class="lw-more-menu" id="lwMoreMenu"><a href="../calculator/" data-nav="calc">Hesaplayıcı</a><a href="../pro/" data-nav="pro">Pro veriler</a><a href="../datenschutz/" data-nav="privacy">Gizlilik</a></div></div></nav><div class="lw-settings"><span class="lw-settings-title">Dil ve para birimi</span><div class="lang"><label class="lang-label"><span class="visually-hidden">Dil</span><select id="langSelect" class="lang-select" aria-label="Dil" data-i18n-aria="langAria" data-en-path="/journal/"><option value="en" lang="en" hreflang="en">English</option><option value="de" lang="de" hreflang="de">Deutsch</option><option value="tr" lang="tr" hreflang="tr" selected>Türkçe</option><option value="ar" lang="ar" hreflang="ar">العربية</option><option value="es" lang="es" hreflang="es">Español</option><option value="ru" lang="ru" hreflang="ru">Русский</option><option value="pt" lang="pt-BR" hreflang="pt-BR">Português (Brasil)</option></select></label></div></div></div><div class="lw-tools" id="lwTools"></div><button type="button" class="lw-burger" id="lwBurger" aria-expanded="false" aria-controls="lwMenu" aria-label="Menü"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button></div>
     <div class="hero">
       <h1 data-i18n="title">Gerçek işlem günlüğü & psikoloji</h1>
       <p data-i18n="lead">Gerçek işlemleri yalnızca bu cihazda kaydet. Kontrol listeleri, kural ihlali maliyeti ve istatistik – giriş yok, sunucu yok.</p>
@@ -269,8 +258,7 @@ footer a{color:var(--ink)}
 <footer>
   <div class="wrap">
     <div data-i18n="disclaimer">Günlük verileri bu tarayıcıda kalır (localStorage). Düzenli dışa aktarın. Safari 7 gün sonra silebilir – Lotwise’ı Ana Ekrana ekleyin.</div>
-    <div>Lotwise v2.2.0 · <a href="../" data-i18n="navCalc">Hesaplayıcı</a> · <a href="../trade/" data-i18n="navTrade">Pratik</a> · <a href="../journal/" data-i18n="navJournal">Günlük</a> · <a href="../learn/" data-i18n="navLearn">Öğren</a> · <a href="../markets/" data-i18n="navMarkets">Piyasa bugün</a> · <a href="../news/" data-i18n="navNews">Haberler</a> · <a href="../pro/" data-i18n="navPro">Pro veriler</a> · <a href="../teacher/" data-i18n="navTeacher">Eğitmenler için</a> · <a href="../kontakt/" data-i18n="navContact">İletişim</a> · <a href="../datenschutz/" data-i18n="navPrivacy">Gizlilik</a> · <a href="https://github.com/denizyaman752-commits/trading-companion">GitHub</a> · <a href="https://github.com/denizyaman752-commits/trading-companion/issues" data-i18n="bug">Hata bildir</a> · <a href="https://github.com/Lotwise-app/lotwise-app.github.io/issues/new?template=translation.yml" data-i18n="reportTranslation">Çeviri hatası bildir</a></div>
-    <div>Lotwise v1.10.0 · <a href="../" data-i18n="navCalc">Hesaplayıcı</a> · <a href="../trade/" data-i18n="navTrade">Pratik</a> · <a href="../journal/" data-i18n="navJournal">Günlük</a> · <a href="../learn/" data-i18n="navLearn">Öğren</a> · <a href="../markets/" data-i18n="navMarkets">Piyasa bugün</a> · <a href="../news/" data-i18n="navNews">Haberler</a> · <a href="../teacher/" data-i18n="navTeacher">Eğitmenler için</a> · <a href="../kontakt/" data-i18n="navContact">İletişim</a> · <a href="../datenschutz/" data-i18n="navPrivacy">Gizlilik</a> · <a href="https://github.com/denizyaman752-commits/trading-companion">GitHub</a> · <a href="https://github.com/denizyaman752-commits/trading-companion/issues" data-i18n="bug">Hata bildir</a> · <a href="https://github.com/Lotwise-app/lotwise-app.github.io/issues/new?template=translation.yml" data-i18n="reportTranslation">Çeviri hatası bildir</a></div>
+    <div>Lotwise v3.0.0 · <a href="../calculator/" data-i18n="navCalc">Hesaplayıcı</a> · <a href="../trade/" data-i18n="navTrade">Pratik</a> · <a href="../journal/" data-i18n="navJournal">Günlük</a> · <a href="../learn/" data-i18n="navLearn">Öğren</a> · <a href="../markets/" data-i18n="navMarkets">Piyasa bugün</a> · <a href="../news/" data-i18n="navNews">Haberler</a> · <a href="../pro/" data-i18n="navPro">Pro veriler</a> · <a href="../teacher/" data-i18n="navTeacher">Eğitmenler için</a> · <a href="../kontakt/" data-i18n="navContact">İletişim</a> · <a href="../datenschutz/" data-i18n="navPrivacy">Gizlilik</a> · <a href="https://github.com/denizyaman752-commits/trading-companion">GitHub</a> · <a href="https://github.com/denizyaman752-commits/trading-companion/issues" data-i18n="bug">Hata bildir</a> · <a href="https://github.com/Lotwise-app/lotwise-app.github.io/issues/new?template=translation.yml" data-i18n="reportTranslation">Çeviri hatası bildir</a></div>
   </div>
 </footer>
 
@@ -279,9 +267,9 @@ footer a{color:var(--ink)}
 <script src="../../migrate.js?v=76c3bda3"></script>
 <script src="../../journal.js?v=9e6e2c1b"></script>
 <script src="/lotwise-guide-i18n.js?v=ac8efbe8"></script>
-<script src="/lotwise-guide-core.js?v=966dea32"></script>
+<script src="/lotwise-guide-core.js?v=34c64ab6"></script>
 <script src="/search-data.js?v=13952a45"></script>
-<script src="../../lotwise-currency.js?v=03661125"></script>
+<script src="../../lotwise-currency.js?v=35dbffb2"></script>
 <script>
 {
   let fmt2 = function(x, p) {
@@ -836,7 +824,7 @@ footer a{color:var(--ink)}
     const sorted = shown2().slice().sort((a, b) => String(b.openedAt || "").localeCompare(String(a.openedAt || "")));
     box.innerHTML = sorted.map((tr) => {
       const res = tr.resultUsdt != null ? "".concat(fmt2(tr.resultUsdt, 2), " USDT") : "\u2013";
-      const cls = tr.resultUsdt != null ? D(tr.resultUsdt).lt("0") ? "color:#FCA5A5" : "color:#BBF7D0" : "";
+      const cls = tr.resultUsdt != null ? D(tr.resultUsdt).lt("0") ? "color:#FCA5A5" : "color:#C9F0DC" : "";
       const rp = G.replayParams(tr);
       const replayA = rp ? '<a class="btn" data-lwg-replay="'.concat(tr.id, '" href="../trade/?').concat(esc(G.qs(Object.assign({ from: "journal" }, rp))), '">').concat(esc(lwgT("viewReplay")), "</a>") : "";
       const learn = [G.SETUP_CHAPTER[tr.setup]].concat((tr.ruleBreaks || []).map((id) => G.BREAK_CHAPTER[id])).filter((id, i, arr) => id && arr.indexOf(id) === i).map(learnLink2).join(" ");
@@ -876,12 +864,12 @@ footer a{color:var(--ink)}
     const pad = 16;
     const x = (i) => pad + i * ((W - 2 * pad) / Math.max(1, curve.length - 1));
     const y = (v3) => H - pad - (v3 - lo) * ((H - 2 * pad) / (hi - lo));
-    g.strokeStyle = "#24314F";
+    g.strokeStyle = "#2A3630";
     g.beginPath();
     g.moveTo(pad, y(0));
     g.lineTo(W - pad, y(0));
     g.stroke();
-    g.strokeStyle = "#3B82F6";
+    g.strokeStyle = "#35C982";
     g.lineWidth = 2;
     g.beginPath();
     curve.forEach((c, i) => {
@@ -2197,9 +2185,9 @@ footer a{color:var(--ink)}
 <script src="../../pro-i18n.js?v=da4dbdc2"></script>
 <script src="../../pro-math.js?v=ce890884"></script>
 <script src="../../pro-data.js?v=bb8fa558"></script>
-<script src="../../pro-charts.js?v=7982c7a8"></script>
+<script src="../../pro-charts.js?v=fdb7dd41"></script>
 <script src="../../pro-journal.js?v=423ac579"></script>
-<script src="/journal/pro-journal-ui.js?v=4b1e1a02"></script>
+<script src="/journal/pro-journal-ui.js?v=4c24fb0a"></script>
 <script>
 if (/^#(pro|stats|review|list|guide)$/.test(location.hash)) {
   const pb = document.querySelector('.tabs [data-tab="' + location.hash.slice(1) + '"]');
@@ -2207,14 +2195,15 @@ if (/^#(pro|stats|review|list|guide)$/.test(location.hash)) {
 }
 </script>
 
-<script src="../../lotwise-lang.js?v=0469064a"></script>
-<script src="../../lotwise-pwa.js?v=71dd0cda"></script>
-<script src="../../lotwise-native.js?v=476421c7"></script>
+<script src="../../lotwise-lang.js?v=d55ebacc"></script>
+<script src="../../lotwise-pwa.js?v=23830013"></script>
+<script src="../../lotwise-native.js?v=2638d06c"></script>
 
 <script src="../../lotwise-config.js?v=f416a5ed"></script>
-<script src="../../help-data.js?v=e1142f24"></script>
-<script src="../../lotwise-chat.js?v=849deb95"></script>
-<script src="../../lotwise-help.js?v=dc5b7e21"></script>
-<script src="/lotwise-guide.js?v=a88d311c"></script>
+<script src="../../help-data.js?v=2e417c23"></script>
+<script src="../../lotwise-chat.js?v=a4fbc3a9"></script>
+<script src="../../lotwise-help.js?v=d698364b"></script>
+<script src="/lotwise-guide.js?v=843fea5f"></script>
+<script src="/lotwise-nav.js?v=36efdbb6"></script>
 </body>
 </html>

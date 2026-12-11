@@ -104,15 +104,15 @@
     style.id = "lwChatStyle";
     style.textContent = [
       "#lwChatPanel{position:fixed;right:16px;bottom:66px;z-index:10000;width:min(320px,calc(100vw - 32px));",
-      "background:#111A2E;color:#E6ECF7;border:1px solid #24314F;border-radius:14px;padding:16px;box-shadow:0 12px 32px rgba(0,0,0,.45);",
+      "background:#151B18;color:#E4E8E5;border:1px solid #2A3630;border-radius:14px;padding:16px;box-shadow:0 12px 32px rgba(0,0,0,.45);",
       "font:14px/1.45 Inter,system-ui,sans-serif}",
       "#lwChatPanel[hidden]{display:none!important}",
       "#lwChatPanel h2{margin:0 0 8px;font-size:16px}",
-      "#lwChatPanel p{margin:0 0 14px;color:#93A2C0}",
+      "#lwChatPanel p{margin:0 0 14px;color:#A1AAA3}",
       "#lwChatPanel .row{display:flex;gap:8px;flex-wrap:wrap}",
-      "#lwChatPanel button{min-height:40px;padding:8px 14px;border-radius:10px;border:1px solid #24314F;font:600 14px Inter,system-ui,sans-serif;cursor:pointer}",
-      "#lwChatPanel .go{background:#3B82F6;border-color:#3B82F6;color:#fff}",
-      "#lwChatPanel .no{background:transparent;color:#E6ECF7}",
+      "#lwChatPanel button{min-height:40px;padding:8px 14px;border-radius:10px;border:1px solid #2A3630;font:600 14px Inter,system-ui,sans-serif;cursor:pointer}",
+      "#lwChatPanel .go{background:#35C982;border-color:#35C982;color:#101412}",
+      "#lwChatPanel .no{background:transparent;color:#E4E8E5}",
       "html[dir=rtl] #lwChatPanel{right:auto;left:16px}"
     ].join("");
     document.head.appendChild(style);

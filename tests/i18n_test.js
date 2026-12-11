@@ -14,6 +14,7 @@ const ROOT = path.resolve(__dirname, "..");
 const LANGS = ["de", "tr", "ar", "es", "ru", "pt"];
 const PAGES = [
   "index.html",
+  path.join("calculator", "index.html"),
   path.join("trade", "index.html"),
   path.join("journal", "index.html"),
   path.join("markets", "index.html"),

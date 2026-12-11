@@ -1,8 +1,10 @@
 /* Lotwise service worker – cache app shell; never cache market-data APIs. */
-var CACHE = "lotwise-v2.2.0";
+var CACHE = "lotwise-v3.0.0";
 var PRECACHE = [
   "/",
   "/index.html",
+  "/calculator/",
+  "/calculator/index.html",
   "/trade/",
   "/trade/index.html",
   "/journal/",
@@ -78,6 +80,9 @@ var PRECACHE = [
   "/lotwise-fonts.css",
   "/lotwise-rtl.css",
   "/lotwise-chrome.css",
+  "/lotwise-theme.css",
+  "/lotwise-nav.js",
+  "/lotwise-state.js",
   "/fonts/NotoSans-Regular.woff2",
   "/fonts/NotoSans-Cyrillic.woff2",
   "/fonts/NotoSansArabic-Regular.woff2",

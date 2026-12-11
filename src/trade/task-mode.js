@@ -246,7 +246,7 @@
   css.textContent = ".task-banner{border:1px solid var(--task);border-inline-start:6px solid var(--task);background:var(--panel);border-radius:14px;padding:16px;margin:0 0 16px}" +
     ".task-banner h2{margin:2px 0 6px;font-size:20px}.task-school{color:var(--task);font-weight:700;font-size:13px;text-transform:uppercase;letter-spacing:.04em}" +
     ".task-instr{white-space:pre-wrap;margin:0 0 10px;overflow-wrap:anywhere}.task-progress{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:6px 0}" +
-    ".task-bar{flex:1 1 160px;height:8px;background:var(--panel2,#16213A);border-radius:99px;overflow:hidden}.task-bar span{display:block;height:100%;background:var(--task);width:0}" +
+    ".task-bar{flex:1 1 160px;height:8px;background:var(--panel2,#1B2420);border-radius:99px;overflow:hidden}.task-bar span{display:block;height:100%;background:var(--task);width:0}" +
     ".task-rules summary{cursor:pointer;font-weight:600;min-height:32px}.task-rules ul{margin:6px 0 8px;padding-inline-start:20px;color:var(--muted)}" +
     ".task-name{max-width:320px;margin:8px 0}.task-viol{color:#FCD34D;margin:6px 0;font-size:14px}.task-viol:empty{display:none}.task-local{color:var(--muted);font-size:13px;margin:10px 0 0}" +
     ".task-end{margin-top:12px;border-top:1px solid var(--line);padding-top:12px}.task-end textarea{width:100%;min-height:90px;font:12px/1.4 ui-monospace,Menlo,Consolas,monospace;word-break:break-all;direction:ltr}" +

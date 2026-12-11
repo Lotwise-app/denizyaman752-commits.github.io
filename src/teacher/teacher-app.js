@@ -379,11 +379,11 @@
     var s = '<svg viewBox="0 0 ' + W + " " + H + '" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="' + t("dChart").replace(/"/g, "") + '">';
     for (var g = 0; g <= 4; g++) {
       var pv = lo + (hi - lo) * g / 4, gy = y(pv);
-      s += '<line x1="' + padL + '" x2="' + (W - padR) + '" y1="' + gy.toFixed(1) + '" y2="' + gy.toFixed(1) + '" stroke="#24314F" stroke-width="1"/>';
-      s += '<text x="' + (W - padR + 6) + '" y="' + (gy + 4).toFixed(1) + '" fill="#93A2C0" font-size="11" direction="ltr">' + nfAny.format(Number(pv.toPrecision(6))) + "</text>";
+      s += '<line x1="' + padL + '" x2="' + (W - padR) + '" y1="' + gy.toFixed(1) + '" y2="' + gy.toFixed(1) + '" stroke="#2A3630" stroke-width="1"/>';
+      s += '<text x="' + (W - padR + 6) + '" y="' + (gy + 4).toFixed(1) + '" fill="#A1AAA3" font-size="11" direction="ltr">' + nfAny.format(Number(pv.toPrecision(6))) + "</text>";
     }
     cs.forEach(function (c, i) {
-      var cx = padL + (i + 0.5) * cw, up = c.c >= c.o, col = up ? "#22C55E" : "#F43F5E";
+      var cx = padL + (i + 0.5) * cw, up = c.c >= c.o, col = up ? "#35C982" : "#F43F5E";
       s += '<line x1="' + cx.toFixed(1) + '" x2="' + cx.toFixed(1) + '" y1="' + y(c.h).toFixed(1) + '" y2="' + y(c.l).toFixed(1) + '" stroke="' + col + '" stroke-width="1"/>';
       var bt = y(Math.max(c.o, c.c)), bh = Math.max(1, Math.abs(y(c.o) - y(c.c)));
       s += '<rect x="' + (cx - Math.max(1, cw * 0.35)).toFixed(1) + '" y="' + bt.toFixed(1) + '" width="' + Math.max(1.5, cw * 0.7).toFixed(1) + '" height="' + bh.toFixed(1) + '" fill="' + col + '"/>';
@@ -395,16 +395,16 @@
       }
       if (tr.exit !== null && isFinite(Number(tr.exit))) {
         var yx = y(Number(tr.exit));
-        s += '<line x1="' + x1.toFixed(1) + '" x2="' + x2.toFixed(1) + '" y1="' + ye.toFixed(1) + '" y2="' + yx.toFixed(1) + '" stroke="#E6ECF7" stroke-width="1" stroke-dasharray="2 3"/>';
-        s += '<circle cx="' + x2.toFixed(1) + '" cy="' + yx.toFixed(1) + '" r="5" fill="' + (Number(tr.net) >= 0 ? "#22C55E" : "#F43F5E") + '" stroke="#fff" stroke-width="1.5"/>';
+        s += '<line x1="' + x1.toFixed(1) + '" x2="' + x2.toFixed(1) + '" y1="' + ye.toFixed(1) + '" y2="' + yx.toFixed(1) + '" stroke="#E4E8E5" stroke-width="1" stroke-dasharray="2 3"/>';
+        s += '<circle cx="' + x2.toFixed(1) + '" cy="' + yx.toFixed(1) + '" r="5" fill="' + (Number(tr.net) >= 0 ? "#35C982" : "#F43F5E") + '" stroke="#fff" stroke-width="1.5"/>';
       }
       var tri = long ? "M" + x1 + "," + (ye - 1) + " l-7,12 l14,0 z" : "M" + x1 + "," + (ye + 1) + " l-7,-12 l14,0 z";
-      s += '<path d="' + tri + '" fill="#3B82F6" stroke="#fff" stroke-width="1.5"/>';
-      s += '<text x="' + (x1 + 8).toFixed(1) + '" y="' + (long ? ye + 22 : ye - 14).toFixed(1) + '" fill="#E6ECF7" font-size="12" font-weight="700">' + (i + 1) + "</text>";
+      s += '<path d="' + tri + '" fill="#35C982" stroke="#fff" stroke-width="1.5"/>';
+      s += '<text x="' + (x1 + 8).toFixed(1) + '" y="' + (long ? ye + 22 : ye - 14).toFixed(1) + '" fill="#E4E8E5" font-size="12" font-weight="700">' + (i + 1) + "</text>";
     });
     var d0 = new Date(cs[0].t), d1 = new Date(cs[cs.length - 1].t);
-    s += '<text x="' + padL + '" y="' + (H - 6) + '" fill="#93A2C0" font-size="11" direction="ltr">' + d0.toISOString().slice(0, 16).replace("T", " ") + " UTC</text>";
-    s += '<text x="' + (W - padR) + '" y="' + (H - 6) + '" fill="#93A2C0" font-size="11" text-anchor="end" direction="ltr">' + d1.toISOString().slice(0, 16).replace("T", " ") + " UTC</text>";
+    s += '<text x="' + padL + '" y="' + (H - 6) + '" fill="#A1AAA3" font-size="11" direction="ltr">' + d0.toISOString().slice(0, 16).replace("T", " ") + " UTC</text>";
+    s += '<text x="' + (W - padR) + '" y="' + (H - 6) + '" fill="#A1AAA3" font-size="11" text-anchor="end" direction="ltr">' + d1.toISOString().slice(0, 16).replace("T", " ") + " UTC</text>";
     return s + "</svg>";
   }
 

@@ -7,7 +7,7 @@
 <title>Lotwise – Page not found</title>
 <meta name="robots" content="noindex">
 <style>
-:root{--bg:#0B1220;--panel:#111A2E;--ink:#E6ECF7;--muted:#93A2C0;--line:#24314F;--accent:#3B82F6}
+:root{--bg:#101412;--panel:#151B18;--ink:#E4E8E5;--muted:#A1AAA3;--line:#2A3630;--accent:#35C982}
 *{box-sizing:border-box}
 html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
 .wrap{max-width:720px;margin:0 auto;padding:48px 20px 64px}
@@ -20,6 +20,7 @@ nav a{color:var(--accent);text-decoration:none;font-weight:600}
 nav a:hover{text-decoration:underline}
 footer{margin-top:40px;color:var(--muted);font-size:14px;border-top:1px solid var(--line);padding-top:16px}
 </style>
+<link rel="stylesheet" href="/lotwise-theme.css">
 </head>
 <body>
 <main class="wrap">
@@ -27,23 +28,24 @@ footer{margin-top:40px;color:var(--muted);font-size:14px;border-top:1px solid va
   <h1 id="title">Page not found</h1>
   <p id="lead">This address does not exist. Pick a page below.</p>
   <nav id="nav">
-    <a data-path="/" id="aCalc">Calculator</a>
+    <a data-path="/" id="aHome">Home</a>
+    <a data-path="/calculator/" id="aCalc">Calculator</a>
     <a data-path="/trade/" id="aTrade">Practice</a>
     <a data-path="/journal/" id="aJournal">Journal</a>
     <a data-path="/markets/" id="aMarkets">Markets today</a>
   </nav>
-  <footer>Lotwise v2.2.0</footer>
+  <footer>Lotwise v3.0.0</footer>
 </main>
 <script>
 (function () {
   var I18N = {
-    en: { title: "Page not found", lead: "This address does not exist. Pick a page below.", calc: "Calculator", trade: "Practice", journal: "Journal", markets: "Markets today" },
-    de: { title: "Seite nicht gefunden", lead: "Diese Adresse gibt es nicht. Wähle unten eine Seite.", calc: "Rechner", trade: "Üben", journal: "Journal", markets: "Markt heute" },
-    tr: { title: "Sayfa bulunamadı", lead: "Bu adres yok. Aşağıdan bir sayfa seçin.", calc: "Hesaplayıcı", trade: "Pratik", journal: "Günlük", markets: "Piyasa bugün" },
-    ar: { title: "الصفحة غير موجودة", lead: "هذا العنوان غير موجود. اختر صفحة أدناه.", calc: "الحاسبة", trade: "التدريب", journal: "اليومية", markets: "الأسواق اليوم" },
-    es: { title: "Página no encontrada", lead: "Esta dirección no existe. Elige una página abajo.", calc: "Calculadora", trade: "Práctica", journal: "Diario", markets: "Mercados hoy" },
-    ru: { title: "Страница не найдена", lead: "Этого адреса нет. Выберите страницу ниже.", calc: "Калькулятор", trade: "Практика", journal: "Журнал", markets: "Рынки сегодня" },
-    pt: { title: "Página não encontrada", lead: "Este endereço não existe. Escolha uma página abaixo.", calc: "Calculadora", trade: "Prática", journal: "Diário", markets: "Mercados hoje" }
+    en: { home: "Home", title: "Page not found", lead: "This address does not exist. Pick a page below.", calc: "Calculator", trade: "Practice", journal: "Journal", markets: "Markets today" },
+    de: { home: "Start", title: "Seite nicht gefunden", lead: "Diese Adresse gibt es nicht. Wähle unten eine Seite.", calc: "Rechner", trade: "Üben", journal: "Journal", markets: "Markt heute" },
+    tr: { home: "Ana sayfa", title: "Sayfa bulunamadı", lead: "Bu adres yok. Aşağıdan bir sayfa seçin.", calc: "Hesaplayıcı", trade: "Pratik", journal: "Günlük", markets: "Piyasa bugün" },
+    ar: { home: "الرئيسية", title: "الصفحة غير موجودة", lead: "هذا العنوان غير موجود. اختر صفحة أدناه.", calc: "الحاسبة", trade: "التدريب", journal: "اليومية", markets: "الأسواق اليوم" },
+    es: { home: "Inicio", title: "Página no encontrada", lead: "Esta dirección no existe. Elige una página abajo.", calc: "Calculadora", trade: "Práctica", journal: "Diario", markets: "Mercados hoy" },
+    ru: { home: "Главная", title: "Страница не найдена", lead: "Этого адреса нет. Выберите страницу ниже.", calc: "Калькулятор", trade: "Практика", journal: "Журнал", markets: "Рынки сегодня" },
+    pt: { home: "Início", title: "Página não encontrada", lead: "Este endereço não existe. Escolha uma página abaixo.", calc: "Calculadora", trade: "Prática", journal: "Diário", markets: "Mercados hoje" }
   };
   var n = (navigator.language || "en").toLowerCase();
   var lang = n.indexOf("pt") === 0 ? "pt" : n.slice(0, 2);
@@ -53,6 +55,7 @@ footer{margin-top:40px;color:var(--muted);font-size:14px;border-top:1px solid va
   if (lang === "ar") document.documentElement.dir = "rtl";
   document.getElementById("title").textContent = t.title;
   document.getElementById("lead").textContent = t.lead;
+  document.getElementById("aHome").textContent = t.home;
   document.getElementById("aCalc").textContent = t.calc;
   document.getElementById("aTrade").textContent = t.trade;
   document.getElementById("aJournal").textContent = t.journal;

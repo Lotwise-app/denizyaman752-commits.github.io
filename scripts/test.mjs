@@ -19,6 +19,9 @@ const SRC = path.join(ROOT, "src");
 
 const BUILT = [
   "index.html",
+  path.join("calculator", "index.html"),
+  "lotwise-nav.js",
+  "lotwise-state.js",
   "engine.js",
   "paper.js",
   "journal.js",
@@ -90,6 +93,7 @@ function snapshotBuilt() {
   for (const lang of ["de", "tr", "ar", "es", "ru", "pt"]) {
     const subs = [
       "index.html",
+      path.join("calculator", "index.html"),
       path.join("trade", "index.html"),
       path.join("journal", "index.html"),
       path.join("learn", "index.html"),
@@ -151,6 +155,8 @@ function checkNoModernSyntax() {
 function checkCacheBust() {
   const htmlFiles = [
     "index.html",
+    path.join("calculator", "index.html"),
+    path.join("de", "calculator", "index.html"),
     path.join("trade", "index.html"),
     path.join("journal", "index.html"),
     path.join("de", "index.html"),
@@ -178,6 +184,9 @@ function checkCacheBust() {
 
 function checkLocalePages() {
   const need = [
+    path.join("calculator", "index.html"),
+    path.join("de", "calculator", "index.html"),
+    path.join("ar", "calculator", "index.html"),
     path.join("markets", "index.html"),
     path.join("learn", "index.html"),
     path.join("de", "learn", "index.html"),
@@ -215,6 +224,9 @@ function checkLocalePages() {
   const de = fs.readFileSync(path.join(ROOT, "de", "index.html"), "utf8");
   if (!/lang="de"/.test(de)) fail("de/index.html: html lang not de");
   if (!/Risikomanagement|Positionsgröße|Hebel/.test(de)) fail("de/index.html: expected German body text");
+  if (!/Trading lernen\. Ohne echtes Geld zu riskieren\./.test(de)) fail("de/index.html: expected new homepage hero");
+  const deCalc = fs.readFileSync(path.join(ROOT, "de", "calculator", "index.html"), "utf8");
+  if (!/Hebel/.test(deCalc) || !/id="fields"/.test(deCalc)) fail("de/calculator/index.html: expected German calculator");
   const ar = fs.readFileSync(path.join(ROOT, "ar", "index.html"), "utf8");
   if (!/lang="ar"/.test(ar) || !/dir="rtl"/.test(ar)) fail("ar/index.html: expected lang=ar dir=rtl");
   const pt = fs.readFileSync(path.join(ROOT, "pt", "index.html"), "utf8");

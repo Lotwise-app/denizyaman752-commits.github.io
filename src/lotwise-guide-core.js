@@ -534,10 +534,10 @@ var LotwiseGuideCore = (function () {
     "7.1": "privacy", "7.2": "privacy", "7.3": "privacy", "7.4": "calc"
   };
   var FEATURE_PATH = {
-    calc: "", practice: "trade/", replay: "trade/#replay", chartTools: "trade/", overlay: "trade/?mode=replay&learn=1", atr: "#pro",
+    calc: "calculator/", practice: "trade/", replay: "trade/#replay", chartTools: "trade/", overlay: "trade/?mode=replay&learn=1", atr: "calculator/#pro",
     markets: "markets/", proFunding: "pro/#funding", proCorr: "pro/#corr", review: "journal/#review", journal: "journal/",
     journalGuide: "journal/#guide", privacy: "datenschutz/", stats: "journal/#stats", teacher: "teacher/", news: "news/", pro: "pro/", learn: "learn/",
-    proCalc: "#pro", proJournal: "journal/#pro", myData: "#my-data"
+    proCalc: "calculator/#pro", proJournal: "journal/#pro", myData: "#my-data"
   };
 
   return {

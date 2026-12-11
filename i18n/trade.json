@@ -167,7 +167,9 @@
     "learnMore": "تعلّم →",
     "navLearn": "تعلّم",
     "learnAidGroup": "مساعدة تعلّم",
-    "learnAidStruct": "الهيكل"
+    "learnAidStruct": "الهيكل",
+    "replaySuggest": "يعمل Replay مع {alt}.",
+    "replayUse": "استخدم {alt} لـ Replay"
   },
   "es": {
     "navCalc": "Calculadora",
@@ -337,7 +339,9 @@
     "learnMore": "Aprender →",
     "navLearn": "Aprender",
     "learnAidGroup": "Ayuda de aprendizaje",
-    "learnAidStruct": "Estructura"
+    "learnAidStruct": "Estructura",
+    "replaySuggest": "Replay funciona con {alt}.",
+    "replayUse": "Usar {alt} para Replay"
   },
   "ru": {
     "navCalc": "Калькулятор",
@@ -507,7 +511,9 @@
     "learnMore": "Обучение →",
     "navLearn": "Обучение",
     "learnAidGroup": "Учебная подсказка",
-    "learnAidStruct": "Структура"
+    "learnAidStruct": "Структура",
+    "replaySuggest": "Replay работает с {alt}.",
+    "replayUse": "Использовать {alt} для Replay"
   },
   "pt": {
     "navCalc": "Calculadora",
@@ -677,6 +683,8 @@
     "learnMore": "Aprender →",
     "navLearn": "Aprender",
     "learnAidGroup": "Ajuda de aprendizado",
-    "learnAidStruct": "Estrutura"
+    "learnAidStruct": "Estrutura",
+    "replaySuggest": "Replay funciona com {alt}.",
+    "replayUse": "Usar {alt} para Replay"
   }
 }

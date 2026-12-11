@@ -19,7 +19,7 @@
 <meta property="og:description" content="Crypto-Futures mit virtuellem Geld üben: Live-Charts von Binance und OKX, Paper Trading mit Gebühren, Slippage und Funding sowie Chart-Replay. Kein Login, keine echten Orders.">
 <meta property="og:image" content="https://lotwise-app.github.io/img/lotwise.png">
 <style>
-:root{--bg:#0B1220;--panel:#111A2E;--panel2:#16213A;--line:#24314F;--ink:#E6ECF7;--muted:#93A2C0;--accent:#3B82F6;--long:#22C55E;--short:#EF4444;--warn:#F59E0B}
+:root{--bg:#101412;--panel:#151B18;--panel2:#1B2420;--line:#2A3630;--ink:#E4E8E5;--muted:#A1AAA3;--accent:#35C982;--long:#35C982;--short:#EF4444;--warn:#F59E0B}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,system-ui,-apple-system,Segoe UI,sans-serif;overflow-x:hidden}
 .wrap{max-width:1280px;margin:0 auto;padding:0 max(3vw,12px)}
@@ -27,7 +27,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,system-u
 button,input,select{font:inherit;color:inherit}
 :focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 [hidden]{display:none!important}
-header{border-bottom:1px solid var(--line);background:linear-gradient(180deg,#0E1730,var(--bg))}
+header{border-bottom:1px solid var(--line);background:linear-gradient(180deg,#101412,var(--bg))}
 .top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 0;flex-wrap:wrap}
 .brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:17px;color:var(--ink);text-decoration:none}
 .logo{width:30px;height:30px;border-radius:8px;background:var(--accent);display:grid;place-items:center}
@@ -39,7 +39,7 @@ header{border-bottom:1px solid var(--line);background:linear-gradient(180deg,#0E
 .lang a[aria-current=page]{background:var(--panel2);color:var(--ink)}
 h1{font-size:clamp(22px,3vw,30px);margin:18px 0 4px;letter-spacing:-.01em}
 .lead{margin:0 0 10px;color:var(--muted);max-width:820px}
-.notice{border:1px solid rgba(34,197,94,.45);background:rgba(34,197,94,.08);color:#BBF7D0;border-radius:10px;padding:8px 12px;font-size:13px;margin-bottom:12px}
+.notice{border:1px solid rgba(53,201,130,.45);background:rgba(53,201,130,.08);color:#C9F0DC;border-radius:10px;padding:8px 12px;font-size:13px;margin-bottom:12px}
 .modes{display:flex;gap:6px;border-bottom:1px solid var(--line);margin-bottom:10px;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;-ms-overflow-style:none}
 .modes::-webkit-scrollbar{display:none}
 .modes button{flex:0 0 auto;border:0;background:none;padding:10px 14px;cursor:pointer;color:var(--muted);font-weight:700;border-bottom:2px solid transparent;white-space:nowrap;min-height:44px}
@@ -49,10 +49,13 @@ h1{font-size:clamp(22px,3vw,30px);margin:18px 0 4px;letter-spacing:-.01em}
 select,input{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:7px 9px;min-height:40px;font-size:15px}
 input:focus,select:focus{border-color:var(--accent);outline:none}
 .btn{border:1px solid var(--line);background:var(--panel2);border-radius:8px;padding:8px 12px;font-weight:700;cursor:pointer;min-height:40px;color:var(--ink)}
-.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#101412}
 .btn:disabled{opacity:.45;cursor:not-allowed}
 .status{font-size:13px;color:var(--muted);margin-left:auto;align-self:center}
 .status.err{color:#FCA5A5}
+.chart-state{position:absolute;inset:auto 12px 50% 12px;transform:translateY(50%);z-index:3;display:flex;justify-content:center;pointer-events:none}
+.chart-state .lw-state{pointer-events:auto;max-width:520px;box-shadow:0 6px 24px rgba(0,0,0,.35)}
+.replay-note{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px}
 .metal-note,.ex-note{margin:0;padding:8px 12px;font-size:12px;color:var(--muted);border-top:1px solid var(--line);background:rgba(245,158,11,.06)}
 .layout{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:12px;align-items:start}
 @media(max-width:900px){.layout{grid-template-columns:minmax(0,1fr)}}
@@ -63,7 +66,7 @@ input:focus,select:focus{border-color:var(--accent);outline:none}
 .learn-toggles{display:inline-flex;flex-wrap:wrap;gap:8px 12px;align-items:center}
 .learn-toggle{display:inline-flex;align-items:center;gap:6px;font-weight:600;color:var(--ink);cursor:pointer}
 .learn-note{color:var(--muted);flex:1 1 180px}
-.learn-link{color:#93C5FD;font-weight:600;text-decoration:none;white-space:nowrap}
+.learn-link{color:#7FE0B0;font-weight:600;text-decoration:none;white-space:nowrap}
 @media(max-width:600px){#chart{height:52vh}}
 .chartwrap{position:relative}
 .legend{position:absolute;left:10px;top:8px;font-size:12px;color:var(--muted);pointer-events:none;line-height:1.4}
@@ -72,7 +75,7 @@ input:focus,select:focus{border-color:var(--accent);outline:none}
 .rbar .info{font-size:12px;color:var(--muted);margin-left:auto}
 .side{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:8px}
 .side button{border:1px solid var(--line);background:var(--panel2);border-radius:9px;padding:8px;font-weight:800;cursor:pointer;min-height:42px;color:var(--muted)}
-.side button[aria-pressed=true][data-side=LONG]{background:rgba(34,197,94,.14);border-color:var(--long);color:var(--long)}
+.side button[aria-pressed=true][data-side=LONG]{background:rgba(53,201,130,.14);border-color:var(--long);color:var(--long)}
 .side button[aria-pressed=true][data-side=SHORT]{background:rgba(239,68,68,.14);border-color:var(--short);color:var(--short)}
 .seg{display:flex;gap:4px;margin-bottom:8px}
 .seg button{flex:1;border:1px solid var(--line);background:none;border-radius:8px;padding:6px;cursor:pointer;color:var(--muted);font-weight:600;min-height:36px}
@@ -86,11 +89,11 @@ input:focus,select:focus{border-color:var(--accent);outline:none}
 .row span:first-child{color:var(--muted)}
 .row span:last-child{text-align:right}
 .place{width:100%;min-height:46px;font-size:16px}
-.place.LONG{background:var(--long);border-color:var(--long);color:#052e16}
+.place.LONG{background:var(--long);border-color:var(--long);color:#153D2B}
 .place.SHORT{background:var(--short);border-color:var(--short);color:#fff}
 .msg{font-size:13px;border-radius:8px;padding:8px 10px;margin-top:8px}
 .msg.err{background:rgba(239,68,68,.12);border:1px solid var(--short);color:#FCA5A5}
-.msg.ok{background:rgba(34,197,94,.1);border:1px solid var(--long);color:#BBF7D0}
+.msg.ok{background:rgba(53,201,130,.1);border:1px solid var(--long);color:#C9F0DC}
 .stack{display:grid;gap:12px}
 h2{font-size:15px;margin:0 0 8px}
 .pos .big{font-size:20px;font-weight:700}
@@ -103,10 +106,10 @@ details summary{cursor:pointer;color:var(--muted);font-size:13px}
 .stat{background:var(--panel2);border-radius:9px;padding:8px 10px}
 .stat span{display:block;font-size:12px;color:var(--muted)}
 .stat b{font-size:16px}
-.tablewrap{overflow-x:auto;scrollbar-color:#24314F #0B1220}
+.tablewrap{overflow-x:auto;scrollbar-color:#2A3630 #101412}
 .tablewrap::-webkit-scrollbar{height:8px;width:8px}
-.tablewrap::-webkit-scrollbar-track{background:#0B1220}
-.tablewrap::-webkit-scrollbar-thumb{background:#24314F;border-radius:8px}
+.tablewrap::-webkit-scrollbar-track{background:#101412}
+.tablewrap::-webkit-scrollbar-thumb{background:#2A3630;border-radius:8px}
 table{width:100%;border-collapse:collapse;font-size:13px;min-width:760px}
 th,td{padding:7px 6px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
 th{color:var(--muted);font-weight:600}
@@ -118,26 +121,18 @@ footer a{color:var(--ink)}
 </style>
 
 <link rel="manifest" href="/manifest.webmanifest">
-<meta name="theme-color" content="#0B1220">
+<meta name="theme-color" content="#101412">
 <link rel="icon" type="image/png" sizes="192x192" href="/img/icon-192.png">
 <link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
 <link rel="stylesheet" href="../../lotwise-fonts.css">
 <link rel="stylesheet" href="../../lotwise-rtl.css">
 <link rel="stylesheet" href="../../lotwise-chrome.css">
-<style>.lang-select{appearance:none;background:var(--panel2,#16213A);border:1px solid var(--line,#24314F);border-radius:8px;color:var(--ink,#E6ECF7);padding:6px 28px 6px 10px;font:600 13px/1.2 Inter,system-ui,sans-serif;min-height:36px;cursor:pointer}.lang{background:transparent;border:0;padding:0}.visually-hidden{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);border:0}</style>
+<link rel="stylesheet" href="../../lotwise-theme.css">
+<style>.lang-select{appearance:none;background:var(--panel2,#1B2420);border:1px solid var(--line,#2A3630);border-radius:8px;color:var(--ink,#E4E8E5);padding:6px 28px 6px 10px;font:600 13px/1.2 Inter,system-ui,sans-serif;min-height:36px;cursor:pointer}.lang{background:transparent;border:0;padding:0}.visually-hidden{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);border:0}</style>
 </head>
 <body>
 <header>
-  <div class="wrap top">
-    <a class="brand" href="../"><span class="logo"><svg width="18" height="18" viewBox="0 0 20 20" fill="none"><path d="M3 14l4-5 3 3 6-8" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Lotwise</a>
-    <nav class="nav"><a href="../" data-i18n="navCalc">Rechner</a><a href="./" aria-current="page" data-i18n="navTrade">Üben</a><a href="../journal/" data-i18n="navJournal">Journal</a>
-        
-<a href="../learn/" data-i18n="navLearn">Lernen</a>
-<a href="../markets/" data-i18n="navMarkets">Markt heute</a>
-      <a href="../news/" data-i18n="navNews">News</a>
-      <a href="../pro/" data-i18n="navPro">Pro-Daten</a></nav>
-    <div class="lang"><label class="lang-label"><span class="visually-hidden">Sprache</span><select id="langSelect" class="lang-select" aria-label="Sprache" data-i18n-aria="langAria" data-en-path="/trade/"><option value="en" lang="en" hreflang="en">English</option><option value="de" lang="de" hreflang="de" selected>Deutsch</option><option value="tr" lang="tr" hreflang="tr">Türkçe</option><option value="ar" lang="ar" hreflang="ar">العربية</option><option value="es" lang="es" hreflang="es">Español</option><option value="ru" lang="ru" hreflang="ru">Русский</option><option value="pt" lang="pt-BR" hreflang="pt-BR">Português (Brasil)</option></select></label></div>
-  </div>
+  <div class="wrap lw-hwrap"><div class="lw-top"><a class="brand" href="../" aria-label="Lotwise – Start"><span class="logo"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M3 14l4-5 3 3 6-8" stroke="#35C982" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="brand-name">Lotwise</span></a><div class="lw-menu" id="lwMenu"><div class="lw-menu-head"><span class="lw-menu-title">Menü</span><button type="button" class="lw-menu-close" id="lwMenuClose" aria-label="Menü schließen"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><nav class="nav lw-nav" aria-label="Hauptnavigation"><a href="../" data-nav="home">Start</a><a href="../trade/" data-nav="trade" aria-current="page">Trading</a><a href="../learn/" data-nav="learn">Lernen</a><a href="../journal/" data-nav="journal">Journal</a><a href="../markets/" data-nav="markets">Märkte</a><a href="../news/" data-nav="news">News</a><a href="../teacher/" data-nav="teacher">Für Lehrer</a><a href="../kontakt/" data-nav="contact">Kontakt</a><div class="lw-more"><button type="button" class="lw-more-btn" id="lwMoreBtn" aria-expanded="false" aria-controls="lwMoreMenu">Mehr<svg viewBox="0 0 12 12" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M3 4.5l3 3 3-3"/></svg></button><div class="lw-more-menu" id="lwMoreMenu"><a href="../calculator/" data-nav="calc">Rechner</a><a href="../pro/" data-nav="pro">Pro-Daten</a><a href="../datenschutz/" data-nav="privacy">Datenschutz</a></div></div></nav><div class="lw-settings"><span class="lw-settings-title">Sprache &amp; Währung</span><div class="lang"><label class="lang-label"><span class="visually-hidden">Sprache</span><select id="langSelect" class="lang-select" aria-label="Sprache" data-i18n-aria="langAria" data-en-path="/trade/"><option value="en" lang="en" hreflang="en">English</option><option value="de" lang="de" hreflang="de" selected>Deutsch</option><option value="tr" lang="tr" hreflang="tr">Türkçe</option><option value="ar" lang="ar" hreflang="ar">العربية</option><option value="es" lang="es" hreflang="es">Español</option><option value="ru" lang="ru" hreflang="ru">Русский</option><option value="pt" lang="pt-BR" hreflang="pt-BR">Português (Brasil)</option></select></label></div></div></div><div class="lw-tools" id="lwTools"></div><button type="button" class="lw-burger" id="lwBurger" aria-expanded="false" aria-controls="lwMenu" aria-label="Menü"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button></div></div>
 </header>
 
 <main class="wrap">
@@ -149,7 +144,7 @@ footer a{color:var(--ink)}
     <button role="tab" id="mode_live" data-mode="live" aria-selected="true" data-i18n="live">Live</button>
     <button role="tab" id="mode_replay" data-mode="replay" aria-selected="false" data-i18n="replay">Replay</button>
   </div>
-  <p class="notice" id="replayNote" hidden data-i18n="replayUnavailable">Replay ist für diese Börse nicht verfügbar (keine öffentlichen Kerzen-Historie aus dem Browser).</p>
+  <div class="notice replay-note" id="replayNote" hidden><span id="replayNoteText" data-i18n="replayUnavailable">Replay ist für diese Börse nicht verfügbar (keine öffentlichen Kerzen-Historie aus dem Browser).</span> <button type="button" class="lw-btn lw-btn-secondary lw-btn-sm" id="replaySwitch" hidden></button></div>
 
   <div class="bar">
     <label><span data-i18n="exchange">Börse</span><select id="ex"></select></label>
@@ -174,6 +169,7 @@ footer a{color:var(--ink)}
       <div class="chartwrap">
         <canvas id="chart" aria-label="Price chart"></canvas>
         <div class="legend num" id="legend"></div>
+        <div class="chart-state" id="chartState" hidden></div>
       </div>
       <div class="rbar ronly" hidden>
         <button class="btn" id="rback" data-i18n="back">◀ Zurück</button>
@@ -250,14 +246,14 @@ footer a{color:var(--ink)}
 <footer>
   <div class="wrap">
     <p data-i18n="disclaimer">Simulation zum Lernen. Keine Signale, keine Anlageberatung. Echte Ausführungen, Gebühren und Liquidationsregeln sind je nach Börse anders. Öffentliche Marktdaten von Binance, OKX, Bybit und weiteren Börsen.</p>
-    <p>Lotwise v2.2.0 · <a href="../" data-i18n="navCalc">Rechner</a> · <a href="../trade/" data-i18n="navTrade">Üben</a> · <a href="../journal/" data-i18n="navJournal">Journal</a> · <a href="../learn/" data-i18n="navLearn">Lernen</a> · <a href="../markets/" data-i18n="navMarkets">Markt heute</a> · <a href="../news/" data-i18n="navNews">News</a> · <a href="../pro/" data-i18n="navPro">Pro-Daten</a> · <a href="../teacher/" data-i18n="navTeacher">Für Lehrer</a> · <a href="../kontakt/" data-i18n="navContact">Kontakt</a> · <a href="../datenschutz/" data-i18n="navPrivacy">Datenschutz</a> · <a href="https://github.com/denizyaman752-commits/trading-companion">GitHub</a> · <a href="https://github.com/denizyaman752-commits/trading-companion/issues" data-i18n="bug">Fehler melden</a> · <a href="https://github.com/Lotwise-app/lotwise-app.github.io/issues/new?template=translation.yml" data-i18n="reportTranslation">Übersetzungsfehler melden</a></p>
-    <p>Lotwise v1.10.0 · <a href="../" data-i18n="navCalc">Rechner</a> · <a href="../trade/" data-i18n="navTrade">Üben</a> · <a href="../journal/" data-i18n="navJournal">Journal</a> · <a href="../learn/" data-i18n="navLearn">Lernen</a> · <a href="../markets/" data-i18n="navMarkets">Markt heute</a> · <a href="../news/" data-i18n="navNews">News</a> · <a href="../teacher/" data-i18n="navTeacher">Für Lehrer</a> · <a href="../kontakt/" data-i18n="navContact">Kontakt</a> · <a href="../datenschutz/" data-i18n="navPrivacy">Datenschutz</a> · <a href="https://github.com/denizyaman752-commits/trading-companion">GitHub</a> · <a href="https://github.com/denizyaman752-commits/trading-companion/issues" data-i18n="bug">Fehler melden</a> · <a href="https://github.com/Lotwise-app/lotwise-app.github.io/issues/new?template=translation.yml" data-i18n="reportTranslation">Übersetzungsfehler melden</a></p>
+    <p>Lotwise v3.0.0 · <a href="../calculator/" data-i18n="navCalc">Rechner</a> · <a href="../trade/" data-i18n="navTrade">Üben</a> · <a href="../journal/" data-i18n="navJournal">Journal</a> · <a href="../learn/" data-i18n="navLearn">Lernen</a> · <a href="../markets/" data-i18n="navMarkets">Markt heute</a> · <a href="../news/" data-i18n="navNews">News</a> · <a href="../pro/" data-i18n="navPro">Pro-Daten</a> · <a href="../teacher/" data-i18n="navTeacher">Für Lehrer</a> · <a href="../kontakt/" data-i18n="navContact">Kontakt</a> · <a href="../datenschutz/" data-i18n="navPrivacy">Datenschutz</a> · <a href="https://github.com/denizyaman752-commits/trading-companion">GitHub</a> · <a href="https://github.com/denizyaman752-commits/trading-companion/issues" data-i18n="bug">Fehler melden</a> · <a href="https://github.com/Lotwise-app/lotwise-app.github.io/issues/new?template=translation.yml" data-i18n="reportTranslation">Übersetzungsfehler melden</a></p>
   </div>
 </footer>
 
+<script src="../../lotwise-state.js?v=7efcf4a5"></script>
 <script src="../../engine.js?v=c8d100cb"></script>
 <script src="../../paper.js?v=e92fc704"></script>
-<script src="../../lotwise-currency.js?v=03661125"></script>
+<script src="../../lotwise-currency.js?v=35dbffb2"></script>
 <script src="../../migrate.js?v=76c3bda3"></script>
 <script src="../../learn-math.js?v=3bed3160"></script>
 <script>
@@ -377,6 +373,8 @@ const T = {
     histLiveTitle: "History: {hist} \xB7 Live: {live}",
     noHistory: "No history available \u2013 chart fills from now",
     replayUnavailable: "Replay is not available for this exchange (no public candle history from the browser).",
+    replaySuggest: "Replay works with {alt}.",
+    replayUse: "Use {alt} for Replay",
     feeHint: "Standard fee; your account tier may differ.",
     stLiveWait: "Live \xB7 waiting for first candle\u2026",
     stLiveShort: "Live \xB7 {ex}",
@@ -552,6 +550,8 @@ const T = {
     histLiveTitle: "Verlauf: {hist} \xB7 Live: {live}",
     noHistory: "Kein Verlauf verf\xFCgbar \u2013 Chart f\xFCllt sich ab jetzt",
     replayUnavailable: "Replay ist f\xFCr diese B\xF6rse nicht verf\xFCgbar (keine \xF6ffentlichen Kerzen-Historie aus dem Browser).",
+    replaySuggest: "Replay funktioniert mit {alt}.",
+    replayUse: "{alt} f\xFCr Replay nutzen",
     feeHint: "Standardgeb\xFChr; je nach Konto kann sie abweichen.",
     stLiveWait: "Live \xB7 warte auf erste Kerze\u2026",
     stLiveShort: "Live \xB7 {ex}",
@@ -727,6 +727,8 @@ const T = {
     histLiveTitle: "Ge\xE7mi\u015F: {hist} \xB7 Canl\u0131: {live}",
     noHistory: "Ge\xE7mi\u015F yok \u2013 grafik \u015Fimdiden dolacak",
     replayUnavailable: "Bu borsa i\xE7in Replay yok (taray\u0131c\u0131dan genel mum ge\xE7mi\u015Fi al\u0131nam\u0131yor).",
+    replaySuggest: "Replay {alt} ile \xE7al\u0131\u015F\u0131r.",
+    replayUse: "Replay i\xE7in {alt} kullan",
     feeHint: "Standart komisyon; hesab\u0131n\u0131za g\xF6re de\u011Fi\u015Febilir.",
     stLiveWait: "Canl\u0131 \xB7 ilk mum bekleniyor\u2026",
     stLiveShort: "Canl\u0131 \xB7 {ex}",
@@ -902,6 +904,8 @@ const T = {
     histLiveTitle: "\u0627\u0644\u0633\u062C\u0644: {hist} \xB7 \u0645\u0628\u0627\u0634\u0631: {live}",
     noHistory: "\u0644\u0627 \u0633\u062C\u0644 \u0645\u062A\u0627\u062D \u2014 \u064A\u064F\u0645\u0644\u0623 \u0627\u0644\u0631\u0633\u0645 \u0645\u0646 \u0627\u0644\u0622\u0646",
     replayUnavailable: "Replay \u063A\u064A\u0631 \u0645\u062A\u0627\u062D \u0644\u0647\u0630\u0647 \u0627\u0644\u0645\u0646\u0635\u0629 (\u0644\u0627 \u0633\u062C\u0644 \u0634\u0645\u0648\u0639 \u0639\u0627\u0645 \u0645\u0646 \u0627\u0644\u0645\u062A\u0635\u0641\u062D).",
+    replaySuggest: "\u064A\u0639\u0645\u0644 Replay \u0645\u0639 {alt}.",
+    replayUse: "\u0627\u0633\u062A\u062E\u062F\u0645 {alt} \u0644\u0640 Replay",
     feeHint: "\u0631\u0633\u0648\u0645 \u0642\u064A\u0627\u0633\u064A\u0629\u061B \u0642\u062F \u062A\u062E\u062A\u0644\u0641 \u062D\u0633\u0628 \u0645\u0633\u062A\u0648\u0649 \u062D\u0633\u0627\u0628\u0643.",
     stLiveWait: "\u0645\u0628\u0627\u0634\u0631 \xB7 \u0628\u0627\u0646\u062A\u0638\u0627\u0631 \u0623\u0648\u0644 \u0634\u0645\u0639\u0629\u2026",
     stLiveShort: "\u0645\u0628\u0627\u0634\u0631 \xB7 {ex}",
@@ -1099,6 +1103,8 @@ const T = {
     histLiveTitle: "Historial: {hist} \xB7 En vivo: {live}",
     noHistory: "Sin historial \u2014 el gr\xE1fico se llena desde ahora",
     replayUnavailable: "Replay no disponible para este exchange (sin historial p\xFAblico de velas desde el navegador).",
+    replaySuggest: "Replay funciona con {alt}.",
+    replayUse: "Usar {alt} para Replay",
     feeHint: "Comisi\xF3n est\xE1ndar; tu nivel de cuenta puede variar.",
     stLiveWait: "En vivo \xB7 esperando la primera vela\u2026",
     stLiveShort: "En vivo \xB7 {ex}",
@@ -1296,6 +1302,8 @@ const T = {
     histLiveTitle: "\u0418\u0441\u0442\u043E\u0440\u0438\u044F: {hist} \xB7 Live: {live}",
     noHistory: "\u0418\u0441\u0442\u043E\u0440\u0438\u0438 \u043D\u0435\u0442 \u2014 \u0433\u0440\u0430\u0444\u0438\u043A \u0437\u0430\u043F\u043E\u043B\u043D\u044F\u0435\u0442\u0441\u044F \u0441 \u0442\u0435\u043A\u0443\u0449\u0435\u0433\u043E \u043C\u043E\u043C\u0435\u043D\u0442\u0430",
     replayUnavailable: "Replay \u043D\u0435\u0434\u043E\u0441\u0442\u0443\u043F\u0435\u043D \u0434\u043B\u044F \u044D\u0442\u043E\u0439 \u0431\u0438\u0440\u0436\u0438 (\u043D\u0435\u0442 \u043F\u0443\u0431\u043B\u0438\u0447\u043D\u043E\u0439 \u0438\u0441\u0442\u043E\u0440\u0438\u0438 \u0441\u0432\u0435\u0447\u0435\u0439 \u0438\u0437 \u0431\u0440\u0430\u0443\u0437\u0435\u0440\u0430).",
+    replaySuggest: "Replay \u0440\u0430\u0431\u043E\u0442\u0430\u0435\u0442 \u0441 {alt}.",
+    replayUse: "\u0418\u0441\u043F\u043E\u043B\u044C\u0437\u043E\u0432\u0430\u0442\u044C {alt} \u0434\u043B\u044F Replay",
     feeHint: "\u0421\u0442\u0430\u043D\u0434\u0430\u0440\u0442\u043D\u0430\u044F \u043A\u043E\u043C\u0438\u0441\u0441\u0438\u044F; \u0443\u0440\u043E\u0432\u0435\u043D\u044C \u0441\u0447\u0451\u0442\u0430 \u043C\u043E\u0436\u0435\u0442 \u043E\u0442\u043B\u0438\u0447\u0430\u0442\u044C\u0441\u044F.",
     stLiveWait: "Live \xB7 \u0436\u0434\u0451\u043C \u043F\u0435\u0440\u0432\u0443\u044E \u0441\u0432\u0435\u0447\u0443\u2026",
     stLiveShort: "Live \xB7 {ex}",
@@ -1493,6 +1501,8 @@ const T = {
     histLiveTitle: "Hist\xF3rico: {hist} \xB7 Ao vivo: {live}",
     noHistory: "Sem hist\xF3rico \u2014 o gr\xE1fico preenche a partir de agora",
     replayUnavailable: "Replay indispon\xEDvel para esta exchange (sem hist\xF3rico p\xFAblico de candles no navegador).",
+    replaySuggest: "Replay funciona com {alt}.",
+    replayUse: "Usar {alt} para Replay",
     feeHint: "Taxa padr\xE3o; o n\xEDvel da sua conta pode diferir.",
     stLiveWait: "Ao vivo \xB7 aguardando o primeiro candle\u2026",
     stLiveShort: "Ao vivo \xB7 {ex}",
@@ -1839,8 +1849,8 @@ Chart.prototype.draw = function() {
   const top = 8, h = ph - volH - top;
   const y = (p) => top + (hi - p) / (hi - lo) * h;
   const step = niceStep((hi - lo) / 6), dec = Math.max(0, Math.min(8, -Math.floor(Math.log10(step))));
-  g.strokeStyle = "#1A2540";
-  g.fillStyle = "#93A2C0";
+  g.strokeStyle = "#18201C";
+  g.fillStyle = "#A1AAA3";
   g.lineWidth = 1;
   for (let p = Math.ceil(lo / step) * step; p <= hi; p += step) {
     const yy = Math.round(y(p)) + 0.5;
@@ -1863,10 +1873,10 @@ Chart.prototype.draw = function() {
   for (let i = first; i <= last; i++) {
     const c = this.data[i], xx = xOf(i), up = c.c >= c.o;
     if (xx < -this.bw || xx > pw + this.bw) continue;
-    g.fillStyle = up ? "rgba(34,197,94,.25)" : "rgba(239,68,68,.25)";
+    g.fillStyle = up ? "rgba(53,201,130,.25)" : "rgba(239,68,68,.25)";
     const vh = vmax ? c.v / vmax * volH : 0;
     g.fillRect(xx - bwid / 2, ph - vh, bwid, vh);
-    g.strokeStyle = g.fillStyle = up ? "#22C55E" : "#EF4444";
+    g.strokeStyle = g.fillStyle = up ? "#35C982" : "#EF4444";
     g.beginPath();
     g.moveTo(Math.round(xx) + 0.5, y(c.h));
     g.lineTo(Math.round(xx) + 0.5, y(c.l));
@@ -1909,9 +1919,9 @@ Chart.prototype.draw = function() {
         const x1 = xOf(f.c1), xEnd = xOf(lastI);
         const topY = y(f.top), botY = y(f.bottom);
         const width = Math.max(this.bw, xEnd - x1 + this.bw);
-        g.fillStyle = f.kind === "bull" ? "rgba(34,197,94,.18)" : "rgba(239,68,68,.18)";
+        g.fillStyle = f.kind === "bull" ? "rgba(53,201,130,.18)" : "rgba(239,68,68,.18)";
         g.fillRect(x1 - bwid / 2, Math.min(topY, botY), width, Math.max(2, Math.abs(botY - topY)));
-        g.strokeStyle = f.kind === "bull" ? "rgba(34,197,94,.55)" : "rgba(239,68,68,.55)";
+        g.strokeStyle = f.kind === "bull" ? "rgba(53,201,130,.55)" : "rgba(239,68,68,.55)";
         g.strokeRect(x1 - bwid / 2, Math.min(topY, botY), width, Math.max(2, Math.abs(botY - topY)));
       });
       if (this.learnOb) {
@@ -1922,9 +1932,9 @@ Chart.prototype.draw = function() {
           const xEnd = xOf(endI);
           const topY = y(ob.top), botY = y(ob.bottom);
           const width = Math.max(this.bw, xEnd - x0 + this.bw);
-          g.fillStyle = kind === "bull" ? "rgba(59,130,246,.2)" : "rgba(249,115,22,.2)";
+          g.fillStyle = kind === "bull" ? "rgba(53,201,130,.2)" : "rgba(249,115,22,.2)";
           g.fillRect(x0 - bwid / 2, Math.min(topY, botY), width, Math.max(2, Math.abs(botY - topY)));
-          g.strokeStyle = kind === "bull" ? "rgba(59,130,246,.65)" : "rgba(249,115,22,.65)";
+          g.strokeStyle = kind === "bull" ? "rgba(53,201,130,.65)" : "rgba(249,115,22,.65)";
           g.strokeRect(x0 - bwid / 2, Math.min(topY, botY), width, Math.max(2, Math.abs(botY - topY)));
           if (ob.i >= first && ob.i <= last) {
             if (kind === "bull") label("OB", x0 - bwid / 2 + 2, Math.max(topY, botY) + 11, g.strokeStyle, ob.i, 1);
@@ -1936,7 +1946,7 @@ Chart.prototype.draw = function() {
         (an.breaks || []).slice(-8).forEach((ev) => {
           if (ev.i < first - 5 || ev.swingI > last + 5) return;
           const x0 = xOf(ev.swingI), x1 = xOf(ev.i), yy = Math.round(y(ev.level)) + 0.5;
-          g.strokeStyle = ev.type === "BOS" ? "#F59E0B" : "#A78BFA";
+          g.strokeStyle = ev.type === "BOS" ? "#F59E0B" : "#A1AAA3";
           g.setLineDash([4, 3]);
           g.lineWidth = 1;
           g.beginPath();
@@ -1952,7 +1962,7 @@ Chart.prototype.draw = function() {
           if (s.i < first - 2 || s.i > last + 2) return;
           const xx = xOf(s.i);
           const yy = y(s.price);
-          g.fillStyle = s.type === "high" ? "#93C5FD" : "#FCA5A5";
+          g.fillStyle = s.type === "high" ? "#7FE0B0" : "#FCA5A5";
           g.beginPath();
           if (s.type === "high") {
             g.moveTo(xx, yy - 6);
@@ -1967,7 +1977,7 @@ Chart.prototype.draw = function() {
           g.fill();
           if (s.label && s.ref) {
             const tw = g.measureText(s.label).width;
-            label(s.label, xx - tw / 2, s.type === "high" ? yy - 10 : yy + 17, "#C5D0E6", s.i, s.type === "high" ? -1 : 1);
+            label(s.label, xx - tw / 2, s.type === "high" ? yy - 10 : yy + 17, "#C9CFCB", s.i, s.type === "high" ? -1 : 1);
           }
         });
       }
@@ -1981,7 +1991,7 @@ Chart.prototype.draw = function() {
     if (bi + 1 < n) xx = (xOf(bi) + xOf(bi + 1)) / 2;
     else xx = xOf(bi) + this.bw * 0.55;
     if (xx >= 0 && xx <= pw) {
-      g.strokeStyle = "rgba(230,236,247,.55)";
+      g.strokeStyle = "rgba(228,232,229,.55)";
       g.lineWidth = 1;
       g.setLineDash([]);
       g.beginPath();
@@ -2013,7 +2023,7 @@ Chart.prototype.draw = function() {
     }
   });
   const lastC = this.data[n - 1];
-  const all = this.lines.concat(this.refLines || [], [{ price: lastC.c, color: lastC.c >= lastC.o ? "#22C55E" : "#EF4444", label: "", dash: [2, 3] }]);
+  const all = this.lines.concat(this.refLines || [], [{ price: lastC.c, color: lastC.c >= lastC.o ? "#35C982" : "#EF4444", label: "", dash: [2, 3] }]);
   all.forEach((l) => {
     if (l.price < lo || l.price > hi) return;
     const yy = Math.round(y(l.price)) + 0.5;
@@ -2026,7 +2036,7 @@ Chart.prototype.draw = function() {
     g.setLineDash([]);
     g.fillStyle = l.color;
     g.fillRect(pw, yy - 9, 70, 18);
-    g.fillStyle = "#0B1220";
+    g.fillStyle = "#101412";
     g.fillText(l.price.toFixed(dec), pw + 4, yy);
     if (l.label) {
       g.fillStyle = l.color;
@@ -2044,7 +2054,7 @@ Chart.prototype.draw = function() {
   }
   let hc = lastC;
   if (this.hover && this.hover.x < pw) {
-    g.strokeStyle = "rgba(147,162,192,.5)";
+    g.strokeStyle = "rgba(161,170,163,.5)";
     g.setLineDash([3, 3]);
     g.beginPath();
     g.moveTo(this.hover.x, 0);
@@ -2054,9 +2064,9 @@ Chart.prototype.draw = function() {
     g.stroke();
     g.setLineDash([]);
     const hp = hi - (this.hover.y - top) / h * (hi - lo);
-    g.fillStyle = "#24314F";
+    g.fillStyle = "#2A3630";
     g.fillRect(pw, this.hover.y - 9, 70, 18);
-    g.fillStyle = "#E6ECF7";
+    g.fillStyle = "#E4E8E5";
     g.fillText(hp.toFixed(dec), pw + 4, this.hover.y);
     if (this.hover.i >= 0 && this.hover.i < n) hc = this.data[this.hover.i];
   }
@@ -2125,6 +2135,16 @@ function updateReplayAvailability() {
     btn.style.opacity = can ? "" : "0.45";
   }
   if (note) note.hidden = can;
+  const sw = $("#replaySwitch"), noteText = $("#replayNoteText");
+  const alt = can ? null : replayAlternative();
+  if (noteText) noteText.textContent = t("replayUnavailable") + (alt ? " " + t("replaySuggest", { alt: Paper.EXCHANGES[alt].name }) : "");
+  if (sw) {
+    sw.hidden = !alt;
+    if (alt) {
+      sw.textContent = t("replayUse", { alt: Paper.EXCHANGES[alt].name });
+      sw.dataset.alt = alt;
+    }
+  }
   if (!can && mode === "replay") {
     mode = "live";
     document.querySelectorAll("[data-mode]").forEach((b) => b.setAttribute("aria-selected", String(b.dataset.mode === "live")));
@@ -2231,6 +2251,30 @@ function setStatus(text, isErr) {
   const el = $("#status");
   el.textContent = text;
   el.className = "status" + (isErr ? " err" : "");
+  const loadErr = isErr && text === t("stError", { ex: ex().name });
+  const empty = mode === "replay" ? !replay : !liveCandles.length;
+  renderChartState(loadErr ? "error" : text === t("stLoading") && empty ? "loading" : null, text);
+}
+function renderChartState(kind, text) {
+  const el = $("#chartState");
+  if (!el || !window.LotwiseState) return;
+  el.hidden = !kind;
+  if (!kind) {
+    el.innerHTML = "";
+    return;
+  }
+  LotwiseState.show(el, kind, kind === "error" ? { message: text, onRetry: () => {
+    if (mode === "replay") loadReplay();
+    else startLive();
+  } } : {});
+}
+function replayAlternative() {
+  const ids = Object.keys(Paper.EXCHANGES).filter((id) => {
+    const c = Paper.EXCHANGES[id].capabilities;
+    return (!c || c.replay) && !(Paper.isExchangeBlocked && Paper.isExchangeBlocked(id));
+  });
+  const fb = Paper.FALLBACK_EX || "okx";
+  return ids.indexOf(fb) >= 0 ? fb : ids[0];
 }
 async function loadSpec() {
   spec = null;
@@ -2982,8 +3026,8 @@ function renderSummary() {
       if (r.rr) html += row(t("rr"), "1 : " + fmt(r.rr, 2));
       lines.push({ price: Number(o.sl), color: "rgba(239,68,68,.7)", label: "SL", dash: [6, 4] });
     }
-    if (o.tp) lines.push({ price: Number(o.tp), color: "rgba(34,197,94,.7)", label: "TP", dash: [6, 4] });
-    if (otype === "limit" && o.price) lines.push({ price: Number(o.price), color: "rgba(147,162,192,.8)", label: "Limit", dash: [6, 4] });
+    if (o.tp) lines.push({ price: Number(o.tp), color: "rgba(53,201,130,.7)", label: "TP", dash: [6, 4] });
+    if (otype === "limit" && o.price) lines.push({ price: Number(o.price), color: "rgba(161,170,163,.8)", label: "Limit", dash: [6, 4] });
   } catch (e) {
     html = "";
     lines = [];
@@ -2991,15 +3035,15 @@ function renderSummary() {
   box.innerHTML = html;
   const pos = a.position, live = [];
   if (pos) {
-    live.push({ price: Number(pos.entry), color: "#3B82F6", label: "Entry" }, { price: Number(pos.liq), color: "#F59E0B", label: "Liq", dash: [4, 4] });
+    live.push({ price: Number(pos.entry), color: "#E4E8E5", label: "Entry" }, { price: Number(pos.liq), color: "#F59E0B", label: "Liq", dash: [4, 4] });
     if (pos.sl) live.push({ price: Number(pos.sl), color: "#EF4444", label: "SL" });
-    if (pos.tp) live.push({ price: Number(pos.tp), color: "#22C55E", label: "TP" });
+    if (pos.tp) live.push({ price: Number(pos.tp), color: "#35C982", label: "TP" });
     lines = [];
   }
   a.orders.forEach((o) => {
-    live.push({ price: Number(o.price), color: "#93A2C0", label: "Limit", dash: [4, 4] });
+    live.push({ price: Number(o.price), color: "#A1AAA3", label: "Limit", dash: [4, 4] });
     if (o.sl) live.push({ price: Number(o.sl), color: "#EF4444", label: "SL", dash: [2, 3] });
-    if (o.tp) live.push({ price: Number(o.tp), color: "#22C55E", label: "TP", dash: [2, 3] });
+    if (o.tp) live.push({ price: Number(o.tp), color: "#35C982", label: "TP", dash: [2, 3] });
   });
   chart.setLines(mode === "live" && (pos || a.orders.length) && !sameMarket(a) ? lines : live.concat(lines));
   $("#oplace").textContent = t(otype === "market" ? "place" : "placeLimit", { side });
@@ -3212,6 +3256,7 @@ function renderTexts() {
     const k = el.getAttribute("data-i18n-aria");
     if (k && t(k)) el.setAttribute("aria-label", t(k));
   });
+  updateReplayAvailability();
   $("#qtyLabel").textContent = t("qty", { coin: base() });
   $("#rules").innerHTML = t("rules").map((r) => "<li>".concat(esc(r), "</li>")).join("");
   $("#rplay").textContent = playing ? t("pause") : t("play");
@@ -3281,6 +3326,14 @@ $("#ex").addEventListener("change", () => {
   renderTexts();
   renderAccount();
   if (mode === "live") startLive();
+});
+$("#replaySwitch").addEventListener("click", () => {
+  const alt = $("#replaySwitch").dataset.alt;
+  if (!alt || !Paper.EXCHANGES[alt]) return;
+  $("#ex").value = alt;
+  $("#ex").dispatchEvent(new Event("change"));
+  setMode("replay");
+  $("#mode_replay").focus();
 });
 $("#sym").addEventListener("change", () => {
   syncExchangeForSymbol();
@@ -3429,12 +3482,12 @@ function lwgOpenJournalReplay() {
   const at = Number(lwgQ.at);
   $("#rstart").value = toLocalInput(new Date(at - 20 * tfMs()));
   const lines = [];
-  [["mkE", "#93C5FD", "Entry"], ["mkS", "#EF4444", "SL"], ["mkT", "#22C55E", "TP"], ["mkX", "#F59E0B", "Exit"]].forEach(([k, color, label]) => {
+  [["mkE", "#E4E8E5", "Entry"], ["mkS", "#EF4444", "SL"], ["mkT", "#35C982", "TP"], ["mkX", "#F59E0B", "Exit"]].forEach(([k, color, label]) => {
     const v = Number(lwgQ[k]);
     if (isFinite(v) && v > 0) lines.push({ price: v, color, label, dash: [6, 4] });
   });
   chart.refLines = lines;
-  chart.refTimes = [{ t: at, color: "#93C5FD", label: "Entry" }];
+  chart.refTimes = [{ t: at, color: "#E4E8E5", label: "Entry" }];
   setMode("replay");
   loadReplay();
 }
@@ -3526,21 +3579,22 @@ else setMode("live");
 </script>
 <script src="../../pro-i18n.js?v=da4dbdc2"></script>
 <script src="../../pro-math.js?v=ce890884"></script>
-<script src="/trade/chart-tools.js?v=7ec3070e"></script>
+<script src="/trade/chart-tools.js?v=05c9444c"></script>
 <script src="../../teacher-core.js?v=ceb0b2e0"></script>
-<script src="/trade/task-mode.js?v=e25aebf2"></script>
+<script src="/trade/task-mode.js?v=b403f866"></script>
 
-<script src="../../lotwise-lang.js?v=0469064a"></script>
-<script src="../../lotwise-pwa.js?v=71dd0cda"></script>
-<script src="../../lotwise-native.js?v=476421c7"></script>
+<script src="../../lotwise-lang.js?v=d55ebacc"></script>
+<script src="../../lotwise-pwa.js?v=23830013"></script>
+<script src="../../lotwise-native.js?v=2638d06c"></script>
 
 <script src="../../lotwise-config.js?v=f416a5ed"></script>
-<script src="../../help-data.js?v=e1142f24"></script>
-<script src="../../lotwise-chat.js?v=849deb95"></script>
-<script src="../../lotwise-help.js?v=dc5b7e21"></script>
+<script src="../../help-data.js?v=2e417c23"></script>
+<script src="../../lotwise-chat.js?v=a4fbc3a9"></script>
+<script src="../../lotwise-help.js?v=d698364b"></script>
 <script src="/lotwise-guide-i18n.js?v=ac8efbe8"></script>
-<script src="/lotwise-guide-core.js?v=966dea32"></script>
+<script src="/lotwise-guide-core.js?v=34c64ab6"></script>
 <script src="/search-data.js?v=13952a45"></script>
-<script src="/lotwise-guide.js?v=a88d311c"></script>
+<script src="/lotwise-guide.js?v=843fea5f"></script>
+<script src="/lotwise-nav.js?v=36efdbb6"></script>
 </body>
 </html>

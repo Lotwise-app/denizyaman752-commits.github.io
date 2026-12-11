@@ -105,7 +105,7 @@
   function candle(x, o, h, l, c, w) {
     w = w || 10;
     var up = c < o;
-    var col = up ? "#22C55E" : "#EF4444";
+    var col = up ? "#35C982" : "#EF4444";
     var top = Math.min(o, c), bot = Math.max(o, c);
     return '<line x1="' + x + '" y1="' + h + '" x2="' + x + '" y2="' + l + '" stroke="' + col + '" stroke-width="1.5" stroke-linecap="round"/>' +
       '<rect x="' + (x - w / 2) + '" y="' + top + '" width="' + w + '" height="' + Math.max(2, bot - top) + '" fill="' + col + '" rx="1"/>';
@@ -114,9 +114,9 @@
   function svgFrame(inner, aria) {
     // dir=ltr keeps candle geometry LTR even on Arabic pages
     return '<svg viewBox="0 0 280 140" role="img" aria-label="' + esc(aria || "") + '" direction="ltr" style="direction:ltr">' +
-      '<rect width="280" height="140" fill="#0B1220"/>' +
-      '<line x1="16" y1="120" x2="264" y2="120" stroke="#24314F"/>' +
-      '<line x1="16" y1="20" x2="16" y2="120" stroke="#24314F"/>' +
+      '<rect width="280" height="140" fill="#101412"/>' +
+      '<line x1="16" y1="120" x2="264" y2="120" stroke="#2A3630"/>' +
+      '<line x1="16" y1="20" x2="16" y2="120" stroke="#2A3630"/>' +
       inner + "</svg>";
   }
 
@@ -180,11 +180,11 @@
     var shortInner = "";
     var f = fig || "generic";
     if (f === "candles" || f === "spotFutures" || f === "longShort") {
-      longInner = candle(70, 80, 40, 110, 55) + '<text x="100" y="50" fill="#93A2C0" font-size="11">O H L C</text>';
-      shortInner = candle(70, 50, 35, 105, 85) + '<text x="100" y="50" fill="#93A2C0" font-size="11">O H L C</text>';
+      longInner = candle(70, 80, 40, 110, 55) + '<text x="100" y="50" fill="#A1AAA3" font-size="11">O H L C</text>';
+      shortInner = candle(70, 50, 35, 105, 85) + '<text x="100" y="50" fill="#A1AAA3" font-size="11">O H L C</text>';
     } else if (f === "swings") {
-      longInner = '<path d="M30 100 L70 70 L110 85 L150 45 L190 60 L230 30" fill="none" stroke="#22C55E" stroke-width="2"/>' +
-        '<text x="150" y="28" fill="#93C5FD" font-size="11">HH · HL</text>';
+      longInner = '<path d="M30 100 L70 70 L110 85 L150 45 L190 60 L230 30" fill="none" stroke="#35C982" stroke-width="2"/>' +
+        '<text x="150" y="28" fill="#7FE0B0" font-size="11">HH · HL</text>';
       shortInner = '<path d="M30 30 L70 55 L110 40 L150 80 L190 65 L230 105" fill="none" stroke="#EF4444" stroke-width="2"/>' +
         '<text x="150" y="122" fill="#FCA5A5" font-size="11">LH · LL</text>';
     } else if (f === "bos") {
@@ -195,7 +195,7 @@
         '<line x1="90" y1="100" x2="170" y2="100" stroke="#F59E0B" stroke-dasharray="4 3"/>' +
         '<text x="175" y="104" fill="#F59E0B" font-size="11">BOS</text>';
     } else if (f === "choch") {
-      longInner = '<path d="M30 100 L80 50 L120 70 L160 40" fill="none" stroke="#22C55E" stroke-width="2"/>' +
+      longInner = '<path d="M30 100 L80 50 L120 70 L160 40" fill="none" stroke="#35C982" stroke-width="2"/>' +
         '<line x1="120" y1="70" x2="210" y2="70" stroke="#F59E0B" stroke-dasharray="4 3"/>' +
         '<text x="150" y="60" fill="#F59E0B" font-size="11">CHoCH</text>';
       shortInner = '<path d="M30 40 L80 90 L120 70 L160 100" fill="none" stroke="#EF4444" stroke-width="2"/>' +
@@ -208,8 +208,8 @@
         '<text x="100" y="28" fill="#FCA5A5" font-size="11">Sweep</text>';
     } else if (f === "fvg" || f === "disp") {
       longInner = candle(50, 95, 85, 105, 90) + candle(100, 85, 40, 90, 50) + candle(150, 55, 35, 70, 45) +
-        '<rect x="55" y="70" width="95" height="15" fill="rgba(34,197,94,.25)" stroke="#22C55E"/>' +
-        '<text x="70" y="82" fill="#86EFAC" font-size="10">FVG</text>';
+        '<rect x="55" y="70" width="95" height="15" fill="rgba(53,201,130,.25)" stroke="#35C982"/>' +
+        '<text x="70" y="82" fill="#7FE0B0" font-size="10">FVG</text>';
       shortInner = candle(50, 45, 35, 55, 50) + candle(100, 55, 50, 100, 90) + candle(150, 85, 75, 100, 95) +
         '<rect x="55" y="55" width="95" height="20" fill="rgba(239,68,68,.25)" stroke="#EF4444"/>' +
         '<text x="70" y="70" fill="#FCA5A5" font-size="10">FVG</text>';
@@ -217,42 +217,42 @@
       // Bullish OB: last bearish (red) candle, then bullish displacement up
       longInner = candle(50, 80, 55, 95, 70) + candle(100, 72, 40, 78, 48) + candle(150, 50, 28, 58, 36) +
         '<rect x="40" y="70" width="20" height="25" fill="rgba(239,68,68,.25)" stroke="#EF4444"/>' +
-        '<text x="70" y="48" fill="#93C5FD" font-size="10">OB</text>';
+        '<text x="70" y="48" fill="#7FE0B0" font-size="10">OB</text>';
       // Bearish OB: last bullish (green) candle, then bearish displacement down
       shortInner = candle(50, 55, 45, 70, 65) + candle(100, 68, 60, 100, 92) + candle(150, 90, 80, 110, 102) +
-        '<rect x="40" y="45" width="20" height="25" fill="rgba(34,197,94,.25)" stroke="#22C55E"/>' +
-        '<text x="70" y="40" fill="#93C5FD" font-size="10">OB</text>';
+        '<rect x="40" y="45" width="20" height="25" fill="rgba(53,201,130,.25)" stroke="#35C982"/>' +
+        '<text x="70" y="40" fill="#7FE0B0" font-size="10">OB</text>';
     } else if (f === "pd") {
-      longInner = '<rect x="40" y="70" width="200" height="40" fill="rgba(34,197,94,.15)" stroke="#22C55E"/>' +
-        '<text x="100" y="95" fill="#86EFAC" font-size="12">Discount</text>';
+      longInner = '<rect x="40" y="70" width="200" height="40" fill="rgba(53,201,130,.15)" stroke="#35C982"/>' +
+        '<text x="100" y="95" fill="#7FE0B0" font-size="12">Discount</text>';
       shortInner = '<rect x="40" y="30" width="200" height="40" fill="rgba(239,68,68,.15)" stroke="#EF4444"/>' +
         '<text x="105" y="55" fill="#FCA5A5" font-size="12">Premium</text>';
     } else if (f === "flow") {
-      longInner = '<text x="30" y="40" fill="#93C5FD" font-size="11">1 Sweep</text>' +
-        '<text x="30" y="60" fill="#93C5FD" font-size="11">2 CHoCH</text>' +
-        '<text x="30" y="80" fill="#93C5FD" font-size="11">3 Retest FVG/OB</text>' +
-        '<text x="30" y="100" fill="#93A2C0" font-size="11">4 Stop · size</text>';
+      longInner = '<text x="30" y="40" fill="#7FE0B0" font-size="11">1 Sweep</text>' +
+        '<text x="30" y="60" fill="#7FE0B0" font-size="11">2 CHoCH</text>' +
+        '<text x="30" y="80" fill="#7FE0B0" font-size="11">3 Retest FVG/OB</text>' +
+        '<text x="30" y="100" fill="#A1AAA3" font-size="11">4 Stop · size</text>';
       shortInner = '<text x="30" y="40" fill="#FCA5A5" font-size="11">1 Sweep</text>' +
         '<text x="30" y="60" fill="#FCA5A5" font-size="11">2 CHoCH</text>' +
         '<text x="30" y="80" fill="#FCA5A5" font-size="11">3 Retest FVG/OB</text>' +
-        '<text x="30" y="100" fill="#93A2C0" font-size="11">4 Stop · size</text>';
+        '<text x="30" y="100" fill="#A1AAA3" font-size="11">4 Stop · size</text>';
     } else if (f === "orders" || f === "fees" || f === "book" || f === "margin" || f === "funding") {
-      longInner = '<text x="30" y="50" fill="#93C5FD" font-size="12">' + esc(longL) + "</text>" +
+      longInner = '<text x="30" y="50" fill="#7FE0B0" font-size="12">' + esc(longL) + "</text>" +
         candle(200, 80, 50, 100, 60);
       shortInner = '<text x="30" y="50" fill="#FCA5A5" font-size="12">' + esc(shortL) + "</text>" +
         candle(200, 50, 40, 100, 85);
     } else if (f === "patterns") {
       longInner = candle(60, 90, 70, 100, 80) + candle(110, 85, 40, 100, 50) +
-        '<text x="140" y="50" fill="#86EFAC" font-size="11">Engulf</text>';
+        '<text x="140" y="50" fill="#7FE0B0" font-size="11">Engulf</text>';
       shortInner = candle(80, 70, 35, 110, 75) +
         '<text x="140" y="50" fill="#FCA5A5" font-size="11">Pin</text>';
     } else if (f === "rsi" || f === "macd" || f === "ma" || f === "vwap" || f === "atr" || f === "bb" || f === "lag") {
-      longInner = '<path d="M30 90 L70 70 L110 75 L150 50 L190 55 L230 40" fill="none" stroke="#3B82F6" stroke-width="2"/>' +
-        '<text x="40" y="30" fill="#93A2C0" font-size="11">' + esc(longL) + "</text>";
-      shortInner = '<path d="M30 40 L70 55 L110 50 L150 80 L190 75 L230 100" fill="none" stroke="#A78BFA" stroke-width="2"/>' +
-        '<text x="40" y="120" fill="#93A2C0" font-size="11">' + esc(shortL) + "</text>";
+      longInner = '<path d="M30 90 L70 70 L110 75 L150 50 L190 55 L230 40" fill="none" stroke="#35C982" stroke-width="2"/>' +
+        '<text x="40" y="30" fill="#A1AAA3" font-size="11">' + esc(longL) + "</text>";
+      shortInner = '<path d="M30 40 L70 55 L110 50 L150 80 L190 75 L230 100" fill="none" stroke="#A1AAA3" stroke-width="2"/>' +
+        '<text x="40" y="120" fill="#A1AAA3" font-size="11">' + esc(shortL) + "</text>";
     } else {
-      longInner = candle(90, 80, 45, 105, 55) + '<text x="140" y="50" fill="#93C5FD" font-size="11">' + esc(longL) + "</text>";
+      longInner = candle(90, 80, 45, 105, 55) + '<text x="140" y="50" fill="#7FE0B0" font-size="11">' + esc(longL) + "</text>";
       shortInner = candle(90, 55, 40, 105, 90) + '<text x="140" y="50" fill="#FCA5A5" font-size="11">' + esc(shortL) + "</text>";
     }
     var html = '<div class="duo">';
@@ -348,7 +348,7 @@
       try { localStorage.setItem(PLAN_KEY, ta.value || ""); } catch (e) {}
     };
     if (exp) exp.onclick = function () {
-      var blob = new Blob([JSON.stringify({ lotwise: "learn-plan", version: "2.2.0", plan: ta.value || "" }, null, 2)], { type: "application/json" });
+      var blob = new Blob([JSON.stringify({ lotwise: "learn-plan", version: "3.0.0", plan: ta.value || "" }, null, 2)], { type: "application/json" });
       var a = document.createElement("a");
       a.href = URL.createObjectURL(blob);
       a.download = "lotwise-learn-plan.json";

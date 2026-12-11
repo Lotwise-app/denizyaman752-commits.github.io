@@ -205,7 +205,7 @@ function mergeLearn(common) {
 
 const common = readJson("common.json");
 const helpExtra = readJson("help-extra.json");
-mergePage("index.html", "calc.json", common);
+mergePage(path.join("calculator", "index.html"), "calc.json", common);
 mergePage(path.join("trade", "index.html"), "trade.json", common);
 mergePage(path.join("journal", "index.html"), "journal.json", common);
 mergePage(path.join("kontakt", "index.html"), "kontakt.json", common);

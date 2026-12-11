@@ -6,7 +6,7 @@
   var P = LotwisePro, D = ProData, M = LotwiseProMath, C = ProCharts;
   var t = P.t, L = P.lang();
   var REFRESH = 60000;
-  var EX_COLORS = { okx: "#E6ECF7", bybit: "#F59E0B", binance: "#FACC15", bitget: "#22D3EE", gate: "#A78BFA", hyperliquid: "#34D399" };
+  var EX_COLORS = { okx: "#E4E8E5", bybit: "#F59E0B", binance: "#FACC15", bitget: "#22D3EE", gate: "#A1AAA3", hyperliquid: "#35C982" };
   var LEARN = (L === "en" ? "/" : "/" + L + "/") + "learn/#lex-";
   var HELP = {
     funding: { text: "fundExplain", lex: "funding", lex2: "annualized-funding" },
@@ -26,7 +26,14 @@
 
   function $(id) { return document.getElementById(id); }
   function esc(s) { return P.esc(s); }
-  function unavailable() { return '<p class="unav" role="status">' + esc(t("unavailable")) + "</p>"; }
+  function unavailable() {
+    var retry = window.LotwiseState ? ' <button type="button" class="lw-btn lw-btn-secondary lw-btn-sm" data-pro-retry>' + esc(window.LotwiseState.t("retry")) + "</button>" : "";
+    return '<div class="unav lw-state lw-state-error" role="status" data-lw-state="error"><span class="lw-state-msg">' + esc(t("unavailable")) + "</span>" + retry + "</div>";
+  }
+  document.addEventListener("click", function (e) {
+    var b = e.target && e.target.closest ? e.target.closest("[data-pro-retry]") : null;
+    if (b) refresh(true);
+  });
   function src(source, ts) {
     return '<p class="src" title="' + esc(P.fmtUtc(ts)) + '">' + esc(t("source", { src: source, time: P.fmtTime(ts, true) })) + " " + esc(t("yourTime")) + "</p>";
   }
@@ -173,7 +180,7 @@
           '<canvas class="mini" id="oiChart" aria-label="' + esc(t("oi7d")) + '"></canvas><p class="note">' + esc(t("oi7d")) + "</p>" +
           src("Gate", pts.length ? pts[pts.length - 1].t : d.histTs) + '<p class="note">' + esc(t("corsNote")) + "</p>";
         el.innerHTML = h;
-        if (!C.line($("oiChart"), [{ color: "#3B82F6", fill: "rgba(59,130,246,.12)", pts: pts }], { fmtY: function (v) { return P.fmtUsd(v, L); }, fmtX: function (x) { return P.fmtTime(x, true); } })) C.message($("oiChart"), t("unavailable"));
+        if (!C.line($("oiChart"), [{ color: "#35C982", fill: "rgba(53,201,130,.12)", pts: pts }], { fmtY: function (v) { return P.fmtUsd(v, L); }, fmtX: function (x) { return P.fmtTime(x, true); } })) C.message($("oiChart"), t("unavailable"));
       } else {
         el.innerHTML = h + '<p class="note">' + esc(t("ch24h")) + "</p>" + unavailable();
       }
@@ -191,7 +198,7 @@
         '<p class="note">' + esc(t("lsShare", { l: P.fmtNum(longShare, 0, L), s: P.fmtNum(100 - longShare, 0, L) })) + "</p>" +
         src(r.source, last.t) + '<canvas class="mini" id="lsChart"></canvas><p class="note">' + esc(t("lsChart", { d: Math.max(1, Math.round(d.length / 24)) })) + "</p>" +
         '<p class="note">' + esc(t("corsNote")) + "</p>";
-      C.line($("lsChart"), [{ color: "#A78BFA", pts: d }], { fmtY: function (v) { return P.fmtNum(v, 2, L); }, fmtX: function (x) { return P.fmtTime(x, true); } });
+      C.line($("lsChart"), [{ color: "#A1AAA3", pts: d }], { fmtY: function (v) { return P.fmtNum(v, 2, L); }, fmtX: function (x) { return P.fmtTime(x, true); } });
     }, function () { if (id === state.market) el.innerHTML = unavailable(); });
   }
 
@@ -310,9 +317,9 @@
     }));
   }
   function corrColor(r) {
-    if (r == null) return "#24314F";
+    if (r == null) return "#2A3630";
     var a = Math.min(1, Math.abs(r));
-    return r >= 0 ? "rgba(59,130,246," + (0.18 + a * 0.82).toFixed(2) + ")" : "rgba(245,158,11," + (0.18 + a * 0.82).toFixed(2) + ")";
+    return r >= 0 ? "rgba(53,201,130," + (0.18 + a * 0.82).toFixed(2) + ")" : "rgba(245,158,11," + (0.18 + a * 0.82).toFixed(2) + ")";
   }
   function renderCorr() {
     var ids = D.MARKETS.map(function (m) { return m.id; });
@@ -335,7 +342,7 @@
         var sel = state.corrSel && state.corrSel[0] === a && state.corrSel[1] === b;
         var lbl = a + " / " + b + ": " + (r == null ? t("corrNa") : txt);
         h += '<td><button type="button" data-a="' + a + '" data-b="' + b + '" aria-pressed="' + (sel ? "true" : "false") + '" aria-label="' + esc(lbl) + '" title="' + esc(lbl) +
-          '" style="background:' + corrColor(r) + ";color:" + (r != null && Math.abs(r) > 0.45 ? "#fff" : "#E6ECF7") + '"' + (i === j || r == null ? " disabled" : "") + ">" + txt + "</button></td>";
+          '" style="background:' + corrColor(r) + ";color:" + (r != null && Math.abs(r) > 0.45 ? "#101412" : "#E4E8E5") + '"' + (i === j || r == null ? " disabled" : "") + ">" + txt + "</button></td>";
       });
       h += "</tr>";
     });

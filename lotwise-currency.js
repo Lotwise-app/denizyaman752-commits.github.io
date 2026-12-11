@@ -706,12 +706,19 @@
     var cur = selected();
     var html = "";
     if (!cur) html += '<option value="" disabled selected>\u2014 ' + esc(L.pick) + "</option>";
-    html += '<option value="USDT"' + (cur === "USDT" ? " selected" : "") + ">" + esc(short ? L.usdtShort : L.usdtOnly) + "</option>";
+    html += '<option value="USDT"' + (cur === "USDT" ? " selected" : "") + (short ? ' title="' + esc(L.usdtOnly) + '" aria-label="' + esc(L.usdtOnly) + '">USDT' : ">" + esc(L.usdtOnly)) + "</option>";
     CURRENCIES.forEach(function(code) {
       var off = !hasAnySource(code) || state.loaded && !available(code);
-      html += '<option value="' + code + '"' + (code === cur ? " selected" : "") + (off ? " disabled" : "") + ">" + esc(code + (off ? " \u2013 " + L.unavailable : "")) + "</option>";
+      var full = code + (off ? " \u2013 " + L.unavailable : "");
+      var label = short ? code : full;
+      html += '<option value="' + code + '"' + (code === cur ? " selected" : "") + (off ? " disabled" : "") + (label !== full ? ' title="' + esc(full) + '" aria-label="' + esc(full) + '"' : "") + ">" + esc(label) + "</option>";
     });
     return html;
+  }
+  function syncShortTitle(sel) {
+    var cur = sel.value;
+    var off = cur && cur !== "USDT" && (!hasAnySource(cur) || state.loaded && !available(cur));
+    sel.title = L.pick + (cur ? ": " + (cur === "USDT" ? L.usdtOnly : cur + (off ? " \u2013 " + L.unavailable : "")) : "");
   }
   function syncPickers() {
     pickers = pickers.filter(function(p) {
@@ -721,6 +728,7 @@
       var focused = document.activeElement === p.el;
       if (focused) return;
       p.el.innerHTML = optionsHtml(p.short);
+      if (p.short) syncShortTitle(p.el);
     });
   }
   function bindSelect(sel, short) {
@@ -731,6 +739,12 @@
     sel.addEventListener("blur", function() {
       syncPickers();
     });
+    if (short) {
+      syncShortTitle(sel);
+      sel.addEventListener("change", function() {
+        syncShortTitle(sel);
+      });
+    }
     pickers.push({ el: sel, short });
     return sel;
   }
@@ -786,7 +800,7 @@
     });
     document.body.insertBefore(bar, document.body.firstChild);
   }
-  var CSS = ".lw-fx{display:block;font-size:12px;color:var(--muted,#93A2C0);font-weight:400;line-height:1.35}.lw-fx-rate{font-size:12px;color:var(--muted,#93A2C0);margin:8px 0 0;overflow-wrap:anywhere}.lw-fx-rate.stale{color:var(--warn,#F59E0B)}.lw-fx-notice{font-size:12px;color:var(--ink,#E6ECF7);background:var(--panel2,#16213A);border:1px solid var(--line,#24314F);border-radius:8px;padding:6px 8px;margin:6px 0 0;display:flex;gap:8px;align-items:center;flex-wrap:wrap}.lw-fx-notice button{border:1px solid var(--line,#24314F);background:var(--bg,#0B1220);color:var(--ink,#E6ECF7);border-radius:6px;padding:2px 10px;min-height:28px;cursor:pointer;font:600 12px Inter,system-ui,sans-serif}.lw-cur-label{margin-inline-start:6px}.lw-cur-select{max-width:120px}@media (max-width:760px){.lw-cur-select{max-width:min(30vw,110px)}.lang-select{max-width:min(40vw,160px)}header .lang.lw-has-cur{display:grid;grid-template-columns:auto auto;justify-content:end;align-items:center;row-gap:6px}header .lang.lw-has-cur .lw-cur-label{grid-row:2;grid-column:1/-1;justify-self:end;margin-inline-start:0}}.lw-cur-card{display:flex;flex-direction:column;gap:6px;font-size:14px;color:var(--muted,#93A2C0);max-width:360px}.lw-cur-full{background:var(--bg,#0B1220);border:1px solid var(--line,#24314F);border-radius:9px;color:var(--ink,#E6ECF7);padding:8px 10px;min-height:44px;font:inherit;max-width:100%}.lw-fx-small{font-size:12px;color:var(--muted,#93A2C0);margin:6px 0 0}.lw-cur-prompt{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;padding:10px 16px;background:#16213A;border-bottom:1px solid #24314F;color:#E6ECF7;font:14px/1.4 Inter,system-ui,sans-serif}.lw-cur-prompt select{flex:0 1 auto}";
+  var CSS = ".lw-fx{display:block;font-size:12px;color:var(--muted,#A1AAA3);font-weight:400;line-height:1.35}.lw-fx-rate{font-size:12px;color:var(--muted,#A1AAA3);margin:8px 0 0;overflow-wrap:anywhere}.lw-fx-rate.stale{color:var(--warn,#F59E0B)}.lw-fx-notice{font-size:12px;color:var(--ink,#E4E8E5);background:var(--panel2,#1B2420);border:1px solid var(--line,#2A3630);border-radius:8px;padding:6px 8px;margin:6px 0 0;display:flex;gap:8px;align-items:center;flex-wrap:wrap}.lw-fx-notice button{border:1px solid var(--line,#2A3630);background:var(--bg,#101412);color:var(--ink,#E4E8E5);border-radius:6px;padding:2px 10px;min-height:28px;cursor:pointer;font:600 12px Inter,system-ui,sans-serif}.lw-cur-label{margin-inline-start:6px}.lw-cur-select{max-width:96px}.lw-cur-card{display:flex;flex-direction:column;gap:6px;font-size:14px;color:var(--muted,#A1AAA3);max-width:360px}.lw-cur-full{background:var(--bg,#101412);border:1px solid var(--line,#2A3630);border-radius:9px;color:var(--ink,#E4E8E5);padding:8px 10px;min-height:44px;font:inherit;max-width:100%}.lw-fx-small{font-size:12px;color:var(--muted,#A1AAA3);margin:6px 0 0}.lw-cur-prompt{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;padding:10px 16px;background:#1B2420;border-bottom:1px solid #2A3630;color:#E4E8E5;font:14px/1.4 Inter,system-ui,sans-serif}.lw-cur-prompt select{flex:0 1 auto}";
   function injectCss() {
     if (document.getElementById("lwFxCss")) return;
     var st = document.createElement("style");

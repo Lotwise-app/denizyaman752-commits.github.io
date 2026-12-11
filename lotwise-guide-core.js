@@ -722,12 +722,12 @@ var LotwiseGuideCore = (function() {
     "7.4": "calc"
   };
   var FEATURE_PATH = {
-    calc: "",
+    calc: "calculator/",
     practice: "trade/",
     replay: "trade/#replay",
     chartTools: "trade/",
     overlay: "trade/?mode=replay&learn=1",
-    atr: "#pro",
+    atr: "calculator/#pro",
     markets: "markets/",
     proFunding: "pro/#funding",
     proCorr: "pro/#corr",
@@ -740,7 +740,7 @@ var LotwiseGuideCore = (function() {
     news: "news/",
     pro: "pro/",
     learn: "learn/",
-    proCalc: "#pro",
+    proCalc: "calculator/#pro",
     proJournal: "journal/#pro",
     myData: "#my-data"
   };

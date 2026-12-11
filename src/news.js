@@ -134,7 +134,8 @@
   }
 
   async function loadNews() {
-    var res = await fetch("/data/news.json", { cache: "no-store" });
+    var ST = root.LotwiseState;
+    var res = ST ? await ST.fetchTimeout("/data/news.json", { cache: "no-store" }, 10000) : await fetch("/data/news.json", { cache: "no-store" });
     if (!res.ok) throw new Error("news fetch " + res.status);
     return res.json();
   }
@@ -148,18 +149,28 @@
     var topicSel = document.getElementById("newsTopic");
     var langSel = document.getElementById("newsLangFilter");
     var payload = null;
+    var ST = root.LotwiseState;
+    if (errEl) errEl.hidden = true;
+    if (ST) listEl.innerHTML = ST.loadingHtml(tNews("loading"));
     try {
       payload = await loadNews();
     } catch (e) {
-      if (errEl) {
-        errEl.hidden = false;
-        errEl.textContent = tNews("loadFail");
+      if (ST) {
+        ST.show(listEl, "error", { onRetry: bootPage });
+      } else {
+        if (errEl) {
+          errEl.hidden = false;
+          errEl.textContent = tNews("loadFail");
+        }
+        listEl.innerHTML = "";
       }
-      listEl.innerHTML = "";
       return;
     }
     if (staleEl) {
-      staleEl.hidden = !isStale(payload.fetchedAt);
+      var old = isStale(payload.fetchedAt);
+      staleEl.hidden = !old;
+      var ts = Date.parse(payload.fetchedAt);
+      if (old && ST && isFinite(ts)) staleEl.textContent = tNews("stale") + " · " + ST.t("stale", { time: ST.fmtTime(ts) });
     }
     function refresh() {
       var topic = topicSel ? topicSel.value : "";
@@ -175,8 +186,8 @@
       var items = filterItems(payload.items || [], { langs: langs, topic: topic });
       renderList(listEl, items, Date.now());
     }
-    if (topicSel) topicSel.addEventListener("change", refresh);
-    if (langSel) langSel.addEventListener("change", refresh);
+    if (topicSel) topicSel.onchange = refresh;
+    if (langSel) langSel.onchange = refresh;
     refresh();
   }
 

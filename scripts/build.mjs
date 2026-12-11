@@ -13,6 +13,7 @@ import path from "node:path";
 import { spawnSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
 import { LOCALES, PAGE_SPECS, localizeHtml, localeOutRel } from "./localize.mjs";
+import { applyChrome } from "./chrome.mjs";
 import { writeSearchData } from "./gen-search-index.mjs";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -92,6 +93,10 @@ function buildHtml(srcFile) {
   text = text.replace(/<script>([\s\S]*?)<\/script>/g, (_m, code) => {
     return "<script>\n" + lower(code) + "</script>";
   });
+  const spec = PAGE_SPECS.find((p) => p.src === rel);
+  text = applyChrome(text, spec
+    ? { key: spec.key, srcRel: spec.src, enPath: spec.enPath, lang: "en" }
+    : { key: "", srcRel: rel, enPath: "/" + rel.replace(/index\.html$/, "").split(path.sep).join("/"), lang: "en" });
   text = bustLocalScripts(text);
   fs.writeFileSync(outFile, BANNER_HTML + text);
 }

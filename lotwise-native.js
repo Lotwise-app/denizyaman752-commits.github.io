@@ -29,7 +29,7 @@
     var S = plugin("StatusBar");
     if (!S) return;
     try {
-      if (S.setBackgroundColor) await S.setBackgroundColor({ color: "#0B1220" });
+      if (S.setBackgroundColor) await S.setBackgroundColor({ color: "#101412" });
       if (S.setStyle) await S.setStyle({ style: "DARK" });
       if (S.show) await S.show();
     } catch (e) {
