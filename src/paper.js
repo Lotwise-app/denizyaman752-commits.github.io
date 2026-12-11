@@ -464,14 +464,27 @@ var Paper = (function () {
   }
   function pairLabel(exId, base) {
     var e = EXCHANGES[exId];
+    if (e && e.cfd) return base;
     var q = (e && e.quote) || "USDT";
     return base + "/" + q;
   }
   function chartTitle(exId, base, tf) {
     var e = EXCHANGES[exId];
     var name = (e && e.name) || exId;
+    if (e && e.cfd) {
+      var src = e.source ? e.source(base) : null;
+      return name + " · " + base + " CFD" + (src ? " (" + src.name + ")" : "") + " · " + tf;
+    }
     return name + " · " + pairLabel(exId, base) + " Perpetual · " + tf;
   }
+  /* CFD / forex brokers (v3.1.0): registered only on pages that load the broker profiles, never in EXCHANGE_ORDER. */
+  var CFD_ORDER = [];
+  function registerCfd(id, venue) {
+    EXCHANGES[id] = venue;
+    if (CFD_ORDER.indexOf(id) < 0) CFD_ORDER.push(id);
+    return venue;
+  }
+  function isCfd(exId) { var e = EXCHANGES[exId]; return !!(e && e.cfd); }
   function nextHourMs(now) {
     now = now == null ? Date.now() : now;
     return Math.floor(now / 3600000) * 3600000 + 3600000;
@@ -528,12 +541,37 @@ var Paper = (function () {
     return buy ? Dd(price).mul(ONE.add(s)) : Dd(price).mul(ONE.sub(s));
   }
 
+  /* ---- CFD / forex (v3.1.0): o.cfd = { contract, half, slip, qc, commUnit, commRate, levMax, stopOut } ----
+     half = half the simulated spread (price), slip = slippage (price), qc = quote → account currency,
+     commUnit = commission per unit and side (account currency), commRate = commission per side as share of notional.
+     Long buys at ask (mid + half) and sells at bid (mid − half); Short the other way round. */
+  function cfdComm(cfd, q, price) {
+    return q.mul(cfd.commUnit || "0").add(q.mul(price).mul(cfd.qc).mul(cfd.commRate || "0"));
+  }
+  function cfdEntry(side, mid, cfd, market) {
+    var adj = Dd(cfd.half).add(market ? cfd.slip || "0" : "0");
+    return isLong(side) ? Dd(mid).add(adj) : Dd(mid).sub(adj);
+  }
+  function cfdExitSide(side, mid, cfd) { return isLong(side) ? Dd(mid).sub(cfd.half) : Dd(mid).add(cfd.half); }
+  function cfdSlipExit(side, px, cfd) { return isLong(side) ? Dd(px).sub(cfd.slip || "0") : Dd(px).add(cfd.slip || "0"); }
+  /* Stop-out (cross margin): equity = cash + margin + P&L falls to stopOut × margin. Price on the closing side. */
+  function cfdLiq(side, entry, q, cfd, cashAfter, margin) {
+    var buf = Dd(cashAfter).add(margin).sub(Dd(cfd.stopOut || "0.5").mul(margin));
+    var d = buf.div(q.mul(cfd.qc));
+    var x = isLong(side) ? Dd(entry).sub(d) : Dd(entry).add(d);
+    return x.lt(ZERO) ? ZERO : x;
+  }
+  function shiftCandle(c, by) {
+    return { o: Dd(c.o).add(by).toPlain(), h: Dd(c.h).add(by).toPlain(), l: Dd(c.l).add(by).toPlain(), c: Dd(c.c).add(by).toPlain(), t: c.t };
+  }
+
   /* Checks an order before it is placed. Returns { margin, liq } or throws a CalcError with a code. */
   function checkOrder(st, o, refPrice) {
     if (st.position) err("POSITION_OPEN");
     if (st.orders.length) err("ORDER_PENDING");
     var q = Dd(o.qty), lev = Dd(o.lev || "1"), p = Dd(refPrice);
     if (q.le(ZERO)) err("QTY");
+    if (o.cfd) return checkCfdOrder(st, o, q, lev, p);
     if (lev.lt(ONE) || lev.gt(Dd("125"))) err("LEVERAGE");
     if (o.spec && o.spec.minQty && q.lt(o.spec.minQty)) err("MIN_QTY");
     if (o.spec && o.spec.minNotional && q.mul(p).lt(o.spec.minNotional)) err("MIN_NOTIONAL");
@@ -547,8 +585,24 @@ var Paper = (function () {
     if (margin.add(fee).gt(st.cash)) err("CASH");
     return { margin: margin, liq: liq };
   }
+  function checkCfdOrder(st, o, q, lev, p) {
+    var cfd = o.cfd, L = isLong(o.side);
+    if (lev.lt(ONE) || lev.gt(Dd(cfd.levMax || "30"))) err("LEVERAGE");
+    if (o.spec && o.spec.minQty && q.lt(o.spec.minQty)) err("MIN_QTY");
+    if (o.spec && o.spec.step && !q.floorToStep(o.spec.step).sub(q).isZero()) err("STEP");
+    if (o.sl) { if (L ? !Dd(o.sl).lt(p) : !Dd(o.sl).gt(p)) err(L ? "SL_LONG" : "SL_SHORT"); }
+    if (o.tp) { if (L ? !Dd(o.tp).gt(p) : !Dd(o.tp).lt(p)) err(L ? "TP_LONG" : "TP_SHORT"); }
+    var entry = o.type === "limit" ? p : cfdEntry(o.side, p, cfd, true);
+    var margin = q.mul(entry).mul(cfd.qc).div(lev);
+    var fee = cfdComm(cfd, q, entry);
+    if (margin.add(fee).gt(st.cash)) err("CASH");
+    var liq = cfdLiq(o.side, entry, q, cfd, Dd(st.cash).sub(margin).sub(fee), margin);
+    if (o.sl && (L ? Dd(o.sl).le(liq) : Dd(o.sl).ge(liq))) err("SL_BEYOND_LIQ");
+    return { margin: margin, liq: liq, fee: fee, entry: entry };
+  }
 
   function openPosition(st, o, fillPrice, time, maker) {
+    if (o.cfd) return openCfdPosition(st, o, fillPrice, time);
     var q = Dd(o.qty), lev = Dd(o.lev || "1"), fp = Dd(fillPrice);
     var margin = q.mul(fp).div(lev);
     var fee = q.mul(fp).mul(pct(maker ? st.settings.makerFee : st.settings.takerFee));
@@ -561,6 +615,24 @@ var Paper = (function () {
       plannedRisk: o.sl ? plannedRisk(o.side, q, fp, Dd(o.sl), st.settings).toPlain() : null, uncertain: false };
     return st.position;
   }
+  function openCfdPosition(st, o, fillPrice, time) {
+    var cfd = o.cfd, q = Dd(o.qty), lev = Dd(o.lev || "1"), fp = Dd(fillPrice);
+    var margin = q.mul(fp).mul(cfd.qc).div(lev);
+    var fee = cfdComm(cfd, q, fp);
+    st.cash = Dd(st.cash).sub(margin).sub(fee).toPlain();
+    st.seq += 1;
+    st.position = { id: st.seq, side: o.side, qty: q.toPlain(), entry: fp.toPlain(), lev: lev.toPlain(), margin: margin.toPlain(),
+      sl: o.sl || null, tp: o.tp || null, liq: cfdLiq(o.side, fp, q, cfd, st.cash, margin).toPlain(),
+      entryFee: fee.toPlain(), entryRate: "cfd", funding: "0",
+      openTime: time, symbol: o.symbol || "", exchange: o.exchange || "", mode: o.mode || "",
+      plannedRisk: o.sl ? cfdPlannedRisk(o.side, q, fp, Dd(o.sl), cfd).toPlain() : null, uncertain: false, cfd: cfd };
+    return st.position;
+  }
+  function cfdPlannedRisk(side, q, entry, sl, cfd) {
+    var exit = cfdSlipExit(side, sl, cfd);
+    var gross = (isLong(side) ? exit.sub(entry) : entry.sub(exit)).mul(q).mul(cfd.qc);
+    return gross.neg().add(cfdComm(cfd, q, entry)).add(cfdComm(cfd, q, exit));
+  }
   /* What the trader planned to lose at the stop incl. costs – used for the result in R. */
   function plannedRisk(side, q, entry, sl, settings) {
     var exit = slipped(side, sl, settings.slipBps, false);
@@ -571,13 +643,13 @@ var Paper = (function () {
   /* Market order at the current price. */
   function marketOrder(st, o, price, time) {
     checkOrder(st, o, price);
-    var fill = slipped(o.side, price, st.settings.slipBps, true);
+    var fill = o.cfd ? cfdEntry(o.side, price, o.cfd, true) : slipped(o.side, price, st.settings.slipBps, true);
     return openPosition(st, o, fill, time, false);
   }
   /* Limit order: waits until a candle reaches the price. Margin + fee stay reserved. */
   function limitOrder(st, o, time) {
     var chk = checkOrder(st, Object.assign({}, o, { type: "limit" }), o.price);
-    var fee = Dd(o.qty).mul(o.price).mul(pct(st.settings.makerFee));
+    var fee = o.cfd ? chk.fee : Dd(o.qty).mul(o.price).mul(pct(st.settings.makerFee));
     var reserved = chk.margin.add(fee);
     st.cash = Dd(st.cash).sub(reserved).toPlain();
     st.seq += 1;
@@ -605,7 +677,15 @@ var Paper = (function () {
   function closePosition(st, rawPrice, time, kind, uncertain) {
     var p = st.position; if (!p) err("NO_POSITION");
     var q = Dd(p.qty), entry = Dd(p.entry), margin = Dd(p.margin), exit, fee, gross, net;
-    if (kind === "LIQ") {
+    var cfd = p.cfd || null;
+    if (cfd) {
+      /* MANUAL / END get the mid price; SL / TP / LIQ get a price that is already on the closing side. */
+      if (kind === "MANUAL" || kind === "END") exit = cfdSlipExit(p.side, cfdExitSide(p.side, rawPrice, cfd), cfd);
+      else if (kind === "SL") exit = cfdSlipExit(p.side, rawPrice, cfd);
+      else exit = Dd(rawPrice);
+      gross = (isLong(p.side) ? exit.sub(entry) : entry.sub(exit)).mul(q).mul(cfd.qc);
+      fee = cfdComm(cfd, q, exit);
+    } else if (kind === "LIQ") {
       exit = Dd(p.liq); fee = ZERO; gross = margin.neg();     // whole isolated margin lost
     } else {
       var maker = kind === "TP";
@@ -621,6 +701,11 @@ var Paper = (function () {
       gross: gross.toPlain(), fees: fees.toPlain(), funding: funding.toPlain(), net: net.toPlain(),
       r: p.plannedRisk && Dd(p.plannedRisk).gt(ZERO) ? net.div(p.plannedRisk).toPlain() : null,
       sl: p.sl, tp: p.tp, uncertain: !!(uncertain || p.uncertain), note: "" };
+    if (cfd) {
+      tr.lots = q.div(cfd.contract).toPlain();
+      tr.spread = q.mul(cfd.half).mul("2").mul(cfd.qc).toPlain();
+      tr.cfd = { broker: cfd.broker || "", account: cfd.account || "" };
+    }
     st.trades.push(tr);
     st.position = null;
     return tr;
@@ -638,6 +723,7 @@ var Paper = (function () {
   /* Checks SL / TP / liquidation for an open position against one candle (o,h,l,c as strings). */
   function checkExits(st, c, time, sameCandleAsEntry) {
     var p = st.position; if (!p) return null;
+    if (p.cfd) c = shiftCandle(c, isLong(p.side) ? Dd(p.cfd.half).neg() : Dd(p.cfd.half));   // bid for Long, ask for Short
     var L = isLong(p.side), o = Dd(c.o), h = Dd(c.h), l = Dd(c.l);
     var sl = p.sl ? Dd(p.sl) : null, tp = p.tp ? Dd(p.tp) : null, liq = Dd(p.liq);
     var worse = function (a, b) { return L ? a.le(b) : a.ge(b); };   // a is at or beyond b against the trader
@@ -663,9 +749,16 @@ var Paper = (function () {
   function onCandle(st, c, time, opts) {
     opts = opts || {};
     var events = [];
+    if (opts.closed) {                                          // CFD market closed at the broker: no fills, no exits
+      st.equity.push([time, equity(st, c.c).toPlain()]);
+      if (st.equity.length > 5000) st.equity.splice(0, st.equity.length - 5000);
+      return [{ type: "CLOSED" }];
+    }
     // pending limit order
     if (!st.position && st.orders.length) {
-      var od = st.orders[0], L = isLong(od.side), lim = Dd(od.price), o = Dd(c.o), l = Dd(c.l), h = Dd(c.h), fill = null;
+      var od = st.orders[0], L = isLong(od.side), lim = Dd(od.price);
+      var oc = od.cfd ? shiftCandle(c, L ? Dd(od.cfd.half) : Dd(od.cfd.half).neg()) : c;   // ask for Long, bid for Short
+      var o = Dd(oc.o), l = Dd(oc.l), h = Dd(oc.h), fill = null;
       if (L ? o.le(lim) : o.ge(lim)) fill = o;                  // opened already better than the limit
       else if (L ? l.le(lim) : h.ge(lim)) fill = lim;           // touched during the candle
       if (fill) {
@@ -680,7 +773,7 @@ var Paper = (function () {
       var tr = checkExits(st, c, time, false);
       if (tr) events.push({ type: "CLOSE", trade: tr });
     }
-    if (opts.fundingRate != null && st.position) {
+    if (opts.fundingRate != null && st.position && !st.position.cfd) {
       var pay = applyFunding(st, opts.fundingRate, c.c);
       events.push({ type: "FUNDING", amount: pay });
     }
@@ -692,6 +785,7 @@ var Paper = (function () {
   function unrealized(st, price) {
     var p = st.position; if (!p) return ZERO;
     var q = Dd(p.qty), e = Dd(p.entry), x = Dd(price);
+    if (p.cfd) { x = cfdExitSide(p.side, x, p.cfd); return (isLong(p.side) ? x.sub(e) : e.sub(x)).mul(q).mul(p.cfd.qc); }
     return isLong(p.side) ? x.sub(e).mul(q) : e.sub(x).mul(q);
   }
   function equity(st, price) {
@@ -742,14 +836,15 @@ var Paper = (function () {
   };
   Replay.prototype.remaining = function () { return this._all.length - 1 - this.i; };
   /* step: reveals the next candle and runs the account against it. snapshot = JSON of the account before. */
-  Replay.prototype.step = function (st, tfMs, fundingList) {
+  /* isClosed(t): optional, true while the (CFD) market is closed at the candle's start time. */
+  Replay.prototype.step = function (st, tfMs, fundingList, isClosed) {
     if (!this.canStep()) return null;
     this._snapshots.push({ i: this.i, st: JSON.stringify(st) });
     if (this._snapshots.length > 1000) this._snapshots.shift();
     this.i += 1;
     var c = this._all[this.i], end = c.t + tfMs, rate = null;
     if (fundingList) fundingList.forEach(function (f) { if (f.t > c.t && f.t <= end) rate = rate === null ? Dd(f.rate) : rate.add(f.rate); });
-    return onCandle(st, c, end, { fundingRate: rate === null ? null : rate.toPlain() });
+    return onCandle(st, c, end, { fundingRate: rate === null ? null : rate.toPlain(), closed: isClosed ? !!isClosed(c.t) : false });
   };
   /* back: restores the account and position from before the last step. Returns the restored account or null. */
   Replay.prototype.back = function () {
@@ -823,6 +918,7 @@ var Paper = (function () {
     isExchangeBlocked: isExchangeBlocked, setExchangeBlocked: setExchangeBlocked,
     caps: caps, exchangeIds: exchangeIds, exchangeNames: exchangeNames,
     pairLabel: pairLabel, chartTitle: chartTitle, nextHourMs: nextHourMs,
+    CFD_ORDER: CFD_ORDER, registerCfd: registerCfd, isCfd: isCfd, cfdEntry: cfdEntry, cfdExitSide: cfdExitSide, cfdComm: cfdComm,
     BINANCE_BLOCKED_KEY: BINANCE_BLOCKED_KEY };
 })();
 if (typeof module !== "undefined") module.exports = Paper;

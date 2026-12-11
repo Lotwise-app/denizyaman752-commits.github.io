@@ -261,7 +261,8 @@ var LotwiseCfd = (function () {
       broker: spec.broker.id, account: spec.account.id, symbol: spec.sym.id,
       contract: contract.toPlain(), half: Dm(spec.spreadPrice).div("2").toPlain(),
       slip: Dm(present(slipUnits) ? slipUnits : "0").mul(spec.unit).toPlain(),
-      qc: qc.toPlain(), lev: spec.esma, stopOut: spec.stopOut && present(spec.stopOut.v) ? Dm(spec.stopOut.v).div("100").toPlain() : "0.5",
+      qc: qc.toPlain(), lev: spec.esma,
+      levMax: spec.brokerLev && present(spec.brokerLev.v) && Dm(spec.brokerLev.v).gt(spec.esma) ? spec.brokerLev.v : spec.esma, stopOut: spec.stopOut && present(spec.stopOut.v) ? Dm(spec.stopOut.v).div("100").toPlain() : "0.5",
       commUnit: "0", commRate: "0"
     };
     if (present(c.v) && !Dm(c.v).isZero()) {
