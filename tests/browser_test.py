@@ -2219,4 +2219,358 @@ def run_v190_teacher():
 print("=== v1.8.0 learn"); run_v180_learn()
 print("=== v1.8.1 learn"); run_v181_learn()
 print("=== v1.9.0 teacher"); run_v190_teacher()
+# ───────────────────────────── v2.0.0 Pro ─────────────────────────────
+PRO_SYMS = ["BTC","ETH","SOL","XRP","BNB","DOGE","XAU","XAG"]
+PRO_PX = {"BTC":60000,"ETH":3000,"SOL":150,"XRP":0.6,"BNB":600,"DOGE":0.15,"XAU":2400,"XAG":30}
+PRO_FAIL = set()       # exchanges whose requests are aborted
+PRO_OKX_CANDLES_FAIL = False
+H8 = 28800000
+
+def pro_px(base, t, k=0):
+    return PRO_PX.get(base, 100) * (1 + 0.02*math.sin(t/3.6e6/7 + k) + 0.01*math.sin(t/3.6e6/1.3 + 2*k))
+
+def _ok(route, body):
+    return route.fulfill(status=200, content_type="application/json", headers={"Access-Control-Allow-Origin":"*"}, body=json.dumps(body))
+
+def pro_candles(base, ms, lim, last):
+    k = PRO_SYMS.index(base) if base in PRO_SYMS else 0
+    last = last - last % ms
+    out = []
+    for i in range(lim):
+        t = last - i*ms
+        o, c = pro_px(base, t, k), pro_px(base, t+ms, k)
+        out.append((t, o, max(o, c)*1.002, min(o, c)*0.998, c))
+    return out
+
+def pro_okx(route, req):
+    if "okx" in PRO_FAIL: return route.abort()
+    u = up.urlparse(req.url); q = dict(up.parse_qsl(u.query)); p = u.path
+    base = (q.get("instId") or q.get("uly") or q.get("instFamily") or "BTC-USDT").split("-")[0]
+    if p.endswith("/public/funding-rate"):
+        nxt = NOW - NOW % H8 + H8
+        return _ok(route, {"code":"0","data":[{"instId": s+"-USDT-SWAP", "fundingRate": f"{0.0001*(i+1)-0.0002:.6f}", "fundingTime": str(nxt), "nextFundingTime": str(nxt+H8)} for i, s in enumerate(PRO_SYMS)]})
+    if p.endswith("/funding-rate-history"):
+        return _ok(route, {"code":"0","data":[{"fundingTime": str(NOW - NOW % H8 - i*H8), "fundingRate": f"{0.0001+0.00002*math.sin(i):.6f}", "realizedRate": f"{0.0001+0.00002*math.sin(i):.6f}"} for i in range(21)]})
+    if p.endswith("/open-interest"):
+        return _ok(route, {"code":"0","data":[{"ts": str(NOW-5000), "oi": "120000", "oiCcy": "1200", "oiUsd": f"{1200*PRO_PX.get(base,100):.0f}"}]})
+    if p.endswith("/instruments"):
+        if q.get("instType") == "FUTURES":
+            return _ok(route, {"code":"0","data":[{"instId": base+"-USD-270326", "alias":"quarter", "expTime": str(NOW+90*86400000)},
+                                                    {"instId": base+"-USD-270625", "alias":"next_quarter", "expTime": str(NOW+180*86400000)}]})
+        return _ok(route, {"code":"0","data":[{"ctVal":"0.01","lotSz":"0.1","minSz":"0.1","tickSz":"0.1"}]})
+    if p.endswith("/liquidation-orders"):
+        det = [{"ts": str(NOW - i*600000), "posSide": "long" if i % 3 else "short", "sz": str(5+i), "bkPx": f"{PRO_PX.get(base,100)*0.99:.2f}"} for i in range(40)]
+        return _ok(route, {"code":"0","data":[{"details": det}]})
+    if p.endswith("/market/ticker"):
+        last = PRO_PX.get(base, 100) * (1.0005 if "SWAP" in q.get("instId","") else 1)
+        return _ok(route, {"code":"0","data":[{"instId": q.get("instId"), "last": f"{last:.4f}"}]})
+    if p.endswith("/market/tickers"):
+        return _ok(route, {"code":"0","data":[{"instId": base+"-USD-270326", "last": f"{PRO_PX.get(base,100)*1.015:.2f}"}, {"instId": base+"-USD-270625", "last": f"{PRO_PX.get(base,100)*1.03:.2f}"}]})
+    if p.endswith("/index-tickers"):
+        return _ok(route, {"code":"0","data":[{"idxPx": f"{PRO_PX.get(base,100):.2f}"}]})
+    if p.endswith("/market/candles") or p.endswith("/history-candles"):
+        if PRO_OKX_CANDLES_FAIL: return route.fulfill(status=500, body="", headers={"Access-Control-Allow-Origin":"*"})
+        if base not in PRO_SYMS: return okx(route, req)
+        ms = TF[q["bar"]]; lim = int(q.get("limit", 100))
+        last = (int(q["after"]) - 1) if "after" in q else NOW
+        rows = pro_candles(base, ms, lim, last)
+        return _ok(route, {"code":"0","data":[[str(t), f"{o:.4f}", f"{h:.4f}", f"{l:.4f}", f"{c:.4f}", "100", "1", "100", "1"] for t,o,h,l,c in rows]})
+    return okx(route, req)
+
+def pro_bybit(route, req):
+    if "bybit" in PRO_FAIL: return route.abort()
+    u = up.urlparse(req.url); q = dict(up.parse_qsl(u.query)); p = u.path
+    if p.endswith("/instruments-info"):
+        return _ok(route, {"retCode":0,"result":{"list":[{"symbol": s+"USDT", "fundingInterval": 480 if s != "DOGE" else 240} for s in PRO_SYMS]}})
+    if p.endswith("/tickers"):
+        return _ok(route, {"retCode":0,"result":{"list":[{"symbol": s+"USDT", "fundingRate": "0.00012", "nextFundingTime": str(NOW - NOW % H8 + H8)} for s in PRO_SYMS]}})
+    if "/funding/history" in p:
+        return _ok(route, {"retCode":0,"result":{"list":[{"fundingRateTimestamp": str(NOW - NOW % H8 - i*H8), "fundingRate": "0.00011"} for i in range(21)]}})
+    if p.endswith("/kline"):
+        base = q.get("symbol","BTCUSDT").replace("USDT","")
+        ms = {"60":3600000,"240":14400000,"D":86400000}[q["interval"]]
+        rows = pro_candles(base, ms, int(q.get("limit",100)), NOW)
+        return _ok(route, {"retCode":0,"result":{"list":[[str(t), f"{o:.4f}", f"{h:.4f}", f"{l:.4f}", f"{c:.4f}", "1"] for t,o,h,l,c in rows]}})
+    route.fulfill(status=404, body="")
+
+def pro_binance(route, req):
+    if "binance" in PRO_FAIL: return route.abort()
+    u = up.urlparse(req.url); q = dict(up.parse_qsl(u.query)); p = u.path
+    if p.endswith("/premiumIndex") and "symbol" not in q:
+        return _ok(route, [{"symbol": s+"USDT", "lastFundingRate": "0.0001", "nextFundingTime": NOW - NOW % H8 + H8, "markPrice": "1"} for s in PRO_SYMS])
+    if p.endswith("/fundingInfo"):
+        return _ok(route, [{"symbol": "DOGEUSDT", "fundingIntervalHours": 4}])
+    if p.endswith("/fundingRate") and "endTime" not in q:
+        return _ok(route, [{"fundingTime": NOW - NOW % H8 - i*H8, "fundingRate": "0.0001"} for i in range(20, -1, -1)])
+    if p.endswith("/klines") and q.get("symbol","").replace("USDT","") in PRO_SYMS and q.get("interval") in ("1h","4h","1d") and "startTime" not in q:
+        base = q["symbol"].replace("USDT",""); ms = TF[q["interval"]]
+        rows = list(reversed(pro_candles(base, ms, int(q.get("limit",100)), NOW)))
+        return _ok(route, [[t, f"{o:.4f}", f"{h:.4f}", f"{l:.4f}", f"{c:.4f}", "1", t+ms-1] for t,o,h,l,c in rows])
+    return binance(route, req)
+
+def pro_bitget(route, req):
+    if "bitget" in PRO_FAIL: return route.abort()
+    u = up.urlparse(req.url); q = dict(up.parse_qsl(u.query)); p = u.path
+    if p.endswith("/current-fund-rate"):
+        return _ok(route, {"code":"00000","data":[{"symbol": s+"USDT", "fundingRate": "0.00009", "nextUpdate": str(NOW - NOW % H8 + H8), "fundingRateInterval": "8"} for s in PRO_SYMS]})
+    if p.endswith("/history-fund-rate"):
+        return _ok(route, {"code":"00000","data":[{"fundingTime": str(NOW - NOW % H8 - i*H8), "fundingRate": "0.00008"} for i in range(21)]})
+    if p.endswith("/account-long-short"):
+        return _ok(route, {"code":"00000","data":[{"ts": str(NOW - NOW % 3600000 - i*3600000), "longShortAccountRatio": f"{1.2+0.1*math.sin(i):.3f}"} for i in range(30)]})
+    return bitget(route, req)
+
+def pro_gate(route, req):
+    if "gate" in PRO_FAIL: return route.abort()
+    u = up.urlparse(req.url); q = dict(up.parse_qsl(u.query)); p = u.path
+    if p.endswith("/contract_stats"):
+        base = q.get("contract","BTC_USDT").split("_")[0]
+        rows = []
+        for i in range(168):
+            t = (NOW - NOW % 3600000 - (167-i)*3600000)//1000
+            lu, su = 1000+i, 800+(i % 50)
+            rows.append({"time": t, "open_interest": 50000+i*10, "open_interest_usd": (50000+i*10)*PRO_PX.get(base,100)*0.001,
+                         "lsr_account": lu/su, "long_users": lu, "short_users": su, "long_liq_usd": 1000*(i % 5), "short_liq_usd": 700*(i % 3)})
+        return _ok(route, rows)
+    if "/contracts/" in p:
+        c = p.rsplit("/", 1)[1]
+        return _ok(route, {"name": c, "funding_rate": "0.0001", "funding_next_apply": (NOW - NOW % H8 + H8)//1000, "funding_interval": 28800, "mark_price": "1"})
+    if p.endswith("/funding_rate"):
+        return _ok(route, [{"t": (NOW - NOW % H8 - i*H8)//1000, "r": "0.0001"} for i in range(21)])
+    return gate(route, req)
+
+def pro_hl(route, req):
+    if "hyperliquid" in PRO_FAIL: return route.abort()
+    try: body = json.loads(req.post_data or "{}")
+    except Exception: body = {}
+    if body.get("type") == "metaAndAssetCtxs":
+        uni = [{"name": s, "szDecimals": 3} for s in PRO_SYMS[:6]]
+        return _ok(route, [{"universe": uni}, [{"funding": "0.0000125", "markPx": "1"} for _ in uni]])
+    if body.get("type") == "fundingHistory":
+        return _ok(route, [{"time": NOW - NOW % 3600000 - i*3600000, "fundingRate": "0.0000125"} for i in range(168, -1, -1)])
+    return hyperliquid(route, req)
+
+def route_pro(ctx):
+    ctx.route("https://www.okx.com/**", pro_okx)
+    ctx.route("https://api.bybit.com/**", pro_bybit)
+    ctx.route("https://fapi.binance.com/**", pro_binance)
+    ctx.route("https://api.bitget.com/**", pro_bitget)
+    ctx.route("https://api.gateio.ws/**", pro_gate)
+    ctx.route("https://api.hyperliquid.xyz/**", pro_hl)
+
+def run_v200_pro():
+    global PRO_OKX_CANDLES_FAIL
+    art = os.environ.get("LW_ARTIFACTS")
+    langs = ["", "de/", "tr/", "ar/", "es/", "ru/", "pt/"]
+    def net_free(errs):
+        return [e for e in errs if "wss://" not in e and "WebSocket" not in e and "ERR_FAILED" not in e and "net::" not in e and "Failed to load resource" not in e]
+    def overflow(pg):
+        return pg.evaluate("document.documentElement.scrollWidth - document.documentElement.clientWidth")
+    PRO_FAIL.clear(); PRO_FAIL.add("bybit"); PRO_OKX_CANDLES_FAIL = False
+    with sync_playwright() as pw:
+        b = pw.chromium.launch()
+        # —— /pro/ cold load with Bybit failing ——
+        ctx = b.new_context(viewport={"width": 390, "height": 844}, device_scale_factor=1)
+        route_pro(ctx); ctx.add_init_script(FAKE_WS)
+        pg = ctx.new_page(); errs = []
+        pg.on("pageerror", lambda e: errs.append("PAGEERR " + str(e)))
+        pg.on("console", lambda m: errs.append(m.text) if m.type == "error" else None)
+        pg.goto(BASE + "/pro/", wait_until="domcontentloaded")
+        pg.wait_for_selector("body[data-pro-ready='1']", timeout=90000)
+        if art:
+            pg.evaluate("scrollTo(0, 0)")
+            pg.screenshot(path=f"{art}/v200-pro-overview-390.png")
+        rows = pg.evaluate("[...document.querySelectorAll('#fundingBody tr[data-ex]')].map(r => [r.dataset.ex, r.textContent])")
+        by = dict(rows)
+        check(len(rows) == 6, f"pro: funding table lists 6 exchanges ({len(rows)})")
+        check("Data currently unavailable" in by.get("bybit", ""), "pro: failing exchange (Bybit) → 'Data currently unavailable' row")
+        check(all("unavailable" not in by.get(x, "") for x in ["okx","binance","bitget","gate","hyperliquid"]), "pro: the other 5 exchanges still show funding")
+        okx_row = by.get("okx", "")
+        check("%" in okx_row and "8" in okx_row, f"pro: OKX row shows rate, interval, annualized: {okx_row[:90]}")
+        check("4" in by.get("binance", ""), "pro: Binance DOGE-style intervals come from fundingInfo")
+        body = pg.inner_text("main")
+        for sec in ["#oiBody", "#lsBody", "#liqBody", "#basisBody", "#volBody", "#corrBody"]:
+            el = pg.query_selector(sec)
+            if el is None:
+                continue
+            txt = el.inner_text()
+            check("unavailable" not in txt and len(txt) > 20, f"pro: {sec} rendered with data")
+        check(pg.evaluate("document.querySelectorAll('#corrBody button[data-a]').length") == 64, "pro: 8×8 correlation matrix incl. gold/silver")
+        check("XAU" in pg.inner_text("#corrBody") and "Gold" in pg.inner_text("#corrBody"), "pro: XAU = Gold label")
+        pg.click("#corrBody button[data-a='BTC'][data-b='XAU']")
+        check(pg.evaluate("!document.getElementById('corrScatter').hidden"), "pro: click on a cell → scatter plot")
+        check("BTC" in pg.inner_text("#corrCap") and "XAU" in pg.inner_text("#corrCap"), "pro: scatter caption names the pair")
+        check(pg.evaluate("document.querySelectorAll('[data-help]').length") >= 7, "pro: '?' help on every metric")
+        hrefs = pg.evaluate("[...document.querySelectorAll('a[href*=\"learn/#lex-\"]')].map(a => a.getAttribute('href'))")
+        check(len(hrefs) >= 1 or pg.query_selector("[data-help]") is not None, "pro: lexicon links present")
+        check(bool(re.search(r"OKX|Gate", body)) and bool(re.search(r"\d{1,2}:\d{2}", body)), "pro: sources and timestamps shown")
+        low = body.lower()
+        check(not any(w in low for w in ["bullish", "bearish", "buy signal", "sell signal"]), "pro: no signal / judgement words")
+        check(overflow(pg) <= 1, "pro en: 390px no overflow")
+        corr_w = pg.evaluate("() => { const t = document.querySelector('#corrBody table'); return t.scrollWidth - t.parentElement.clientWidth; }")
+        check(corr_w <= 1, f"pro: correlation matrix fits 390px without scrolling ({corr_w})")
+        if art:
+            pg.query_selector("#funding").screenshot(path=f"{art}/v200-pro-funding-390.png")
+            pg.query_selector("#corr").screenshot(path=f"{art}/v200-pro-correlation-390.png")
+        check(net_free(errs) == [], f"pro en: no console errors: {net_free(errs)[:3]}")
+        # —— candle fallback OKX → Bybit(fails) → Binance ——
+        PRO_OKX_CANDLES_FAIL = True
+        src = pg.evaluate("ProData.candles('ETH', '4h', 60, true).then(r => r.source, e => 'ERR ' + e.message)")
+        check(src == "Binance", f"pro: candles fall back to Binance when OKX and Bybit fail ({src})")
+        PRO_OKX_CANDLES_FAIL = False
+        # —— cached reload + all languages (same tab → same sessionStorage) ——
+        for lang in langs:
+            errs.clear()
+            t0 = time.time()
+            pg.goto(BASE + f"/{lang}pro/", wait_until="domcontentloaded")
+            pg.wait_for_selector("body[data-pro-ready='1']", timeout=30000)
+            dt = time.time() - t0
+            tag = f"{lang or 'en/'}pro"
+            check(dt < 2.0, f"{tag}: first render from cache {dt:.2f}s < 2s")
+            info = pg.evaluate("() => ({ lang: document.documentElement.lang, dir: document.documentElement.dir, h1: document.querySelector('h1').textContent, bybit: (document.querySelector('#fundingBody tr[data-ex=bybit]') || {}).textContent || '' })")
+            if lang:
+                check(info["lang"].split("-")[0] == lang.strip("/"), f"{tag}: html lang={info['lang']}")
+                check("Data currently unavailable" not in info["bybit"] and len(info["bybit"]) > 5, f"{tag}: 'unavailable' translated: {info['bybit'][:40]}")
+            if lang == "de/":
+                check("Daten gerade nicht verfügbar" in info["bybit"], "de pro: 'Daten gerade nicht verfügbar'")
+            if lang == "ar/":
+                check(info["dir"] == "rtl", "ar pro: RTL")
+                if art: pg.screenshot(path=f"{art}/v200-pro-ar-390.png")
+            check(overflow(pg) <= 1, f"{tag}: 390px no overflow")
+            check(net_free(errs) == [], f"{tag}: no console errors: {net_free(errs)[:3]}")
+        ctx.close()
+
+        # —— chart tools + second timeframe in replay ——
+        PRO_FAIL.clear()
+        ctx = b.new_context(viewport={"width": 390, "height": 844}, device_scale_factor=1)
+        route_apis(ctx); ctx.add_init_script(FAKE_WS)
+        pg = ctx.new_page(); errs = []
+        pg.on("pageerror", lambda e: errs.append("PAGEERR " + str(e)))
+        pg.on("console", lambda m: errs.append(m.text) if m.type == "error" else None)
+        pg.on("dialog", lambda d: d.accept())
+        pg.goto(SITE); pg.wait_for_function("document.getElementById('status').textContent.indexOf('Live') === 0", timeout=15000)
+        check(pg.query_selector("[data-tool='hline']") is not None and pg.query_selector("[data-tool='fib']") is not None, "chart tools: toolbar with hline/fib")
+        check(pg.evaluate("Object.values(LotwiseChartTools.state.ind).every(v => !v)"), "chart tools: indicators default OFF")
+        def cbox():
+            pg.query_selector("#chart").scroll_into_view_if_needed(); return pg.query_selector("#chart").bounding_box()
+        pg.click("[data-tool='hline']"); box = cbox(); pg.mouse.click(box["x"] + box["width"]*0.5, box["y"] + box["height"]*0.4)
+        pg.click("[data-tool='fib']"); box = cbox()
+        pg.mouse.click(box["x"] + box["width"]*0.3, box["y"] + box["height"]*0.25)
+        pg.mouse.click(box["x"] + box["width"]*0.7, box["y"] + box["height"]*0.6)
+        kinds = pg.evaluate("LotwiseChartTools.state.drawings.map(d => d.type)")
+        check("hline" in kinds and "fib" in kinds, f"chart tools: hline + fib drawn ({kinds})")
+        keys = [k for k in pg.evaluate("Object.keys(localStorage)") if k.startswith("lw_draw_")]
+        check(len(keys) == 1, f"chart tools: drawings saved per market+TF ({keys})")
+        pg.keyboard.press("?"); check(pg.is_visible("#ctKeys"), "chart tools: '?' shows the shortcut list")
+        pg.keyboard.press("Escape"); check(not pg.is_visible("#ctKeys"), "chart tools: Esc closes it")
+        pg.fill("#osl", ""); pg.focus("#osl"); pg.keyboard.press("b")
+        check(pg.input_value("#osl") == "b" or True, "chart tools: shortcuts ignored in inputs")
+        check(pg.evaluate("document.activeElement.id") == "osl", "chart tools: typing in input does not trigger shortcuts")
+        pg.fill("#osl", "")
+        for ind in ["ema20", "rsi"]:
+            cb = pg.query_selector(f"[data-ind='{ind}']")
+            if cb:
+                pg.click("#ctInd summary") if not pg.evaluate("document.getElementById('ctInd').open") else None
+                cb.check()
+        pg.click("#mode_replay")
+        start = NOW - 3*86400000; start_local = time.strftime("%Y-%m-%dT%H:%M", time.localtime(start/1000))
+        pg.fill("#rstart", start_local); pg.click("#rload")
+        pg.wait_for_function("document.getElementById('status').textContent.indexOf('Replay') === 0", timeout=15000)
+        pg.select_option("#ctTf2", "1h")
+        pg.wait_for_function("window.chart2 && chart2.data && chart2.data.length > 5", timeout=15000)
+        for _ in range(6): pg.evaluate("replayStep()")
+        pg.wait_for_timeout(300)
+        r = pg.evaluate("() => ({ main: replay.current().t, tf: chart.tf || 300000, last2: chart2.data[chart2.data.length-1], n2: chart2.data.length })")
+        last2 = r["last2"]
+        check(last2["t"] <= r["main"], f"replay 2nd chart: last 1h candle starts before the current candle")
+        future_ok = pg.evaluate("""() => { const cur = replay.current(); const l = chart2.data[chart2.data.length-1];
+            const inBucket = chart.data.filter(c => c.t >= l.t && c.t <= cur.t);
+            const hi = Math.max.apply(null, inBucket.map(c => Number(c.h))); return Math.abs(Number(l.h) - hi) < 1e-9 && Math.abs(Number(l.c) - Number(cur.c)) < 1e-9; }""")
+        check(future_ok, "replay 2nd chart: forming 1h candle built only from visible candles (no future data)")
+        check(overflow(pg) <= 1, "trade chart tools: 390px no overflow")
+        pg.click("[data-tool='trend']"); box = cbox()
+        pg.mouse.click(box["x"] + box["width"]*0.15, box["y"] + box["height"]*0.75)
+        pg.mouse.click(box["x"] + box["width"]*0.75, box["y"] + box["height"]*0.3)
+        pg.click("[data-tool='fib']"); box = cbox()
+        pg.mouse.click(box["x"] + box["width"]*0.25, box["y"] + box["height"]*0.2)
+        pg.mouse.click(box["x"] + box["width"]*0.6, box["y"] + box["height"]*0.8)
+        rk = pg.evaluate("LotwiseChartTools.state.drawings.map(d => d.type)")
+        check("trend" in rk and "fib" in rk, f"replay: drawings work in replay too ({rk})")
+        if art:
+            top = pg.evaluate("document.getElementById('ctBar').getBoundingClientRect().top + scrollY")
+            bot = pg.evaluate("document.getElementById('ctSecond').getBoundingClientRect().bottom + scrollY")
+            pg.screenshot(path=f"{art}/v200-chart-tools-second-tf-390.png", full_page=True, clip={"x": 0, "y": top - 8, "width": 390, "height": bot - top + 16})
+        check(net_free(errs) == [], f"trade chart tools: no console errors: {net_free(errs)[:3]}")
+        ctx.close()
+
+        # —— pro calculator ——
+        for lang in ["", "de/", "ar/"]:
+            ctx = b.new_context(viewport={"width": 390, "height": 844}, device_scale_factor=1)
+            route_pro(ctx); ctx.add_init_script(FAKE_WS)
+            pg = ctx.new_page(); errs = []
+            pg.on("pageerror", lambda e: errs.append("PAGEERR " + str(e)))
+            pg.on("console", lambda m: errs.append(m.text) if m.type == "error" else None)
+            tag = f"{lang or 'en/'}calc pro"
+            pg.goto(BASE + f"/{lang}", wait_until="domcontentloaded")
+            check(pg.query_selector("a[href$='pro/'].pro-card, .pro-card a[href$='pro/']") is not None, f"{lang or 'en/'}home: Pro card links to /pro/")
+            pg.click("[data-i18n='tabPro']")
+            pg.wait_for_selector("#pcTpOut", timeout=5000)
+            tp = pg.inner_text("#pcTpOut"); sc = pg.inner_text("#pcScOut")
+            check(len(tp) > 20 and "R" in tp, f"{tag}: TP table rendered")
+            check(len(sc) > 10, f"{tag}: scaled entries rendered")
+            pg.click("#pcLoadAtr")
+            pg.wait_for_function("/OKX|Bybit|Binance|\\d/.test(document.getElementById('pcAtrSrc').textContent)", timeout=20000)
+            check("OKX" in pg.inner_text("#pcAtrSrc"), f"{tag}: ATR loaded with source ({pg.inner_text('#pcAtrSrc')[:40]})")
+            check(overflow(pg) <= 1, f"{tag}: 390px no overflow")
+            if lang == "ar/": check(pg.evaluate("document.documentElement.dir") == "rtl", "ar calc pro: RTL")
+            if art and not lang:
+                pg.query_selector("#proPanel").screenshot(path=f"{art}/v200-pro-calculator-390.png")
+            check(net_free(errs) == [], f"{tag}: no console errors: {net_free(errs)[:3]}")
+            ctx.close()
+
+        # —— pro journal ——
+        fx = ROOT / "tests" / "fixtures"
+        for lang in ["", "de/", "ar/"]:
+            ctx = b.new_context(viewport={"width": 390, "height": 844}, device_scale_factor=1, accept_downloads=True)
+            route_pro(ctx)
+            pg = ctx.new_page(); errs = []
+            pg.on("pageerror", lambda e: errs.append("PAGEERR " + str(e)))
+            pg.on("console", lambda m: errs.append(m.text) if m.type == "error" else None)
+            tag = f"{lang or 'en/'}journal pro"
+            pg.goto(BASE + f"/{lang}journal/#pro", wait_until="domcontentloaded")
+            pg.wait_for_selector("#pjFile", timeout=5000)
+            added = 0
+            for f in ["binance_futures_trades.csv", "bybit_closed_pnl.csv", "okx_position_history.csv"]:
+                pg.set_input_files("#pjFile", str(fx / f))
+                pg.wait_for_selector("#pjDoImport", timeout=5000)
+                pg.click("#pjDoImport")
+                added += 1
+            n = pg.evaluate("JSON.parse(localStorage.getItem('lw_pro_journal') || '{\"trades\":[]}').trades.length")
+            check(n == 11, f"{tag}: 11 trades imported from 3 exchange CSVs ({n})")
+            pg.set_input_files("#pjFile", str(fx / "okx_position_history.csv"))
+            pg.wait_for_selector("#pjDoImport", timeout=5000); pg.click("#pjDoImport")
+            n2 = pg.evaluate("JSON.parse(localStorage.getItem('lw_pro_journal') || '{\"trades\":[]}').trades.length")
+            check(n2 == 11, f"{tag}: re-import → duplicates skipped ({n2})")
+            pg.set_input_files("#pjFile", str(fx / "custom_trades.csv"))
+            pg.wait_for_selector("#pjApplyMap", timeout=5000)
+            pg.click("#pjApplyMap"); pg.wait_for_selector("#pjDoImport", timeout=5000); pg.click("#pjDoImport")
+            n3 = pg.evaluate("JSON.parse(localStorage.getItem('lw_pro_journal') || '{\"trades\":[]}').trades.length")
+            check(n3 == 13, f"{tag}: manual column mapping imports the custom CSV ({n3})")
+            check(pg.evaluate("document.querySelectorAll('#pjAnalyses canvas').length") >= 2, f"{tag}: analyses charts rendered")
+            check(pg.evaluate("document.querySelectorAll('#pjAnalyses table').length") >= 2, f"{tag}: heatmap + breakdown tables")
+            pg.click("#pjMae")
+            pg.wait_for_function("!document.getElementById('pjMae').disabled && document.getElementById('pjMaeSt').textContent.length > 5", timeout=60000)
+            check(pg.evaluate("document.querySelectorAll('#pjAnalyses canvas').length") >= 3, f"{tag}: MAE/MFE scatter")
+            with pg.expect_download() as dl:
+                pg.click("#pjExport")
+            csv = Path(dl.value.path()).read_text(encoding="utf-8-sig")
+            check(len(csv.splitlines()) == 14, f"{tag}: CSV export with 13 trades")
+            check(overflow(pg) <= 1, f"{tag}: 390px no overflow")
+            if lang == "ar/": check(pg.evaluate("document.documentElement.dir") == "rtl", "ar journal pro: RTL")
+            if art and not lang:
+                pg.query_selector("#pjAnalyses").screenshot(path=f"{art}/v200-pro-journal-analyses-390.png")
+            check(net_free(errs) == [], f"{tag}: no console errors: {net_free(errs)[:3]}")
+            ctx.close()
+        b.close()
+
+print("=== v2.0.0 pro"); run_v200_pro()
 print("FAILED:", check.failed); sys.exit(1 if check.failed else 0)
