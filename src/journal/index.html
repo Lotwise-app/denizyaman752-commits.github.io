@@ -148,6 +148,7 @@ footer a{color:var(--ink)}
     <button type="button" data-tab="list" aria-selected="false" data-i18n="tabList">Trades</button>
     <button type="button" data-tab="stats" aria-selected="false" data-i18n="tabStats">Statistics</button>
     <button type="button" data-tab="guide" aria-selected="false" data-i18n="tabGuide">Psychology guide</button>
+    <button type="button" data-tab="pro" aria-selected="false" data-i18n="tabPro">Pro: import &amp; analysis</button>
   </div>
 
   <section id="panel_new">
@@ -244,6 +245,8 @@ footer a{color:var(--ink)}
     </div>
   </section>
 
+  <section id="panel_pro" hidden></section>
+
   <section id="panel_guide" class="guide card" hidden>
     <h2 data-i18n="g1h">Outcome bias</h2>
     <p data-i18n="g1p">A winning trade can still be a bad decision, and a losing trade can follow the plan. Judge the process (checklist, risk, wait for confirmation), not only the P&amp;L.</p>
@@ -294,6 +297,7 @@ const T = {
     tabList: "Trades",
     tabStats: "Statistics",
     tabGuide: "Psychology guide",
+    tabPro: "Pro: import & analysis",
     openedAt: "Date / time",
     exchange: "Exchange",
     market: "Market",
@@ -433,6 +437,7 @@ const T = {
     tabList: "Trades",
     tabStats: "Statistik",
     tabGuide: "Psychologie-Guide",
+    tabPro: "Pro: Import & Auswertung",
     openedAt: "Datum / Uhrzeit",
     exchange: "Börse",
     market: "Markt",
@@ -572,6 +577,7 @@ const T = {
     tabList: "İşlemler",
     tabStats: "İstatistik",
     tabGuide: "Psikoloji rehberi",
+    tabPro: "Pro: içe aktarma ve analiz",
     openedAt: "Tarih / saat",
     exchange: "Borsa",
     market: "Piyasa",
@@ -711,6 +717,7 @@ const T = {
     tabList: "الصفقات",
     tabStats: "الإحصاءات",
     tabGuide: "دليل علم النفس",
+    tabPro: "Pro: استيراد وتحليل",
     openedAt: "التاريخ / الوقت",
     exchange: "المنصة",
     market: "السوق",
@@ -872,6 +879,7 @@ const T = {
     tabList: "Operaciones",
     tabStats: "Estadísticas",
     tabGuide: "Guía de psicología",
+    tabPro: "Pro: importar y analizar",
     openedAt: "Fecha / hora",
     exchange: "Exchange",
     market: "Mercado",
@@ -1033,6 +1041,7 @@ const T = {
     tabList: "Сделки",
     tabStats: "Статистика",
     tabGuide: "Гид по психологии",
+    tabPro: "Pro: импорт и анализ",
     openedAt: "Дата / время",
     exchange: "Биржа",
     market: "Рынок",
@@ -1194,6 +1203,7 @@ const T = {
     tabList: "Trades",
     tabStats: "Estatísticas",
     tabGuide: "Guia de psicologia",
+    tabPro: "Pro: importar e analisar",
     openedAt: "Data / hora",
     exchange: "Exchange",
     market: "Mercado",
@@ -1738,7 +1748,8 @@ document.querySelectorAll("[data-side]").forEach(b => b.addEventListener("click"
 }));
 document.querySelectorAll(".tabs button").forEach(b => b.addEventListener("click", () => {
   document.querySelectorAll(".tabs button").forEach(x => x.setAttribute("aria-selected", String(x===b)));
-  ["new","list","stats","guide"].forEach(id => { $("#panel_"+id).hidden = b.dataset.tab !== id; });
+  ["new","list","stats","guide","pro"].forEach(id => { $("#panel_"+id).hidden = b.dataset.tab !== id; });
+  if (b.dataset.tab === "pro" && typeof LotwiseProJournalUI !== "undefined" && LotwiseProJournalUI) LotwiseProJournalUI.show();
   if (b.dataset.tab === "stats") renderStats();
   if (b.dataset.tab === "list") renderList();
 }));
@@ -1808,6 +1819,15 @@ $("#wipeBtn").onclick = () => {
 applyLang();
 restoreEquityField();
 }
+</script>
+<script src="../pro-i18n.js"></script>
+<script src="../pro-math.js"></script>
+<script src="../pro-data.js"></script>
+<script src="../pro-charts.js"></script>
+<script src="../pro-journal.js"></script>
+<script src="/journal/pro-journal-ui.js"></script>
+<script>
+if (location.hash === "#pro") { const pb = document.querySelector('.tabs [data-tab="pro"]'); if (pb) pb.click(); }
 </script>
 
 <script src="../lotwise-lang.js"></script>

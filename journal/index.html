@@ -149,6 +149,7 @@ footer a{color:var(--ink)}
     <button type="button" data-tab="list" aria-selected="false" data-i18n="tabList">Trades</button>
     <button type="button" data-tab="stats" aria-selected="false" data-i18n="tabStats">Statistics</button>
     <button type="button" data-tab="guide" aria-selected="false" data-i18n="tabGuide">Psychology guide</button>
+    <button type="button" data-tab="pro" aria-selected="false" data-i18n="tabPro">Pro: import &amp; analysis</button>
   </div>
 
   <section id="panel_new">
@@ -244,6 +245,8 @@ footer a{color:var(--ink)}
       <div id="breakdowns"></div>
     </div>
   </section>
+
+  <section id="panel_pro" hidden></section>
 
   <section id="panel_guide" class="guide card" hidden>
     <h2 data-i18n="g1h">Outcome bias</h2>
@@ -737,6 +740,7 @@ footer a{color:var(--ink)}
       tabList: "Trades",
       tabStats: "Statistics",
       tabGuide: "Psychology guide",
+      tabPro: "Pro: import & analysis",
       openedAt: "Date / time",
       exchange: "Exchange",
       market: "Market",
@@ -876,6 +880,7 @@ footer a{color:var(--ink)}
       tabList: "Trades",
       tabStats: "Statistik",
       tabGuide: "Psychologie-Guide",
+      tabPro: "Pro: Import & Auswertung",
       openedAt: "Datum / Uhrzeit",
       exchange: "B\xF6rse",
       market: "Markt",
@@ -1015,6 +1020,7 @@ footer a{color:var(--ink)}
       tabList: "\u0130\u015Flemler",
       tabStats: "\u0130statistik",
       tabGuide: "Psikoloji rehberi",
+      tabPro: "Pro: i\xE7e aktarma ve analiz",
       openedAt: "Tarih / saat",
       exchange: "Borsa",
       market: "Piyasa",
@@ -1154,6 +1160,7 @@ footer a{color:var(--ink)}
       tabList: "\u0627\u0644\u0635\u0641\u0642\u0627\u062A",
       tabStats: "\u0627\u0644\u0625\u062D\u0635\u0627\u0621\u0627\u062A",
       tabGuide: "\u062F\u0644\u064A\u0644 \u0639\u0644\u0645 \u0627\u0644\u0646\u0641\u0633",
+      tabPro: "Pro: \u0627\u0633\u062A\u064A\u0631\u0627\u062F \u0648\u062A\u062D\u0644\u064A\u0644",
       openedAt: "\u0627\u0644\u062A\u0627\u0631\u064A\u062E / \u0627\u0644\u0648\u0642\u062A",
       exchange: "\u0627\u0644\u0645\u0646\u0635\u0629",
       market: "\u0627\u0644\u0633\u0648\u0642",
@@ -1315,6 +1322,7 @@ footer a{color:var(--ink)}
       tabList: "Operaciones",
       tabStats: "Estad\xEDsticas",
       tabGuide: "Gu\xEDa de psicolog\xEDa",
+      tabPro: "Pro: importar y analizar",
       openedAt: "Fecha / hora",
       exchange: "Exchange",
       market: "Mercado",
@@ -1476,6 +1484,7 @@ footer a{color:var(--ink)}
       tabList: "\u0421\u0434\u0435\u043B\u043A\u0438",
       tabStats: "\u0421\u0442\u0430\u0442\u0438\u0441\u0442\u0438\u043A\u0430",
       tabGuide: "\u0413\u0438\u0434 \u043F\u043E \u043F\u0441\u0438\u0445\u043E\u043B\u043E\u0433\u0438\u0438",
+      tabPro: "Pro: \u0438\u043C\u043F\u043E\u0440\u0442 \u0438 \u0430\u043D\u0430\u043B\u0438\u0437",
       openedAt: "\u0414\u0430\u0442\u0430 / \u0432\u0440\u0435\u043C\u044F",
       exchange: "\u0411\u0438\u0440\u0436\u0430",
       market: "\u0420\u044B\u043D\u043E\u043A",
@@ -1637,6 +1646,7 @@ footer a{color:var(--ink)}
       tabList: "Trades",
       tabStats: "Estat\xEDsticas",
       tabGuide: "Guia de psicologia",
+      tabPro: "Pro: importar e analisar",
       openedAt: "Data / hora",
       exchange: "Exchange",
       market: "Mercado",
@@ -1810,9 +1820,10 @@ footer a{color:var(--ink)}
   }));
   document.querySelectorAll(".tabs button").forEach((b) => b.addEventListener("click", () => {
     document.querySelectorAll(".tabs button").forEach((x) => x.setAttribute("aria-selected", String(x === b)));
-    ["new", "list", "stats", "guide"].forEach((id) => {
+    ["new", "list", "stats", "guide", "pro"].forEach((id) => {
       $("#panel_" + id).hidden = b.dataset.tab !== id;
     });
+    if (b.dataset.tab === "pro" && typeof LotwiseProJournalUI !== "undefined" && LotwiseProJournalUI) LotwiseProJournalUI.show();
     if (b.dataset.tab === "stats") renderStats2();
     if (b.dataset.tab === "list") renderList2();
   }));
@@ -1894,6 +1905,18 @@ footer a{color:var(--ink)}
   };
   applyLang2();
   restoreEquityField2();
+}
+</script>
+<script src="../pro-i18n.js?v=da4dbdc2"></script>
+<script src="../pro-math.js?v=ce890884"></script>
+<script src="../pro-data.js?v=bb8fa558"></script>
+<script src="../pro-charts.js?v=7982c7a8"></script>
+<script src="../pro-journal.js?v=423ac579"></script>
+<script src="/journal/pro-journal-ui.js?v=fc3dfd8a"></script>
+<script>
+if (location.hash === "#pro") {
+  const pb = document.querySelector('.tabs [data-tab="pro"]');
+  if (pb) pb.click();
 }
 </script>
 

@@ -537,6 +537,26 @@ var ProData = (function() {
       return next(null);
     }, force);
   }
+  var HIST_BARS = [["5m", 3e5], ["15m", 9e5], ["1H", HOUR], ["4H", 4 * HOUR], ["1Dutc", DAY]];
+  function candlesRange(base, from, to) {
+    var span = Math.max(1, to - from), pick = HIST_BARS[HIST_BARS.length - 1];
+    for (var i = 0; i < HIST_BARS.length; i++) {
+      if (span / HIST_BARS[i][1] <= 96) {
+        pick = HIST_BARS[i];
+        break;
+      }
+    }
+    var inst = String(base).toUpperCase() + "-USDT-SWAP", ms = pick[1];
+    var key = "hc:" + inst + ":" + pick[0] + ":" + Math.floor(from / ms) + ":" + Math.floor(to / ms);
+    return cached(key, 24 * HOUR, function() {
+      return fetchJson("okx", "/api/v5/market/history-candles?instId=" + inst + "&bar=" + pick[0] + "&after=" + (Math.floor(to / ms) * ms + ms + 1) + "&limit=100").then(function(j) {
+        var rows = mapRows(okxData(j)).filter(function(c) {
+          return c.t + ms > from && c.t <= to;
+        });
+        return { data: { candles: rows, tfMs: ms, bar: pick[0] }, source: "OKX" };
+      });
+    });
+  }
   function requestLog() {
     return log.slice();
   }
@@ -571,6 +591,7 @@ var ProData = (function() {
     liquidations,
     basis,
     candles,
+    candlesRange,
     requestLog,
     clearCache
   };

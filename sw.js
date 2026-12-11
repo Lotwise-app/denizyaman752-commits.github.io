@@ -43,7 +43,7 @@ var PRECACHE = [
   "/pro/pro-app.js",
   "/pro-i18n.js?v=da4dbdc2",
   "/pro-math.js?v=ce890884",
-  "/pro-data.js?v=9bd8f679",
+  "/pro-data.js?v=bb8fa558",
   "/pro-charts.js?v=7982c7a8",
   "/pro-calc.js?v=0431b529",
   "/pro-calc-ui.js?v=21c36c6a",

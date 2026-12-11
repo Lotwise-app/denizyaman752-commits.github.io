@@ -130,7 +130,8 @@
     "invalid": "يرجى إدخال أرقام صالحة.",
     "importBad": "هذا الملف ليس تصديرًا ليومية Lotwise.",
     "langAria": "اللغة",
-    "noRuleBreaks": "لا مخالفات قواعد مسجّلة بعد"
+    "noRuleBreaks": "لا مخالفات قواعد مسجّلة بعد",
+    "tabPro": "Pro: استيراد وتحليل"
   },
   "es": {
     "navCalc": "Calculadora",
@@ -263,7 +264,8 @@
     "invalid": "Ingresa números válidos.",
     "importBad": "Este archivo no es una exportación del diario Lotwise.",
     "langAria": "Idioma",
-    "noRuleBreaks": "Aún no hay rupturas de reglas registradas"
+    "noRuleBreaks": "Aún no hay rupturas de reglas registradas",
+    "tabPro": "Pro: importar y analizar"
   },
   "ru": {
     "navCalc": "Калькулятор",
@@ -396,7 +398,8 @@
     "invalid": "Введите корректные числа.",
     "importBad": "Этот файл не экспорт журнала Lotwise.",
     "langAria": "Язык",
-    "noRuleBreaks": "Нарушений правил пока не зафиксировано"
+    "noRuleBreaks": "Нарушений правил пока не зафиксировано",
+    "tabPro": "Pro: импорт и анализ"
   },
   "pt": {
     "navCalc": "Calculadora",
@@ -529,6 +532,7 @@
     "invalid": "Digite números válidos.",
     "importBad": "Este arquivo não é uma exportação do diário Lotwise.",
     "langAria": "Idioma",
-    "noRuleBreaks": "Ainda não há quebras de regra registradas"
+    "noRuleBreaks": "Ainda não há quebras de regra registradas",
+    "tabPro": "Pro: importar e analisar"
   }
 }
