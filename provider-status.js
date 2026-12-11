@@ -1,7 +1,7 @@
 /* Generated from src/ – do not edit, run npm run build */
 var LotwiseProviderStatus = {
   "version": 1,
-  "tested": "2026-12-11T12:04:28Z",
+  "tested": "2026-12-11T12:10:45Z",
   "live": "2026-12-11T11:49:25Z",
   "suite": "tests/browser_v310.py",
   "features": [

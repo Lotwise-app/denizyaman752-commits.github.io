@@ -1,3 +1,102 @@
+## v3.1.0 – Brokers & markets
+
+Lotwise now covers CFD and forex practice next to crypto. CFD and forex brokers are **profiles with neutral reference prices** – Lotwise never connects to a broker, never sees an account and never sends an order. Every CFD price is labelled “Reference price (source X), not your broker's feed – spread/commission are simulated from the broker profile”. Lotwise is not affiliated with any broker or exchange.
+
+### Symbols across asset classes
+- 24 CFD/forex symbols: 12 forex pairs (EURUSD, GBPUSD, USDJPY, USDCHF, USDCAD, AUDUSD, EURGBP, EURJPY, EURCHF, EURAUD, EURCAD, AUDJPY), gold and silver, US and UK oil, US500, NAS100, JP225 and five US shares (AAPL, TSLA, NVDA, MSFT, AMZN).
+- Symbol search on `/trade/` across all providers: type “gold”, “eur” or “btc” and pick any crypto exchange or CFD broker that lists it. Keyboard friendly (arrows, Enter, Esc).
+- US30, GER40 and UK100 are not offered: no keyless public source could be verified. They are listed as missing on `/brokers/` instead of being approximated.
+
+### Broker profiles
+- IC Markets, Pepperstone, VT Markets, Exness, FP Markets and XM, each with two account types (`src/brokers-data.js`). Contract size, minimum lot, lot step, published spreads, commission per lot and side, leverage, stop-out level, account currencies and trading hours.
+- **Every value has a source URL and a check date.** Values we could not read on the broker's own pages are shown as “not verified” and never guessed; where a calculation needs one, a clearly labelled common default is used and named next to the result.
+- Not added because their data is not publicly readable: Admirals (HTTP 403), OANDA (tables filled by script), IG (login / region pages), Plus500 (HTTP 403).
+- Swap (overnight fee) is shown as “not modelled”.
+
+### Calculator: new “CFD / Forex” tab
+- Broker + account + symbol → lots, with exact decimal arithmetic throughout: contract size, pip/point value, conversion into the account currency, rounding down to the broker's minimum lot and step (and the real risk after rounding), margin by leverage (ESMA retail, broker maximum or custom), spread and commission in money and in R, loss at stop including costs, R:R and stop-out level.
+- Warnings when even the minimum lot exceeds the chosen risk, when a value is not verified, or when no spread is published (your own spread can be entered).
+- “Practise this trade” opens `/trade/` with broker, account, symbol, side, stop, target and lots filled in. Deep link: `/calculator/#cfd` and `?broker=&acct=&sym=&entry=&stop=…`.
+- The futures/crypto calculator and the Pro tab are unchanged.
+
+### Practice (`/trade/`): CFD paper trading
+- Pick a CFD broker in the exchange list: bid/ask from the profile spread (or your own spread per broker/account/symbol), commission per lot and side, slippage setting, lot sizing with the broker's min/step, trading hours (orders are refused while the broker is closed), separate virtual CFD accounts for Live and Replay.
+- Live: reference prices over WebSocket (Kraken v2 for forex, Hyperliquid xyz for everything else). Replay works on all CFD symbols (Kraken keeps the last 720 candles per timeframe, Hyperliquid xyz up to 5000).
+- Crypto practice is unchanged; the crypto accounts are not touched when you only use CFDs.
+- Fix: position buttons (close, edit SL/TP) acted on a stale account after stepping back in Replay.
+
+### New page `/brokers/` (7 languages)
+- Compatibility table for all 8 crypto exchanges and 6 CFD brokers × chart, timeframes, live updates, paper trading, replay, calculator, symbol search, trading hours and data source. ✅ works, ⚠️ works with limits (with the reason), ❌ not available, — not needed.
+- **The table is generated, not typed:** `tests/browser_v310.py` records a result per provider × feature against mocked prices (`tests/_results/providers.json`), `tests/live_sources_smoke.py` records one real request per data source (`tests/_live/sources.json`), and `scripts/provider-status.mjs` builds `provider-status.js` from both. It refuses to build if any test failed; `npm test` fails if the file is out of date.
+- Broker profiles with every source link and check date, the not-added brokers with reasons, data sources, and a not-affiliated note. Linked from the header “More” menu, the footer, Markets, the practice CFD info and the calculator. Sitemap and hreflang for all 7 languages.
+
+### Data sources
+All public, keyless and called directly from the browser (details in `docs/data-sources.md`):
+
+| Source | Used for | Live check |
+|---|---|---|
+| Kraken spot REST + WebSocket v2 | Forex reference prices, history, conversion | ✅ |
+| Hyperliquid `xyz` (HIP-3) REST + WebSocket | Metals, oil, indices, shares | ✅ |
+| Frankfurter (ECB) | Missing currency conversions (daily) | ✅ |
+| Pyth Benchmarks / Hermes | evaluated, not used (unreachable in the live check) | ❌ |
+| Pyth Pro | not used (needs an API key) | – |
+
+### Per-provider status (from the automated tests)
+
+| Provider | Chart | Timeframes | Live updates | Paper trading | Replay | Calculator | Symbol search | Trading hours | Data source (live check) |
+|---|---|---|---|---|---|---|---|---|---|
+| Binance | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | — | ⚠️ |
+| OKX | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | — | ✅ |
+| Bybit | ⚠️ | ✅ | ✅ | ✅ | ❌ | ✅ | ✅ | — | ✅ |
+| Bitget | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | — | ✅ |
+| Gate | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | — | ✅ |
+| MEXC | ⚠️ | ✅ | ✅ | ✅ | ❌ | ✅ | ✅ | — | ✅ |
+| BingX | ⚠️ | ✅ | ✅ | ✅ | ❌ | ✅ | ✅ | — | ✅ |
+| Hyperliquid | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | — | ✅ |
+| IC Markets | ⚠️ | ✅ | ✅ | ⚠️ | ⚠️ | ✅ | ✅ | ⚠️ | ✅ |
+| Pepperstone | ⚠️ | ✅ | ✅ | ⚠️ | ⚠️ | ✅ | ✅ | ⚠️ | ✅ |
+| VT Markets | ⚠️ | ✅ | ✅ | ⚠️ | ⚠️ | ✅ | ✅ | ⚠️ | ✅ |
+| Exness | ⚠️ | ✅ | ✅ | ⚠️ | ⚠️ | ✅ | ✅ | ⚠️ | ✅ |
+| FP Markets | ⚠️ | ✅ | ✅ | ⚠️ | ⚠️ | ✅ | ✅ | ⚠️ | ✅ |
+| XM | ⚠️ | ✅ | ✅ | ⚠️ | ⚠️ | ✅ | ✅ | ⚠️ | ✅ |
+
+Reasons for ⚠️/❌:
+- Data source (live check) – Binance: Live check failed from our test machine (Binance USDT-M REST, Binance WebSocket). This is often a regional block and may work for you.
+- Chart – Bybit, MEXC, BingX: Chart history is borrowed from OKX; live prices come from this exchange.
+- Replay – Bybit, MEXC, BingX: No public candle history from the browser, so Replay is off. Lotwise suggests another exchange.
+- Chart – IC Markets, Pepperstone, VT Markets, Exness, FP Markets, XM: Prices come from a neutral reference source, not from the broker.
+- Paper trading – IC Markets: Spread published for 4 of 24 symbols – the rest uses 0 or your own value.
+- Paper trading – IC Markets: Commission verified for 17 of 24 symbols – the rest uses 0 or your own value.
+- Replay – IC Markets, Pepperstone, VT Markets, Exness, FP Markets, XM: Forex replay only covers the last 720 candles per timeframe (Kraken).
+- Trading hours – IC Markets: Broker trading hours known for 19 of 24 symbols – common market hours for the rest.
+- Paper trading – Pepperstone: Spread published for 2 of 24 symbols – the rest uses 0 or your own value.
+- Paper trading – Pepperstone: Commission verified for 18 of 24 symbols – the rest uses 0 or your own value.
+- Trading hours – Pepperstone, VT Markets, Exness, FP Markets, XM: Broker trading hours known for 0 of 24 symbols – common market hours for the rest.
+- Paper trading – VT Markets, Exness: Spread published for 1 of 24 symbols – the rest uses 0 or your own value.
+- Paper trading – VT Markets: Commission verified for 16 of 24 symbols – the rest uses 0 or your own value.
+- Paper trading – Exness: Commission verified for 15 of 24 symbols – the rest uses 0 or your own value.
+- Paper trading – FP Markets: Spread published for 8 of 24 symbols – the rest uses 0 or your own value.
+- Paper trading – XM: Spread published for 0 of 24 symbols – the rest uses 0 or your own value.
+- Paper trading – XM: Commission verified for 0 of 24 symbols – the rest uses 0 or your own value.
+
+### Help, search and lexicon
+- Help answers (7 languages): which brokers are supported and whether prices are from my broker, how lots are calculated, how spread/commission/swap are handled, why a CFD order is refused (trading hours).
+- Global search: `/brokers/`, “CFD / forex calculator” and “Practise CFDs and forex”.
+- Lexicon A–Z (7 languages): Pip, Lot, Contract size, Spread, Commission, Swap, Margin, Trading hours.
+
+### Storage
+- New keys only: `lw_acc_cfd_live`, `lw_acc_cfd_replay` (virtual CFD accounts), `lw_cfd_spread` (your own spreads), `lw_cfd_calc` (calculator CFD tab). Existing keys and formats are unchanged; “My data” backup/restore includes the CFD accounts.
+- Service worker cache `lotwise-v3.1.0`; Kraken hosts are never cached.
+
+### Known limits
+- Reference prices are not a broker's quotes; spreads are taken from published (often minimum or average) values.
+- Swap and public holidays are not modelled. P&L conversion uses the current reference rate.
+- Bybit, MEXC and BingX have no public history from the browser, so Replay is not available there (unchanged).
+
+### Tests
+- New: `tests/brokers_data_test.js`, `tests/cfd_math_test.js`, `tests/cfd_paper_test.js`, `tests/refdata_test.js`, `tests/provider_status_test.mjs`, `tests/browser_v310.py` (every provider with mocked prices, closed markets, replay, calculator, search, `/brokers/` in 7 languages at 390/1440 px, RTL), `tests/live_sources_smoke.py` (one live request per source).
+- Existing suites green at 390/768/1440 px, Arabic RTL, no page errors.
+
 ## v3.0.0 – Design & navigation
 
 ### New corporate design on every page

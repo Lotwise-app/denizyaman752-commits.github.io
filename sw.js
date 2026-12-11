@@ -1,5 +1,5 @@
 /* Generated from src/ – do not edit, run npm run build */
-var CACHE = "lotwise-v3.0.0";
+var CACHE = "lotwise-v3.1.0";
 var PRECACHE = [
   "/",
   "/index.html",
@@ -54,10 +54,19 @@ var PRECACHE = [
   "/trade/chart-tools.js",
   "/lotwise-guide-i18n.js?v=c68c8bab",
   "/lotwise-guide-core.js?v=6bbbc1df",
-  "/lotwise-guide.js?v=486d3b82",
+  "/lotwise-guide.js?v=2ccb0489",
   "/search-data.js?v=28f47c18",
   "/datenschutz/",
   "/datenschutz/index.html",
+  "/brokers/",
+  "/brokers/index.html",
+  "/brokers-data.js?v=db393e20",
+  "/brokers-page.js?v=08b219e8",
+  "/provider-status.js?v=d99b39ad",
+  "/cfd-math.js?v=1268b85a",
+  "/cfd-i18n.js?v=43017e49",
+  "/cfd-calc-ui.js?v=8684987a",
+  "/refdata.js?v=6a98307b",
   "/engine.js?v=c8d100cb",
   "/paper.js?v=c738c915",
   "/migrate.js?v=76c3bda3",
@@ -111,6 +120,8 @@ var MARKET_HOSTS = [
   "open-api.bingx.com",
   "open-api-swap.bingx.com",
   "api.hyperliquid.xyz",
+  "api.kraken.com",
+  "ws.kraken.com",
   "embed.tawk.to",
   "cdn.jsdelivr.net"
 ];

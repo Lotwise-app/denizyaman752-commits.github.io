@@ -1,5 +1,5 @@
 /* Lotwise service worker – cache app shell; never cache market-data APIs. */
-var CACHE = "lotwise-v3.0.0";
+var CACHE = "lotwise-v3.1.0";
 var PRECACHE = [
   "/",
   "/index.html",
@@ -58,6 +58,15 @@ var PRECACHE = [
   "/search-data.js",
   "/datenschutz/",
   "/datenschutz/index.html",
+  "/brokers/",
+  "/brokers/index.html",
+  "/brokers-data.js",
+  "/brokers-page.js",
+  "/provider-status.js",
+  "/cfd-math.js",
+  "/cfd-i18n.js",
+  "/cfd-calc-ui.js",
+  "/refdata.js",
   "/engine.js",
   "/paper.js",
   "/migrate.js",
@@ -112,6 +121,8 @@ var MARKET_HOSTS = [
   "open-api.bingx.com",
   "open-api-swap.bingx.com",
   "api.hyperliquid.xyz",
+  "api.kraken.com",
+  "ws.kraken.com",
   "embed.tawk.to",
   "cdn.jsdelivr.net"
 ];
