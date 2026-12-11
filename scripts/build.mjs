@@ -68,6 +68,17 @@ function bustLocalScripts(html) {
       return `src=${q}${clean}?v=${hash}${q}`;
     });
     return `<script${next}>`;
+  }).replace(/<link\b([^>]*)>/gi, (tag, attrs) => {
+    if (!/\brel\s*=\s*["']stylesheet["']/i.test(attrs)) return tag;
+    const next = attrs.replace(/\bhref\s*=\s*(["'])([^"']+)\1/i, (m, q, href) => {
+      if (/^(https?:)?\/\//i.test(href) || href.startsWith("data:")) return m;
+      const clean = href.split("?")[0].split("#")[0];
+      if (!/\.css$/i.test(clean)) return m;
+      const hash = jsHashes.get(path.basename(clean));
+      if (!hash) throw new Error(`No content hash for local stylesheet: ${href}`);
+      return `href=${q}${clean}?v=${hash}${q}`;
+    });
+    return `<link${next}>`;
   });
 }
 
@@ -140,6 +151,7 @@ const htmlFiles = files.filter((f) => f.endsWith(".html"));
 const otherFiles = files.filter((f) => !f.endsWith(".js") && !f.endsWith(".html"));
 
 for (const f of jsFiles) buildJs(f);
+for (const f of otherFiles) if (f.endsWith(".css")) jsHashes.set(path.basename(f), shortHash(fs.readFileSync(f, "utf8")));
 for (const f of htmlFiles) buildHtml(f);
 for (const f of otherFiles) buildCopy(f);
 

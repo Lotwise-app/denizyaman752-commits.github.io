@@ -178,8 +178,15 @@ function checkCacheBust() {
       }
     }
     if (found === 0) fail(`${rel}: expected local <script src="…js?v=…"> tags`);
+    const css = text.match(/<link\b[^>]*rel=["']stylesheet["'][^>]*>/gi) || [];
+    css.forEach((tag) => {
+      const href = (tag.match(/href=["']([^"']+)["']/i) || [])[1] || "";
+      if (/^(https?:)?\/\//i.test(href)) fail(`${rel}: remote stylesheet ${href}`);
+      else if (!/\.css\?v=[0-9a-f]{8,}$/i.test(href)) fail(`${rel}: local stylesheet missing ?v=: ${href}`);
+    });
+    if (!/lotwise-theme\.css\?v=/.test(text)) fail(`${rel}: lotwise-theme.css missing`);
   }
-  console.log("OK: built HTML local scripts have ?v= cache-busting");
+  console.log("OK: built HTML local scripts and stylesheets have ?v= cache-busting");
 }
 
 function checkLocalePages() {
