@@ -12,6 +12,7 @@ from browser_currency import route_fx, fx_okx, run_v220_currency  # noqa: E402
 from browser_v300 import run_v300  # noqa: E402
 from browser_v310 import run_v310  # noqa: E402
 from browser_v320 import run_v320  # noqa: E402
+from browser_v330 import run_v330  # noqa: E402
 
 # Repo root = parent of tests/; serve built pages via a tiny local server
 ROOT = Path(__file__).resolve().parents[1]
@@ -1901,7 +1902,7 @@ def run_v180_learn():
     check((ROOT / "learn-math.js").is_file(), "learn-math.js built")
     sw = (ROOT / "sw.js").read_text()
     check("/learn/" in sw and "learn-math.js" in sw and "course-data.js" in sw, "SW precaches learn")
-    check("lotwise-v3.2.1" in sw, "SW cache lotwise-v3.2.1")
+    check("lotwise-v3.3.0" in sw, "SW cache lotwise-v3.3.0")
     langs = ["", "de/", "tr/", "ar/", "es/", "ru/", "pt/"]
     with sync_playwright() as pw:
         b = pw.chromium.launch()
@@ -3001,5 +3002,6 @@ with sync_playwright() as _pw:
     if _want("v3.1.0 brokers"): print("=== v3.1.0 brokers"); _safe(lambda: run_v310(_pw, BASE, check, route_apis, hyperliquid, FAKE_WS, ART_DIR))
 with sync_playwright() as _pw:
     if _want("v3.2.0 journal academy trust"): print("=== v3.2.0 journal academy trust"); _safe(lambda: run_v320(_pw, BASE, check, route_apis, hyperliquid, FAKE_WS, ART_DIR))
+    if _want("v3.3.0 knowledge"): print("=== v3.3.0 knowledge"); _safe(lambda: run_v330(_pw, BASE, check, route_apis, hyperliquid, FAKE_WS, ART_DIR))
 check(csp_harness.report() == 0, "no Content-Security-Policy violations during the whole suite")
 print("FAILED:", check.failed); sys.exit(1 if check.failed else 0)

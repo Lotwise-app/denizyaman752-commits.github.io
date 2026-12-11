@@ -238,7 +238,7 @@ var LotwiseGuideCore = (function() {
     if (k === "lw_journal" || k === "lw_journal_equity") return "journal";
     if (/^lw_acc_/.test(k)) return "practice";
     if (k === "lw_learn_plan") return "plan";
-    if (/^lw_learn_/.test(k)) return "learn";
+    if (/^lw_learn_/.test(k) || k === "lw_knowledge") return "learn";
     if (/^lw_draw_/.test(k) || /^lw_chart_/.test(k)) return "drawings";
     if (/^lw_teacher_/.test(k) || /^lw_task_/.test(k)) return "teacher";
     if (/^lw_pro_/.test(k)) return "pro";

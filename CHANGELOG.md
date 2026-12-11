@@ -1,3 +1,67 @@
+## v3.3.0 – Knowledge centre, part 1
+
+Lotwise v3.3.0 adds a knowledge centre with 24 full lessons in all 7 languages, explanations for trading terms directly where they are used, and a supply & demand drawing exercise in Replay. Nothing was removed; existing storage keys and formats are unchanged (one new additive key, `lw_knowledge`). The plan and inventory written before coding are in `docs/v330-plan.md`.
+
+### Knowledge centre
+- New hub `/knowledge/` (en “Knowledge”, de “Wissen”, tr “Bilgi Merkezi”, ar “مركز المعرفة”, es “Conocimiento”, ru “База знаний”, pt “Conhecimento”) and one page per lesson at `/knowledge/<slug>/`, each with canonical, hreflang and sitemap entries. Linked from the navigation (More → Knowledge), the footer and the Learn page.
+- 24 lessons in four areas:
+  - **Basics:** trading, exchange and broker; CFD; forex; cryptocurrencies; futures and perpetual futures; long and short; market price and order types.
+  - **Risk:** leverage, margin, liquidation, stop-loss, take-profit, risk per trade, risk/reward and R-multiple, position size, drawdown and risk of ruin.
+  - **Costs:** spread, commission and fees, pip and tick, lot and contract size, slippage, funding, swap and overnight fees.
+  - **Supply and demand zones**, built on the owner’s template.
+- Every lesson has a difficulty tag and, in this order, the sections definition, core idea, types, chart, steps, worked examples, phases, combination with other tools, common mistakes, risks and sources. The supply and demand lesson has all 11; the other lessons use the ones that apply, and at least six.
+- Tables (they turn into labelled rows on phones), own SVG figures drawn from candle data, and worked examples. Every example number is computed with the exact-decimal engine at build time, and the build fails if a number written in the text is wrong.
+- Live calculators in the lessons, for example position size, risk/reward, liquidation, margin, pip value, spread, commission, slippage, funding, swap, drawdown and the supply and demand plan. Switching Long/Short mirrors the stop and target, so the plan stays valid.
+- One quiz per area with six questions each, including at least two picture questions. The best result is kept.
+- A filter by difficulty, a “Mark as done” button and a progress bar on the hub.
+- Practice in Replay: lessons link to Replay with the market, timeframe and overlays preset.
+- Sources: every lesson lists regulator, exchange or broker documentation. No studies or hit rates are invented.
+
+### Supply and demand zones
+- New detector `LearnMath.findSupplyDemandZones` for drop-base-rally (DBR), rally-base-rally (RBR), rally-base-drop (RBD) and drop-base-drop (DBD) zones:
+  - a base of 1–3 small-body candles and a strong leg-out;
+  - flags for a fair value gap (FVG), a break of structure (BOS) and fresh / tested / used / broken zones;
+  - it never reads candles after the current Replay position.
+- The lesson presents zones as a reading of the chart, not a fact. It says that institutional orders are **not provable** from prices and that there is **no measured hit rate**. 1–2 % risk per trade is called a common guideline, not advice.
+- Worked examples:
+  - XAUUSD 1h zone 4040–4046 with a 1.5 buffer and target 4070: direct entry at 4046.0, stop 4038.5, 3.2R, 0.13 lot at 1 % of 10,000, loss at the stop 97.50.
+  - 15m confirmation entry at 4049: 2.0R.
+  - EURUSD: 0.55 lot, 49.50 at the stop, 2.0R.
+- **Drawing exercise in Replay** (BTC and US500): draw a rectangle with the chart’s rectangle tool, then press “Check my zone”. The box is compared with the detected zones with a 50 % overlap tolerance, and the feedback is one of match, too wide, too narrow, offset or miss. “Show the detected zone” draws its lines. Results are kept in `lw_knowledge`.
+- There is no keyless DAX/GER40 data source, so the index exercise uses US500, and the lesson explains why.
+
+### Terms where you need them
+- Term chips with accessible popovers:
+  - Calculator: pip, stop-loss, leverage, margin, lot, contract size, R:R, position size.
+  - Brokers: spread, commission, lot, margin, swap.
+  - Practice: fees, slippage, funding, liquidation.
+  - Journal statistics: R-multiple, drawdown, risk per trade.
+- Each popover has a short definition and a “Full lesson →” link. They open with the keyboard (Enter/Space), keep focus inside while open, close with Esc and return focus to the term. On phones they open as a bottom sheet. They work right-to-left and need no inline code under the CSP.
+
+### Search, help and Learn
+- Global search has a new “Lessons” group. The help assistant also answers from the lesson summaries, ranked below existing answers.
+- The Learn lexicon keeps all 47 terms. The 12 terms that now have a full lesson get a “Full lesson →” link, and Learn shows a card linking to the knowledge centre.
+- “My data” backups include `lw_knowledge` (category Learn), and `/storage/` lists it.
+
+### Fixes
+- The short (mirrored) version of the confirmation-entry figure now mirrors the zone, entry, stop and target too. Before, it reused the long levels.
+
+### Tests and CI
+- New `tests/knowledge_test.mjs`, about 270 checks:
+  - the content validator, and proof that it catches empty translations, forbidden phrases, missing sections or sources, and wrong numbers;
+  - every example and widget recomputed;
+  - hand-written checks of the headline numbers and the quiz answers;
+  - detector results on every lesson figure, a no-look-ahead check, and all exercise feedback cases;
+  - the backup roundtrip, and no forbidden phrases in any of the 175 rendered pages.
+- New Playwright section `v3.3.0 knowledge`:
+  - the hub and 24 lessons × 7 languages at 390 and 1440 px, with no page errors, no horizontal overflow and correct RTL;
+  - the filter, quiz scoring and best result, progress, the backup roundtrip and the widgets;
+  - popovers by keyboard and touch on all four pages in en/de/tr/ar;
+  - the drawing exercise (match and too wide) and the practice links;
+  - search and the lexicon links.
+- `scripts/check-sources.mjs` re-checks every source link in CI. 404/410 fail; timeouts and blocked requests are only reported.
+- Service worker cache `lotwise-v3.3.0`, with the knowledge files precached.
+
 ## v3.2.1 – Security hardening
 
 Lotwise v3.2.1 is a security release. It changes no features, storage keys or data formats; existing journals, practice accounts, Learn progress and backups keep working. Imported files are now cleaned before they are used, so a crafted file can no longer run code in the app.

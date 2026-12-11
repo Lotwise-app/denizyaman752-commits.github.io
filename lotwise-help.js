@@ -375,7 +375,8 @@
     limit = limit || 5;
     var data = typeof LOTWISE_HELP_DATA !== "undefined" ? LOTWISE_HELP_DATA : [];
     var ranked = data.map(function(e) {
-      return { entry: e, score: scoreEntry(withSynonyms(query), e) };
+      var w = typeof e.weight === "number" ? e.weight : 1;
+      return { entry: e, score: scoreEntry(withSynonyms(query), e) * w };
     }).filter(function(x) {
       return x.score >= 2.5;
     });

@@ -313,7 +313,9 @@
     limit = limit || 5;
     var data = typeof LOTWISE_HELP_DATA !== "undefined" ? LOTWISE_HELP_DATA : [];
     var ranked = data.map(function (e) {
-      return { entry: e, score: scoreEntry(withSynonyms(query), e) };
+      /* Knowledge-lesson entries carry weight < 1 so the hand-written answers win ties. */
+      var w = typeof e.weight === "number" ? e.weight : 1;
+      return { entry: e, score: scoreEntry(withSynonyms(query), e) * w };
     }).filter(function (x) { return x.score >= 2.5; });
     ranked.sort(function (a, b) { return b.score - a.score; });
     return ranked.slice(0, limit);

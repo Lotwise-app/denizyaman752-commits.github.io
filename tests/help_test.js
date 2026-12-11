@@ -264,5 +264,25 @@ function loadHelp(lang, opts) {
   ok(loadHelp("ru").LotwiseHelp.ask("сигнализация").type !== "refuse", "v3.2 ru: a longer word containing сигнал is not a signal request");
 }
 
+// v3.3: knowledge-centre lessons are indexed in every language
+{
+  const cases = [
+    ["en", "supply and demand zones", "kn-supply-demand-zones"],
+    ["de", "Angebots- und Nachfragezonen", "kn-supply-demand-zones"],
+    ["tr", "arz ve talep bölgeleri", "kn-supply-demand-zones"],
+    ["ar", "مناطق العرض والطلب", "kn-supply-demand-zones"],
+    ["es", "zonas de oferta y demanda", "kn-supply-demand-zones"],
+    ["ru", "зоны спроса и предложения", "kn-supply-demand-zones"],
+    ["pt", "zonas de oferta e demanda", "kn-supply-demand-zones"],
+    ["en", "market price and order types", "kn-market-price-order-types"],
+    ["de", "Marktpreis und Orderarten", "kn-market-price-order-types"],
+  ];
+  for (const [lang, q, id] of cases) {
+    const r = loadHelp(lang).LotwiseHelp.ask(q);
+    ok(r.type === "hit" && r.entry && r.entry.id === id, "v3.3 " + lang + " '" + q + "' → " + id + " (got " + (r.entry && r.entry.id) + ")");
+    ok(r.link && r.link.href.indexOf((lang === "en" ? "" : "/" + lang) + "/knowledge/") === 0, "v3.3 " + lang + " '" + q + "' links to the lesson");
+  }
+}
+
 console.log(passed + " passed, " + failed + " failed");
 process.exit(failed ? 1 : 0);

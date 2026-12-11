@@ -15,7 +15,7 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const OUT = path.resolve(process.argv[2] || path.join(ROOT, "_site"));
 
 export const SITE_DIRS = [
-  "about", "brokers", "calculator", "datenschutz", "faq", "journal", "kontakt", "learn", "legal",
+  "about", "brokers", "calculator", "datenschutz", "faq", "journal", "knowledge", "kontakt", "learn", "legal",
   "markets", "news", "pro", "storage", "teacher", "trade",
   "data", "fonts", "img", "vendor", ".well-known",
   ...LOCALES,

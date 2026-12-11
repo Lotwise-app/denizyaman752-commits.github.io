@@ -30,6 +30,8 @@ jobs:
         run: git diff --exit-code
       - name: News data passes the strict schema
         run: node scripts/news/validate-news.mjs data/news.json
+      - name: Knowledge lesson sources still exist (404/410 fail, other errors are reported only)
+        run: node scripts/check-sources.mjs
       - name: Pages artifact (allowlist) is complete
         run: node scripts/assemble-site.mjs /tmp/_site && node scripts/check-site.mjs /tmp/_site
       - name: Install Playwright (Chromium)

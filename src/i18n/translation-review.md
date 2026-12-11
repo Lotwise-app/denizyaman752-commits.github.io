@@ -2,6 +2,22 @@
 
 Honest flags for human review before shipping ar / es / ru / pt locales.
 
+## v3.3.0 Knowledge centre, part 1
+
+| Language | Key / area | Note |
+|----------|------------|------|
+| all | Lessons | 24 lessons written in simple language, with English technical terms in brackets where the local word is not common, e.g. «الرافعة المالية (Leverage)», «Kaldıraç (leverage)». The content is in `scripts/knowledge-content/*.mjs` (one object per text, 7 languages side by side). Please check that the terms read naturally and are used the same way in all lessons. |
+| all | Supply and demand | Editorial rule: zones are a *model / reading*. Every language must keep “not provable” and “no measured hit rate” (de „nicht beweisbar“, „keine gemessene Trefferquote“), and must not claim institutional buying, “trading with the banks” or higher win rates. 1–2 % risk is a “common guideline, not advice”. DBR/RBR/RBD/DBD, FVG and BOS stay in English. |
+| all | Wording | “guaranteed” is a forbidden word in the validator, in every language (garantiert, garantili, مضمون, garantizado, гарантирован, garantido). Guaranteed stops are described as “stops with a fixed execution price for an extra fee”. Please keep this when editing. |
+| all | Popovers | “Full lesson →”, “Terms”, “Close”, “Explain: {term}”. In ar the arrow is «←» (RTL). The definitions are short (one or two sentences); check that the formulas (lots × contract size × pip size, etc.) read correctly. |
+| all | Drawing exercise | The feedback texts (match / too wide / too narrow / offset / miss) are in `src/trade/sd-exercise.js`. “Proximal” and “distal” line are explained in words; please check they make sense to a beginner. |
+| de | Hub | „Wissen“ as the hub title; levels „Einsteiger / Fortgeschritten / Experte“; „Lektion als erledigt markieren“. |
+| tr | Hub | “Bilgi Merkezi”; levels “Başlangıç / Orta / İleri”. Informal “sen” like the rest of the site. |
+| ar | Layout | “مركز المعرفة”. Lesson pages are RTL; numbers, prices, formulas and symbols are wrapped LTR (`<code dir="ltr">`). Tables stack on phones with the column label per cell. Please check percent signs and minus signs (‎−50 %) render in the right order. |
+| es/pt | Terms | “Deslizamiento (slippage)”, “Derrapagem (slippage)”, “Apalancamiento / Alavancagem (leverage)”. pt uses Brazilian forms (“você”). |
+| ru | Terms | «Кредитное плечо (leverage)», «Проскальзывание (slippage)», «Фандинг»; “not advice” as «не совет». Please confirm «База знаний» as the hub title. |
+| all | Search / help | New “Lessons” group in search; help answers from the lesson summaries rank below the existing answers. Please flag everyday phrasings that should find a lesson but do not. |
+
 ## v3.2.0 Journal, academy, trust pages
 
 | Language | Key / area | Note |

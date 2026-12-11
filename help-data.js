@@ -6011,5 +6011,2744 @@ var LOTWISE_HELP_DATA = [
       "cfd-costs",
       "which-session"
     ]
+  },
+  {
+    "id": "kn-trading-exchange-broker",
+    "weight": 0.35,
+    "q": {
+      "en": "Trading, exchange and broker",
+      "de": "Trading, B\xF6rse und Broker",
+      "tr": "Trading, borsa ve arac\u0131 kurum",
+      "ar": "\u0627\u0644\u062A\u062F\u0627\u0648\u0644 \u0648\u0627\u0644\u0628\u0648\u0631\u0635\u0629 \u0648\u0627\u0644\u0648\u0633\u064A\u0637",
+      "es": "Trading, bolsa y br\xF3ker",
+      "ru": "\u0422\u0440\u0435\u0439\u0434\u0438\u043D\u0433, \u0431\u0438\u0440\u0436\u0430 \u0438 \u0431\u0440\u043E\u043A\u0435\u0440",
+      "pt": "Trading, bolsa e corretora"
+    },
+    "a": {
+      "en": "An exchange is the marketplace where orders are matched. A broker gives you access \u2013 it passes your order on or, as with most CFD brokers, is your counterparty itself.",
+      "de": "Eine B\xF6rse (Exchange) ist der Marktplatz, auf dem Orders zusammengef\xFChrt werden. Ein Broker gibt dir Zugang \u2013 er leitet deine Order weiter oder ist, wie bei den meisten CFD-Brokern, selbst dein Gegen\xFCber.",
+      "tr": "Borsa (exchange), emirlerin e\u015Fle\u015Fti\u011Fi pazar yeridir. Arac\u0131 kurum (broker) sana eri\u015Fim sa\u011Flar \u2013 emrini iletir ya da \xE7o\u011Fu CFD arac\u0131s\u0131nda oldu\u011Fu gibi kar\u015F\u0131 taraf\u0131n kendisidir.",
+      "ar": "\u0627\u0644\u0628\u0648\u0631\u0635\u0629 (Exchange) \u0647\u064A \u0627\u0644\u0633\u0648\u0642 \u0627\u0644\u062A\u064A \u062A\u064F\u0637\u0627\u0628\u064E\u0642 \u0641\u064A\u0647\u0627 \u0627\u0644\u0623\u0648\u0627\u0645\u0631. \u0627\u0644\u0648\u0633\u064A\u0637 (Broker) \u064A\u0645\u0646\u062D\u0643 \u0627\u0644\u0648\u0635\u0648\u0644 \u2013 \u064A\u0646\u0642\u0644 \u0623\u0645\u0631\u0643 \u0623\u0648 \u064A\u0643\u0648\u0646 \u0647\u0648 \u0627\u0644\u0637\u0631\u0641 \u0627\u0644\u0645\u0642\u0627\u0628\u0644 \u0643\u0645\u0627 \u0644\u062F\u0649 \u0645\u0639\u0638\u0645 \u0648\u0633\u0637\u0627\u0621 CFD.",
+      "es": "Una bolsa (exchange) es el mercado donde se emparejan las \xF3rdenes. Un br\xF3ker te da acceso: transmite tu orden o, como la mayor\xEDa de br\xF3kers de CFD, es tu contraparte.",
+      "ru": "\u0411\u0438\u0440\u0436\u0430 (exchange) \u2013 \u043F\u043B\u043E\u0449\u0430\u0434\u043A\u0430, \u0433\u0434\u0435 \u0441\u0432\u043E\u0434\u044F\u0442\u0441\u044F \u0437\u0430\u044F\u0432\u043A\u0438. \u0411\u0440\u043E\u043A\u0435\u0440 \u0434\u0430\u0451\u0442 \u0434\u043E\u0441\u0442\u0443\u043F: \u043F\u0435\u0440\u0435\u0434\u0430\u0451\u0442 \u0432\u0430\u0448\u0443 \u0437\u0430\u044F\u0432\u043A\u0443 \u0434\u0430\u043B\u044C\u0448\u0435 \u0438\u043B\u0438, \u043A\u0430\u043A \u0431\u043E\u043B\u044C\u0448\u0438\u043D\u0441\u0442\u0432\u043E CFD-\u0431\u0440\u043E\u043A\u0435\u0440\u043E\u0432, \u0441\u0430\u043C \u044F\u0432\u043B\u044F\u0435\u0442\u0441\u044F \u0432\u0430\u0448\u0438\u043C \u043A\u043E\u043D\u0442\u0440\u0430\u0433\u0435\u043D\u0442\u043E\u043C.",
+      "pt": "Uma bolsa (exchange) \xE9 o mercado onde as ordens se encontram. A corretora (broker) d\xE1 acesso: repassa a sua ordem ou, como a maioria das corretoras de CFD, \xE9 a pr\xF3pria contraparte."
+    },
+    "keywords": {
+      "en": [
+        "trading",
+        "exchange",
+        "broker",
+        "market",
+        "maker",
+        "order",
+        "book",
+        "counterparty",
+        "regulation"
+      ],
+      "de": [
+        "trading",
+        "b\xF6rse",
+        "broker",
+        "market",
+        "maker",
+        "orderbuch",
+        "gegenpartei",
+        "regulierung"
+      ],
+      "tr": [
+        "trading",
+        "borsa",
+        "arac\u0131",
+        "kurum",
+        "piyasa",
+        "yap\u0131c\u0131",
+        "emir",
+        "defteri",
+        "kar\u015F\u0131",
+        "taraf",
+        "d\xFCzenleme"
+      ],
+      "ar": [
+        "\u0627\u0644\u062A\u062F\u0627\u0648\u0644",
+        "\u0648\u0627\u0644\u0628\u0648\u0631\u0635\u0629",
+        "\u0648\u0627\u0644\u0648\u0633\u064A\u0637",
+        "\u0628\u0648\u0631\u0635\u0629",
+        "\u0648\u0633\u064A\u0637",
+        "\u0635\u0627\u0646\u0639",
+        "\u0633\u0648\u0642",
+        "\u062F\u0641\u062A\u0631",
+        "\u0623\u0648\u0627\u0645\u0631",
+        "\u0637\u0631\u0641",
+        "\u0645\u0642\u0627\u0628\u0644",
+        "\u062A\u0646\u0638\u064A\u0645"
+      ],
+      "es": [
+        "trading",
+        "bolsa",
+        "br\xF3ker",
+        "creador",
+        "mercado",
+        "libro",
+        "\xF3rdenes",
+        "contraparte",
+        "regulaci\xF3n"
+      ],
+      "ru": [
+        "\u0442\u0440\u0435\u0439\u0434\u0438\u043D\u0433",
+        "\u0431\u0438\u0440\u0436\u0430",
+        "\u0431\u0440\u043E\u043A\u0435\u0440",
+        "\u043C\u0430\u0440\u043A\u0435\u0442\u043C\u0435\u0439\u043A\u0435\u0440",
+        "\u0441\u0442\u0430\u043A\u0430\u043D",
+        "\u043A\u043E\u043D\u0442\u0440\u0430\u0433\u0435\u043D\u0442",
+        "\u0440\u0435\u0433\u0443\u043B\u0438\u0440\u043E\u0432\u0430\u043D\u0438\u0435"
+      ],
+      "pt": [
+        "trading",
+        "bolsa",
+        "corretora",
+        "formador",
+        "mercado",
+        "livro",
+        "ofertas",
+        "contraparte",
+        "regula\xE7\xE3o"
+      ]
+    },
+    "link": {
+      "path": "/knowledge/trading-exchange-broker/",
+      "label": {
+        "en": "Full lesson \u2192",
+        "de": "Ganze Lektion \u2192",
+        "tr": "T\xFCm ders \u2192",
+        "ar": "\u0627\u0644\u062F\u0631\u0633 \u0643\u0627\u0645\u0644\u064B\u0627 \u2190",
+        "es": "Lecci\xF3n completa \u2192",
+        "ru": "\u041F\u043E\u043B\u043D\u044B\u0439 \u0443\u0440\u043E\u043A \u2192",
+        "pt": "Li\xE7\xE3o completa \u2192"
+      }
+    },
+    "related": [
+      "kn-cfd",
+      "kn-cryptocurrencies",
+      "kn-market-price-order-types"
+    ]
+  },
+  {
+    "id": "kn-cfd",
+    "weight": 0.35,
+    "q": {
+      "en": "CFD (contract for difference)",
+      "de": "CFD (Differenzkontrakt)",
+      "tr": "CFD (fark s\xF6zle\u015Fmesi)",
+      "ar": "\u0639\u0642\u062F \u0627\u0644\u0641\u0631\u0648\u0642\u0627\u062A (CFD)",
+      "es": "CFD (contrato por diferencia)",
+      "ru": "CFD (\u043A\u043E\u043D\u0442\u0440\u0430\u043A\u0442 \u043D\u0430 \u0440\u0430\u0437\u043D\u0438\u0446\u0443)",
+      "pt": "CFD (contrato por diferen\xE7a)"
+    },
+    "a": {
+      "en": "A CFD is a contract with a broker that pays the price change of an asset. You never own the asset; you trade with margin (leverage). In the EU and UK, retail CFDs have leverage limits and negative-balance protection.",
+      "de": "Ein CFD ist ein Vertrag mit einem Broker, der die Kurs\xE4nderung eines Basiswerts auszahlt. Du besitzt den Basiswert nie; du handelst mit Margin (Hebel). In EU und UK gelten f\xFCr Privatkunden Hebelgrenzen und Nachschusspflicht-Schutz.",
+      "tr": "CFD, bir varl\u0131\u011F\u0131n fiyat de\u011Fi\u015Fimini \xF6deyen arac\u0131 kurumla yap\u0131lan s\xF6zle\u015Fmedir. Varl\u0131\u011Fa hi\xE7 sahip olmazs\u0131n; teminatla (kald\u0131ra\xE7) i\u015Flem yapars\u0131n. AB ve \u0130ngiltere'de bireysel CFD'lerde kald\u0131ra\xE7 s\u0131n\u0131rlar\u0131 ve negatif bakiye korumas\u0131 vard\u0131r.",
+      "ar": "\u0639\u0642\u062F \u0627\u0644\u0641\u0631\u0648\u0642\u0627\u062A \u0627\u062A\u0641\u0627\u0642 \u0645\u0639 \u0648\u0633\u064A\u0637 \u064A\u062F\u0641\u0639 \u062A\u063A\u064A\u0651\u0631 \u0633\u0639\u0631 \u0623\u0635\u0644 \u0645\u0627. \u0644\u0627 \u062A\u0645\u062A\u0644\u0643 \u0627\u0644\u0623\u0635\u0644 \u0623\u0628\u062F\u064B\u0627\u060C \u0648\u062A\u062A\u062F\u0627\u0648\u0644 \u0628\u0627\u0644\u0647\u0627\u0645\u0634 (\u0631\u0627\u0641\u0639\u0629). \u0641\u064A \u0627\u0644\u0627\u062A\u062D\u0627\u062F \u0627\u0644\u0623\u0648\u0631\u0648\u0628\u064A \u0648\u0627\u0644\u0645\u0645\u0644\u0643\u0629 \u0627\u0644\u0645\u062A\u062D\u062F\u0629 \u062A\u0648\u062C\u062F \u062D\u062F\u0648\u062F \u0644\u0644\u0631\u0627\u0641\u0639\u0629 \u0648\u062D\u0645\u0627\u064A\u0629 \u0645\u0646 \u0627\u0644\u0631\u0635\u064A\u062F \u0627\u0644\u0633\u0627\u0644\u0628 \u0644\u0639\u0645\u0644\u0627\u0621 \u0627\u0644\u062A\u062C\u0632\u0626\u0629.",
+      "es": "Un CFD es un contrato con un br\xF3ker que paga la variaci\xF3n de precio de un activo. Nunca posees el activo; operas con margen (apalancamiento). En la UE y el Reino Unido hay l\xEDmites de apalancamiento y protecci\xF3n frente a saldo negativo para minoristas.",
+      "ru": "CFD \u2013 \u0434\u043E\u0433\u043E\u0432\u043E\u0440 \u0441 \u0431\u0440\u043E\u043A\u0435\u0440\u043E\u043C, \u043A\u043E\u0442\u043E\u0440\u044B\u0439 \u0432\u044B\u043F\u043B\u0430\u0447\u0438\u0432\u0430\u0435\u0442 \u0438\u0437\u043C\u0435\u043D\u0435\u043D\u0438\u0435 \u0446\u0435\u043D\u044B \u0430\u043A\u0442\u0438\u0432\u0430. \u0412\u044B \u043D\u0435 \u0432\u043B\u0430\u0434\u0435\u0435\u0442\u0435 \u0430\u043A\u0442\u0438\u0432\u043E\u043C \u0438 \u0442\u043E\u0440\u0433\u0443\u0435\u0442\u0435 \u0441 \u043C\u0430\u0440\u0436\u043E\u0439 (\u043F\u043B\u0435\u0447\u043E\u043C). \u0412 \u0415\u0421 \u0438 \u0412\u0435\u043B\u0438\u043A\u043E\u0431\u0440\u0438\u0442\u0430\u043D\u0438\u0438 \u0434\u043B\u044F \u0440\u043E\u0437\u043D\u0438\u0447\u043D\u044B\u0445 \u043A\u043B\u0438\u0435\u043D\u0442\u043E\u0432 \u0434\u0435\u0439\u0441\u0442\u0432\u0443\u044E\u0442 \u043B\u0438\u043C\u0438\u0442\u044B \u043F\u043B\u0435\u0447\u0430 \u0438 \u0437\u0430\u0449\u0438\u0442\u0430 \u043E\u0442 \u043E\u0442\u0440\u0438\u0446\u0430\u0442\u0435\u043B\u044C\u043D\u043E\u0433\u043E \u0431\u0430\u043B\u0430\u043D\u0441\u0430.",
+      "pt": "Um CFD \xE9 um contrato com uma corretora que paga a varia\xE7\xE3o de pre\xE7o de um ativo. Voc\xEA nunca possui o ativo; opera com margem (alavancagem). Na UE e no Reino Unido h\xE1 limites de alavancagem e prote\xE7\xE3o contra saldo negativo para o varejo."
+    },
+    "keywords": {
+      "en": [
+        "cfd",
+        "contract",
+        "difference",
+        "leverage",
+        "margin",
+        "negative",
+        "balance",
+        "protection",
+        "esma"
+      ],
+      "de": [
+        "cfd",
+        "differenzkontrakt",
+        "hebel",
+        "margin",
+        "nachschusspflicht",
+        "esma"
+      ],
+      "tr": [
+        "cfd",
+        "fark",
+        "s\xF6zle\u015Fmesi",
+        "kald\u0131ra\xE7",
+        "teminat",
+        "negatif",
+        "bakiye",
+        "esma"
+      ],
+      "ar": [
+        "\u0639\u0642\u062F",
+        "\u0627\u0644\u0641\u0631\u0648\u0642\u0627\u062A",
+        "cfd",
+        "\u0641\u0631\u0648\u0642\u0627\u062A",
+        "\u0631\u0627\u0641\u0639\u0629",
+        "\u0647\u0627\u0645\u0634",
+        "\u0631\u0635\u064A\u062F",
+        "\u0633\u0627\u0644\u0628",
+        "esma"
+      ],
+      "es": [
+        "cfd",
+        "contrato",
+        "por",
+        "diferencia",
+        "apalancamiento",
+        "margen",
+        "saldo",
+        "negativo",
+        "esma"
+      ],
+      "ru": [
+        "cfd",
+        "\u043A\u043E\u043D\u0442\u0440\u0430\u043A\u0442",
+        "\u043D\u0430",
+        "\u0440\u0430\u0437\u043D\u0438\u0446\u0443",
+        "\u043F\u043B\u0435\u0447\u043E",
+        "\u043C\u0430\u0440\u0436\u0430",
+        "\u043E\u0442\u0440\u0438\u0446\u0430\u0442\u0435\u043B\u044C\u043D\u044B\u0439",
+        "\u0431\u0430\u043B\u0430\u043D\u0441",
+        "esma"
+      ],
+      "pt": [
+        "cfd",
+        "contrato",
+        "por",
+        "diferen\xE7a",
+        "alavancagem",
+        "margem",
+        "saldo",
+        "negativo",
+        "esma"
+      ]
+    },
+    "link": {
+      "path": "/knowledge/cfd/",
+      "label": {
+        "en": "Full lesson \u2192",
+        "de": "Ganze Lektion \u2192",
+        "tr": "T\xFCm ders \u2192",
+        "ar": "\u0627\u0644\u062F\u0631\u0633 \u0643\u0627\u0645\u0644\u064B\u0627 \u2190",
+        "es": "Lecci\xF3n completa \u2192",
+        "ru": "\u041F\u043E\u043B\u043D\u044B\u0439 \u0443\u0440\u043E\u043A \u2192",
+        "pt": "Li\xE7\xE3o completa \u2192"
+      }
+    },
+    "related": [
+      "kn-leverage",
+      "kn-margin",
+      "kn-swap-overnight"
+    ]
+  },
+  {
+    "id": "kn-forex",
+    "weight": 0.35,
+    "q": {
+      "en": "Forex (currency trading)",
+      "de": "Forex (Devisenhandel)",
+      "tr": "Forex (d\xF6viz ticareti)",
+      "ar": "\u0627\u0644\u0641\u0648\u0631\u0643\u0633 (\u062A\u062F\u0627\u0648\u0644 \u0627\u0644\u0639\u0645\u0644\u0627\u062A)",
+      "es": "Forex (mercado de divisas)",
+      "ru": "\u0424\u043E\u0440\u0435\u043A\u0441 (\u0432\u0430\u043B\u044E\u0442\u043D\u044B\u0439 \u0440\u044B\u043D\u043E\u043A)",
+      "pt": "Forex (mercado de c\xE2mbio)"
+    },
+    "a": {
+      "en": "Forex is the trading of one currency against another, quoted as a pair such as EURUSD. The first currency is the base, the second the quote. Price changes are counted in pips.",
+      "de": "Forex ist der Handel einer W\xE4hrung gegen eine andere, notiert als Paar wie EURUSD. Die erste W\xE4hrung ist die Basis, die zweite die Kursw\xE4hrung. Kurs\xE4nderungen z\xE4hlt man in Pips.",
+      "tr": "Forex, bir para biriminin di\u011Ferine kar\u015F\u0131 al\u0131n\u0131p sat\u0131lmas\u0131d\u0131r; EURUSD gibi \xE7ift olarak kote edilir. \u0130lki baz, ikincisi kar\u015F\u0131 para birimidir. Fiyat de\u011Fi\u015Fimi pip ile say\u0131l\u0131r.",
+      "ar": "\u0627\u0644\u0641\u0648\u0631\u0643\u0633 \u0647\u0648 \u062A\u062F\u0627\u0648\u0644 \u0639\u0645\u0644\u0629 \u0645\u0642\u0627\u0628\u0644 \u0623\u062E\u0631\u0649\u060C \u0648\u064A\u064F\u0633\u0639\u064E\u0651\u0631 \u0643\u0632\u0648\u062C \u0645\u062B\u0644 EURUSD. \u0627\u0644\u0639\u0645\u0644\u0629 \u0627\u0644\u0623\u0648\u0644\u0649 \u0647\u064A \u0627\u0644\u0623\u0633\u0627\u0633 \u0648\u0627\u0644\u062B\u0627\u0646\u064A\u0629 \u0639\u0645\u0644\u0629 \u0627\u0644\u062A\u0633\u0639\u064A\u0631. \u062A\u064F\u062D\u0633\u0628 \u062A\u063A\u064A\u0651\u0631\u0627\u062A \u0627\u0644\u0633\u0639\u0631 \u0628\u0627\u0644\u0646\u0642\u0627\u0637 (pips).",
+      "es": "Forex es el intercambio de una divisa por otra, cotizado como par, por ejemplo EURUSD. La primera es la base y la segunda la cotizada. Los cambios de precio se cuentan en pips.",
+      "ru": "\u0424\u043E\u0440\u0435\u043A\u0441 \u2013 \u0442\u043E\u0440\u0433\u043E\u0432\u043B\u044F \u043E\u0434\u043D\u043E\u0439 \u0432\u0430\u043B\u044E\u0442\u043E\u0439 \u043F\u0440\u043E\u0442\u0438\u0432 \u0434\u0440\u0443\u0433\u043E\u0439, \u043A\u043E\u0442\u0438\u0440\u0443\u0435\u0442\u0441\u044F \u043F\u0430\u0440\u043E\u0439, \u043D\u0430\u043F\u0440\u0438\u043C\u0435\u0440 EURUSD. \u041F\u0435\u0440\u0432\u0430\u044F \u0432\u0430\u043B\u044E\u0442\u0430 \u2013 \u0431\u0430\u0437\u043E\u0432\u0430\u044F, \u0432\u0442\u043E\u0440\u0430\u044F \u2013 \u043A\u043E\u0442\u0438\u0440\u0443\u0435\u043C\u0430\u044F. \u0418\u0437\u043C\u0435\u043D\u0435\u043D\u0438\u044F \u0446\u0435\u043D\u044B \u0441\u0447\u0438\u0442\u0430\u044E\u0442 \u0432 \u043F\u0443\u043D\u043A\u0442\u0430\u0445 (pips).",
+      "pt": "Forex \xE9 a negocia\xE7\xE3o de uma moeda contra outra, cotada como par, por exemplo EURUSD. A primeira \xE9 a base, a segunda a de cota\xE7\xE3o. As varia\xE7\xF5es de pre\xE7o s\xE3o contadas em pips."
+    },
+    "keywords": {
+      "en": [
+        "forex",
+        "currency",
+        "trading",
+        "fx",
+        "pair",
+        "base",
+        "quote",
+        "pip",
+        "eurusd"
+      ],
+      "de": [
+        "forex",
+        "devisenhandel",
+        "devisen",
+        "w\xE4hrungspaar",
+        "basis",
+        "kursw\xE4hrung",
+        "pip",
+        "eurusd"
+      ],
+      "tr": [
+        "forex",
+        "d\xF6viz",
+        "ticareti",
+        "\xE7ifti",
+        "baz",
+        "kar\u015F\u0131",
+        "pip",
+        "eurusd"
+      ],
+      "ar": [
+        "\u0627\u0644\u0641\u0648\u0631\u0643\u0633",
+        "\u062A\u062F\u0627\u0648\u0644",
+        "\u0627\u0644\u0639\u0645\u0644\u0627\u062A",
+        "\u0641\u0648\u0631\u0643\u0633",
+        "\u0639\u0645\u0644\u0627\u062A",
+        "\u0632\u0648\u062C",
+        "\u0623\u0633\u0627\u0633",
+        "\u062A\u0633\u0639\u064A\u0631",
+        "\u0646\u0642\u0637\u0629",
+        "eurusd"
+      ],
+      "es": [
+        "forex",
+        "mercado",
+        "divisas",
+        "par",
+        "base",
+        "cotizada",
+        "pip",
+        "eurusd"
+      ],
+      "ru": [
+        "\u0444\u043E\u0440\u0435\u043A\u0441",
+        "\u0432\u0430\u043B\u044E\u0442\u043D\u044B\u0439",
+        "\u0440\u044B\u043D\u043E\u043A",
+        "\u0432\u0430\u043B\u044E\u0442\u0430",
+        "\u043F\u0430\u0440\u0430",
+        "\u0431\u0430\u0437\u043E\u0432\u0430\u044F",
+        "\u043A\u043E\u0442\u0438\u0440\u0443\u0435\u043C\u0430\u044F",
+        "\u043F\u0443\u043D\u043A\u0442",
+        "eurusd"
+      ],
+      "pt": [
+        "forex",
+        "mercado",
+        "c\xE2mbio",
+        "par",
+        "base",
+        "cota\xE7\xE3o",
+        "pip",
+        "eurusd"
+      ]
+    },
+    "link": {
+      "path": "/knowledge/forex/",
+      "label": {
+        "en": "Full lesson \u2192",
+        "de": "Ganze Lektion \u2192",
+        "tr": "T\xFCm ders \u2192",
+        "ar": "\u0627\u0644\u062F\u0631\u0633 \u0643\u0627\u0645\u0644\u064B\u0627 \u2190",
+        "es": "Lecci\xF3n completa \u2192",
+        "ru": "\u041F\u043E\u043B\u043D\u044B\u0439 \u0443\u0440\u043E\u043A \u2192",
+        "pt": "Li\xE7\xE3o completa \u2192"
+      }
+    },
+    "related": [
+      "kn-pip-tick",
+      "kn-lot-contract-size",
+      "kn-spread"
+    ]
+  },
+  {
+    "id": "kn-cryptocurrencies",
+    "weight": 0.35,
+    "q": {
+      "en": "Cryptocurrencies",
+      "de": "Kryptow\xE4hrungen",
+      "tr": "Kripto paralar",
+      "ar": "\u0627\u0644\u0639\u0645\u0644\u0627\u062A \u0627\u0644\u0631\u0642\u0645\u064A\u0629",
+      "es": "Criptomonedas",
+      "ru": "\u041A\u0440\u0438\u043F\u0442\u043E\u0432\u0430\u043B\u044E\u0442\u044B",
+      "pt": "Criptomoedas"
+    },
+    "a": {
+      "en": "Cryptocurrencies such as Bitcoin are digital assets recorded on a blockchain. They trade 24/7, are very volatile and are often not protected like bank deposits.",
+      "de": "Kryptow\xE4hrungen wie Bitcoin sind digitale Werte, die auf einer Blockchain verbucht werden. Sie werden rund um die Uhr gehandelt, schwanken stark und sind oft nicht wie Bankeinlagen gesch\xFCtzt.",
+      "tr": "Bitcoin gibi kripto paralar, blokzincirde kay\u0131tl\u0131 dijital varl\u0131klard\u0131r. 7/24 i\u015Flem g\xF6r\xFCr, \xE7ok oynakt\u0131r ve \xE7o\u011Fu zaman banka mevduat\u0131 gibi korunmaz.",
+      "ar": "\u0627\u0644\u0639\u0645\u0644\u0627\u062A \u0627\u0644\u0631\u0642\u0645\u064A\u0629 \u0645\u062B\u0644 \u0627\u0644\u0628\u064A\u062A\u0643\u0648\u064A\u0646 \u0623\u0635\u0648\u0644 \u0631\u0642\u0645\u064A\u0629 \u0645\u0633\u062C\u0644\u0629 \u0639\u0644\u0649 \u0633\u0644\u0633\u0644\u0629 \u0643\u062A\u0644 (blockchain). \u062A\u064F\u062A\u062F\u0627\u0648\u0644 \u0639\u0644\u0649 \u0645\u062F\u0627\u0631 \u0627\u0644\u0633\u0627\u0639\u0629\u060C \u0648\u0647\u064A \u0634\u062F\u064A\u062F\u0629 \u0627\u0644\u062A\u0642\u0644\u0628\u060C \u0648\u063A\u0627\u0644\u0628\u064B\u0627 \u0644\u0627 \u062A\u062D\u0638\u0649 \u0628\u062D\u0645\u0627\u064A\u0629 \u0627\u0644\u0648\u062F\u0627\u0626\u0639 \u0627\u0644\u0645\u0635\u0631\u0641\u064A\u0629.",
+      "es": "Las criptomonedas como Bitcoin son activos digitales registrados en una cadena de bloques (blockchain). Cotizan 24/7, son muy vol\xE1tiles y a menudo no est\xE1n protegidas como los dep\xF3sitos bancarios.",
+      "ru": "\u041A\u0440\u0438\u043F\u0442\u043E\u0432\u0430\u043B\u044E\u0442\u044B, \u043D\u0430\u043F\u0440\u0438\u043C\u0435\u0440 \u0431\u0438\u0442\u043A\u043E\u0438\u043D, \u2013 \u0446\u0438\u0444\u0440\u043E\u0432\u044B\u0435 \u0430\u043A\u0442\u0438\u0432\u044B, \u0437\u0430\u043F\u0438\u0441\u0430\u043D\u043D\u044B\u0435 \u0432 \u0431\u043B\u043E\u043A\u0447\u0435\u0439\u043D\u0435. \u041E\u043D\u0438 \u0442\u043E\u0440\u0433\u0443\u044E\u0442\u0441\u044F \u043A\u0440\u0443\u0433\u043B\u043E\u0441\u0443\u0442\u043E\u0447\u043D\u043E, \u043E\u0447\u0435\u043D\u044C \u0432\u043E\u043B\u0430\u0442\u0438\u043B\u044C\u043D\u044B \u0438 \u0447\u0430\u0441\u0442\u043E \u043D\u0435 \u0437\u0430\u0449\u0438\u0449\u0435\u043D\u044B \u043A\u0430\u043A \u0431\u0430\u043D\u043A\u043E\u0432\u0441\u043A\u0438\u0435 \u0432\u043A\u043B\u0430\u0434\u044B.",
+      "pt": "Criptomoedas como o Bitcoin s\xE3o ativos digitais registrados numa blockchain. S\xE3o negociadas 24/7, muito vol\xE1teis e muitas vezes sem a prote\xE7\xE3o dos dep\xF3sitos banc\xE1rios."
+    },
+    "keywords": {
+      "en": [
+        "cryptocurrencies",
+        "crypto",
+        "bitcoin",
+        "btc",
+        "ethereum",
+        "blockchain",
+        "spot",
+        "wallet",
+        "volatility"
+      ],
+      "de": [
+        "kryptow\xE4hrungen",
+        "krypto",
+        "bitcoin",
+        "btc",
+        "ethereum",
+        "blockchain",
+        "spot",
+        "wallet",
+        "volatilit\xE4t"
+      ],
+      "tr": [
+        "kripto",
+        "paralar",
+        "bitcoin",
+        "btc",
+        "ethereum",
+        "blokzincir",
+        "spot",
+        "c\xFCzdan",
+        "oynakl\u0131k"
+      ],
+      "ar": [
+        "\u0627\u0644\u0639\u0645\u0644\u0627\u062A",
+        "\u0627\u0644\u0631\u0642\u0645\u064A\u0629",
+        "\u0643\u0631\u064A\u0628\u062A\u0648",
+        "\u0628\u064A\u062A\u0643\u0648\u064A\u0646",
+        "btc",
+        "\u0625\u064A\u062B\u0631\u064A\u0648\u0645",
+        "\u0628\u0644\u0648\u0643\u062A\u0634\u064A\u0646",
+        "\u0641\u0648\u0631\u064A",
+        "\u0645\u062D\u0641\u0638\u0629",
+        "\u062A\u0642\u0644\u0628"
+      ],
+      "es": [
+        "criptomonedas",
+        "cripto",
+        "bitcoin",
+        "btc",
+        "ethereum",
+        "blockchain",
+        "contado",
+        "monedero",
+        "volatilidad"
+      ],
+      "ru": [
+        "\u043A\u0440\u0438\u043F\u0442\u043E\u0432\u0430\u043B\u044E\u0442\u044B",
+        "\u043A\u0440\u0438\u043F\u0442\u043E",
+        "\u0431\u0438\u0442\u043A\u043E\u0438\u043D",
+        "btc",
+        "\u044D\u0444\u0438\u0440\u0438\u0443\u043C",
+        "\u0431\u043B\u043E\u043A\u0447\u0435\u0439\u043D",
+        "\u0441\u043F\u043E\u0442",
+        "\u043A\u043E\u0448\u0435\u043B\u0451\u043A",
+        "\u0432\u043E\u043B\u0430\u0442\u0438\u043B\u044C\u043D\u043E\u0441\u0442\u044C"
+      ],
+      "pt": [
+        "criptomoedas",
+        "cripto",
+        "bitcoin",
+        "btc",
+        "ethereum",
+        "blockchain",
+        "vista",
+        "carteira",
+        "volatilidade"
+      ]
+    },
+    "link": {
+      "path": "/knowledge/cryptocurrencies/",
+      "label": {
+        "en": "Full lesson \u2192",
+        "de": "Ganze Lektion \u2192",
+        "tr": "T\xFCm ders \u2192",
+        "ar": "\u0627\u0644\u062F\u0631\u0633 \u0643\u0627\u0645\u0644\u064B\u0627 \u2190",
+        "es": "Lecci\xF3n completa \u2192",
+        "ru": "\u041F\u043E\u043B\u043D\u044B\u0439 \u0443\u0440\u043E\u043A \u2192",
+        "pt": "Li\xE7\xE3o completa \u2192"
+      }
+    },
+    "related": [
+      "kn-futures",
+      "kn-funding",
+      "kn-liquidation"
+    ]
+  },
+  {
+    "id": "kn-futures",
+    "weight": 0.35,
+    "q": {
+      "en": "Futures and perpetual futures",
+      "de": "Futures und Perpetual Futures",
+      "tr": "Vadeli kontratlar ve perpetual vadeli",
+      "ar": "\u0627\u0644\u0639\u0642\u0648\u062F \u0627\u0644\u0622\u062C\u0644\u0629 \u0648\u0627\u0644\u0639\u0642\u0648\u062F \u0627\u0644\u062F\u0627\u0626\u0645\u0629",
+      "es": "Futuros y futuros perpetuos",
+      "ru": "\u0424\u044C\u044E\u0447\u0435\u0440\u0441\u044B \u0438 \u0431\u0435\u0441\u0441\u0440\u043E\u0447\u043D\u044B\u0435 \u0444\u044C\u044E\u0447\u0435\u0440\u0441\u044B",
+      "pt": "Futuros e futuros perp\xE9tuos"
+    },
+    "a": {
+      "en": "A future is a contract to buy or sell at a set price on a future date. A perpetual future has no expiry; a funding payment between longs and shorts keeps its price near the spot price.",
+      "de": "Ein Future ist ein Vertrag, zu einem festgelegten Preis an einem k\xFCnftigen Datum zu kaufen oder zu verkaufen. Ein Perpetual Future hat kein Verfallsdatum; eine Funding-Zahlung zwischen Longs und Shorts h\xE4lt seinen Preis nahe am Spotpreis.",
+      "tr": "Vadeli kontrat, gelecekteki bir tarihte belirlenen fiyattan alma veya satma s\xF6zle\u015Fmesidir. Perpetual vadelinin vadesi yoktur; long ve short'lar aras\u0131ndaki funding \xF6demesi fiyat\u0131n\u0131 spot fiyata yak\u0131n tutar.",
+      "ar": "\u0627\u0644\u0639\u0642\u062F \u0627\u0644\u0622\u062C\u0644 \u0627\u062A\u0641\u0627\u0642 \u0639\u0644\u0649 \u0627\u0644\u0634\u0631\u0627\u0621 \u0623\u0648 \u0627\u0644\u0628\u064A\u0639 \u0628\u0633\u0639\u0631 \u0645\u062D\u062F\u062F \u0641\u064A \u062A\u0627\u0631\u064A\u062E \u0645\u0633\u062A\u0642\u0628\u0644\u064A. \u0627\u0644\u0639\u0642\u062F \u0627\u0644\u062F\u0627\u0626\u0645 \u0628\u0644\u0627 \u062A\u0627\u0631\u064A\u062E \u0627\u0646\u062A\u0647\u0627\u0621\u061B \u0648\u062F\u0641\u0639\u0629 \u0627\u0644\u062A\u0645\u0648\u064A\u0644 \u0628\u064A\u0646 \u0627\u0644\u0645\u0631\u0627\u0643\u0632 \u0627\u0644\u0637\u0648\u064A\u0644\u0629 \u0648\u0627\u0644\u0642\u0635\u064A\u0631\u0629 \u062A\u064F\u0628\u0642\u064A \u0633\u0639\u0631\u0647 \u0642\u0631\u064A\u0628\u064B\u0627 \u0645\u0646 \u0627\u0644\u0633\u0639\u0631 \u0627\u0644\u0641\u0648\u0631\u064A.",
+      "es": "Un futuro es un contrato para comprar o vender a un precio fijado en una fecha futura. Un futuro perpetuo no vence; un pago de funding entre largos y cortos mantiene su precio cerca del contado.",
+      "ru": "\u0424\u044C\u044E\u0447\u0435\u0440\u0441 \u2013 \u043A\u043E\u043D\u0442\u0440\u0430\u043A\u0442 \u043D\u0430 \u043F\u043E\u043A\u0443\u043F\u043A\u0443 \u0438\u043B\u0438 \u043F\u0440\u043E\u0434\u0430\u0436\u0443 \u043F\u043E \u0437\u0430\u0434\u0430\u043D\u043D\u043E\u0439 \u0446\u0435\u043D\u0435 \u0432 \u0431\u0443\u0434\u0443\u0449\u0443\u044E \u0434\u0430\u0442\u0443. \u0411\u0435\u0441\u0441\u0440\u043E\u0447\u043D\u044B\u0439 \u0444\u044C\u044E\u0447\u0435\u0440\u0441 \u043D\u0435 \u0438\u0441\u0442\u0435\u043A\u0430\u0435\u0442; \u043F\u043B\u0430\u0442\u0451\u0436 \u0444\u0430\u043D\u0434\u0438\u043D\u0433\u0430 \u043C\u0435\u0436\u0434\u0443 \u043B\u043E\u043D\u0433\u0430\u043C\u0438 \u0438 \u0448\u043E\u0440\u0442\u0430\u043C\u0438 \u0443\u0434\u0435\u0440\u0436\u0438\u0432\u0430\u0435\u0442 \u0435\u0433\u043E \u0446\u0435\u043D\u0443 \u0443 \u0441\u043F\u043E\u0442\u0430.",
+      "pt": "Um futuro \xE9 um contrato para comprar ou vender a um pre\xE7o definido numa data futura. Um futuro perp\xE9tuo n\xE3o vence; um pagamento de funding entre compradores e vendedores mant\xE9m o pre\xE7o perto do \xE0 vista."
+    },
+    "keywords": {
+      "en": [
+        "futures",
+        "perpetual",
+        "perp",
+        "swap",
+        "expiry",
+        "contract",
+        "mark",
+        "price",
+        "index",
+        "funding"
+      ],
+      "de": [
+        "futures",
+        "perpetual",
+        "perp",
+        "verfall",
+        "kontrakt",
+        "mark",
+        "price",
+        "index",
+        "funding"
+      ],
+      "tr": [
+        "vadeli",
+        "kontratlar",
+        "perpetual",
+        "perp",
+        "vade",
+        "kontrat",
+        "mark",
+        "fiyat",
+        "endeks",
+        "funding"
+      ],
+      "ar": [
+        "\u0627\u0644\u0639\u0642\u0648\u062F",
+        "\u0627\u0644\u0622\u062C\u0644\u0629",
+        "\u0648\u0627\u0644\u0639\u0642\u0648\u062F",
+        "\u0627\u0644\u062F\u0627\u0626\u0645\u0629",
+        "\u0639\u0642\u0648\u062F",
+        "\u0622\u062C\u0644\u0629",
+        "\u062F\u0627\u0626\u0645\u0629",
+        "\u0627\u0646\u062A\u0647\u0627\u0621",
+        "\u0639\u0642\u062F",
+        "\u0633\u0639\u0631",
+        "\u0627\u0644\u0639\u0644\u0627\u0645\u0629",
+        "\u0645\u0624\u0634\u0631"
+      ],
+      "es": [
+        "futuros",
+        "perpetuos",
+        "vencimiento",
+        "contrato",
+        "precio",
+        "marca",
+        "\xEDndice",
+        "funding"
+      ],
+      "ru": [
+        "\u0444\u044C\u044E\u0447\u0435\u0440\u0441\u044B",
+        "\u0431\u0435\u0441\u0441\u0440\u043E\u0447\u043D\u044B\u0435",
+        "\u044D\u043A\u0441\u043F\u0438\u0440\u0430\u0446\u0438\u044F",
+        "\u043A\u043E\u043D\u0442\u0440\u0430\u043A\u0442",
+        "\u043C\u0430\u0440\u043A\u0438\u0440\u043E\u0432\u043E\u0447\u043D\u0430\u044F",
+        "\u0446\u0435\u043D\u0430",
+        "\u0438\u043D\u0434\u0435\u043A\u0441",
+        "\u0444\u0430\u043D\u0434\u0438\u043D\u0433"
+      ],
+      "pt": [
+        "futuros",
+        "perp\xE9tuos",
+        "vencimento",
+        "contrato",
+        "pre\xE7o",
+        "marca\xE7\xE3o",
+        "\xEDndice",
+        "funding"
+      ]
+    },
+    "link": {
+      "path": "/knowledge/futures/",
+      "label": {
+        "en": "Full lesson \u2192",
+        "de": "Ganze Lektion \u2192",
+        "tr": "T\xFCm ders \u2192",
+        "ar": "\u0627\u0644\u062F\u0631\u0633 \u0643\u0627\u0645\u0644\u064B\u0627 \u2190",
+        "es": "Lecci\xF3n completa \u2192",
+        "ru": "\u041F\u043E\u043B\u043D\u044B\u0439 \u0443\u0440\u043E\u043A \u2192",
+        "pt": "Li\xE7\xE3o completa \u2192"
+      }
+    },
+    "related": [
+      "kn-funding",
+      "kn-liquidation",
+      "kn-margin"
+    ]
+  },
+  {
+    "id": "kn-long-short",
+    "weight": 0.35,
+    "q": {
+      "en": "Long and short",
+      "de": "Long und Short",
+      "tr": "Long ve short",
+      "ar": "\u0627\u0644\u0634\u0631\u0627\u0621 (Long) \u0648\u0627\u0644\u0628\u064A\u0639 (Short)",
+      "es": "Largo y corto",
+      "ru": "\u041B\u043E\u043D\u0433 \u0438 \u0448\u043E\u0440\u0442",
+      "pt": "Comprado e vendido (long e short)"
+    },
+    "a": {
+      "en": "Long = buy first, sell later; you gain if the price rises. Short = sell first, buy back later; you gain if the price falls. A long can lose at most the price going to zero; a short has no such ceiling.",
+      "de": "Long = zuerst kaufen, sp\xE4ter verkaufen; Gewinn bei steigendem Kurs. Short = zuerst verkaufen, sp\xE4ter zur\xFCckkaufen; Gewinn bei fallendem Kurs. Ein Long verliert h\xF6chstens bis Kurs null; ein Short hat keine solche Obergrenze.",
+      "tr": "Long = \xF6nce al, sonra sat; fiyat y\xFCkselirse kazan\u0131rs\u0131n. Short = \xF6nce sat, sonra geri al; fiyat d\xFC\u015Ferse kazan\u0131rs\u0131n. Long'un zarar\u0131 en fazla fiyat\u0131n s\u0131f\u0131ra inmesidir; short'un b\xF6yle bir tavan\u0131 yoktur.",
+      "ar": "\u0627\u0644\u0634\u0631\u0627\u0621 (Long) = \u0627\u0634\u062A\u0631\u0650 \u0623\u0648\u0644\u064B\u0627 \u062B\u0645 \u0628\u0650\u0639 \u0644\u0627\u062D\u0642\u064B\u0627\u061B \u062A\u0631\u0628\u062D \u0625\u0630\u0627 \u0627\u0631\u062A\u0641\u0639 \u0627\u0644\u0633\u0639\u0631. \u0627\u0644\u0628\u064A\u0639 (Short) = \u0628\u0650\u0639 \u0623\u0648\u0644\u064B\u0627 \u062B\u0645 \u0627\u0634\u062A\u0631\u0650 \u0644\u0627\u062D\u0642\u064B\u0627\u061B \u062A\u0631\u0628\u062D \u0625\u0630\u0627 \u0627\u0646\u062E\u0641\u0636 \u0627\u0644\u0633\u0639\u0631. \u0623\u0642\u0635\u0649 \u062E\u0633\u0627\u0631\u0629 \u0644\u0644\u0634\u0631\u0627\u0621 \u0647\u0628\u0648\u0637 \u0627\u0644\u0633\u0639\u0631 \u0625\u0644\u0649 \u0627\u0644\u0635\u0641\u0631\u060C \u0623\u0645\u0627 \u0627\u0644\u0628\u064A\u0639 \u0641\u0644\u0627 \u0633\u0642\u0641 \u0644\u0647.",
+      "es": "Largo = comprar primero y vender despu\xE9s; ganas si el precio sube. Corto = vender primero y recomprar despu\xE9s; ganas si el precio baja. Un largo pierde como mucho hasta precio cero; un corto no tiene ese techo.",
+      "ru": "\u041B\u043E\u043D\u0433 = \u0441\u043D\u0430\u0447\u0430\u043B\u0430 \u043A\u0443\u043F\u0438\u0442\u044C, \u043F\u043E\u0442\u043E\u043C \u043F\u0440\u043E\u0434\u0430\u0442\u044C; \u043F\u0440\u0438\u0431\u044B\u043B\u044C \u043F\u0440\u0438 \u0440\u043E\u0441\u0442\u0435 \u0446\u0435\u043D\u044B. \u0428\u043E\u0440\u0442 = \u0441\u043D\u0430\u0447\u0430\u043B\u0430 \u043F\u0440\u043E\u0434\u0430\u0442\u044C, \u043F\u043E\u0442\u043E\u043C \u043E\u0442\u043A\u0443\u043F\u0438\u0442\u044C; \u043F\u0440\u0438\u0431\u044B\u043B\u044C \u043F\u0440\u0438 \u043F\u0430\u0434\u0435\u043D\u0438\u0438. \u041B\u043E\u043D\u0433 \u0442\u0435\u0440\u044F\u0435\u0442 \u043C\u0430\u043A\u0441\u0438\u043C\u0443\u043C \u0434\u043E \u043D\u0443\u043B\u0435\u0432\u043E\u0439 \u0446\u0435\u043D\u044B; \u0443 \u0448\u043E\u0440\u0442\u0430 \u0442\u0430\u043A\u043E\u0433\u043E \u043F\u043E\u0442\u043E\u043B\u043A\u0430 \u043D\u0435\u0442.",
+      "pt": "Comprado = comprar primeiro e vender depois; ganha se o pre\xE7o subir. Vendido = vender primeiro e recomprar depois; ganha se o pre\xE7o cair. Uma compra perde no m\xE1ximo at\xE9 o pre\xE7o zero; uma venda n\xE3o tem esse teto."
+    },
+    "keywords": {
+      "en": [
+        "long",
+        "short",
+        "buy",
+        "sell",
+        "selling",
+        "direction"
+      ],
+      "de": [
+        "long",
+        "short",
+        "kaufen",
+        "verkaufen",
+        "leerverkauf",
+        "richtung"
+      ],
+      "tr": [
+        "long",
+        "short",
+        "al",
+        "sat",
+        "a\xE7\u0131\u011Fa",
+        "sat\u0131\u015F",
+        "y\xF6n"
+      ],
+      "ar": [
+        "\u0627\u0644\u0634\u0631\u0627\u0621",
+        "long",
+        "\u0648\u0627\u0644\u0628\u064A\u0639",
+        "short",
+        "\u0634\u0631\u0627\u0621",
+        "\u0628\u064A\u0639",
+        "\u0639\u0644\u0649",
+        "\u0627\u0644\u0645\u0643\u0634\u0648\u0641",
+        "\u0627\u062A\u062C\u0627\u0647"
+      ],
+      "es": [
+        "largo",
+        "corto",
+        "comprar",
+        "vender",
+        "venta",
+        "en",
+        "direcci\xF3n"
+      ],
+      "ru": [
+        "\u043B\u043E\u043D\u0433",
+        "\u0448\u043E\u0440\u0442",
+        "\u043F\u043E\u043A\u0443\u043F\u043A\u0430",
+        "\u043F\u0440\u043E\u0434\u0430\u0436\u0430",
+        "\u0431\u0435\u0437",
+        "\u043F\u043E\u043A\u0440\u044B\u0442\u0438\u044F",
+        "\u043D\u0430\u043F\u0440\u0430\u0432\u043B\u0435\u043D\u0438\u0435"
+      ],
+      "pt": [
+        "comprado",
+        "vendido",
+        "long",
+        "short",
+        "compra",
+        "venda",
+        "descoberto",
+        "dire\xE7\xE3o"
+      ]
+    },
+    "link": {
+      "path": "/knowledge/long-short/",
+      "label": {
+        "en": "Full lesson \u2192",
+        "de": "Ganze Lektion \u2192",
+        "tr": "T\xFCm ders \u2192",
+        "ar": "\u0627\u0644\u062F\u0631\u0633 \u0643\u0627\u0645\u0644\u064B\u0627 \u2190",
+        "es": "Lecci\xF3n completa \u2192",
+        "ru": "\u041F\u043E\u043B\u043D\u044B\u0439 \u0443\u0440\u043E\u043A \u2192",
+        "pt": "Li\xE7\xE3o completa \u2192"
+      }
+    },
+    "related": [
+      "kn-stop-loss",
+      "kn-take-profit",
+      "kn-market-price-order-types"
+    ]
+  },
+  {
+    "id": "kn-market-price-order-types",
+    "weight": 0.35,
+    "q": {
+      "en": "Market price and order types",
+      "de": "Marktpreis und Orderarten",
+      "tr": "Piyasa fiyat\u0131 ve emir t\xFCrleri",
+      "ar": "\u0633\u0639\u0631 \u0627\u0644\u0633\u0648\u0642 \u0648\u0623\u0646\u0648\u0627\u0639 \u0627\u0644\u0623\u0648\u0627\u0645\u0631",
+      "es": "Precio de mercado y tipos de orden",
+      "ru": "\u0420\u044B\u043D\u043E\u0447\u043D\u0430\u044F \u0446\u0435\u043D\u0430 \u0438 \u0442\u0438\u043F\u044B \u0437\u0430\u044F\u0432\u043E\u043A",
+      "pt": "Pre\xE7o de mercado e tipos de ordem"
+    },
+    "a": {
+      "en": "Bid is the best price buyers pay, ask the best price sellers want. A market order fills now at the best available price; a limit order only at your price or better; a stop order becomes a market order when its price is reached.",
+      "de": "Bid ist der beste Preis, den K\xE4ufer zahlen, Ask der beste, den Verk\xE4ufer verlangen. Eine Market-Order wird sofort zum besten verf\xFCgbaren Preis ausgef\xFChrt; eine Limit-Order nur zu deinem Preis oder besser; eine Stop-Order wird bei Erreichen ihres Preises zur Market-Order.",
+      "tr": "Bid, al\u0131c\u0131lar\u0131n \xF6dedi\u011Fi en iyi fiyat; ask, sat\u0131c\u0131lar\u0131n istedi\u011Fi en iyi fiyatt\u0131r. Piyasa emri hemen mevcut en iyi fiyattan ger\xE7ekle\u015Fir; limit emri yaln\u0131zca senin fiyat\u0131ndan veya daha iyisinden; stop emri fiyat\u0131na ula\u015F\u0131nca piyasa emrine d\xF6n\xFC\u015F\xFCr.",
+      "ar": "\u0633\u0639\u0631 \u0627\u0644\u0639\u0631\u0636 (bid) \u0623\u0641\u0636\u0644 \u0633\u0639\u0631 \u064A\u062F\u0641\u0639\u0647 \u0627\u0644\u0645\u0634\u062A\u0631\u0648\u0646\u060C \u0648\u0633\u0639\u0631 \u0627\u0644\u0637\u0644\u0628 (ask) \u0623\u0641\u0636\u0644 \u0633\u0639\u0631 \u064A\u0637\u0644\u0628\u0647 \u0627\u0644\u0628\u0627\u0626\u0639\u0648\u0646. \u0623\u0645\u0631 \u0627\u0644\u0633\u0648\u0642 \u064A\u064F\u0646\u0641\u064E\u0651\u0630 \u0641\u0648\u0631\u064B\u0627 \u0628\u0623\u0641\u0636\u0644 \u0633\u0639\u0631 \u0645\u062A\u0627\u062D\u060C \u0648\u0623\u0645\u0631 \u0627\u0644\u062D\u062F \u0628\u0633\u0639\u0631\u0643 \u0623\u0648 \u0623\u0641\u0636\u0644 \u0641\u0642\u0637\u060C \u0648\u0623\u0645\u0631 \u0627\u0644\u0648\u0642\u0641 \u064A\u0635\u0628\u062D \u0623\u0645\u0631 \u0633\u0648\u0642 \u0639\u0646\u062F \u0628\u0644\u0648\u063A \u0633\u0639\u0631\u0647.",
+      "es": "El bid es el mejor precio que pagan los compradores y el ask el mejor que piden los vendedores. Una orden de mercado se ejecuta ya al mejor precio disponible; una limitada solo a tu precio o mejor; una stop se convierte en orden de mercado al alcanzar su precio.",
+      "ru": "Bid \u2013 \u043B\u0443\u0447\u0448\u0430\u044F \u0446\u0435\u043D\u0430 \u043F\u043E\u043A\u0443\u043F\u0430\u0442\u0435\u043B\u0435\u0439, ask \u2013 \u043B\u0443\u0447\u0448\u0430\u044F \u0446\u0435\u043D\u0430 \u043F\u0440\u043E\u0434\u0430\u0432\u0446\u043E\u0432. \u0420\u044B\u043D\u043E\u0447\u043D\u0430\u044F \u0437\u0430\u044F\u0432\u043A\u0430 \u0438\u0441\u043F\u043E\u043B\u043D\u044F\u0435\u0442\u0441\u044F \u0441\u0440\u0430\u0437\u0443 \u043F\u043E \u043B\u0443\u0447\u0448\u0435\u0439 \u0434\u043E\u0441\u0442\u0443\u043F\u043D\u043E\u0439 \u0446\u0435\u043D\u0435; \u043B\u0438\u043C\u0438\u0442\u043D\u0430\u044F \u2013 \u0442\u043E\u043B\u044C\u043A\u043E \u043F\u043E \u0432\u0430\u0448\u0435\u0439 \u0446\u0435\u043D\u0435 \u0438\u043B\u0438 \u043B\u0443\u0447\u0448\u0435; \u0441\u0442\u043E\u043F-\u0437\u0430\u044F\u0432\u043A\u0430 \u0441\u0442\u0430\u043D\u043E\u0432\u0438\u0442\u0441\u044F \u0440\u044B\u043D\u043E\u0447\u043D\u043E\u0439 \u043F\u0440\u0438 \u0434\u043E\u0441\u0442\u0438\u0436\u0435\u043D\u0438\u0438 \u0446\u0435\u043D\u044B.",
+      "pt": "Bid \xE9 o melhor pre\xE7o que os compradores pagam, ask o melhor que os vendedores pedem. Uma ordem a mercado executa j\xE1 ao melhor pre\xE7o dispon\xEDvel; uma limitada s\xF3 ao seu pre\xE7o ou melhor; uma stop vira ordem a mercado ao atingir o pre\xE7o."
+    },
+    "keywords": {
+      "en": [
+        "market",
+        "price",
+        "order",
+        "types",
+        "bid",
+        "ask",
+        "mid",
+        "last",
+        "mark",
+        "limit",
+        "stop",
+        "oco"
+      ],
+      "de": [
+        "marktpreis",
+        "orderarten",
+        "bid",
+        "ask",
+        "mid",
+        "last",
+        "mark",
+        "price",
+        "market",
+        "order",
+        "limit",
+        "stop"
+      ],
+      "tr": [
+        "piyasa",
+        "fiyat\u0131",
+        "emir",
+        "t\xFCrleri",
+        "bid",
+        "ask",
+        "orta",
+        "son",
+        "mark",
+        "fiyat",
+        "emri",
+        "limit"
+      ],
+      "ar": [
+        "\u0633\u0639\u0631",
+        "\u0627\u0644\u0633\u0648\u0642",
+        "\u0648\u0623\u0646\u0648\u0627\u0639",
+        "\u0627\u0644\u0623\u0648\u0627\u0645\u0631",
+        "\u0639\u0631\u0636",
+        "\u0637\u0644\u0628",
+        "\u0645\u0646\u062A\u0635\u0641",
+        "\u0622\u062E\u0631",
+        "\u0639\u0644\u0627\u0645\u0629",
+        "\u0623\u0645\u0631",
+        "\u0633\u0648\u0642",
+        "\u062D\u062F"
+      ],
+      "es": [
+        "precio",
+        "mercado",
+        "tipos",
+        "orden",
+        "bid",
+        "ask",
+        "medio",
+        "\xFAltimo",
+        "marca",
+        "limitada",
+        "stop",
+        "limit"
+      ],
+      "ru": [
+        "\u0440\u044B\u043D\u043E\u0447\u043D\u0430\u044F",
+        "\u0446\u0435\u043D\u0430",
+        "\u0442\u0438\u043F\u044B",
+        "\u0437\u0430\u044F\u0432\u043E\u043A",
+        "\u0431\u0438\u0434",
+        "\u0430\u0441\u043A",
+        "\u0441\u0435\u0440\u0435\u0434\u0438\u043D\u0430",
+        "\u043F\u043E\u0441\u043B\u0435\u0434\u043D\u044F\u044F",
+        "\u043C\u0430\u0440\u043A\u0438\u0440\u043E\u0432\u043E\u0447\u043D\u0430\u044F",
+        "\u043B\u0438\u043C\u0438\u0442\u043D\u0430\u044F",
+        "\u0441\u0442\u043E\u043F",
+        "\u043B\u0438\u043C\u0438\u0442"
+      ],
+      "pt": [
+        "pre\xE7o",
+        "mercado",
+        "tipos",
+        "ordem",
+        "bid",
+        "ask",
+        "m\xE9dio",
+        "\xFAltimo",
+        "marca\xE7\xE3o",
+        "limitada",
+        "stop",
+        "limit"
+      ]
+    },
+    "link": {
+      "path": "/knowledge/market-price-order-types/",
+      "label": {
+        "en": "Full lesson \u2192",
+        "de": "Ganze Lektion \u2192",
+        "tr": "T\xFCm ders \u2192",
+        "ar": "\u0627\u0644\u062F\u0631\u0633 \u0643\u0627\u0645\u0644\u064B\u0627 \u2190",
+        "es": "Lecci\xF3n completa \u2192",
+        "ru": "\u041F\u043E\u043B\u043D\u044B\u0439 \u0443\u0440\u043E\u043A \u2192",
+        "pt": "Li\xE7\xE3o completa \u2192"
+      }
+    },
+    "related": [
+      "kn-spread",
+      "kn-slippage",
+      "kn-stop-loss"
+    ]
+  },
+  {
+    "id": "kn-leverage",
+    "weight": 0.35,
+    "q": {
+      "en": "Leverage",
+      "de": "Hebel (Leverage)",
+      "tr": "Kald\u0131ra\xE7 (leverage)",
+      "ar": "\u0627\u0644\u0631\u0627\u0641\u0639\u0629 \u0627\u0644\u0645\u0627\u0644\u064A\u0629 (Leverage)",
+      "es": "Apalancamiento (leverage)",
+      "ru": "\u041A\u0440\u0435\u0434\u0438\u0442\u043D\u043E\u0435 \u043F\u043B\u0435\u0447\u043E (leverage)",
+      "pt": "Alavancagem (leverage)"
+    },
+    "a": {
+      "en": "Leverage = position value \xF7 margin. At 10:1, a 1 % price move changes your margin by 10 %. Your real risk is set by position size and stop, not by the leverage number.",
+      "de": "Hebel = Positionswert \xF7 Margin. Bei 10:1 ver\xE4ndert 1 % Kursbewegung deine Margin um 10 %. Dein echtes Risiko bestimmen Positionsgr\xF6\xDFe und Stop, nicht die Hebelzahl.",
+      "tr": "Kald\u0131ra\xE7 = pozisyon de\u011Feri \xF7 teminat. 10:1'de %1'lik fiyat hareketi teminat\u0131n\u0131 %10 de\u011Fi\u015Ftirir. Ger\xE7ek riskini kald\u0131ra\xE7 say\u0131s\u0131 de\u011Fil, pozisyon b\xFCy\xFCkl\xFC\u011F\xFC ve stop belirler.",
+      "ar": "\u0627\u0644\u0631\u0627\u0641\u0639\u0629 = \u0642\u064A\u0645\u0629 \u0627\u0644\u0645\u0631\u0643\u0632 \xF7 \u0627\u0644\u0647\u0627\u0645\u0634. \u0639\u0646\u062F 10:1 \u062A\u063A\u064A\u0651\u0631 \u062D\u0631\u0643\u0629 \u0633\u0639\u0631 1 % \u0647\u0627\u0645\u0634\u0643 \u0628\u0646\u0633\u0628\u0629 10 %. \u0645\u062E\u0627\u0637\u0631\u062A\u0643 \u0627\u0644\u0641\u0639\u0644\u064A\u0629 \u064A\u062D\u062F\u062F\u0647\u0627 \u062D\u062C\u0645 \u0627\u0644\u0645\u0631\u0643\u0632 \u0648\u0627\u0644\u0648\u0642\u0641\u060C \u0644\u0627 \u0631\u0642\u0645 \u0627\u0644\u0631\u0627\u0641\u0639\u0629.",
+      "es": "Apalancamiento = valor de la posici\xF3n \xF7 margen. Con 10:1, un movimiento del 1 % cambia tu margen un 10 %. Tu riesgo real lo fijan el tama\xF1o y el stop, no el n\xFAmero de apalancamiento.",
+      "ru": "\u041F\u043B\u0435\u0447\u043E = \u0441\u0442\u043E\u0438\u043C\u043E\u0441\u0442\u044C \u043F\u043E\u0437\u0438\u0446\u0438\u0438 \xF7 \u043C\u0430\u0440\u0436\u0430. \u041F\u0440\u0438 10:1 \u0434\u0432\u0438\u0436\u0435\u043D\u0438\u0435 \u0446\u0435\u043D\u044B \u043D\u0430 1 % \u043C\u0435\u043D\u044F\u0435\u0442 \u043C\u0430\u0440\u0436\u0443 \u043D\u0430 10 %. \u0420\u0435\u0430\u043B\u044C\u043D\u044B\u0439 \u0440\u0438\u0441\u043A \u0437\u0430\u0434\u0430\u044E\u0442 \u0440\u0430\u0437\u043C\u0435\u0440 \u043F\u043E\u0437\u0438\u0446\u0438\u0438 \u0438 \u0441\u0442\u043E\u043F, \u0430 \u043D\u0435 \u0447\u0438\u0441\u043B\u043E \u043F\u043B\u0435\u0447\u0430.",
+      "pt": "Alavancagem = valor da posi\xE7\xE3o \xF7 margem. Com 10:1, um movimento de 1 % muda a margem em 10 %. O risco real \xE9 definido pelo tamanho e pelo stop, n\xE3o pelo n\xFAmero da alavancagem."
+    },
+    "keywords": {
+      "en": [
+        "leverage",
+        "margin",
+        "ratio",
+        "10x",
+        "100x",
+        "exposure"
+      ],
+      "de": [
+        "hebel",
+        "leverage",
+        "margin",
+        "verh\xE4ltnis",
+        "10x",
+        "100x",
+        "exposure"
+      ],
+      "tr": [
+        "kald\u0131ra\xE7",
+        "leverage",
+        "teminat",
+        "oran",
+        "10x",
+        "100x"
+      ],
+      "ar": [
+        "\u0627\u0644\u0631\u0627\u0641\u0639\u0629",
+        "\u0627\u0644\u0645\u0627\u0644\u064A\u0629",
+        "leverage",
+        "\u0631\u0627\u0641\u0639\u0629",
+        "\u0647\u0627\u0645\u0634",
+        "\u0646\u0633\u0628\u0629",
+        "10x",
+        "100x"
+      ],
+      "es": [
+        "apalancamiento",
+        "leverage",
+        "margen",
+        "ratio",
+        "10x",
+        "100x",
+        "exposici\xF3n"
+      ],
+      "ru": [
+        "\u043A\u0440\u0435\u0434\u0438\u0442\u043D\u043E\u0435",
+        "\u043F\u043B\u0435\u0447\u043E",
+        "leverage",
+        "\u043C\u0430\u0440\u0436\u0430",
+        "10x",
+        "100x"
+      ],
+      "pt": [
+        "alavancagem",
+        "leverage",
+        "margem",
+        "10x",
+        "100x",
+        "exposi\xE7\xE3o"
+      ]
+    },
+    "link": {
+      "path": "/knowledge/leverage/",
+      "label": {
+        "en": "Full lesson \u2192",
+        "de": "Ganze Lektion \u2192",
+        "tr": "T\xFCm ders \u2192",
+        "ar": "\u0627\u0644\u062F\u0631\u0633 \u0643\u0627\u0645\u0644\u064B\u0627 \u2190",
+        "es": "Lecci\xF3n completa \u2192",
+        "ru": "\u041F\u043E\u043B\u043D\u044B\u0439 \u0443\u0440\u043E\u043A \u2192",
+        "pt": "Li\xE7\xE3o completa \u2192"
+      }
+    },
+    "related": [
+      "kn-margin",
+      "kn-liquidation",
+      "kn-position-size"
+    ]
+  },
+  {
+    "id": "kn-margin",
+    "weight": 0.35,
+    "q": {
+      "en": "Margin",
+      "de": "Margin",
+      "tr": "Teminat (margin)",
+      "ar": "\u0627\u0644\u0647\u0627\u0645\u0634 (Margin)",
+      "es": "Margen",
+      "ru": "\u041C\u0430\u0440\u0436\u0430",
+      "pt": "Margem"
+    },
+    "a": {
+      "en": "Margin is the deposit that keeps a leveraged position open. Initial margin is needed to open, maintenance margin to keep it. If your equity falls below the maintenance level, positions are closed (margin call / liquidation).",
+      "de": "Margin ist die Sicherheit, die eine gehebelte Position offen h\xE4lt. Initial Margin brauchst du zum Er\xF6ffnen, Maintenance Margin zum Halten. F\xE4llt dein Eigenkapital unter das Maintenance-Niveau, werden Positionen geschlossen (Margin Call / Liquidation).",
+      "tr": "Teminat, kald\u0131ra\xE7l\u0131 pozisyonu a\xE7\u0131k tutan g\xFCvencedir. A\xE7mak i\xE7in ba\u015Flang\u0131\xE7 teminat\u0131, tutmak i\xE7in s\xFCrd\xFCrme teminat\u0131 gerekir. \xD6zsermayen s\xFCrd\xFCrme seviyesinin alt\u0131na d\xFC\u015Ferse pozisyonlar kapat\u0131l\u0131r (margin call / likidasyon).",
+      "ar": "\u0627\u0644\u0647\u0627\u0645\u0634 \u0647\u0648 \u0627\u0644\u0636\u0645\u0627\u0646 \u0627\u0644\u0630\u064A \u064A\u064F\u0628\u0642\u064A \u0645\u0631\u0643\u0632\u064B\u0627 \u0628\u0631\u0627\u0641\u0639\u0629 \u0645\u0641\u062A\u0648\u062D\u064B\u0627. \u0627\u0644\u0647\u0627\u0645\u0634 \u0627\u0644\u0623\u0648\u0644\u064A \u0645\u0637\u0644\u0648\u0628 \u0644\u0644\u0641\u062A\u062D \u0648\u0647\u0627\u0645\u0634 \u0627\u0644\u0635\u064A\u0627\u0646\u0629 \u0644\u0644\u0627\u0633\u062A\u0645\u0631\u0627\u0631. \u0625\u0630\u0627 \u0647\u0628\u0637\u062A \u062D\u0642\u0648\u0642 \u0645\u0644\u0643\u064A\u062A\u0643 \u062A\u062D\u062A \u0645\u0633\u062A\u0648\u0649 \u0627\u0644\u0635\u064A\u0627\u0646\u0629 \u062A\u064F\u063A\u0644\u0642 \u0627\u0644\u0645\u0631\u0627\u0643\u0632 (\u0646\u062F\u0627\u0621 \u0627\u0644\u0647\u0627\u0645\u0634 / \u0627\u0644\u062A\u0635\u0641\u064A\u0629).",
+      "es": "El margen es la garant\xEDa que mantiene abierta una posici\xF3n apalancada. El margen inicial se necesita para abrir y el de mantenimiento para mantenerla. Si tu capital cae por debajo del nivel de mantenimiento, se cierran posiciones (llamada de margen / liquidaci\xF3n).",
+      "ru": "\u041C\u0430\u0440\u0436\u0430 \u2013 \u0437\u0430\u043B\u043E\u0433, \u043A\u043E\u0442\u043E\u0440\u044B\u0439 \u0434\u0435\u0440\u0436\u0438\u0442 \u043F\u043E\u0437\u0438\u0446\u0438\u044E \u0441 \u043F\u043B\u0435\u0447\u043E\u043C \u043E\u0442\u043A\u0440\u044B\u0442\u043E\u0439. \u041D\u0430\u0447\u0430\u043B\u044C\u043D\u0430\u044F \u043C\u0430\u0440\u0436\u0430 \u043D\u0443\u0436\u043D\u0430 \u0434\u043B\u044F \u043E\u0442\u043A\u0440\u044B\u0442\u0438\u044F, \u043F\u043E\u0434\u0434\u0435\u0440\u0436\u0438\u0432\u0430\u044E\u0449\u0430\u044F \u2013 \u0434\u043B\u044F \u0443\u0434\u0435\u0440\u0436\u0430\u043D\u0438\u044F. \u0415\u0441\u043B\u0438 \u043A\u0430\u043F\u0438\u0442\u0430\u043B \u043F\u0430\u0434\u0430\u0435\u0442 \u043D\u0438\u0436\u0435 \u043F\u043E\u0434\u0434\u0435\u0440\u0436\u0438\u0432\u0430\u044E\u0449\u0435\u0433\u043E \u0443\u0440\u043E\u0432\u043D\u044F, \u043F\u043E\u0437\u0438\u0446\u0438\u0438 \u0437\u0430\u043A\u0440\u044B\u0432\u0430\u044E\u0442\u0441\u044F (\u043C\u0430\u0440\u0436\u0438\u043D-\u043A\u043E\u043B\u043B / \u043B\u0438\u043A\u0432\u0438\u0434\u0430\u0446\u0438\u044F).",
+      "pt": "Margem \xE9 a garantia que mant\xE9m aberta uma posi\xE7\xE3o alavancada. A margem inicial \xE9 necess\xE1ria para abrir e a de manuten\xE7\xE3o para manter. Se o patrim\xF4nio cair abaixo do n\xEDvel de manuten\xE7\xE3o, posi\xE7\xF5es s\xE3o fechadas (chamada de margem / liquida\xE7\xE3o)."
+    },
+    "keywords": {
+      "en": [
+        "margin",
+        "initial",
+        "maintenance",
+        "free",
+        "level",
+        "call",
+        "isolated",
+        "cross"
+      ],
+      "de": [
+        "margin",
+        "initial",
+        "maintenance",
+        "freie",
+        "level",
+        "call",
+        "isolated",
+        "cross"
+      ],
+      "tr": [
+        "teminat",
+        "margin",
+        "ba\u015Flang\u0131\xE7",
+        "s\xFCrd\xFCrme",
+        "serbest",
+        "seviye",
+        "call",
+        "isolated",
+        "cross"
+      ],
+      "ar": [
+        "\u0627\u0644\u0647\u0627\u0645\u0634",
+        "margin",
+        "\u0647\u0627\u0645\u0634",
+        "\u0623\u0648\u0644\u064A",
+        "\u0635\u064A\u0627\u0646\u0629",
+        "\u062D\u0631",
+        "\u0645\u0633\u062A\u0648\u0649",
+        "\u0646\u062F\u0627\u0621",
+        "\u0645\u0639\u0632\u0648\u0644",
+        "\u0645\u0634\u062A\u0631\u0643"
+      ],
+      "es": [
+        "margen",
+        "inicial",
+        "mantenimiento",
+        "libre",
+        "nivel",
+        "llamada",
+        "aislado",
+        "cruzado"
+      ],
+      "ru": [
+        "\u043C\u0430\u0440\u0436\u0430",
+        "\u043D\u0430\u0447\u0430\u043B\u044C\u043D\u0430\u044F",
+        "\u043F\u043E\u0434\u0434\u0435\u0440\u0436\u0438\u0432\u0430\u044E\u0449\u0430\u044F",
+        "\u0441\u0432\u043E\u0431\u043E\u0434\u043D\u0430\u044F",
+        "\u0443\u0440\u043E\u0432\u0435\u043D\u044C",
+        "\u043C\u0430\u0440\u0436\u0438\u043D",
+        "\u043A\u043E\u043B\u043B",
+        "\u0438\u0437\u043E\u043B\u0438\u0440\u043E\u0432\u0430\u043D\u043D\u0430\u044F",
+        "\u043A\u0440\u043E\u0441\u0441"
+      ],
+      "pt": [
+        "margem",
+        "inicial",
+        "manuten\xE7\xE3o",
+        "livre",
+        "n\xEDvel",
+        "chamada",
+        "isolada",
+        "cruzada"
+      ]
+    },
+    "link": {
+      "path": "/knowledge/margin/",
+      "label": {
+        "en": "Full lesson \u2192",
+        "de": "Ganze Lektion \u2192",
+        "tr": "T\xFCm ders \u2192",
+        "ar": "\u0627\u0644\u062F\u0631\u0633 \u0643\u0627\u0645\u0644\u064B\u0627 \u2190",
+        "es": "Lecci\xF3n completa \u2192",
+        "ru": "\u041F\u043E\u043B\u043D\u044B\u0439 \u0443\u0440\u043E\u043A \u2192",
+        "pt": "Li\xE7\xE3o completa \u2192"
+      }
+    },
+    "related": [
+      "kn-leverage",
+      "kn-liquidation",
+      "kn-futures"
+    ]
+  },
+  {
+    "id": "kn-liquidation",
+    "weight": 0.35,
+    "q": {
+      "en": "Liquidation",
+      "de": "Liquidation",
+      "tr": "Likidasyon",
+      "ar": "\u0627\u0644\u062A\u0635\u0641\u064A\u0629 (Liquidation)",
+      "es": "Liquidaci\xF3n",
+      "ru": "\u041B\u0438\u043A\u0432\u0438\u0434\u0430\u0446\u0438\u044F",
+      "pt": "Liquida\xE7\xE3o"
+    },
+    "a": {
+      "en": "Liquidation is the forced closing of a leveraged position when equity falls below the maintenance margin. Simplified long estimate: entry \xD7 (1 \u2212 1/leverage + maintenance rate). Exchanges use the mark price and their own rules.",
+      "de": "Liquidation ist das Zwangsschlie\xDFen einer gehebelten Position, wenn die Equity unter die Maintenance Margin f\xE4llt. Vereinfachte Long-Sch\xE4tzung: Einstieg \xD7 (1 \u2212 1/Hebel + Maintenance-Rate). B\xF6rsen nutzen den Mark Price und eigene Regeln.",
+      "tr": "Likidasyon, \xF6zsermaye s\xFCrd\xFCrme teminat\u0131n\u0131n alt\u0131na d\xFC\u015Ft\xFC\u011F\xFCnde kald\u0131ra\xE7l\u0131 pozisyonun zorla kapat\u0131lmas\u0131d\u0131r. Basitle\u015Ftirilmi\u015F long tahmini: giri\u015F \xD7 (1 \u2212 1/kald\u0131ra\xE7 + s\xFCrd\xFCrme oran\u0131). Borsalar mark fiyat\u0131n\u0131 ve kendi kurallar\u0131n\u0131 kullan\u0131r.",
+      "ar": "\u0627\u0644\u062A\u0635\u0641\u064A\u0629 \u0647\u064A \u0627\u0644\u0625\u063A\u0644\u0627\u0642 \u0627\u0644\u0625\u062C\u0628\u0627\u0631\u064A \u0644\u0645\u0631\u0643\u0632 \u0628\u0631\u0627\u0641\u0639\u0629 \u0639\u0646\u062F\u0645\u0627 \u062A\u0647\u0628\u0637 \u062D\u0642\u0648\u0642 \u0627\u0644\u0645\u0644\u0643\u064A\u0629 \u062A\u062D\u062A \u0647\u0627\u0645\u0634 \u0627\u0644\u0635\u064A\u0627\u0646\u0629. \u062A\u0642\u062F\u064A\u0631 \u0645\u0628\u0633\u0651\u0637 \u0644\u0644\u0634\u0631\u0627\u0621: \u0627\u0644\u062F\u062E\u0648\u0644 \xD7 (1 \u2212 1/\u0627\u0644\u0631\u0627\u0641\u0639\u0629 + \u0645\u0639\u062F\u0644 \u0627\u0644\u0635\u064A\u0627\u0646\u0629). \u062A\u0633\u062A\u062E\u062F\u0645 \u0627\u0644\u0645\u0646\u0635\u0627\u062A \u0633\u0639\u0631 \u0627\u0644\u0639\u0644\u0627\u0645\u0629 \u0648\u0642\u0648\u0627\u0639\u062F\u0647\u0627 \u0627\u0644\u062E\u0627\u0635\u0629.",
+      "es": "La liquidaci\xF3n es el cierre forzoso de una posici\xF3n apalancada cuando el capital cae por debajo del margen de mantenimiento. Estimaci\xF3n simplificada para largos: entrada \xD7 (1 \u2212 1/apalancamiento + tasa de mantenimiento). Los exchanges usan el precio de marca y sus propias reglas.",
+      "ru": "\u041B\u0438\u043A\u0432\u0438\u0434\u0430\u0446\u0438\u044F \u2013 \u043F\u0440\u0438\u043D\u0443\u0434\u0438\u0442\u0435\u043B\u044C\u043D\u043E\u0435 \u0437\u0430\u043A\u0440\u044B\u0442\u0438\u0435 \u043F\u043E\u0437\u0438\u0446\u0438\u0438 \u0441 \u043F\u043B\u0435\u0447\u043E\u043C, \u043A\u043E\u0433\u0434\u0430 \u043A\u0430\u043F\u0438\u0442\u0430\u043B \u043F\u0430\u0434\u0430\u0435\u0442 \u043D\u0438\u0436\u0435 \u043F\u043E\u0434\u0434\u0435\u0440\u0436\u0438\u0432\u0430\u044E\u0449\u0435\u0439 \u043C\u0430\u0440\u0436\u0438. \u0423\u043F\u0440\u043E\u0449\u0451\u043D\u043D\u0430\u044F \u043E\u0446\u0435\u043D\u043A\u0430 \u0434\u043B\u044F \u043B\u043E\u043D\u0433\u0430: \u0432\u0445\u043E\u0434 \xD7 (1 \u2212 1/\u043F\u043B\u0435\u0447\u043E + \u0441\u0442\u0430\u0432\u043A\u0430 \u043F\u043E\u0434\u0434\u0435\u0440\u0436\u043A\u0438). \u0411\u0438\u0440\u0436\u0438 \u0438\u0441\u043F\u043E\u043B\u044C\u0437\u0443\u044E\u0442 \u043C\u0430\u0440\u043A\u0438\u0440\u043E\u0432\u043E\u0447\u043D\u0443\u044E \u0446\u0435\u043D\u0443 \u0438 \u0441\u0432\u043E\u0438 \u043F\u0440\u0430\u0432\u0438\u043B\u0430.",
+      "pt": "Liquida\xE7\xE3o \xE9 o fecho for\xE7ado de uma posi\xE7\xE3o alavancada quando o patrim\xF4nio cai abaixo da margem de manuten\xE7\xE3o. Estimativa simplificada para compra: entrada \xD7 (1 \u2212 1/alavancagem + taxa de manuten\xE7\xE3o). As exchanges usam o pre\xE7o de marca\xE7\xE3o e regras pr\xF3prias."
+    },
+    "keywords": {
+      "en": [
+        "liquidation",
+        "price",
+        "maintenance",
+        "margin",
+        "mark",
+        "isolated"
+      ],
+      "de": [
+        "liquidation",
+        "liquidationspreis",
+        "maintenance",
+        "margin",
+        "mark",
+        "price",
+        "isolated"
+      ],
+      "tr": [
+        "likidasyon",
+        "fiyat\u0131",
+        "s\xFCrd\xFCrme",
+        "teminat\u0131",
+        "mark",
+        "fiyat"
+      ],
+      "ar": [
+        "\u0627\u0644\u062A\u0635\u0641\u064A\u0629",
+        "liquidation",
+        "\u062A\u0635\u0641\u064A\u0629",
+        "\u0633\u0639\u0631",
+        "\u0647\u0627\u0645\u0634",
+        "\u0627\u0644\u0635\u064A\u0627\u0646\u0629",
+        "\u0627\u0644\u0639\u0644\u0627\u0645\u0629"
+      ],
+      "es": [
+        "liquidaci\xF3n",
+        "precio",
+        "margen",
+        "mantenimiento",
+        "marca"
+      ],
+      "ru": [
+        "\u043B\u0438\u043A\u0432\u0438\u0434\u0430\u0446\u0438\u044F",
+        "\u0446\u0435\u043D\u0430",
+        "\u043B\u0438\u043A\u0432\u0438\u0434\u0430\u0446\u0438\u0438",
+        "\u043F\u043E\u0434\u0434\u0435\u0440\u0436\u0438\u0432\u0430\u044E\u0449\u0430\u044F",
+        "\u043C\u0430\u0440\u0436\u0430",
+        "\u043C\u0430\u0440\u043A\u0438\u0440\u043E\u0432\u043E\u0447\u043D\u0430\u044F"
+      ],
+      "pt": [
+        "liquida\xE7\xE3o",
+        "pre\xE7o",
+        "margem",
+        "manuten\xE7\xE3o",
+        "marca\xE7\xE3o"
+      ]
+    },
+    "link": {
+      "path": "/knowledge/liquidation/",
+      "label": {
+        "en": "Full lesson \u2192",
+        "de": "Ganze Lektion \u2192",
+        "tr": "T\xFCm ders \u2192",
+        "ar": "\u0627\u0644\u062F\u0631\u0633 \u0643\u0627\u0645\u0644\u064B\u0627 \u2190",
+        "es": "Lecci\xF3n completa \u2192",
+        "ru": "\u041F\u043E\u043B\u043D\u044B\u0439 \u0443\u0440\u043E\u043A \u2192",
+        "pt": "Li\xE7\xE3o completa \u2192"
+      }
+    },
+    "related": [
+      "kn-margin",
+      "kn-leverage",
+      "kn-stop-loss"
+    ]
+  },
+  {
+    "id": "kn-stop-loss",
+    "weight": 0.35,
+    "q": {
+      "en": "Stop-loss",
+      "de": "Stop-Loss",
+      "tr": "Zarar durdur (stop-loss)",
+      "ar": "\u0648\u0642\u0641 \u0627\u0644\u062E\u0633\u0627\u0631\u0629 (Stop-Loss)",
+      "es": "Stop-loss (l\xEDmite de p\xE9rdidas)",
+      "ru": "\u0421\u0442\u043E\u043F-\u043B\u043E\u0441\u0441",
+      "pt": "Stop-loss"
+    },
+    "a": {
+      "en": "A stop-loss is an order that closes your position when the price reaches a set level. Place it where your trade idea is proven wrong \u2013 plus a small buffer for spread \u2013 and size the position from that distance.",
+      "de": "Ein Stop-Loss ist eine Order, die deine Position schlie\xDFt, wenn der Kurs ein festgelegtes Niveau erreicht. Setze ihn dort, wo deine Trade-Idee widerlegt ist \u2013 plus kleinen Puffer f\xFCr den Spread \u2013 und berechne die Positionsgr\xF6\xDFe aus diesem Abstand.",
+      "tr": "Stop-loss, fiyat belirlenen seviyeye ula\u015F\u0131nca pozisyonunu kapatan emirdir. \u0130\u015Flem fikrinin \xE7\xFCr\xFCd\xFC\u011F\xFC yere \u2013 spread i\xE7in k\xFC\xE7\xFCk bir tamponla \u2013 koy ve pozisyon b\xFCy\xFCkl\xFC\u011F\xFCn\xFC bu mesafeden hesapla.",
+      "ar": "\u0648\u0642\u0641 \u0627\u0644\u062E\u0633\u0627\u0631\u0629 \u0623\u0645\u0631 \u064A\u063A\u0644\u0642 \u0645\u0631\u0643\u0632\u0643 \u0639\u0646\u062F \u0628\u0644\u0648\u063A \u0627\u0644\u0633\u0639\u0631 \u0645\u0633\u062A\u0648\u0649 \u0645\u062D\u062F\u062F\u064B\u0627. \u0636\u0639\u0647 \u062D\u064A\u062B \u062A\u062B\u0628\u062A \u062E\u0637\u0623 \u0641\u0643\u0631\u0629 \u0627\u0644\u0635\u0641\u0642\u0629 \u2013 \u0645\u0639 \u0647\u0627\u0645\u0634 \u0635\u063A\u064A\u0631 \u0644\u0644\u0641\u0627\u0631\u0642 \u2013 \u0648\u0627\u062D\u0633\u0628 \u062D\u062C\u0645 \u0627\u0644\u0645\u0631\u0643\u0632 \u0645\u0646 \u0647\u0630\u0647 \u0627\u0644\u0645\u0633\u0627\u0641\u0629.",
+      "es": "Un stop-loss es una orden que cierra tu posici\xF3n cuando el precio llega a un nivel fijado. Col\xF3calo donde tu idea queda invalidada, con un peque\xF1o margen para el spread, y calcula el tama\xF1o a partir de esa distancia.",
+      "ru": "\u0421\u0442\u043E\u043F-\u043B\u043E\u0441\u0441 \u2013 \u0437\u0430\u044F\u0432\u043A\u0430, \u0437\u0430\u043A\u0440\u044B\u0432\u0430\u044E\u0449\u0430\u044F \u043F\u043E\u0437\u0438\u0446\u0438\u044E \u043F\u0440\u0438 \u0434\u043E\u0441\u0442\u0438\u0436\u0435\u043D\u0438\u0438 \u0437\u0430\u0434\u0430\u043D\u043D\u043E\u0433\u043E \u0443\u0440\u043E\u0432\u043D\u044F. \u0421\u0442\u0430\u0432\u044C\u0442\u0435 \u0435\u0433\u043E \u0442\u0430\u043C, \u0433\u0434\u0435 \u0438\u0434\u0435\u044F \u0441\u0434\u0435\u043B\u043A\u0438 \u043E\u043F\u0440\u043E\u0432\u0435\u0440\u0433\u043D\u0443\u0442\u0430, \u2013 \u043F\u043B\u044E\u0441 \u043D\u0435\u0431\u043E\u043B\u044C\u0448\u043E\u0439 \u0437\u0430\u043F\u0430\u0441 \u043D\u0430 \u0441\u043F\u0440\u0435\u0434 \u2013 \u0438 \u0440\u0430\u0441\u0441\u0447\u0438\u0442\u044B\u0432\u0430\u0439\u0442\u0435 \u0440\u0430\u0437\u043C\u0435\u0440 \u043F\u043E\u0437\u0438\u0446\u0438\u0438 \u043E\u0442 \u044D\u0442\u043E\u0433\u043E \u0440\u0430\u0441\u0441\u0442\u043E\u044F\u043D\u0438\u044F.",
+      "pt": "Um stop-loss \xE9 uma ordem que fecha a posi\xE7\xE3o quando o pre\xE7o atinge um n\xEDvel definido. Coloque-o onde a ideia da opera\xE7\xE3o \xE9 invalidada \u2013 com uma pequena folga para o spread \u2013 e calcule o tamanho a partir dessa dist\xE2ncia."
+    },
+    "keywords": {
+      "en": [
+        "stop",
+        "loss",
+        "sl",
+        "order",
+        "exit",
+        "buffer",
+        "hunt"
+      ],
+      "de": [
+        "stop",
+        "loss",
+        "sl",
+        "order",
+        "ausstieg",
+        "puffer",
+        "hunt"
+      ],
+      "tr": [
+        "zarar",
+        "durdur",
+        "stop",
+        "loss",
+        "sl",
+        "emri",
+        "\xE7\u0131k\u0131\u015F",
+        "tampon",
+        "av\u0131"
+      ],
+      "ar": [
+        "\u0648\u0642\u0641",
+        "\u0627\u0644\u062E\u0633\u0627\u0631\u0629",
+        "stop",
+        "loss",
+        "sl",
+        "\u0623\u0645\u0631",
+        "\u062E\u0631\u0648\u062C",
+        "\u0647\u0627\u0645\u0634",
+        "\u0635\u064A\u062F",
+        "\u0627\u0644\u0648\u0642\u0641"
+      ],
+      "es": [
+        "stop",
+        "loss",
+        "l\xEDmite",
+        "p\xE9rdidas",
+        "sl",
+        "orden",
+        "salida",
+        "margen",
+        "caza",
+        "stops"
+      ],
+      "ru": [
+        "\u0441\u0442\u043E\u043F",
+        "\u043B\u043E\u0441\u0441",
+        "sl",
+        "\u0437\u0430\u044F\u0432\u043A\u0430",
+        "\u0432\u044B\u0445\u043E\u0434",
+        "\u0437\u0430\u043F\u0430\u0441",
+        "\u043E\u0445\u043E\u0442\u0430",
+        "\u0437\u0430",
+        "\u0441\u0442\u043E\u043F\u0430\u043C\u0438"
+      ],
+      "pt": [
+        "stop",
+        "loss",
+        "sl",
+        "ordem",
+        "sa\xEDda",
+        "folga",
+        "ca\xE7a",
+        "aos",
+        "stops"
+      ]
+    },
+    "link": {
+      "path": "/knowledge/stop-loss/",
+      "label": {
+        "en": "Full lesson \u2192",
+        "de": "Ganze Lektion \u2192",
+        "tr": "T\xFCm ders \u2192",
+        "ar": "\u0627\u0644\u062F\u0631\u0633 \u0643\u0627\u0645\u0644\u064B\u0627 \u2190",
+        "es": "Lecci\xF3n completa \u2192",
+        "ru": "\u041F\u043E\u043B\u043D\u044B\u0439 \u0443\u0440\u043E\u043A \u2192",
+        "pt": "Li\xE7\xE3o completa \u2192"
+      }
+    },
+    "related": [
+      "kn-take-profit",
+      "kn-position-size",
+      "kn-risk-reward"
+    ]
+  },
+  {
+    "id": "kn-take-profit",
+    "weight": 0.35,
+    "q": {
+      "en": "Take-profit",
+      "de": "Take-Profit",
+      "tr": "K\xE2r al (take-profit)",
+      "ar": "\u062C\u0646\u064A \u0627\u0644\u0631\u0628\u062D (Take-Profit)",
+      "es": "Take-profit (toma de beneficios)",
+      "ru": "\u0422\u0435\u0439\u043A-\u043F\u0440\u043E\u0444\u0438\u0442",
+      "pt": "Take-profit"
+    },
+    "a": {
+      "en": "A take-profit (TP) is a limit order that closes your position at a planned profit level. Choose it from the chart (next opposing zone or swing), then check whether reward \xF7 risk is acceptable.",
+      "de": "Ein Take-Profit (TP) ist eine Limit-Order, die deine Position auf einem geplanten Gewinnniveau schlie\xDFt. W\xE4hle ihn aus dem Chart (n\xE4chste gegnerische Zone oder Swing) und pr\xFCfe dann, ob Chance \xF7 Risiko akzeptabel ist.",
+      "tr": "Take-profit (TP), pozisyonunu planlanan k\xE2r seviyesinde kapatan limit emridir. Grafikten se\xE7 (bir sonraki kar\u015F\u0131t b\xF6lge veya sal\u0131n\u0131m), sonra \xF6d\xFCl \xF7 risk oran\u0131n\u0131n kabul edilebilir olup olmad\u0131\u011F\u0131na bak.",
+      "ar": "\u062C\u0646\u064A \u0627\u0644\u0631\u0628\u062D (TP) \u0623\u0645\u0631 \u062D\u062F \u064A\u063A\u0644\u0642 \u0645\u0631\u0643\u0632\u0643 \u0639\u0646\u062F \u0645\u0633\u062A\u0648\u0649 \u0631\u0628\u062D \u0645\u062E\u0637\u0637. \u0627\u062E\u062A\u0631\u0647 \u0645\u0646 \u0627\u0644\u0631\u0633\u0645 (\u0627\u0644\u0645\u0646\u0637\u0642\u0629 \u0627\u0644\u0645\u0639\u0627\u0643\u0633\u0629 \u0627\u0644\u062A\u0627\u0644\u064A\u0629 \u0623\u0648 \u0627\u0644\u062A\u0623\u0631\u062C\u062D)\u060C \u062B\u0645 \u062A\u062D\u0642\u0651\u0642 \u0645\u0646 \u0623\u0646 \u0627\u0644\u0639\u0627\u0626\u062F \xF7 \u0627\u0644\u0645\u062E\u0627\u0637\u0631\u0629 \u0645\u0642\u0628\u0648\u0644.",
+      "es": "Un take-profit (TP) es una orden limitada que cierra tu posici\xF3n en un nivel de beneficio planificado. El\xEDgelo en el gr\xE1fico (siguiente zona contraria o giro) y comprueba si recompensa \xF7 riesgo es aceptable.",
+      "ru": "\u0422\u0435\u0439\u043A-\u043F\u0440\u043E\u0444\u0438\u0442 (TP) \u2013 \u043B\u0438\u043C\u0438\u0442\u043D\u0430\u044F \u0437\u0430\u044F\u0432\u043A\u0430, \u0437\u0430\u043A\u0440\u044B\u0432\u0430\u044E\u0449\u0430\u044F \u043F\u043E\u0437\u0438\u0446\u0438\u044E \u043D\u0430 \u0437\u0430\u043F\u043B\u0430\u043D\u0438\u0440\u043E\u0432\u0430\u043D\u043D\u043E\u043C \u0443\u0440\u043E\u0432\u043D\u0435 \u043F\u0440\u0438\u0431\u044B\u043B\u0438. \u0412\u044B\u0431\u0435\u0440\u0438\u0442\u0435 \u0435\u0433\u043E \u043F\u043E \u0433\u0440\u0430\u0444\u0438\u043A\u0443 (\u0441\u043B\u0435\u0434\u0443\u044E\u0449\u0430\u044F \u043F\u0440\u043E\u0442\u0438\u0432\u043E\u043F\u043E\u043B\u043E\u0436\u043D\u0430\u044F \u0437\u043E\u043D\u0430 \u0438\u043B\u0438 \u044D\u043A\u0441\u0442\u0440\u0435\u043C\u0443\u043C) \u0438 \u043F\u0440\u043E\u0432\u0435\u0440\u044C\u0442\u0435, \u043F\u0440\u0438\u0435\u043C\u043B\u0435\u043C\u043E \u043B\u0438 \u043E\u0442\u043D\u043E\u0448\u0435\u043D\u0438\u0435 \u043F\u0440\u0438\u0431\u044B\u043B\u0438 \u043A \u0440\u0438\u0441\u043A\u0443.",
+      "pt": "Um take-profit (TP) \xE9 uma ordem limitada que fecha a posi\xE7\xE3o num n\xEDvel de lucro planejado. Escolha-o no gr\xE1fico (pr\xF3xima zona contr\xE1ria ou topo/fundo) e confira se recompensa \xF7 risco \xE9 aceit\xE1vel."
+    },
+    "keywords": {
+      "en": [
+        "take",
+        "profit",
+        "tp",
+        "target",
+        "exit",
+        "partial"
+      ],
+      "de": [
+        "take",
+        "profit",
+        "tp",
+        "ziel",
+        "ausstieg",
+        "teilverkauf"
+      ],
+      "tr": [
+        "k\xE2r",
+        "al",
+        "take",
+        "profit",
+        "tp",
+        "hedef",
+        "\xE7\u0131k\u0131\u015F",
+        "k\u0131smi"
+      ],
+      "ar": [
+        "\u062C\u0646\u064A",
+        "\u0627\u0644\u0631\u0628\u062D",
+        "take",
+        "profit",
+        "tp",
+        "\u0647\u062F\u0641",
+        "\u062E\u0631\u0648\u062C",
+        "\u062C\u0632\u0626\u064A"
+      ],
+      "es": [
+        "take",
+        "profit",
+        "toma",
+        "beneficios",
+        "tp",
+        "objetivo",
+        "salida",
+        "parcial"
+      ],
+      "ru": [
+        "\u0442\u0435\u0439\u043A",
+        "\u043F\u0440\u043E\u0444\u0438\u0442",
+        "tp",
+        "\u0446\u0435\u043B\u044C",
+        "\u0432\u044B\u0445\u043E\u0434",
+        "\u0447\u0430\u0441\u0442\u0438\u0447\u043D\u044B\u0439"
+      ],
+      "pt": [
+        "take",
+        "profit",
+        "tp",
+        "alvo",
+        "sa\xEDda",
+        "parcial"
+      ]
+    },
+    "link": {
+      "path": "/knowledge/take-profit/",
+      "label": {
+        "en": "Full lesson \u2192",
+        "de": "Ganze Lektion \u2192",
+        "tr": "T\xFCm ders \u2192",
+        "ar": "\u0627\u0644\u062F\u0631\u0633 \u0643\u0627\u0645\u0644\u064B\u0627 \u2190",
+        "es": "Lecci\xF3n completa \u2192",
+        "ru": "\u041F\u043E\u043B\u043D\u044B\u0439 \u0443\u0440\u043E\u043A \u2192",
+        "pt": "Li\xE7\xE3o completa \u2192"
+      }
+    },
+    "related": [
+      "kn-stop-loss",
+      "kn-risk-reward",
+      "kn-supply-demand-zones"
+    ]
+  },
+  {
+    "id": "kn-risk-per-trade",
+    "weight": 0.35,
+    "q": {
+      "en": "Risk per trade",
+      "de": "Risiko pro Trade",
+      "tr": "\u0130\u015Flem ba\u015F\u0131na risk",
+      "ar": "\u0627\u0644\u0645\u062E\u0627\u0637\u0631\u0629 \u0644\u0643\u0644 \u0635\u0641\u0642\u0629",
+      "es": "Riesgo por operaci\xF3n",
+      "ru": "\u0420\u0438\u0441\u043A \u043D\u0430 \u0441\u0434\u0435\u043B\u043A\u0443",
+      "pt": "Risco por opera\xE7\xE3o"
+    },
+    "a": {
+      "en": "Risk per trade is the amount you lose if your stop is hit, usually set as a percentage of the account. A common guideline is 1\u20132 %; it is not advice.",
+      "de": "Risiko pro Trade ist der Betrag, den du verlierst, wenn dein Stop greift \u2013 meist als Prozentsatz des Kontos festgelegt. Eine verbreitete Richtlinie sind 1\u20132 %; keine Beratung.",
+      "tr": "\u0130\u015Flem ba\u015F\u0131na risk, stop'un ger\xE7ekle\u015Firse kaybetti\u011Fin tutard\u0131r; genellikle hesab\u0131n y\xFCzdesi olarak belirlenir. Yayg\u0131n y\xF6nerge %1\u20132'dir; tavsiye de\u011Fildir.",
+      "ar": "\u0627\u0644\u0645\u062E\u0627\u0637\u0631\u0629 \u0644\u0643\u0644 \u0635\u0641\u0642\u0629 \u0647\u064A \u0627\u0644\u0645\u0628\u0644\u063A \u0627\u0644\u0630\u064A \u062A\u062E\u0633\u0631\u0647 \u0625\u0630\u0627 \u0636\u064F\u0631\u0628 \u0627\u0644\u0648\u0642\u0641\u060C \u0648\u062A\u064F\u062D\u062F\u064E\u0651\u062F \u0639\u0627\u062F\u0629\u064B \u0643\u0646\u0633\u0628\u0629 \u0645\u0646 \u0627\u0644\u062D\u0633\u0627\u0628. \u0627\u0644\u0625\u0631\u0634\u0627\u062F \u0627\u0644\u0634\u0627\u0626\u0639 1\u20132 %\u060C \u0648\u0644\u064A\u0633 \u0646\u0635\u064A\u062D\u0629.",
+      "es": "El riesgo por operaci\xF3n es lo que pierdes si salta tu stop, normalmente como porcentaje de la cuenta. Una pauta com\xFAn es 1\u20132 %; no es un consejo.",
+      "ru": "\u0420\u0438\u0441\u043A \u043D\u0430 \u0441\u0434\u0435\u043B\u043A\u0443 \u2013 \u0441\u0443\u043C\u043C\u0430, \u043A\u043E\u0442\u043E\u0440\u0443\u044E \u0432\u044B \u0442\u0435\u0440\u044F\u0435\u0442\u0435 \u043F\u0440\u0438 \u0441\u0440\u0430\u0431\u0430\u0442\u044B\u0432\u0430\u043D\u0438\u0438 \u0441\u0442\u043E\u043F\u0430, \u043E\u0431\u044B\u0447\u043D\u043E \u0432 \u043F\u0440\u043E\u0446\u0435\u043D\u0442\u0430\u0445 \u043E\u0442 \u0441\u0447\u0451\u0442\u0430. \u0420\u0430\u0441\u043F\u0440\u043E\u0441\u0442\u0440\u0430\u043D\u0451\u043D\u043D\u044B\u0439 \u043E\u0440\u0438\u0435\u043D\u0442\u0438\u0440 \u2013 1\u20132 %; \u044D\u0442\u043E \u043D\u0435 \u0441\u043E\u0432\u0435\u0442.",
+      "pt": "Risco por opera\xE7\xE3o \xE9 o valor que voc\xEA perde se o stop for atingido, normalmente em porcentagem da conta. Uma diretriz comum \xE9 1\u20132 %; n\xE3o \xE9 conselho."
+    },
+    "keywords": {
+      "en": [
+        "risk",
+        "per",
+        "trade",
+        "percent",
+        "account",
+        "management",
+        "losing",
+        "streak"
+      ],
+      "de": [
+        "risiko",
+        "pro",
+        "trade",
+        "prozent",
+        "konto",
+        "risikomanagement",
+        "verlustserie"
+      ],
+      "tr": [
+        "i\u0307\u015Flem",
+        "ba\u015F\u0131na",
+        "risk",
+        "i\u015Flem",
+        "y\xFCzde",
+        "hesap",
+        "y\xF6netimi",
+        "kay\u0131p",
+        "serisi"
+      ],
+      "ar": [
+        "\u0627\u0644\u0645\u062E\u0627\u0637\u0631\u0629",
+        "\u0644\u0643\u0644",
+        "\u0635\u0641\u0642\u0629",
+        "\u0645\u062E\u0627\u0637\u0631\u0629",
+        "\u0646\u0633\u0628\u0629",
+        "\u062D\u0633\u0627\u0628",
+        "\u0625\u062F\u0627\u0631\u0629",
+        "\u0627\u0644\u0645\u062E\u0627\u0637\u0631",
+        "\u0633\u0644\u0633\u0644\u0629",
+        "\u062E\u0633\u0627\u0626\u0631"
+      ],
+      "es": [
+        "riesgo",
+        "por",
+        "operaci\xF3n",
+        "porcentaje",
+        "cuenta",
+        "gesti\xF3n",
+        "del",
+        "racha"
+      ],
+      "ru": [
+        "\u0440\u0438\u0441\u043A",
+        "\u043D\u0430",
+        "\u0441\u0434\u0435\u043B\u043A\u0443",
+        "\u043F\u0440\u043E\u0446\u0435\u043D\u0442",
+        "\u0441\u0447\u0451\u0442",
+        "\u043C\u0435\u043D\u0435\u0434\u0436\u043C\u0435\u043D\u0442",
+        "\u0441\u0435\u0440\u0438\u044F",
+        "\u0443\u0431\u044B\u0442\u043A\u043E\u0432"
+      ],
+      "pt": [
+        "risco",
+        "por",
+        "opera\xE7\xE3o",
+        "porcentagem",
+        "conta",
+        "gest\xE3o",
+        "sequ\xEAncia"
+      ]
+    },
+    "link": {
+      "path": "/knowledge/risk-per-trade/",
+      "label": {
+        "en": "Full lesson \u2192",
+        "de": "Ganze Lektion \u2192",
+        "tr": "T\xFCm ders \u2192",
+        "ar": "\u0627\u0644\u062F\u0631\u0633 \u0643\u0627\u0645\u0644\u064B\u0627 \u2190",
+        "es": "Lecci\xF3n completa \u2192",
+        "ru": "\u041F\u043E\u043B\u043D\u044B\u0439 \u0443\u0440\u043E\u043A \u2192",
+        "pt": "Li\xE7\xE3o completa \u2192"
+      }
+    },
+    "related": [
+      "kn-position-size",
+      "kn-drawdown-risk-of-ruin",
+      "kn-stop-loss"
+    ]
+  },
+  {
+    "id": "kn-risk-reward",
+    "weight": 0.35,
+    "q": {
+      "en": "Risk/reward ratio (R:R) and R-multiple",
+      "de": "Chance-Risiko-Verh\xE4ltnis (CRV, R:R) und R-Multiple",
+      "tr": "Risk/\xF6d\xFCl oran\u0131 (R:R) ve R-kat\u0131",
+      "ar": "\u0646\u0633\u0628\u0629 \u0627\u0644\u0645\u062E\u0627\u0637\u0631\u0629 \u0625\u0644\u0649 \u0627\u0644\u0639\u0627\u0626\u062F (R:R) \u0648\u0645\u0636\u0627\u0639\u0641 R",
+      "es": "Relaci\xF3n riesgo/recompensa (R:R) y m\xFAltiplo R",
+      "ru": "\u0421\u043E\u043E\u0442\u043D\u043E\u0448\u0435\u043D\u0438\u0435 \u0440\u0438\u0441\u043A/\u043F\u0440\u0438\u0431\u044B\u043B\u044C (R:R) \u0438 R-\u043C\u0443\u043B\u044C\u0442\u0438\u043F\u043B\u0438\u043A\u0430\u0442\u043E\u0440",
+      "pt": "Rela\xE7\xE3o risco/retorno (R:R) e m\xFAltiplo R"
+    },
+    "a": {
+      "en": "R:R = (target \u2212 entry) \xF7 (entry \u2212 stop). At 1:2 you plan to win twice what you risk. The R-multiple measures the actual result in units of the initial risk (R).",
+      "de": "CRV = (Ziel \u2212 Einstieg) \xF7 (Einstieg \u2212 Stop). Bei 1:2 planst du, das Doppelte des Risikos zu gewinnen. Das R-Multiple misst das tats\xE4chliche Ergebnis in Einheiten des Anfangsrisikos (R).",
+      "tr": "R:R = (hedef \u2212 giri\u015F) \xF7 (giri\u015F \u2212 stop). 1:2'de riske att\u0131\u011F\u0131n\u0131n iki kat\u0131n\u0131 kazanmay\u0131 planlars\u0131n. R-kat\u0131, ger\xE7ekle\u015Fen sonucu ba\u015Flang\u0131\xE7 riski (R) biriminde \xF6l\xE7er.",
+      "ar": "R:R = (\u0627\u0644\u0647\u062F\u0641 \u2212 \u0627\u0644\u062F\u062E\u0648\u0644) \xF7 (\u0627\u0644\u062F\u062E\u0648\u0644 \u2212 \u0627\u0644\u0648\u0642\u0641). \u0639\u0646\u062F 1:2 \u062A\u062E\u0637\u0637 \u0644\u0631\u0628\u062D \u0636\u0639\u0641 \u0645\u0627 \u062A\u062E\u0627\u0637\u0631 \u0628\u0647. \u0648\u064A\u0642\u064A\u0633 \u0645\u0636\u0627\u0639\u0641 R \u0627\u0644\u0646\u062A\u064A\u062C\u0629 \u0627\u0644\u0641\u0639\u0644\u064A\u0629 \u0628\u0648\u062D\u062F\u0627\u062A \u0627\u0644\u0645\u062E\u0627\u0637\u0631\u0629 \u0627\u0644\u0623\u0648\u0644\u064A\u0629 (R).",
+      "es": "R:R = (objetivo \u2212 entrada) \xF7 (entrada \u2212 stop). Con 1:2 planeas ganar el doble de lo que arriesgas. El m\xFAltiplo R mide el resultado real en unidades del riesgo inicial (R).",
+      "ru": "R:R = (\u0446\u0435\u043B\u044C \u2212 \u0432\u0445\u043E\u0434) \xF7 (\u0432\u0445\u043E\u0434 \u2212 \u0441\u0442\u043E\u043F). \u041F\u0440\u0438 1:2 \u0432\u044B \u043F\u043B\u0430\u043D\u0438\u0440\u0443\u0435\u0442\u0435 \u0437\u0430\u0440\u0430\u0431\u043E\u0442\u0430\u0442\u044C \u0432\u0434\u0432\u043E\u0435 \u0431\u043E\u043B\u044C\u0448\u0435 \u0440\u0438\u0441\u043A\u0430. R-\u043C\u0443\u043B\u044C\u0442\u0438\u043F\u043B\u0438\u043A\u0430\u0442\u043E\u0440 \u0438\u0437\u043C\u0435\u0440\u044F\u0435\u0442 \u0444\u0430\u043A\u0442\u0438\u0447\u0435\u0441\u043A\u0438\u0439 \u0440\u0435\u0437\u0443\u043B\u044C\u0442\u0430\u0442 \u0432 \u0435\u0434\u0438\u043D\u0438\u0446\u0430\u0445 \u043D\u0430\u0447\u0430\u043B\u044C\u043D\u043E\u0433\u043E \u0440\u0438\u0441\u043A\u0430 (R).",
+      "pt": "R:R = (alvo \u2212 entrada) \xF7 (entrada \u2212 stop). Em 1:2 voc\xEA planeja ganhar o dobro do que arrisca. O m\xFAltiplo R mede o resultado real em unidades do risco inicial (R)."
+    },
+    "keywords": {
+      "en": [
+        "risk",
+        "reward",
+        "ratio",
+        "multiple",
+        "rr",
+        "crv",
+        "expectancy",
+        "break",
+        "even",
+        "win",
+        "rate"
+      ],
+      "de": [
+        "chance",
+        "risiko",
+        "verh\xE4ltnis",
+        "crv",
+        "multiple",
+        "rr",
+        "erwartungswert",
+        "trefferquote"
+      ],
+      "tr": [
+        "risk",
+        "\xF6d\xFCl",
+        "oran\u0131",
+        "kat\u0131",
+        "rr",
+        "beklenti",
+        "ba\u015Fa",
+        "ba\u015F",
+        "kazanma"
+      ],
+      "ar": [
+        "\u0646\u0633\u0628\u0629",
+        "\u0627\u0644\u0645\u062E\u0627\u0637\u0631\u0629",
+        "\u0625\u0644\u0649",
+        "\u0627\u0644\u0639\u0627\u0626\u062F",
+        "\u0648\u0645\u0636\u0627\u0639\u0641",
+        "rr",
+        "\u0645\u0636\u0627\u0639\u0641",
+        "\u062A\u0648\u0642\u0639",
+        "\u0627\u0644\u0641\u0648\u0632"
+      ],
+      "es": [
+        "relaci\xF3n",
+        "riesgo",
+        "recompensa",
+        "m\xFAltiplo",
+        "rr",
+        "esperanza",
+        "tasa",
+        "acierto"
+      ],
+      "ru": [
+        "\u0441\u043E\u043E\u0442\u043D\u043E\u0448\u0435\u043D\u0438\u0435",
+        "\u0440\u0438\u0441\u043A",
+        "\u043F\u0440\u0438\u0431\u044B\u043B\u044C",
+        "\u043C\u0443\u043B\u044C\u0442\u0438\u043F\u043B\u0438\u043A\u0430\u0442\u043E\u0440",
+        "rr",
+        "\u043C\u0430\u0442\u043E\u0436\u0438\u0434\u0430\u043D\u0438\u0435",
+        "\u043F\u0440\u043E\u0446\u0435\u043D\u0442",
+        "\u0432\u044B\u0438\u0433\u0440\u044B\u0448\u0435\u0439"
+      ],
+      "pt": [
+        "rela\xE7\xE3o",
+        "risco",
+        "retorno",
+        "m\xFAltiplo",
+        "rr",
+        "expectativa",
+        "taxa",
+        "acerto"
+      ]
+    },
+    "link": {
+      "path": "/knowledge/risk-reward/",
+      "label": {
+        "en": "Full lesson \u2192",
+        "de": "Ganze Lektion \u2192",
+        "tr": "T\xFCm ders \u2192",
+        "ar": "\u0627\u0644\u062F\u0631\u0633 \u0643\u0627\u0645\u0644\u064B\u0627 \u2190",
+        "es": "Lecci\xF3n completa \u2192",
+        "ru": "\u041F\u043E\u043B\u043D\u044B\u0439 \u0443\u0440\u043E\u043A \u2192",
+        "pt": "Li\xE7\xE3o completa \u2192"
+      }
+    },
+    "related": [
+      "kn-take-profit",
+      "kn-stop-loss",
+      "kn-drawdown-risk-of-ruin"
+    ]
+  },
+  {
+    "id": "kn-position-size",
+    "weight": 0.35,
+    "q": {
+      "en": "Position size",
+      "de": "Positionsgr\xF6\xDFe",
+      "tr": "Pozisyon b\xFCy\xFCkl\xFC\u011F\xFC",
+      "ar": "\u062D\u062C\u0645 \u0627\u0644\u0645\u0631\u0643\u0632",
+      "es": "Tama\xF1o de posici\xF3n",
+      "ru": "\u0420\u0430\u0437\u043C\u0435\u0440 \u043F\u043E\u0437\u0438\u0446\u0438\u0438",
+      "pt": "Tamanho da posi\xE7\xE3o"
+    },
+    "a": {
+      "en": "Position size = risk amount \xF7 (stop distance \xD7 contract multiplier), rounded down to the allowed step. It makes every trade risk the same planned amount, whatever the stop distance.",
+      "de": "Positionsgr\xF6\xDFe = Risikobetrag \xF7 (Stop-Abstand \xD7 Kontraktmultiplikator), abgerundet auf die erlaubte Schrittweite. So riskiert jeder Trade denselben geplanten Betrag, egal wie weit der Stop ist.",
+      "tr": "Pozisyon b\xFCy\xFCkl\xFC\u011F\xFC = risk tutar\u0131 \xF7 (stop mesafesi \xD7 kontrat \xE7arpan\u0131), izin verilen ad\u0131ma a\u015Fa\u011F\u0131 yuvarlan\u0131r. B\xF6ylece stop mesafesi ne olursa olsun her i\u015Flem ayn\u0131 planlanan tutar\u0131 riske atar.",
+      "ar": "\u062D\u062C\u0645 \u0627\u0644\u0645\u0631\u0643\u0632 = \u0645\u0628\u0644\u063A \u0627\u0644\u0645\u062E\u0627\u0637\u0631\u0629 \xF7 (\u0645\u0633\u0627\u0641\u0629 \u0627\u0644\u0648\u0642\u0641 \xD7 \u0645\u0636\u0627\u0639\u0650\u0641 \u0627\u0644\u0639\u0642\u062F) \u0645\u0642\u0631\u0651\u0628\u064B\u0627 \u0644\u0644\u0623\u0633\u0641\u0644 \u0625\u0644\u0649 \u0627\u0644\u062E\u0637\u0648\u0629 \u0627\u0644\u0645\u0633\u0645\u0648\u062D\u0629. \u0647\u0643\u0630\u0627 \u062A\u062E\u0627\u0637\u0631 \u0643\u0644 \u0635\u0641\u0642\u0629 \u0628\u0627\u0644\u0645\u0628\u0644\u063A \u0627\u0644\u0645\u062E\u0637\u0637 \u0646\u0641\u0633\u0647 \u0645\u0647\u0645\u0627 \u0643\u0627\u0646\u062A \u0645\u0633\u0627\u0641\u0629 \u0627\u0644\u0648\u0642\u0641.",
+      "es": "Tama\xF1o de posici\xF3n = importe de riesgo \xF7 (distancia al stop \xD7 multiplicador), redondeado hacia abajo al paso permitido. As\xED cada operaci\xF3n arriesga la misma cantidad planificada, sea cual sea la distancia al stop.",
+      "ru": "\u0420\u0430\u0437\u043C\u0435\u0440 \u043F\u043E\u0437\u0438\u0446\u0438\u0438 = \u0441\u0443\u043C\u043C\u0430 \u0440\u0438\u0441\u043A\u0430 \xF7 (\u0440\u0430\u0441\u0441\u0442\u043E\u044F\u043D\u0438\u0435 \u0434\u043E \u0441\u0442\u043E\u043F\u0430 \xD7 \u043C\u043D\u043E\u0436\u0438\u0442\u0435\u043B\u044C \u043A\u043E\u043D\u0442\u0440\u0430\u043A\u0442\u0430), \u0441 \u043E\u043A\u0440\u0443\u0433\u043B\u0435\u043D\u0438\u0435\u043C \u0432\u043D\u0438\u0437 \u0434\u043E \u0434\u043E\u043F\u0443\u0441\u0442\u0438\u043C\u043E\u0433\u043E \u0448\u0430\u0433\u0430. \u0422\u043E\u0433\u0434\u0430 \u043A\u0430\u0436\u0434\u0430\u044F \u0441\u0434\u0435\u043B\u043A\u0430 \u0440\u0438\u0441\u043A\u0443\u0435\u0442 \u043E\u0434\u043D\u043E\u0439 \u0438 \u0442\u043E\u0439 \u0436\u0435 \u0441\u0443\u043C\u043C\u043E\u0439 \u043D\u0435\u0437\u0430\u0432\u0438\u0441\u0438\u043C\u043E \u043E\u0442 \u0440\u0430\u0441\u0441\u0442\u043E\u044F\u043D\u0438\u044F \u0434\u043E \u0441\u0442\u043E\u043F\u0430.",
+      "pt": "Tamanho da posi\xE7\xE3o = valor de risco \xF7 (dist\xE2ncia do stop \xD7 multiplicador), arredondado para baixo ao passo permitido. Assim cada opera\xE7\xE3o arrisca o mesmo valor planejado, seja qual for a dist\xE2ncia do stop."
+    },
+    "keywords": {
+      "en": [
+        "position",
+        "size",
+        "lot",
+        "sizing",
+        "calculator",
+        "risk",
+        "amount",
+        "stop",
+        "distance"
+      ],
+      "de": [
+        "positionsgr\xF6\xDFe",
+        "lotgr\xF6\xDFe",
+        "berechnen",
+        "risikobetrag",
+        "stop",
+        "abstand"
+      ],
+      "tr": [
+        "pozisyon",
+        "b\xFCy\xFCkl\xFC\u011F\xFC",
+        "lot",
+        "hesaplama",
+        "risk",
+        "tutar\u0131",
+        "stop",
+        "mesafesi"
+      ],
+      "ar": [
+        "\u062D\u062C\u0645",
+        "\u0627\u0644\u0645\u0631\u0643\u0632",
+        "\u0627\u0644\u0644\u0648\u062A",
+        "\u062D\u0633\u0627\u0628",
+        "\u0645\u0628\u0644\u063A",
+        "\u0627\u0644\u0645\u062E\u0627\u0637\u0631\u0629",
+        "\u0645\u0633\u0627\u0641\u0629",
+        "\u0627\u0644\u0648\u0642\u0641"
+      ],
+      "es": [
+        "tama\xF1o",
+        "posici\xF3n",
+        "lote",
+        "c\xE1lculo",
+        "importe",
+        "riesgo",
+        "distancia",
+        "stop"
+      ],
+      "ru": [
+        "\u0440\u0430\u0437\u043C\u0435\u0440",
+        "\u043F\u043E\u0437\u0438\u0446\u0438\u0438",
+        "\u043B\u043E\u0442\u0430",
+        "\u0440\u0430\u0441\u0447\u0451\u0442",
+        "\u0441\u0443\u043C\u043C\u0430",
+        "\u0440\u0438\u0441\u043A\u0430",
+        "\u0440\u0430\u0441\u0441\u0442\u043E\u044F\u043D\u0438\u0435",
+        "\u0441\u0442\u043E\u043F\u0430"
+      ],
+      "pt": [
+        "tamanho",
+        "da",
+        "posi\xE7\xE3o",
+        "do",
+        "lote",
+        "c\xE1lculo",
+        "valor",
+        "risco",
+        "dist\xE2ncia",
+        "stop"
+      ]
+    },
+    "link": {
+      "path": "/knowledge/position-size/",
+      "label": {
+        "en": "Full lesson \u2192",
+        "de": "Ganze Lektion \u2192",
+        "tr": "T\xFCm ders \u2192",
+        "ar": "\u0627\u0644\u062F\u0631\u0633 \u0643\u0627\u0645\u0644\u064B\u0627 \u2190",
+        "es": "Lecci\xF3n completa \u2192",
+        "ru": "\u041F\u043E\u043B\u043D\u044B\u0439 \u0443\u0440\u043E\u043A \u2192",
+        "pt": "Li\xE7\xE3o completa \u2192"
+      }
+    },
+    "related": [
+      "kn-risk-per-trade",
+      "kn-lot-contract-size",
+      "kn-pip-tick"
+    ]
+  },
+  {
+    "id": "kn-drawdown-risk-of-ruin",
+    "weight": 0.35,
+    "q": {
+      "en": "Drawdown and risk of ruin",
+      "de": "Drawdown und Ruinrisiko",
+      "tr": "D\xFC\u015F\xFC\u015F (drawdown) ve iflas riski",
+      "ar": "\u0627\u0644\u062A\u0631\u0627\u062C\u0639 (Drawdown) \u0648\u062E\u0637\u0631 \u0627\u0644\u0625\u0641\u0644\u0627\u0633",
+      "es": "Drawdown y riesgo de ruina",
+      "ru": "\u041F\u0440\u043E\u0441\u0430\u0434\u043A\u0430 \u0438 \u0440\u0438\u0441\u043A \u0440\u0430\u0437\u043E\u0440\u0435\u043D\u0438\u044F",
+      "pt": "Drawdown e risco de ru\xEDna"
+    },
+    "a": {
+      "en": "Drawdown is the fall from an account peak to a low, in %. Recovery needs gain = 1 \xF7 (1 \u2212 drawdown) \u2212 1. Risk of ruin is the chance of losing so much that you cannot continue; it cannot be calculated reliably for real trading.",
+      "de": "Drawdown ist der R\xFCckgang vom Kontoh\xF6chststand zu einem Tief, in %. Zur Erholung n\xF6tig: Gewinn = 1 \xF7 (1 \u2212 Drawdown) \u2212 1. Ruinrisiko ist die Chance, so viel zu verlieren, dass man nicht weitermachen kann; f\xFCr echtes Trading l\xE4sst es sich nicht verl\xE4sslich berechnen.",
+      "tr": "Drawdown, hesap zirvesinden bir dibe % d\xFC\u015F\xFC\u015Ft\xFCr. Toparlanma i\xE7in gereken kazan\xE7 = 1 \xF7 (1 \u2212 d\xFC\u015F\xFC\u015F) \u2212 1. \u0130flas riski, devam edemeyecek kadar \xE7ok kaybetme olas\u0131l\u0131\u011F\u0131d\u0131r; ger\xE7ek trading i\xE7in g\xFCvenilir \u015Fekilde hesaplanamaz.",
+      "ar": "\u0627\u0644\u062A\u0631\u0627\u062C\u0639 \u0647\u0648 \u0627\u0644\u0647\u0628\u0648\u0637 \u0645\u0646 \u0642\u0645\u0629 \u0627\u0644\u062D\u0633\u0627\u0628 \u0625\u0644\u0649 \u0642\u0627\u0639 \u0628\u0627\u0644\u0646\u0633\u0628\u0629 \u0627\u0644\u0645\u0626\u0648\u064A\u0629. \u0627\u0644\u0631\u0628\u062D \u0627\u0644\u0644\u0627\u0632\u0645 \u0644\u0644\u062A\u0639\u0627\u0641\u064A = 1 \xF7 (1 \u2212 \u0627\u0644\u062A\u0631\u0627\u062C\u0639) \u2212 1. \u062E\u0637\u0631 \u0627\u0644\u0625\u0641\u0644\u0627\u0633 \u0647\u0648 \u0627\u062D\u062A\u0645\u0627\u0644 \u062E\u0633\u0627\u0631\u0629 \u0627\u0644\u0643\u062B\u064A\u0631 \u0628\u062D\u064A\u062B \u0644\u0627 \u062A\u0633\u062A\u0637\u064A\u0639 \u0627\u0644\u0627\u0633\u062A\u0645\u0631\u0627\u0631\u060C \u0648\u0644\u0627 \u064A\u0645\u0643\u0646 \u062D\u0633\u0627\u0628\u0647 \u0628\u0645\u0648\u062B\u0648\u0642\u064A\u0629 \u0644\u0644\u062A\u062F\u0627\u0648\u0644 \u0627\u0644\u062D\u0642\u064A\u0642\u064A.",
+      "es": "El drawdown es la ca\xEDda desde el m\xE1ximo de la cuenta hasta un m\xEDnimo, en %. Para recuperar hace falta una ganancia = 1 \xF7 (1 \u2212 drawdown) \u2212 1. El riesgo de ruina es la probabilidad de perder tanto que no puedas continuar; no se puede calcular de forma fiable para el trading real.",
+      "ru": "\u041F\u0440\u043E\u0441\u0430\u0434\u043A\u0430 \u2013 \u043F\u0430\u0434\u0435\u043D\u0438\u0435 \u0441\u0447\u0451\u0442\u0430 \u043E\u0442 \u043F\u0438\u043A\u0430 \u0434\u043E \u043C\u0438\u043D\u0438\u043C\u0443\u043C\u0430 \u0432 %. \u0414\u043B\u044F \u0432\u043E\u0441\u0441\u0442\u0430\u043D\u043E\u0432\u043B\u0435\u043D\u0438\u044F \u043D\u0443\u0436\u0435\u043D \u0440\u043E\u0441\u0442 = 1 \xF7 (1 \u2212 \u043F\u0440\u043E\u0441\u0430\u0434\u043A\u0430) \u2212 1. \u0420\u0438\u0441\u043A \u0440\u0430\u0437\u043E\u0440\u0435\u043D\u0438\u044F \u2013 \u0432\u0435\u0440\u043E\u044F\u0442\u043D\u043E\u0441\u0442\u044C \u043F\u043E\u0442\u0435\u0440\u044F\u0442\u044C \u0441\u0442\u043E\u043B\u044C\u043A\u043E, \u0447\u0442\u043E \u043F\u0440\u043E\u0434\u043E\u043B\u0436\u0430\u0442\u044C \u043D\u0435\u043B\u044C\u0437\u044F; \u0434\u043B\u044F \u0440\u0435\u0430\u043B\u044C\u043D\u043E\u0439 \u0442\u043E\u0440\u0433\u043E\u0432\u043B\u0438 \u0435\u0433\u043E \u043D\u0430\u0434\u0451\u0436\u043D\u043E \u043D\u0435 \u043F\u043E\u0441\u0447\u0438\u0442\u0430\u0442\u044C.",
+      "pt": "Drawdown \xE9 a queda do pico da conta at\xE9 um fundo, em %. Para recuperar \xE9 preciso ganho = 1 \xF7 (1 \u2212 drawdown) \u2212 1. Risco de ru\xEDna \xE9 a chance de perder tanto que n\xE3o d\xE1 para continuar; n\xE3o pode ser calculado com confian\xE7a no trading real."
+    },
+    "keywords": {
+      "en": [
+        "drawdown",
+        "risk",
+        "ruin",
+        "max",
+        "recovery",
+        "losing",
+        "streak",
+        "probability"
+      ],
+      "de": [
+        "drawdown",
+        "ruinrisiko",
+        "maximaler",
+        "erholung",
+        "verlustserie",
+        "wahrscheinlichkeit"
+      ],
+      "tr": [
+        "d\xFC\u015F\xFC\u015F",
+        "drawdown",
+        "iflas",
+        "riski",
+        "azami",
+        "toparlanma",
+        "kay\u0131p",
+        "serisi",
+        "olas\u0131l\u0131k"
+      ],
+      "ar": [
+        "\u0627\u0644\u062A\u0631\u0627\u062C\u0639",
+        "drawdown",
+        "\u0648\u062E\u0637\u0631",
+        "\u0627\u0644\u0625\u0641\u0644\u0627\u0633",
+        "\u062A\u0631\u0627\u062C\u0639",
+        "\u0623\u0642\u0635\u0649",
+        "\u062A\u0639\u0627\u0641\u064D",
+        "\u062E\u0637\u0631",
+        "\u0633\u0644\u0633\u0644\u0629",
+        "\u062E\u0633\u0627\u0626\u0631",
+        "\u0627\u062D\u062A\u0645\u0627\u0644"
+      ],
+      "es": [
+        "drawdown",
+        "riesgo",
+        "ruina",
+        "m\xE1ximo",
+        "recuperaci\xF3n",
+        "racha",
+        "probabilidad"
+      ],
+      "ru": [
+        "\u043F\u0440\u043E\u0441\u0430\u0434\u043A\u0430",
+        "\u0440\u0438\u0441\u043A",
+        "\u0440\u0430\u0437\u043E\u0440\u0435\u043D\u0438\u044F",
+        "\u043C\u0430\u043A\u0441\u0438\u043C\u0430\u043B\u044C\u043D\u0430\u044F",
+        "\u0432\u043E\u0441\u0441\u0442\u0430\u043D\u043E\u0432\u043B\u0435\u043D\u0438\u0435",
+        "\u0441\u0435\u0440\u0438\u044F",
+        "\u0432\u0435\u0440\u043E\u044F\u0442\u043D\u043E\u0441\u0442\u044C"
+      ],
+      "pt": [
+        "drawdown",
+        "risco",
+        "ru\xEDna",
+        "m\xE1ximo",
+        "recupera\xE7\xE3o",
+        "sequ\xEAncia",
+        "probabilidade"
+      ]
+    },
+    "link": {
+      "path": "/knowledge/drawdown-risk-of-ruin/",
+      "label": {
+        "en": "Full lesson \u2192",
+        "de": "Ganze Lektion \u2192",
+        "tr": "T\xFCm ders \u2192",
+        "ar": "\u0627\u0644\u062F\u0631\u0633 \u0643\u0627\u0645\u0644\u064B\u0627 \u2190",
+        "es": "Lecci\xF3n completa \u2192",
+        "ru": "\u041F\u043E\u043B\u043D\u044B\u0439 \u0443\u0440\u043E\u043A \u2192",
+        "pt": "Li\xE7\xE3o completa \u2192"
+      }
+    },
+    "related": [
+      "kn-risk-per-trade",
+      "kn-risk-reward",
+      "kn-position-size"
+    ]
+  },
+  {
+    "id": "kn-spread",
+    "weight": 0.35,
+    "q": {
+      "en": "Spread",
+      "de": "Spread",
+      "tr": "Spread (al\u0131\u015F-sat\u0131\u015F fark\u0131)",
+      "ar": "\u0627\u0644\u0641\u0627\u0631\u0642 (Spread)",
+      "es": "Spread (diferencial)",
+      "ru": "\u0421\u043F\u0440\u0435\u0434",
+      "pt": "Spread"
+    },
+    "a": {
+      "en": "The spread is ask minus bid. You buy at the ask and sell at the bid, so every new position starts slightly negative by the spread. Spread cost = spread \xD7 units.",
+      "de": "Der Spread ist Ask minus Bid. Du kaufst zum Ask und verkaufst zum Bid \u2013 jede neue Position startet also um den Spread im Minus. Spread-Kosten = Spread \xD7 Einheiten.",
+      "tr": "Spread, ask eksi bid'dir. Ask'tan al\u0131r, bid'den satars\u0131n; yani her yeni pozisyon spread kadar eksiden ba\u015Flar. Spread maliyeti = spread \xD7 birim.",
+      "ar": "\u0627\u0644\u0641\u0627\u0631\u0642 = \u0633\u0639\u0631 \u0627\u0644\u0637\u0644\u0628 \u2212 \u0633\u0639\u0631 \u0627\u0644\u0639\u0631\u0636. \u062A\u0634\u062A\u0631\u064A \u0628\u0633\u0639\u0631 \u0627\u0644\u0637\u0644\u0628 \u0648\u062A\u0628\u064A\u0639 \u0628\u0633\u0639\u0631 \u0627\u0644\u0639\u0631\u0636\u060C \u0644\u0630\u0627 \u064A\u0628\u062F\u0623 \u0643\u0644 \u0645\u0631\u0643\u0632 \u062C\u062F\u064A\u062F \u0628\u062E\u0633\u0627\u0631\u0629 \u0635\u063A\u064A\u0631\u0629 \u0628\u0642\u062F\u0631 \u0627\u0644\u0641\u0627\u0631\u0642. \u062A\u0643\u0644\u0641\u0629 \u0627\u0644\u0641\u0627\u0631\u0642 = \u0627\u0644\u0641\u0627\u0631\u0642 \xD7 \u0627\u0644\u0648\u062D\u062F\u0627\u062A.",
+      "es": "El spread es ask menos bid. Compras al ask y vendes al bid, as\xED que cada posici\xF3n nueva empieza ligeramente en negativo por el spread. Coste = spread \xD7 unidades.",
+      "ru": "\u0421\u043F\u0440\u0435\u0434 = \u0430\u0441\u043A \u2212 \u0431\u0438\u0434. \u0412\u044B \u043F\u043E\u043A\u0443\u043F\u0430\u0435\u0442\u0435 \u043F\u043E \u0430\u0441\u043A\u0443 \u0438 \u043F\u0440\u043E\u0434\u0430\u0451\u0442\u0435 \u043F\u043E \u0431\u0438\u0434\u0443, \u043F\u043E\u044D\u0442\u043E\u043C\u0443 \u043A\u0430\u0436\u0434\u0430\u044F \u043D\u043E\u0432\u0430\u044F \u043F\u043E\u0437\u0438\u0446\u0438\u044F \u043D\u0430\u0447\u0438\u043D\u0430\u0435\u0442\u0441\u044F \u0441 \u043C\u0438\u043D\u0443\u0441\u0430 \u043D\u0430 \u0432\u0435\u043B\u0438\u0447\u0438\u043D\u0443 \u0441\u043F\u0440\u0435\u0434\u0430. \u0417\u0430\u0442\u0440\u0430\u0442\u044B = \u0441\u043F\u0440\u0435\u0434 \xD7 \u0435\u0434\u0438\u043D\u0438\u0446\u044B.",
+      "pt": "O spread \xE9 ask menos bid. Voc\xEA compra no ask e vende no bid, ent\xE3o toda posi\xE7\xE3o nova come\xE7a um pouco negativa pelo spread. Custo = spread \xD7 unidades."
+    },
+    "keywords": {
+      "en": [
+        "spread",
+        "bid",
+        "ask",
+        "cost",
+        "pips",
+        "raw",
+        "variable",
+        "fixed"
+      ],
+      "de": [
+        "spread",
+        "bid",
+        "ask",
+        "kosten",
+        "pips",
+        "raw",
+        "variabel",
+        "fest"
+      ],
+      "tr": [
+        "spread",
+        "al\u0131\u015F",
+        "sat\u0131\u015F",
+        "fark\u0131",
+        "bid",
+        "ask",
+        "maliyet",
+        "pip",
+        "raw",
+        "de\u011Fi\u015Fken",
+        "sabit"
+      ],
+      "ar": [
+        "\u0627\u0644\u0641\u0627\u0631\u0642",
+        "spread",
+        "\u0641\u0627\u0631\u0642",
+        "\u0639\u0631\u0636",
+        "\u0637\u0644\u0628",
+        "\u062A\u0643\u0644\u0641\u0629",
+        "\u0646\u0642\u0627\u0637",
+        "\u062E\u0627\u0645",
+        "\u0645\u062A\u063A\u064A\u0631",
+        "\u062B\u0627\u0628\u062A"
+      ],
+      "es": [
+        "spread",
+        "diferencial",
+        "bid",
+        "ask",
+        "coste",
+        "pips",
+        "raw",
+        "variable",
+        "fijo"
+      ],
+      "ru": [
+        "\u0441\u043F\u0440\u0435\u0434",
+        "\u0431\u0438\u0434",
+        "\u0430\u0441\u043A",
+        "\u0437\u0430\u0442\u0440\u0430\u0442\u044B",
+        "\u043F\u0443\u043D\u043A\u0442\u044B",
+        "raw",
+        "\u043F\u043B\u0430\u0432\u0430\u044E\u0449\u0438\u0439",
+        "\u0444\u0438\u043A\u0441\u0438\u0440\u043E\u0432\u0430\u043D\u043D\u044B\u0439"
+      ],
+      "pt": [
+        "spread",
+        "bid",
+        "ask",
+        "custo",
+        "pips",
+        "raw",
+        "vari\xE1vel",
+        "fixo"
+      ]
+    },
+    "link": {
+      "path": "/knowledge/spread/",
+      "label": {
+        "en": "Full lesson \u2192",
+        "de": "Ganze Lektion \u2192",
+        "tr": "T\xFCm ders \u2192",
+        "ar": "\u0627\u0644\u062F\u0631\u0633 \u0643\u0627\u0645\u0644\u064B\u0627 \u2190",
+        "es": "Lecci\xF3n completa \u2192",
+        "ru": "\u041F\u043E\u043B\u043D\u044B\u0439 \u0443\u0440\u043E\u043A \u2192",
+        "pt": "Li\xE7\xE3o completa \u2192"
+      }
+    },
+    "related": [
+      "kn-commission",
+      "kn-slippage",
+      "kn-market-price-order-types"
+    ]
+  },
+  {
+    "id": "kn-commission",
+    "weight": 0.35,
+    "q": {
+      "en": "Commission and trading fees",
+      "de": "Kommission und Handelsgeb\xFChren",
+      "tr": "Komisyon ve i\u015Flem \xFCcretleri",
+      "ar": "\u0627\u0644\u0639\u0645\u0648\u0644\u0629 \u0648\u0631\u0633\u0648\u0645 \u0627\u0644\u062A\u062F\u0627\u0648\u0644",
+      "es": "Comisi\xF3n y tarifas de trading",
+      "ru": "\u041A\u043E\u043C\u0438\u0441\u0441\u0438\u044F \u0438 \u0442\u043E\u0440\u0433\u043E\u0432\u044B\u0435 \u0441\u0431\u043E\u0440\u044B",
+      "pt": "Comiss\xE3o e taxas de negocia\xE7\xE3o"
+    },
+    "a": {
+      "en": "A commission is a fee per trade: either a fixed amount per lot and side, or a percentage of the position value. Count it twice \u2013 on opening and on closing.",
+      "de": "Eine Kommission ist eine Geb\xFChr pro Trade: entweder ein fester Betrag pro Lot und Seite oder ein Prozentsatz des Positionswerts. Rechne sie doppelt \u2013 beim Er\xF6ffnen und beim Schlie\xDFen.",
+      "tr": "Komisyon, i\u015Flem ba\u015F\u0131na \xFCcrettir: lot ve taraf ba\u015F\u0131na sabit tutar ya da pozisyon de\u011Ferinin y\xFCzdesi. \u0130ki kez say \u2013 a\xE7\u0131l\u0131\u015Fta ve kapan\u0131\u015Fta.",
+      "ar": "\u0627\u0644\u0639\u0645\u0648\u0644\u0629 \u0631\u0633\u0645 \u0644\u0643\u0644 \u0635\u0641\u0642\u0629: \u0625\u0645\u0627 \u0645\u0628\u0644\u063A \u062B\u0627\u0628\u062A \u0644\u0643\u0644 \u0644\u0648\u062A \u0648\u062C\u0647\u0629\u060C \u0623\u0648 \u0646\u0633\u0628\u0629 \u0645\u0646 \u0642\u064A\u0645\u0629 \u0627\u0644\u0645\u0631\u0643\u0632. \u0627\u062D\u0633\u0628\u0647\u0627 \u0645\u0631\u062A\u064A\u0646 \u2013 \u0639\u0646\u062F \u0627\u0644\u0641\u062A\u062D \u0648\u0639\u0646\u062F \u0627\u0644\u0625\u063A\u0644\u0627\u0642.",
+      "es": "La comisi\xF3n es una tarifa por operaci\xF3n: un importe fijo por lote y lado o un porcentaje del valor de la posici\xF3n. Cu\xE9ntala dos veces: al abrir y al cerrar.",
+      "ru": "\u041A\u043E\u043C\u0438\u0441\u0441\u0438\u044F \u2013 \u043F\u043B\u0430\u0442\u0430 \u0437\u0430 \u0441\u0434\u0435\u043B\u043A\u0443: \u0444\u0438\u043A\u0441\u0438\u0440\u043E\u0432\u0430\u043D\u043D\u0430\u044F \u0441\u0443\u043C\u043C\u0430 \u0437\u0430 \u043B\u043E\u0442 \u0438 \u0441\u0442\u043E\u0440\u043E\u043D\u0443 \u0438\u043B\u0438 \u043F\u0440\u043E\u0446\u0435\u043D\u0442 \u043E\u0442 \u0441\u0442\u043E\u0438\u043C\u043E\u0441\u0442\u0438 \u043F\u043E\u0437\u0438\u0446\u0438\u0438. \u0423\u0447\u0438\u0442\u044B\u0432\u0430\u0439\u0442\u0435 \u0435\u0451 \u0434\u0432\u0430\u0436\u0434\u044B \u2013 \u043F\u0440\u0438 \u043E\u0442\u043A\u0440\u044B\u0442\u0438\u0438 \u0438 \u0437\u0430\u043A\u0440\u044B\u0442\u0438\u0438.",
+      "pt": "A comiss\xE3o \xE9 uma taxa por opera\xE7\xE3o: um valor fixo por lote e lado ou uma porcentagem do valor da posi\xE7\xE3o. Conte duas vezes \u2013 na abertura e no fecho."
+    },
+    "keywords": {
+      "en": [
+        "commission",
+        "trading",
+        "fees",
+        "fee",
+        "maker",
+        "taker",
+        "round",
+        "turn",
+        "per",
+        "lot"
+      ],
+      "de": [
+        "kommission",
+        "handelsgeb\xFChren",
+        "geb\xFChr",
+        "maker",
+        "taker",
+        "round",
+        "turn",
+        "pro",
+        "lot"
+      ],
+      "tr": [
+        "komisyon",
+        "i\u015Flem",
+        "\xFCcretleri",
+        "\xFCcret",
+        "maker",
+        "taker",
+        "gidi\u015F",
+        "d\xF6n\xFC\u015F",
+        "lot",
+        "ba\u015F\u0131na"
+      ],
+      "ar": [
+        "\u0627\u0644\u0639\u0645\u0648\u0644\u0629",
+        "\u0648\u0631\u0633\u0648\u0645",
+        "\u0627\u0644\u062A\u062F\u0627\u0648\u0644",
+        "\u0639\u0645\u0648\u0644\u0629",
+        "\u0631\u0633\u0648\u0645",
+        "\u0635\u0627\u0646\u0639",
+        "\u0622\u062E\u0630",
+        "\u062F\u0648\u0631\u0629",
+        "\u0643\u0627\u0645\u0644\u0629",
+        "\u0644\u0643\u0644",
+        "\u0644\u0648\u062A"
+      ],
+      "es": [
+        "comisi\xF3n",
+        "tarifas",
+        "trading",
+        "tarifa",
+        "maker",
+        "taker",
+        "ida",
+        "vuelta",
+        "por",
+        "lote"
+      ],
+      "ru": [
+        "\u043A\u043E\u043C\u0438\u0441\u0441\u0438\u044F",
+        "\u0442\u043E\u0440\u0433\u043E\u0432\u044B\u0435",
+        "\u0441\u0431\u043E\u0440\u044B",
+        "\u0441\u0431\u043E\u0440",
+        "\u043C\u0435\u0439\u043A\u0435\u0440",
+        "\u0442\u0435\u0439\u043A\u0435\u0440",
+        "\u043F\u043E\u043B\u043D\u044B\u0439",
+        "\u043A\u0440\u0443\u0433",
+        "\u0437\u0430",
+        "\u043B\u043E\u0442"
+      ],
+      "pt": [
+        "comiss\xE3o",
+        "taxas",
+        "negocia\xE7\xE3o",
+        "taxa",
+        "maker",
+        "taker",
+        "ida",
+        "volta",
+        "por",
+        "lote"
+      ]
+    },
+    "link": {
+      "path": "/knowledge/commission/",
+      "label": {
+        "en": "Full lesson \u2192",
+        "de": "Ganze Lektion \u2192",
+        "tr": "T\xFCm ders \u2192",
+        "ar": "\u0627\u0644\u062F\u0631\u0633 \u0643\u0627\u0645\u0644\u064B\u0627 \u2190",
+        "es": "Lecci\xF3n completa \u2192",
+        "ru": "\u041F\u043E\u043B\u043D\u044B\u0439 \u0443\u0440\u043E\u043A \u2192",
+        "pt": "Li\xE7\xE3o completa \u2192"
+      }
+    },
+    "related": [
+      "kn-spread",
+      "kn-slippage",
+      "kn-lot-contract-size"
+    ]
+  },
+  {
+    "id": "kn-pip-tick",
+    "weight": 0.35,
+    "q": {
+      "en": "Pip and tick",
+      "de": "Pip und Tick",
+      "tr": "Pip ve tick",
+      "ar": "\u0627\u0644\u0646\u0642\u0637\u0629 (Pip) \u0648\u0627\u0644\u062A\u0643 (Tick)",
+      "es": "Pip y tick",
+      "ru": "\u041F\u0443\u043D\u043A\u0442 (pip) \u0438 \u0442\u0438\u043A",
+      "pt": "Pip e tick"
+    },
+    "a": {
+      "en": "A pip is 0.0001 for most currency pairs (0.01 for JPY pairs). A tick is the smallest price step of a contract. Value = lots \xD7 contract size \xD7 pip (or tick) size, converted into your account currency.",
+      "de": "Ein Pip ist 0,0001 bei den meisten W\xE4hrungspaaren (0,01 bei JPY-Paaren). Ein Tick ist der kleinste Kursschritt eines Kontrakts. Wert = Lots \xD7 Kontraktgr\xF6\xDFe \xD7 Pip- (oder Tick-)Gr\xF6\xDFe, umgerechnet in die Kontow\xE4hrung.",
+      "tr": "Pip, \xE7o\u011Fu d\xF6viz \xE7iftinde 0,0001'dir (JPY \xE7iftlerinde 0,01). Tick, bir kontrat\u0131n en k\xFC\xE7\xFCk fiyat ad\u0131m\u0131d\u0131r. De\u011Fer = lot \xD7 kontrat b\xFCy\xFCkl\xFC\u011F\xFC \xD7 pip (veya tick) b\xFCy\xFCkl\xFC\u011F\xFC, hesap para birimine \xE7evrilmi\u015F.",
+      "ar": "\u0627\u0644\u0646\u0642\u0637\u0629 0.0001 \u0644\u0645\u0639\u0638\u0645 \u0623\u0632\u0648\u0627\u062C \u0627\u0644\u0639\u0645\u0644\u0627\u062A (0.01 \u0644\u0623\u0632\u0648\u0627\u062C \u0627\u0644\u064A\u0646). \u0627\u0644\u062A\u0643 \u0623\u0635\u063A\u0631 \u062E\u0637\u0648\u0629 \u0633\u0639\u0631\u064A\u0629 \u0644\u0644\u0639\u0642\u062F. \u0627\u0644\u0642\u064A\u0645\u0629 = \u0627\u0644\u0644\u0648\u062A\u0627\u062A \xD7 \u062D\u062C\u0645 \u0627\u0644\u0639\u0642\u062F \xD7 \u062D\u062C\u0645 \u0627\u0644\u0646\u0642\u0637\u0629 (\u0623\u0648 \u0627\u0644\u062A\u0643)\u060C \u0645\u062D\u0648\u0651\u0644\u0629 \u0625\u0644\u0649 \u0639\u0645\u0644\u0629 \u0627\u0644\u062D\u0633\u0627\u0628.",
+      "es": "Un pip es 0,0001 en la mayor\xEDa de pares (0,01 en los pares con JPY). Un tick es el paso m\xEDnimo de precio de un contrato. Valor = lotes \xD7 tama\xF1o del contrato \xD7 tama\xF1o del pip (o tick), convertido a la divisa de la cuenta.",
+      "ru": "\u041F\u0443\u043D\u043A\u0442 \u2013 0,0001 \u0434\u043B\u044F \u0431\u043E\u043B\u044C\u0448\u0438\u043D\u0441\u0442\u0432\u0430 \u0432\u0430\u043B\u044E\u0442\u043D\u044B\u0445 \u043F\u0430\u0440 (0,01 \u0434\u043B\u044F \u043F\u0430\u0440 \u0441 JPY). \u0422\u0438\u043A \u2013 \u043C\u0438\u043D\u0438\u043C\u0430\u043B\u044C\u043D\u044B\u0439 \u0448\u0430\u0433 \u0446\u0435\u043D\u044B \u043A\u043E\u043D\u0442\u0440\u0430\u043A\u0442\u0430. \u0421\u0442\u043E\u0438\u043C\u043E\u0441\u0442\u044C = \u043B\u043E\u0442\u044B \xD7 \u0440\u0430\u0437\u043C\u0435\u0440 \u043A\u043E\u043D\u0442\u0440\u0430\u043A\u0442\u0430 \xD7 \u0440\u0430\u0437\u043C\u0435\u0440 \u043F\u0443\u043D\u043A\u0442\u0430 (\u0438\u043B\u0438 \u0442\u0438\u043A\u0430) \u0432 \u0432\u0430\u043B\u044E\u0442\u0435 \u0441\u0447\u0451\u0442\u0430.",
+      "pt": "Um pip \xE9 0,0001 na maioria dos pares (0,01 nos pares com JPY). Um tick \xE9 o menor passo de pre\xE7o de um contrato. Valor = lotes \xD7 tamanho do contrato \xD7 tamanho do pip (ou tick), convertido para a moeda da conta."
+    },
+    "keywords": {
+      "en": [
+        "pip",
+        "tick",
+        "value",
+        "size",
+        "point",
+        "pipette"
+      ],
+      "de": [
+        "pip",
+        "tick",
+        "wert",
+        "gr\xF6\xDFe",
+        "punkt",
+        "pipette"
+      ],
+      "tr": [
+        "pip",
+        "tick",
+        "de\u011Feri",
+        "b\xFCy\xFCkl\xFC\u011F\xFC",
+        "puan"
+      ],
+      "ar": [
+        "\u0627\u0644\u0646\u0642\u0637\u0629",
+        "pip",
+        "\u0648\u0627\u0644\u062A\u0643",
+        "tick",
+        "\u0646\u0642\u0637\u0629",
+        "\u062A\u0643",
+        "\u0642\u064A\u0645\u0629",
+        "\u062D\u062C\u0645",
+        "\u0627\u0644\u062A\u0643"
+      ],
+      "es": [
+        "pip",
+        "tick",
+        "valor",
+        "del",
+        "tama\xF1o",
+        "punto"
+      ],
+      "ru": [
+        "\u043F\u0443\u043D\u043A\u0442",
+        "pip",
+        "\u0442\u0438\u043A",
+        "\u0441\u0442\u043E\u0438\u043C\u043E\u0441\u0442\u044C",
+        "\u043F\u0443\u043D\u043A\u0442\u0430",
+        "\u0440\u0430\u0437\u043C\u0435\u0440",
+        "\u0442\u0438\u043A\u0430"
+      ],
+      "pt": [
+        "pip",
+        "tick",
+        "valor",
+        "do",
+        "tamanho",
+        "ponto"
+      ]
+    },
+    "link": {
+      "path": "/knowledge/pip-tick/",
+      "label": {
+        "en": "Full lesson \u2192",
+        "de": "Ganze Lektion \u2192",
+        "tr": "T\xFCm ders \u2192",
+        "ar": "\u0627\u0644\u062F\u0631\u0633 \u0643\u0627\u0645\u0644\u064B\u0627 \u2190",
+        "es": "Lecci\xF3n completa \u2192",
+        "ru": "\u041F\u043E\u043B\u043D\u044B\u0439 \u0443\u0440\u043E\u043A \u2192",
+        "pt": "Li\xE7\xE3o completa \u2192"
+      }
+    },
+    "related": [
+      "kn-lot-contract-size",
+      "kn-forex",
+      "kn-position-size"
+    ]
+  },
+  {
+    "id": "kn-lot-contract-size",
+    "weight": 0.35,
+    "q": {
+      "en": "Lot and contract size",
+      "de": "Lot und Kontraktgr\xF6\xDFe",
+      "tr": "Lot ve kontrat b\xFCy\xFCkl\xFC\u011F\xFC",
+      "ar": "\u0627\u0644\u0644\u0648\u062A \u0648\u062D\u062C\u0645 \u0627\u0644\u0639\u0642\u062F",
+      "es": "Lote y tama\xF1o del contrato",
+      "ru": "\u041B\u043E\u0442 \u0438 \u0440\u0430\u0437\u043C\u0435\u0440 \u043A\u043E\u043D\u0442\u0440\u0430\u043A\u0442\u0430",
+      "pt": "Lote e tamanho do contrato"
+    },
+    "a": {
+      "en": "A lot is a standard trade size. Units = lots \xD7 contract size. In forex 1 lot is usually 100,000 units of the base currency; for gold, indices and crypto CFDs the contract size differs by broker.",
+      "de": "Ein Lot ist eine Standard-Handelsgr\xF6\xDFe. Einheiten = Lots \xD7 Kontraktgr\xF6\xDFe. Im Forex ist 1 Lot meist 100.000 Einheiten der Basisw\xE4hrung; bei Gold, Indizes und Krypto-CFDs unterscheidet sich die Kontraktgr\xF6\xDFe je nach Broker.",
+      "tr": "Lot, standart i\u015Flem b\xFCy\xFCkl\xFC\u011F\xFCd\xFCr. Birim = lot \xD7 kontrat b\xFCy\xFCkl\xFC\u011F\xFC. Forex'te 1 lot genellikle baz para biriminin 100.000 birimidir; alt\u0131n, endeks ve kripto CFD'lerinde kontrat b\xFCy\xFCkl\xFC\u011F\xFC arac\u0131ya g\xF6re de\u011Fi\u015Fir.",
+      "ar": "\u0627\u0644\u0644\u0648\u062A \u062D\u062C\u0645 \u062A\u062F\u0627\u0648\u0644 \u0642\u064A\u0627\u0633\u064A. \u0627\u0644\u0648\u062D\u062F\u0627\u062A = \u0627\u0644\u0644\u0648\u062A\u0627\u062A \xD7 \u062D\u062C\u0645 \u0627\u0644\u0639\u0642\u062F. \u0641\u064A \u0627\u0644\u0641\u0648\u0631\u0643\u0633 \u064A\u0633\u0627\u0648\u064A \u0627\u0644\u0644\u0648\u062A \u0639\u0627\u062F\u0629\u064B 100,000 \u0648\u062D\u062F\u0629 \u0645\u0646 \u0627\u0644\u0639\u0645\u0644\u0629 \u0627\u0644\u0623\u0633\u0627\u0633\u064A\u0629\u060C \u0623\u0645\u0627 \u0641\u064A \u0627\u0644\u0630\u0647\u0628 \u0648\u0627\u0644\u0645\u0624\u0634\u0631\u0627\u062A \u0648CFD \u0627\u0644\u0639\u0645\u0644\u0627\u062A \u0627\u0644\u0631\u0642\u0645\u064A\u0629 \u0641\u064A\u062E\u062A\u0644\u0641 \u062D\u062C\u0645 \u0627\u0644\u0639\u0642\u062F \u062D\u0633\u0628 \u0627\u0644\u0648\u0633\u064A\u0637.",
+      "es": "Un lote es un tama\xF1o de operaci\xF3n est\xE1ndar. Unidades = lotes \xD7 tama\xF1o del contrato. En forex 1 lote suele ser 100.000 unidades de la divisa base; en oro, \xEDndices y CFD de cripto el tama\xF1o var\xEDa seg\xFAn el br\xF3ker.",
+      "ru": "\u041B\u043E\u0442 \u2013 \u0441\u0442\u0430\u043D\u0434\u0430\u0440\u0442\u043D\u044B\u0439 \u043E\u0431\u044A\u0451\u043C \u0441\u0434\u0435\u043B\u043A\u0438. \u0415\u0434\u0438\u043D\u0438\u0446\u044B = \u043B\u043E\u0442\u044B \xD7 \u0440\u0430\u0437\u043C\u0435\u0440 \u043A\u043E\u043D\u0442\u0440\u0430\u043A\u0442\u0430. \u041D\u0430 \u0444\u043E\u0440\u0435\u043A\u0441\u0435 1 \u043B\u043E\u0442 \u043E\u0431\u044B\u0447\u043D\u043E 100 000 \u0435\u0434\u0438\u043D\u0438\u0446 \u0431\u0430\u0437\u043E\u0432\u043E\u0439 \u0432\u0430\u043B\u044E\u0442\u044B; \u0434\u043B\u044F \u0437\u043E\u043B\u043E\u0442\u0430, \u0438\u043D\u0434\u0435\u043A\u0441\u043E\u0432 \u0438 \u043A\u0440\u0438\u043F\u0442\u043E-CFD \u0440\u0430\u0437\u043C\u0435\u0440 \u043A\u043E\u043D\u0442\u0440\u0430\u043A\u0442\u0430 \u0443 \u0431\u0440\u043E\u043A\u0435\u0440\u043E\u0432 \u0440\u0430\u0437\u043D\u044B\u0439.",
+      "pt": "Um lote \xE9 um tamanho padr\xE3o de opera\xE7\xE3o. Unidades = lotes \xD7 tamanho do contrato. No forex 1 lote costuma ser 100.000 unidades da moeda base; em ouro, \xEDndices e CFDs de cripto o tamanho varia por corretora."
+    },
+    "keywords": {
+      "en": [
+        "lot",
+        "contract",
+        "size",
+        "standard",
+        "mini",
+        "micro",
+        "units",
+        "volume"
+      ],
+      "de": [
+        "lot",
+        "kontraktgr\xF6\xDFe",
+        "standard",
+        "mini",
+        "micro",
+        "einheiten",
+        "volumen"
+      ],
+      "tr": [
+        "lot",
+        "kontrat",
+        "b\xFCy\xFCkl\xFC\u011F\xFC",
+        "standart",
+        "mini",
+        "mikro",
+        "birim",
+        "hacim"
+      ],
+      "ar": [
+        "\u0627\u0644\u0644\u0648\u062A",
+        "\u0648\u062D\u062C\u0645",
+        "\u0627\u0644\u0639\u0642\u062F",
+        "\u0644\u0648\u062A",
+        "\u0642\u064A\u0627\u0633\u064A",
+        "\u0645\u064A\u0646\u064A",
+        "\u0645\u0627\u064A\u0643\u0631\u0648",
+        "\u062D\u062C\u0645",
+        "\u0648\u062D\u062F\u0627\u062A"
+      ],
+      "es": [
+        "lote",
+        "tama\xF1o",
+        "del",
+        "contrato",
+        "est\xE1ndar",
+        "mini",
+        "micro",
+        "unidades",
+        "volumen"
+      ],
+      "ru": [
+        "\u043B\u043E\u0442",
+        "\u0440\u0430\u0437\u043C\u0435\u0440",
+        "\u043A\u043E\u043D\u0442\u0440\u0430\u043A\u0442\u0430",
+        "\u0441\u0442\u0430\u043D\u0434\u0430\u0440\u0442\u043D\u044B\u0439",
+        "\u043C\u0438\u043D\u0438",
+        "\u043C\u0438\u043A\u0440\u043E",
+        "\u0435\u0434\u0438\u043D\u0438\u0446\u044B",
+        "\u043E\u0431\u044A\u0451\u043C"
+      ],
+      "pt": [
+        "lote",
+        "tamanho",
+        "do",
+        "contrato",
+        "padr\xE3o",
+        "mini",
+        "micro",
+        "unidades",
+        "volume"
+      ]
+    },
+    "link": {
+      "path": "/knowledge/lot-contract-size/",
+      "label": {
+        "en": "Full lesson \u2192",
+        "de": "Ganze Lektion \u2192",
+        "tr": "T\xFCm ders \u2192",
+        "ar": "\u0627\u0644\u062F\u0631\u0633 \u0643\u0627\u0645\u0644\u064B\u0627 \u2190",
+        "es": "Lecci\xF3n completa \u2192",
+        "ru": "\u041F\u043E\u043B\u043D\u044B\u0439 \u0443\u0440\u043E\u043A \u2192",
+        "pt": "Li\xE7\xE3o completa \u2192"
+      }
+    },
+    "related": [
+      "kn-pip-tick",
+      "kn-position-size",
+      "kn-commission"
+    ]
+  },
+  {
+    "id": "kn-slippage",
+    "weight": 0.35,
+    "q": {
+      "en": "Slippage",
+      "de": "Slippage",
+      "tr": "Kayma (slippage)",
+      "ar": "\u0627\u0644\u0627\u0646\u0632\u0644\u0627\u0642 \u0627\u0644\u0633\u0639\u0631\u064A (Slippage)",
+      "es": "Deslizamiento (slippage)",
+      "ru": "\u041F\u0440\u043E\u0441\u043A\u0430\u043B\u044C\u0437\u044B\u0432\u0430\u043D\u0438\u0435 (slippage)",
+      "pt": "Derrapagem (slippage)"
+    },
+    "a": {
+      "en": "Slippage = fill price \u2212 expected price (worse for you = cost). It happens with market and stop orders when liquidity is thin or price moves fast.",
+      "de": "Slippage = Ausf\xFChrungspreis \u2212 erwarteter Preis (schlechter f\xFCr dich = Kosten). Sie tritt bei Market- und Stop-Orders auf, wenn die Liquidit\xE4t d\xFCnn ist oder der Kurs schnell l\xE4uft.",
+      "tr": "Slippage = ger\xE7ekle\u015Fme fiyat\u0131 \u2212 beklenen fiyat (senin i\xE7in k\xF6t\xFC = maliyet). Likidite zay\u0131fken veya fiyat h\u0131zl\u0131 hareket ederken piyasa ve stop emirlerinde olur.",
+      "ar": "\u0627\u0644\u0627\u0646\u0632\u0644\u0627\u0642 = \u0633\u0639\u0631 \u0627\u0644\u062A\u0646\u0641\u064A\u0630 \u2212 \u0627\u0644\u0633\u0639\u0631 \u0627\u0644\u0645\u062A\u0648\u0642\u0639 (\u0627\u0644\u0623\u0633\u0648\u0623 \u0644\u0643 = \u062A\u0643\u0644\u0641\u0629). \u064A\u062D\u062F\u062B \u0645\u0639 \u0623\u0648\u0627\u0645\u0631 \u0627\u0644\u0633\u0648\u0642 \u0648\u0627\u0644\u0648\u0642\u0641 \u0639\u0646\u062F\u0645\u0627 \u062A\u0643\u0648\u0646 \u0627\u0644\u0633\u064A\u0648\u0644\u0629 \u0636\u0639\u064A\u0641\u0629 \u0623\u0648 \u064A\u062A\u062D\u0631\u0643 \u0627\u0644\u0633\u0639\u0631 \u0628\u0633\u0631\u0639\u0629.",
+      "es": "Slippage = precio de ejecuci\xF3n \u2212 precio esperado (peor para ti = coste). Ocurre con \xF3rdenes de mercado y stop cuando hay poca liquidez o el precio se mueve r\xE1pido.",
+      "ru": "\u041F\u0440\u043E\u0441\u043A\u0430\u043B\u044C\u0437\u044B\u0432\u0430\u043D\u0438\u0435 = \u0446\u0435\u043D\u0430 \u0438\u0441\u043F\u043E\u043B\u043D\u0435\u043D\u0438\u044F \u2212 \u043E\u0436\u0438\u0434\u0430\u0435\u043C\u0430\u044F \u0446\u0435\u043D\u0430 (\u0445\u0443\u0436\u0435 \u0434\u043B\u044F \u0432\u0430\u0441 = \u0437\u0430\u0442\u0440\u0430\u0442\u044B). \u0411\u044B\u0432\u0430\u0435\u0442 \u0443 \u0440\u044B\u043D\u043E\u0447\u043D\u044B\u0445 \u0438 \u0441\u0442\u043E\u043F-\u0437\u0430\u044F\u0432\u043E\u043A \u043F\u0440\u0438 \u043D\u0438\u0437\u043A\u043E\u0439 \u043B\u0438\u043A\u0432\u0438\u0434\u043D\u043E\u0441\u0442\u0438 \u0438\u043B\u0438 \u0431\u044B\u0441\u0442\u0440\u043E\u043C \u0434\u0432\u0438\u0436\u0435\u043D\u0438\u0438.",
+      "pt": "Slippage = pre\xE7o de execu\xE7\xE3o \u2212 pre\xE7o esperado (pior para voc\xEA = custo). Acontece com ordens a mercado e stop quando a liquidez \xE9 baixa ou o pre\xE7o se move r\xE1pido."
+    },
+    "keywords": {
+      "en": [
+        "slippage",
+        "fill",
+        "price",
+        "gap",
+        "execution",
+        "liquidity"
+      ],
+      "de": [
+        "slippage",
+        "ausf\xFChrungspreis",
+        "kursl\xFCcke",
+        "ausf\xFChrung",
+        "liquidit\xE4t"
+      ],
+      "tr": [
+        "kayma",
+        "slippage",
+        "ger\xE7ekle\u015Fme",
+        "fiyat\u0131",
+        "bo\u015Fluk",
+        "likidite"
+      ],
+      "ar": [
+        "\u0627\u0644\u0627\u0646\u0632\u0644\u0627\u0642",
+        "\u0627\u0644\u0633\u0639\u0631\u064A",
+        "slippage",
+        "\u0627\u0646\u0632\u0644\u0627\u0642",
+        "\u0633\u0639\u0631",
+        "\u0627\u0644\u062A\u0646\u0641\u064A\u0630",
+        "\u0641\u062C\u0648\u0629",
+        "\u0633\u064A\u0648\u0644\u0629"
+      ],
+      "es": [
+        "deslizamiento",
+        "slippage",
+        "precio",
+        "ejecuci\xF3n",
+        "hueco",
+        "liquidez"
+      ],
+      "ru": [
+        "\u043F\u0440\u043E\u0441\u043A\u0430\u043B\u044C\u0437\u044B\u0432\u0430\u043D\u0438\u0435",
+        "slippage",
+        "\u0446\u0435\u043D\u0430",
+        "\u0438\u0441\u043F\u043E\u043B\u043D\u0435\u043D\u0438\u044F",
+        "\u0433\u044D\u043F",
+        "\u043B\u0438\u043A\u0432\u0438\u0434\u043D\u043E\u0441\u0442\u044C"
+      ],
+      "pt": [
+        "derrapagem",
+        "slippage",
+        "pre\xE7o",
+        "execu\xE7\xE3o",
+        "gap",
+        "liquidez"
+      ]
+    },
+    "link": {
+      "path": "/knowledge/slippage/",
+      "label": {
+        "en": "Full lesson \u2192",
+        "de": "Ganze Lektion \u2192",
+        "tr": "T\xFCm ders \u2192",
+        "ar": "\u0627\u0644\u062F\u0631\u0633 \u0643\u0627\u0645\u0644\u064B\u0627 \u2190",
+        "es": "Lecci\xF3n completa \u2192",
+        "ru": "\u041F\u043E\u043B\u043D\u044B\u0439 \u0443\u0440\u043E\u043A \u2192",
+        "pt": "Li\xE7\xE3o completa \u2192"
+      }
+    },
+    "related": [
+      "kn-spread",
+      "kn-stop-loss",
+      "kn-market-price-order-types"
+    ]
+  },
+  {
+    "id": "kn-funding",
+    "weight": 0.35,
+    "q": {
+      "en": "Funding (perpetual futures)",
+      "de": "Funding (Perpetual Futures)",
+      "tr": "Funding (perpetual vadeli)",
+      "ar": "\u0627\u0644\u062A\u0645\u0648\u064A\u0644 (Funding) \u0641\u064A \u0627\u0644\u0639\u0642\u0648\u062F \u0627\u0644\u062F\u0627\u0626\u0645\u0629",
+      "es": "Funding (futuros perpetuos)",
+      "ru": "\u0424\u0430\u043D\u0434\u0438\u043D\u0433 (\u0431\u0435\u0441\u0441\u0440\u043E\u0447\u043D\u044B\u0435 \u0444\u044C\u044E\u0447\u0435\u0440\u0441\u044B)",
+      "pt": "Funding (futuros perp\xE9tuos)"
+    },
+    "a": {
+      "en": "Funding = position value \xD7 funding rate, paid every interval (e.g. 1 h or 8 h). With a positive rate longs pay shorts; with a negative rate shorts pay longs.",
+      "de": "Funding = Positionswert \xD7 Funding-Rate, gezahlt in jedem Intervall (z. B. 1 h oder 8 h). Bei positiver Rate zahlen Longs an Shorts; bei negativer Rate Shorts an Longs.",
+      "tr": "Funding = pozisyon de\u011Feri \xD7 funding oran\u0131; her aral\u0131kta \xF6denir (\xF6r. 1 sa veya 8 sa). Pozitif oranda long'lar short'lara, negatif oranda short'lar long'lara \xF6der.",
+      "ar": "\u0627\u0644\u062A\u0645\u0648\u064A\u0644 = \u0642\u064A\u0645\u0629 \u0627\u0644\u0645\u0631\u0643\u0632 \xD7 \u0645\u0639\u062F\u0644 \u0627\u0644\u062A\u0645\u0648\u064A\u0644\u060C \u0648\u064A\u064F\u062F\u0641\u0639 \u0641\u064A \u0643\u0644 \u0641\u062A\u0631\u0629 (\u0645\u062B\u0644 \u0633\u0627\u0639\u0629 \u0623\u0648 8 \u0633\u0627\u0639\u0627\u062A). \u0645\u0639 \u0645\u0639\u062F\u0644 \u0645\u0648\u062C\u0628 \u064A\u062F\u0641\u0639 \u0623\u0635\u062D\u0627\u0628 \u0627\u0644\u0645\u0631\u0627\u0643\u0632 \u0627\u0644\u0637\u0648\u064A\u0644\u0629 \u0644\u0644\u0642\u0635\u064A\u0631\u0629\u060C \u0648\u0645\u0639 \u0627\u0644\u0633\u0627\u0644\u0628 \u0627\u0644\u0639\u0643\u0633.",
+      "es": "Funding = valor de la posici\xF3n \xD7 tasa de funding, pagado en cada intervalo (p. ej., 1 h u 8 h). Con tasa positiva los largos pagan a los cortos; con tasa negativa, al rev\xE9s.",
+      "ru": "\u0424\u0430\u043D\u0434\u0438\u043D\u0433 = \u0441\u0442\u043E\u0438\u043C\u043E\u0441\u0442\u044C \u043F\u043E\u0437\u0438\u0446\u0438\u0438 \xD7 \u0441\u0442\u0430\u0432\u043A\u0430 \u0444\u0430\u043D\u0434\u0438\u043D\u0433\u0430, \u043F\u043B\u0430\u0442\u0438\u0442\u0441\u044F \u043A\u0430\u0436\u0434\u044B\u0439 \u0438\u043D\u0442\u0435\u0440\u0432\u0430\u043B (\u043D\u0430\u043F\u0440\u0438\u043C\u0435\u0440, 1 \u0447 \u0438\u043B\u0438 8 \u0447). \u041F\u0440\u0438 \u043F\u043E\u043B\u043E\u0436\u0438\u0442\u0435\u043B\u044C\u043D\u043E\u0439 \u0441\u0442\u0430\u0432\u043A\u0435 \u043B\u043E\u043D\u0433\u0438 \u043F\u043B\u0430\u0442\u044F\u0442 \u0448\u043E\u0440\u0442\u0430\u043C, \u043F\u0440\u0438 \u043E\u0442\u0440\u0438\u0446\u0430\u0442\u0435\u043B\u044C\u043D\u043E\u0439 \u2013 \u043D\u0430\u043E\u0431\u043E\u0440\u043E\u0442.",
+      "pt": "Funding = valor da posi\xE7\xE3o \xD7 taxa de funding, pago a cada intervalo (ex.: 1 h ou 8 h). Com taxa positiva os comprados pagam aos vendidos; com taxa negativa, o contr\xE1rio."
+    },
+    "keywords": {
+      "en": [
+        "funding",
+        "perpetual",
+        "futures",
+        "rate",
+        "perp",
+        "premium",
+        "index",
+        "interval"
+      ],
+      "de": [
+        "funding",
+        "perpetual",
+        "futures",
+        "rate",
+        "perp",
+        "pr\xE4mie",
+        "index",
+        "intervall"
+      ],
+      "tr": [
+        "funding",
+        "perpetual",
+        "vadeli",
+        "oran\u0131",
+        "perp",
+        "prim",
+        "endeks",
+        "aral\u0131k"
+      ],
+      "ar": [
+        "\u0627\u0644\u062A\u0645\u0648\u064A\u0644",
+        "funding",
+        "\u0641\u064A",
+        "\u0627\u0644\u0639\u0642\u0648\u062F",
+        "\u0627\u0644\u062F\u0627\u0626\u0645\u0629",
+        "\u0645\u0639\u062F\u0644",
+        "\u062F\u0627\u0626\u0645",
+        "\u0639\u0644\u0627\u0648\u0629",
+        "\u0645\u0624\u0634\u0631",
+        "\u0641\u062A\u0631\u0629"
+      ],
+      "es": [
+        "funding",
+        "futuros",
+        "perpetuos",
+        "tasa",
+        "perpetuo",
+        "prima",
+        "\xEDndice",
+        "intervalo"
+      ],
+      "ru": [
+        "\u0444\u0430\u043D\u0434\u0438\u043D\u0433",
+        "\u0431\u0435\u0441\u0441\u0440\u043E\u0447\u043D\u044B\u0435",
+        "\u0444\u044C\u044E\u0447\u0435\u0440\u0441\u044B",
+        "\u0441\u0442\u0430\u0432\u043A\u0430",
+        "\u0444\u0430\u043D\u0434\u0438\u043D\u0433\u0430",
+        "\u0431\u0435\u0441\u0441\u0440\u043E\u0447\u043D\u044B\u0439",
+        "\u043F\u0440\u0435\u043C\u0438\u044F",
+        "\u0438\u043D\u0434\u0435\u043A\u0441",
+        "\u0438\u043D\u0442\u0435\u0440\u0432\u0430\u043B"
+      ],
+      "pt": [
+        "funding",
+        "futuros",
+        "perp\xE9tuos",
+        "taxa",
+        "perp\xE9tuo",
+        "pr\xEAmio",
+        "\xEDndice",
+        "intervalo"
+      ]
+    },
+    "link": {
+      "path": "/knowledge/funding/",
+      "label": {
+        "en": "Full lesson \u2192",
+        "de": "Ganze Lektion \u2192",
+        "tr": "T\xFCm ders \u2192",
+        "ar": "\u0627\u0644\u062F\u0631\u0633 \u0643\u0627\u0645\u0644\u064B\u0627 \u2190",
+        "es": "Lecci\xF3n completa \u2192",
+        "ru": "\u041F\u043E\u043B\u043D\u044B\u0439 \u0443\u0440\u043E\u043A \u2192",
+        "pt": "Li\xE7\xE3o completa \u2192"
+      }
+    },
+    "related": [
+      "kn-futures",
+      "kn-swap-overnight",
+      "kn-liquidation"
+    ]
+  },
+  {
+    "id": "kn-swap-overnight",
+    "weight": 0.35,
+    "q": {
+      "en": "Swap and overnight fees",
+      "de": "Swap und \xDCbernachtgeb\xFChren",
+      "tr": "Swap ve gecelik \xFCcretler",
+      "ar": "\u0627\u0644\u0633\u0648\u0627\u0628 \u0648\u0631\u0633\u0648\u0645 \u0627\u0644\u062A\u0628\u064A\u064A\u062A",
+      "es": "Swap y costes overnight",
+      "ru": "\u0421\u0432\u043E\u043F \u0438 \u043F\u043B\u0430\u0442\u0430 \u0437\u0430 \u043F\u0435\u0440\u0435\u043D\u043E\u0441 \u0447\u0435\u0440\u0435\u0437 \u043D\u043E\u0447\u044C",
+      "pt": "Swap e taxas overnight"
+    },
+    "a": {
+      "en": "A swap (overnight fee, rollover) is a daily financing charge or credit for CFD/forex positions held past the rollover time (often 5 pm New York). Brokers show it per lot and night; on one weekday it is usually charged three times.",
+      "de": "Ein Swap (\xDCbernachtgeb\xFChr, Rollover) ist eine t\xE4gliche Finanzierungsbelastung oder -gutschrift f\xFCr CFD-/Forex-Positionen, die \xFCber die Rollover-Zeit (oft 17 Uhr New York) gehalten werden. Broker zeigen ihn pro Lot und Nacht; an einem Wochentag wird er meist dreifach berechnet.",
+      "tr": "Swap (gecelik \xFCcret, rollover), rollover saatinden (genellikle New York 17:00) sonra tutulan CFD/forex pozisyonlar\u0131 i\xE7in g\xFCnl\xFCk finansman borcu veya alaca\u011F\u0131d\u0131r. Arac\u0131lar bunu lot ve gece ba\u015F\u0131na g\xF6sterir; haftan\u0131n bir g\xFCn\xFCnde genellikle \xFC\xE7 kat al\u0131n\u0131r.",
+      "ar": "\u0627\u0644\u0633\u0648\u0627\u0628 (\u0631\u0633\u0648\u0645 \u0627\u0644\u062A\u0628\u064A\u064A\u062A\u060C rollover) \u0631\u0633\u0645 \u0623\u0648 \u0625\u0636\u0627\u0641\u0629 \u062A\u0645\u0648\u064A\u0644 \u064A\u0648\u0645\u064A\u0629 \u0644\u0645\u0631\u0627\u0643\u0632 CFD \u0648\u0627\u0644\u0641\u0648\u0631\u0643\u0633 \u0627\u0644\u0645\u062D\u062A\u0641\u0638 \u0628\u0647\u0627 \u0628\u0639\u062F \u0648\u0642\u062A \u0627\u0644\u062A\u0628\u064A\u064A\u062A (\u063A\u0627\u0644\u0628\u064B\u0627 5 \u0645\u0633\u0627\u0621\u064B \u0628\u062A\u0648\u0642\u064A\u062A \u0646\u064A\u0648\u064A\u0648\u0631\u0643). \u064A\u0639\u0631\u0636\u0647 \u0627\u0644\u0648\u0633\u0637\u0627\u0621 \u0644\u0643\u0644 \u0644\u0648\u062A \u0648\u0644\u064A\u0644\u0629\u060C \u0648\u064A\u064F\u062D\u062A\u0633\u0628 \u0639\u0627\u062F\u0629\u064B \u062B\u0644\u0627\u062B \u0645\u0631\u0627\u062A \u0641\u064A \u0623\u062D\u062F \u0623\u064A\u0627\u0645 \u0627\u0644\u0623\u0633\u0628\u0648\u0639.",
+      "es": "El swap (coste overnight, rollover) es un cargo o abono diario de financiaci\xF3n para posiciones de CFD/forex mantenidas tras la hora de rollover (a menudo las 17:00 de Nueva York). Los br\xF3kers lo muestran por lote y noche; un d\xEDa de la semana suele cobrarse triple.",
+      "ru": "\u0421\u0432\u043E\u043F (\u043F\u043B\u0430\u0442\u0430 \u0437\u0430 \u043F\u0435\u0440\u0435\u043D\u043E\u0441, \u0440\u043E\u043B\u043B\u043E\u0432\u0435\u0440) \u2013 \u0435\u0436\u0435\u0434\u043D\u0435\u0432\u043D\u043E\u0435 \u0441\u043F\u0438\u0441\u0430\u043D\u0438\u0435 \u0438\u043B\u0438 \u043D\u0430\u0447\u0438\u0441\u043B\u0435\u043D\u0438\u0435 \u0437\u0430 CFD-/\u0444\u043E\u0440\u0435\u043A\u0441-\u043F\u043E\u0437\u0438\u0446\u0438\u0438, \u0443\u0434\u0435\u0440\u0436\u0438\u0432\u0430\u0435\u043C\u044B\u0435 \u043F\u043E\u0441\u043B\u0435 \u0432\u0440\u0435\u043C\u0435\u043D\u0438 \u0440\u043E\u043B\u043B\u043E\u0432\u0435\u0440\u0430 (\u0447\u0430\u0441\u0442\u043E 17:00 \u043F\u043E \u041D\u044C\u044E-\u0419\u043E\u0440\u043A\u0443). \u0411\u0440\u043E\u043A\u0435\u0440\u044B \u0443\u043A\u0430\u0437\u044B\u0432\u0430\u044E\u0442 \u0435\u0433\u043E \u0437\u0430 \u043B\u043E\u0442 \u0438 \u043D\u043E\u0447\u044C; \u0432 \u043E\u0434\u0438\u043D \u0438\u0437 \u0431\u0443\u0434\u043D\u0438\u0445 \u0434\u043D\u0435\u0439 \u043E\u043D \u043E\u0431\u044B\u0447\u043D\u043E \u0442\u0440\u043E\u0439\u043D\u043E\u0439.",
+      "pt": "O swap (taxa overnight, rollover) \xE9 um d\xE9bito ou cr\xE9dito di\xE1rio de financiamento para posi\xE7\xF5es de CFD/forex mantidas ap\xF3s o hor\xE1rio de rollover (muitas vezes 17h de Nova York). As corretoras mostram por lote e noite; num dia da semana costuma ser cobrado em triplo."
+    },
+    "keywords": {
+      "en": [
+        "swap",
+        "overnight",
+        "fees",
+        "rollover",
+        "fee",
+        "financing",
+        "triple",
+        "tom",
+        "next"
+      ],
+      "de": [
+        "swap",
+        "\xFCbernachtgeb\xFChren",
+        "rollover",
+        "\xFCbernachtgeb\xFChr",
+        "finanzierung",
+        "triple",
+        "tom",
+        "next"
+      ],
+      "tr": [
+        "swap",
+        "gecelik",
+        "\xFCcretler",
+        "rollover",
+        "\xFCcret",
+        "finansman",
+        "\xFC\xE7l\xFC",
+        "tom",
+        "next"
+      ],
+      "ar": [
+        "\u0627\u0644\u0633\u0648\u0627\u0628",
+        "\u0648\u0631\u0633\u0648\u0645",
+        "\u0627\u0644\u062A\u0628\u064A\u064A\u062A",
+        "\u0633\u0648\u0627\u0628",
+        "\u062A\u0628\u064A\u064A\u062A",
+        "\u0631\u0633\u0648\u0645",
+        "\u0644\u064A\u0644\u064A\u0629",
+        "\u062A\u0645\u0648\u064A\u0644",
+        "\u062B\u0644\u0627\u062B\u064A"
+      ],
+      "es": [
+        "swap",
+        "costes",
+        "overnight",
+        "rollover",
+        "coste",
+        "financiaci\xF3n",
+        "triple",
+        "tom",
+        "next"
+      ],
+      "ru": [
+        "\u0441\u0432\u043E\u043F",
+        "\u043F\u043B\u0430\u0442\u0430",
+        "\u0437\u0430",
+        "\u043F\u0435\u0440\u0435\u043D\u043E\u0441",
+        "\u0447\u0435\u0440\u0435\u0437",
+        "\u043D\u043E\u0447\u044C",
+        "\u0440\u043E\u043B\u043B\u043E\u0432\u0435\u0440",
+        "\u0444\u0438\u043D\u0430\u043D\u0441\u0438\u0440\u043E\u0432\u0430\u043D\u0438\u0435",
+        "\u0442\u0440\u043E\u0439\u043D\u043E\u0439",
+        "tom",
+        "next"
+      ],
+      "pt": [
+        "swap",
+        "taxas",
+        "overnight",
+        "rollover",
+        "taxa",
+        "financiamento",
+        "triplo",
+        "tom",
+        "next"
+      ]
+    },
+    "link": {
+      "path": "/knowledge/swap-overnight/",
+      "label": {
+        "en": "Full lesson \u2192",
+        "de": "Ganze Lektion \u2192",
+        "tr": "T\xFCm ders \u2192",
+        "ar": "\u0627\u0644\u062F\u0631\u0633 \u0643\u0627\u0645\u0644\u064B\u0627 \u2190",
+        "es": "Lecci\xF3n completa \u2192",
+        "ru": "\u041F\u043E\u043B\u043D\u044B\u0439 \u0443\u0440\u043E\u043A \u2192",
+        "pt": "Li\xE7\xE3o completa \u2192"
+      }
+    },
+    "related": [
+      "kn-funding",
+      "kn-cfd",
+      "kn-forex"
+    ]
+  },
+  {
+    "id": "kn-supply-demand-zones",
+    "weight": 0.35,
+    "q": {
+      "en": "Supply and demand zones",
+      "de": "Angebots- und Nachfragezonen (Supply & Demand)",
+      "tr": "Arz ve talep b\xF6lgeleri",
+      "ar": "\u0645\u0646\u0627\u0637\u0642 \u0627\u0644\u0639\u0631\u0636 \u0648\u0627\u0644\u0637\u0644\u0628",
+      "es": "Zonas de oferta y demanda",
+      "ru": "\u0417\u043E\u043D\u044B \u0441\u043F\u0440\u043E\u0441\u0430 \u0438 \u043F\u0440\u0435\u0434\u043B\u043E\u0436\u0435\u043D\u0438\u044F",
+      "pt": "Zonas de oferta e demanda"
+    },
+    "a": {
+      "en": "Supply and demand zones are a chart reading: a short pause (base of 1\u20133 candles) followed by a strong move away. Many traders mark the base as a zone and plan trades when price returns to it. It is a model, not proof of who traded there; there is no measured hit rate.",
+      "de": "Angebots- und Nachfragezonen sind eine Chart-Lesart: eine kurze Pause (Basis aus 1\u20133 Kerzen), gefolgt von einer kr\xE4ftigen Bewegung weg. Viele Trader markieren die Basis als Zone und planen Trades, wenn der Kurs zur\xFCckkehrt. Es ist ein Modell, kein Beweis, wer dort gehandelt hat; eine gemessene Trefferquote gibt es nicht.",
+      "tr": "Arz ve talep b\xF6lgeleri bir grafik yorumudur: k\u0131sa bir duraklama (1\u20133 mumluk taban) ve ard\u0131ndan g\xFC\xE7l\xFC bir uzakla\u015Fma. Bir\xE7ok trader taban\u0131 b\xF6lge olarak i\u015Faretler ve fiyat geri d\xF6nd\xFC\u011F\xFCnde i\u015Flem planlar. Bu bir modeldir, orada kimin i\u015Flem yapt\u0131\u011F\u0131n\u0131n kan\u0131t\u0131 de\u011Fildir; \xF6l\xE7\xFClm\xFC\u015F bir isabet oran\u0131 yoktur.",
+      "ar": "\u0645\u0646\u0627\u0637\u0642 \u0627\u0644\u0639\u0631\u0636 \u0648\u0627\u0644\u0637\u0644\u0628 \u0642\u0631\u0627\u0621\u0629 \u0644\u0644\u0631\u0633\u0645: \u062A\u0648\u0642\u0641 \u0642\u0635\u064A\u0631 (\u0642\u0627\u0639\u062F\u0629 \u0645\u0646 1\u20133 \u0634\u0645\u0648\u0639) \u062A\u062A\u0628\u0639\u0647 \u062D\u0631\u0643\u0629 \u0642\u0648\u064A\u0629 \u0645\u0628\u062A\u0639\u062F\u0629. \u064A\u062D\u062F\u062F \u0643\u062B\u064A\u0631 \u0645\u0646 \u0627\u0644\u0645\u062A\u062F\u0627\u0648\u0644\u064A\u0646 \u0627\u0644\u0642\u0627\u0639\u062F\u0629 \u0643\u0645\u0646\u0637\u0642\u0629 \u0648\u064A\u062E\u0637\u0637\u0648\u0646 \u0635\u0641\u0642\u0627\u062A \u0639\u0646\u062F \u0639\u0648\u062F\u0629 \u0627\u0644\u0633\u0639\u0631 \u0625\u0644\u064A\u0647\u0627. \u0625\u0646\u0647\u0627 \u0646\u0645\u0648\u0630\u062C\u060C \u0644\u0627 \u062F\u0644\u064A\u0644 \u0639\u0644\u0649 \u0645\u0646 \u062A\u062F\u0627\u0648\u0644 \u0647\u0646\u0627\u0643\u060C \u0648\u0644\u0627 \u062A\u0648\u062C\u062F \u0646\u0633\u0628\u0629 \u0646\u062C\u0627\u062D \u0645\u0642\u064A\u0633\u0629.",
+      "es": "Las zonas de oferta y demanda son una lectura del gr\xE1fico: una pausa corta (base de 1\u20133 velas) seguida de un fuerte alejamiento. Muchos traders marcan la base como zona y planifican operaciones cuando el precio vuelve. Es un modelo, no una prueba de qui\xE9n oper\xF3 all\xED; no hay tasa de acierto medida.",
+      "ru": "\u0417\u043E\u043D\u044B \u0441\u043F\u0440\u043E\u0441\u0430 \u0438 \u043F\u0440\u0435\u0434\u043B\u043E\u0436\u0435\u043D\u0438\u044F \u2013 \u0438\u043D\u0442\u0435\u0440\u043F\u0440\u0435\u0442\u0430\u0446\u0438\u044F \u0433\u0440\u0430\u0444\u0438\u043A\u0430: \u043A\u043E\u0440\u043E\u0442\u043A\u0430\u044F \u043F\u0430\u0443\u0437\u0430 (\u0431\u0430\u0437\u0430 \u0438\u0437 1\u20133 \u0441\u0432\u0435\u0447\u0435\u0439), \u0437\u0430\u0442\u0435\u043C \u0441\u0438\u043B\u044C\u043D\u044B\u0439 \u0443\u0445\u043E\u0434 \u0446\u0435\u043D\u044B. \u041C\u043D\u043E\u0433\u0438\u0435 \u0442\u0440\u0435\u0439\u0434\u0435\u0440\u044B \u043E\u0442\u043C\u0435\u0447\u0430\u044E\u0442 \u0431\u0430\u0437\u0443 \u043A\u0430\u043A \u0437\u043E\u043D\u0443 \u0438 \u043F\u043B\u0430\u043D\u0438\u0440\u0443\u044E\u0442 \u0441\u0434\u0435\u043B\u043A\u0438 \u043F\u0440\u0438 \u0432\u043E\u0437\u0432\u0440\u0430\u0442\u0435 \u0446\u0435\u043D\u044B. \u042D\u0442\u043E \u043C\u043E\u0434\u0435\u043B\u044C, \u0430 \u043D\u0435 \u0434\u043E\u043A\u0430\u0437\u0430\u0442\u0435\u043B\u044C\u0441\u0442\u0432\u043E \u0442\u043E\u0433\u043E, \u043A\u0442\u043E \u0442\u0430\u043C \u0442\u043E\u0440\u0433\u043E\u0432\u0430\u043B; \u0438\u0437\u043C\u0435\u0440\u0435\u043D\u043D\u043E\u0433\u043E \u043F\u0440\u043E\u0446\u0435\u043D\u0442\u0430 \u043F\u043E\u043F\u0430\u0434\u0430\u043D\u0438\u0439 \u043D\u0435\u0442.",
+      "pt": "Zonas de oferta e demanda s\xE3o uma leitura do gr\xE1fico: uma pausa curta (base de 1\u20133 velas) seguida de um forte afastamento. Muitos traders marcam a base como zona e planejam opera\xE7\xF5es quando o pre\xE7o volta. \xC9 um modelo, n\xE3o prova de quem negociou ali; n\xE3o h\xE1 taxa de acerto medida."
+    },
+    "keywords": {
+      "en": [
+        "supply",
+        "demand",
+        "zones",
+        "zone",
+        "rbr",
+        "dbr",
+        "rbd",
+        "dbd",
+        "base",
+        "imbalance",
+        "fvg",
+        "bos"
+      ],
+      "de": [
+        "angebots",
+        "nachfragezonen",
+        "supply",
+        "demand",
+        "angebot",
+        "nachfrage",
+        "zone",
+        "rbr",
+        "dbr",
+        "rbd",
+        "dbd",
+        "basis"
+      ],
+      "tr": [
+        "arz",
+        "talep",
+        "b\xF6lgeleri",
+        "b\xF6lge",
+        "rbr",
+        "dbr",
+        "rbd",
+        "dbd",
+        "taban",
+        "dengesizlik",
+        "fvg",
+        "bos"
+      ],
+      "ar": [
+        "\u0645\u0646\u0627\u0637\u0642",
+        "\u0627\u0644\u0639\u0631\u0636",
+        "\u0648\u0627\u0644\u0637\u0644\u0628",
+        "\u0639\u0631\u0636",
+        "\u0637\u0644\u0628",
+        "\u0645\u0646\u0637\u0642\u0629",
+        "rbr",
+        "dbr",
+        "rbd",
+        "dbd",
+        "\u0642\u0627\u0639\u062F\u0629",
+        "\u0627\u062E\u062A\u0644\u0627\u0644"
+      ],
+      "es": [
+        "zonas",
+        "oferta",
+        "demanda",
+        "zona",
+        "rbr",
+        "dbr",
+        "rbd",
+        "dbd",
+        "base",
+        "desequilibrio",
+        "fvg",
+        "bos"
+      ],
+      "ru": [
+        "\u0437\u043E\u043D\u044B",
+        "\u0441\u043F\u0440\u043E\u0441\u0430",
+        "\u043F\u0440\u0435\u0434\u043B\u043E\u0436\u0435\u043D\u0438\u044F",
+        "\u0441\u043F\u0440\u043E\u0441",
+        "\u043F\u0440\u0435\u0434\u043B\u043E\u0436\u0435\u043D\u0438\u0435",
+        "\u0437\u043E\u043D\u0430",
+        "rbr",
+        "dbr",
+        "rbd",
+        "dbd",
+        "\u0431\u0430\u0437\u0430",
+        "\u0434\u0438\u0441\u0431\u0430\u043B\u0430\u043D\u0441"
+      ],
+      "pt": [
+        "zonas",
+        "oferta",
+        "demanda",
+        "zona",
+        "rbr",
+        "dbr",
+        "rbd",
+        "dbd",
+        "base",
+        "desequil\xEDbrio",
+        "fvg",
+        "bos"
+      ]
+    },
+    "link": {
+      "path": "/knowledge/supply-demand-zones/",
+      "label": {
+        "en": "Full lesson \u2192",
+        "de": "Ganze Lektion \u2192",
+        "tr": "T\xFCm ders \u2192",
+        "ar": "\u0627\u0644\u062F\u0631\u0633 \u0643\u0627\u0645\u0644\u064B\u0627 \u2190",
+        "es": "Lecci\xF3n completa \u2192",
+        "ru": "\u041F\u043E\u043B\u043D\u044B\u0439 \u0443\u0440\u043E\u043A \u2192",
+        "pt": "Li\xE7\xE3o completa \u2192"
+      }
+    },
+    "related": [
+      "kn-stop-loss",
+      "kn-risk-reward",
+      "kn-position-size"
+    ]
   }
 ];

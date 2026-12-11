@@ -4,7 +4,7 @@
   if (typeof document === "undefined" || typeof window === "undefined") return;
   if (typeof LOTWISE_GUIDE_I18N === "undefined" || typeof LotwiseGuideCore === "undefined") return;
   var C = LotwiseGuideCore;
-  var VERSION = "3.2.1";
+  var VERSION = "3.3.0";
   var lang = lwgLang();
   var RTL = lang === "ar";
   var ROOT = lang === "en" ? "/" : "/" + lang + "/";
@@ -241,7 +241,8 @@
     ["teacher", "teacher/"],
     ["contact", "kontakt/"],
     ["privacy", "datenschutz/"],
-    ["brokers", "brokers/"]
+    ["brokers", "brokers/"],
+    ["knowledge", "knowledge/"]
   ];
   var FEATURES = [
     ["posSize", "calculator/"],
@@ -287,6 +288,9 @@
       LOTWISE_SEARCH_DATA.chapters.forEach(function(c) {
         out.push({ group: "chapter", title: c.id + " " + (c.t[lang] || c.t.en), text: c.d[lang] || c.d.en, kw: c.t.en, url: href("learn/" + c.stage + "/#ch-" + c.id.replace(".", "-")) });
       });
+      (LOTWISE_SEARCH_DATA.lessons || []).forEach(function(x) {
+        out.push({ group: "lesson", title: x.t[lang] || x.t.en, text: x.d[lang] || x.d.en, kw: x.t.en + " " + (x.k ? x.k[lang] || "" : ""), url: href("knowledge/" + x.slug + "/") });
+      });
       LOTWISE_SEARCH_DATA.lexicon.forEach(function(x) {
         out.push({ group: "lexicon", title: x.term, text: x.d[lang] || x.d.en, kw: "", url: href("learn/#lex-" + x.slug) });
       });
@@ -316,9 +320,10 @@
         res.innerHTML = '<p class="lwg-muted">' + esc(T("searchNone")) + "</p>";
         return;
       }
-      var groups = { page: "gPage", feature: "gFeature", chapter: "gChapter", lexicon: "gLexicon" }, h = "", lastG = "";
+      var groups = { page: "gPage", feature: "gFeature", lesson: "gLesson", chapter: "gChapter", lexicon: "gLexicon" }, h = "", lastG = "";
+      var order = ["page", "feature", "lesson", "chapter", "lexicon"];
       hits.slice().sort(function(a, b) {
-        return ["page", "feature", "chapter", "lexicon"].indexOf(a.group) - ["page", "feature", "chapter", "lexicon"].indexOf(b.group);
+        return order.indexOf(a.group) - order.indexOf(b.group);
       }).forEach(function(r) {
         if (r.group !== lastG) {
           if (lastG) h += "</ul>";

@@ -194,6 +194,21 @@
     return "../";
   }
 
+  /* v3.3.0: lexicon terms with a full knowledge lesson + the knowledge-centre card on the overview */
+  var LEX_LESSON = { "Commission": "commission", "Contract size": "lot-contract-size", "Drawdown": "drawdown-risk-of-ruin", "Funding": "funding",
+    "Liquidation": "liquidation", "Lot": "lot-contract-size", "Margin": "margin", "Mark vs Last": "market-price-order-types",
+    "Pip": "pip-tick", "R:R": "risk-reward", "Spread": "spread", "Swap": "swap-overnight" };
+  var KN_UI = {
+    en: { t: "Knowledge centre", p: "24 full lessons: trading basics, risk, costs and supply & demand zones – with charts, calculators and quizzes.", go: "Open the knowledge centre", lesson: "Full lesson →" },
+    de: { t: "Wissenszentrum", p: "24 ausführliche Lektionen: Trading-Grundlagen, Risiko, Kosten und Angebots-/Nachfragezonen – mit Charts, Rechnern und Quiz.", go: "Wissenszentrum öffnen", lesson: "Ganze Lektion →" },
+    tr: { t: "Bilgi Merkezi", p: "24 kapsamlı ders: trading temelleri, risk, maliyetler ve arz/talep bölgeleri – grafikler, hesaplayıcılar ve testlerle.", go: "Bilgi Merkezini aç", lesson: "Dersin tamamı →" },
+    ar: { t: "مركز المعرفة", p: "24 درسًا كاملًا: أساسيات التداول والمخاطرة والتكاليف ومناطق العرض والطلب – مع رسوم وحاسبات واختبارات.", go: "افتح مركز المعرفة", lesson: "الدرس كاملًا ←" },
+    es: { t: "Centro de conocimiento", p: "24 lecciones completas: bases del trading, riesgo, costes y zonas de oferta y demanda, con gráficos, calculadoras y tests.", go: "Abrir el centro de conocimiento", lesson: "Lección completa →" },
+    ru: { t: "База знаний", p: "24 подробных урока: основы трейдинга, риск, издержки и зоны спроса и предложения – с графиками, калькуляторами и тестами.", go: "Открыть базу знаний", lesson: "Весь урок →" },
+    pt: { t: "Central de conhecimento", p: "24 lições completas: bases do trading, risco, custos e zonas de oferta e demanda – com gráficos, calculadoras e quizzes.", go: "Abrir a central de conhecimento", lesson: "Lição completa →" }
+  };
+  function kn(key) { var p = KN_UI[pageLang()] || KN_UI.en; return p[key]; }
+
   function learnRoot() {
     var page = document.body.getAttribute("data-learn-page");
     return page === "stage" ? "../" : "./";
@@ -463,7 +478,7 @@
       try { localStorage.setItem(PLAN_KEY, ta.value || ""); } catch (e) {}
     };
     if (exp) exp.onclick = function () {
-      var blob = new Blob([JSON.stringify({ lotwise: "learn-plan", version: "3.2.1", plan: ta.value || "" }, null, 2)], { type: "application/json" });
+      var blob = new Blob([JSON.stringify({ lotwise: "learn-plan", version: "3.3.0", plan: ta.value || "" }, null, 2)], { type: "application/json" });
       var a = document.createElement("a");
       a.href = URL.createObjectURL(blob);
       a.download = "lotwise-learn-plan.json";
@@ -681,12 +696,15 @@
     });
     html += "</div>";
 
+    html += '<section class="kn-learn-card" id="knowledgeCard"><h2>' + esc(kn("t")) + "</h2><p>" + esc(kn("p")) + '</p><a class="btn primary" href="' + learnRoot() + '../knowledge/">' + esc(kn("go")) + "</a></section>";
     html += '<section class="lexicon-sec"><h2>' + esc(ui("lexicon")) + "</h2>";
     html += '<input type="search" id="lexSearch" class="lex-search" placeholder="' + esc(ui("lexiconSearch")) + '" autocomplete="off">';
     html += '<ul class="glossary" id="lexList">';
     (COURSE.lexicon || []).forEach(function (row) {
       var slug = row.term.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
-      html += '<li id="lex-' + slug + '" data-term="' + esc(row.term.toLowerCase()) + '"><b>' + esc(row.term) + "</b> — " + esc(tt(row.def)) + "</li>";
+      var les = LEX_LESSON[row.term];
+      html += '<li id="lex-' + slug + '" data-term="' + esc(row.term.toLowerCase()) + '"><b>' + esc(row.term) + "</b> — " + esc(tt(row.def)) +
+        (les ? ' <a class="lex-lesson" href="' + learnRoot() + "../knowledge/" + les + '/">' + esc(kn("lesson")) + "</a>" : "") + "</li>";
     });
     html += "</ul></section>";
     root.innerHTML = html;
