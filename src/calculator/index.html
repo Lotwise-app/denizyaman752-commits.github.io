@@ -190,7 +190,7 @@ button.group{display:flex;align-items:center;gap:8px;width:100%;background:none;
   <div role="tabpanel" id="cfdPanel" aria-labelledby="tab_cfd" hidden></div>
 
   <div class="grid" role="tabpanel" id="panel" aria-labelledby="tab_ps">
-    <form class="card" id="form" autocomplete="off" onsubmit="return false">
+    <form class="card" id="form" autocomplete="off">
       <div class="side" role="group">
         <button type="button" data-side="LONG" aria-pressed="true">LONG</button>
         <button type="button" data-side="SHORT" aria-pressed="false">SHORT</button>
@@ -1892,6 +1892,7 @@ try {
 } catch (e) {}
 
 const $ = s => document.querySelector(s);
+document.addEventListener("submit", e => { if (e.target && /^(form|cfdForm)$/.test(e.target.id)) e.preventDefault(); });
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const t = k => T[lang][k] ?? k;
 

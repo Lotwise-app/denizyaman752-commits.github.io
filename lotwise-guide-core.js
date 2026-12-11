@@ -96,7 +96,7 @@ var LotwiseGuideCore = (function() {
       });
       if (full.length >= gmin && part.length >= gmin) items.push({ type: "checklist", fullN: full.length, fullAvg: avg(full), partN: part.length, partAvg: avg(part) });
     }
-    var feel = {};
+    var feel = /* @__PURE__ */ Object.create(null);
     closed.forEach(function(t) {
       var f = t.feeling || "calm";
       (feel[f] = feel[f] || []).push(rOf(t));
@@ -113,7 +113,7 @@ var LotwiseGuideCore = (function() {
       }).map(rOf);
       if (avg(rest) > worstF.avg) items.push({ type: "feeling", id: worstF.id, n: worstF.n, avg: worstF.avg, otherN: rest.length, otherAvg: avg(rest) });
     }
-    var setups = {};
+    var setups = /* @__PURE__ */ Object.create(null);
     closed.forEach(function(t) {
       var k = t.setup || "other";
       (setups[k] = setups[k] || []).push(rOf(t));
@@ -168,7 +168,7 @@ var LotwiseGuideCore = (function() {
       return timeOf(a) - timeOf(b);
     });
     var closed = closedTrades(list);
-    var sumR = 0, breaks = 0, breakCounts = {}, best = null, worst = null, days = {};
+    var sumR = 0, breaks = 0, breakCounts = /* @__PURE__ */ Object.create(null), best = null, worst = null, days = /* @__PURE__ */ Object.create(null);
     closed.forEach(function(t) {
       var r = rOf(t);
       sumR += r;

@@ -139,8 +139,8 @@
       var j = JSON.parse(raw);
       if (!j || typeof j !== "object") return { completed: {}, stageTests: {} };
       return {
-        completed: j.completed && typeof j.completed === "object" ? j.completed : {},
-        stageTests: j.stageTests && typeof j.stageTests === "object" ? j.stageTests : {}
+        completed: plainFlags(j.completed),
+        stageTests: plainFlags(j.stageTests)
       };
     } catch (e) {
       return { completed: {}, stageTests: {} };
@@ -507,7 +507,23 @@
     a.download = "lotwise-learn-progress.json";
     a.click();
   }
+  function plainFlags(o) {
+    var out = {};
+    if (!o || typeof o !== "object" || Array.isArray(o)) return out;
+    Object.keys(o).forEach(function(k) {
+      if (/^[A-Za-z0-9_.:-]{1,80}$/.test(k) && k !== "__proto__" && k !== "constructor" && k !== "prototype") {
+        var v = o[k];
+        if (typeof v === "boolean" || typeof v === "number" || typeof v === "string" && v.length <= 200) out[k] = v;
+        else if (v && typeof v === "object" && !Array.isArray(v)) out[k] = plainFlags(v);
+      }
+    });
+    return out;
+  }
   function importProgressFile(file, prog, cb) {
+    if (file && file.size > 10 * 1024 * 1024) {
+      alert(ui("importBad"));
+      return;
+    }
     var r = new FileReader();
     r.onload = function() {
       try {
@@ -519,8 +535,8 @@
           alert(ui("importBad"));
           return;
         }
-        prog.completed = learn.completed || {};
-        prog.stageTests = learn.stageTests || {};
+        prog.completed = plainFlags(learn.completed);
+        prog.stageTests = plainFlags(learn.stageTests);
         saveProgress(prog);
         if (cb) cb();
         alert(ui("importOk"));

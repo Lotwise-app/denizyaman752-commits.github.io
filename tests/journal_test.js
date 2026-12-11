@@ -199,6 +199,13 @@ function seeded(withEquity) {
   is(st.drawdownBasis, "equity", "sample: drawdown vs equity");
   is(Number(st.maxDrawdown) > 0 && Number(st.maxDrawdown) < 20, true, "sample: max drawdown " + Number(st.maxDrawdown).toFixed(2) + " % (old formula 423.5 %)");
 }
+{
+  const csv = J.toCSV([{ id: 1, note: "=HYPERLINK(\"http://x\")", market: "+cmd", setup: "@x", resultUsdt: "-12.5" }]);
+  const row = csv.split("\n")[1];
+  is(/"'=HYPERLINK/.test(row), true, "CSV: formula in note is neutralised");
+  is(row.indexOf(",'+cmd,") >= 0, true, "CSV: leading + neutralised");
+  is(row.indexOf(",-12.5,") >= 0, true, "CSV: negative numbers stay numbers");
+}
 
 console.log(passed + " passed, " + failed + " failed");
 process.exit(failed ? 1 : 0);

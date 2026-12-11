@@ -102,6 +102,7 @@ var LotwiseProJournalUI = (function() {
       var sb = root.querySelector("#pjSample");
       if (sb) sb.remove();
     }
+    if (f.size > 10 * 1024 * 1024) return;
     var rd = new FileReader();
     rd.onload = function() {
       imp = { text: String(rd.result || ""), name: f.name };

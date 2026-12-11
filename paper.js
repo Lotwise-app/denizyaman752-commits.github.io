@@ -1090,7 +1090,42 @@ var Paper = (function() {
     return JSON.parse(s.st);
   };
   function validAccount(x) {
-    return x && x.version === 1 && typeof x.cash === "string" && Array.isArray(x.trades) && Array.isArray(x.orders);
+    return !!x && x.version === 1 && typeof x.cash === "string" && Array.isArray(x.trades) && Array.isArray(x.orders);
+  }
+  var UNSAFE_KEYS = { "__proto__": 1, "constructor": 1, "prototype": 1 };
+  var SAFE_ID = /^[A-Za-z0-9_.:-]{1,80}$/;
+  function cleanJson(v, depth, key) {
+    depth = depth || 0;
+    if (v === null || typeof v === "boolean") return v;
+    if (typeof v === "number") return isFinite(v) ? v : null;
+    if (typeof v === "string") {
+      if (key === "side") return v === "SHORT" ? "SHORT" : "LONG";
+      if (key === "id" && !SAFE_ID.test(v)) return null;
+      return v.length > 4e3 ? v.slice(0, 4e3) : v;
+    }
+    if (depth > 8 || typeof v !== "object") return null;
+    if (Array.isArray(v)) {
+      return v.slice(0, 5e4).map(function(x) {
+        return cleanJson(x, depth + 1, null);
+      });
+    }
+    var out = {};
+    Object.keys(v).slice(0, 200).forEach(function(k) {
+      if (UNSAFE_KEYS[k] === 1 || k.length > 80) return;
+      out[k] = cleanJson(v[k], depth + 1, k);
+    });
+    return out;
+  }
+  function sanitizeAccount(x) {
+    if (!validAccount(x)) return x;
+    var a = cleanJson(x, 0, null);
+    [a.trades, a.orders].forEach(function(list) {
+      list.forEach(function(row, i) {
+        if (row && typeof row === "object" && row.id === null) row.id = "x" + i;
+      });
+    });
+    if (a.position && typeof a.position === "object" && a.position.id === null) a.position.id = "p0";
+    return a;
   }
   var BINANCE_BLOCKED_KEY = "lw_binance_blocked";
   var EX_BLOCKED_PREFIX = "lw_ex_blocked_";
@@ -1179,6 +1214,8 @@ var Paper = (function() {
     stats,
     Replay,
     validAccount,
+    sanitizeAccount,
+    cleanJson,
     isBinanceUnavailable,
     isExchangeUnavailable,
     preferOkxStored,

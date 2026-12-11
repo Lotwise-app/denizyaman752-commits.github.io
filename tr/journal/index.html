@@ -3,6 +3,8 @@
 <html lang="tr" dir="ltr">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-Q1Kqy76Y+qEscU6AEVfO/bRS+dweDF5JT4xaZiJNPFU=' 'sha256-+Blt9anHsQk4yf1s3wWDug7DlNRYS0x0Y+icw39JAAs=' https://embed.tawk.to https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://*.tawk.to https://cdn.jsdelivr.net; font-src 'self' https://*.tawk.to; connect-src 'self' https://fapi.binance.com wss://fstream.binance.com https://data-api.binance.vision https://www.okx.com wss://ws.okx.com:8443 https://api.bybit.com wss://stream.bybit.com https://api.bitget.com wss://ws.bitget.com https://api.gateio.ws wss://fx-ws.gateio.ws wss://contract.mexc.com wss://open-api-swap.bingx.com https://api.hyperliquid.xyz wss://api.hyperliquid.xyz https://api.kraken.com wss://ws.kraken.com https://api.frankfurter.dev https://*.tawk.to wss://*.tawk.to; frame-src https://*.tawk.to; media-src 'self' https://*.tawk.to; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Lotwise Günlük – Gerçek İşlem Kaydı ve Psikoloji</title>
 <meta name="description" content="Gerçek işlemleri yalnızca bu cihazda kaydedin. Kontrol listeleri, kural ihlali maliyeti ve istatistik. Giriş yok, sunucu yok.">
@@ -170,7 +172,7 @@ footer a{color:var(--ink)}
   <section id="panel_new">
     <p class="lwg-note" id="lwgJDraft" hidden></p>
     <div class="grid">
-      <form class="card" id="form" autocomplete="off" onsubmit="return false">
+      <form class="card" id="form" autocomplete="off">
         <div class="side" role="group">
           <button type="button" data-side="LONG" aria-pressed="true">LONG</button>
           <button type="button" data-side="SHORT" aria-pressed="false">SHORT</button>
@@ -302,12 +304,12 @@ footer a{color:var(--ink)}
 </footer>
 
 <script src="../../engine.js?v=c8d100cb"></script>
-<script src="../../paper.js?v=c738c915"></script>
+<script src="../../paper.js?v=9c7e4cb9"></script>
 <script src="../../migrate.js?v=76c3bda3"></script>
-<script src="../../journal.js?v=a243ee33"></script>
+<script src="../../journal.js?v=74df2552"></script>
 <script src="../../journal-dash.js?v=f55c7201"></script>
 <script src="/lotwise-guide-i18n.js?v=71f495e2"></script>
-<script src="/lotwise-guide-core.js?v=5aec28c1"></script>
+<script src="/lotwise-guide-core.js?v=2025d91c"></script>
 <script src="/search-data.js?v=28f47c18"></script>
 <script src="../../lotwise-currency.js?v=35dbffb2"></script>
 <script>
@@ -345,7 +347,7 @@ footer a{color:var(--ink)}
     dl.innerHTML = Journal.MARKET_SUGGESTIONS.map((m) => '<option value="'.concat(m, '">')).join("");
     fillSetupSelect2($("#setup").value);
     $("#feeling").innerHTML = Journal.FEELINGS.map((f) => '<option value="'.concat(f, '">').concat(esc(t("feel_" + f)), "</option>")).join("");
-    $("#checklist").innerHTML = store.checklist.map((c) => '<label><input type="checkbox" data-chk="'.concat(c.id, '"> <span>').concat(esc(t(c.key)), "</span></label>")).join("");
+    $("#checklist").innerHTML = store.checklist.map((c) => '<label><input type="checkbox" data-chk="'.concat(esc(String(c.id)), '"> <span>').concat(esc(t(c.key)), "</span></label>")).join("");
     $("#ruleBreaks").innerHTML = Journal.RULE_BREAKS.map((r) => '<label><input type="checkbox" data-rb="'.concat(r.id, '"> ').concat(esc(t(r.key)), "</label>")).join("");
     const keepTags = Array.prototype.filter.call(document.querySelectorAll("[data-tag]"), (c) => c.checked).map((c) => c.dataset.tag);
     $("#tagsLead").textContent = jdT2("tagsLead");
@@ -877,10 +879,10 @@ footer a{color:var(--ink)}
       const res = tr.resultUsdt != null ? "".concat(fmt2(tr.resultUsdt, 2), " USDT") : "\u2013";
       const cls = tr.resultUsdt != null ? D(tr.resultUsdt).lt("0") ? "color:#FCA5A5" : "color:#C9F0DC" : "";
       const rp = G.replayParams(tr);
-      const replayA = rp ? '<a class="btn" data-lwg-replay="'.concat(tr.id, '" href="../trade/?').concat(esc(G.qs(Object.assign({ from: "journal" }, rp))), '">').concat(esc(lwgT("viewReplay")), "</a>") : "";
+      const replayA = rp ? '<a class="btn" data-lwg-replay="'.concat(esc(String(tr.id)), '" href="../trade/?').concat(esc(G.qs(Object.assign({ from: "journal" }, rp))), '">').concat(esc(lwgT("viewReplay")), "</a>") : "";
       const learn = [G.SETUP_CHAPTER[tr.setup]].concat((tr.ruleBreaks || []).map((id) => G.BREAK_CHAPTER[id])).filter((id, i, arr) => id && arr.indexOf(id) === i).map(learnLink2).join(" ");
       const srcTag = G.sourceOf(tr) === "practice" ? ' <span class="lwg-tag">'.concat(esc(lwgT("srcPractice")), "</span>") : "";
-      return '<article class="item" data-id="'.concat(tr.id, '">\n      <h3>').concat(esc(tr.side), " ").concat(esc(tr.market || "?"), " \xB7 ").concat(esc(tr.exchange || "")).concat(srcTag, '</h3>\n      <div class="meta">').concat(esc((tr.openedAt || "").slice(0, 16).replace("T", " ")), " \xB7 ").concat(esc(setupLabel2(tr.setup)), '\n      \xB7 <span class="num" style="').concat(cls, '">').concat(esc(res)).concat(tr.resultR != null ? " \xB7 " + esc(fmt2(tr.resultR, 2)) + " R" : "", "</span></div>\n      ").concat(learn ? '<div class="lwg-learns">'.concat(learn, "</div>") : "", '\n      <div class="actions"><button class="btn" data-edit="').concat(tr.id, '" type="button">').concat(esc(t("edit")), "</button>\n      ").concat(replayA, '\n      <button class="btn danger" data-del="').concat(tr.id, '" type="button">').concat(esc(t("del")), "</button></div></article>");
+      return '<article class="item" data-id="'.concat(esc(String(tr.id)), '">\n      <h3>').concat(esc(tr.side), " ").concat(esc(tr.market || "?"), " \xB7 ").concat(esc(tr.exchange || "")).concat(srcTag, '</h3>\n      <div class="meta">').concat(esc((tr.openedAt || "").slice(0, 16).replace("T", " ")), " \xB7 ").concat(esc(setupLabel2(tr.setup)), '\n      \xB7 <span class="num" style="').concat(cls, '">').concat(esc(res)).concat(tr.resultR != null ? " \xB7 " + esc(fmt2(tr.resultR, 2)) + " R" : "", "</span></div>\n      ").concat(learn ? '<div class="lwg-learns">'.concat(learn, "</div>") : "", '\n      <div class="actions"><button class="btn" data-edit="').concat(esc(String(tr.id)), '" type="button">').concat(esc(t("edit")), "</button>\n      ").concat(replayA, '\n      <button class="btn danger" data-del="').concat(esc(String(tr.id)), '" type="button">').concat(esc(t("del")), "</button></div></article>");
     }).join("");
     box.querySelectorAll("[data-edit]").forEach((b) => b.onclick = () => loadTrade2(store.trades.filter((x) => String(x.id) === b.dataset.edit)[0]));
     box.querySelectorAll("[data-del]").forEach((b) => b.onclick = () => {
@@ -2124,6 +2126,9 @@ footer a{color:var(--ink)}
     }
   })();
   const $ = (s) => document.querySelector(s);
+  document.addEventListener("submit", (e) => {
+    if (e.target && /^(form)$/.test(e.target.id)) e.preventDefault();
+  });
   const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
   const t = (k) => T[lang][k] !== void 0 ? T[lang][k] : T.en[k] !== void 0 ? T.en[k] : k;
   const FX = typeof LotwiseCurrency !== "undefined" ? LotwiseCurrency : null;
@@ -2190,6 +2195,11 @@ footer a{color:var(--ink)}
   $("#importFile").onchange = () => {
     const f = $("#importFile").files[0];
     if (!f) return;
+    if (f.size > 10 * 1024 * 1024) {
+      alert(t("importBad"));
+      $("#importFile").value = "";
+      return;
+    }
     const r = new FileReader();
     r.onload = () => {
       try {
@@ -2199,8 +2209,7 @@ footer a{color:var(--ink)}
           const jp = LotwiseMigrate.journalPayload(j);
           LotwiseMigrate.applyImport(j, localStorage);
           if (jp && jp.data) {
-            store = jp.data;
-            if (!store.version) store.version = Journal.VERSION;
+            store = Journal.sanitizeStore(jp.data);
             Journal.markBackup(store);
             persist2();
           }
@@ -2209,9 +2218,8 @@ footer a{color:var(--ink)}
         }
         const payload = typeof LotwiseMigrate !== "undefined" ? LotwiseMigrate.journalPayload(j) : j.lotwise === "journal" && j.data && Array.isArray(j.data.trades) ? j : null;
         if (!payload || !payload.data || !Array.isArray(payload.data.trades)) throw new Error("bad");
-        store = payload.data;
-        if (!store.version) store.version = Journal.VERSION;
-        if (j.learn && typeof j.learn === "object") {
+        store = Journal.sanitizeStore(payload.data);
+        if (j.learn && typeof j.learn === "object" && !Array.isArray(j.learn)) {
           try {
             localStorage.setItem("lw_learn_progress", JSON.stringify(j.learn));
           } catch (e2) {
@@ -2255,7 +2263,7 @@ footer a{color:var(--ink)}
 <script src="../../pro-data.js?v=bb8fa558"></script>
 <script src="../../pro-charts.js?v=fdb7dd41"></script>
 <script src="../../pro-journal.js?v=423ac579"></script>
-<script src="/journal/pro-journal-ui.js?v=4c24fb0a"></script>
+<script src="/journal/pro-journal-ui.js?v=98993062"></script>
 <script>
 if (/^#(pro|stats|review|list|guide)$/.test(location.hash)) {
   const pb = document.querySelector('.tabs [data-tab="' + location.hash.slice(1) + '"]');
@@ -2264,14 +2272,14 @@ if (/^#(pro|stats|review|list|guide)$/.test(location.hash)) {
 </script>
 
 <script src="../../lotwise-lang.js?v=d55ebacc"></script>
-<script src="../../lotwise-pwa.js?v=9ff1a437"></script>
+<script src="../../lotwise-pwa.js?v=8275d8f0"></script>
 <script src="../../lotwise-native.js?v=2638d06c"></script>
 
 <script src="../../lotwise-config.js?v=f416a5ed"></script>
 <script src="../../help-data.js?v=ae0737a0"></script>
 <script src="../../lotwise-chat.js?v=a4fbc3a9"></script>
 <script src="../../lotwise-help.js?v=295b79b3"></script>
-<script src="/lotwise-guide.js?v=874886e2"></script>
+<script src="/lotwise-guide.js?v=69419419"></script>
 <script src="/lotwise-nav.js?v=36efdbb6"></script>
 </body>
 </html>

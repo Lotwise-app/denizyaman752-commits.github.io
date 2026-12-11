@@ -609,7 +609,7 @@
     return "<ul class=\"cal-list\">" + list.map(function (e) {
       return "<li><span class=\"imp " + e.importance + "\">" + importanceLabel(e.importance) + "</span> " +
         "<strong>" + eventLabel(e) + "</strong> · " + fmtLocal(e.utc) +
-        " <a href=\"" + e.sourceUrl + "\" target=\"_blank\" rel=\"noopener\">" + e.source + "</a>" +
+        " <a href=\"" + escAttr(e.sourceUrl) + "\" target=\"_blank\" rel=\"noopener\">" + escAttr(e.source) + "</a>" +
         "<div class=\"explain\">" + (expl[e.kind] || "") + "</div></li>";
     }).join("") + "</ul>";
   }

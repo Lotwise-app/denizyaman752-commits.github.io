@@ -3,6 +3,8 @@
 <html lang="de" dir="ltr">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-UO9yE4Ycoq92CrlkBVuN4OJYxBDz0TQ35+FfWJ1mTP4=' https://embed.tawk.to https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://*.tawk.to https://cdn.jsdelivr.net; font-src 'self' https://*.tawk.to; connect-src 'self' https://fapi.binance.com wss://fstream.binance.com https://data-api.binance.vision https://www.okx.com wss://ws.okx.com:8443 https://api.bybit.com wss://stream.bybit.com https://api.bitget.com wss://ws.bitget.com https://api.gateio.ws wss://fx-ws.gateio.ws wss://contract.mexc.com wss://open-api-swap.bingx.com https://api.hyperliquid.xyz wss://api.hyperliquid.xyz https://api.kraken.com wss://ws.kraken.com https://api.frankfurter.dev https://*.tawk.to wss://*.tawk.to; frame-src https://*.tawk.to; media-src 'self' https://*.tawk.to; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Lotwise Üben – Paper Trading mit Live-Charts und Replay</title>
 <meta name="description" content="Crypto-Futures mit virtuellem Geld üben: Live-Charts von Binance und OKX, Paper Trading mit Gebühren, Slippage und Funding sowie Chart-Replay. Kein Login, keine echten Orders.">
@@ -278,7 +280,7 @@ footer a{color:var(--ink)}
 
 <script src="../../lotwise-state.js?v=f3e599c1"></script>
 <script src="../../engine.js?v=c8d100cb"></script>
-<script src="../../paper.js?v=c738c915"></script>
+<script src="../../paper.js?v=9c7e4cb9"></script>
 <script src="../../brokers-data.js?v=db393e20"></script>
 <script src="../../cfd-math.js?v=1268b85a"></script>
 <script src="../../refdata.js?v=6a98307b"></script>
@@ -2143,7 +2145,7 @@ const accStore = {
 };
 let cfdTouched = !!(accStore.cfd.live || accStore.cfd.replay);
 ["crypto", "cfd"].forEach((k) => ["live", "replay"].forEach((m) => {
-  if (!Paper.validAccount(accStore[k][m])) accStore[k][m] = Paper.newAccount("10000", k === "cfd" ? { slipUnits: "0" } : void 0);
+  accStore[k][m] = Paper.validAccount(accStore[k][m]) ? Paper.sanitizeAccount(accStore[k][m]) : Paper.newAccount("10000", k === "cfd" ? { slipUnits: "0" } : void 0);
 }));
 const accKind = () => {
   const el = document.getElementById("ex");
@@ -3425,10 +3427,10 @@ function renderPosition(force) {
     const upnlHtml = u === null ? '<b id="posUpnl">\u2013</b>' : '<b id="posUpnl" class="'.concat(u.lt("0") ? "pnl-neg" : "pnl-pos", '">').concat(fmt(u, 2), " ").concat(quoteCcy(), "</b>");
     const upnlFx = '<span id="posUpnlFx">'.concat(u === null ? "" : fxSub(u), "</span>");
     const qtyTxt = p.cfd ? fmt(D(p.qty).div(p.cfd.contract), qd()) + " " + esc(ct("lots")) : fmt(p.qty, qd());
-    html += '<div class="big '.concat(p.side === "LONG" ? "pnl-pos" : "pnl-neg", '">').concat(p.side, " ").concat(esc(p.symbol), " \xB7 ").concat(qtyTxt, " \xB7 ").concat(fmt(p.lev, 0), '\xD7</div><div class="num">') + row(t("entry"), fmt(p.entry, pd())) + row(t("mark"), '<span id="posMark">'.concat(lastPrice ? fmt(lastPrice, pd()) : "\u2013", "</span>")) + row(t("upnl"), upnlHtml + upnlFx) + row(t("margin"), fmt(p.margin, 2)) + row(p.cfd ? ct("stopOut") : t("liq"), fmt(p.liq, pd())) + (p.cfd ? row("Swap", esc(ct("notModelled"))) : row(t("fundingPaid"), '<span id="posFund">'.concat(fmt(p.funding, 4), "</span>"))) + '</div>\n      <div class="grid2" style="margin-top:8px"><label class="f"><span>'.concat(esc(t("sl")), '</span><input id="psl" inputmode="decimal" value="').concat(esc(p.sl || ""), '"></label>\n      <label class="f"><span>').concat(esc(t("tp")), '</span><input id="ptp" inputmode="decimal" value="').concat(esc(p.tp || ""), '"></label></div>\n      <div class="tools"><button class="btn" id="pstops" type="button">').concat(esc(t("saveStops")), '</button><button class="btn" id="pclose" type="button">').concat(esc(t("close")), "</button></div>");
+    html += '<div class="big '.concat(p.side === "LONG" ? "pnl-pos" : "pnl-neg", '">').concat(esc(p.side), " ").concat(esc(p.symbol), " \xB7 ").concat(qtyTxt, " \xB7 ").concat(fmt(p.lev, 0), '\xD7</div><div class="num">') + row(t("entry"), fmt(p.entry, pd())) + row(t("mark"), '<span id="posMark">'.concat(lastPrice ? fmt(lastPrice, pd()) : "\u2013", "</span>")) + row(t("upnl"), upnlHtml + upnlFx) + row(t("margin"), fmt(p.margin, 2)) + row(p.cfd ? ct("stopOut") : t("liq"), fmt(p.liq, pd())) + (p.cfd ? row("Swap", esc(ct("notModelled"))) : row(t("fundingPaid"), '<span id="posFund">'.concat(fmt(p.funding, 4), "</span>"))) + '</div>\n      <div class="grid2" style="margin-top:8px"><label class="f"><span>'.concat(esc(t("sl")), '</span><input id="psl" inputmode="decimal" value="').concat(esc(p.sl || ""), '"></label>\n      <label class="f"><span>').concat(esc(t("tp")), '</span><input id="ptp" inputmode="decimal" value="').concat(esc(p.tp || ""), '"></label></div>\n      <div class="tools"><button class="btn" id="pstops" type="button">').concat(esc(t("saveStops")), '</button><button class="btn" id="pclose" type="button">').concat(esc(t("close")), "</button></div>");
   } else html += '<p id="posEmpty" style="color:var(--muted);margin:0">'.concat(esc(t("none")), "</p>");
   a.orders.forEach((o) => {
-    html += '<div class="row num" style="margin-top:8px"><span>'.concat(esc(t("order")), ": ").concat(o.side, " ").concat(o.cfd ? fmt(D(o.qty).div(o.cfd.contract), qd()) + " " + esc(ct("lots")) : fmt(o.qty, qd()), " @ ").concat(fmt(o.price, pd()), '</span><span><button class="btn" data-cancel="').concat(o.id, '" type="button">').concat(esc(t("cancel")), "</button></span></div>");
+    html += '<div class="row num" style="margin-top:8px"><span>'.concat(esc(t("order")), ": ").concat(esc(o.side), " ").concat(o.cfd ? fmt(D(o.qty).div(o.cfd.contract), qd()) + " " + esc(ct("lots")) : fmt(o.qty, qd()), " @ ").concat(fmt(o.price, pd()), '</span><span><button class="btn" data-cancel="').concat(esc(String(o.id)), '" type="button">').concat(esc(t("cancel")), "</button></span></div>");
   });
   box.innerHTML = html;
   wirePositionControls();
@@ -3477,7 +3479,7 @@ function renderJournal() {
   let html = "<thead><tr>" + ["cTime", "cMarket", "cSide", "cQty", "cEntry", "cExit", "cNet", "cR", "cReason"].map((k) => "<th>".concat(esc(t(k)), "</th>")).join("") + '<th class="l">'.concat(esc(t("cNote")), "</th></tr></thead><tbody>");
   a.trades.slice().reverse().forEach((tr) => {
     const net = D(tr.net);
-    html += "<tr><td>".concat(esc(fmtTime(tr.closeTime, true)), "</td><td>").concat(esc(Paper.EXCHANGES[tr.exchange] ? Paper.EXCHANGES[tr.exchange].name : tr.exchange), " ").concat(esc(Paper.pairLabel ? Paper.pairLabel(tr.exchange, tr.symbol) : tr.symbol + "/USDT"), '</td><td class="').concat(tr.side === "LONG" ? "pnl-pos" : "pnl-neg", '">').concat(tr.side, '</td>\n      <td class="num">').concat(tr.lots ? fmt(tr.lots, 2) + " " + esc(ct("lots")) : fmt(tr.qty, 4), '</td><td class="num">').concat(fmt(tr.entry, pd()), '</td><td class="num">').concat(fmt(tr.exit, pd()), '</td>\n      <td class="num ').concat(net.lt("0") ? "pnl-neg" : "pnl-pos", '">').concat(fmt(net, 2), '</td><td class="num">').concat(tr.r ? fmt(tr.r, 2) : "\u2013", "</td>\n      <td>").concat(esc(t("r" + tr.reason))).concat(tr.uncertain ? '<span class="tag" title="'.concat(esc(t("uncertainTip")), '">').concat(esc(t("uncertain")), "</span>") : "", '</td>\n      <td class="l"><input data-note="').concat(tr.id, '" value="').concat(esc(tr.note || ""), '" placeholder="').concat(esc(t("notePh")), '"><button type="button" class="btn lwg-tojournal" data-lwg-tojournal="').concat(esc(String(tr.id)), '" data-lwg="toJournalPractice"></button></td></tr>');
+    html += "<tr><td>".concat(esc(fmtTime(tr.closeTime, true)), "</td><td>").concat(esc(Paper.EXCHANGES[tr.exchange] ? Paper.EXCHANGES[tr.exchange].name : tr.exchange), " ").concat(esc(Paper.pairLabel ? Paper.pairLabel(tr.exchange, tr.symbol) : tr.symbol + "/USDT"), '</td><td class="').concat(tr.side === "LONG" ? "pnl-pos" : "pnl-neg", '">').concat(esc(tr.side), '</td>\n      <td class="num">').concat(tr.lots ? fmt(tr.lots, 2) + " " + esc(ct("lots")) : fmt(tr.qty, 4), '</td><td class="num">').concat(fmt(tr.entry, pd()), '</td><td class="num">').concat(fmt(tr.exit, pd()), '</td>\n      <td class="num ').concat(net.lt("0") ? "pnl-neg" : "pnl-pos", '">').concat(fmt(net, 2), '</td><td class="num">').concat(tr.r ? fmt(tr.r, 2) : "\u2013", "</td>\n      <td>").concat(esc(t("r" + tr.reason))).concat(tr.uncertain ? '<span class="tag" title="'.concat(esc(t("uncertainTip")), '">').concat(esc(t("uncertain")), "</span>") : "", '</td>\n      <td class="l"><input data-note="').concat(esc(String(tr.id)), '" value="').concat(esc(tr.note || ""), '" placeholder="').concat(esc(t("notePh")), '"><button type="button" class="btn lwg-tojournal" data-lwg-tojournal="').concat(esc(String(tr.id)), '" data-lwg="toJournalPractice"></button></td></tr>');
   });
   $("#jt").innerHTML = html + "</tbody>";
   $("#jt").querySelectorAll("[data-note]").forEach((inp) => inp.addEventListener("change", () => {
@@ -3830,6 +3832,11 @@ $("#aimport").addEventListener("click", () => $("#afile").click());
 $("#afile").addEventListener("change", () => {
   const f = $("#afile").files[0];
   if (!f) return;
+  if (f.size > 10 * 1024 * 1024) {
+    message(t("importBad"));
+    $("#afile").value = "";
+    return;
+  }
   const r = new FileReader();
   r.onload = () => {
     try {
@@ -3838,20 +3845,20 @@ $("#afile").addEventListener("change", () => {
         LotwiseMigrate.applyImport(j, localStorage);
         const ap = LotwiseMigrate.accountsPayload(j);
         if (!ap || !Paper.validAccount(ap.live) || !Paper.validAccount(ap.replay)) throw new Error("bad");
-        accStore.crypto.live = ap.live;
-        accStore.crypto.replay = ap.replay;
+        accStore.crypto.live = Paper.sanitizeAccount(ap.live);
+        accStore.crypto.replay = Paper.sanitizeAccount(ap.replay);
         cryptoTouched = true;
         save();
         message(t("imported"), true);
         renderAll();
       } else {
         if (j.lotwise !== "accounts" || !Paper.validAccount(j.live) || !Paper.validAccount(j.replay)) throw new Error("bad");
-        accStore.crypto.live = j.live;
-        accStore.crypto.replay = j.replay;
+        accStore.crypto.live = Paper.sanitizeAccount(j.live);
+        accStore.crypto.replay = Paper.sanitizeAccount(j.replay);
         cryptoTouched = true;
         if (j.cfd && Paper.validAccount(j.cfd.live) && Paper.validAccount(j.cfd.replay)) {
-          accStore.cfd.live = j.cfd.live;
-          accStore.cfd.replay = j.cfd.replay;
+          accStore.cfd.live = Paper.sanitizeAccount(j.cfd.live);
+          accStore.cfd.replay = Paper.sanitizeAccount(j.cfd.replay);
           cfdTouched = true;
         }
         save();
@@ -4054,10 +4061,10 @@ else setMode("live");
 <script src="../../pro-math.js?v=ce890884"></script>
 <script src="/trade/chart-tools.js?v=05c9444c"></script>
 <script src="../../teacher-core.js?v=ceb0b2e0"></script>
-<script src="/trade/task-mode.js?v=b403f866"></script>
+<script src="/trade/task-mode.js?v=04a06948"></script>
 
 <script src="../../lotwise-lang.js?v=d55ebacc"></script>
-<script src="../../lotwise-pwa.js?v=9ff1a437"></script>
+<script src="../../lotwise-pwa.js?v=8275d8f0"></script>
 <script src="../../lotwise-native.js?v=2638d06c"></script>
 
 <script src="../../lotwise-config.js?v=f416a5ed"></script>
@@ -4065,9 +4072,9 @@ else setMode("live");
 <script src="../../lotwise-chat.js?v=a4fbc3a9"></script>
 <script src="../../lotwise-help.js?v=295b79b3"></script>
 <script src="/lotwise-guide-i18n.js?v=71f495e2"></script>
-<script src="/lotwise-guide-core.js?v=5aec28c1"></script>
+<script src="/lotwise-guide-core.js?v=2025d91c"></script>
 <script src="/search-data.js?v=28f47c18"></script>
-<script src="/lotwise-guide.js?v=874886e2"></script>
+<script src="/lotwise-guide.js?v=69419419"></script>
 <script src="/lotwise-nav.js?v=36efdbb6"></script>
 </body>
 </html>

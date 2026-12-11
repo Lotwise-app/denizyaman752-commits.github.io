@@ -319,6 +319,7 @@
     $("#lwgImportFile", m.box).addEventListener("change", function () {
       var f = this.files && this.files[0];
       if (!f) return;
+      if (f.size > 10 * 1024 * 1024) { msg.textContent = T("mdBad"); this.value = ""; return; }
       var rd = new FileReader();
       rd.onload = function () {
         var res = importText(String(rd.result || ""));

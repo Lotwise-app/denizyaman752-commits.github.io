@@ -10,7 +10,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { parseFeed, normalizeLink } from "./parse-rss.mjs";
+import { parseFeed, normalizeLink, isSafeLink } from "./parse-rss.mjs";
 import { assignTopics } from "./topics.mjs";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -43,6 +43,7 @@ export function isAcceptableWgcItem(it) {
 }
 
 export function acceptNewsItem(it, nowMs = Date.now()) {
+  if (!it || !isSafeLink(it.link)) return false;
   if (!isFreshItem(it, nowMs)) return false;
   if (it.sourceId === "world-gold-council" && !isAcceptableWgcItem(it)) return false;
   // Drop items that got no topic tags after assignTopics (noise / unrelated headlines).

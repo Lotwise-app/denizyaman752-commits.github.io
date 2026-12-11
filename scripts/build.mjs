@@ -16,6 +16,7 @@ import { LOCALES, PAGE_SPECS, localizeHtml, localeOutRel } from "./localize.mjs"
 import { applyChrome } from "./chrome.mjs";
 import { writeSearchData } from "./gen-search-index.mjs";
 import { generateTrustPages } from "./gen-trust-pages.mjs";
+import { applyCsp } from "./csp.mjs";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, "..");
@@ -109,7 +110,7 @@ function buildHtml(srcFile) {
   text = applyChrome(text, spec
     ? { key: spec.key, srcRel: spec.src, enPath: spec.enPath, lang: "en" }
     : { key: "", srcRel: rel, enPath: "/" + rel.replace(/index\.html$/, "").split(path.sep).join("/"), lang: "en" });
-  text = bustLocalScripts(text);
+  text = applyCsp(bustLocalScripts(text));
   fs.writeFileSync(outFile, BANNER_HTML + text);
 }
 
@@ -188,7 +189,7 @@ for (const spec of PAGE_SPECS) {
     html = html.replace(/<script>([\s\S]*?)<\/script>/g, (_m, code) => {
       return "<script>\n" + lower(code) + "</script>";
     });
-    html = bustLocalScripts(html);
+    html = applyCsp(bustLocalScripts(html));
     const outRel = localeOutRel(lang, spec.src);
     const outFile = path.join(ROOT, outRel);
     ensureDir(outFile);

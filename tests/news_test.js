@@ -229,6 +229,32 @@ check(
   check(picked.some((x) => x.sourceId === "world-gold-council" && /mining/i.test(x.title)), "selectItems prefers WGC research");
   check(picked.length <= 20, "selectItems respects max");
 }
+// Feed content is untrusted: only absolute http(s) links may survive the pipeline.
+{
+  const { isSafeLink } = await import(pathToFileURL(path.join(ROOT, "scripts/news/parse-rss.mjs")).href);
+  const now = new Date().toUTCString();
+  const hostile = `<rss><channel>
+<item><title>Bitcoin a</title><link>x&quot;&gt;&lt;img src=x onerror=alert(1)&gt;</link><pubDate>${now}</pubDate></item>
+<item><title>Bitcoin b</title><link>javascript:alert(1)</link><pubDate>${now}</pubDate></item>
+<item><title>Bitcoin c</title><link>data:text/html,&lt;script&gt;alert(1)&lt;/script&gt;</link><pubDate>${now}</pubDate></item>
+<item><title>Bitcoin d</title><link>https://example.com/ok</link><pubDate>${now}</pubDate></item>
+</channel></rss>`;
+  const got = parseFeed(hostile).map((r) => buildItem(r, { id: "t", name: "T", lang: "en" })).filter((it) => acceptNewsItem(it));
+  check(got.length === 1 && got[0].link === "https://example.com/ok", `hostile feed: only the https item survives (${JSON.stringify(got.map((x) => x.link))})`);
+  check(!acceptNewsItem({ title: "Bitcoin", link: "javascript:alert(1)", topics: ["btc"] }), "acceptNewsItem rejects javascript: links");
+  check(!isSafeLink('https://a.example/"><img src=x>'), "isSafeLink rejects quotes/brackets");
+  const stored = JSON.parse(fs.readFileSync(path.join(ROOT, "data", "news.json"), "utf8"));
+  const bad = (stored.items || []).filter((it) => !isSafeLink(it.link));
+  check(bad.length === 0, `data/news.json: every link is http(s) (${bad.length} bad)`);
+
+  globalThis.document = { documentElement: { getAttribute: () => "en" }, getElementById: () => null };
+  await import(pathToFileURL(path.join(ROOT, "news.js")).href);
+  const N = globalThis.LotwiseNews;
+  check(N.linkHtml({ title: "t", link: "javascript:alert(1)" }) === "<span>t</span>", "news.js: unsafe link rendered as text");
+  check(/^<a href="https:\/\/example\.com\/ok" /.test(N.linkHtml({ title: "t", link: "https://example.com/ok" })), "news.js: https link kept");
+  delete globalThis.document;
+}
+
 for (const s of cfg.sources) {
   check(s.id && s.name && s.lang && s.url, `source fields ${s.id}`);
   check(/^https:\/\//.test(s.url), `https url ${s.id}`);

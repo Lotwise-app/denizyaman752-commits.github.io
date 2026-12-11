@@ -1939,7 +1939,7 @@ const accStore = {
 };
 let cfdTouched = !!(accStore.cfd.live || accStore.cfd.replay);
 ["crypto", "cfd"].forEach(k => ["live", "replay"].forEach(m => {
-  if (!Paper.validAccount(accStore[k][m])) accStore[k][m] = Paper.newAccount("10000", k === "cfd" ? { slipUnits: "0" } : undefined);
+  accStore[k][m] = Paper.validAccount(accStore[k][m]) ? Paper.sanitizeAccount(accStore[k][m]) : Paper.newAccount("10000", k === "cfd" ? { slipUnits: "0" } : undefined);
 }));
 const accKind = () => { const el = document.getElementById("ex"); return el && isCfdEx(el.value) ? "cfd" : "crypto"; };
 const acc = {};
@@ -2919,7 +2919,7 @@ function renderPosition(force) {
       : `<b id="posUpnl" class="${u.lt("0") ? "pnl-neg" : "pnl-pos"}">${fmt(u, 2)} ${quoteCcy()}</b>`;
     const upnlFx = `<span id="posUpnlFx">${u === null ? "" : fxSub(u)}</span>`;
     const qtyTxt = p.cfd ? fmt(D(p.qty).div(p.cfd.contract), qd()) + " " + esc(ct("lots")) : fmt(p.qty, qd());
-    html += `<div class="big ${p.side === "LONG" ? "pnl-pos" : "pnl-neg"}">${p.side} ${esc(p.symbol)} · ${qtyTxt} · ${fmt(p.lev, 0)}×</div><div class="num">` +
+    html += `<div class="big ${p.side === "LONG" ? "pnl-pos" : "pnl-neg"}">${esc(p.side)} ${esc(p.symbol)} · ${qtyTxt} · ${fmt(p.lev, 0)}×</div><div class="num">` +
       row(t("entry"), fmt(p.entry, pd())) +
       row(t("mark"), `<span id="posMark">${lastPrice ? fmt(lastPrice, pd()) : "–"}</span>`) +
       row(t("upnl"), upnlHtml + upnlFx) +
@@ -2929,7 +2929,7 @@ function renderPosition(force) {
       <label class="f"><span>${esc(t("tp"))}</span><input id="ptp" inputmode="decimal" value="${esc(p.tp || "")}"></label></div>
       <div class="tools"><button class="btn" id="pstops" type="button">${esc(t("saveStops"))}</button><button class="btn" id="pclose" type="button">${esc(t("close"))}</button></div>`;
   } else html += `<p id="posEmpty" style="color:var(--muted);margin:0">${esc(t("none"))}</p>`;
-  a.orders.forEach(o => { html += `<div class="row num" style="margin-top:8px"><span>${esc(t("order"))}: ${o.side} ${o.cfd ? fmt(D(o.qty).div(o.cfd.contract), qd()) + " " + esc(ct("lots")) : fmt(o.qty, qd())} @ ${fmt(o.price, pd())}</span><span><button class="btn" data-cancel="${o.id}" type="button">${esc(t("cancel"))}</button></span></div>`; });
+  a.orders.forEach(o => { html += `<div class="row num" style="margin-top:8px"><span>${esc(t("order"))}: ${esc(o.side)} ${o.cfd ? fmt(D(o.qty).div(o.cfd.contract), qd()) + " " + esc(ct("lots")) : fmt(o.qty, qd())} @ ${fmt(o.price, pd())}</span><span><button class="btn" data-cancel="${esc(String(o.id))}" type="button">${esc(t("cancel"))}</button></span></div>`; });
   box.innerHTML = html;
   wirePositionControls();
 }
@@ -2967,11 +2967,11 @@ function renderJournal() {
   let html = "<thead><tr>" + ["cTime", "cMarket", "cSide", "cQty", "cEntry", "cExit", "cNet", "cR", "cReason"].map(k => `<th>${esc(t(k))}</th>`).join("") + `<th class="l">${esc(t("cNote"))}</th></tr></thead><tbody>`;
   a.trades.slice().reverse().forEach(tr => {
     const net = D(tr.net);
-    html += `<tr><td>${esc(fmtTime(tr.closeTime, true))}</td><td>${esc(Paper.EXCHANGES[tr.exchange] ? Paper.EXCHANGES[tr.exchange].name : tr.exchange)} ${esc(Paper.pairLabel ? Paper.pairLabel(tr.exchange, tr.symbol) : (tr.symbol + "/USDT"))}</td><td class="${tr.side === "LONG" ? "pnl-pos" : "pnl-neg"}">${tr.side}</td>
+    html += `<tr><td>${esc(fmtTime(tr.closeTime, true))}</td><td>${esc(Paper.EXCHANGES[tr.exchange] ? Paper.EXCHANGES[tr.exchange].name : tr.exchange)} ${esc(Paper.pairLabel ? Paper.pairLabel(tr.exchange, tr.symbol) : (tr.symbol + "/USDT"))}</td><td class="${tr.side === "LONG" ? "pnl-pos" : "pnl-neg"}">${esc(tr.side)}</td>
       <td class="num">${tr.lots ? fmt(tr.lots, 2) + " " + esc(ct("lots")) : fmt(tr.qty, 4)}</td><td class="num">${fmt(tr.entry, pd())}</td><td class="num">${fmt(tr.exit, pd())}</td>
       <td class="num ${net.lt("0") ? "pnl-neg" : "pnl-pos"}">${fmt(net, 2)}</td><td class="num">${tr.r ? fmt(tr.r, 2) : "–"}</td>
       <td>${esc(t("r" + tr.reason))}${tr.uncertain ? `<span class="tag" title="${esc(t("uncertainTip"))}">${esc(t("uncertain"))}</span>` : ""}</td>
-      <td class="l"><input data-note="${tr.id}" value="${esc(tr.note || "")}" placeholder="${esc(t("notePh"))}"><button type="button" class="btn lwg-tojournal" data-lwg-tojournal="${esc(String(tr.id))}" data-lwg="toJournalPractice"></button></td></tr>`;
+      <td class="l"><input data-note="${esc(String(tr.id))}" value="${esc(tr.note || "")}" placeholder="${esc(t("notePh"))}"><button type="button" class="btn lwg-tojournal" data-lwg-tojournal="${esc(String(tr.id))}" data-lwg="toJournalPractice"></button></td></tr>`;
   });
   $("#jt").innerHTML = html + "</tbody>";
   $("#jt").querySelectorAll("[data-note]").forEach(inp => inp.addEventListener("change", () => {
@@ -3216,17 +3216,18 @@ $("#aexport").addEventListener("click", () => {
 $("#aimport").addEventListener("click", () => $("#afile").click());
 $("#afile").addEventListener("change", () => {
   const f = $("#afile").files[0]; if (!f) return;
+  if (f.size > 10 * 1024 * 1024) { message(t("importBad")); $("#afile").value = ""; return; }
   const r = new FileReader();
   r.onload = () => { try { let j = JSON.parse(r.result);
       if (typeof LotwiseMigrate !== "undefined" && LotwiseMigrate.isMigrateBundle(j)) {
         LotwiseMigrate.applyImport(j, localStorage);
         const ap = LotwiseMigrate.accountsPayload(j);
         if (!ap || !Paper.validAccount(ap.live) || !Paper.validAccount(ap.replay)) throw new Error("bad");
-        accStore.crypto.live = ap.live; accStore.crypto.replay = ap.replay; cryptoTouched = true; save(); message(t("imported"), true); renderAll();
+        accStore.crypto.live = Paper.sanitizeAccount(ap.live); accStore.crypto.replay = Paper.sanitizeAccount(ap.replay); cryptoTouched = true; save(); message(t("imported"), true); renderAll();
       } else {
         if (j.lotwise !== "accounts" || !Paper.validAccount(j.live) || !Paper.validAccount(j.replay)) throw new Error("bad");
-        accStore.crypto.live = j.live; accStore.crypto.replay = j.replay; cryptoTouched = true;
-        if (j.cfd && Paper.validAccount(j.cfd.live) && Paper.validAccount(j.cfd.replay)) { accStore.cfd.live = j.cfd.live; accStore.cfd.replay = j.cfd.replay; cfdTouched = true; }
+        accStore.crypto.live = Paper.sanitizeAccount(j.live); accStore.crypto.replay = Paper.sanitizeAccount(j.replay); cryptoTouched = true;
+        if (j.cfd && Paper.validAccount(j.cfd.live) && Paper.validAccount(j.cfd.replay)) { accStore.cfd.live = Paper.sanitizeAccount(j.cfd.live); accStore.cfd.replay = Paper.sanitizeAccount(j.cfd.replay); cfdTouched = true; }
         save(); message(t("imported"), true); renderAll();
       }
     }

@@ -117,6 +117,19 @@
       .replace(/"/g, "&quot;");
   }
 
+  /** Feed links come from third-party RSS: only absolute http(s) URLs may become an href. */
+  function safeUrl(u) {
+    var s = String(u || "").trim();
+    if (!/^https?:\/\/[^\s"'<>]+$/i.test(s)) return "";
+    try { return /^https?:$/.test(new URL(s).protocol) ? s : ""; } catch (e) { return ""; }
+  }
+
+  function linkHtml(it) {
+    var href = safeUrl(it.link);
+    if (!href) return "<span>" + esc(it.title) + "</span>";
+    return "<a href=\"" + esc(href) + "\" target=\"_blank\" rel=\"noopener noreferrer\">" + esc(it.title) + "</a>";
+  }
+
   var ITEM_OLD_MS = 24 * 60 * 60 * 1000;
   function isOldItem(it, nowMs) {
     var t = it && it.publishedAt ? Date.parse(it.publishedAt) : NaN;
@@ -155,7 +168,9 @@
     return "<li class=\"ncard" + (old ? " is-old" : "") + "\" data-old=\"" + (old ? "1" : "0") + "\">" +
       "<div class=\"nhead\"><span class=\"nsrc\">" + esc(it.source) + "</span>" +
       (old ? "<span class=\"lw-stale-badge nold\">" + esc(stT("olderThan24") || "> 24 h") + "</span>" : "") + "</div>" +
-      "<a class=\"ntitle\" href=\"" + esc(it.link) + "\" target=\"_blank\" rel=\"noopener\" aria-label=\"" + label + "\">" + esc(it.title) + EXT_ICON + "</a>" +
+      (safeUrl(it.link)
+        ? "<a class=\"ntitle\" href=\"" + esc(safeUrl(it.link)) + "\" target=\"_blank\" rel=\"noopener noreferrer\" aria-label=\"" + label + "\">" + esc(it.title) + EXT_ICON + "</a>"
+        : "<span class=\"ntitle\">" + esc(it.title) + "</span>") +
       "<div class=\"meta\">" + (rel ? "<time datetime=\"" + esc(it.publishedAt) + "\" title=\"" + esc(stT("published", { time: abs })) + "\">" +
         esc(rel) + (abs ? " · " + esc(abs) : "") + "</time>" : "") +
       (topics ? " " + topics : "") + "</div></li>";
@@ -246,6 +261,8 @@
     absTime: absTime,
     itemHtml: itemHtml,
     EXT_ICON: EXT_ICON,
+    safeUrl: safeUrl,
+    linkHtml: linkHtml,
     bootPage: bootPage
   };
 
