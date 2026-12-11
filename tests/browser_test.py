@@ -5,6 +5,9 @@ from pathlib import Path
 from threading import Thread
 from playwright.sync_api import sync_playwright
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from browser_currency import route_fx, fx_okx, run_v110_currency  # noqa: E402
+
 # Repo root = parent of tests/; serve built pages via a tiny local server
 ROOT = Path(__file__).resolve().parents[1]
 SHOT_DIR = ROOT / "tests" / "_shots"
@@ -99,6 +102,8 @@ def binance(route, req):
 def okx(route, req):
     u = up.urlparse(req.url); q = dict(up.parse_qsl(u.query))
     hdr = {"Access-Control-Allow-Origin":"*"}
+    if u.path.endswith("/ticker") and q.get("instId", "").startswith("USDT-"):
+        return fx_okx(route, q["instId"])
     if u.path.endswith("/ticker"):
         px = FORCE_CLOSE if FORCE_CLOSE is not None else price(NOW)
         return route.fulfill(status=200, content_type="application/json", headers=hdr,
@@ -237,6 +242,7 @@ def route_apis(ctx):
     ctx.route("https://api.bitget.com/**", bitget)
     ctx.route("https://api.gateio.ws/**", gate)
     ctx.route("https://api.hyperliquid.xyz/**", hyperliquid)
+    route_fx(ctx)
 
 def run(old=False, shots=False):
     global FORCE_CLOSE, BINANCE_BLOCKED
@@ -831,6 +837,12 @@ def run_new_exchanges():
         check(pg.is_visible("#exchangeOther"), "journal: Other shows free-text field")
         ctx.close()
         b.close()
+
+ART_DIR = os.environ.get("LW_ART_DIR")
+if os.environ.get("LW_ONLY") == "v110":
+    with sync_playwright() as _pw:
+        print("=== v1.10.0 own currency"); run_v110_currency(_pw, BASE, check, route_apis, FAKE_WS, str(SHOT_DIR) if SHOT_DIR else None, ART_DIR)
+    print("FAILED:", check.failed); sys.exit(1 if check.failed else 0)
 
 print("=== normal browser"); run(shots=True)
 print("=== old browser (no BigInt)"); run(old=True)
@@ -1865,7 +1877,7 @@ def run_v180_learn():
     check((ROOT / "learn-math.js").is_file(), "learn-math.js built")
     sw = (ROOT / "sw.js").read_text()
     check("/learn/" in sw and "learn-math.js" in sw and "course-data.js" in sw, "SW precaches learn")
-    check("lotwise-v1.9.0" in sw, "SW cache lotwise-v1.9.0")
+    check("lotwise-v1.10.0" in sw, "SW cache lotwise-v1.10.0")
     langs = ["", "de/", "tr/", "ar/", "es/", "ru/", "pt/"]
     with sync_playwright() as pw:
         b = pw.chromium.launch()
@@ -2219,4 +2231,6 @@ def run_v190_teacher():
 print("=== v1.8.0 learn"); run_v180_learn()
 print("=== v1.8.1 learn"); run_v181_learn()
 print("=== v1.9.0 teacher"); run_v190_teacher()
+with sync_playwright() as _pw:
+    print("=== v1.10.0 own currency"); run_v110_currency(_pw, BASE, check, route_apis, FAKE_WS, str(SHOT_DIR) if SHOT_DIR else None, ART_DIR)
 print("FAILED:", check.failed); sys.exit(1 if check.failed else 0)

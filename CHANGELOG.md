@@ -1,3 +1,30 @@
+## v1.10.0
+
+### Own currency (display & input)
+- All calculations stay **internal in USDT/USDC with exact decimals**; the chosen currency is only used for input and display. Journal, practice accounts, teacher mode and result files keep storing/showing USDT.
+- New setting **“My currency”** in the menu next to the language select and under **“My data”** on the privacy page (`localStorage` key `lw_currency`). Offered: USD, EUR, TRY, GBP, CHF, BRL, AED, SAR, EGP, RUB, PLN, INR, plus **“Show USDT only”**. Currencies without a public rate source are greyed out with “Rate not available” (currently SAR and EGP).
+- Defaults until the user chooses: de → EUR, tr → TRY, pt → BRL, es → EUR, en → USD, ru → RUB (USD if no RUB rate), ar → a short picker banner instead of a guess.
+- Every converted value comes with **rate · source · time** (e.g. “1 USDT ≈ 34.12 TRY · Binance · 10:42”) and a one-time notice “Conversion is approximate; your exchange calculates in USDT.” Rate older than 15 min → “rate outdated”; older than 24 h → conversion switched off, USDT only.
+
+### Rate sources (public, no API key)
+- Order: **Binance spot → OKX spot → ECB (Frankfurter)**, per currency, using only pairs that were checked to exist:
+  - Binance (`data-api.binance.vision/api/v3/ticker/price`, one batch request): `USDTTRY`, `USDTBRL`, `USDTPLN`, `USDTRUB`, `USDTAED`, `EURUSDT` (inverted), `GBPUSDT` (inverted). No `USDTINR`, `USDTEGP`, `USDTCHF`, `USDTSAR`.
+  - OKX (`www.okx.com/api/v5/market/ticker`): `USDT-USD`, `USDT-EUR`, `USDT-TRY`, `USDT-BRL`, `USDT-AED`.
+  - ECB reference rates via Frankfurter (`api.frankfurter.dev/v1/latest?from=USD`): USD, EUR, TRY, GBP, CHF, BRL, PLN, INR – shown with the hint “USDT ≈ USD assumed”. No AED, SAR, EGP, RUB.
+- `sessionStorage` cache for 10 minutes, at most one refresh round per minute (max. one request per source), 7 s timeout. A failing source falls through to the next; if all fail, old rates keep their old timestamp (and age into “outdated”/off) – otherwise USDT only, no error dialogs. No rates are fetched while “USDT only” is selected.
+- Privacy page (7 languages) names the three sources. The site has no CSP, so nothing to update there; the service worker treats the new hosts as network-only.
+
+### Where the currency appears
+- **Calculator**: account size and risk amount can be entered in USDT or own currency (`USDT | TRY` toggle, remembered); the input is converted to USDT before the engine runs, so the position size is identical. Result shows loss at stop, profit at TP, position value and margin (with leverage) in own currency, plus ≈ USDT under the inputs.
+- **Practice**: equity, free balance, result and uPnL get a smaller second line in own currency (not in teacher tasks, not for USDC markets).
+- **Journal**: total, average result and risk get a second line; R stays unchanged; storage stays USDT.
+- **Markets**: optional toggle “Also show prices in {currency}”.
+- **Gold**: XAU card shows the price **per gram** = ounce / 31.1034768, labelled “Gram of gold (calculated from XAU/USDT, not a jeweller’s/bank price)”.
+- Formatting with `Intl.NumberFormat` per locale (Latin digits in Arabic), amounts wrapped in `<bdi dir="ltr">` for correct RTL.
+- New module `src/lotwise-currency.js`; all new strings in all 7 languages.
+- Tests: `tests/currency_test.js` (conversion round-trips, rounding, formatting, stale/off, gram, defaults, source fallback order, cache and rate limit, i18n completeness); Playwright with mocked rates: TRY/EUR input gives the same size as USDT, Practice and Journal show both values, failing sources → USDT only without errors, stale/old cache, ar RTL, 390 px, no console errors.
+- Version and service worker cache `lotwise-v1.10.0`.
+
 ## v1.9.0
 
 ### Teacher mode for trading schools – no server

@@ -2,6 +2,17 @@
 
 Honest flags for human review before shipping ar / es / ru / pt locales.
 
+## v1.10.0 Own currency
+
+| Language | Key / area | Note |
+|----------|------------|------|
+| all | Notice | de „Umrechnung ist ungefähr; deine Börse rechnet in USDT.“ (as specified); other languages translated from it. |
+| all | Gold per gram | de „Gramm Gold (rechnerisch aus XAU/USDT, nicht Juwelier-/Bankpreis)“ (as specified); “jeweller’s/bank price” rendered literally in each language. |
+| ar | Digits | Amounts use `ar-u-nu-latn` (Latin digits, Arabic separators) and sit in `<bdi dir="ltr">`; please confirm Latin digits are preferred. |
+| tr | “Kurs” | “Kur” used for exchange rate (“Kur mevcut değil”, “Kur güncel değil”). |
+| ru | Rate outdated | «Курс устарел»; “USDT ≈ USD” hint reads «Принято USDT ≈ USD». |
+| all | Privacy | New sections “Exchange rates for My currency” and “My data” on the privacy page in all 7 languages. |
+
 ## v1.9.0 Teacher mode
 
 | Language | Key / area | Note |
