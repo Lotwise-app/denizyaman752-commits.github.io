@@ -1,3 +1,44 @@
+## v2.1.0
+
+### Everything usable and connected
+- New shared layer for every page (`src/lotwise-guide.js`, logic in `src/lotwise-guide-core.js`, texts in `src/lotwise-guide-i18n.js` – 265 strings in 7 languages). It only adds guidance and links between existing features; the calculator, Practice, Journal, Learn, Markets, News, Pro and Teacher pages keep working as before. No server, no API keys, no new network requests, all data stays in `localStorage`.
+
+### Experience picker and first steps (homepage)
+- First visit: “How much experience do you have?” – **Beginner**, **Intermediate** or **Pro** (`lw_experience`). It only changes the **order** of the homepage (Learn first for beginners, Practice + Journal for intermediate, Pro data first for pros); every feature stays available, and the level can be changed any time (homepage or “My data”).
+- **First steps** checklist with 7 steps (calculate a position size, practice trade with a stop-loss, journal a trade with note and checklist, open the statistics, pass a Learn stage test, write a trading plan, make a backup). Steps tick themselves from the data already in the browser (e.g. a practice trade with SL, a passed stage test, a saved plan); progress “x of 7 done”; can be hidden and shown again.
+
+### Guided tours
+- Short tours on Calculator, Practice, Journal, Markets, News, Pro, Teacher and Learn (4–7 steps each). The current element is highlighted, the step box never covers it and always stays inside the screen (also at 390 px and in Arabic RTL). Next / Back / End, arrow keys (mirrored in RTL), Esc; focus moves into the step.
+- Offered once on the first visit (“Start tour” / “No thanks”, remembered per page); afterwards the “How it works” button under the page title starts it again. `?tour=1` starts a tour directly (used by the help assistant and search).
+
+### Connections between features
+- **Calculator → Practice**: “Open in Practice” takes exchange, market, side, stop-loss, take-profit, size and leverage to /trade/ (notice “From the calculator: …”). **Calculator → Journal**: “Add to journal” opens a prefilled journal entry.
+- **Practice → Journal**: “To journal” on every closed practice trade prefills the journal with entry, stop, exit, size and time; it is saved with the **source “Practice”**. The journal list and statistics have a filter **All / Real / Practice**.
+- **Journal → Replay**: “View in Replay” opens /trade/ in Replay at the entry time (20 candles before) with entry, stop-loss, take-profit and exit drawn as lines and the entry time marked. If the exchange of the trade has no history API, another exchange is used and the notice says so.
+- Journal setups and rule breaks link to the matching **Learn chapter** (e.g. “Moved SL” → 6.1, FVG setup → 4.6). Every Learn chapter has **“Apply now”**, which opens the place where the chapter is used (calculator, Practice/Replay, overlay, Markets, Pro, Journal, weekly review).
+- **Markets** cards have “Practice on chart”; **Pro** has “Open in calculator” and “Practice on chart” for the selected market.
+
+### Insights and weekly review (journal)
+- **Insights from your trades** in the statistics: appear from **10 closed trades** (before that: “Insights appear from 10 closed trades. You have n.”). Purely descriptive comparisons of the user’s own trades, each with its trade counts: rule break vs. without (avg R), loss clusters by hour, fully ticked checklist vs. not, feeling, best vs. weakest setup, trades after a loss on the same day. No recommendations, no forecasts.
+- New tab **Weekly review**: trades, sum in R, rule breaks (with Learn links), best and worst trade, days on which the daily limit was kept (max. 2 losses and not below −2 R), previous/next week, and “**What do I take away?**” saved per week in the journal store. Monday–Wednesday after a week with trades a short notice links to the review once per week.
+
+### Empty states and sample data
+- Empty Journal, statistics, weekly review, Practice journal, Pro journal and Teacher review show a short explanation, the next step and **“Load sample data”**.
+- Sample data (24 journal trades, 8 practice trades, 20 Pro-journal trades, a sample class) is stored in **separate keys** (`lw_sample_*`), marked with a banner and “Sample” tags, never mixed with real data, never exported in a backup and removed everywhere with **one click** (“Remove sample data”). Saving the first real trade leaves sample mode.
+
+### Help assistant and global search
+- The help assistant knows every feature: Teacher mode, Pro data, chart tools, Pro calculator, CSV import, tours, My data/backup, sample data, weekly review, insights, search and the calculator ↔ Practice ↔ Journal connections – each answer in 2–4 numbered steps with a button to the place.
+- **Global search** in the header of every page (magnifier or the `/` key): pages, features, all 44 Learn chapters and the lexicon in the current language (English terms also match), grouped results, arrow keys + Enter, Esc. The index is generated at build time (`scripts/gen-search-index.mjs` → `src/search-data.js`) and searched locally.
+
+### My data
+- “**My data**” button in the header of every page: what is stored in this browser (by category), **Export everything** into one file (`lotwise-backup-YYYY-MM-DD.json`: journal, practice accounts, learning progress, plan, drawings, teacher, Pro journal, settings), **Import file** (the new backup and the older journal, learning-progress, plan and practice-account files), clear notice that data leaves the device only through this file.
+- Reminder after **14 days** without a backup (“Export now” / “Later”, snoozes 3 days). The journal’s existing 7-day banner stays, and is not shown for sample data.
+
+### Tests
+- Unit tests: `tests/guide_core_test.js` (insights only from 10 trades and their averages/counts, weekly review, backup collect → restore round trip, older file formats, 14-day reminder, search index and folding of accents/Turkish letters, checklist auto-ticks, sample data separation and removal, journal → Replay parameters, every Learn chapter has an “Apply now” target), `tests/guide_i18n_test.js` (all keys in 7 languages, same placeholders, tours 4–7 steps, no signal/promise wording); `help_test.js` checks every new feature answer, its steps and its link.
+- Playwright: new-user flow (experience picker → calculator → “Open in Practice” → practice trade with SL → “To journal” → statistics → checklist 4 of 7 → Replay from the journal with markers), global search, My data export + import into a fresh browser + old journal export, backup reminder, insights only from 10 trades with checked numbers, weekly review + notice on a Tuesday, empty states + sample data removal, every tour clicked through (no overlap, inside the screen, keyboard), Arabic RTL tour/search/My data, and all 17 pages × 7 languages at 390 px without overflow or page errors.
+- Version and service worker cache `lotwise-v2.1.0`.
+
 ## v2.0.0
 
 ### Pro area – data and tools for experienced traders

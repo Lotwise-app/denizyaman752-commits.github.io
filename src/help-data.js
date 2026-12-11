@@ -5267,7 +5267,7 @@ var LOTWISE_HELP_DATA = [
       "tr": "Haftalık değerlendirme nasıl çalışır?",
       "ar": "كيف تعمل المراجعة الأسبوعية؟",
       "es": "¿Cómo funciona la revisión semanal?",
-      "ru": "Как работает недельный обзор?",
+      "ru": "Как работают «Итоги недели»?",
       "pt": "Como funciona a revisão semanal?"
     },
     "a": {
@@ -5276,7 +5276,7 @@ var LOTWISE_HELP_DATA = [
       "tr": "1) Günlük → Haftalık değerlendirme'yi açın. 2) Haftanızı görün: işlem sayısı, R cinsinden toplam (riskinizin katı olarak sonuç), kural ihlalleri, en iyi ve en kötü işlem ve günlük limitinizi kaç gün koruduğunuz. 3) “Bundan ne çıkarıyorum?” altına bir cümle yazıp kaydedin. İşlemli bir hafta sonundan sonra kısa bir not sizi bir kez hatırlatır.",
       "ar": "1) افتح السجل ← المراجعة الأسبوعية. 2) شاهد أسبوعك: عدد الصفقات، المجموع بوحدة R (النتيجة كمضاعف لمخاطرتك)، كسر القواعد، أفضل وأسوأ صفقة، وفي كم يوماً التزمت بحدّك اليومي. 3) اكتب جملة تحت «ماذا أستخلص؟» واحفظ. بعد عطلة أسبوعية فيها صفقات يذكّرك تنبيه قصير مرة واحدة.",
       "es": "1) Abre Diario → Revisión semanal. 2) Mira tu semana: número de operaciones, suma en R (resultado como múltiplo de tu riesgo), reglas rotas, mejor y peor operación y cuántos días respetaste tu límite diario. 3) Escribe una frase en «¿Qué me llevo?» y guarda. Tras un fin de semana con operaciones, un aviso corto te lo recuerda una vez.",
-      "ru": "1) Откройте Журнал → Недельный обзор. 2) Смотрите неделю: число сделок, сумма в R (результат в долях риска), нарушения правил, лучшая и худшая сделка и сколько дней вы соблюдали дневной лимит. 3) Напишите одно предложение в «Какой вывод я делаю?» и сохраните. После выходных со сделками короткое уведомление напомнит один раз.",
+      "ru": "1) Откройте Журнал → Итоги недели. 2) Смотрите неделю: число сделок, сумма в R (результат в долях риска), нарушения правил, лучшая и худшая сделка и сколько дней вы соблюдали дневной лимит. 3) Напишите одно предложение в «Какой вывод я делаю?» и сохраните. После выходных со сделками короткое уведомление напомнит один раз.",
       "pt": "1) Abra Diário → Revisão semanal. 2) Veja sua semana: número de operações, soma em R (resultado como múltiplo do seu risco), regras quebradas, melhor e pior operação e em quantos dias você respeitou o limite diário. 3) Escreva uma frase em «O que eu levo disso?» e salve. Depois de um fim de semana com operações, um aviso curto lembra uma vez."
     },
     "keywords": {
@@ -5307,7 +5307,7 @@ var LOTWISE_HELP_DATA = [
         "revisión"
       ],
       "ru": [
-        "недельный обзор",
+        "итоги недели",
         "неделя",
         "обзор"
       ],
@@ -5325,7 +5325,7 @@ var LOTWISE_HELP_DATA = [
         "tr": "Haftalık değerlendirmeyi aç",
         "ar": "افتح المراجعة الأسبوعية",
         "es": "Abrir revisión semanal",
-        "ru": "Открыть недельный обзор",
+        "ru": "Открыть итоги недели",
         "pt": "Abrir revisão semanal"
       }
     },
@@ -5338,8 +5338,8 @@ var LOTWISE_HELP_DATA = [
     "id": "insights",
     "q": {
       "en": "What are the insights in my statistics?",
-      "de": "Was sind die Auffälligkeiten in meiner Statistik?",
-      "tr": "İstatistiklerimdeki bulgular nedir?",
+      "de": "Was sind die Auswertungen in meiner Statistik?",
+      "tr": "İstatistiklerimdeki tespitler nedir?",
       "ar": "ما هي الملاحظات في إحصاءاتي؟",
       "es": "¿Qué son las observaciones en mis estadísticas?",
       "ru": "Что за наблюдения в моей статистике?",
@@ -5347,8 +5347,8 @@ var LOTWISE_HELP_DATA = [
     },
     "a": {
       "en": "Insights describe patterns in your own closed journal trades – they are not advice. 1) Log at least 10 trades with a result. 2) Open Journal → Statistics. 3) Read lines like “With the rule break ‘moved stop’ your average was −0.8 R (4 trades), without +0.3 R (20 trades)”. Every line shows how many trades it is based on; small numbers can be chance.",
-      "de": "Auffälligkeiten beschreiben Muster in deinen eigenen abgeschlossenen Journal-Trades – sie sind keine Empfehlung. 1) Trage mindestens 10 Trades mit Ergebnis ein. 2) Öffne Journal → Statistik. 3) Lies Zeilen wie „Mit dem Regelbruch ‚Stop verschoben‘ lag dein Schnitt bei −0,8 R (4 Trades), ohne bei +0,3 R (20 Trades)“. Jede Zeile zeigt, auf wie vielen Trades sie beruht; kleine Zahlen können Zufall sein.",
-      "tr": "Bulgular, kendi kapanmış günlük işlemlerinizdeki örüntüleri tanımlar – tavsiye değildir. 1) Sonucu olan en az 10 işlem girin. 2) Günlük → İstatistik'i açın. 3) “‘Stop kaydırıldı’ kural ihlaliyle ortalamanız −0,8 R (4 işlem), ihlalsiz +0,3 R (20 işlem)” gibi satırları okuyun. Her satır kaç işleme dayandığını gösterir; küçük sayılar tesadüf olabilir.",
+      "de": "Auswertungen beschreiben Muster in deinen eigenen abgeschlossenen Journal-Trades – sie sind keine Empfehlung. 1) Trage mindestens 10 Trades mit Ergebnis ein. 2) Öffne Journal → Statistik. 3) Lies Zeilen wie „Mit dem Regelbruch ‚Stop verschoben‘ lag dein Schnitt bei −0,8 R (4 Trades), ohne bei +0,3 R (20 Trades)“. Jede Zeile zeigt, auf wie vielen Trades sie beruht; kleine Zahlen können Zufall sein.",
+      "tr": "Tespitler, kendi kapanmış günlük işlemlerinizdeki örüntüleri tanımlar – tavsiye değildir. 1) Sonucu olan en az 10 işlem girin. 2) Günlük → İstatistik'i açın. 3) “‘Stop kaydırıldı’ kural ihlaliyle ortalamanız −0,8 R (4 işlem), ihlalsiz +0,3 R (20 işlem)” gibi satırları okuyun. Her satır kaç işleme dayandığını gösterir; küçük sayılar tesadüf olabilir.",
       "ar": "تصف الملاحظات أنماطاً في صفقاتك المغلقة في السجل – وليست نصيحة. 1) سجّل 10 صفقات على الأقل مع النتيجة. 2) افتح السجل ← الإحصاءات. 3) اقرأ أسطراً مثل «مع كسر القاعدة ‹تحريك الستوب› كان متوسطك ‎−0.8 R (4 صفقات)، وبدونه ‎+0.3 R (20 صفقة)». كل سطر يبيّن عدد الصفقات التي يستند إليها؛ الأعداد الصغيرة قد تكون صدفة.",
       "es": "Las observaciones describen patrones en tus propias operaciones cerradas del diario; no son consejos. 1) Registra al menos 10 operaciones con resultado. 2) Abre Diario → Estadísticas. 3) Lee líneas como «Con la regla rota ‹stop movido› tu media fue −0,8 R (4 operaciones), sin ella +0,3 R (20 operaciones)». Cada línea muestra en cuántas operaciones se basa; los números pequeños pueden ser azar.",
       "ru": "Наблюдения описывают закономерности в ваших закрытых сделках журнала – это не советы. 1) Внесите не меньше 10 сделок с результатом. 2) Откройте Журнал → Статистика. 3) Читайте строки вроде «С нарушением ‹сдвинут стоп› среднее −0,8 R (4 сделки), без него +0,3 R (20 сделок)». Каждая строка показывает, на скольких сделках основана; малые числа могут быть случайностью.",
@@ -5363,13 +5363,13 @@ var LOTWISE_HELP_DATA = [
         "average r"
       ],
       "de": [
-        "auffälligkeiten",
+        "auswertungen",
         "statistik",
         "muster",
         "regelbruch"
       ],
       "tr": [
-        "bulgular",
+        "tespitler",
         "istatistik",
         "örüntü",
         "kural ihlali"

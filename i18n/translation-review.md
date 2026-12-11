@@ -2,6 +2,20 @@
 
 Honest flags for human review before shipping ar / es / ru / pt locales.
 
+## v2.1.0 Onboarding, tours, connections, My data
+
+| Language | Key / area | Note |
+|----------|------------|------|
+| all | Technical terms | Replay, Journal (pt/es “Diário/Diario” in running text), Stop-Loss, Take-Profit, R, CSV, Funding, Open Interest and FVG stay in English with a short explanation where they first appear (help answers, tour steps). |
+| de | Labels | „So funktioniert’s“ (tour button), „Meine Daten“, „Auswertungen aus deinen Trades“, „Wochenrückblick“, „Was nehme ich mit?“, „Beispieldaten“, „Erste Schritte“, Stufen „Einsteiger / Fortgeschritten / Profi“, Quelle „Echt / Übung“. |
+| tr | Insights / levels | “İşlemlerinizden tespitler” for insights and “Haftalık değerlendirme” for the weekly review; levels “Yeni başlayan / Orta seviye / Profesyonel”. Please confirm “tespitler” reads naturally. |
+| ar | RTL | Tour arrows are mirrored (← = next). Numbers, R values, dates and file names stay LTR. “Replay” kept in Latin letters as on the practice page; «بياناتي» for My data, «المراجعة الأسبوعية» for the weekly review. |
+| es | Trades | “Observaciones de tus trades” keeps “trades” (common in Spanish trading); alternative “operaciones”. Weekly review “Revisión semanal”, take-away “¿Qué me llevo?”. |
+| ru | Weekly review | «Итоги недели» (shorter than «Недельный обзор»); take-away «Какой вывод я делаю?». Level «Профи» is colloquial – alternative «Опытный». |
+| pt | Brazilian Portuguese | “Observações dos seus trades”, “Revisão semanal”, “O que eu levo disso?”, “Meus dados”, levels “Iniciante / Intermediário / Pro”. |
+| all | Help assistant | 12 new answers (teacher, Pro data, chart tools, Pro calculator, CSV import, tours, My data, sample data, weekly review, insights, search, connections). Button labels inside the answers are taken from the UI strings so they always match the buttons. |
+| all | Insights wording | Sentences are descriptive (“avg −1.00 R (4 trades) vs. without +0.99 R (6 trades)”) – please check no language sounds like advice. |
+
 ## v2.0.0 Pro area
 
 | Language | Key / area | Note |
