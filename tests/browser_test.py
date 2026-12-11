@@ -6,7 +6,7 @@ from threading import Thread
 from playwright.sync_api import sync_playwright
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from browser_currency import route_fx, fx_okx, run_v110_currency  # noqa: E402
+from browser_currency import route_fx, fx_okx, run_v220_currency  # noqa: E402
 
 # Repo root = parent of tests/; serve built pages via a tiny local server
 ROOT = Path(__file__).resolve().parents[1]
@@ -839,9 +839,9 @@ def run_new_exchanges():
         b.close()
 
 ART_DIR = os.environ.get("LW_ART_DIR")
-if os.environ.get("LW_ONLY") == "v110":
+if os.environ.get("LW_ONLY") == "v220":
     with sync_playwright() as _pw:
-        print("=== v1.10.0 own currency"); run_v110_currency(_pw, BASE, check, route_apis, FAKE_WS, str(SHOT_DIR) if SHOT_DIR else None, ART_DIR)
+        print("=== v2.2.0 own currency"); run_v220_currency(_pw, BASE, check, route_apis, FAKE_WS, str(SHOT_DIR) if SHOT_DIR else None, ART_DIR)
     print("FAILED:", check.failed); sys.exit(1 if check.failed else 0)
 
 print("=== normal browser"); run(shots=True)
@@ -2964,4 +2964,6 @@ def run_v210():
         b.close()
 
 print("=== v2.1.0 connect"); run_v210()
+with sync_playwright() as _pw:
+    print("=== v2.2.0 own currency"); run_v220_currency(_pw, BASE, check, route_apis, FAKE_WS, str(SHOT_DIR) if SHOT_DIR else None, ART_DIR)
 print("FAILED:", check.failed); sys.exit(1 if check.failed else 0)

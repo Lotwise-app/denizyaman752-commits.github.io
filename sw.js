@@ -72,7 +72,7 @@ var PRECACHE = [
   "/help-data.js?v=e1142f24",
   "/lotwise-help.js?v=dc5b7e21",
   "/lotwise-lang.js?v=0469064a",
-  "/lotwise-currency.js?v=4aed8a72",
+  "/lotwise-currency.js?v=03661125",
   "/lotwise-native.js?v=476421c7",
   "/glossary.js?v=ca7603de",
   "/lotwise-fonts.css",

@@ -1,6 +1,6 @@
-"""v1.10.0 own currency – Playwright checks with mocked rate sources.
+"""v2.2.0 own currency – Playwright checks with mocked rate sources.
 
-Imported by tests/browser_test.py (route mocks + run_v110_currency).
+Imported by tests/browser_test.py (route mocks + run_v220_currency).
 Rates: 1 USDT = 34.12 TRY (Binance USDTTRY), 1 USDT = 0.8 EUR (Binance EURUSDT 1.25).
 """
 import json
@@ -55,7 +55,7 @@ def _num(s):
     return float(str(s).strip().replace("\u00a0", "").replace(".", "").replace(",", ".")) if "," in str(s) else float(str(s).replace(",", ""))
 
 
-def run_v110_currency(pw, BASE, check, route_apis, FAKE_WS, shot_dir=None, art_dir=None):
+def run_v220_currency(pw, BASE, check, route_apis, FAKE_WS, shot_dir=None, art_dir=None):
     """Calculator TRY/EUR input, Practice + Journal second values, markets gold per gram,
     rate source failure, stale/old rates, ar RTL prompt, 390 px, no console errors."""
     b = pw.chromium.launch()
@@ -86,15 +86,23 @@ def run_v110_currency(pw, BASE, check, route_apis, FAKE_WS, shot_dir=None, art_d
     def overflow(pg):
         return pg.evaluate("document.documentElement.scrollWidth - document.documentElement.clientWidth")
 
-    def shot(pg, name, locator=None):
+    def save_png(name, data):
         for d in (shot_dir, art_dir):
             if not d:
                 continue
-            path = f"{d}/{name}.png"
-            if locator is not None:
-                locator.screenshot(path=path)
+            for i in range(6):
+                try:
+                    with open(f"{d}/{name}.png", "wb") as fh:
+                        fh.write(data)
+                    break
+                except OSError:
+                    time.sleep(0.5 * (i + 1))
             else:
-                pg.screenshot(path=path)
+                print(f"WARN screenshot {name} not written to {d}")
+
+    def shot(pg, name, locator=None, **kw):
+        data = locator.screenshot() if locator is not None else pg.screenshot(**kw)
+        save_png(name, data)
 
     def calc_qty(pg):
         pg.wait_for_function("() => { const b = document.querySelector('#out .big'); return !!b && /\\d/.test(b.textContent); }", timeout=10000)
@@ -138,7 +146,7 @@ def run_v110_currency(pw, BASE, check, route_apis, FAKE_WS, shot_dir=None, art_d
     loss_txt = pg.inner_text("#fxBox [data-fx-row]")
     loss = float(re.sub(r"[^0-9.]", "", loss_txt))
     check(330 < loss <= 341.2 and "₺" in loss_txt, f"calc: loss at stop ≈ risk in TRY ({loss_txt})")
-    shot(pg, "v110-calculator-try-390", pg.locator("#panel"))
+    shot(pg, "v220-calculator-try-390", pg.locator("#panel"))
     check(overflow(pg) <= 1, "calc TRY: 390px no overflow")
     pg.click("[data-risk-unit=\"%\"]")
     pg.click("#curUnit [data-in-cur=USDT]")
@@ -161,34 +169,60 @@ def run_v110_currency(pw, BASE, check, route_apis, FAKE_WS, shot_dir=None, art_d
     box = pg.inner_text("#fxBox")
     check("€" in box and "Verlust beim Stop" in box, "calc de: EUR result box in German")
     check("1 USDT ≈ 0,8000 EUR · Binance" in box, f"calc de: rate line ({box.splitlines()[-1] if box else ''})")
-    shot(pg, "v110-calculator-eur-390", pg.locator("#panel"))
+    shot(pg, "v220-calculator-eur-390", pg.locator("#panel"))
     check(overflow(pg) <= 1, "calc EUR: 390px no overflow")
     check(real_errors(errs) == [], f"calc EUR: no console errors {real_errors(errs)[:2]}")
     ctx.close()
 
-    # —— currency picker (menu + "Meine Daten") ——
+    # —— currency picker: header (next to language) + "My data" panel; backup includes it ——
     ctx, pg, errs = new_page("TRY")
     pg.goto(BASE + "/de/datenschutz/", wait_until="domcontentloaded")
     pg.wait_for_selector("#curSelect", timeout=10000)
-    pg.wait_for_function("() => { const o = document.querySelector('#curSelectData option[value=SAR]'); return o && o.disabled; }", timeout=10000)
-    opts = pg.evaluate("Array.from(document.querySelectorAll('#curSelectData option')).map(o => ({v: o.value, d: o.disabled, t: o.textContent}))")
+    check(pg.get_attribute("#curSelect", "aria-label") == "Meine Währung", "picker: header select next to language")
+    check(pg.locator("#myData, #fxMyData").count() == 0, "privacy: temporary 'Meine Daten' section removed")
+    check("Binance" in pg.inner_text("main") and "api.frankfurter.dev" in pg.inner_text("main"), "privacy: rate sources named")
+    pg.click("#lwgDataBtn")
+    pg.wait_for_selector("#lwgMyData #curSelectMyData", timeout=10000)
+    pg.wait_for_function("() => { const o = document.querySelector('#curSelectMyData option[value=SAR]'); return o && o.disabled; }", timeout=10000)
+    opts = pg.evaluate("Array.from(document.querySelectorAll('#curSelectMyData option')).map(o => ({v: o.value, d: o.disabled, t: o.textContent}))")
     by = {o["v"]: o for o in opts}
     check(by["USDT"]["t"] == "Nur USDT anzeigen", "picker: 'Nur USDT anzeigen' option")
     check(by["SAR"]["d"] and "Kurs nicht verfügbar" in by["SAR"]["t"], "picker: SAR greyed out 'Kurs nicht verfügbar'")
     check(by["EGP"]["d"], "picker: EGP greyed out")
     check(all(not by[c]["d"] for c in ["USD", "EUR", "TRY", "GBP", "CHF", "BRL", "AED", "RUB", "PLN", "INR"]), "picker: currencies with a source enabled")
-    check(pg.locator("#curSelect").count() == 1 and pg.get_attribute("#curSelect", "aria-label") == "Meine Währung", "picker: menu select next to language")
-    check("Binance" in pg.inner_text("main") and "api.frankfurter.dev" in pg.inner_text("main"), "privacy: rate sources named")
-    pg.select_option("#curSelectData", "BRL")
-    check(pg.evaluate("localStorage.getItem('lw_currency')") == "BRL", "picker: choice stored in localStorage")
-    check(pg.input_value("#curSelect") == "BRL", "picker: menu picker follows")
-    pg.evaluate("document.getElementById('myData').scrollIntoView()")
-    pg.evaluate("(() => { const s = document.getElementById('curSelectData'); s.size = 13; s.style.height = 'auto'; })()")
-    shot(pg, "v110-currency-picker-390", pg.locator("#fxMyData"))
+    pg.select_option("#curSelectMyData", "BRL")
+    check(pg.evaluate("localStorage.getItem('lw_currency')") == "BRL", "picker (My data): choice stored in localStorage")
+    check(pg.input_value("#curSelect") == "BRL", "picker: header picker follows")
+    pg.wait_for_selector("#lwgMyData [data-lw-fx-rate]", timeout=10000)
+    check("BRL" in pg.inner_text("#lwgMyData [data-lw-fx-rate]"), "picker (My data): rate line")
+    with pg.expect_download() as dl:
+        pg.click("#lwgExport")
+    bk = json.loads(open(dl.value.path(), encoding="utf-8").read())
+    check(bk.get("lotwise") == "lotwise-backup" and bk.get("app") == "2.2.0", f"backup: header app 2.2.0 ({bk.get('app')})")
+    check(bk.get("keys", {}).get("lw_currency") == "BRL", "backup: export contains lw_currency")
+    pg.evaluate("(() => { const s = document.getElementById('curSelectMyData'); s.size = 13; s.style.height = 'auto'; })()")
+    shot(pg, "v220-currency-picker-mydata-390", pg.locator("#lwgMyData"))
+    check(overflow(pg) <= 1, "My data: 390px no overflow")
+    pg.keyboard.press("Escape")
     pg.evaluate("window.scrollTo(0,0)")
-    shot(pg, "v110-currency-menu-390", pg.locator("header"))
+    shot(pg, "v220-currency-header-390", pg.locator("header"))
     check(overflow(pg) <= 1, "privacy: 390px no overflow")
     check(real_errors(errs) == [], f"privacy: no console errors {real_errors(errs)[:2]}")
+    ctx.close()
+
+    # —— Pro calculator tab: money totals also in TRY ——
+    ctx, pg, errs = new_page("TRY")
+    setup_calc(pg, BASE + "/")
+    pg.click("#tab_pro")
+    pg.wait_for_selector("#pcTpOut .lw-fx", timeout=10000)
+    tp = pg.inner_text("#pcTpOut")
+    check(tp.count("₺") >= 2, "pro calc: loss at stop + total net also in TRY")
+    check("1 USDT ≈ 34.12 TRY" in tp, "pro calc: rate line")
+    check(pg.inner_text("#pcScOut").count("₺") >= 2, "pro calc: notional + total risk also in TRY")
+    check("₺" in pg.inner_text("#pcPfOut"), "pro calc: portfolio risk also in TRY")
+    check(re.search(r"1 : \d", tp) is not None, "pro calc: R:R unchanged")
+    check(overflow(pg) <= 1, "pro calc: 390px no overflow")
+    check(real_errors(errs) == [], f"pro calc: no console errors {real_errors(errs)[:2]}")
     ctx.close()
 
     # —— markets: price in own currency + gold per gram ——
@@ -208,7 +242,7 @@ def run_v110_currency(pw, BASE, check, route_apis, FAKE_WS, shot_dir=None, art_d
     check(pg.locator("[data-fx-gram]").count() == 1, "markets: gram stays visible")
     pg.click("#fxMarketsToggle")
     pg.locator("[data-market=XAU]").scroll_into_view_if_needed()
-    shot(pg, "v110-gold-per-gram-390", pg.locator("[data-market=XAU]"))
+    shot(pg, "v220-gold-per-gram-390", pg.locator("[data-market=XAU]"))
     check(overflow(pg) <= 1, "markets: 390px no overflow")
     check(real_errors(errs) == [], f"markets: no console errors {real_errors(errs)[:2]}")
     ctx.close()
@@ -225,6 +259,12 @@ def run_v110_currency(pw, BASE, check, route_apis, FAKE_WS, shot_dir=None, art_d
     pg.fill("#osl", f"{last*0.97:.2f}"); pg.fill("#otp", f"{last*1.06:.2f}"); pg.click("#osize"); pg.click("#oplace")
     pg.wait_for_selector("#posUpnlFx .lw-fx", timeout=10000)
     check("₺" in pg.inner_text("#posUpnlFx"), "practice: unrealized PnL also in TRY")
+    pg.wait_for_timeout(300)
+    box = pg.evaluate("""() => { const card = e => e.closest('section, .card, .panel') || e;
+      const a = card(document.getElementById('posUpnlFx')).getBoundingClientRect(), c = card(document.getElementById('accRows')).getBoundingClientRect();
+      const top = Math.min(a.top, c.top) + scrollY, bottom = Math.max(a.bottom, c.bottom) + scrollY;
+      return {x: 0, y: Math.max(0, top - 8), width: innerWidth, height: Math.min(1600, bottom - top + 16)}; }""")
+    shot(pg, "v220-practice-both-values-390", full_page=True, clip=box)
     eq_usdt = pg.evaluate("Number(Paper.equity(acc.live, lastPrice).toPlain())")
     check(abs(pg.evaluate("Number(acc.live.cash)") - eq_usdt) < 1e9, "practice: account stays in USDT")
     check(pg.evaluate("typeof JSON.parse(localStorage.getItem('lw_acc_live')).cash") == "string", "practice: stored account unchanged (USDT strings)")
@@ -255,6 +295,11 @@ def run_v110_currency(pw, BASE, check, route_apis, FAKE_WS, shot_dir=None, art_d
     tot = pg.inner_text("[data-stat=total]")
     check("USDT" in tot and "₺" in tot, f"journal stats: total in USDT and TRY ({tot!r})")
     check("₺" in pg.inner_text("[data-stat=avg]"), "journal stats: average result in TRY")
+    pg.click("[data-tab=review]")
+    pg.wait_for_selector("#lwgReview [data-wr=usdt] .lw-fx", timeout=8000)
+    wr = pg.inner_text("#lwgReview")
+    check("USDT" in pg.inner_text("#lwgReview [data-wr=usdt]") and "₺" in pg.inner_text("#lwgReview [data-wr=usdt]"), "weekly review: result total in USDT and TRY")
+    check(re.search(r"\d[.,]\d\d R", wr) is not None, "weekly review: sum stays in R")
     stored = pg.evaluate("JSON.parse(localStorage.getItem('lw_journal')).trades[0]")
     check(19 < float(stored.get("resultUsdt")) < 20 and "TRY" not in json.dumps(stored) and "₺" not in json.dumps(stored), f"journal: stored in USDT ({stored.get('resultUsdt')})")
     check(overflow(pg) <= 1, "journal: 390px no overflow")
@@ -312,7 +357,7 @@ def run_v110_currency(pw, BASE, check, route_apis, FAKE_WS, shot_dir=None, art_d
     check(pg.locator("#fxBox bdi[dir=ltr]").count() >= 3, "ar: amounts isolated LTR in bdi")
     check("AED" in pg.inner_text("#fxBox") and not any("\u0660" <= ch <= "\u0669" for ch in pg.inner_text("#fxBox")), "ar: AED amounts with Latin digits")
     check(overflow(pg) <= 1, "ar calc AED: 390px no overflow")
-    shot(pg, "v110-calculator-ar-aed-390")
+    shot(pg, "v220-calculator-ar-aed-390")
     check(real_errors(errs) == [], f"ar: no console errors {real_errors(errs)[:2]}")
     ctx.close()
 
@@ -333,4 +378,4 @@ def run_v110_currency(pw, BASE, check, route_apis, FAKE_WS, shot_dir=None, art_d
 if __name__ == "__main__":
     import sys
     sys.argv = [sys.argv[0]]
-    print("run via tests/browser_test.py (LW_ONLY=v110 python3 tests/browser_test.py)")
+    print("run via tests/browser_test.py (LW_ONLY=v220 python3 tests/browser_test.py)")

@@ -606,6 +606,7 @@
     label.appendChild(span);
     label.appendChild(sel);
     host.appendChild(label);
+    if (host.classList) host.classList.add("lw-has-cur");
     bindSelect(sel, true);
   }
   /** Full picker card (e.g. in the "My data" panel). */
@@ -648,7 +649,9 @@
     ".lw-fx-notice button{border:1px solid var(--line,#24314F);background:var(--bg,#0B1220);color:var(--ink,#E6ECF7);border-radius:6px;padding:2px 10px;min-height:28px;cursor:pointer;font:600 12px Inter,system-ui,sans-serif}" +
     ".lw-cur-label{margin-inline-start:6px}" +
     ".lw-cur-select{max-width:120px}" +
-    "@media (max-width:760px){.lw-cur-select{max-width:min(30vw,110px)}.lang-select{max-width:min(40vw,160px)}}" +
+    "@media (max-width:760px){.lw-cur-select{max-width:min(30vw,110px)}.lang-select{max-width:min(40vw,160px)}" +
+    "header .lang.lw-has-cur{display:grid;grid-template-columns:auto auto;justify-content:end;align-items:center;row-gap:6px}" +
+    "header .lang.lw-has-cur .lw-cur-label{grid-row:2;grid-column:1/-1;justify-self:end;margin-inline-start:0}}" +
     ".lw-cur-card{display:flex;flex-direction:column;gap:6px;font-size:14px;color:var(--muted,#93A2C0);max-width:360px}" +
     ".lw-cur-full{background:var(--bg,#0B1220);border:1px solid var(--line,#24314F);border-radius:9px;color:var(--ink,#E6ECF7);padding:8px 10px;min-height:44px;font:inherit;max-width:100%}" +
     ".lw-fx-small{font-size:12px;color:var(--muted,#93A2C0);margin:6px 0 0}" +
