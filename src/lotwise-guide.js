@@ -184,7 +184,7 @@
 
   /* ───────────── global search ───────────── */
   var PAGES = [["calc", "calculator/"], ["trade", "trade/"], ["journal", "journal/"], ["learn", "learn/"], ["markets", "markets/"], ["news", "news/"],
-    ["pro", "pro/"], ["teacher", "teacher/"], ["contact", "kontakt/"], ["privacy", "datenschutz/"], ["brokers", "brokers/"]];
+    ["pro", "pro/"], ["teacher", "teacher/"], ["contact", "kontakt/"], ["privacy", "datenschutz/"], ["brokers", "brokers/"], ["knowledge", "knowledge/"]];
   var FEATURES = [["posSize", "calculator/"], ["proCalc", "calculator/#pro"], ["cfdCalc", "calculator/#cfd"], ["cfdPractice", "trade/?ex=icmarkets&sym=EURUSD"], ["replay", "trade/#replay"], ["chartTools", "trade/"], ["overlay", "trade/?mode=replay&learn=1"],
     ["stats", "journal/#stats"], ["insights", "journal/#stats"], ["weekly", "journal/#review"], ["ruleBreaks", "journal/#stats"], ["csvImport", "journal/#pro"],
     ["funding", "pro/#funding"], ["oi", "pro/#oi"], ["corr", "pro/#corr"], ["calendar", "markets/#calHeading"], ["sessions", "markets/"],
@@ -199,6 +199,9 @@
     if (typeof LOTWISE_SEARCH_DATA !== "undefined") {
       LOTWISE_SEARCH_DATA.chapters.forEach(function (c) {
         out.push({ group: "chapter", title: c.id + " " + (c.t[lang] || c.t.en), text: c.d[lang] || c.d.en, kw: c.t.en, url: href("learn/" + c.stage + "/#ch-" + c.id.replace(".", "-")) });
+      });
+      (LOTWISE_SEARCH_DATA.lessons || []).forEach(function (x) {
+        out.push({ group: "lesson", title: x.t[lang] || x.t.en, text: x.d[lang] || x.d.en, kw: x.t.en + " " + (x.k ? x.k[lang] || "" : ""), url: href("knowledge/" + x.slug + "/") });
       });
       LOTWISE_SEARCH_DATA.lexicon.forEach(function (x) {
         out.push({ group: "lexicon", title: x.term, text: x.d[lang] || x.d.en, kw: "", url: href("learn/#lex-" + x.slug) });
@@ -221,8 +224,9 @@
       $("#lwgSearchStatus", m.box).textContent = q.value.trim() ? String(hits.length) : "";
       if (!q.value.trim()) { res.innerHTML = ""; return; }
       if (!hits.length) { res.innerHTML = '<p class="lwg-muted">' + esc(T("searchNone")) + "</p>"; return; }
-      var groups = { page: "gPage", feature: "gFeature", chapter: "gChapter", lexicon: "gLexicon" }, h = "", lastG = "";
-      hits.slice().sort(function (a, b) { return ["page", "feature", "chapter", "lexicon"].indexOf(a.group) - ["page", "feature", "chapter", "lexicon"].indexOf(b.group); }).forEach(function (r) {
+      var groups = { page: "gPage", feature: "gFeature", lesson: "gLesson", chapter: "gChapter", lexicon: "gLexicon" }, h = "", lastG = "";
+      var order = ["page", "feature", "lesson", "chapter", "lexicon"];
+      hits.slice().sort(function (a, b) { return order.indexOf(a.group) - order.indexOf(b.group); }).forEach(function (r) {
         if (r.group !== lastG) { if (lastG) h += "</ul>"; h += "<h3>" + esc(T(groups[r.group])) + '</h3><ul style="list-style:none;margin:0;padding:0">'; lastG = r.group; }
         h += '<li><a href="' + esc(r.url) + '" data-group="' + r.group + '"><b>' + esc(r.title) + "</b>" + (r.text ? "<span>" + esc(r.text) + "</span>" : "") + "</a></li>";
       });

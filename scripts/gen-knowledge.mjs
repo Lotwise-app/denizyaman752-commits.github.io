@@ -253,7 +253,7 @@ function blockHtml(b, lang, ctx) {
   if (b.ol) return `<ol>${b.ol.map((x) => `<li>${rich(x[lang])}</li>`).join("")}</ol>`;
   if (b.table) {
     return `<div class="kn-tbl"><table><thead><tr>${b.table.head.map((x) => `<th scope="col">${rich(tx(x, lang))}</th>`).join("")}</tr></thead><tbody>` +
-      b.table.rows.map((r) => `<tr>${r.map((x, i) => (i === 0 ? `<th scope="row">${rich(tx(x, lang))}</th>` : `<td>${rich(tx(x, lang))}</td>`)).join("")}</tr>`).join("") +
+      b.table.rows.map((r) => `<tr>${r.map((x, i) => (i === 0 ? `<th scope="row">${rich(tx(x, lang))}</th>` : `<td data-h="${esc(tx(b.table.head[i], lang).replace(/\*\*|`/g, ""))}">${rich(tx(x, lang))}</td>`)).join("")}</tr>`).join("") +
       "</tbody></table></div>";
   }
   if (b.fig) return figHtml(b.fig, b.side, b.cap, lang);
@@ -287,7 +287,7 @@ function pageShell({ lang, enPath, srcRel, title, desc, body, bodyAttrs, scripts
   const L = NAV_I18N[lang];
   const C = chromeT()[lang] || chromeT().en;
   const url = SITE + "/" + localePrefix(lang) + enPath.replace(/^\//, "");
-  const depth = srcRel.split("/").length - 1 + (lang === "en" ? 0 : 1);
+  const depth = srcRel.split("/").length - 1;
   const up = "../".repeat(depth);
   const footer = `<footer>
   <div class="wrap">
@@ -501,7 +501,7 @@ function updateHelp(model) {
       kw[l] = Array.from(new Set(words)).slice(0, 12);
       label[l] = fill(UI.fullLesson[l], {});
     }
-    data.push({ id: "kn-" + les.slug, q, a, keywords: kw, link: { path: `/knowledge/${les.slug}/`, label }, related: (les.related || []).slice(0, 3).map((r) => "kn-" + r) });
+    data.push({ id: "kn-" + les.slug, weight: 0.35, q, a, keywords: kw, link: { path: `/knowledge/${les.slug}/`, label }, related: (les.related || []).slice(0, 3).map((r) => "kn-" + r) });
   }
   const out = "/**\n * Offline help knowledge base (EN/DE/TR/AR/ES/RU/PT). No network, no AI.\n" +
     " * Each entry: id, q/a per language, keywords, link href+label, related ids.\n */\n" +

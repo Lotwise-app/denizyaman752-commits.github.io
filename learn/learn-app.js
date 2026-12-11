@@ -175,6 +175,33 @@
     if (page === "stage") return "../../";
     return "../";
   }
+  var LEX_LESSON = {
+    "Commission": "commission",
+    "Contract size": "lot-contract-size",
+    "Drawdown": "drawdown-risk-of-ruin",
+    "Funding": "funding",
+    "Liquidation": "liquidation",
+    "Lot": "lot-contract-size",
+    "Margin": "margin",
+    "Mark vs Last": "market-price-order-types",
+    "Pip": "pip-tick",
+    "R:R": "risk-reward",
+    "Spread": "spread",
+    "Swap": "swap-overnight"
+  };
+  var KN_UI = {
+    en: { t: "Knowledge centre", p: "24 full lessons: trading basics, risk, costs and supply & demand zones \u2013 with charts, calculators and quizzes.", go: "Open the knowledge centre", lesson: "Full lesson \u2192" },
+    de: { t: "Wissenszentrum", p: "24 ausf\xFChrliche Lektionen: Trading-Grundlagen, Risiko, Kosten und Angebots-/Nachfragezonen \u2013 mit Charts, Rechnern und Quiz.", go: "Wissenszentrum \xF6ffnen", lesson: "Ganze Lektion \u2192" },
+    tr: { t: "Bilgi Merkezi", p: "24 kapsaml\u0131 ders: trading temelleri, risk, maliyetler ve arz/talep b\xF6lgeleri \u2013 grafikler, hesaplay\u0131c\u0131lar ve testlerle.", go: "Bilgi Merkezini a\xE7", lesson: "Dersin tamam\u0131 \u2192" },
+    ar: { t: "\u0645\u0631\u0643\u0632 \u0627\u0644\u0645\u0639\u0631\u0641\u0629", p: "24 \u062F\u0631\u0633\u064B\u0627 \u0643\u0627\u0645\u0644\u064B\u0627: \u0623\u0633\u0627\u0633\u064A\u0627\u062A \u0627\u0644\u062A\u062F\u0627\u0648\u0644 \u0648\u0627\u0644\u0645\u062E\u0627\u0637\u0631\u0629 \u0648\u0627\u0644\u062A\u0643\u0627\u0644\u064A\u0641 \u0648\u0645\u0646\u0627\u0637\u0642 \u0627\u0644\u0639\u0631\u0636 \u0648\u0627\u0644\u0637\u0644\u0628 \u2013 \u0645\u0639 \u0631\u0633\u0648\u0645 \u0648\u062D\u0627\u0633\u0628\u0627\u062A \u0648\u0627\u062E\u062A\u0628\u0627\u0631\u0627\u062A.", go: "\u0627\u0641\u062A\u062D \u0645\u0631\u0643\u0632 \u0627\u0644\u0645\u0639\u0631\u0641\u0629", lesson: "\u0627\u0644\u062F\u0631\u0633 \u0643\u0627\u0645\u0644\u064B\u0627 \u2190" },
+    es: { t: "Centro de conocimiento", p: "24 lecciones completas: bases del trading, riesgo, costes y zonas de oferta y demanda, con gr\xE1ficos, calculadoras y tests.", go: "Abrir el centro de conocimiento", lesson: "Lecci\xF3n completa \u2192" },
+    ru: { t: "\u0411\u0430\u0437\u0430 \u0437\u043D\u0430\u043D\u0438\u0439", p: "24 \u043F\u043E\u0434\u0440\u043E\u0431\u043D\u044B\u0445 \u0443\u0440\u043E\u043A\u0430: \u043E\u0441\u043D\u043E\u0432\u044B \u0442\u0440\u0435\u0439\u0434\u0438\u043D\u0433\u0430, \u0440\u0438\u0441\u043A, \u0438\u0437\u0434\u0435\u0440\u0436\u043A\u0438 \u0438 \u0437\u043E\u043D\u044B \u0441\u043F\u0440\u043E\u0441\u0430 \u0438 \u043F\u0440\u0435\u0434\u043B\u043E\u0436\u0435\u043D\u0438\u044F \u2013 \u0441 \u0433\u0440\u0430\u0444\u0438\u043A\u0430\u043C\u0438, \u043A\u0430\u043B\u044C\u043A\u0443\u043B\u044F\u0442\u043E\u0440\u0430\u043C\u0438 \u0438 \u0442\u0435\u0441\u0442\u0430\u043C\u0438.", go: "\u041E\u0442\u043A\u0440\u044B\u0442\u044C \u0431\u0430\u0437\u0443 \u0437\u043D\u0430\u043D\u0438\u0439", lesson: "\u0412\u0435\u0441\u044C \u0443\u0440\u043E\u043A \u2192" },
+    pt: { t: "Central de conhecimento", p: "24 li\xE7\xF5es completas: bases do trading, risco, custos e zonas de oferta e demanda \u2013 com gr\xE1ficos, calculadoras e quizzes.", go: "Abrir a central de conhecimento", lesson: "Li\xE7\xE3o completa \u2192" }
+  };
+  function kn(key) {
+    var p = KN_UI[pageLang()] || KN_UI.en;
+    return p[key];
+  }
   function learnRoot() {
     var page = document.body.getAttribute("data-learn-page");
     return page === "stage" ? "../" : "./";
@@ -588,12 +615,14 @@
       html += '<a class="stage-card' + (recStage === st.n ? " is-rec" : "") + '" data-stage="' + st.n + '" data-status="' + status + '" href="' + learnRoot() + st.n + '/">' + top + '<span class="stage-n">' + esc(fmt(ui("stageOf"), { n: st.n })) + "</span><strong>" + esc(tt(st.title)) + '</strong><span class="stage-lead">' + esc(tt(st.lead)) + '</span><span class="stage-meta">' + doneCh + "/" + st.chapters.length + (test && test.passed ? " \xB7 \u2713" : "") + "</span></a>";
     });
     html += "</div>";
+    html += '<section class="kn-learn-card" id="knowledgeCard"><h2>' + esc(kn("t")) + "</h2><p>" + esc(kn("p")) + '</p><a class="btn primary" href="' + learnRoot() + '../knowledge/">' + esc(kn("go")) + "</a></section>";
     html += '<section class="lexicon-sec"><h2>' + esc(ui("lexicon")) + "</h2>";
     html += '<input type="search" id="lexSearch" class="lex-search" placeholder="' + esc(ui("lexiconSearch")) + '" autocomplete="off">';
     html += '<ul class="glossary" id="lexList">';
     (COURSE.lexicon || []).forEach(function(row) {
       var slug = row.term.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
-      html += '<li id="lex-' + slug + '" data-term="' + esc(row.term.toLowerCase()) + '"><b>' + esc(row.term) + "</b> \u2014 " + esc(tt(row.def)) + "</li>";
+      var les = LEX_LESSON[row.term];
+      html += '<li id="lex-' + slug + '" data-term="' + esc(row.term.toLowerCase()) + '"><b>' + esc(row.term) + "</b> \u2014 " + esc(tt(row.def)) + (les ? ' <a class="lex-lesson" href="' + learnRoot() + "../knowledge/" + les + '/">' + esc(kn("lesson")) + "</a>" : "") + "</li>";
     });
     html += "</ul></section>";
     root.innerHTML = html;

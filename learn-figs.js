@@ -121,7 +121,116 @@
     bullEngulfing: [K(104, 104.4, 102.8, 103.1), K(102.5, 103, 101.4, 101.6), K(101.4, 103.6, 101, 103.3)],
     bullPin: [K(105, 105.3, 103.6, 103.9), K(103.9, 104.2, 102.6, 102.9), K(103.3, 104, 100, 103.8)],
     doji: [K(100.2, 101, 99.8, 100.9), K(101, 102.5, 100.5, 102.2), K(102, 103.2, 100.9, 102.05)],
-    insideBar: [K(100.5, 101, 99.8, 100.2), K(100, 104.5, 99.5, 104), K(103.8, 104.2, 102.6, 103.1)]
+    insideBar: [K(100.5, 101, 99.8, 100.2), K(100, 104.5, 99.5, 104), K(103.8, 104.2, 102.6, 103.1)],
+    // v3.3.0 supply & demand (mirror → supply versions: DBR ↔ RBD, RBR ↔ DBD)
+    // Drop-Base-Rally: leg-in #5, base #6–#7, leg-out #8–#10 with FVG and a close above the swing high #2 (BOS); first return #14
+    sdDbr: [
+      K(104, 105.4, 103.8, 105.2),
+      K(105.2, 107, 105, 106.8),
+      K(106.8, 108.4, 106.6, 108.1),
+      K(108.1, 108.3, 106.9, 107.1),
+      K(107.1, 107.3, 105.2, 105.5),
+      K(105.5, 105.7, 103.4, 103.7),
+      K(103.7, 104.4, 102.8, 103.9),
+      K(103.9, 104.5, 103, 103.6),
+      K(103.6, 106.8, 103.3, 106.5),
+      K(106.5, 109.4, 106.2, 109.1),
+      K(109.1, 110.4, 108.7, 110.1),
+      K(110.1, 110.3, 108.4, 108.6),
+      K(108.6, 108.8, 106.5, 106.8),
+      K(106.8, 107, 104.6, 104.9),
+      K(104.9, 105.2, 103.7, 105),
+      K(105, 107, 104.8, 106.8)
+    ],
+    // Rally-Base-Rally: base #3–#5 (3 candles), leg-out #6–#7 with FVG; first return #11
+    sdRbr: [
+      K(100, 100.4, 99.6, 100.2),
+      K(100.2, 101.8, 100, 101.6),
+      K(101.6, 103.4, 101.4, 103.2),
+      K(103.2, 103.9, 102.6, 103),
+      K(103, 103.7, 102.5, 103.3),
+      K(103.3, 103.8, 102.7, 103.1),
+      K(103.1, 106, 102.9, 105.8),
+      K(105.8, 108.2, 105.5, 108),
+      K(108, 108.6, 106.9, 107.1),
+      K(107.1, 107.3, 105.6, 105.9),
+      K(105.9, 106.1, 104.4, 104.7),
+      K(104.7, 105, 103.1, 104.6),
+      K(104.6, 106.6, 104.4, 106.4)
+    ],
+    // "Support trap": equal lows at 104.7 (#6, #9) look like support; the demand zone from #2 sits lower and is reached at #12
+    sdTrap: [
+      K(106, 106.3, 104.1, 104.3),
+      K(104.3, 104.5, 102.2, 102.4),
+      K(102.4, 103, 101.5, 102.6),
+      K(102.6, 105.4, 102.3, 105.1),
+      K(105.1, 107.6, 104.9, 107.3),
+      K(107.3, 107.5, 105.9, 106.1),
+      K(106.1, 106.4, 104.7, 105),
+      K(105, 106.6, 104.8, 106.3),
+      K(106.3, 106.8, 105.2, 105.4),
+      K(105.4, 105.6, 104.7, 105.5),
+      K(105.5, 106.9, 105.3, 106.7),
+      K(106.7, 106.9, 105, 105.2),
+      K(105.2, 105.3, 102.3, 102.8),
+      K(102.8, 103.4, 102, 103.2),
+      K(103.2, 106, 103, 105.8),
+      K(105.8, 108.2, 105.6, 108)
+    ],
+    // Counter-example: 7 small candles = a range, not a 1–3 candle base → no zone with the default rule
+    sdWide: [
+      K(106, 106.2, 104, 104.3),
+      K(104.3, 104.5, 102.4, 102.7),
+      K(102.7, 103.4, 102.2, 102.9),
+      K(102.9, 103.6, 102.4, 103.1),
+      K(103.1, 103.5, 102.3, 102.8),
+      K(102.8, 103.7, 102.5, 103.2),
+      K(103.2, 103.6, 102.4, 102.9),
+      K(102.9, 103.5, 102.3, 103),
+      K(103, 103.6, 102.5, 103.2),
+      K(103.2, 106, 103, 105.8),
+      K(105.8, 108, 105.6, 107.8)
+    ],
+    // XAUUSD 1h example: supply 4070–4074 (RBD #2), demand 4040–4046 (DBR #6–#7), return #12, next supply reached #15
+    sdExec: [
+      K(4058, 4064, 4056, 4063),
+      K(4063, 4071, 4062, 4070),
+      K(4070, 4074, 4068, 4071),
+      K(4071, 4073.5, 4061, 4062),
+      K(4062, 4063, 4051, 4052),
+      K(4052, 4053, 4044.5, 4045.5),
+      K(4045.5, 4047.5, 4040, 4046),
+      K(4046, 4046.8, 4041, 4045),
+      K(4045, 4056, 4044, 4055),
+      K(4055, 4064, 4054, 4063),
+      K(4063, 4065, 4058, 4059),
+      K(4059, 4060, 4050, 4051),
+      K(4051, 4052, 4045, 4047),
+      K(4047, 4053, 4044, 4052),
+      K(4052, 4061, 4051, 4060),
+      K(4060, 4071, 4059, 4069)
+    ],
+    // XAUUSD 15m inside the 1h demand zone: bullish engulfing #4 = confirmation candle
+    sdConfirm: [
+      K(4058, 4059, 4054, 4055),
+      K(4055, 4056, 4050, 4051),
+      K(4051, 4052, 4046.5, 4047.5),
+      K(4047.5, 4048, 4043, 4044),
+      K(4043.8, 4049.5, 4042.5, 4049),
+      K(4049, 4054, 4048.5, 4053.5)
+    ],
+    // Stop-loss / take-profit / R:R: entry = last close, stop below the lowest wick, target 2R
+    levels: [
+      K(100, 101.2, 99.6, 100.9),
+      K(100.9, 101.4, 99.2, 99.5),
+      K(99.5, 100.1, 98.6, 99.8),
+      K(99.8, 101.6, 99.6, 101.3),
+      K(101.3, 102.2, 100.8, 101.9)
+    ]
+  };
+  var SD_PLAN = {
+    sdExec: { zone: 1, buffer: 1.5, entry: "top", target: 0 },
+    sdConfirm: { entryClose: 4, zoneTop: 4046, zoneBottom: 4040, buffer: 1.5, target: 4070 }
   };
   DATA.disp = DATA.ob;
   function mirror(arr) {
@@ -156,6 +265,7 @@
     out.orderBlocks = LM.findOrderBlocks(cs, last, 3);
     out.sweeps = LM.findSweeps(cs, last);
     out.patterns = LM.candlePatternsAt(cs, last);
+    if (/^sd/.test(name) || name === "levels") sdAnalyze(out, name, side);
     if (name === "noBos") {
       var sw = out.swings.filter(function(s) {
         return s.type === (side === "short" ? "low" : "high");
@@ -191,6 +301,59 @@
       out.flow = { sweep, choch: ch, zone, retest, stopI: sweep ? sweep.i : null, stop };
     }
     return out;
+  }
+  function r6(x) {
+    return Math.round(x * 1e6) / 1e6;
+  }
+  function sdAnalyze(out, name, side) {
+    var cs = out.candles, last = cs.length - 1, up = side !== "short";
+    out.zones = LM.findSupplyDemandZones(cs, last);
+    if (name === "sdTrap" && out.zones.length) {
+      var z = out.zones[0], from = z.legOutEnd + 1, to = (z.firstTouch == null ? last + 1 : z.firstTouch) - 1;
+      var ext = up ? Infinity : -Infinity, idx = [];
+      for (var i = from; i <= to; i++) ext = up ? Math.min(ext, cs[i].l) : Math.max(ext, cs[i].h);
+      for (var j = from; j <= to; j++) if ((up ? cs[j].l : cs[j].h) === ext) idx.push(j);
+      out.support = { price: ext, idx, zone: z };
+    }
+    if (name === "sdExec" && out.zones.length >= 2) {
+      var tz = out.zones[out.zones.length - 1];
+      var tgt = out.zones.filter(function(q) {
+        return q.kind !== tz.kind && q.baseStart < tz.baseStart;
+      }).pop() || null;
+      var buf = SD_PLAN.sdExec.buffer, dem = tz.kind === "demand";
+      var plan = { zone: tz, target: tgt, entry: dem ? tz.top : tz.bottom, stop: r6(dem ? tz.bottom - buf : tz.top + buf), buffer: buf };
+      plan.tp = tgt ? dem ? tgt.bottom : tgt.top : null;
+      plan.risk = r6(Math.abs(plan.entry - plan.stop));
+      plan.reward = plan.tp == null ? null : r6(Math.abs(plan.tp - plan.entry));
+      plan.rr = plan.reward == null ? null : r6(plan.reward / plan.risk);
+      for (var t = tz.legOutEnd + 1; t <= last; t++) if (dem ? cs[t].l <= plan.entry : cs[t].h >= plan.entry) {
+        plan.fillI = t;
+        break;
+      }
+      for (var u = (plan.fillI || last) + 1; u <= last; u++) if (plan.tp != null && (dem ? cs[u].h >= plan.tp : cs[u].l <= plan.tp)) {
+        plan.tpI = u;
+        break;
+      }
+      out.plan = plan;
+    }
+    if (name === "sdConfirm") {
+      var ex = analyzeFig("sdExec", "long").plan, ci = SD_PLAN.sdConfirm.entryClose;
+      var p2 = { zone: ex.zone, confirmI: ci, pattern: LM.candlePatternsAt(cs, ci), entry: cs[ci].c, stop: ex.stop, tp: ex.tp };
+      p2.risk = r6(p2.entry - p2.stop);
+      p2.reward = r6(p2.tp - p2.entry);
+      p2.rr = r6(p2.reward / p2.risk);
+      p2.inZone = cs[ci - 1].l <= ex.zone.top && cs[ci].l <= ex.zone.top && cs[ci].l >= ex.zone.bottom;
+      out.plan = p2;
+    }
+    if (name === "levels") {
+      var e = cs[last].c, lo = Infinity, hi = -Infinity;
+      cs.forEach(function(c) {
+        lo = Math.min(lo, c.l);
+        hi = Math.max(hi, c.h);
+      });
+      var st = r6(up ? lo - 0.4 : hi + 0.4), rk = r6(Math.abs(e - st));
+      out.plan = { entry: e, stop: st, risk: rk, tp: r6(up ? e + 2 * rk : e - 2 * rk), rr: 2 };
+    }
   }
   function esc(s) {
     return String(s == null ? "" : s).replace(/[&<>"']/g, function(ch) {
@@ -264,6 +427,95 @@
   function frame(inner, aria) {
     return '<svg class="lf-svg" viewBox="0 0 ' + W + " " + H + '" role="img" aria-label="' + esc(aria || "") + '" direction="ltr" style="direction:ltr"><rect width="' + W + '" height="' + H + '" fill="#0B1220" rx="6"/>' + inner + "</svg>";
   }
+  function drawSd(an, sc, lab, name) {
+    var cs = an.candles, under = "", over = "";
+    var L = function(k, d) {
+      return lab[k] || d;
+    };
+    var zones = an.zones || [];
+    if (name === "sdTrap") zones = an.support ? [an.support.zone] : [];
+    if (name === "sdConfirm" || name === "levels") zones = [];
+    zones.forEach(function(z) {
+      var dem = z.kind === "demand";
+      var x1 = sc.x(z.baseStart) - sc.w / 2 - 2;
+      under += box(x1, sc.right - 4, sc.y(z.top), sc.y(z.bottom), dem ? "rgba(34,197,94,.16)" : "rgba(239,68,68,.16)", dem ? "rgba(34,197,94,.75)" : "rgba(239,68,68,.75)");
+      var zl = (dem ? L("demand", "Demand") : L("supply", "Supply")) + " \xB7 " + z.type;
+      if (name === "sdExec") over += text(x1 + 3, Math.min(sc.y(z.top), sc.y(z.bottom)) + 9, zl, dem ? "#86EFAC" : "#FCA5A5", 8);
+      else over += text(sc.right - 6, dem ? sc.y(z.bottom) + 10 : sc.y(z.top) - 3, zl, dem ? "#86EFAC" : "#FCA5A5", 9, "end");
+      if (name === "sdDbr" || name === "sdRbr" || name === "sdTrap") {
+        var bx = sc.x(z.baseStart) - sc.w / 2, bx2 = sc.x(z.baseEnd) + sc.w / 2;
+        var lowB = Infinity, hiB = -Infinity;
+        for (var i = z.baseStart; i <= z.baseEnd; i++) {
+          lowB = Math.min(lowB, cs[i].l);
+          hiB = Math.max(hiB, cs[i].h);
+        }
+        var yb = dem ? sc.y(lowB) + 6 : sc.y(hiB) - 6;
+        over += hline(bx, bx2, yb, "#FDE68A", false) + text((bx + bx2) / 2, dem ? yb + 10 : yb - 3, L("base", "Base"), "#FDE68A", 9, "middle");
+      }
+      if (z.bos && name === "sdDbr") {
+        var y = sc.y(z.bosLevel), sw = null;
+        for (var k = z.baseStart - 1; k >= 0; k--) if (cs[k].h === z.bosLevel || cs[k].l === z.bosLevel) {
+          sw = k;
+          break;
+        }
+        var bi = z.legOutStart;
+        for (var m = z.legOutStart; m <= z.legOutEnd; m++) if (dem ? cs[m].c > z.bosLevel : cs[m].c < z.bosLevel) {
+          bi = m;
+          break;
+        }
+        if (sw != null) {
+          over += hline(sc.x(sw), sc.x(bi) + sc.w, y, AMBER, true);
+          over += text((sc.x(sw) + sc.x(bi)) / 2, dem ? y - 4 : y + 11, "BOS", AMBER, 9, "middle");
+        }
+      }
+      if (z.fvg && name === "sdDbr") {
+        for (var f = z.legOutStart - 1; f <= z.legOutEnd - 2; f++) {
+          var g = LM.fvgAt(cs, f);
+          if (g && g.kind === (dem ? "bull" : "bear")) {
+            over += box(sc.x(g.c1) - sc.w / 2, sc.x(g.c3) + sc.w / 2 + 2, sc.y(g.top), sc.y(g.bottom), "rgba(167,139,250,.22)", VIOLET);
+            over += text(sc.x(g.c3) + sc.w / 2 + 4, sc.y((g.top + g.bottom) / 2) + 3, "FVG", "#C4B5FD", 9);
+            break;
+          }
+        }
+      }
+      if (z.firstTouch != null && name !== "sdExec") {
+        var ft = cs[z.firstTouch];
+        over += '<circle cx="' + sc.x(z.firstTouch) + '" cy="' + sc.y(dem ? ft.l : ft.h) + '" r="5" fill="none" stroke="#E6ECF7"/>';
+      }
+    });
+    if (an.support) {
+      var ys = sc.y(an.support.price), i0 = an.support.idx[0], i1 = an.support.idx[an.support.idx.length - 1];
+      over += hline(sc.x(i0) - sc.w, sc.x(i1) + sc.w * 3, ys, "#93C5FD", true);
+      over += text(sc.x(i0) - sc.w, ys - 4, L("support", "Support"), "#93C5FD", 9);
+    }
+    var P = an.plan;
+    if (P && P.entry != null) {
+      var xs = sc.x(P.fillI != null ? P.fillI : P.confirmI != null ? P.confirmI : cs.length - 1) - sc.w;
+      if (name === "sdConfirm" && P.zone) {
+        under += box(sc.x(0) - sc.w / 2, sc.right - 4, sc.y(P.zone.top), sc.y(P.zone.bottom), "rgba(34,197,94,.16)", "rgba(34,197,94,.75)");
+        over += text(sc.x(0) - sc.w / 2 + 2, sc.y(P.zone.bottom) + 10, L("zone1h", "1h demand"), "#86EFAC", 9);
+        over += text(sc.x(P.confirmI), sc.y(cs[P.confirmI].l) + 12, L("confirm", "Engulfing"), "#FDE68A", 9, "middle");
+      }
+      var yE = sc.y(P.entry), yS = sc.y(P.stop), lx = sc.right - 6;
+      over += hline(xs, sc.right - 4, yE, "#E4E8E5", true) + text(lx, yE - 3, L("entry", "Entry"), "#E4E8E5", 9, "end");
+      over += hline(xs, sc.right - 4, yS, RED, false) + text(lx, yS + 10, "SL", "#FCA5A5", 9, "end");
+      if (P.tp != null) over += hline(xs, sc.right - 4, sc.y(P.tp), GREEN, false) + text(lx, sc.y(P.tp) - 3, "TP", "#86EFAC", 9, "end");
+      if (P.rr != null) {
+        over += text(lx - 26, (yE + yS) / 2 + 3, "1R", "#FCA5A5", 9, "end");
+        over += text(lx - 26, (yE + sc.y(P.tp)) / 2 + 3, Math.round(P.rr * 10) / 10 + "R", "#86EFAC", 9, "end");
+      }
+    }
+    if (name === "sdWide") {
+      var lo2 = Infinity, hi2 = -Infinity;
+      for (var w = 2; w <= 8; w++) {
+        lo2 = Math.min(lo2, cs[w].l);
+        hi2 = Math.max(hi2, cs[w].h);
+      }
+      under += box(sc.x(2) - sc.w / 2 - 2, sc.x(8) + sc.w / 2 + 2, sc.y(hi2), sc.y(lo2), "rgba(148,163,184,.12)", "rgba(148,163,184,.6)");
+      over += text((sc.x(2) + sc.x(8)) / 2, sc.y(lo2) + 11, L("range", "Range: 7 candles \u2013 no zone"), "#CBD5E1", 9, "middle");
+    }
+    return { under, over };
+  }
   function render(name, side, opts) {
     var o = opts || {};
     var an = analyzeFig(name, side);
@@ -271,6 +523,10 @@
     var cs = an.candles;
     var extra = [];
     if (an.flow && an.flow.stop != null) extra.push(an.flow.stop + (side === "short" ? 0.6 : -0.6));
+    if (an.plan) {
+      extra.push(an.plan.stop);
+      if (an.plan.tp != null) extra.push(an.plan.tp);
+    }
     var sc = scale(cs, extra);
     var last = cs.length - 1;
     var lab = o.labels || {};
@@ -358,6 +614,11 @@
           over += badge(sc.right - 12, ystop, 4, RED);
           over += text(sc.right - 22, upF ? ystop + 11 : ystop - 4, "SL", "#FCA5A5", 9, "end");
         }
+      }
+      if (/^sd/.test(name) || name === "levels") {
+        var sd = drawSd(an, sc, lab, name);
+        under += sd.under;
+        over += sd.over;
       }
       if (name === "candle") {
         var c0 = cs[0], xL = sc.x(0) + sc.w / 2 + 6;

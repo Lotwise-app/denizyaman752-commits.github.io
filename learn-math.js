@@ -537,6 +537,160 @@
     }
     return null;
   }
+  function sdKind(c) {
+    var p = parts(c);
+    if (!(p.range > 0) || !isFinite(p.body)) return "base";
+    if (p.body <= p.range * 0.5) return "base";
+    return p.c > p.o ? "up" : "down";
+  }
+  function findSupplyDemandZones(candles, lastInclusive, opts) {
+    var o = opts || {};
+    var maxBase = o.maxBase == null ? 3 : o.maxBase;
+    var minDep = o.minDeparture == null ? 2 : o.minDeparture;
+    var maxLeg = o.maxLegOut == null ? 5 : o.maxLegOut;
+    var end = clampAsOf(candles, lastInclusive);
+    var out = [];
+    if (end < 2) return out;
+    var kinds = [];
+    for (var k = 0; k <= end; k++) kinds.push(sdKind(candles[k]));
+    var swings = findSwings(candles, end);
+    for (var s = 1; s <= end; s++) {
+      if (kinds[s] !== "base" || kinds[s - 1] === "base") continue;
+      var n = 0;
+      while (s + n <= end && kinds[s + n] === "base") n += 1;
+      var lo = s + n;
+      if (lo > end || n > maxBase) continue;
+      var dir = kinds[lo];
+      var le = lo;
+      while (le + 1 <= end && kinds[le + 1] === dir && le + 1 - lo < maxLeg) le += 1;
+      var demand = dir === "up";
+      var top = -Infinity, bottom = Infinity, i;
+      for (i = s; i < lo; i++) {
+        var p = parts(candles[i]);
+        if (demand) {
+          top = Math.max(top, Math.max(p.o, p.c));
+          bottom = Math.min(bottom, p.l);
+        } else {
+          bottom = Math.min(bottom, Math.min(p.o, p.c));
+          top = Math.max(top, p.h);
+        }
+      }
+      if (demand) bottom = Math.min(bottom, Number(candles[lo].l));
+      else top = Math.max(top, Number(candles[lo].h));
+      var height = top - bottom;
+      if (!(height > 0)) continue;
+      var ext = demand ? -Infinity : Infinity;
+      for (i = lo; i <= le; i++) ext = demand ? Math.max(ext, Number(candles[i].h)) : Math.min(ext, Number(candles[i].l));
+      var departure = demand ? ext - top : bottom - ext;
+      if (!(departure >= minDep * height)) continue;
+      var fvg = false;
+      for (i = lo - 1; i <= le - 2; i++) {
+        var f = fvgAt(candles, i);
+        if (f && f.c3 <= end && f.kind === (demand ? "bull" : "bear")) {
+          fvg = true;
+          break;
+        }
+      }
+      var ref = null;
+      for (var w = swings.length - 1; w >= 0; w--) {
+        var sw = swings[w];
+        if (sw.i < s && sw.i + 2 <= le && sw.type === (demand ? "high" : "low")) {
+          ref = sw;
+          break;
+        }
+      }
+      var bos = false;
+      if (ref) {
+        for (i = lo; i <= le; i++) {
+          var cl = Number(candles[i].c);
+          if (demand ? cl > ref.price : cl < ref.price) {
+            bos = true;
+            break;
+          }
+        }
+      }
+      var touches = 0, firstTouch = null, inside = false, brokenAt = null;
+      for (i = le + 1; i <= end; i++) {
+        var c = candles[i];
+        var hit = demand ? Number(c.l) <= top : Number(c.h) >= bottom;
+        if (hit && !inside) {
+          touches += 1;
+          if (firstTouch === null) firstTouch = i;
+        }
+        inside = hit;
+        if (demand ? Number(c.c) < bottom : Number(c.c) > top) {
+          brokenAt = i;
+          break;
+        }
+      }
+      var legInUp = kinds[s - 1] === "up";
+      var type = demand ? legInUp ? "RBR" : "DBR" : legInUp ? "RBD" : "DBD";
+      out.push({
+        kind: demand ? "demand" : "supply",
+        type,
+        legIn: s - 1,
+        baseStart: s,
+        baseEnd: lo - 1,
+        legOutStart: lo,
+        legOutEnd: le,
+        top,
+        bottom,
+        height,
+        departure,
+        fvg,
+        bos,
+        bosLevel: ref ? ref.price : null,
+        touches,
+        firstTouch,
+        broken: brokenAt !== null,
+        brokenAt,
+        fresh: touches === 0 && brokenAt === null,
+        status: brokenAt !== null ? "broken" : touches === 0 ? "fresh" : touches === 1 ? "tested" : "used"
+      });
+      s = lo - 1;
+    }
+    return out;
+  }
+  function rangeIou(aTop, aBottom, bTop, bBottom) {
+    var t1 = Math.max(aTop, aBottom), b1 = Math.min(aTop, aBottom);
+    var t2 = Math.max(bTop, bBottom), b2 = Math.min(bTop, bBottom);
+    var inter = Math.min(t1, t2) - Math.max(b1, b2);
+    var union = Math.max(t1, t2) - Math.min(b1, b2);
+    return inter > 0 && union > 0 ? inter / union : 0;
+  }
+  function compareZone(user, zones, opts) {
+    var tol = opts && opts.tol != null ? opts.tol : 0.5;
+    var list = (zones || []).filter(function(z) {
+      return z && !z.broken;
+    });
+    if (!user || !isFinite(user.top) || !isFinite(user.bottom) || user.top === user.bottom) return { code: "invalid", zone: null, iou: 0 };
+    if (!list.length) return { code: "noZone", zone: null, iou: 0 };
+    var uTop = Math.max(user.top, user.bottom), uBot = Math.min(user.top, user.bottom);
+    if (isFinite(user.i0) && isFinite(user.i1)) {
+      var a = Math.min(user.i0, user.i1) - 3, b = Math.max(user.i0, user.i1) + 3;
+      var near = list.filter(function(z) {
+        return z.baseEnd >= a && z.baseStart <= b;
+      });
+      if (near.length) list = near;
+    }
+    var best = null, bestIou = -1;
+    list.forEach(function(z) {
+      var v = rangeIou(uTop, uBot, z.top, z.bottom);
+      var d = Math.abs((uTop + uBot) / 2 - (z.top + z.bottom) / 2);
+      if (v > bestIou || v === bestIou && best && d < Math.abs((uTop + uBot) / 2 - (best.top + best.bottom) / 2)) {
+        best = z;
+        bestIou = v;
+      }
+    });
+    var uH = uTop - uBot, zH = best.top - best.bottom;
+    var code;
+    if (bestIou >= tol) code = "match";
+    else if (uTop >= best.top && uBot <= best.bottom && uH > 2 * zH) code = "tooWide";
+    else if (best.top >= uTop && best.bottom <= uBot && uH < 0.5 * zH) code = "tooNarrow";
+    else if (bestIou > 0) code = "offset";
+    else code = "miss";
+    return { code, zone: best, iou: bestIou };
+  }
   function analyze(candles, asOf) {
     var end = clampAsOf(candles, asOf);
     var view = end < 0 ? [] : candles.slice(0, end + 1);
@@ -577,7 +731,11 @@
     engulfing,
     isInsideBar,
     candlePatternsAt,
-    fvgFillIndex
+    fvgFillIndex,
+    sdKind,
+    findSupplyDemandZones,
+    rangeIou,
+    compareZone
   };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   root.LearnMath = api;

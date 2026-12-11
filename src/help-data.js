@@ -6017,6 +6017,7 @@ var LOTWISE_HELP_DATA = [
   },
   {
     "id": "kn-trading-exchange-broker",
+    "weight": 0.35,
     "q": {
       "en": "Trading, exchange and broker",
       "de": "Trading, Börse und Broker",
@@ -6136,6 +6137,7 @@ var LOTWISE_HELP_DATA = [
   },
   {
     "id": "kn-cfd",
+    "weight": 0.35,
     "q": {
       "en": "CFD (contract for difference)",
       "de": "CFD (Differenzkontrakt)",
@@ -6249,6 +6251,7 @@ var LOTWISE_HELP_DATA = [
   },
   {
     "id": "kn-forex",
+    "weight": 0.35,
     "q": {
       "en": "Forex (currency trading)",
       "de": "Forex (Devisenhandel)",
@@ -6363,6 +6366,7 @@ var LOTWISE_HELP_DATA = [
   },
   {
     "id": "kn-cryptocurrencies",
+    "weight": 0.35,
     "q": {
       "en": "Cryptocurrencies",
       "de": "Kryptowährungen",
@@ -6481,6 +6485,7 @@ var LOTWISE_HELP_DATA = [
   },
   {
     "id": "kn-futures",
+    "weight": 0.35,
     "q": {
       "en": "Futures and perpetual futures",
       "de": "Futures und Perpetual Futures",
@@ -6600,6 +6605,7 @@ var LOTWISE_HELP_DATA = [
   },
   {
     "id": "kn-long-short",
+    "weight": 0.35,
     "q": {
       "en": "Long and short",
       "de": "Long und Short",
@@ -6704,6 +6710,7 @@ var LOTWISE_HELP_DATA = [
   },
   {
     "id": "kn-market-price-order-types",
+    "weight": 0.35,
     "q": {
       "en": "Market price and order types",
       "de": "Marktpreis und Orderarten",
@@ -6842,6 +6849,7 @@ var LOTWISE_HELP_DATA = [
   },
   {
     "id": "kn-leverage",
+    "weight": 0.35,
     "q": {
       "en": "Leverage",
       "de": "Hebel (Leverage)",
@@ -6942,6 +6950,7 @@ var LOTWISE_HELP_DATA = [
   },
   {
     "id": "kn-margin",
+    "weight": 0.35,
     "q": {
       "en": "Margin",
       "de": "Margin",
@@ -7056,6 +7065,7 @@ var LOTWISE_HELP_DATA = [
   },
   {
     "id": "kn-liquidation",
+    "weight": 0.35,
     "q": {
       "en": "Liquidation",
       "de": "Liquidation",
@@ -7152,6 +7162,7 @@ var LOTWISE_HELP_DATA = [
   },
   {
     "id": "kn-stop-loss",
+    "weight": 0.35,
     "q": {
       "en": "Stop-loss",
       "de": "Stop-Loss",
@@ -7267,6 +7278,7 @@ var LOTWISE_HELP_DATA = [
   },
   {
     "id": "kn-take-profit",
+    "weight": 0.35,
     "q": {
       "en": "Take-profit",
       "de": "Take-Profit",
@@ -7369,6 +7381,7 @@ var LOTWISE_HELP_DATA = [
   },
   {
     "id": "kn-risk-per-trade",
+    "weight": 0.35,
     "q": {
       "en": "Risk per trade",
       "de": "Risiko pro Trade",
@@ -7480,6 +7493,7 @@ var LOTWISE_HELP_DATA = [
   },
   {
     "id": "kn-risk-reward",
+    "weight": 0.35,
     "q": {
       "en": "Risk/reward ratio (R:R) and R-multiple",
       "de": "Chance-Risiko-Verhältnis (CRV, R:R) und R-Multiple",
@@ -7595,6 +7609,7 @@ var LOTWISE_HELP_DATA = [
   },
   {
     "id": "kn-position-size",
+    "weight": 0.35,
     "q": {
       "en": "Position size",
       "de": "Positionsgröße",
@@ -7706,6 +7721,7 @@ var LOTWISE_HELP_DATA = [
   },
   {
     "id": "kn-drawdown-risk-of-ruin",
+    "weight": 0.35,
     "q": {
       "en": "Drawdown and risk of ruin",
       "de": "Drawdown und Ruinrisiko",
@@ -7815,6 +7831,7 @@ var LOTWISE_HELP_DATA = [
   },
   {
     "id": "kn-spread",
+    "weight": 0.35,
     "q": {
       "en": "Spread",
       "de": "Spread",
@@ -7931,6 +7948,7 @@ var LOTWISE_HELP_DATA = [
   },
   {
     "id": "kn-commission",
+    "weight": 0.35,
     "q": {
       "en": "Commission and trading fees",
       "de": "Kommission und Handelsgebühren",
@@ -8055,6 +8073,7 @@ var LOTWISE_HELP_DATA = [
   },
   {
     "id": "kn-pip-tick",
+    "weight": 0.35,
     "q": {
       "en": "Pip and tick",
       "de": "Pip und Tick",
@@ -8154,6 +8173,7 @@ var LOTWISE_HELP_DATA = [
   },
   {
     "id": "kn-lot-contract-size",
+    "weight": 0.35,
     "q": {
       "en": "Lot and contract size",
       "de": "Lot und Kontraktgröße",
@@ -8266,6 +8286,7 @@ var LOTWISE_HELP_DATA = [
   },
   {
     "id": "kn-slippage",
+    "weight": 0.35,
     "q": {
       "en": "Slippage",
       "de": "Slippage",
@@ -8363,6 +8384,7 @@ var LOTWISE_HELP_DATA = [
   },
   {
     "id": "kn-funding",
+    "weight": 0.35,
     "q": {
       "en": "Funding (perpetual futures)",
       "de": "Funding (Perpetual Futures)",
@@ -8476,6 +8498,7 @@ var LOTWISE_HELP_DATA = [
   },
   {
     "id": "kn-swap-overnight",
+    "weight": 0.35,
     "q": {
       "en": "Swap and overnight fees",
       "de": "Swap und Übernachtgebühren",
@@ -8594,6 +8617,7 @@ var LOTWISE_HELP_DATA = [
   },
   {
     "id": "kn-supply-demand-zones",
+    "weight": 0.35,
     "q": {
       "en": "Supply and demand zones",
       "de": "Angebots- und Nachfragezonen (Supply & Demand)",

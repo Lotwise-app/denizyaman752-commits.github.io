@@ -5,30 +5,30 @@
 import path from "node:path";
 
 export const NAV_I18N = {
-  en: { about: "About Lotwise", faq: "FAQ", storage: "Your data", legal: "Legal & disclaimer", trustNav: "About, help and legal", brokers: "Brokers & exchanges", home: "Home", trade: "Trade", learn: "Learn", journal: "Journal", markets: "Markets", news: "News", teacher: "For teachers", contact: "Contact",
+  en: { knowledge: "Knowledge", about: "About Lotwise", faq: "FAQ", storage: "Your data", legal: "Legal & disclaimer", trustNav: "About, help and legal", brokers: "Brokers & exchanges", home: "Home", trade: "Trade", learn: "Learn", journal: "Journal", markets: "Markets", news: "News", teacher: "For teachers", contact: "Contact",
     more: "More", calc: "Calculator", pro: "Pro data", privacy: "Privacy", menu: "Menu", closeMenu: "Close menu", mainNav: "Main navigation", settings: "Language & currency", lang: "Language" },
-  de: { about: "Über Lotwise", faq: "Häufige Fragen", storage: "Deine Daten", legal: "Rechtliches", trustNav: "Über Lotwise, Hilfe und Rechtliches", brokers: "Broker & Börsen", home: "Start", trade: "Trading", learn: "Lernen", journal: "Journal", markets: "Märkte", news: "News", teacher: "Für Lehrer", contact: "Kontakt",
+  de: { knowledge: "Wissen", about: "Über Lotwise", faq: "Häufige Fragen", storage: "Deine Daten", legal: "Rechtliches", trustNav: "Über Lotwise, Hilfe und Rechtliches", brokers: "Broker & Börsen", home: "Start", trade: "Trading", learn: "Lernen", journal: "Journal", markets: "Märkte", news: "News", teacher: "Für Lehrer", contact: "Kontakt",
     more: "Mehr", calc: "Rechner", pro: "Pro-Daten", privacy: "Datenschutz", menu: "Menü", closeMenu: "Menü schließen", mainNav: "Hauptnavigation", settings: "Sprache & Währung", lang: "Sprache" },
-  tr: { about: "Lotwise hakkında", faq: "SSS", storage: "Verilerin", legal: "Yasal bilgiler", trustNav: "Hakkında, yardım ve yasal bilgiler", brokers: "Aracı kurumlar ve borsalar", home: "Ana sayfa", trade: "İşlem", learn: "Öğren", journal: "Günlük", markets: "Piyasalar", news: "Haberler", teacher: "Eğitmenler için", contact: "İletişim",
+  tr: { knowledge: "Bilgi Merkezi", about: "Lotwise hakkında", faq: "SSS", storage: "Verilerin", legal: "Yasal bilgiler", trustNav: "Hakkında, yardım ve yasal bilgiler", brokers: "Aracı kurumlar ve borsalar", home: "Ana sayfa", trade: "İşlem", learn: "Öğren", journal: "Günlük", markets: "Piyasalar", news: "Haberler", teacher: "Eğitmenler için", contact: "İletişim",
     more: "Daha fazla", calc: "Hesaplayıcı", pro: "Pro veriler", privacy: "Gizlilik", menu: "Menü", closeMenu: "Menüyü kapat", mainNav: "Ana gezinme", settings: "Dil ve para birimi", lang: "Dil" },
-  ar: { about: "عن Lotwise", faq: "الأسئلة الشائعة", storage: "بياناتك", legal: "معلومات قانونية", trustNav: "عن Lotwise والمساعدة والمعلومات القانونية", brokers: "الوسطاء والمنصات", home: "الرئيسية", trade: "التداول", learn: "تعلّم", journal: "اليومية", markets: "الأسواق", news: "الأخبار", teacher: "للمعلّمين", contact: "اتصل بنا",
+  ar: { knowledge: "مركز المعرفة", about: "عن Lotwise", faq: "الأسئلة الشائعة", storage: "بياناتك", legal: "معلومات قانونية", trustNav: "عن Lotwise والمساعدة والمعلومات القانونية", brokers: "الوسطاء والمنصات", home: "الرئيسية", trade: "التداول", learn: "تعلّم", journal: "اليومية", markets: "الأسواق", news: "الأخبار", teacher: "للمعلّمين", contact: "اتصل بنا",
     more: "المزيد", calc: "الحاسبة", pro: "بيانات Pro", privacy: "الخصوصية", menu: "القائمة", closeMenu: "إغلاق القائمة", mainNav: "التنقل الرئيسي", settings: "اللغة والعملة", lang: "اللغة" },
-  es: { about: "Sobre Lotwise", faq: "Preguntas frecuentes", storage: "Tus datos", legal: "Aviso legal", trustNav: "Sobre Lotwise, ayuda y aviso legal", brokers: "Brókers y exchanges", home: "Inicio", trade: "Trading", learn: "Aprender", journal: "Diario", markets: "Mercados", news: "Noticias", teacher: "Para profesores", contact: "Contacto",
+  es: { knowledge: "Conocimiento", about: "Sobre Lotwise", faq: "Preguntas frecuentes", storage: "Tus datos", legal: "Aviso legal", trustNav: "Sobre Lotwise, ayuda y aviso legal", brokers: "Brókers y exchanges", home: "Inicio", trade: "Trading", learn: "Aprender", journal: "Diario", markets: "Mercados", news: "Noticias", teacher: "Para profesores", contact: "Contacto",
     more: "Más", calc: "Calculadora", pro: "Datos Pro", privacy: "Privacidad", menu: "Menú", closeMenu: "Cerrar menú", mainNav: "Navegación principal", settings: "Idioma y moneda", lang: "Idioma" },
-  ru: { about: "О Lotwise", faq: "Вопросы и ответы", storage: "Ваши данные", legal: "Правовая информация", trustNav: "О проекте, помощь и правовая информация", brokers: "Брокеры и биржи", home: "Главная", trade: "Торговля", learn: "Обучение", journal: "Журнал", markets: "Рынки", news: "Новости", teacher: "Для преподавателей", contact: "Контакты",
+  ru: { knowledge: "База знаний", about: "О Lotwise", faq: "Вопросы и ответы", storage: "Ваши данные", legal: "Правовая информация", trustNav: "О проекте, помощь и правовая информация", brokers: "Брокеры и биржи", home: "Главная", trade: "Торговля", learn: "Обучение", journal: "Журнал", markets: "Рынки", news: "Новости", teacher: "Для преподавателей", contact: "Контакты",
     more: "Ещё", calc: "Калькулятор", pro: "Pro-данные", privacy: "Конфиденциальность", menu: "Меню", closeMenu: "Закрыть меню", mainNav: "Основная навигация", settings: "Язык и валюта", lang: "Язык" },
-  pt: { about: "Sobre o Lotwise", faq: "Perguntas frequentes", storage: "Seus dados", legal: "Aviso legal", trustNav: "Sobre, ajuda e aviso legal", brokers: "Corretoras e exchanges", home: "Início", trade: "Trading", learn: "Aprender", journal: "Diário", markets: "Mercados", news: "Notícias", teacher: "Para professores", contact: "Contato",
+  pt: { knowledge: "Conhecimento", about: "Sobre o Lotwise", faq: "Perguntas frequentes", storage: "Seus dados", legal: "Aviso legal", trustNav: "Sobre, ajuda e aviso legal", brokers: "Corretoras e exchanges", home: "Início", trade: "Trading", learn: "Aprender", journal: "Diário", markets: "Mercados", news: "Notícias", teacher: "Para professores", contact: "Contato",
     more: "Mais", calc: "Calculadora", pro: "Dados Pro", privacy: "Privacidade", menu: "Menu", closeMenu: "Fechar menu", mainNav: "Navegação principal", settings: "Idioma e moeda", lang: "Idioma" },
 };
 
 /** page spec key → nav id */
-const PAGE_NAV = { home: "home", calc: "calc", trade: "trade", journal: "journal", learn: "learn", markets: "markets", news: "news",
+const PAGE_NAV = { knowledge: "knowledge", home: "home", calc: "calc", trade: "trade", journal: "journal", learn: "learn", markets: "markets", news: "news",
   kontakt: "contact", teacher: "teacher", pro: "pro", datenschutz: "privacy", brokers: "brokers",
   about: "about", faq: "faq", storage: "storage", legal: "legal" };
 
 const MAIN = [["home", ""], ["trade", "trade/"], ["learn", "learn/"], ["journal", "journal/"], ["markets", "markets/"], ["news", "news/"],
   ["teacher", "teacher/"], ["contact", "kontakt/"]];
-const MORE = [["calc", "calculator/"], ["brokers", "brokers/"], ["pro", "pro/"], ["about", "about/"], ["faq", "faq/"], ["storage", "storage/"],
+const MORE = [["knowledge", "knowledge/"], ["calc", "calculator/"], ["brokers", "brokers/"], ["pro", "pro/"], ["about", "about/"], ["faq", "faq/"], ["storage", "storage/"],
   ["legal", "legal/"], ["privacy", "datenschutz/"]];
 /** v3.2.0 trust pages: footer links + the "More about Lotwise" block on about/faq/storage/legal/contact/privacy. */
 const TRUST = [["about", "about/"], ["faq", "faq/"], ["storage", "storage/"], ["legal", "legal/"], ["contact", "kontakt/"], ["privacy", "datenschutz/"]];
@@ -95,7 +95,7 @@ export function brokersLinkHtml(srcRel, lang) {
   const L = NAV_I18N[lang] || NAV_I18N.en;
   const pre = prefixFor(srcRel);
   const p = pre === "./" ? "" : pre;
-  return `<a href="${p}brokers/" data-foot="brokers">${esc(L.brokers)}</a> · ` +
+  return `<a href="${p}knowledge/" data-foot="knowledge">${esc(L.knowledge)}</a> · <a href="${p}brokers/" data-foot="brokers">${esc(L.brokers)}</a> · ` +
     TRUST.slice(0, 4).map(([id, rel]) => `<a href="${p}${rel}" data-foot="${id}">${esc(L[id])}</a> · `).join("");
 }
 

@@ -17,6 +17,7 @@ import { applyChrome } from "./chrome.mjs";
 import { writeSearchData } from "./gen-search-index.mjs";
 import { generateTrustPages } from "./gen-trust-pages.mjs";
 import { applyCsp } from "./csp.mjs";
+import { generateKnowledge, knowledgePages } from "./gen-knowledge.mjs";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, "..");
@@ -145,7 +146,8 @@ if (!fs.existsSync(SRC)) {
 }
 
 generateTrustPages();
-writeSearchData();
+const knowledgeModel = await generateKnowledge();
+writeSearchData(knowledgeModel);
 
 const files = walk(SRC);
 // JS first so HTML can stamp ?v= from the built content hashes
@@ -192,6 +194,18 @@ for (const spec of PAGE_SPECS) {
     html = applyCsp(bustLocalScripts(html));
     const outRel = localeOutRel(lang, spec.src);
     const outFile = path.join(ROOT, outRel);
+    ensureDir(outFile);
+    fs.writeFileSync(outFile, BANNER_HTML + html);
+    localeCount += 1;
+  }
+}
+
+// Knowledge pages render every language directly from the content modules (no T dictionary to localize).
+for (const pg of knowledgePages(knowledgeModel)) {
+  for (const lang of LOCALES) {
+    let html = pg.render(lang).replace(/<script>([\s\S]*?)<\/script>/g, (_m, code) => "<script>\n" + lower(code) + "</script>");
+    html = applyCsp(bustLocalScripts(html));
+    const outFile = path.join(ROOT, localeOutRel(lang, pg.srcRel));
     ensureDir(outFile);
     fs.writeFileSync(outFile, BANNER_HTML + html);
     localeCount += 1;
