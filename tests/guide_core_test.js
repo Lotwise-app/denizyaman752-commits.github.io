@@ -168,6 +168,12 @@ function at(day, hour) { return new Date(2026, 10, day, hour, 0, 0).toISOString(
   const s4 = mem();
   const acc = { trades: [{ id: 1 }], orders: [] };
   ok(C.restore({ lotwise: "accounts", version: 1, live: acc, replay: acc }, s4).ok && JSON.parse(s4.getItem("lw_acc_replay")).trades.length === 1, "practice accounts export");
+  ok(s4.getItem("lw_acc_cfd_live") === null, "practice accounts export without CFD part leaves CFD keys alone");
+  const s4b = mem();
+  const cfdAcc = { trades: [{ id: 2, lots: "0.1" }], orders: [] };
+  ok(C.restore({ lotwise: "accounts", version: 1, live: acc, replay: acc, cfd: { live: cfdAcc, replay: cfdAcc } }, s4b).ok
+    && JSON.parse(s4b.getItem("lw_acc_cfd_live")).trades[0].lots === "0.1" && JSON.parse(s4b.getItem("lw_acc_live")).trades[0].id === 1, "practice accounts export with CFD accounts (v3.1.0)");
+  ok(C.hasUserData(mem({ lw_acc_cfd_replay: JSON.stringify(cfdAcc) })), "CFD practice trades count as user data");
   const s5 = mem();
   ok(C.restore({ completed: { "1.1": true }, stageTests: { 1: { passed: true } } }, s5).ok, "bare learn progress object");
   eq(C.detectKind({ foo: 1 }), null, "unknown file rejected");

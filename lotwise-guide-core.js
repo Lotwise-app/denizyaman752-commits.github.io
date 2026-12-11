@@ -217,6 +217,7 @@ var LotwiseGuideCore = (function() {
   }
   var BACKUP_KIND = "lotwise-backup";
   var EXCLUDE = ["lw_binance_blocked", "lw_install_dismiss_until", "lw_backup_snooze"];
+  var ACC_KEYS = ["lw_acc_live", "lw_acc_replay", "lw_acc_cfd_live", "lw_acc_cfd_replay"];
   function isDataKey(k) {
     if (typeof k !== "string" || !/^(lw_|tc_)/.test(k)) return false;
     if (/^lw_sample/.test(k) || /^lw_ex_blocked_/.test(k)) return false;
@@ -311,6 +312,10 @@ var LotwiseGuideCore = (function() {
     } else if (kind === "accounts") {
       put("lw_acc_live", JSON.stringify(obj.live));
       put("lw_acc_replay", JSON.stringify(obj.replay));
+      if (obj.cfd && isAccount(obj.cfd.live) && isAccount(obj.cfd.replay)) {
+        put("lw_acc_cfd_live", JSON.stringify(obj.cfd.live));
+        put("lw_acc_cfd_replay", JSON.stringify(obj.cfd.replay));
+      }
     } else if (kind === "plan") {
       put("lw_learn_plan", obj.plan);
     } else if (kind === "learn") {
@@ -330,7 +335,7 @@ var LotwiseGuideCore = (function() {
     if (!storage) return false;
     var j = parseJSON(storage.getItem("lw_journal"));
     if (j && Array.isArray(j.trades) && j.trades.length) return true;
-    var acc = ["lw_acc_live", "lw_acc_replay"].some(function(k) {
+    var acc = ACC_KEYS.some(function(k) {
       var a = parseJSON(storage.getItem(k));
       return a && Array.isArray(a.trades) && a.trades.length > 0;
     });
@@ -410,7 +415,7 @@ var LotwiseGuideCore = (function() {
   }
   function derivedSteps(storage) {
     var d = {};
-    ["lw_acc_live", "lw_acc_replay"].forEach(function(k) {
+    ACC_KEYS.forEach(function(k) {
       var a = parseJSON(storage.getItem(k));
       if (a && Array.isArray(a.trades) && a.trades.some(function(t) {
         return t && t.sl != null && t.sl !== "";
