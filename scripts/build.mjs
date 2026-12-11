@@ -15,6 +15,7 @@ import { fileURLToPath } from "node:url";
 import { LOCALES, PAGE_SPECS, localizeHtml, localeOutRel } from "./localize.mjs";
 import { applyChrome } from "./chrome.mjs";
 import { writeSearchData } from "./gen-search-index.mjs";
+import { generateTrustPages } from "./gen-trust-pages.mjs";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, "..");
@@ -142,6 +143,7 @@ if (!fs.existsSync(SRC)) {
   }
 }
 
+generateTrustPages();
 writeSearchData();
 
 const files = walk(SRC);

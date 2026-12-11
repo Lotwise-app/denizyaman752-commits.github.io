@@ -252,3 +252,11 @@ footer a:hover { color: var(--lw-green-soft); }
   *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition: none !important; scroll-behavior: auto !important; }
   .lw-spin { animation: none; border-top-color: var(--lw-green); }
 }
+
+/* v3.2.0 trust pages: "More about Lotwise" block (about, faq, storage, legal, contact, privacy) */
+.lw-trustnav { margin: 22px 0 0; padding: 16px; border: 1px solid var(--lw-border); border-radius: 14px; background: var(--lw-surface-1); }
+.lw-trustnav h2 { margin: 0 0 10px; font-size: 15px; color: var(--lw-grey); }
+.lw-trustnav div { display: flex; flex-wrap: wrap; gap: 8px; }
+.lw-trustnav a { display: inline-flex; align-items: center; min-height: 40px; padding: 0 12px; border: 1px solid var(--lw-border); border-radius: 10px; color: var(--lw-text); font-size: 14px; font-weight: 600; text-decoration: none; }
+.lw-trustnav a:hover { border-color: var(--lw-green); }
+.lw-trustnav a[aria-current="page"] { border-color: var(--lw-green); background: rgba(53, 201, 130, .1); }

@@ -53,6 +53,7 @@
     ".lwg-x{border:1px solid var(--line,#2A3630);background:transparent;color:var(--muted,#A1AAA3);border-radius:8px;min-height:36px;padding:0 12px;cursor:pointer;font:600 13px Inter,system-ui,sans-serif}",
     ".lwg-btn,.lwg-row .btn,.lwg-empty .btn,.lwg-connect .btn,.lwg-notice .btn,.lwg-offer .btn,.lwg-sample-banner .btn{display:inline-flex;align-items:center;justify-content:center;min-height:40px;padding:8px 14px;border-radius:10px;border:1px solid var(--line,#2A3630);background:var(--panel2,#1B2420);color:var(--ink,#E4E8E5);font:600 14px/1.2 Inter,system-ui,sans-serif;text-decoration:none;cursor:pointer;white-space:normal;text-align:center}",
     ".lwg-btn.primary,.lwg-row .btn.primary,.lwg-empty .btn.primary{background:var(--accent,#35C982);border-color:var(--accent,#35C982);color:#101412}",
+    ".lwg-btn.danger{border-color:rgba(239,68,68,.55);color:#FCA5A5}.lwg-btn.danger:hover{background:rgba(239,68,68,.12)}.lwg-md-del{margin-top:14px;padding-top:12px;border-top:1px solid var(--line,#2A3630)}",
     ".lwg-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px}",
     ".lwg-muted{color:var(--muted,#A1AAA3);font-size:14px}",
     ".lwg-search-in{width:100%;min-height:44px;border-radius:10px;border:1px solid var(--line,#2A3630);background:#101412;color:var(--ink,#E4E8E5);padding:8px 12px;font:16px Inter,system-ui,sans-serif}",
@@ -303,6 +304,7 @@
       '<div class="lwg-row">' + (lvl ? '<span class="lwg-muted">' + esc(T("mdLevel", { level: levelName(lvl) })) + "</span>" : "") +
       '<a class="lwg-btn" href="' + esc(href("?level=1")) + '">' + esc(T("expChange")) + "</a>" +
       (cl.hidden ? '<a class="lwg-btn" id="lwgMdSteps" href="' + esc(href("?steps=1")) + '">' + esc(T("mdShowChecklist")) + "</a>" : "") + "</div>" +
+      '<div class="lwg-row lwg-md-del"><button type="button" class="lwg-btn danger" id="lwgMdDelete">' + esc(T("mdDelete")) + '</button><span class="lwg-muted">' + esc(T("mdDeleteHint")) + "</span></div>" +
       (LS && C.hasSample(LS) ? '<div class="lwg-sample-banner"><span>' + esc(T("mdSample")) + '</span><button type="button" class="btn" id="lwgMdRmSample">' + esc(T("sampleRemove")) + "</button></div>" : "");
     var m = modal("lwgMyData", T("mdTitle"), body);
     var msg = $("#lwgMdMsg", m.box);
@@ -329,6 +331,12 @@
     });
     var rm = $("#lwgMdRmSample", m.box);
     if (rm) rm.addEventListener("click", function () { C.removeSample(LS); msg.textContent = T("sampleRemoved"); setTimeout(function () { location.reload(); }, 600); });
+    $("#lwgMdDelete", m.box).addEventListener("click", function () {
+      if (!LS || !window.confirm(T("mdDeleteConfirm"))) return;
+      var n = C.wipeAll(LS);
+      msg.textContent = T("mdDeleted", { n: n });
+      setTimeout(function () { location.reload(); }, 900);
+    });
     var st = $("#lwgMdSteps", m.box);
     if (st) st.addEventListener("click", function () { C.setHidden(LS, false); });
   }

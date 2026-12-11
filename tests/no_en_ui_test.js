@@ -20,6 +20,10 @@ const PAGES = [
   path.join("kontakt", "index.html"),
   path.join("datenschutz", "index.html"),
   path.join("pro", "index.html"),
+  path.join("about", "index.html"),
+  path.join("faq", "index.html"),
+  path.join("storage", "index.html"),
+  path.join("legal", "index.html"),
 ];
 
 const BANNED = [

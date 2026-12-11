@@ -30,8 +30,10 @@ header{border-bottom:1px solid var(--line);padding:22px 0}
 main{padding:36px 0 48px}
 h1{font-size:clamp(28px,4vw,40px);margin:0 0 12px;letter-spacing:-.01em}
 .lead{color:var(--muted);margin:0 0 28px}
-h2{font-size:18px;margin:26px 0 8px}
-p{color:var(--muted);margin:0 0 12px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px;margin-bottom:14px}
+.card h2{font-size:18px;margin:0 0 8px}
+.card p{color:var(--muted);margin:0 0 12px}
+.card p:last-child{margin-bottom:0}
 main a,.ink-link{color:var(--ink);font-weight:600;text-decoration:none}
 main a:hover,.ink-link:hover{text-decoration:underline}
 footer{border-top:1px solid var(--line);padding:22px 0 40px;color:var(--muted);font-size:14px}
@@ -56,29 +58,44 @@ footer a{color:var(--ink)}
   <h1 data-i18n="title">Privacy</h1>
   <p class="lead" data-i18n="lead">Short and plain. Lotwise is a static site. We do not run a backend that receives your trades.</p>
 
-  <h2 data-i18n="h1">Hosting</h2>
-  <p data-i18n="p1">The site is hosted on GitHub Pages. GitHub may store technical logs (including IP addresses) according to GitHub’s own policies.</p>
-
-  <h2 data-i18n="h2">Market data</h2>
-  <p data-i18n="p2">Price and market data are fetched directly from your browser to Binance, OKX, Bybit and others. Your IP address is sent to those exchanges as part of the request. Lotwise does not proxy or store that traffic.</p>
-
-  <h2 data-i18n="h3">Journal and paper trading</h2>
-  <p data-i18n="p3">Journal entries and paper-trading state stay only in your browser (localStorage). They are not sent to us.</p>
-
-  <h2 data-i18n="h4">Cookies, tracking, login</h2>
-  <p data-i18n="p4">No cookies for tracking, no analytics pixels, no account login.</p>
-
-  <h2 id="hChat" data-i18n="hChat">Live chat</h2>
-  <p id="pChat" data-i18n="pChat">Optional live chat is provided by tawk.to. The chat script loads only after you click Chat and confirm. Your IP address and chat messages are then sent to tawk.to, which may set cookies.</p>
-  <h2 data-i18n="hNews">News headlines</h2>
-  <p data-i18n="pNews">News headlines are loaded from a JSON file hosted with this site on GitHub (updated by a scheduled GitHub Action from public RSS feeds). Lotwise stores only titles, source names, links, times, language and topics — not article text or images. When you click a headline you leave Lotwise and visit the publisher’s website.</p>
-  <h2 data-i18n="hTeacher">Teacher mode (tasks and results)</h2>
-  <p data-i18n="pTeacher">A task is stored only inside its link (compressed text, no server). Student practice for a task is saved in localStorage on the student's device, in a separate account. A result leaves the device only when the student downloads the file or copies the code and sends it to the teacher personally (for example by e-mail or school chat). The teacher page reads result files only in the browser – nothing is uploaded. The student's name is whatever the student types in; use a first name or initials. The checksum in a result only shows accidental changes; it is not protection against cheating. For the detail chart, the teacher's browser loads public candles from the exchange, like the practice page.</p>
-  <h2 id="hFx" data-i18n="hFx">Exchange rates for “My currency”</h2>
-  <p data-i18n="pFx">If you choose your own currency, your browser loads public exchange rates directly: USDT spot prices from Binance (data-api.binance.vision) and OKX (www.okx.com), and as a fallback ECB reference rates via Frankfurter (api.frankfurter.dev). Your IP address is sent to these services as part of the request; no API key, no account. Rates are kept for 10 minutes in sessionStorage, your choice in localStorage. With “Show USDT only” no rates are loaded. Conversions are approximate – all calculations stay in USDT.</p>
-  <h2 data-i18n="h5">Contact</h2>
-  <p data-i18n="p5">Same channels as on the contact page: GitHub Issues, Fiverr and the optional chat. No phone number, no postal address.</p>
-  <p><a class="ink-link" href="../kontakt/" data-i18n="toContact">Go to Contact →</a></p>
+  <section class="card">
+    <h2 data-i18n="h1">Hosting</h2>
+    <p data-i18n="p1">The site is hosted on GitHub Pages. GitHub may store technical logs (including IP addresses) according to GitHub’s own policies.</p>
+  </section>
+  <section class="card">
+    <h2 data-i18n="h2">Market data</h2>
+    <p data-i18n="p2">Price and market data are fetched directly from your browser to Binance, OKX, Bybit and others. Your IP address is sent to those exchanges as part of the request. Lotwise does not proxy or store that traffic.</p>
+  </section>
+  <section class="card">
+    <h2 data-i18n="h3">Journal and paper trading</h2>
+    <p data-i18n="p3">Journal entries and paper-trading state stay only in your browser (localStorage). They are not sent to us.</p>
+  </section>
+  <section class="card">
+    <h2 data-i18n="h4">Cookies, tracking, login</h2>
+    <p data-i18n="p4">No cookies for tracking, no analytics pixels, no account login.</p>
+  </section>
+  <section class="card">
+    <h2 id="hChat" data-i18n="hChat">Live chat</h2>
+    <p id="pChat" data-i18n="pChat">Optional live chat is provided by tawk.to. The chat script loads only after you click Chat and confirm. Your IP address and chat messages are then sent to tawk.to, which may set cookies.</p>
+  </section>
+  <section class="card">
+    <h2 data-i18n="hNews">News headlines</h2>
+    <p data-i18n="pNews">News headlines are loaded from a JSON file hosted with this site on GitHub (updated by a scheduled GitHub Action from public RSS feeds). Lotwise stores only titles, source names, links, times, language and topics — not article text or images. When you click a headline you leave Lotwise and visit the publisher’s website.</p>
+  </section>
+  <section class="card">
+    <h2 data-i18n="hTeacher">Teacher mode (tasks and results)</h2>
+    <p data-i18n="pTeacher">A task is stored only inside its link (compressed text, no server). Student practice for a task is saved in localStorage on the student's device, in a separate account. A result leaves the device only when the student downloads the file or copies the code and sends it to the teacher personally (for example by e-mail or school chat). The teacher page reads result files only in the browser – nothing is uploaded. The student's name is whatever the student types in; use a first name or initials. The checksum in a result only shows accidental changes; it is not protection against cheating. For the detail chart, the teacher's browser loads public candles from the exchange, like the practice page.</p>
+  </section>
+  <section class="card">
+    <h2 id="hFx" data-i18n="hFx">Exchange rates for “My currency”</h2>
+    <p data-i18n="pFx">If you choose your own currency, your browser loads public exchange rates directly: USDT spot prices from Binance (data-api.binance.vision) and OKX (www.okx.com), and as a fallback ECB reference rates via Frankfurter (api.frankfurter.dev). Your IP address is sent to these services as part of the request; no API key, no account. Rates are kept for 10 minutes in sessionStorage, your choice in localStorage. With “Show USDT only” no rates are loaded. Conversions are approximate – all calculations stay in USDT.</p>
+  </section>
+  <section class="card">
+    <h2 data-i18n="h5">Contact</h2>
+    <p data-i18n="p5">Same channels as on the contact page: GitHub Issues, Fiverr and the optional chat. No phone number, no postal address.</p>
+    <p><a class="ink-link" href="../kontakt/" data-i18n="toContact">Go to Contact →</a></p>
+  </section>
+  <!--LW_TRUSTNAV-->
 </main>
 <footer>
   <div class="wrap">

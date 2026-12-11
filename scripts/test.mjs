@@ -110,6 +110,10 @@ function snapshotBuilt() {
       path.join("datenschutz", "index.html"),
       path.join("pro", "index.html"),
       path.join("brokers", "index.html"),
+      path.join("about", "index.html"),
+      path.join("faq", "index.html"),
+      path.join("storage", "index.html"),
+      path.join("legal", "index.html"),
     ];
     for (const sub of subs) {
       const rel = path.join(lang, sub);
@@ -224,6 +228,22 @@ function checkLocalePages() {
     path.join("de", "brokers", "index.html"),
     path.join("ar", "brokers", "index.html"),
     path.join("tr", "brokers", "index.html"),
+    path.join("about", "index.html"),
+    path.join("de", "about", "index.html"),
+    path.join("ar", "about", "index.html"),
+    path.join("pt", "about", "index.html"),
+    path.join("faq", "index.html"),
+    path.join("de", "faq", "index.html"),
+    path.join("ar", "faq", "index.html"),
+    path.join("pt", "faq", "index.html"),
+    path.join("storage", "index.html"),
+    path.join("de", "storage", "index.html"),
+    path.join("ar", "storage", "index.html"),
+    path.join("pt", "storage", "index.html"),
+    path.join("legal", "index.html"),
+    path.join("de", "legal", "index.html"),
+    path.join("ar", "legal", "index.html"),
+    path.join("pt", "legal", "index.html"),
   ];
   for (const rel of need) {
     const full = path.join(ROOT, rel);
