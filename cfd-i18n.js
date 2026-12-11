@@ -1,6 +1,11 @@
 /* Generated from src/ – do not edit, run npm run build */
 var LOTWISE_CFD_I18N = {
   en: {
+    unitOne_pip: "pip",
+    unitOne_point: "point",
+    perLot: "{v} per lot",
+    priceFail: "Reference price could not be loaded \u2013 enter the price yourself.",
+    stopOutLevel: "{n} % margin level",
     refLabel: "Reference price ({src}), not your broker's feed \u2013 spread and commission are simulated from the broker profile",
     notAffiliated: "Lotwise is not affiliated with any broker. No real orders, no account access.",
     notVerified: "not verified",
@@ -124,11 +129,16 @@ var LOTWISE_CFD_I18N = {
     searchPh: "Search symbol (e.g. EURUSD, gold, Tesla)",
     searchLabel: "Symbol search",
     searchNone: "No symbol found",
-    searchCfd: "CFD \xB7 {n} brokers",
-    searchCrypto: "Crypto \xB7 {n} exchanges",
+    searchCfd: "CFD \xB7 brokers: {n}",
+    searchCrypto: "Crypto \xB7 exchanges: {n}",
     days: ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"]
   },
   de: {
+    unitOne_pip: "Pip",
+    unitOne_point: "Punkt",
+    perLot: "{v} pro Lot",
+    priceFail: "Referenzkurs konnte nicht geladen werden \u2013 trag den Preis selbst ein.",
+    stopOutLevel: "{n} % Margin-Level",
     refLabel: "Referenzkurs (Quelle {src}), nicht der Feed deines Brokers \u2013 Spread/Kommission werden nach Broker-Profil simuliert",
     notAffiliated: "Lotwise ist mit keinem Broker verbunden. Keine echten Orders, kein Kontozugriff.",
     notVerified: "nicht verifiziert",
@@ -252,11 +262,16 @@ var LOTWISE_CFD_I18N = {
     searchPh: "Symbol suchen (z. B. EURUSD, Gold, Tesla)",
     searchLabel: "Symbolsuche",
     searchNone: "Kein Symbol gefunden",
-    searchCfd: "CFD \xB7 {n} Broker",
-    searchCrypto: "Krypto \xB7 {n} B\xF6rsen",
+    searchCfd: "CFD \xB7 Broker: {n}",
+    searchCrypto: "Krypto \xB7 B\xF6rsen: {n}",
     days: ["So", "Mo", "Di", "Mi", "Do", "Fr", "Sa"]
   },
   tr: {
+    unitOne_pip: "pip",
+    unitOne_point: "puan",
+    perLot: "lot ba\u015F\u0131na {v}",
+    priceFail: "Referans fiyat y\xFCklenemedi \u2013 fiyat\u0131 kendin gir.",
+    stopOutLevel: "%{n} marjin seviyesi",
     refLabel: "Referans fiyat ({src}), arac\u0131 kurumunun fiyat ak\u0131\u015F\u0131 de\u011Fil \u2013 spread ve komisyon arac\u0131 kurum profiline g\xF6re sim\xFCle edilir",
     notAffiliated: "Lotwise hi\xE7bir arac\u0131 kurumla ba\u011Flant\u0131l\u0131 de\u011Fildir. Ger\xE7ek emir yok, hesap eri\u015Fimi yok.",
     notVerified: "do\u011Frulanmad\u0131",
@@ -380,11 +395,16 @@ var LOTWISE_CFD_I18N = {
     searchPh: "Sembol ara (\xF6r. EURUSD, alt\u0131n, Tesla)",
     searchLabel: "Sembol arama",
     searchNone: "Sembol bulunamad\u0131",
-    searchCfd: "CFD \xB7 {n} arac\u0131 kurum",
-    searchCrypto: "Kripto \xB7 {n} borsa",
+    searchCfd: "CFD \xB7 arac\u0131 kurum: {n}",
+    searchCrypto: "Kripto \xB7 borsa: {n}",
     days: ["Paz", "Pzt", "Sal", "\xC7ar", "Per", "Cum", "Cmt"]
   },
   ar: {
+    unitOne_pip: "\u0646\u0642\u0637\u0629 (pip)",
+    unitOne_point: "\u0646\u0642\u0637\u0629",
+    perLot: "{v} \u0644\u0643\u0644 \u0644\u0648\u062A",
+    priceFail: "\u062A\u0639\u0630\u0651\u0631 \u062A\u062D\u0645\u064A\u0644 \u0627\u0644\u0633\u0639\u0631 \u0627\u0644\u0645\u0631\u062C\u0639\u064A \u2013 \u0623\u062F\u062E\u0644 \u0627\u0644\u0633\u0639\u0631 \u0628\u0646\u0641\u0633\u0643.",
+    stopOutLevel: "\u0645\u0633\u062A\u0648\u0649 \u0627\u0644\u0647\u0627\u0645\u0634 {n} %",
     refLabel: "\u0633\u0639\u0631 \u0645\u0631\u062C\u0639\u064A ({src})\u060C \u0648\u0644\u064A\u0633 \u0633\u0639\u0631 \u0627\u0644\u0648\u0633\u064A\u0637 \u0627\u0644\u062E\u0627\u0635 \u0628\u0643 \u2013 \u064A\u064F\u062D\u0627\u0643\u0649 \u0627\u0644\u0633\u0628\u0631\u064A\u062F \u0648\u0627\u0644\u0639\u0645\u0648\u0644\u0629 \u062D\u0633\u0628 \u0645\u0644\u0641 \u0627\u0644\u0648\u0633\u064A\u0637",
     notAffiliated: "Lotwise \u063A\u064A\u0631 \u0645\u0631\u062A\u0628\u0637 \u0628\u0623\u064A \u0648\u0633\u064A\u0637. \u0644\u0627 \u0623\u0648\u0627\u0645\u0631 \u062D\u0642\u064A\u0642\u064A\u0629 \u0648\u0644\u0627 \u0648\u0635\u0648\u0644 \u0625\u0644\u0649 \u0627\u0644\u062D\u0633\u0627\u0628.",
     notVerified: "\u063A\u064A\u0631 \u0645\u064F\u062A\u062D\u0642\u064E\u0651\u0642 \u0645\u0646\u0647",
@@ -508,11 +528,16 @@ var LOTWISE_CFD_I18N = {
     searchPh: "\u0627\u0628\u062D\u062B \u0639\u0646 \u0631\u0645\u0632 (\u0645\u062B\u0644 EURUSD\u060C \u0627\u0644\u0630\u0647\u0628\u060C Tesla)",
     searchLabel: "\u0627\u0644\u0628\u062D\u062B \u0639\u0646 \u0631\u0645\u0632",
     searchNone: "\u0644\u0645 \u064A\u064F\u0639\u062B\u0631 \u0639\u0644\u0649 \u0631\u0645\u0632",
-    searchCfd: "CFD \xB7 {n} \u0648\u0633\u0637\u0627\u0621",
-    searchCrypto: "\u0639\u0645\u0644\u0627\u062A \u0631\u0642\u0645\u064A\u0629 \xB7 {n} \u0645\u0646\u0635\u0627\u062A",
+    searchCfd: "CFD \xB7 \u0627\u0644\u0648\u0633\u0637\u0627\u0621: {n}",
+    searchCrypto: "\u0639\u0645\u0644\u0627\u062A \u0631\u0642\u0645\u064A\u0629 \xB7 \u0627\u0644\u0645\u0646\u0635\u0627\u062A: {n}",
     days: ["\u0627\u0644\u0623\u062D\u062F", "\u0627\u0644\u0627\u062B\u0646\u064A\u0646", "\u0627\u0644\u062B\u0644\u0627\u062B\u0627\u0621", "\u0627\u0644\u0623\u0631\u0628\u0639\u0627\u0621", "\u0627\u0644\u062E\u0645\u064A\u0633", "\u0627\u0644\u062C\u0645\u0639\u0629", "\u0627\u0644\u0633\u0628\u062A"]
   },
   es: {
+    unitOne_pip: "pip",
+    unitOne_point: "punto",
+    perLot: "{v} por lote",
+    priceFail: "No se pudo cargar el precio de referencia \u2013 escribe el precio t\xFA mismo.",
+    stopOutLevel: "nivel de margen {n} %",
     refLabel: "Precio de referencia ({src}), no el feed de tu br\xF3ker \u2013 el spread y la comisi\xF3n se simulan seg\xFAn el perfil del br\xF3ker",
     notAffiliated: "Lotwise no est\xE1 afiliado a ning\xFAn br\xF3ker. Sin \xF3rdenes reales, sin acceso a cuentas.",
     notVerified: "no verificado",
@@ -636,11 +661,16 @@ var LOTWISE_CFD_I18N = {
     searchPh: "Buscar s\xEDmbolo (p. ej. EURUSD, oro, Tesla)",
     searchLabel: "B\xFAsqueda de s\xEDmbolo",
     searchNone: "No se encontr\xF3 ning\xFAn s\xEDmbolo",
-    searchCfd: "CFD \xB7 {n} br\xF3kers",
-    searchCrypto: "Cripto \xB7 {n} exchanges",
+    searchCfd: "CFD \xB7 br\xF3kers: {n}",
+    searchCrypto: "Cripto \xB7 exchanges: {n}",
     days: ["dom", "lun", "mar", "mi\xE9", "jue", "vie", "s\xE1b"]
   },
   ru: {
+    unitOne_pip: "\u043F\u0438\u043F\u0441",
+    unitOne_point: "\u043F\u0443\u043D\u043A\u0442",
+    perLot: "{v} \u0437\u0430 \u043B\u043E\u0442",
+    priceFail: "\u041D\u0435 \u0443\u0434\u0430\u043B\u043E\u0441\u044C \u0437\u0430\u0433\u0440\u0443\u0437\u0438\u0442\u044C \u0440\u0435\u0444\u0435\u0440\u0435\u043D\u0441\u043D\u0443\u044E \u0446\u0435\u043D\u0443 \u2013 \u0432\u0432\u0435\u0434\u0438 \u0446\u0435\u043D\u0443 \u0441\u0430\u043C.",
+    stopOutLevel: "\u0443\u0440\u043E\u0432\u0435\u043D\u044C \u043C\u0430\u0440\u0436\u0438 {n} %",
     refLabel: "\u0421\u043F\u0440\u0430\u0432\u043E\u0447\u043D\u0430\u044F \u0446\u0435\u043D\u0430 ({src}), \u0430 \u043D\u0435 \u043F\u043E\u0442\u043E\u043A \u043A\u043E\u0442\u0438\u0440\u043E\u0432\u043E\u043A \u0432\u0430\u0448\u0435\u0433\u043E \u0431\u0440\u043E\u043A\u0435\u0440\u0430 \u2013 \u0441\u043F\u0440\u0435\u0434 \u0438 \u043A\u043E\u043C\u0438\u0441\u0441\u0438\u044F \u043C\u043E\u0434\u0435\u043B\u0438\u0440\u0443\u044E\u0442\u0441\u044F \u043F\u043E \u043F\u0440\u043E\u0444\u0438\u043B\u044E \u0431\u0440\u043E\u043A\u0435\u0440\u0430",
     notAffiliated: "Lotwise \u043D\u0435 \u0441\u0432\u044F\u0437\u0430\u043D \u043D\u0438 \u0441 \u043E\u0434\u043D\u0438\u043C \u0431\u0440\u043E\u043A\u0435\u0440\u043E\u043C. \u041D\u0438\u043A\u0430\u043A\u0438\u0445 \u0440\u0435\u0430\u043B\u044C\u043D\u044B\u0445 \u043E\u0440\u0434\u0435\u0440\u043E\u0432, \u043D\u0438\u043A\u0430\u043A\u043E\u0433\u043E \u0434\u043E\u0441\u0442\u0443\u043F\u0430 \u043A \u0441\u0447\u0451\u0442\u0443.",
     notVerified: "\u043D\u0435 \u043F\u0440\u043E\u0432\u0435\u0440\u0435\u043D\u043E",
@@ -769,6 +799,11 @@ var LOTWISE_CFD_I18N = {
     days: ["\u0412\u0441", "\u041F\u043D", "\u0412\u0442", "\u0421\u0440", "\u0427\u0442", "\u041F\u0442", "\u0421\u0431"]
   },
   pt: {
+    unitOne_pip: "pip",
+    unitOne_point: "ponto",
+    perLot: "{v} por lote",
+    priceFail: "N\xE3o foi poss\xEDvel carregar o pre\xE7o de refer\xEAncia \u2013 digite o pre\xE7o voc\xEA mesmo.",
+    stopOutLevel: "n\xEDvel de margem {n} %",
     refLabel: "Pre\xE7o de refer\xEAncia ({src}), n\xE3o o feed da sua corretora \u2013 spread e comiss\xE3o s\xE3o simulados pelo perfil da corretora",
     notAffiliated: "A Lotwise n\xE3o tem v\xEDnculo com nenhuma corretora. Sem ordens reais, sem acesso \xE0 conta.",
     notVerified: "n\xE3o verificado",
@@ -892,8 +927,8 @@ var LOTWISE_CFD_I18N = {
     searchPh: "Buscar s\xEDmbolo (ex.: EURUSD, ouro, Tesla)",
     searchLabel: "Busca de s\xEDmbolo",
     searchNone: "Nenhum s\xEDmbolo encontrado",
-    searchCfd: "CFD \xB7 {n} corretoras",
-    searchCrypto: "Cripto \xB7 {n} exchanges",
+    searchCfd: "CFD \xB7 corretoras: {n}",
+    searchCrypto: "Cripto \xB7 exchanges: {n}",
     days: ["dom", "seg", "ter", "qua", "qui", "sex", "s\xE1b"]
   }
 };

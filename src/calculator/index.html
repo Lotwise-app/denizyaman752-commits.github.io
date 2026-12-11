@@ -161,6 +161,19 @@ button.group{display:flex;align-items:center;gap:8px;width:100%;background:none;
 .fxbox .row{padding:5px 0;font-size:14px}
 .fxbox .row:last-child{border-bottom:0}
 .fxnote{margin:4px 0 0}
+#cfdPanel .cfd-lead{margin:0 0 16px;color:var(--muted);font-size:15px;max-width:760px}
+#cfdPanel .cfd-lead b{color:var(--ink);font-size:17px}
+#cfdPanel .cfd-check{grid-column:1/-1;display:flex;gap:8px;align-items:center;font-size:14px;color:var(--muted);min-height:44px}
+#cfdPanel .cfd-check input{width:20px;height:20px}
+#cfdPanel .cfd-entry{grid-column:1/-1}
+#cfdPanel .cfd-msg{font-size:13px;color:var(--muted);margin:10px 0 0;min-height:1em}
+#cfdPanel .cfd-notes{margin-top:14px;font-size:13px;color:var(--muted)}
+#cfdPanel .cfd-notes p{margin:0 0 6px;overflow-wrap:anywhere}
+#cfdPanel .cfd-notes a{color:var(--ink)}
+#cfdPanel .cfd-links{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;margin:14px 0 0}
+#cfdPanel .cfd-links a.tbtn{text-decoration:none;display:inline-flex;align-items:center;min-height:44px;border-color:var(--accent)}
+#cfdPanel .cfd-links a:not(.tbtn){color:var(--ink);font-size:14px}
+#cfdPanel .row span:last-child{white-space:normal}
 </style>
 <main class="wrap">
   <ol class="steps"><li data-i18n="s1">Choose pair and account size</li><li data-i18n="s2">Set risk in % or USDT</li><li data-i18n="s3">Enter entry and stop-loss</li><li data-i18n="s4">Read off position size</li></ol>
@@ -169,8 +182,10 @@ button.group{display:flex;align-items:center;gap:8px;width:100%;background:none;
     <button role="tab" id="tab_pnl" aria-controls="panel" data-tab="pnl" aria-selected="false" tabindex="-1" data-i18n="tabPnl">Trade PnL</button>
     <button role="tab" id="tab_be" aria-controls="panel" data-tab="be" aria-selected="false" tabindex="-1" data-i18n="tabBe">Break-even</button>
     <button role="tab" id="tab_pro" aria-controls="proPanel" data-tab="pro" aria-selected="false" tabindex="-1" data-i18n="tabPro">Pro tools</button>
+    <button role="tab" id="tab_cfd" aria-controls="cfdPanel" data-tab="cfd" aria-selected="false" tabindex="-1">CFD / Forex</button>
   </div>
   <div role="tabpanel" id="proPanel" aria-labelledby="tab_pro" hidden></div>
+  <div role="tabpanel" id="cfdPanel" aria-labelledby="tab_cfd" hidden></div>
 
   <div class="grid" role="tabpanel" id="panel" aria-labelledby="tab_ps">
     <form class="card" id="form" autocomplete="off" onsubmit="return false">
@@ -2821,16 +2836,22 @@ $("#copyBtn").addEventListener("click", () => {
          try { document.execCommand("copy"); done(); } catch (err) {} document.body.removeChild(ta); }
 });
 document.querySelectorAll(".tabs button").forEach(b => b.addEventListener("click", () => {
-  const isPro = b.dataset.tab === "pro";
+  const isPro = b.dataset.tab === "pro", isCfd = b.dataset.tab === "cfd";
   document.querySelectorAll(".tabs button").forEach(x => { x.setAttribute("aria-selected", x === b); x.tabIndex = x === b ? 0 : -1; });
-  $("#panel").hidden = isPro;
+  $("#panel").hidden = isPro || isCfd;
   $("#proPanel").hidden = !isPro;
+  $("#cfdPanel").hidden = !isCfd;
   if (isPro) {
     if (typeof LotwiseProCalcUI !== "undefined" && LotwiseProCalcUI) LotwiseProCalcUI.show();
     try { history.replaceState(null, "", "#pro"); } catch (e) {}
     return;
   }
-  if (location.hash === "#pro") { try { history.replaceState(null, "", location.pathname + location.search); } catch (e) {} }
+  if (isCfd) {
+    if (typeof LotwiseCfdCalcUI !== "undefined" && LotwiseCfdCalcUI) LotwiseCfdCalcUI.show();
+    try { history.replaceState(null, "", location.pathname + location.search + "#cfd"); } catch (e) {}
+    return;
+  }
+  if (location.hash === "#pro" || location.hash === "#cfd") { try { history.replaceState(null, "", location.pathname + location.search); } catch (e) {} }
   tab = b.dataset.tab;
   $("#panel").setAttribute("aria-labelledby", b.id);
   renderFields(); compute();
@@ -2870,8 +2891,15 @@ if (tab === "ps") { loadPairSpec(pair).finally(() => seedExamplePrices(pair)); }
 <script src="../pro-data.js"></script>
 <script src="../pro-calc.js"></script>
 <script src="../pro-calc-ui.js"></script>
+<script src="../brokers-data.js"></script>
+<script src="../cfd-math.js"></script>
+<script src="../refdata.js"></script>
+<script src="../cfd-i18n.js"></script>
+<script src="../cfd-calc-ui.js"></script>
 <script>
+if (typeof LotwiseCfdCalcUI !== "undefined" && LotwiseCfdCalcUI) { const cb = document.getElementById("tab_cfd"); if (cb) cb.textContent = LotwiseCfdCalcUI.label(); }
 if (location.hash === "#pro") { const pb = document.getElementById("tab_pro"); if (pb) pb.click(); }
+else if (location.hash === "#cfd") { const cb = document.getElementById("tab_cfd"); if (cb) cb.click(); }
 </script>
 
 <script src="../lotwise-lang.js"></script>

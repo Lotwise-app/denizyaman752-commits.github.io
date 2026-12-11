@@ -136,6 +136,10 @@ def run_v310(pw, BASE, check, route_apis, hyperliquid, FAKE_WS, art_dir=None):
         if art_dir:
             pg.screenshot(path=f"{art_dir}/{name}.png", full_page=full)
 
+    def shot_el(pg, sel, name):
+        if art_dir:
+            pg.locator(sel).screenshot(path=f"{art_dir}/{name}.png")
+
     def wait_live(pg, timeout=15000):
         pg.wait_for_function("document.getElementById('status').textContent.indexOf('Live') === 0 || /Canlı|مباشر|En vivo|Онлайн|Ao vivo/.test(document.getElementById('status').textContent)", timeout=timeout)
 
@@ -218,8 +222,13 @@ def run_v310(pw, BASE, check, route_apis, hyperliquid, FAKE_WS, art_dir=None):
     mid = pg.evaluate("chart.data[chart.data.length-1].c")
     pg.fill("#osl", f"{mid - 0.0020:.5f}"); pg.fill("#otp", f"{mid + 0.0040:.5f}")
     pg.click("#osize"); pg.wait_for_timeout(100)
+    pg.evaluate("document.getElementById('orderCard').scrollIntoView({block:'start'})"); pg.wait_for_timeout(150)
+    shot(pg, "v310-cfd-paper-trade-spread-390")
     pg.click("[data-side=LONG]"); pg.click("#oplace"); pg.wait_for_timeout(200)
-    shot(pg, "v310-cfd-paper-trade-spread-390", full=True)
+    pg.evaluate("document.getElementById('posCard').scrollIntoView({block:'start'})"); pg.wait_for_timeout(150)
+    shot(pg, "v310-cfd-paper-position-390")
+    pg.evaluate("document.getElementById('cfdBar').scrollIntoView({block:'start'})"); pg.wait_for_timeout(150)
+    shot(pg, "v310-cfd-paper-trade-info-390")
     push_tick(pg, "EURUSD", round(mid - 0.00202, 5), mid)
     tr = pg.evaluate("acc.live.trades[acc.live.trades.length-1] || null")
     check(tr is not None and tr.get("reason") == "SL", f"v310 SL: stop-loss filled on a live tick ({tr and tr.get('reason')})")
@@ -287,7 +296,8 @@ def run_v310(pw, BASE, check, route_apis, hyperliquid, FAKE_WS, art_dir=None):
         if not pos:
             ctx.close(); continue
         if sym == "EURUSD":
-            shot(pg, "v310-replay-fx-390", full=True)
+            pg.evaluate("document.getElementById('chart').scrollIntoView({block:'start'})"); pg.wait_for_timeout(150)
+            shot(pg, "v310-replay-fx-390")
         snap = pg.evaluate("JSON.stringify(acc.replay)")
         pg.click("#rstep"); pg.wait_for_timeout(60); pg.click("#rback"); pg.wait_for_timeout(60)
         check(pg.evaluate("JSON.stringify(acc.replay)") == snap, f"v310 replay {sym}: back restores the account")
@@ -296,6 +306,64 @@ def run_v310(pw, BASE, check, route_apis, hyperliquid, FAKE_WS, art_dir=None):
         check(pg.evaluate("localStorage.getItem('lw_acc_cfd_replay') !== null"), f"v310 replay {sym}: CFD replay account stored")
         check(errs == [], f"v310 replay {sym}: no page errors {errs[:2]}")
         ctx.close()
+
+    # —— calculator CFD tab: exact lots for IC Markets EURUSD and XAUUSD, link into practice ——
+    def calc_set(pg, **kv):
+        for k, v in kv.items():
+            sel = f"#cfd_{k}"
+            if pg.evaluate("(s) => document.querySelector(s).tagName", sel) == "SELECT":
+                pg.select_option(sel, v)
+            else:
+                pg.fill(sel, v)
+            pg.wait_for_timeout(60)
+
+    ctx, pg, errs = new_page(390, init="try{localStorage.removeItem('lw_cfd_calc');}catch(e){}")
+    pg.goto(BASE + "/calculator/#cfd", wait_until="domcontentloaded")
+    pg.wait_for_selector("#cfdOut .big", timeout=10000)
+    check(pg.get_attribute("#tab_cfd", "aria-selected") == "true" and pg.is_hidden("#panel"), "v310 calc: #cfd opens the CFD tab, futures panel hidden")
+    calc_set(pg, broker="icmarkets", account="raw", symbol="EURUSD")
+    pg.wait_for_timeout(300)
+    calc_set(pg, balance="10000", riskPct="1", entry="1.08500", stop="1.08300", tp="1.08900")
+    res = pg.evaluate("window.lwgCfdCalc")
+    # 20 pips × 10 USD = 200 USD/lot + spread 0.1 pip (1 USD) + commission 2 × 3.5 USD → 100 / 208 = 0.48 lots
+    check(res and res["lots"] == "0.48", f"v310 calc IC EURUSD: 0.48 lots ({res and res['lots']})")
+    check(res and res["commission"] == "3.36" and res["spreadCost"] == "0.48", f"v310 calc IC EURUSD: commission 3.36, spread 0.48 USD ({res})")
+    out = pg.inner_text("#cfdOut")
+    check("1:30" in out and "R" in out, "v310 calc IC EURUSD: ESMA leverage 1:30 and costs in R shown")
+    href = pg.get_attribute("#cfdOpenTrade", "href")
+    check("from=calc" in href and "ex=icmarkets" in href and "acct=raw" in href and "qty=0.48" in href, f"v310 calc: practice link carries broker, account, lots ({href})")
+    shot_el(pg, "#cfdPanel", "v310-calc-icmarkets-eurusd-390")
+    calc_set(pg, symbol="XAUUSD")
+    pg.wait_for_function("document.getElementById('cfdPriceMsg').textContent.indexOf('Hyperliquid') >= 0", timeout=10000)
+    calc_set(pg, entry="2400.00", stop="2395.00", tp="2410.00")
+    res = pg.evaluate("window.lwgCfdCalc")
+    # 5 USD × 100 oz = 500 USD/lot + commission 7 USD (no published spread) → 100 / 507 = 0.19 lots
+    check(res and res["lots"] == "0.19", f"v310 calc IC XAUUSD: 0.19 lots ({res and res['lots']})")
+    out = pg.inner_text("#cfdOut")
+    check("not verified" in out.lower() or "no published spread" in out.lower(), "v310 calc IC XAUUSD: unverified values flagged")
+    shot_el(pg, "#cfdPanel", "v310-calc-icmarkets-xauusd-390")
+    check(overflow(pg) <= 1, "v310 calc 390px: no overflow")
+    pg.click(f"a#cfdOpenTrade"); wait_live(pg); pg.wait_for_timeout(400)
+    check(pg.input_value("#ex") == "icmarkets" and pg.input_value("#sym") == "XAUUSD" and pg.input_value("#cfdAcct") == "raw"
+          and pg.input_value("#oqty") == "0.19" and pg.input_value("#osl") == "2395.00", "v310 calc → practice: broker, symbol, account, lots and stop prefilled")
+    pg.goto(BASE + "/calculator/", wait_until="domcontentloaded"); pg.wait_for_selector("#fields input")
+    check(pg.get_attribute("#tab_ps", "aria-selected") == "true" and pg.is_visible("#panel"), "v310 calc: futures calculator still the default tab")
+    check(errs == [], f"v310 calc: no page errors {errs[:2]}")
+    ctx.close()
+
+    # —— calculator: EUR account with a JPY pair needs conversion; values stay exact ——
+    ctx, pg, errs = new_page(1440, init="try{localStorage.removeItem('lw_cfd_calc');}catch(e){}")
+    pg.goto(BASE + "/de/calculator/#cfd", wait_until="domcontentloaded")
+    pg.wait_for_selector("#cfdOut .big", timeout=10000)
+    calc_set(pg, broker="pepperstone", account="razor", accCcy="EUR", symbol="USDJPY")
+    pg.wait_for_timeout(400)
+    calc_set(pg, entry="150.000", stop="149.700", tp="150.600")
+    pg.wait_for_function("window.lwgCfdCalc && window.lwgCfdCalc.symbol === 'USDJPY'", timeout=10000)
+    out = pg.inner_text("#cfdOut")
+    check("JPY" in out and "EUR" in out and "Lots" in out, "v310 calc de: USDJPY in EUR account converts and is German")
+    check(pg.inner_text("#tab_cfd").strip() == "CFD / Forex", "v310 calc de: tab label")
+    check(errs == [], f"v310 calc de: no page errors {errs[:2]}")
+    ctx.close()
 
     # —— languages: de/tr/ar CFD texts, RTL, no overflow ——
     for lang, word in (("de", "Referenzkurs"), ("tr", "Referans"), ("ar", "مرجعي")):

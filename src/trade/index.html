@@ -2688,7 +2688,7 @@ function showReplay() {
   if (isCfdEx(replayMeta.ex)) renderCfdInfo();
 }
 function renderReplayInfo() {
-  $("#rinfo").textContent = replay ? t("hidden", { n: replay.remaining() }) + (replayFunding.length ? "" : " · " + t("noFunding")) : t("pickStart");
+  $("#rinfo").textContent = replay ? t("hidden", { n: replay.remaining() }) + (replayFunding.length || isCfdEx(replayMeta && replayMeta.ex) ? "" : " · " + t("noFunding")) : t("pickStart");
   $("#rback").disabled = !replay; $("#rstep").disabled = !replay; $("#rplay").disabled = !replay;
 }
 function replayStep() {

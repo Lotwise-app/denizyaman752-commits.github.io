@@ -1,6 +1,7 @@
 /* Lotwise v3.1.0 – CFD / forex strings in 7 languages (trade page, calculator, symbol search). */
 var LOTWISE_CFD_I18N = {
   en: {
+    unitOne_pip: "pip", unitOne_point: "point", perLot: "{v} per lot", priceFail: "Reference price could not be loaded – enter the price yourself.", stopOutLevel: "{n} % margin level",
     refLabel: "Reference price ({src}), not your broker's feed – spread and commission are simulated from the broker profile",
     notAffiliated: "Lotwise is not affiliated with any broker. No real orders, no account access.",
     notVerified: "not verified",
@@ -110,11 +111,12 @@ var LOTWISE_CFD_I18N = {
     searchPh: "Search symbol (e.g. EURUSD, gold, Tesla)",
     searchLabel: "Symbol search",
     searchNone: "No symbol found",
-    searchCfd: "CFD · {n} brokers",
-    searchCrypto: "Crypto · {n} exchanges",
+    searchCfd: "CFD · brokers: {n}",
+    searchCrypto: "Crypto · exchanges: {n}",
     days: ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"]
   },
   de: {
+    unitOne_pip: "Pip", unitOne_point: "Punkt", perLot: "{v} pro Lot", priceFail: "Referenzkurs konnte nicht geladen werden – trag den Preis selbst ein.", stopOutLevel: "{n} % Margin-Level",
     refLabel: "Referenzkurs (Quelle {src}), nicht der Feed deines Brokers – Spread/Kommission werden nach Broker-Profil simuliert",
     notAffiliated: "Lotwise ist mit keinem Broker verbunden. Keine echten Orders, kein Kontozugriff.",
     notVerified: "nicht verifiziert",
@@ -224,11 +226,12 @@ var LOTWISE_CFD_I18N = {
     searchPh: "Symbol suchen (z. B. EURUSD, Gold, Tesla)",
     searchLabel: "Symbolsuche",
     searchNone: "Kein Symbol gefunden",
-    searchCfd: "CFD · {n} Broker",
-    searchCrypto: "Krypto · {n} Börsen",
+    searchCfd: "CFD · Broker: {n}",
+    searchCrypto: "Krypto · Börsen: {n}",
     days: ["So", "Mo", "Di", "Mi", "Do", "Fr", "Sa"]
   },
   tr: {
+    unitOne_pip: "pip", unitOne_point: "puan", perLot: "lot başına {v}", priceFail: "Referans fiyat yüklenemedi – fiyatı kendin gir.", stopOutLevel: "%{n} marjin seviyesi",
     refLabel: "Referans fiyat ({src}), aracı kurumunun fiyat akışı değil – spread ve komisyon aracı kurum profiline göre simüle edilir",
     notAffiliated: "Lotwise hiçbir aracı kurumla bağlantılı değildir. Gerçek emir yok, hesap erişimi yok.",
     notVerified: "doğrulanmadı",
@@ -338,11 +341,12 @@ var LOTWISE_CFD_I18N = {
     searchPh: "Sembol ara (ör. EURUSD, altın, Tesla)",
     searchLabel: "Sembol arama",
     searchNone: "Sembol bulunamadı",
-    searchCfd: "CFD · {n} aracı kurum",
-    searchCrypto: "Kripto · {n} borsa",
+    searchCfd: "CFD · aracı kurum: {n}",
+    searchCrypto: "Kripto · borsa: {n}",
     days: ["Paz", "Pzt", "Sal", "Çar", "Per", "Cum", "Cmt"]
   },
   ar: {
+    unitOne_pip: "نقطة (pip)", unitOne_point: "نقطة", perLot: "{v} لكل لوت", priceFail: "تعذّر تحميل السعر المرجعي – أدخل السعر بنفسك.", stopOutLevel: "مستوى الهامش {n} %",
     refLabel: "سعر مرجعي ({src})، وليس سعر الوسيط الخاص بك – يُحاكى السبريد والعمولة حسب ملف الوسيط",
     notAffiliated: "Lotwise غير مرتبط بأي وسيط. لا أوامر حقيقية ولا وصول إلى الحساب.",
     notVerified: "غير مُتحقَّق منه",
@@ -452,11 +456,12 @@ var LOTWISE_CFD_I18N = {
     searchPh: "ابحث عن رمز (مثل EURUSD، الذهب، Tesla)",
     searchLabel: "البحث عن رمز",
     searchNone: "لم يُعثر على رمز",
-    searchCfd: "CFD · {n} وسطاء",
-    searchCrypto: "عملات رقمية · {n} منصات",
+    searchCfd: "CFD · الوسطاء: {n}",
+    searchCrypto: "عملات رقمية · المنصات: {n}",
     days: ["الأحد", "الاثنين", "الثلاثاء", "الأربعاء", "الخميس", "الجمعة", "السبت"]
   },
   es: {
+    unitOne_pip: "pip", unitOne_point: "punto", perLot: "{v} por lote", priceFail: "No se pudo cargar el precio de referencia – escribe el precio tú mismo.", stopOutLevel: "nivel de margen {n} %",
     refLabel: "Precio de referencia ({src}), no el feed de tu bróker – el spread y la comisión se simulan según el perfil del bróker",
     notAffiliated: "Lotwise no está afiliado a ningún bróker. Sin órdenes reales, sin acceso a cuentas.",
     notVerified: "no verificado",
@@ -566,11 +571,12 @@ var LOTWISE_CFD_I18N = {
     searchPh: "Buscar símbolo (p. ej. EURUSD, oro, Tesla)",
     searchLabel: "Búsqueda de símbolo",
     searchNone: "No se encontró ningún símbolo",
-    searchCfd: "CFD · {n} brókers",
-    searchCrypto: "Cripto · {n} exchanges",
+    searchCfd: "CFD · brókers: {n}",
+    searchCrypto: "Cripto · exchanges: {n}",
     days: ["dom", "lun", "mar", "mié", "jue", "vie", "sáb"]
   },
   ru: {
+    unitOne_pip: "пипс", unitOne_point: "пункт", perLot: "{v} за лот", priceFail: "Не удалось загрузить референсную цену – введи цену сам.", stopOutLevel: "уровень маржи {n} %",
     refLabel: "Справочная цена ({src}), а не поток котировок вашего брокера – спред и комиссия моделируются по профилю брокера",
     notAffiliated: "Lotwise не связан ни с одним брокером. Никаких реальных ордеров, никакого доступа к счёту.",
     notVerified: "не проверено",
@@ -685,6 +691,7 @@ var LOTWISE_CFD_I18N = {
     days: ["Вс", "Пн", "Вт", "Ср", "Чт", "Пт", "Сб"]
   },
   pt: {
+    unitOne_pip: "pip", unitOne_point: "ponto", perLot: "{v} por lote", priceFail: "Não foi possível carregar o preço de referência – digite o preço você mesmo.", stopOutLevel: "nível de margem {n} %",
     refLabel: "Preço de referência ({src}), não o feed da sua corretora – spread e comissão são simulados pelo perfil da corretora",
     notAffiliated: "A Lotwise não tem vínculo com nenhuma corretora. Sem ordens reais, sem acesso à conta.",
     notVerified: "não verificado",
@@ -794,8 +801,8 @@ var LOTWISE_CFD_I18N = {
     searchPh: "Buscar símbolo (ex.: EURUSD, ouro, Tesla)",
     searchLabel: "Busca de símbolo",
     searchNone: "Nenhum símbolo encontrado",
-    searchCfd: "CFD · {n} corretoras",
-    searchCrypto: "Cripto · {n} exchanges",
+    searchCfd: "CFD · corretoras: {n}",
+    searchCrypto: "Cripto · exchanges: {n}",
     days: ["dom", "seg", "ter", "qua", "qui", "sex", "sáb"]
   }
 };
