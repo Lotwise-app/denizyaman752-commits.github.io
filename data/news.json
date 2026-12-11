@@ -1,7 +1,156 @@
 {
-  "fetchedAt": "2026-12-11T06:29:40.485Z",
+  "fetchedAt": "2026-12-11T08:31:31.109Z",
   "count": 100,
   "items": [
+    {
+      "title": "Bitcoin’de tasfiye dalgası, eski cüzdan hareketleri ve Ethereum balina transferleri",
+      "source": "BTC Haber",
+      "sourceId": "btchaber",
+      "link": "https://www.btchaber.com/bitcoinde-tasfiye-dalgasi-eski-cuzdan-hareketleri-ve-ethereum-balina-transferleri",
+      "publishedAt": "2026-12-11T08:12:34.000Z",
+      "lang": "tr",
+      "topics": [
+        "btc",
+        "eth"
+      ]
+    },
+    {
+      "title": "Bitcoin extends losses as AI financing fears hit Asian stocks",
+      "source": "Cointelegraph",
+      "sourceId": "cointelegraph",
+      "link": "https://cointelegraph.com/markets/bitcoin-losses-ai-financing-fears-asian-stocks?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "publishedAt": "2026-12-11T07:58:36.000Z",
+      "lang": "en",
+      "topics": [
+        "btc"
+      ]
+    },
+    {
+      "title": "Goldpreis startet schwächer – nach größtem Tagesverlust seit sechs Monaten",
+      "source": "Goldreporter",
+      "sourceId": "goldreporter",
+      "link": "https://www.goldreporter.de/goldpreis-am-freitag-schwaecher-nach-groesstem-tagesverlust-seit-sechs-monaten/marktbericht-gold/263752",
+      "publishedAt": "2026-12-11T07:33:27.000Z",
+      "lang": "de",
+      "topics": [
+        "gold"
+      ]
+    },
+    {
+      "title": "Upbit Bu Altcoin’in İşlem Desteğini Sonlandırıyor: Tarih Açıklandı!",
+      "source": "Koin Bülteni",
+      "sourceId": "koinbulteni",
+      "link": "https://koinbulteni.com/upbit-bu-altcoinin-islem-destegini-sonlandiriyor-tarih-aciklandi-10-294740.html",
+      "publishedAt": "2026-12-11T07:29:21.000Z",
+      "lang": "tr",
+      "topics": [
+        "altcoins"
+      ]
+    },
+    {
+      "title": "Gold Bounces Off Demand: Real Recovery or Pause Ahead?",
+      "source": "Investing.com Commodities",
+      "sourceId": "investing-commodities",
+      "link": "https://www.investing.com/analysis/gold-bounces-off-demand-real-recovery-or-pause-ahead-200693373",
+      "publishedAt": "2026-12-11T07:18:00.000Z",
+      "lang": "en",
+      "topics": [
+        "gold"
+      ]
+    },
+    {
+      "title": "Coinbase Beş Altcoin’i Delist Edecek; Biri Yüzde 16 Geriledi!",
+      "source": "Koin Bülteni",
+      "sourceId": "koinbulteni",
+      "link": "https://koinbulteni.com/coinbase-bes-altcoini-delist-edecek-biri-yuzde-16-geriledi-294730.html",
+      "publishedAt": "2026-12-11T07:13:59.000Z",
+      "lang": "tr",
+      "topics": [
+        "altcoins",
+        "exchanges"
+      ]
+    },
+    {
+      "title": "Inflation bei 3,7 Prozent: Warum Bitcoin-Anleger nicht auf Zinssenkungen hoffen",
+      "source": "BTC-ECHO",
+      "sourceId": "btc-echo",
+      "link": "https://www.btc-echo.de/news/inflation-bei-37-prozent-warum-bitcoin-anleger-nicht-auf-zinssenkungen-hoffen-242394",
+      "publishedAt": "2026-12-11T07:07:29.000Z",
+      "lang": "de",
+      "topics": [
+        "btc",
+        "macro"
+      ]
+    },
+    {
+      "title": "Bithumb’dan 2 Altcoin İçin Kritik Karar: İşlemler Sona Eriyor!",
+      "source": "Koin Bülteni",
+      "sourceId": "koinbulteni",
+      "link": "https://koinbulteni.com/bithumbdan-2-altcoin-icin-kritik-karar-islemler-sona-eriyor-4-294726.html",
+      "publishedAt": "2026-12-11T07:03:38.000Z",
+      "lang": "tr",
+      "topics": [
+        "altcoins"
+      ]
+    },
+    {
+      "title": "Gold, Silver Outlook: US Dollar Breaks Ranks as AI Trade Unravels",
+      "source": "Investing.com Commodities",
+      "sourceId": "investing-commodities",
+      "link": "https://www.investing.com/analysis/gold-silver-outlook-us-dollar-breaks-ranks-as-ai-trade-unravels-200693360",
+      "publishedAt": "2026-12-11T07:02:00.000Z",
+      "lang": "en",
+      "topics": [
+        "silver",
+        "gold",
+        "macro"
+      ]
+    },
+    {
+      "title": "Goldman Sachs’tan Bitcoin ETF Hamlesi: Fon Daha Piyasaya Çıkmadan Rafa Kalktı",
+      "source": "Koin Bülteni",
+      "sourceId": "koinbulteni",
+      "link": "https://koinbulteni.com/goldman-sachstan-bitcoin-etf-hamlesi-fon-daha-piyasaya-cikmadan-rafa-kalkti-294722.html",
+      "publishedAt": "2026-12-11T06:49:30.000Z",
+      "lang": "tr",
+      "topics": [
+        "btc"
+      ]
+    },
+    {
+      "title": "Gold: Persisting US Inflation and Anticipated Rate Hikes May Trigger Selling",
+      "source": "Investing.com Commodities",
+      "sourceId": "investing-commodities",
+      "link": "https://www.investing.com/analysis/gold-persisting-us-inflation-and-anticipated-rate-hikes-may-trigger-selling-200693367",
+      "publishedAt": "2026-12-11T06:43:00.000Z",
+      "lang": "en",
+      "topics": [
+        "gold",
+        "macro"
+      ]
+    },
+    {
+      "title": "Ethereum пожертвует частью обновлений ради квантовой защиты",
+      "source": "ForkLog",
+      "sourceId": "forklog",
+      "link": "https://forklog.com/news/ethereum-pozhertvuet-chastyu-obnovlenij-radi-kvantovoj-zashhity",
+      "publishedAt": "2026-12-11T06:31:01.000Z",
+      "lang": "ru",
+      "topics": [
+        "eth"
+      ]
+    },
+    {
+      "title": "Kriptoda Düşüş Sinyali 2–3 Hafta İçinde Gelebilir: Analistin Bitcoin’de İzlediği Seviye",
+      "source": "Koin Bülteni",
+      "sourceId": "koinbulteni",
+      "link": "https://koinbulteni.com/kriptoda-dusus-sinyali-2-3-hafta-icinde-gelebilir-analistin-bitcoinde-izledigi-seviye-294718.html",
+      "publishedAt": "2026-12-11T06:30:00.000Z",
+      "lang": "tr",
+      "topics": [
+        "btc"
+      ]
+    },
     {
       "title": "Bitcoin ve Altcoinler Ne Durumda: Piyasalara Genel Bakış (11 Aralık 2026)",
       "source": "Koin Bülteni",
@@ -111,6 +260,28 @@
       "lang": "en",
       "topics": [
         "btc"
+      ]
+    },
+    {
+      "title": "Silver Approaches Its December 27 Cycle Window With $40.59 Support in Focus",
+      "source": "Investing.com Commodities",
+      "sourceId": "investing-commodities",
+      "link": "https://www.investing.com/analysis/silver-approaches-its-december-27-cycle-window-with-4059-support-in-focus-200693359",
+      "publishedAt": "2026-12-11T05:04:00.000Z",
+      "lang": "en",
+      "topics": [
+        "silver"
+      ]
+    },
+    {
+      "title": "Gold Rebounds From $3,677 as the $3,734 Weekly Mean Comes Into Focus",
+      "source": "Investing.com Commodities",
+      "sourceId": "investing-commodities",
+      "link": "https://www.investing.com/analysis/gold-rebounds-from-3677-as-the-3734-weekly-mean-comes-into-focus-200693358",
+      "publishedAt": "2026-12-11T05:02:00.000Z",
+      "lang": "en",
+      "topics": [
+        "gold"
       ]
     },
     {
@@ -937,176 +1108,6 @@
       "sourceId": "yahoo-gcf",
       "link": "https://finance.yahoo.com/markets/stocks/articles/revival-gold-completes-strategic-investment-161400665.html?.tsrc=rss",
       "publishedAt": "2026-12-10T16:14:00.000Z",
-      "lang": "en",
-      "topics": [
-        "gold"
-      ]
-    },
-    {
-      "title": "Gold’s Post-Fed Outlook Hinges on US Government Shutdown Risks",
-      "source": "Investing.com Commodities",
-      "sourceId": "investing-commodities",
-      "link": "https://www.investing.com/analysis/golds-postfed-outlook-hinges-on-us-government-shutdown-risks-200693329",
-      "publishedAt": "2026-12-10T16:12:00.000Z",
-      "lang": "en",
-      "topics": [
-        "gold",
-        "macro"
-      ]
-    },
-    {
-      "title": "Bitcoin-Ausstieg: Hat sich GameStop verzockt?",
-      "source": "BTC-ECHO",
-      "sourceId": "btc-echo",
-      "link": "https://www.btc-echo.de/news/bitcoin-ausstieg-hat-sich-gamestop-verzockt-242301",
-      "publishedAt": "2026-12-10T16:00:00.000Z",
-      "lang": "de",
-      "topics": [
-        "btc"
-      ]
-    },
-    {
-      "title": "Alerta por un «gusano» informático que roba bitcoin",
-      "source": "CriptoNoticias",
-      "sourceId": "criptonoticias",
-      "link": "https://www.criptonoticias.com/seguridad-bitcoin/alerta-gusano-informatico-roba-bitcoin-nostr",
-      "publishedAt": "2026-12-10T15:41:14.000Z",
-      "lang": "es",
-      "topics": [
-        "btc"
-      ]
-    },
-    {
-      "title": "Bybit’ten Kuantum Saldırılarına Karşı Hamle: İlk Adım Soğuk Cüzdanlarda",
-      "source": "Koin Bülteni",
-      "sourceId": "koinbulteni",
-      "link": "https://koinbulteni.com/bybitten-kuantum-saldirilarina-karsi-hamle-ilk-adim-soguk-cuzdanlarda-294640.html",
-      "publishedAt": "2026-12-10T15:26:12.000Z",
-      "lang": "tr",
-      "topics": [
-        "exchanges"
-      ]
-    },
-    {
-      "title": "Granada Gold Signs Offtake Term Sheet With Ocean Partners for 60,000 Wet Tonnes Annually of Direct-Shipping Ore",
-      "source": "Yahoo Finance GC=F",
-      "sourceId": "yahoo-gcf",
-      "link": "https://finance.yahoo.com/markets/commodities/articles/granada-gold-signs-offtake-term-152526231.html?.tsrc=rss",
-      "publishedAt": "2026-12-10T15:25:26.000Z",
-      "lang": "en",
-      "topics": [
-        "gold"
-      ]
-    },
-    {
-      "title": "Coinbase anuncia migração de carteiras de Bitcoin para se proteger de possíveis ataques quânticos",
-      "source": "Livecoins",
-      "sourceId": "livecoins",
-      "link": "https://livecoins.com.br/coinbase-anuncia-migracao-de-carteiras-de-bitcoin-para-se-proteger-de-possiveis-ataques-quanticos",
-      "publishedAt": "2026-12-10T15:24:20.000Z",
-      "lang": "pt",
-      "topics": [
-        "btc",
-        "exchanges"
-      ]
-    },
-    {
-      "title": "ING senkt Prognosen für Silber- und Goldpreis – Silber trifft es härter",
-      "source": "Goldreporter",
-      "sourceId": "goldreporter",
-      "link": "https://www.goldreporter.de/gold-prognose-ing-2027-gesenkt/banken/263737",
-      "publishedAt": "2026-12-10T15:21:57.000Z",
-      "lang": "de",
-      "topics": [
-        "silver",
-        "gold"
-      ]
-    },
-    {
-      "title": "XRP busca un nuevo catalizador en los préstamos de XRP Ledger",
-      "source": "CriptoNoticias",
-      "sourceId": "criptonoticias",
-      "link": "https://www.criptonoticias.com/mercados/xrp-busca-nuevo-catalizador-prestamos-xrp-ledger",
-      "publishedAt": "2026-12-10T15:18:26.000Z",
-      "lang": "es",
-      "topics": [
-        "altcoins"
-      ]
-    },
-    {
-      "title": "Bitcoin fällt nach Fed-Entscheid weiter: Was Anleger jetzt wissen müssen",
-      "source": "BTC-ECHO",
-      "sourceId": "btc-echo",
-      "link": "https://www.btc-echo.de/news/bitcoin-nach-fed-entscheid-drohen-anlegern-2027-zwei-weitere-zinserhoehungen-242340",
-      "publishedAt": "2026-12-10T15:15:56.000Z",
-      "lang": "de",
-      "topics": [
-        "btc",
-        "macro"
-      ]
-    },
-    {
-      "title": "Peter Schiff Warns of 'Bitcoin Collapse' as Price Rebounds Above Crash Trigger",
-      "source": "Yahoo Finance GC=F",
-      "sourceId": "yahoo-gcf",
-      "link": "https://www.ccn.com/news/crypto/bitcoin-zero-btc-reclaims-50k-breaking-peter-schiffs-crash-level/?.tsrc=rss",
-      "publishedAt": "2026-12-10T15:12:16.000Z",
-      "lang": "en",
-      "topics": [
-        "btc"
-      ]
-    },
-    {
-      "title": "Bitcoin’de 40 Bin Dolar Korkusu Azaldı: Opsiyonlar Noel İçin Neyi Fiyatlıyor?",
-      "source": "Koin Bülteni",
-      "sourceId": "koinbulteni",
-      "link": "https://koinbulteni.com/bitcoinde-40-bin-dolar-korkusu-azaldi-opsiyonlar-noel-icin-neyi-fiyatliyor-294636.html",
-      "publishedAt": "2026-12-10T15:11:12.000Z",
-      "lang": "tr",
-      "topics": [
-        "btc"
-      ]
-    },
-    {
-      "title": "Gold’s Bearish Headwinds Begin to Fade: Is a Recovery Next?",
-      "source": "Investing.com Commodities",
-      "sourceId": "investing-commodities",
-      "link": "https://www.investing.com/analysis/golds-bearish-headwinds-begin-to-fade-is-a-recovery-next-200693317",
-      "publishedAt": "2026-12-10T15:10:00.000Z",
-      "lang": "en",
-      "topics": [
-        "gold"
-      ]
-    },
-    {
-      "title": "Coinbase pone fecha para proteger todos sus bitcoin ante la amenaza cuántica",
-      "source": "CriptoNoticias",
-      "sourceId": "criptonoticias",
-      "link": "https://www.criptonoticias.com/seguridad-bitcoin/coinbase-fecha-proteger-bitcoin-cuantica",
-      "publishedAt": "2026-12-10T15:07:26.000Z",
-      "lang": "es",
-      "topics": [
-        "btc",
-        "exchanges"
-      ]
-    },
-    {
-      "title": "Bitwise CIO sees path to new crypto highs as bitcoin Christmas crash bets fall",
-      "source": "The Block",
-      "sourceId": "theblock",
-      "link": "https://www.theblock.co/news/markets/2026-12-10-bitwise-sees-path-new-crypto-highs-bitcoin-christmas-crash-bets-ease-453364",
-      "publishedAt": "2026-12-10T15:01:13.000Z",
-      "lang": "en",
-      "topics": [
-        "btc"
-      ]
-    },
-    {
-      "title": "The Landlords of the Gold Rush: How Royalty Companies Collect on Gold Without Running a Single Mine",
-      "source": "Yahoo Finance GC=F",
-      "sourceId": "yahoo-gcf",
-      "link": "https://247wallst.com/personal-finance/2026/12/10/the-landlords-of-the-gold-rush-how-royalty-companies-collect-on-gold-without-running-a-single-mine/?.tsrc=rss",
-      "publishedAt": "2026-12-10T15:00:48.000Z",
       "lang": "en",
       "topics": [
         "gold"
