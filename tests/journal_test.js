@@ -114,5 +114,91 @@ function is(actual, expected, msg) {
   is((store.customSetups || []).length, 0, "custom setups empty after delete");
 }
 
+/* v3.2.0 dashboard metrics on a hand-calculated set.
+   Equity 1000 → 1020 (peak) → 1010 → 1000 → 1005 → 995.
+   Max drawdown vs equity = (1020 − 995) / 1020 × 100 = 2.450980392…%  (the old formula vs peak profit gave 125 %).
+   PF = 25 / 30; avg R = (2 − 1 − 1 + 0.5 − 1) / 5 = −0.1; cumulative R 2,1,0,0.5,−0.5 → R drawdown 2.5. */
+function seeded(withEquity) {
+  const mk = (i, usdt, r, setup, extra) => Object.assign({
+    id: i, openedAt: "2026-01-0" + i + "T10:00:00.000Z", closedAt: "2026-01-0" + i + "T12:00:00.000Z",
+    side: "LONG", market: "BTC", setup: setup, feeling: "calm", ruleBreaks: [], note: "",
+    equity: withEquity && i === 1 ? "1000" : null, resultUsdt: String(usdt), resultR: String(r)
+  }, extra || {});
+  return [
+    mk(3, -10, -1, "bos", { ruleBreaks: ["movedSl"], tags: ["revenge"] }),
+    mk(1, 20, 2, "fvg"),
+    mk(2, -10, -1, "fvg", { feeling: "fomo", ruleBreaks: ["chase"] }),
+    mk(4, 5, 0.5, "bos", { note: "waited too long #hesitation" }),
+    mk(5, -10, -1, "fvg", { ruleBreaks: ["movedSl"] }),
+    { id: 6, openedAt: "2026-01-06T10:00:00.000Z", resultUsdt: null, resultR: null, setup: "fvg" }
+  ];
+}
+{
+  const st = J.overallStats(seeded(true));
+  is(st.trades, 5, "dash: open trade ignored");
+  eq(st.winRate, "40", "dash: win rate");
+  eq(st.profitFactor, D("25").div("30").toPlain(), "dash: profit factor 25/30");
+  eq(st.avgR, "-0.1", "dash: avg R");
+  eq(st.total, "-5", "dash: total");
+  eq(st.startBalance, "1000", "dash: start balance from first trade");
+  eq(st.endBalance, "995", "dash: end balance");
+  eq(st.maxDrawdown, D("25").div("1020").mul("100").toPlain(), "dash: max drawdown vs equity peak 1020");
+  eq(st.maxDrawdownUsdt, "25", "dash: max drawdown in USDT");
+  eq(st.maxDrawdownR, "2.5", "dash: R drawdown");
+  is(st.drawdownBasis, "equity", "dash: drawdown basis equity");
+  is(st.equityCurve.map(p => p.eq).join(","), "1020,1010,1000,1005,995", "dash: equity curve points");
+  eq(st.equityCurve[4].ddPct, D("25").div("1020").mul("100").toPlain(), "dash: last point drawdown %");
+  is(Number(st.maxDrawdown) < 100, true, "dash: drawdown never measured vs peak profit");
+
+  const noBal = J.overallStats(seeded(false));
+  is(noBal.maxDrawdown, null, "dash: no account size → no % drawdown");
+  eq(noBal.maxDrawdownR, "2.5", "dash: no account size → R drawdown");
+  is(noBal.drawdownBasis, "r", "dash: basis r");
+
+  const deep = J.overallStats([
+    { openedAt: "1", equity: "100", resultUsdt: "-150", resultR: "-3" }
+  ]);
+  eq(deep.maxDrawdown, "100", "dash: drawdown capped at 100 %");
+
+  const strat = J.strategyStats(seeded(true), t => t.setup);
+  is(strat.map(s => s.key).join(","), "fvg,bos", "strategy: sorted by trades");
+  is(strat[0].trades, 3, "strategy fvg: trades");
+  eq(strat[0].winRate, D("100").div("3").toPlain(), "strategy fvg: win rate 1/3");
+  eq(strat[0].avgR, "0", "strategy fvg: avg R");
+  eq(strat[0].profitFactor, "1", "strategy fvg: PF 20/20");
+  eq(strat[0].net, "0", "strategy fvg: net");
+  eq(strat[1].winRate, "50", "strategy bos: win rate");
+  eq(strat[1].avgR, "-0.25", "strategy bos: avg R");
+  eq(strat[1].profitFactor, "0.5", "strategy bos: PF 5/10");
+  eq(strat[1].net, "-5", "strategy bos: net");
+
+  const rb = J.ruleBreakSummary(seeded(true));
+  is(rb.tradesWithBreak, 3, "rule breaks: trades with a break");
+  is(rb.instances, 3, "rule breaks: instances");
+  eq(rb.cleanAvgR, "1.25", "rule breaks: avg R without breaks");
+  is(rb.rows.map(r => r.id + ":" + r.count).join(","), "movedSl:2,chase:1", "rule breaks: rows");
+  eq(rb.rows[0].sumR, "-2", "rule breaks movedSl: sum R");
+  eq(rb.rows[0].impactR, "-4.5", "rule breaks movedSl: impact −2 − 2×1.25");
+  eq(rb.rows[1].impactR, "-2.25", "rule breaks chase: impact −1 − 1.25");
+  eq(rb.impactR, "-6.75", "rule breaks: total impact");
+
+  const ps = J.psychologyStats(seeded(true));
+  is(ps.rows.map(r => r.tag + ":" + r.count).join(","), "movedStop:2,fomo:1,revenge:1,hesitation:1", "psychology: tags from tags/feeling/breaks/#note");
+  eq(ps.rows[0].avgR, "-1", "psychology movedStop: avg R");
+  eq(ps.rows[3].winRate, "100", "psychology hesitation: win rate");
+  is(ps.tagged, 4, "psychology: tagged trades");
+  eq(ps.untaggedAvgR, "2", "psychology: untagged avg R");
+  is(J.tradeTags({ feeling: "fomo", ruleBreaks: ["chase"], tags: ["fomo", "bogus"] }).join(","), "fomo", "tags: deduplicated, unknown dropped");
+}
+
+/* Sample data of v2.1+ (24 trades, account 1000): drawdown is a plausible % (was 423.5 %). */
+{
+  const G = require(path.join(__dirname, "..", "src", "lotwise-guide-core.js"));
+  const s = G.sampleJournal(Date.UTC(2026, 11, 11));
+  const st = J.overallStats(s.trades);
+  is(st.drawdownBasis, "equity", "sample: drawdown vs equity");
+  is(Number(st.maxDrawdown) > 0 && Number(st.maxDrawdown) < 20, true, "sample: max drawdown " + Number(st.maxDrawdown).toFixed(2) + " % (old formula 423.5 %)");
+}
+
 console.log(passed + " passed, " + failed + " failed");
 process.exit(failed ? 1 : 0);

@@ -85,6 +85,36 @@ header{border-bottom:1px solid var(--line);background:linear-gradient(180deg,#10
 .statcards .v{font-size:20px;font-weight:700;margin-top:4px}
 .statcards .fxstat{grid-column:1/-1}
 #equityCurve{width:100%;height:220px;display:block;background:var(--bg);border-radius:10px;border:1px solid var(--line)}
+.jd-top{color:var(--muted);font-size:13px;margin:0 0 10px}
+.jd-cards{grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr))}
+.jd-card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:10px 12px 12px;display:flex;flex-direction:column;gap:2px}
+.jd-card.jd-wide{grid-column:span 2}
+@media(max-width:340px){.jd-card.jd-wide{grid-column:auto}}
+.jd-head{display:flex;align-items:center;justify-content:space-between;gap:4px;min-height:40px}
+.jd-label{color:var(--muted);font-size:13px;line-height:1.3}
+.jd-v{font-size:22px;font-weight:700;line-height:1.2;overflow-wrap:anywhere}
+.jd-v.pos{color:var(--long)}.jd-v.neg{color:#FCA5A5}
+.jd-sub{color:var(--muted);font-size:12px;overflow-wrap:anywhere}
+.jd-q{flex:0 0 auto;width:40px;height:40px;margin:-6px -8px -6px 0;display:inline-grid;place-items:center;border:0;background:none;cursor:pointer;color:var(--muted);padding:0}
+.jd-q span{width:22px;height:22px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;font-weight:700;font-size:12px;color:#7FE0B0}
+.jd-q[aria-expanded=true] span{background:var(--accent);color:#101412;border-color:var(--accent)}
+[dir=rtl] .jd-q{margin:-6px 0 -6px -8px}
+.jd-pop{margin-top:6px;padding:8px 10px;border-radius:10px;background:var(--panel2);border:1px solid var(--line);font-size:13px;color:var(--ink)}
+.jd-pop p{margin:0 0 4px;color:var(--ink)}
+.jd-pop a{color:#7FE0B0;font-weight:600}
+.jd-sec-head{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.jd-sec-head h2{margin:0}
+.jd-legend{margin:6px 0 0;color:var(--muted);font-size:12px}
+.jd-table{width:100%;border-collapse:collapse;font-size:13px;min-width:420px}
+.jd-table td.num,.jd-table th.num{text-align:end;white-space:nowrap}
+@media(max-width:560px){.jd-table{min-width:0}.jd-table thead{display:none}.jd-table tr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 12px;padding:10px 0;border-bottom:1px solid var(--line)}
+.jd-table td{border:0;padding:0;text-align:start!important}.jd-table td:first-child{grid-column:1/-1;font-weight:700}
+.jd-table td[data-l]::before{content:attr(data-l);display:block;color:var(--muted);font-size:11px;font-family:Inter,system-ui,sans-serif;font-weight:400}}
+.jd-tag{display:inline-block;padding:2px 8px;border-radius:999px;background:var(--panel2);border:1px solid var(--line);font-size:12px}
+.jd-muted{color:var(--muted);font-size:13px;margin:6px 0}
+.jd-impact{font-weight:700}
+.jd-rb-list{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:6px}
+.jd-rb-list li{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 10px;padding:8px 10px;border:1px solid var(--line);border-radius:10px;font-size:14px}
 .section{margin-top:18px}
 .section h2{font-size:17px;margin:0 0 8px}
 .guide h2{margin-top:22px}
@@ -174,6 +204,8 @@ footer a{color:var(--ink)}
           <label class="f" style="margin-top:10px"><span data-i18n="feeling">Feeling beforehand</span><select id="feeling"></select></label>
           <p style="margin:12px 0 6px;color:var(--muted);font-size:13px" data-i18n="rbLead">Rule breaks</p>
           <div class="chips" id="ruleBreaks"></div>
+          <p style="margin:12px 0 6px;color:var(--muted);font-size:13px" id="tagsLead"></p>
+          <div class="chips" id="psychTags"></div>
           <label class="f span2" style="margin-top:10px"><span data-i18n="note">What did I learn?</span><textarea id="note" maxlength="2000"></textarea></label>
         </div>
         <div class="tools">
@@ -205,13 +237,18 @@ footer a{color:var(--ink)}
   <section id="panel_stats" hidden>
     <div class="lwg-empty" id="lwgEmptyStats" hidden></div>
     <div class="lwg-filter" id="lwgFilterStats"></div>
-    <div class="statcards" id="statCards"></div>
-    <div class="card section lwg-insights" id="lwgInsights"></div>
-    <div class="card section">
-      <h2 data-i18n="equityTitle">Equity curve</h2>
-      <canvas id="equityCurve" width="1000" height="220" aria-label="Equity curve"></canvas>
+    <div class="jd-top" id="jdTop"></div>
+    <div class="statcards jd-cards" id="statCards"></div>
+    <div class="card section" id="jdEquityCard">
+      <div id="jdEquityHead"><h2 data-i18n="equityTitle">Equity curve</h2></div>
+      <canvas id="equityCurve" width="1000" height="260" aria-label="Equity curve"></canvas>
+      <p class="jd-legend" id="jdEquityLegend"></p>
       <p class="equity-empty" id="equityEmpty" hidden data-i18n="equityNeed2">The curve appears from 2 trades onward</p>
     </div>
+    <div class="card section" id="jdStrategy"></div>
+    <div class="card section" id="jdPsych"></div>
+    <div class="card section" id="jdRules"></div>
+    <div class="card section lwg-insights" id="lwgInsights"></div>
     <div class="card section setup-settings" id="setupSettingsCard">
       <h2 data-i18n="customSetupsTitle">Custom setups</h2>
       <p style="color:var(--muted);font-size:14px;margin:0 0 8px" data-i18n="customSetupsLead">Delete custom setups that no trade uses.</p>
@@ -265,6 +302,7 @@ footer a{color:var(--ink)}
 <script src="../paper.js"></script>
 <script src="../migrate.js"></script>
 <script src="../journal.js"></script>
+<script src="../journal-dash.js"></script>
 <script src="/lotwise-guide-i18n.js"></script>
 <script src="/lotwise-guide-core.js"></script>
 <script src="/search-data.js"></script>
@@ -1403,6 +1441,10 @@ function fillStatic() {
     `<label><input type="checkbox" data-chk="${c.id}"> <span>${esc(t(c.key))}</span></label>`).join("");
   $("#ruleBreaks").innerHTML = Journal.RULE_BREAKS.map(r =>
     `<label><input type="checkbox" data-rb="${r.id}"> ${esc(t(r.key))}</label>`).join("");
+  const keepTags = Array.prototype.filter.call(document.querySelectorAll("[data-tag]"), c => c.checked).map(c => c.dataset.tag);
+  $("#tagsLead").textContent = jdT("tagsLead");
+  $("#psychTags").innerHTML = Journal.PSYCH_TAGS.map(id =>
+    `<label><input type="checkbox" data-tag="${id}"${keepTags.indexOf(id) >= 0 ? " checked" : ""}> ${esc(jdT("tag_" + id))}</label>`).join("");
   if (!$("#openedAt").value) {
     const d = new Date(); d.setMinutes(d.getMinutes()-d.getTimezoneOffset());
     $("#openedAt").value = d.toISOString().slice(0,16);
@@ -1499,6 +1541,8 @@ function collectForm() {
   document.querySelectorAll("[data-chk]").forEach(c => { checklist[c.dataset.chk] = c.checked; });
   const ruleBreaks = [];
   document.querySelectorAll("[data-rb]").forEach(c => { if (c.checked) ruleBreaks.push(c.dataset.rb); });
+  const tags = [];
+  document.querySelectorAll("[data-tag]").forEach(c => { if (c.checked) tags.push(c.dataset.tag); });
   const exSel = $("#exchange").value;
   const exOther = v("#exchangeOther");
   const exRaw = exSel === "__other__" ? exOther : (exSel || "").trim();
@@ -1512,7 +1556,7 @@ function collectForm() {
     qty: v("#qty"), lev: v("#lev") || null, feeIn: v("#feeIn") || null, feeOut: v("#feeOut") || null,
     equity: v("#equity") || null, setup: $("#setup").value === SETUP_NEW ? setupPrev : $("#setup").value,
     feeling: $("#feeling").value, source: formSource,
-    checklist, ruleBreaks, note: $("#note").value.trim().slice(0,2000),
+    checklist, ruleBreaks, tags, note: $("#note").value.trim().slice(0,2000),
     screenshot: v("#screenshot"), closedAt: v("#exit") ? new Date().toISOString() : null
   };
 }
@@ -1753,7 +1797,7 @@ function resetForm(clearMsg) {
   ["#exchange","#exchangeOther","#market","#entry","#stop","#tp","#exit","#qty","#screenshot","#note"].forEach(id => { $(id).value = ""; });
   $("#exchangeOther").hidden = true;
   $("#feeIn").value = "0.05"; $("#feeOut").value = "0.05"; $("#lev").value = "10";
-  document.querySelectorAll("[data-chk],[data-rb]").forEach(c => { c.checked = false; });
+  document.querySelectorAll("[data-chk],[data-rb],[data-tag]").forEach(c => { c.checked = false; });
   editingId = null; formSource = "real";
   const dn = $("#lwgJDraft"); if (dn) dn.hidden = true;
   if (clearMsg !== false) { clearTimeout(saveMsgTimer); $("#formMsg").hidden = true; $("#formMsg").textContent = ""; }
@@ -1783,6 +1827,7 @@ function loadTrade(tr) {
   $("#screenshot").value = tr.screenshot || ""; $("#note").value = tr.note || "";
   document.querySelectorAll("[data-chk]").forEach(c => { c.checked = !!(tr.checklist && tr.checklist[c.dataset.chk]); });
   document.querySelectorAll("[data-rb]").forEach(c => { c.checked = (tr.ruleBreaks || []).indexOf(c.dataset.rb) >= 0; });
+  document.querySelectorAll("[data-tag]").forEach(c => { c.checked = (tr.tags || []).indexOf(c.dataset.tag) >= 0; });
   document.querySelector('[data-tab="new"]').click();
   renderMetrics();
 }
@@ -1817,28 +1862,21 @@ function renderList() {
   });
 }
 
-function drawEquity(curve) {
-  const cv = $("#equityCurve"); const empty = $("#equityEmpty");
+const JD = typeof JournalDash !== "undefined" ? JournalDash : null;
+function jdT(k, vars) { return JD ? JD.t(lang, k, vars) : k; }
+function drawEquity(st) {
+  const cv = $("#equityCurve"); const empty = $("#equityEmpty"); const legend = $("#jdEquityLegend");
+  const curve = st.equityCurve;
   if (!curve || curve.length < 2) {
-    cv.hidden = true;
+    cv.hidden = true; if (legend) legend.hidden = true;
     empty.hidden = false;
     empty.textContent = t("equityNeed2");
     return;
   }
-  cv.hidden = false;
+  cv.hidden = false; if (legend) legend.hidden = false;
   empty.hidden = true;
-  const g = cv.getContext("2d");
-  const W = cv.width, H = cv.height; g.clearRect(0,0,W,H);
-  const vals = curve.map(c => Number(c.bal));
-  let lo = Math.min(0, ...vals), hi = Math.max(0, ...vals);
-  if (lo === hi) { hi += 1; lo -= 1; }
-  const pad = 16;
-  const x = i => pad + i * ((W - 2*pad) / Math.max(1, curve.length-1));
-  const y = v => H - pad - (v - lo) * ((H - 2*pad) / (hi - lo));
-  g.strokeStyle = "#2A3630"; g.beginPath(); g.moveTo(pad,y(0)); g.lineTo(W-pad,y(0)); g.stroke();
-  g.strokeStyle = "#35C982"; g.lineWidth = 2; g.beginPath();
-  curve.forEach((c,i) => { const X=x(i), Y=y(Number(c.bal)); if(i===0) g.moveTo(X,Y); else g.lineTo(X,Y); });
-  g.stroke();
+  if (legend) legend.textContent = jdT(st.drawdownBasis === "equity" ? "equityLegend" : "equityLegendR");
+  if (JD) JD.drawEquity(cv, st);
 }
 
 function tableHTML(title, rows) {
@@ -1848,6 +1886,71 @@ function tableHTML(title, rows) {
     h += `<tr><td>${esc(r.key)}</td><td class="num">${r.count}</td><td class="num">${r.winRate==null?"–":fmt(r.winRate,1)+" %"}</td><td class="num">${fmt(r.total,2)}</td><td class="num">${r.avgR==null?"–":fmt(r.avgR,2)}</td></tr>`;
   });
   return h + "</tbody></table>";
+}
+
+function rbLabel(id) { const r = Journal.RULE_BREAKS.filter(x => x.id === id)[0]; return r ? t(r.key) : id; }
+function signedR(x, d) { if (x === null || x === undefined || x === "") return "–"; const n = Number(x); return (n > 0 ? "+" : "") + fmt(x, d == null ? 2 : d) + " R"; }
+function clsOf(x) { const n = Number(x); return !isFinite(n) || n === 0 ? "" : (n > 0 ? "pos" : "neg"); }
+function renderDashboard(list, st) {
+  if (!JD) return;
+  const top = $("#jdTop");
+  top.hidden = !st.trades;
+  top.textContent = st.trades ? jdT("dashNote") : "";
+  const rb = Journal.ruleBreakSummary(list);
+  let dd = "–", ddSub = "";
+  if (st.drawdownBasis === "equity") {
+    dd = fmt(st.maxDrawdown, 1) + " %";
+    ddSub = `<div class="jd-sub">${esc(jdT("ddAbs", { v: fmt(st.maxDrawdownUsdt, 2) }))}</div>`;
+  } else if (st.drawdownBasis === "r") {
+    dd = fmt(st.maxDrawdownR, 2) + " R";
+    ddSub = `<div class="jd-sub">${esc(jdT("ddHint"))}</div>`;
+  }
+  const fxT = st.trades ? fxSub(st.total) : "";
+  $("#statCards").innerHTML =
+    JD.card(lang, "total", jdT("kTotal"), (Number(st.total) > 0 ? "+" : "") + fmt(st.total, 2) + " USDT", "xTotal", { wide: true, stat: "total", cls: clsOf(st.total), sub: fxT }) +
+    JD.card(lang, "winRate", jdT("kWinRate"), st.winRate == null ? "–" : fmt(st.winRate, 1) + " %", "xWinRate", { sub: st.trades ? `<div class="jd-sub">${st.wins} / ${st.trades}</div>` : "" }) +
+    JD.card(lang, "pf", jdT("kPf"), st.profitFactor == null ? "–" : fmt(st.profitFactor, 2), "xPf") +
+    JD.card(lang, "avgR", jdT("kAvgR"), st.avgR == null ? "–" : signedR(st.avgR), "xAvgR", { cls: clsOf(st.avgR) }) +
+    JD.card(lang, "maxDd", jdT("kMaxDd"), dd, "xMaxDd", { sub: ddSub }) +
+    JD.card(lang, "trades", jdT("kTrades"), String(st.trades), "xTrades") +
+    JD.card(lang, "ruleBreaks", jdT("kRuleBreaks"), String(rb.instances), "xRuleBreaks", { sub: rb.impactR != null ? `<div class="jd-sub">${esc(signedR(rb.impactR))}</div>` : "" }) +
+    JD.card(lang, "expectancy", jdT("kExpectancy"), st.expectancy == null ? "–" : fmt(st.expectancy, 2) + " USDT", "xExpectancy", { stat: "avg", sub: st.expectancy == null ? "" : fxSub(st.expectancy) }) +
+    (FX && FX.active() && st.trades ? `<div class="fxstat">${FX.rateHtml()}</div>` : "");
+  JD.wire($("#statCards"));
+  $("#jdEquityHead").innerHTML = JD.sectionHead(lang, "equity", t("equityTitle"), "xEquity");
+  JD.wire($("#jdEquityHead"));
+
+  const strat = Journal.strategyStats(list, tr => setupLabel(tr.setup));
+  const sBox = $("#jdStrategy");
+  sBox.hidden = !strat.length;
+  sBox.innerHTML = strat.length ? JD.sectionHead(lang, "strategy", jdT("stratTitle"), "xStrategy") +
+    `<div class="tablewrap" style="overflow-x:auto"><table class="jd-table" id="jdStratTable"><thead><tr><th>${esc(jdT("thSetup"))}</th><th class="num">${esc(jdT("thTrades"))}</th><th class="num">${esc(jdT("thWinRate"))}</th><th class="num">${esc(jdT("thAvgR"))}</th><th class="num">${esc(jdT("thPf"))}</th><th class="num">${esc(jdT("thNet"))}</th></tr></thead><tbody>` +
+    strat.map(r => `<tr data-setup="${esc(r.key)}"><td>${esc(r.key)}</td><td class="num" data-l="${esc(jdT("thTrades"))}">${r.trades}</td><td class="num" data-l="${esc(jdT("thWinRate"))}">${r.winRate == null ? "–" : fmt(r.winRate, 1) + " %"}</td>` +
+      `<td class="num ${clsOf(r.avgR)}" data-l="${esc(jdT("thAvgR"))}">${esc(signedR(r.avgR))}</td><td class="num" data-l="${esc(jdT("kPf"))}">${r.profitFactor == null ? "–" : fmt(r.profitFactor, 2)}</td><td class="num ${clsOf(r.net)}" data-l="${esc(jdT("thNet"))}">${esc(fmt(r.net, 2))}</td></tr>`).join("") +
+    `</tbody></table></div>` : "";
+  JD.wire(sBox);
+
+  const ps = Journal.psychologyStats(list);
+  const pBox = $("#jdPsych");
+  pBox.hidden = !st.trades;
+  pBox.innerHTML = !st.trades ? "" : JD.sectionHead(lang, "psych", jdT("psTitle"), "xPsych") + (ps.rows.length
+    ? `<div class="tablewrap" style="overflow-x:auto"><table class="jd-table" id="jdPsychTable"><thead><tr><th>${esc(jdT("thTag"))}</th><th class="num">${esc(jdT("thTrades"))}</th><th class="num">${esc(jdT("thWinRate"))}</th><th class="num">${esc(jdT("thAvgR"))}</th><th class="num">${esc(jdT("thSumR"))}</th></tr></thead><tbody>` +
+      ps.rows.map(r => `<tr data-tag="${r.tag}"><td><span class="jd-tag">${esc(jdT("tag_" + r.tag))}</span></td><td class="num" data-l="${esc(jdT("thTrades"))}">${r.count}</td><td class="num" data-l="${esc(jdT("thWinRate"))}">${fmt(r.winRate, 1)} %</td><td class="num ${clsOf(r.avgR)}" data-l="${esc(jdT("thAvgR"))}">${esc(signedR(r.avgR))}</td><td class="num ${clsOf(r.sumR)}" data-l="${esc(jdT("thSumR"))}">${esc(signedR(r.sumR))}</td></tr>`).join("") +
+      `</tbody></table></div><p class="jd-muted">${esc(jdT("psUntagged", { n: ps.untaggedCount, r: ps.untaggedAvgR == null ? "–" : signedR(ps.untaggedAvgR) }))}</p>`
+    : `<p class="jd-muted">${esc(jdT("psNone"))}</p>`);
+  JD.wire(pBox);
+
+  const rBox = $("#jdRules");
+  rBox.hidden = !st.trades;
+  rBox.innerHTML = !st.trades ? "" : JD.sectionHead(lang, "ruleBreaks", jdT("rbTitle"), "xRuleBreaks") + (rb.rows.length
+    ? `<p class="jd-muted" id="jdRbCount">${esc(jdT("rbCount", { n: rb.tradesWithBreak, m: rb.closed, k: rb.instances }))}</p>` +
+      `<p class="jd-muted">${esc(jdT("rbClean", { n: rb.cleanTrades, r: rb.cleanAvgR == null ? "–" : signedR(rb.cleanAvgR) }))}</p>` +
+      `<ul class="jd-rb-list" id="jdRbList">` + rb.rows.map(r => `<li data-rb="${r.id}"><span><strong>${esc(rbLabel(r.id))}</strong> ×${r.count}</span>` +
+        `<span>${esc(jdT("thSumR"))} <b class="num">${esc(signedR(r.sumR))}</b> · ${esc(jdT("rbImpact"))}: <b class="num jd-impact ${clsOf(r.impactR)}">${esc(signedR(r.impactR))}</b></span>` +
+        `<span style="flex-basis:100%">${learnLink(G.BREAK_CHAPTER[r.id])}</span></li>`).join("") + `</ul>` +
+      (rb.impactR != null ? `<p class="jd-muted"><strong>${esc(jdT("rbTotal", { v: signedR(rb.impactR).replace(/ R$/, "") }))}</strong> · ${esc(jdT("rbImpactX"))}</p>` : "")
+    : `<p class="jd-muted">${esc(jdT("rbNone"))}</p>`);
+  JD.wire(rBox);
 }
 
 function renderStats() {
@@ -1860,18 +1963,8 @@ function renderStats() {
   }
   renderInsights(list);
   const st = Journal.overallStats(list);
-  const cards = [
-    [t("trades"), st.trades],
-    [t("winRate"), st.winRate==null?"–":fmt(st.winRate,1)+" %"],
-    [t("avgR"), st.avgR==null?"–":fmt(st.avgR,2)],
-    [t("expectancy"), st.expectancy==null?"–":fmt(st.expectancy,2), st.expectancy==null?"":fxSub(st.expectancy), "avg"],
-    [t("pf"), st.profitFactor==null?"–":fmt(st.profitFactor,2)],
-    [t("maxDd"), st.maxDrawdown==null?"–":fmt(st.maxDrawdown,1)+" %"],
-    [t("total"), fmt(st.total,2)+" USDT", fxSub(st.total), "total"]
-  ];
-  $("#statCards").innerHTML = cards.map(([k,v,fx,id]) => `<div class="card"${id ? ` data-stat="${id}"` : ""}><div style="color:var(--muted);font-size:13px">${esc(k)}</div><div class="v num">${esc(String(v))}</div>${fx || ""}</div>`).join("") +
-    (FX && FX.active() ? `<div class="fxstat">${FX.rateHtml()}</div>` : "");
-  drawEquity(st.equityCurve);
+  renderDashboard(list, st);
+  drawEquity(st);
 
   const breaks = Journal.allRuleBreakCosts(list);
   $("#breakStats").innerHTML = breaks.length ? breaks.map(b => {

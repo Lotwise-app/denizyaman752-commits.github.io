@@ -263,10 +263,32 @@ var Journal = (function() {
       };
     });
   }
+  function hasNum(v) {
+    return v !== null && v !== void 0 && String(v).trim() !== "";
+  }
+  function safeD(v) {
+    if (!hasNum(v)) return null;
+    try {
+      return Dd(String(v).trim().replace(",", "."));
+    } catch (e) {
+      return null;
+    }
+  }
+  function isClosed(t) {
+    return !!t && hasNum(t.resultUsdt) && safeD(t.resultUsdt) !== null;
+  }
+  function byCloseTime(a, b) {
+    return String(a.closedAt || a.openedAt || "").localeCompare(String(b.closedAt || b.openedAt || ""));
+  }
+  function startBalance(ordered) {
+    for (var i = 0; i < ordered.length; i++) {
+      var e = safeD(ordered[i].equity);
+      if (e && e.gt(ZERO)) return e;
+    }
+    return null;
+  }
   function overallStats(trades) {
-    var closed = trades.filter(function(t) {
-      return t.resultUsdt != null && t.resultUsdt !== "";
-    });
+    var closed = (trades || []).filter(isClosed);
     var wins = closed.filter(function(t) {
       return Dd(t.resultUsdt).gt(ZERO);
     });
@@ -277,31 +299,209 @@ var Journal = (function() {
     var grossLoss = sumPlain(losses, "resultUsdt").neg();
     var total = sumPlain(closed, "resultUsdt");
     var n = closed.length;
-    var ordered = closed.slice().sort(function(a, b) {
-      return String(a.closedAt || a.openedAt || "").localeCompare(String(b.closedAt || b.openedAt || ""));
-    });
-    var peak = ZERO, bal = ZERO, maxDd = ZERO;
+    var ordered = closed.slice().sort(byCloseTime);
+    var start = startBalance(ordered);
+    var bal = ZERO, eqPeak = start, maxDdPct = ZERO, maxDdUsdt = ZERO;
+    var cumR = ZERO, peakR = ZERO, maxDdR = ZERO, rCount = 0;
     var curve = [];
     ordered.forEach(function(t, i) {
       bal = bal.add(t.resultUsdt);
-      if (bal.gt(peak)) peak = bal;
-      if (peak.gt(ZERO)) {
-        var ddp = peak.sub(bal).div(peak).mul(HUNDRED);
-        if (ddp.gt(maxDd)) maxDd = ddp;
+      var pt = { i, t: t.closedAt || t.openedAt || null, bal: bal.toPlain(), eq: null, ddPct: null, cumR: null, ddR: null };
+      if (start) {
+        var eq = start.add(bal);
+        if (eq.gt(eqPeak)) eqPeak = eq;
+        var ddAbs = eqPeak.sub(eq);
+        var ddPct = ddAbs.div(eqPeak).mul(HUNDRED);
+        if (ddPct.gt(HUNDRED)) ddPct = HUNDRED;
+        if (ddPct.gt(maxDdPct)) maxDdPct = ddPct;
+        if (ddAbs.gt(maxDdUsdt)) maxDdUsdt = ddAbs;
+        pt.eq = eq.toPlain();
+        pt.ddPct = ddPct.toPlain();
       }
-      curve.push({ i, t: t.closedAt || t.openedAt || null, bal: bal.toPlain() });
+      var r = safeD(t.resultR);
+      if (r) {
+        rCount += 1;
+        cumR = cumR.add(r);
+        if (cumR.gt(peakR)) peakR = cumR;
+        var ddR = peakR.sub(cumR);
+        if (ddR.gt(maxDdR)) maxDdR = ddR;
+        pt.cumR = cumR.toPlain();
+        pt.ddR = ddR.toPlain();
+      }
+      curve.push(pt);
     });
     return {
       trades: n,
       wins: wins.length,
+      losses: losses.length,
       winRate: n ? Dd(String(wins.length)).div(String(n)).mul(HUNDRED).toPlain() : null,
       avgR: avgR(closed),
       expectancy: n ? total.div(String(n)).toPlain() : null,
       profitFactor: grossLoss.gt(ZERO) ? grossWin.div(grossLoss).toPlain() : null,
+      grossWin: grossWin.toPlain(),
+      grossLoss: grossLoss.toPlain(),
       total: total.toPlain(),
-      maxDrawdown: maxDd.toPlain(),
+      startBalance: start ? start.toPlain() : null,
+      endBalance: start ? start.add(bal).toPlain() : null,
+      maxDrawdown: start ? maxDdPct.toPlain() : null,
+      maxDrawdownUsdt: start ? maxDdUsdt.toPlain() : null,
+      maxDrawdownR: rCount ? maxDdR.toPlain() : null,
+      drawdownBasis: start ? "equity" : rCount ? "r" : null,
       equityCurve: curve
     };
+  }
+  function strategyStats(trades, keyFn) {
+    var map = {}, order = [];
+    (trades || []).filter(isClosed).forEach(function(t) {
+      var k = (keyFn ? keyFn(t) : t.setup) || "\u2013";
+      if (!map[k]) {
+        map[k] = [];
+        order.push(k);
+      }
+      map[k].push(t);
+    });
+    return order.map(function(k) {
+      var st = overallStats(map[k]);
+      return {
+        key: k,
+        trades: st.trades,
+        wins: st.wins,
+        winRate: st.winRate,
+        avgR: st.avgR,
+        profitFactor: st.profitFactor,
+        grossWin: st.grossWin,
+        grossLoss: st.grossLoss,
+        net: st.total
+      };
+    }).sort(function(a, b) {
+      return b.trades - a.trades || (a.key < b.key ? -1 : a.key > b.key ? 1 : 0);
+    });
+  }
+  function sumR(list) {
+    return list.reduce(function(a, t) {
+      var r = safeD(t.resultR);
+      return r ? a.add(r) : a;
+    }, ZERO);
+  }
+  function ruleBreakSummary(trades) {
+    var closed = (trades || []).filter(isClosed);
+    var clean = closed.filter(function(t) {
+      return !(t.ruleBreaks && t.ruleBreaks.length);
+    });
+    var cleanAvg = avgR(clean);
+    var withAny = 0, instances = 0;
+    var per = {};
+    closed.forEach(function(t) {
+      var b = (t.ruleBreaks || []).filter(function(id, i, arr) {
+        return id && arr.indexOf(id) === i;
+      });
+      if (b.length) withAny += 1;
+      instances += b.length;
+      b.forEach(function(id) {
+        (per[id] = per[id] || []).push(t);
+      });
+    });
+    var known = RULE_BREAKS.map(function(r) {
+      return r.id;
+    });
+    var ids = Object.keys(per).sort(function(a, b) {
+      return per[b].length - per[a].length || known.indexOf(a) - known.indexOf(b);
+    });
+    var rows = ids.map(function(id) {
+      var list = per[id];
+      var s = sumR(list);
+      var withR = list.filter(function(t) {
+        return safeD(t.resultR) !== null;
+      }).length;
+      var impact = cleanAvg !== null ? s.sub(Dd(cleanAvg).mul(String(withR))) : null;
+      return {
+        id,
+        count: list.length,
+        sumR: s.toPlain(),
+        avgR: avgR(list),
+        impactR: impact ? impact.toPlain() : null,
+        net: sumPlain(list, "resultUsdt").toPlain()
+      };
+    });
+    var impactTotal = rows.reduce(function(a, r) {
+      return r.impactR !== null ? a.add(r.impactR) : a;
+    }, ZERO);
+    return {
+      closed: closed.length,
+      tradesWithBreak: withAny,
+      instances,
+      cleanTrades: clean.length,
+      cleanAvgR: cleanAvg,
+      rows,
+      impactR: cleanAvg !== null && rows.length ? impactTotal.toPlain() : null
+    };
+  }
+  var PSYCH_TAGS = ["fomo", "revenge", "overtrading", "hesitation", "movedStop", "impatience", "overconfidence", "fear", "earlyExit"];
+  var FEELING_TAG = { fomo: "fomo", revenge: "revenge", unsure: "hesitation", impatient: "impatience", overconfident: "overconfidence" };
+  var BREAK_TAG = { revenge: "revenge", overtrade: "overtrading", movedSl: "movedStop", chase: "fomo" };
+  var NOTE_TAG = {
+    fomo: "fomo",
+    revenge: "revenge",
+    overtrading: "overtrading",
+    overtrade: "overtrading",
+    hesitation: "hesitation",
+    hesitated: "hesitation",
+    movedstop: "movedStop",
+    movedsl: "movedStop",
+    impatience: "impatience",
+    impatient: "impatience",
+    overconfidence: "overconfidence",
+    overconfident: "overconfidence",
+    fear: "fear",
+    earlyexit: "earlyExit"
+  };
+  function tradeTags(t) {
+    var out = [];
+    function add(tag) {
+      if (tag && out.indexOf(tag) < 0) out.push(tag);
+    }
+    (Array.isArray(t.tags) ? t.tags : []).forEach(function(x) {
+      if (PSYCH_TAGS.indexOf(x) >= 0) add(x);
+    });
+    if (t.feeling && FEELING_TAG[t.feeling]) add(FEELING_TAG[t.feeling]);
+    (t.ruleBreaks || []).forEach(function(id) {
+      add(BREAK_TAG[id]);
+    });
+    var re = /#([a-z\-_]+)/gi, m, note = String(t.note || "");
+    while (m = re.exec(note)) add(NOTE_TAG[m[1].toLowerCase().replace(/[-_]/g, "")]);
+    return out;
+  }
+  function psychologyStats(trades) {
+    var closed = (trades || []).filter(isClosed);
+    var per = {};
+    var tagged = 0;
+    closed.forEach(function(t) {
+      var tags = tradeTags(t);
+      if (tags.length) tagged += 1;
+      tags.forEach(function(tag) {
+        (per[tag] = per[tag] || []).push(t);
+      });
+    });
+    var untagged = closed.filter(function(t) {
+      return !tradeTags(t).length;
+    });
+    var rows = Object.keys(per).map(function(tag) {
+      var list = per[tag];
+      var wins = list.filter(function(t) {
+        return Dd(t.resultUsdt).gt(ZERO);
+      }).length;
+      return {
+        tag,
+        count: list.length,
+        wins,
+        winRate: Dd(String(wins)).div(String(list.length)).mul(HUNDRED).toPlain(),
+        avgR: avgR(list),
+        sumR: sumR(list).toPlain()
+      };
+    }).sort(function(a, b) {
+      return b.count - a.count || PSYCH_TAGS.indexOf(a.tag) - PSYCH_TAGS.indexOf(b.tag);
+    });
+    return { closed: closed.length, tagged, untaggedAvgR: avgR(untagged), untaggedCount: untagged.length, rows };
   }
   function checklistFidelity(trades, checklist) {
     var full = [], partial = [];
@@ -338,13 +538,15 @@ var Journal = (function() {
       "resultR",
       "riskUsdt",
       "note",
-      "screenshot"
+      "screenshot",
+      "tags"
     ];
     var lines = [cols.join(",")];
     trades.forEach(function(t) {
       lines.push(cols.map(function(c) {
         var v = t[c];
         if (c === "ruleBreaks") v = (t.ruleBreaks || []).join("|");
+        if (c === "tags") v = (t.tags || []).join("|");
         if (v === null || v === void 0) v = "";
         v = String(v).replace(/"/g, '""');
         if (/[",\n]/.test(v)) v = '"' + v + '"';
@@ -378,6 +580,11 @@ var Journal = (function() {
     allRuleBreakCosts,
     groupStats,
     overallStats,
+    strategyStats,
+    ruleBreakSummary,
+    PSYCH_TAGS,
+    tradeTags,
+    psychologyStats,
     checklistComplete,
     checklistFidelity,
     toCSV,
