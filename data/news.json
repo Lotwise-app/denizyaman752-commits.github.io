@@ -1,7 +1,29 @@
 {
-  "fetchedAt": "2026-12-11T22:57:30.165Z",
+  "fetchedAt": "2026-12-11T23:59:03.919Z",
   "count": 100,
   "items": [
+    {
+      "title": "‘I Put $50,000 Into Gold in 2019. It Hit $173,500 in January and Fell to $118,300 This Week,’ Says a 71-Year-Old Retiree Weighing Whether to Sell",
+      "source": "Yahoo Finance GC=F",
+      "sourceId": "yahoo-gcf",
+      "link": "https://247wallst.com/personal-finance/2026/12/11/i-put-50000-into-gold-in-2019-it-hit-173500-in-january-and-fell-to-118300-this-week-says-a-71-year-old-retiree-weighing-whether-to-sell/?.tsrc=rss",
+      "publishedAt": "2026-12-11T23:41:00.000Z",
+      "lang": "en",
+      "topics": [
+        "gold"
+      ]
+    },
+    {
+      "title": "Bitcoin migra USD 30.000 millones para reducir su exposición cuántica",
+      "source": "CriptoNoticias",
+      "sourceId": "criptonoticias",
+      "link": "https://www.criptonoticias.com/tecnologia/bitcoin-migra-millones-reducir-exposicion-cuantica",
+      "publishedAt": "2026-12-11T23:18:26.000Z",
+      "lang": "es",
+      "topics": [
+        "btc"
+      ]
+    },
     {
       "title": "US lawmaker moves to block CFTC’s prediction market framework",
       "source": "Cointelegraph",
@@ -1086,29 +1108,6 @@
       "topics": [
         "altcoins",
         "exchanges"
-      ]
-    },
-    {
-      "title": "Inflation bei 3,7 Prozent: Warum Bitcoin-Anleger nicht auf Zinssenkungen hoffen",
-      "source": "BTC-ECHO",
-      "sourceId": "btc-echo",
-      "link": "https://www.btc-echo.de/news/inflation-bei-37-prozent-warum-bitcoin-anleger-nicht-auf-zinssenkungen-hoffen-242394",
-      "publishedAt": "2026-12-11T07:07:29.000Z",
-      "lang": "de",
-      "topics": [
-        "btc",
-        "macro"
-      ]
-    },
-    {
-      "title": "Bithumb’dan 2 Altcoin İçin Kritik Karar: İşlemler Sona Eriyor!",
-      "source": "Koin Bülteni",
-      "sourceId": "koinbulteni",
-      "link": "https://koinbulteni.com/bithumbdan-2-altcoin-icin-kritik-karar-islemler-sona-eriyor-4-294726.html",
-      "publishedAt": "2026-12-11T07:03:38.000Z",
-      "lang": "tr",
-      "topics": [
-        "altcoins"
       ]
     },
     {
