@@ -8,6 +8,7 @@ from playwright.sync_api import sync_playwright
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from browser_currency import route_fx, fx_okx, run_v220_currency  # noqa: E402
 from browser_v300 import run_v300  # noqa: E402
+from browser_v310 import run_v310  # noqa: E402
 
 # Repo root = parent of tests/; serve built pages via a tiny local server
 ROOT = Path(__file__).resolve().parents[1]
@@ -2987,4 +2988,6 @@ with sync_playwright() as _pw:
     if _want("v2.2.0 own currency"): print("=== v2.2.0 own currency"); _safe(lambda: run_v220_currency(_pw, BASE, check, route_apis, FAKE_WS, str(SHOT_DIR) if SHOT_DIR else None, ART_DIR))
 with sync_playwright() as _pw:
     if _want("v3.0.0 design + navigation"): print("=== v3.0.0 design + navigation"); _safe(lambda: run_v300(_pw, BASE, check, route_apis, route_pro, FAKE_WS, ART_DIR))
+with sync_playwright() as _pw:
+    if _want("v3.1.0 brokers"): print("=== v3.1.0 brokers"); _safe(lambda: run_v310(_pw, BASE, check, route_apis, hyperliquid, FAKE_WS, ART_DIR))
 print("FAILED:", check.failed); sys.exit(1 if check.failed else 0)

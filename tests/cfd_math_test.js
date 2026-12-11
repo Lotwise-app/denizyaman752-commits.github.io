@@ -108,6 +108,16 @@ eq(r.lots, "0.1", "XAG lots");
 eq(r.leverage, "10", "ESMA silver (other commodity) 10");
 eq(r.spec.comm.v, "3.5", "Exness Raw XAG commission 3.5");
 
+/* --- Shares: Exness 100 shares per lot → 0.01 lot steps (not verified) --- */
+r = S({ broker: "exness", account: "standard", symbol: "AAPL", entry: "230", stop: "227.7", includeCosts: false });
+eq(r.spec.contract.v, "100", "Exness AAPL 100 shares per lot");
+eq(r.spec.minLot.v, "0.01", "Exness AAPL min lot 0.01 for block contracts");
+check(r.warnings.indexOf("MINLOT_NOT_VERIFIED") >= 0, "Exness AAPL min lot flagged not verified");
+eq(r.lots, "0.43", "AAPL 100 / (2.3 * 100) = 0.434 → 0.43 lots");
+r = S({ broker: "icmarkets", account: "standard", symbol: "AAPL", entry: "230", stop: "227.7", includeCosts: false });
+eq(r.spec.minLot.v, "1", "IC AAPL 1 share per lot keeps min lot 1");
+eq(r.lots, "43", "IC AAPL 43 shares");
+
 /* --- Indices --- */
 r = S({ broker: "exness", account: "raw", symbol: "US500", entry: "7000", stop: "6990" });
 eq(r.spec.minLot.v, "0.14", "Exness US500 min lot 0.14");

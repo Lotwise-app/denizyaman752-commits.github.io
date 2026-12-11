@@ -5,29 +5,29 @@
 import path from "node:path";
 
 export const NAV_I18N = {
-  en: { home: "Home", trade: "Trade", learn: "Learn", journal: "Journal", markets: "Markets", news: "News", teacher: "For teachers", contact: "Contact",
+  en: { brokers: "Brokers & exchanges", home: "Home", trade: "Trade", learn: "Learn", journal: "Journal", markets: "Markets", news: "News", teacher: "For teachers", contact: "Contact",
     more: "More", calc: "Calculator", pro: "Pro data", privacy: "Privacy", menu: "Menu", closeMenu: "Close menu", mainNav: "Main navigation", settings: "Language & currency", lang: "Language" },
-  de: { home: "Start", trade: "Trading", learn: "Lernen", journal: "Journal", markets: "Märkte", news: "News", teacher: "Für Lehrer", contact: "Kontakt",
+  de: { brokers: "Broker & Börsen", home: "Start", trade: "Trading", learn: "Lernen", journal: "Journal", markets: "Märkte", news: "News", teacher: "Für Lehrer", contact: "Kontakt",
     more: "Mehr", calc: "Rechner", pro: "Pro-Daten", privacy: "Datenschutz", menu: "Menü", closeMenu: "Menü schließen", mainNav: "Hauptnavigation", settings: "Sprache & Währung", lang: "Sprache" },
-  tr: { home: "Ana sayfa", trade: "İşlem", learn: "Öğren", journal: "Günlük", markets: "Piyasalar", news: "Haberler", teacher: "Eğitmenler için", contact: "İletişim",
+  tr: { brokers: "Aracı kurumlar ve borsalar", home: "Ana sayfa", trade: "İşlem", learn: "Öğren", journal: "Günlük", markets: "Piyasalar", news: "Haberler", teacher: "Eğitmenler için", contact: "İletişim",
     more: "Daha fazla", calc: "Hesaplayıcı", pro: "Pro veriler", privacy: "Gizlilik", menu: "Menü", closeMenu: "Menüyü kapat", mainNav: "Ana gezinme", settings: "Dil ve para birimi", lang: "Dil" },
-  ar: { home: "الرئيسية", trade: "التداول", learn: "تعلّم", journal: "اليومية", markets: "الأسواق", news: "الأخبار", teacher: "للمعلّمين", contact: "اتصل بنا",
+  ar: { brokers: "الوسطاء والمنصات", home: "الرئيسية", trade: "التداول", learn: "تعلّم", journal: "اليومية", markets: "الأسواق", news: "الأخبار", teacher: "للمعلّمين", contact: "اتصل بنا",
     more: "المزيد", calc: "الحاسبة", pro: "بيانات Pro", privacy: "الخصوصية", menu: "القائمة", closeMenu: "إغلاق القائمة", mainNav: "التنقل الرئيسي", settings: "اللغة والعملة", lang: "اللغة" },
-  es: { home: "Inicio", trade: "Trading", learn: "Aprender", journal: "Diario", markets: "Mercados", news: "Noticias", teacher: "Para profesores", contact: "Contacto",
+  es: { brokers: "Brókers y exchanges", home: "Inicio", trade: "Trading", learn: "Aprender", journal: "Diario", markets: "Mercados", news: "Noticias", teacher: "Para profesores", contact: "Contacto",
     more: "Más", calc: "Calculadora", pro: "Datos Pro", privacy: "Privacidad", menu: "Menú", closeMenu: "Cerrar menú", mainNav: "Navegación principal", settings: "Idioma y moneda", lang: "Idioma" },
-  ru: { home: "Главная", trade: "Торговля", learn: "Обучение", journal: "Журнал", markets: "Рынки", news: "Новости", teacher: "Для преподавателей", contact: "Контакты",
+  ru: { brokers: "Брокеры и биржи", home: "Главная", trade: "Торговля", learn: "Обучение", journal: "Журнал", markets: "Рынки", news: "Новости", teacher: "Для преподавателей", contact: "Контакты",
     more: "Ещё", calc: "Калькулятор", pro: "Pro-данные", privacy: "Конфиденциальность", menu: "Меню", closeMenu: "Закрыть меню", mainNav: "Основная навигация", settings: "Язык и валюта", lang: "Язык" },
-  pt: { home: "Início", trade: "Trading", learn: "Aprender", journal: "Diário", markets: "Mercados", news: "Notícias", teacher: "Para professores", contact: "Contato",
+  pt: { brokers: "Corretoras e exchanges", home: "Início", trade: "Trading", learn: "Aprender", journal: "Diário", markets: "Mercados", news: "Notícias", teacher: "Para professores", contact: "Contato",
     more: "Mais", calc: "Calculadora", pro: "Dados Pro", privacy: "Privacidade", menu: "Menu", closeMenu: "Fechar menu", mainNav: "Navegação principal", settings: "Idioma e moeda", lang: "Idioma" },
 };
 
 /** page spec key → nav id */
 const PAGE_NAV = { home: "home", calc: "calc", trade: "trade", journal: "journal", learn: "learn", markets: "markets", news: "news",
-  kontakt: "contact", teacher: "teacher", pro: "pro", datenschutz: "privacy" };
+  kontakt: "contact", teacher: "teacher", pro: "pro", datenschutz: "privacy", brokers: "brokers" };
 
 const MAIN = [["home", ""], ["trade", "trade/"], ["learn", "learn/"], ["journal", "journal/"], ["markets", "markets/"], ["news", "news/"],
   ["teacher", "teacher/"], ["contact", "kontakt/"]];
-const MORE = [["calc", "calculator/"], ["pro", "pro/"], ["privacy", "datenschutz/"]];
+const MORE = [["calc", "calculator/"], ["brokers", "brokers/"], ["pro", "pro/"], ["privacy", "datenschutz/"]];
 
 const LANG_OPTS = [
   ["en", "en", "English"], ["de", "de", "Deutsch"], ["tr", "tr", "Türkçe"], ["ar", "ar", "العربية"],
@@ -84,8 +84,18 @@ export function headerHtml({ key, srcRel, enPath, lang }) {
 }
 
 export const HEADER_MARK = "<!--LW_HEADER-->";
+/** Footer link to the broker & exchange compatibility page (v3.1.0). */
+export const BROKERS_MARK = "<!--LW_BROKERS-->";
+
+export function brokersLinkHtml(srcRel, lang) {
+  const L = NAV_I18N[lang] || NAV_I18N.en;
+  const pre = prefixFor(srcRel);
+  return `<a href="${pre === "./" ? "" : pre}brokers/" data-foot="brokers">${esc(L.brokers)}</a> · `;
+}
 
 export function applyChrome(html, { key, srcRel, enPath, lang }) {
+  const rel = srcRel.split(path.sep).join("/");
+  if (html.includes(BROKERS_MARK)) html = html.split(BROKERS_MARK).join(brokersLinkHtml(rel, lang));
   if (!html.includes(HEADER_MARK)) return html;
-  return html.split(HEADER_MARK).join(headerHtml({ key, srcRel: srcRel.split(path.sep).join("/"), enPath, lang }));
+  return html.split(HEADER_MARK).join(headerHtml({ key, srcRel: rel, enPath, lang }));
 }

@@ -52,6 +52,22 @@ input:focus,select:focus{border-color:var(--accent);outline:none}
 .btn.primary{background:var(--accent);border-color:var(--accent);color:#101412}
 .btn:disabled{opacity:.45;cursor:not-allowed}
 .status{font-size:13px;color:var(--muted);margin-left:auto;align-self:center}
+.sym-search{position:relative;flex:1 1 200px;max-width:280px}
+.sym-search label{display:flex;flex-direction:column;font-size:12px;color:var(--muted);gap:3px}
+.sym-search input{width:100%}.sym-results{position:absolute;z-index:30;top:100%;left:0;right:0;min-width:240px;margin-top:4px;background:var(--panel2);border:1px solid var(--line);border-radius:10px;max-height:320px;overflow:auto;box-shadow:0 8px 24px rgba(0,0,0,.4)}
+.sym-results button{display:flex;justify-content:space-between;gap:10px;width:100%;text-align:start;padding:8px 10px;background:transparent;border:0;border-bottom:1px solid var(--line);color:var(--ink);min-height:44px;cursor:pointer;font-size:14px}
+.sym-results button:hover,.sym-results button:focus{background:var(--panel);outline:none}
+.sym-results small{color:var(--muted);font-size:12px}
+.sym-results .none{display:block;padding:10px;color:var(--muted);font-size:13px}
+.cfd-bar{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:flex-start;border:1px solid rgba(245,158,11,.45);background:rgba(245,158,11,.06);border-radius:10px;padding:8px 12px;margin-bottom:12px}
+.cfd-acct{flex:0 0 auto;min-width:160px}
+.cfd-spread{flex:0 0 auto;width:140px}
+.cfd-info{flex:1 1 280px;min-width:0;font-size:12px;color:var(--muted);overflow-wrap:anywhere}
+.cfd-info p{margin:2px 0}
+.cfd-info b{color:var(--ink)}
+.cfd-info .closed{color:#FCA5A5;font-weight:700}
+.cfd-info .open{color:var(--accent)}
+.cfd-info a{color:var(--ink)}
 .status.err{color:#FCA5A5}
 .chart-state{position:absolute;inset:auto 12px 50% 12px;transform:translateY(50%);z-index:3;display:flex;justify-content:center;pointer-events:none}
 .chart-state .lw-state{pointer-events:auto;max-width:520px;box-shadow:0 6px 24px rgba(0,0,0,.35)}
@@ -132,7 +148,7 @@ footer a{color:var(--ink)}
 </head>
 <body>
 <header>
-  <div class="wrap lw-hwrap"><div class="lw-top"><a class="brand" href="../" aria-label="Lotwise – Ana sayfa"><span class="logo"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M3 14l4-5 3 3 6-8" stroke="#35C982" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="brand-name">Lotwise</span></a><div class="lw-menu" id="lwMenu"><div class="lw-menu-head"><span class="lw-menu-title">Menü</span><button type="button" class="lw-menu-close" id="lwMenuClose" aria-label="Menüyü kapat"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><nav class="nav lw-nav" aria-label="Ana gezinme"><a href="../" data-nav="home">Ana sayfa</a><a href="../trade/" data-nav="trade" aria-current="page">İşlem</a><a href="../learn/" data-nav="learn">Öğren</a><a href="../journal/" data-nav="journal">Günlük</a><a href="../markets/" data-nav="markets">Piyasalar</a><a href="../news/" data-nav="news">Haberler</a><a href="../teacher/" data-nav="teacher">Eğitmenler için</a><a href="../kontakt/" data-nav="contact">İletişim</a><div class="lw-more"><button type="button" class="lw-more-btn" id="lwMoreBtn" aria-expanded="false" aria-controls="lwMoreMenu">Daha fazla<svg viewBox="0 0 12 12" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M3 4.5l3 3 3-3"/></svg></button><div class="lw-more-menu" id="lwMoreMenu"><a href="../calculator/" data-nav="calc">Hesaplayıcı</a><a href="../pro/" data-nav="pro">Pro veriler</a><a href="../datenschutz/" data-nav="privacy">Gizlilik</a></div></div></nav><div class="lw-settings"><span class="lw-settings-title">Dil ve para birimi</span><div class="lang"><label class="lang-label"><span class="visually-hidden">Dil</span><select id="langSelect" class="lang-select" aria-label="Dil" data-i18n-aria="langAria" data-en-path="/trade/"><option value="en" lang="en" hreflang="en">English</option><option value="de" lang="de" hreflang="de">Deutsch</option><option value="tr" lang="tr" hreflang="tr" selected>Türkçe</option><option value="ar" lang="ar" hreflang="ar">العربية</option><option value="es" lang="es" hreflang="es">Español</option><option value="ru" lang="ru" hreflang="ru">Русский</option><option value="pt" lang="pt-BR" hreflang="pt-BR">Português (Brasil)</option></select></label></div></div></div><div class="lw-tools" id="lwTools"></div><button type="button" class="lw-burger" id="lwBurger" aria-expanded="false" aria-controls="lwMenu" aria-label="Menü"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button></div></div>
+  <div class="wrap lw-hwrap"><div class="lw-top"><a class="brand" href="../" aria-label="Lotwise – Ana sayfa"><span class="logo"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M3 14l4-5 3 3 6-8" stroke="#35C982" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="brand-name">Lotwise</span></a><div class="lw-menu" id="lwMenu"><div class="lw-menu-head"><span class="lw-menu-title">Menü</span><button type="button" class="lw-menu-close" id="lwMenuClose" aria-label="Menüyü kapat"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><nav class="nav lw-nav" aria-label="Ana gezinme"><a href="../" data-nav="home">Ana sayfa</a><a href="../trade/" data-nav="trade" aria-current="page">İşlem</a><a href="../learn/" data-nav="learn">Öğren</a><a href="../journal/" data-nav="journal">Günlük</a><a href="../markets/" data-nav="markets">Piyasalar</a><a href="../news/" data-nav="news">Haberler</a><a href="../teacher/" data-nav="teacher">Eğitmenler için</a><a href="../kontakt/" data-nav="contact">İletişim</a><div class="lw-more"><button type="button" class="lw-more-btn" id="lwMoreBtn" aria-expanded="false" aria-controls="lwMoreMenu">Daha fazla<svg viewBox="0 0 12 12" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M3 4.5l3 3 3-3"/></svg></button><div class="lw-more-menu" id="lwMoreMenu"><a href="../calculator/" data-nav="calc">Hesaplayıcı</a><a href="../brokers/" data-nav="brokers">Aracı kurumlar ve borsalar</a><a href="../pro/" data-nav="pro">Pro veriler</a><a href="../datenschutz/" data-nav="privacy">Gizlilik</a></div></div></nav><div class="lw-settings"><span class="lw-settings-title">Dil ve para birimi</span><div class="lang"><label class="lang-label"><span class="visually-hidden">Dil</span><select id="langSelect" class="lang-select" aria-label="Dil" data-i18n-aria="langAria" data-en-path="/trade/"><option value="en" lang="en" hreflang="en">English</option><option value="de" lang="de" hreflang="de">Deutsch</option><option value="tr" lang="tr" hreflang="tr" selected>Türkçe</option><option value="ar" lang="ar" hreflang="ar">العربية</option><option value="es" lang="es" hreflang="es">Español</option><option value="ru" lang="ru" hreflang="ru">Русский</option><option value="pt" lang="pt-BR" hreflang="pt-BR">Português (Brasil)</option></select></label></div></div></div><div class="lw-tools" id="lwTools"></div><button type="button" class="lw-burger" id="lwBurger" aria-expanded="false" aria-controls="lwMenu" aria-label="Menü"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button></div></div>
 </header>
 
 <main class="wrap">
@@ -147,12 +163,19 @@ footer a{color:var(--ink)}
   <div class="notice replay-note" id="replayNote" hidden><span id="replayNoteText" data-i18n="replayUnavailable">Bu borsa için Replay yok (tarayıcıdan genel mum geçmişi alınamıyor).</span> <button type="button" class="lw-btn lw-btn-secondary lw-btn-sm" id="replaySwitch" hidden></button></div>
 
   <div class="bar">
+    <div class="sym-search"><label><span id="symSearchLabel">Symbol search</span><input id="symSearch" type="search" autocomplete="off" spellcheck="false" aria-controls="symResults" aria-autocomplete="list"></label>
+      <div class="sym-results" id="symResults" role="listbox" hidden></div></div>
     <label><span data-i18n="exchange">Borsa</span><select id="ex"></select></label>
     <label><span data-i18n="symbol">Piyasa</span><select id="sym"></select></label>
     <label><span data-i18n="tf">Zaman dilimi</span><select id="tf"><option>1m</option><option selected>5m</option><option>15m</option><option>1h</option><option>4h</option><option>1d</option></select></label>
     <label class="ronly" hidden><span data-i18n="start">Başlangıç</span><input id="rstart" type="datetime-local"></label>
     <button class="btn primary ronly" id="rload" hidden data-i18n="load">Yükle</button>
     <span class="status" id="status" aria-live="polite"></span>
+  </div>
+  <div class="cfd-bar" id="cfdBar" hidden>
+    <label class="f cfd-acct"><span id="cfdAcctLabel">Account type</span><select id="cfdAcct"></select></label>
+    <label class="f cfd-spread"><span id="cfdSpreadLabel">Your spread</span><input id="cfdSpread" type="text" inputmode="decimal" autocomplete="off"></label>
+    <div class="cfd-info" id="cfdInfo"></div>
   </div>
 
   <div class="layout">
@@ -223,10 +246,11 @@ footer a{color:var(--ink)}
         <details style="margin-top:10px">
           <summary data-i18n="settings">Simülasyon ayarları</summary>
           <div class="grid2" style="margin-top:8px">
-            <label class="f"><span data-i18n="takerFee">Taker komisyonu (%)</span><input id="s_taker" inputmode="decimal"></label>
-            <label class="f"><span data-i18n="makerFee">Maker komisyonu (%)</span><input id="s_maker" inputmode="decimal"></label>
-            <label class="f"><span data-i18n="slip">Kayma (bps)</span><input id="s_slip" inputmode="decimal"></label>
-            <label class="f"><span data-i18n="mmr">Bakım teminatı (%)</span><input id="s_mmr" inputmode="decimal"></label>
+            <label class="f crypto-only"><span data-i18n="takerFee">Taker komisyonu (%)</span><input id="s_taker" inputmode="decimal"></label>
+            <label class="f crypto-only"><span data-i18n="makerFee">Maker komisyonu (%)</span><input id="s_maker" inputmode="decimal"></label>
+            <label class="f crypto-only"><span data-i18n="slip">Kayma (bps)</span><input id="s_slip" inputmode="decimal"></label>
+            <label class="f crypto-only"><span data-i18n="mmr">Bakım teminatı (%)</span><input id="s_mmr" inputmode="decimal"></label>
+            <label class="f cfd-only" hidden><span id="cslipLabel">Slippage</span><input id="s_cslip" inputmode="decimal"></label>
             <label class="f"><span data-i18n="startCap">Başlangıç sermayesi (USDT)</span><input id="s_start" inputmode="decimal"></label>
           </div>
           <button class="btn" id="ssave" type="button" style="margin-top:8px" data-i18n="saveSettings">Ayarları kaydet</button>
@@ -246,13 +270,17 @@ footer a{color:var(--ink)}
 <footer>
   <div class="wrap">
     <p data-i18n="disclaimer">Öğrenmek için simülasyon. Sinyal yok, yatırım tavsiyesi değildir. Gerçek gerçekleşmeler, komisyonlar ve tasfiye kuralları borsaya göre değişir. Binance, OKX, Bybit ve diğer borsalardan herkese açık piyasa verileri.</p>
-    <p>Lotwise v3.0.0 · <a href="../calculator/" data-i18n="navCalc">Hesaplayıcı</a> · <a href="../trade/" data-i18n="navTrade">Pratik</a> · <a href="../journal/" data-i18n="navJournal">Günlük</a> · <a href="../learn/" data-i18n="navLearn">Öğren</a> · <a href="../markets/" data-i18n="navMarkets">Piyasa bugün</a> · <a href="../news/" data-i18n="navNews">Haberler</a> · <a href="../pro/" data-i18n="navPro">Pro veriler</a> · <a href="../teacher/" data-i18n="navTeacher">Eğitmenler için</a> · <a href="../kontakt/" data-i18n="navContact">İletişim</a> · <a href="../datenschutz/" data-i18n="navPrivacy">Gizlilik</a> · <a href="https://github.com/denizyaman752-commits/trading-companion">GitHub</a> · <a href="https://github.com/denizyaman752-commits/trading-companion/issues" data-i18n="bug">Hata bildir</a> · <a href="https://github.com/Lotwise-app/lotwise-app.github.io/issues/new?template=translation.yml" data-i18n="reportTranslation">Çeviri hatası bildir</a></p>
+    <p>Lotwise v3.0.0 · <a href="../calculator/" data-i18n="navCalc">Hesaplayıcı</a> · <a href="../trade/" data-i18n="navTrade">Pratik</a> · <a href="../journal/" data-i18n="navJournal">Günlük</a> · <a href="../learn/" data-i18n="navLearn">Öğren</a> · <a href="../markets/" data-i18n="navMarkets">Piyasa bugün</a> · <a href="../news/" data-i18n="navNews">Haberler</a> · <a href="../pro/" data-i18n="navPro">Pro veriler</a> · <a href="../brokers/" data-foot="brokers">Aracı kurumlar ve borsalar</a> · <a href="../teacher/" data-i18n="navTeacher">Eğitmenler için</a> · <a href="../kontakt/" data-i18n="navContact">İletişim</a> · <a href="../datenschutz/" data-i18n="navPrivacy">Gizlilik</a> · <a href="https://github.com/denizyaman752-commits/trading-companion">GitHub</a> · <a href="https://github.com/denizyaman752-commits/trading-companion/issues" data-i18n="bug">Hata bildir</a> · <a href="https://github.com/Lotwise-app/lotwise-app.github.io/issues/new?template=translation.yml" data-i18n="reportTranslation">Çeviri hatası bildir</a></p>
   </div>
 </footer>
 
 <script src="../../lotwise-state.js?v=7efcf4a5"></script>
 <script src="../../engine.js?v=c8d100cb"></script>
-<script src="../../paper.js?v=e92fc704"></script>
+<script src="../../paper.js?v=c738c915"></script>
+<script src="../../brokers-data.js?v=6e2c16e0"></script>
+<script src="../../cfd-math.js?v=1268b85a"></script>
+<script src="../../refdata.js?v=6a98307b"></script>
+<script src="../../cfd-i18n.js?v=a008ad2a"></script>
 <script src="../../lotwise-currency.js?v=35dbffb2"></script>
 <script src="../../migrate.js?v=76c3bda3"></script>
 <script src="../../learn-math.js?v=3bed3160"></script>
@@ -1749,8 +1777,8 @@ function Chart(canvas, legend) {
   }, { passive: false });
   canvas.addEventListener("touchend", (e) => {
     if (toolDrag && self.tools) {
-      const ct = e.changedTouches && e.changedTouches[0];
-      self.tools.up(ct ? pt(ct.clientX, ct.clientY) : null);
+      const ct2 = e.changedTouches && e.changedTouches[0];
+      self.tools.up(ct2 ? pt(ct2.clientX, ct2.clientY) : null);
     }
     toolDrag = false;
     drag = null;
@@ -2102,14 +2130,53 @@ const store = {
     }
   }
 };
-const acc = { live: store.get("lw_acc_live"), replay: store.get("lw_acc_replay") };
-["live", "replay"].forEach((m) => {
-  if (!Paper.validAccount(acc[m])) acc[m] = Paper.newAccount("10000");
-});
+const TASK_MODE = /[?&]task=/.test(location.search);
+const CFD = typeof LotwiseBrokers !== "undefined" && typeof LotwiseRef !== "undefined" && typeof LotwiseCfd !== "undefined" && typeof LotwiseCfdI18n !== "undefined" && !TASK_MODE;
+const ct = (k, v) => typeof LotwiseCfdI18n !== "undefined" ? LotwiseCfdI18n.t(k, v, lang) : k;
+if (CFD) LotwiseBrokers.BROKERS.forEach((b) => Paper.registerCfd(b.id, Object.assign({}, LotwiseRef.adapter, { name: b.name, broker: b.id })));
+const isCfdEx = (id) => CFD && !!(Paper.isCfd && Paper.isCfd(id));
+const accStore = {
+  crypto: { live: store.get("lw_acc_live"), replay: store.get("lw_acc_replay") },
+  cfd: { live: store.get("lw_acc_cfd_live"), replay: store.get("lw_acc_cfd_replay") }
+};
+let cfdTouched = !!(accStore.cfd.live || accStore.cfd.replay);
+["crypto", "cfd"].forEach((k) => ["live", "replay"].forEach((m) => {
+  if (!Paper.validAccount(accStore[k][m])) accStore[k][m] = Paper.newAccount("10000", k === "cfd" ? { slipUnits: "0" } : void 0);
+}));
+const accKind = () => {
+  const el = document.getElementById("ex");
+  return el && isCfdEx(el.value) ? "cfd" : "crypto";
+};
+const acc = {};
+["live", "replay"].forEach((m) => Object.defineProperty(acc, m, {
+  enumerable: true,
+  get() {
+    const k = accKind();
+    if (k === "cfd") cfdTouched = true;
+    return accStore[k][m];
+  },
+  set(v) {
+    accStore[accKind()][m] = v;
+  }
+}));
 const A = () => acc[mode];
+let cryptoTouched = (() => {
+  try {
+    return localStorage.getItem("lw_acc_live") !== null || localStorage.getItem("lw_acc_replay") !== null;
+  } catch (e) {
+    return true;
+  }
+})();
 function save() {
-  store.set("lw_acc_live", acc.live);
-  store.set("lw_acc_replay", acc.replay);
+  if (accKind() === "crypto") cryptoTouched = true;
+  if (cryptoTouched) {
+    store.set("lw_acc_live", accStore.crypto.live);
+    store.set("lw_acc_replay", accStore.crypto.replay);
+  }
+  if (cfdTouched) {
+    store.set("lw_acc_cfd_live", accStore.cfd.live);
+    store.set("lw_acc_cfd_replay", accStore.cfd.replay);
+  }
 }
 const ex = () => Paper.EXCHANGES[$("#ex").value];
 const base = () => $("#sym").value;
@@ -2118,12 +2185,143 @@ const tfMs = () => Paper.TF_MS[tf()];
 function fillExchangeSelect() {
   const sel = $("#ex");
   const cur = sel.value;
-  sel.innerHTML = Paper.EXCHANGE_ORDER.map((id) => {
+  const opt = (id) => {
     const e = Paper.EXCHANGES[id];
     const tag = e.capabilities && !e.capabilities.replay ? " (" + t("liveOnlyTag") + ")" : "";
     return '<option value="'.concat(id, '">').concat(e.name).concat(tag, "</option>");
-  }).join("");
+  };
+  if (CFD && Paper.CFD_ORDER.length) {
+    sel.innerHTML = '<optgroup label="'.concat(esc(ct("exGroupCrypto")), '">').concat(Paper.EXCHANGE_ORDER.map(opt).join(""), "</optgroup>") + '<optgroup label="'.concat(esc(ct("exGroupCfd")), '">').concat(Paper.CFD_ORDER.map(opt).join(""), "</optgroup>");
+  } else sel.innerHTML = Paper.EXCHANGE_ORDER.map(opt).join("");
   if (cur && Paper.EXCHANGES[cur]) sel.value = cur;
+}
+let cfdRates = null, cfdRatesAt = 0, cfdRatesSrc = [];
+const cfdOn = () => isCfdEx($("#ex").value);
+function cfdAcctId() {
+  const el = $("#cfdAcct");
+  return el && el.value ? el.value : null;
+}
+const CFD_SPREAD_KEY = "lw_cfd_spread";
+function cfdOwnSpreads() {
+  try {
+    const o = JSON.parse(localStorage.getItem(CFD_SPREAD_KEY) || "{}");
+    return o && typeof o === "object" && !Array.isArray(o) ? o : {};
+  } catch (e) {
+    return {};
+  }
+}
+function cfdSpreadKey(exId, sym) {
+  return (exId || $("#ex").value) + "|" + cfdAcctId() + "|" + (sym || base());
+}
+function cfdSpec(exId, sym) {
+  const own = cfdOwnSpreads()[cfdSpreadKey(exId, sym)];
+  return LotwiseCfd.resolve(exId || $("#ex").value, cfdAcctId(), sym || base(), { accCcy: "USD", overrides: own ? { spread: own } : void 0 });
+}
+function cfdRatesNow(price) {
+  const r = Object.assign({}, cfdRates || {});
+  const s = LotwiseBrokers.symbol(base());
+  if (s && price && LotwiseRef.RATE_PAIRS.indexOf(s.id) >= 0) r[s.id] = String(price);
+  return r;
+}
+function loadCfdRates() {
+  if (cfdRates && Date.now() - cfdRatesAt < 3e5) return Promise.resolve(cfdRates);
+  return LotwiseRef.loadRates(getJSON).then((res) => {
+    cfdRates = res.rates;
+    cfdRatesSrc = res.sources;
+    cfdRatesAt = Date.now();
+    try {
+      renderSummary();
+    } catch (e) {
+    }
+    return cfdRates;
+  });
+}
+function cfdOrderExt(price) {
+  const slip = A().settings && A().settings.slipUnits || "0";
+  return LotwiseCfd.paperSpec(cfdSpec(), "USD", cfdRatesNow(price || lastPrice), slip);
+}
+function cfdClosedFn(exId, sym) {
+  let h = null;
+  try {
+    h = cfdSpec(exId, sym).hours;
+  } catch (e) {
+    h = null;
+  }
+  return (ms) => !!h && !LotwiseCfd.isOpen(h, ms);
+}
+function cfdNowMs() {
+  return mode === "replay" ? (lastTime || Date.now()) - 1 : Date.now();
+}
+function cfdUnitName(spec2) {
+  return ct(spec2.unitName === "pip" ? "unit_pip" : "unit_point");
+}
+function fillCfdAccounts(prefer) {
+  const sel = $("#cfdAcct");
+  if (!sel) return;
+  const b = LotwiseBrokers.broker($("#ex").value);
+  if (!b) return;
+  const keep = prefer || sel.value;
+  sel.innerHTML = b.accounts.map((a) => '<option value="'.concat(a.id, '">').concat(esc(a.name)).concat(a.beginner ? " \u2013 " + esc(ct("beginner")) : "", "</option>")).join("");
+  const p = A().position || A().orders[0];
+  const want = p && p.cfd && p.exchange === b.id ? p.cfd.account : keep;
+  sel.value = b.accounts.some((a) => a.id === want) ? want : b.accounts.filter((a) => a.beginner)[0].id;
+}
+function cfdSymLabel(s, exId) {
+  const so = LotwiseBrokers.broker(exId) ? LotwiseBrokers.broker(exId).sym[s.id] : null;
+  const alias = so && so.alias && so.alias !== s.id ? " (" + so.alias + ")" : "";
+  return s.group === "fx" ? s.id + alias : s.id + " \u2013 " + LotwiseCfdI18n.symName(s, lang) + alias;
+}
+function renderCfdInfo() {
+  const bar = $("#cfdBar");
+  if (!bar) return;
+  const on = cfdOn();
+  bar.hidden = !on;
+  document.querySelectorAll(".crypto-only").forEach((el) => {
+    el.hidden = on;
+  });
+  document.querySelectorAll(".cfd-only").forEach((el) => {
+    el.hidden = !on;
+  });
+  if (!on) return;
+  $("#cfdAcctLabel").textContent = ct("account");
+  let spec2;
+  try {
+    spec2 = cfdSpec();
+  } catch (e) {
+    $("#cfdInfo").textContent = "";
+    return;
+  }
+  const src = ex().source(base()), unit = cfdUnitName(spec2), out = [];
+  out.push("<p><b>".concat(esc(ct("refLabel", { src: src ? src.name : "\u2013" })), "</b></p>"));
+  if (base() === "NAS100") out.push("<p>".concat(esc(ct("nasProxy")), "</p>"));
+  const sp = spec2.spread, c = spec2.comm;
+  $("#cfdSpreadLabel").textContent = ct("ownSpread", { unit });
+  const own = cfdOwnSpreads()[cfdSpreadKey()];
+  if (document.activeElement !== $("#cfdSpread")) $("#cfdSpread").value = own ? fmt(own, decimals(own)) : "";
+  $("#cfdSpread").placeholder = ct("ownSpreadPh");
+  const spTxt = sp.basis === "user" ? ct("ownSpreadUsed", { v: fmt(sp.v, decimals(sp.v) || 0), unit }) : sp.basis === "missing" ? ct("spreadNone") : ct("spreadInfo", { v: fmt(sp.v, decimals(sp.v) || 0), unit, kind: ct("kind_" + sp.kind) });
+  const cmTxt = c.basis === "missing" ? ct("commNone") : D(c.v).isZero() ? ct("commZero") : ct(c.per === "usd100k_side" ? "commNotional" : "commInfo", { v: fmt(c.v, decimals(c.v) || 0), ccy: c.ccy });
+  const lotTxt = ct("lotIs", { n: fmt(spec2.contract.v, 0), sym: spec2.alias }) + (spec2.contract.basis !== "broker" ? " (" + ct("notVerified") + ")" : "");
+  out.push('<p class="cfd-costs">'.concat(esc(spTxt), " \xB7 ").concat(esc(cmTxt), " \xB7 ").concat(esc(lotTxt), "</p>"));
+  out.push("<p>".concat(esc(ct("swapNote")), "</p>"));
+  const now = cfdNowMs(), open = LotwiseCfd.isOpen(spec2.hours, now), nx = LotwiseCfd.nextChange(spec2.hours, now);
+  const p2 = (n) => (n < 10 ? "0" : "") + n, nd = nx ? new Date(nx) : null;
+  const when = nd ? { day: ct("days")[nd.getUTCDay()], time: p2(nd.getUTCHours()) + ":" + p2(nd.getUTCMinutes()) } : { day: "\u2013", time: "" };
+  out.push('<p class="cfd-hours '.concat(open ? "open" : "closed", '">').concat(esc(ct(open ? "marketOpen" : "marketClosed", when)), "</p>"));
+  out.push("<p>".concat(esc(ct(spec2.hoursBasis === "broker" ? "hoursSrc" : "hoursNv")), " ").concat(esc(ct("weekendRef")), "</p>"));
+  if (mode === "replay" && src) {
+    const span = LotwiseRef.depthSpanMs(base(), tf());
+    out.push('<p class="cfd-depth">'.concat(esc(ct("depthNote", { src: src.name, n: String(src.depth), span: fmtTime(Date.now() - span, true) + " \u2013 " + fmtTime(Date.now(), true) })), "</p>"));
+  }
+  if (base().slice(3) !== "USD" && spec2.sym.quote !== "USD") out.push("<p>".concat(esc(ct("convNote")), "</p>"));
+  out.push("<p>".concat(esc(ct("cfdAccNote")), " ").concat(esc(ct("notAffiliated")), ' <a href="../brokers/">').concat(esc(ct("brokersLink")), "</a></p>"));
+  $("#cfdInfo").innerHTML = out.join("");
+}
+function cfdDefaultLev() {
+  try {
+    if (cfdOn()) $("#olev").value = cfdSpec().esma;
+  } catch (e) {
+  }
 }
 function updateReplayAvailability() {
   const can = !!(ex().capabilities && ex().capabilities.replay);
@@ -2279,6 +2477,18 @@ function replayAlternative() {
 async function loadSpec() {
   spec = null;
   const E = ex();
+  if (E.cfd) {
+    try {
+      const s = cfdSpec();
+      spec = { tick: s.tick, step: s.step.v || "0.01", minQty: s.minLot.v || s.step.v || "0.01", minNotional: null, lots: true, contract: s.contract.v };
+    } catch (e) {
+      spec = null;
+    }
+    applySpecInputs();
+    loadCfdRates().catch(() => {
+    });
+    return;
+  }
   try {
     if (E.specUrl && E.specUrl(base())) {
       const raw = await getJSON(E.specUrl(base()));
@@ -2329,7 +2539,7 @@ function refreshHistBoundary() {
 async function fetchRange(from, to, m) {
   const E = Paper.EXCHANGES[m.ex], ms = Paper.TF_MS[m.tf], out = [];
   const base2 = () => m.base, tf2 = () => m.tf;
-  const style = E.rangeStyle || (m.ex === "binance" ? "forward" : "backward");
+  const style = (E.rangeStyleFor ? E.rangeStyleFor(m.base) : E.rangeStyle) || (m.ex === "binance" ? "forward" : "backward");
   if (!E.capabilities || !E.capabilities.replay) return [];
   if (style === "forward") {
     let s = from;
@@ -2342,6 +2552,11 @@ async function fetchRange(from, to, m) {
     }
   } else if (style === "hl_snapshot") {
     const part = E.parseKlines(await getJSON(E.klinesUrl(base2(), tf2(), { start: from, end: to, limit: 5e3 })));
+    part.forEach((c) => {
+      if (c.t >= from && c.t < to) out.push(c);
+    });
+  } else if (style === "kraken_last") {
+    const part = E.parseKlines(await getJSON(E.klinesUrl(base2(), tf2(), {})));
     part.forEach((c) => {
       if (c.t >= from && c.t < to) out.push(c);
     });
@@ -2482,7 +2697,7 @@ async function startLive() {
     applyLiveSnapshot(token, recent);
   } catch (e) {
     if (token !== loadToken) return;
-    if (Paper.isExchangeUnavailable(e) && failedId !== (Paper.FALLBACK_EX || "okx")) {
+    if (Paper.isExchangeUnavailable(e) && failedId !== (Paper.FALLBACK_EX || "okx") && !isCfdEx(failedId)) {
       $("#ex").value = Paper.FALLBACK_EX || "okx";
       fillSymbols($("#sym").value);
       updateReplayAvailability();
@@ -2503,8 +2718,9 @@ async function startLive() {
 function catchUpLive(recent) {
   const a = acc.live, p = a.position || a.orders[0];
   if (!p || p.exchange !== $("#ex").value || p.symbol !== base() || !a.lastTime) return;
+  const closedAt = cfdOn() ? cfdClosedFn() : null;
   recent.forEach((c) => {
-    if (c.t >= a.lastTime && (a.position || a.orders.length)) Paper.onCandle(a, c, c.t + tfMs());
+    if (c.t >= a.lastTime && (a.position || a.orders.length)) Paper.onCandle(a, c, c.t + tfMs(), closedAt ? { closed: closedAt(c.t) } : void 0);
   });
   a.lastTime = Date.now();
   save();
@@ -2580,7 +2796,7 @@ async function pollLiveCandle(token) {
     onLiveTick(ks[ks.length - 1]);
   } catch (e) {
     if (token !== loadToken) return;
-    if (!Paper.isExchangeUnavailable(e) || failedId === (Paper.FALLBACK_EX || "okx")) return;
+    if (!Paper.isExchangeUnavailable(e) || failedId === (Paper.FALLBACK_EX || "okx") || isCfdEx(failedId)) return;
     try {
       const fb = Paper.EXCHANGES[Paper.FALLBACK_EX || "okx"];
       const raw = await getJSON(fb.klinesUrl(base(), tf(), { limit: 2 }));
@@ -2741,7 +2957,7 @@ function onLiveTick(k) {
   setStatus(liveStatusText());
   const a = acc.live, mine = (a.position || a.orders.length) && sameMarket(a);
   if (mine) {
-    const ev = Paper.onCandle(a, { o: k.c, h: k.c, l: k.c, c: k.c }, lastTime);
+    const ev = Paper.onCandle(a, { o: k.c, h: k.c, l: k.c, c: k.c }, lastTime, cfdOn() ? { closed: cfdClosedFn()(lastTime) } : void 0);
     a.lastTime = lastTime;
     handleEvents(ev);
     save();
@@ -2822,19 +3038,27 @@ async function loadReplay() {
   a.orders.slice().forEach((o) => Paper.cancelOrder(a, o.id));
   save();
   const mm = /^(\d{4})-(\d{2})-(\d{2})[T ](\d{2}):(\d{2})/.exec($("#rstart").value.trim());
-  const startMs = mm ? new Date(+mm[1], +mm[2] - 1, +mm[3], +mm[4], +mm[5]).getTime() : NaN;
+  let startMs = mm ? new Date(+mm[1], +mm[2] - 1, +mm[3], +mm[4], +mm[5]).getTime() : NaN;
   if (!isFinite(startMs)) {
     setStatus(t("pickStart"), true);
     return;
   }
   const ms = tfMs(), token = ++loadToken;
   const failedId = $("#ex").value;
+  if (cfdOn()) {
+    const earliest = Date.now() - (ex().depth(base()) - 250) * ms;
+    if (startMs < earliest) {
+      startMs = Math.ceil(earliest / ms) * ms;
+      $("#rstart").value = toLocalInput(new Date(startMs));
+      showExNote(ct("startMoved", { date: fmtTime(startMs, true) }));
+    }
+  }
   setStatus(t("stLoading"));
   try {
     await finishReplayLoad(token, startMs, ms);
   } catch (e) {
     if (token !== loadToken) return;
-    if (Paper.isExchangeUnavailable(e) && failedId !== (Paper.FALLBACK_EX || "okx")) {
+    if (Paper.isExchangeUnavailable(e) && failedId !== (Paper.FALLBACK_EX || "okx") && !isCfdEx(failedId)) {
       $("#ex").value = Paper.FALLBACK_EX || "okx";
       fillSymbols($("#sym").value);
       updateReplayAvailability();
@@ -2880,6 +3104,7 @@ function showReplay() {
   chart.setData(vis, tfMs());
   setStatus(t("stReplay", { ex: Paper.EXCHANGES[replayMeta.ex].name, date: fmtTime(lastTime, true) }));
   renderReplayInfo();
+  if (isCfdEx(replayMeta.ex)) renderCfdInfo();
 }
 function renderReplayInfo() {
   $("#rinfo").textContent = replay ? t("hidden", { n: replay.remaining() }) + (replayFunding.length ? "" : " \xB7 " + t("noFunding")) : t("pickStart");
@@ -2895,7 +3120,7 @@ function replayStep() {
     stopPlay();
     return false;
   }
-  const ev = replay.step(acc.replay, Paper.TF_MS[replayMeta.tf], replayFunding);
+  const ev = replay.step(acc.replay, Paper.TF_MS[replayMeta.tf], replayFunding, isCfdEx(replayMeta.ex) ? cfdClosedFn(replayMeta.ex, replayMeta.base) : null);
   handleEvents(ev || []);
   save();
   showReplay();
@@ -2943,7 +3168,8 @@ function message(text, ok) {
   $("#omsg").innerHTML = text ? '<div class="msg '.concat(ok ? "ok" : "err", '">').concat(esc(text), "</div>") : "";
 }
 function errText(e) {
-  const code = e && e.message;
+  const code = e && (e.code && e.code !== "PAPER" ? e.code : e.message);
+  if (CFD && code && ct("e_" + code) !== "e_" + code) return ct("e_" + code);
   return t("err")[code] ? t("err")[code].replace("{step}", spec && spec.step ? spec.step : "") : t("err").INVALID;
 }
 function readOrder() {
@@ -2964,11 +3190,23 @@ function readOrder() {
     if (x !== null && x !== void 0 && x !== "" && !validNum(x)) throw new Error("INVALID");
   });
   if (!o.qty) throw new Error("QTY");
+  if (cfdOn()) {
+    const ext = cfdOrderExt(otype === "limit" && o.price ? o.price : lastPrice);
+    o.lots = o.qty;
+    o.qty = D(o.qty).mul(ext.contract).toPlain();
+    o.cfd = ext;
+    o.spec = spec ? { step: D(spec.step).mul(ext.contract).toPlain(), minQty: D(spec.minQty).mul(ext.contract).toPlain() } : null;
+  }
   return o;
 }
 function placeOrder() {
   if (!lastPrice) {
     message(t("needPrice"));
+    return;
+  }
+  if (cfdOn() && cfdClosedFn()(cfdNowMs())) {
+    message(ct("closedNoFill"));
+    renderCfdInfo();
     return;
   }
   try {
@@ -3000,6 +3238,31 @@ function sizeByRisk() {
     message(t("needSl"));
     return;
   }
+  if (cfdOn()) {
+    try {
+      const entry = otype === "limit" && $("#oprice").value ? $("#oprice").value.trim().replace(",", ".") : String(lastPrice);
+      const r = LotwiseCfd.size({
+        broker: $("#ex").value,
+        account: cfdAcctId(),
+        symbol: base(),
+        accCcy: "USD",
+        balance: Paper.equity(A(), lastPrice).toPlain(),
+        riskPct: $("#orisk").value.trim().replace(",", ".") || "1",
+        side,
+        entry,
+        stop: sl,
+        rates: cfdRatesNow(lastPrice),
+        levMode: "custom",
+        lev: $("#olev").value.trim().replace(",", ".") || "1"
+      });
+      $("#oqty").value = r.lots.toPlain();
+      message(r.belowMin ? ct("resBelowMin", { min: r.minLot, risk: fmt(r.minLotRisk, 2) + " USD" }) : "");
+    } catch (e) {
+      message(errText(e));
+    }
+    renderSummary();
+    return;
+  }
   try {
     const entry = otype === "limit" && $("#oprice").value ? $("#oprice").value.trim().replace(",", ".") : lastPrice;
     $("#oqty").value = Paper.sizeByRisk(A(), side, entry, sl, $("#orisk").value.trim().replace(",", ".") || "1", spec);
@@ -3015,19 +3278,42 @@ function renderSummary() {
   try {
     const o = readOrder(), ref = otype === "limit" && o.price ? o.price : lastPrice;
     if (!ref) throw new Error("x");
-    const q = D(o.qty), lev = D(o.lev), st = a.settings, entry = otype === "market" ? D(ref).mul(D("1").add(D(st.slipBps).div("10000").mul(side === "LONG" ? "1" : "-1"))) : D(ref);
-    const value = q.mul(entry), margin = value.div(lev), liq = Paper.liqPrice(side, entry, lev, st.mmr);
-    const feeIn = value.mul(D(otype === "market" ? st.takerFee : st.makerFee).div("100"));
-    html += row(t("pv"), fmt(value, 2) + " " + quoteCcy()) + row(t("margin"), fmt(margin, 2) + " " + quoteCcy()) + row(t("fee"), fmt(feeIn, 4) + " " + quoteCcy()) + row(t("liq"), fmt(liq, pd()));
-    lines.push({ price: liq.toNumber(), color: "rgba(245,158,11,.7)", label: "Liq", dash: [6, 4] });
-    if (o.sl) {
-      const r = ENGrr(o, entry, q);
-      html += row(t("lossSl"), fmt(r.loss, 2) + " " + quoteCcy() + " (" + fmt(r.loss.div(Paper.equity(a, ref)).mul("100"), 2) + " %)");
-      if (r.rr) html += row(t("rr"), "1 : " + fmt(r.rr, 2));
-      lines.push({ price: Number(o.sl), color: "rgba(239,68,68,.7)", label: "SL", dash: [6, 4] });
+    if (o.cfd) {
+      const c = o.cfd, q = D(o.qty), lev = D(o.lev), U = "USD";
+      const entry = otype === "market" ? Paper.cfdEntry(side, ref, c, true) : D(ref);
+      const value = q.mul(entry).mul(c.qc), margin = value.div(lev), fee = Paper.cfdComm(c, q, entry);
+      const spreadCost = q.mul(c.half).mul("2").mul(c.qc);
+      const liq = Paper.cfdLiq(side, entry, q, c, D(a.cash).sub(margin).sub(fee), margin);
+      html += row(ct("units"), fmt(q, 0) + " \xB7 " + fmt(o.lots, qd()) + " " + esc(ct("lots"))) + row(t("pv"), fmt(value, 2) + " " + U) + row(ct("margin") + " (1:" + fmt(lev, 0) + ")", fmt(margin, 2) + " " + U) + row(ct("spreadCost"), fmt(spreadCost, 2) + " " + U) + row(ct("commission"), fmt(fee.mul("2"), 2) + " " + U) + row(ct("stopOut"), fmt(liq, pd()));
+      lines.push({ price: liq.toNumber(), color: "rgba(245,158,11,.7)", label: "Stop-out", dash: [6, 4] });
+      if (o.sl) {
+        const loss = Paper.cfdPlannedRisk(side, q, entry, D(o.sl), c);
+        html += row(ct("lossAtStop"), fmt(loss, 2) + " " + U + " (" + fmt(loss.div(Paper.equity(a, ref)).mul("100"), 2) + " %)");
+        const stopOnly = loss.sub(fee.mul("2"));
+        if (stopOnly.gt("0")) html += row(ct("costR"), fmt(spreadCost.add(fee.mul("2")).div(stopOnly), 2) + " R");
+        if (o.tp) {
+          const win = (side === "LONG" ? D(o.tp).sub(entry) : entry.sub(D(o.tp))).mul(q).mul(c.qc).sub(fee.mul("2"));
+          if (loss.gt("0")) html += row(t("rr"), "1 : " + fmt(win.div(loss), 2));
+        }
+        lines.push({ price: Number(o.sl), color: "rgba(239,68,68,.7)", label: "SL", dash: [6, 4] });
+      }
+      if (o.tp) lines.push({ price: Number(o.tp), color: "rgba(53,201,130,.7)", label: "TP", dash: [6, 4] });
+      if (otype === "limit" && o.price) lines.push({ price: Number(o.price), color: "rgba(161,170,163,.8)", label: "Limit", dash: [6, 4] });
+    } else {
+      const q = D(o.qty), lev = D(o.lev), st = a.settings, entry = otype === "market" ? D(ref).mul(D("1").add(D(st.slipBps).div("10000").mul(side === "LONG" ? "1" : "-1"))) : D(ref);
+      const value = q.mul(entry), margin = value.div(lev), liq = Paper.liqPrice(side, entry, lev, st.mmr);
+      const feeIn = value.mul(D(otype === "market" ? st.takerFee : st.makerFee).div("100"));
+      html += row(t("pv"), fmt(value, 2) + " " + quoteCcy()) + row(t("margin"), fmt(margin, 2) + " " + quoteCcy()) + row(t("fee"), fmt(feeIn, 4) + " " + quoteCcy()) + row(t("liq"), fmt(liq, pd()));
+      lines.push({ price: liq.toNumber(), color: "rgba(245,158,11,.7)", label: "Liq", dash: [6, 4] });
+      if (o.sl) {
+        const r = ENGrr(o, entry, q);
+        html += row(t("lossSl"), fmt(r.loss, 2) + " " + quoteCcy() + " (" + fmt(r.loss.div(Paper.equity(a, ref)).mul("100"), 2) + " %)");
+        if (r.rr) html += row(t("rr"), "1 : " + fmt(r.rr, 2));
+        lines.push({ price: Number(o.sl), color: "rgba(239,68,68,.7)", label: "SL", dash: [6, 4] });
+      }
+      if (o.tp) lines.push({ price: Number(o.tp), color: "rgba(53,201,130,.7)", label: "TP", dash: [6, 4] });
+      if (otype === "limit" && o.price) lines.push({ price: Number(o.price), color: "rgba(161,170,163,.8)", label: "Limit", dash: [6, 4] });
     }
-    if (o.tp) lines.push({ price: Number(o.tp), color: "rgba(53,201,130,.7)", label: "TP", dash: [6, 4] });
-    if (otype === "limit" && o.price) lines.push({ price: Number(o.price), color: "rgba(161,170,163,.8)", label: "Limit", dash: [6, 4] });
   } catch (e) {
     html = "";
     lines = [];
@@ -3035,7 +3321,7 @@ function renderSummary() {
   box.innerHTML = html;
   const pos = a.position, live = [];
   if (pos) {
-    live.push({ price: Number(pos.entry), color: "#E4E8E5", label: "Entry" }, { price: Number(pos.liq), color: "#F59E0B", label: "Liq", dash: [4, 4] });
+    live.push({ price: Number(pos.entry), color: "#E4E8E5", label: "Entry" }, { price: Number(pos.liq), color: "#F59E0B", label: pos.cfd ? "Stop-out" : "Liq", dash: [4, 4] });
     if (pos.sl) live.push({ price: Number(pos.sl), color: "#EF4444", label: "SL" });
     if (pos.tp) live.push({ price: Number(pos.tp), color: "#35C982", label: "TP" });
     lines = [];
@@ -3093,12 +3379,12 @@ function updatePositionLive(a, p) {
   }
   if (fund) fund.textContent = fmt(p.funding, 4);
 }
-function wirePositionControls(a) {
+function wirePositionControls() {
   const box = $("#posCard");
   const bc = $("#pclose");
   if (bc) bc.onclick = () => {
     if (!lastPrice) return;
-    const tr = Paper.closePosition(a, lastPrice, lastTime || Date.now(), "MANUAL");
+    const tr = Paper.closePosition(A(), lastPrice, lastTime || Date.now(), "MANUAL");
     save();
     handleEvents([{ type: "CLOSE", trade: tr }]);
     renderAll();
@@ -3107,7 +3393,7 @@ function wirePositionControls(a) {
   if (bs) bs.onclick = () => {
     try {
       const v = (id) => $(id).value.trim().replace(",", ".") || null;
-      Paper.setStops(a, v("#psl"), v("#ptp"), lastPrice);
+      Paper.setStops(A(), v("#psl"), v("#ptp"), lastPrice);
       save();
       message(t("saved"), true);
     } catch (e) {
@@ -3117,7 +3403,7 @@ function wirePositionControls(a) {
   };
   box.querySelectorAll("[data-cancel]").forEach((b) => {
     b.onclick = () => {
-      Paper.cancelOrder(a, Number(b.dataset.cancel));
+      Paper.cancelOrder(A(), Number(b.dataset.cancel));
       save();
       renderAll();
     };
@@ -3136,13 +3422,14 @@ function renderPosition(force) {
     const u = lastPrice && (mode !== "live" || sameMarket(a)) ? Paper.unrealized(a, lastPrice) : null;
     const upnlHtml = u === null ? '<b id="posUpnl">\u2013</b>' : '<b id="posUpnl" class="'.concat(u.lt("0") ? "pnl-neg" : "pnl-pos", '">').concat(fmt(u, 2), " ").concat(quoteCcy(), "</b>");
     const upnlFx = '<span id="posUpnlFx">'.concat(u === null ? "" : fxSub(u), "</span>");
-    html += '<div class="big '.concat(p.side === "LONG" ? "pnl-pos" : "pnl-neg", '">').concat(p.side, " ").concat(esc(p.symbol), " \xB7 ").concat(fmt(p.qty, qd()), " \xB7 ").concat(fmt(p.lev, 0), '\xD7</div><div class="num">') + row(t("entry"), fmt(p.entry, pd())) + row(t("mark"), '<span id="posMark">'.concat(lastPrice ? fmt(lastPrice, pd()) : "\u2013", "</span>")) + row(t("upnl"), upnlHtml + upnlFx) + row(t("margin"), fmt(p.margin, 2)) + row(t("liq"), fmt(p.liq, pd())) + row(t("fundingPaid"), '<span id="posFund">'.concat(fmt(p.funding, 4), "</span>")) + '</div>\n      <div class="grid2" style="margin-top:8px"><label class="f"><span>'.concat(esc(t("sl")), '</span><input id="psl" inputmode="decimal" value="').concat(esc(p.sl || ""), '"></label>\n      <label class="f"><span>').concat(esc(t("tp")), '</span><input id="ptp" inputmode="decimal" value="').concat(esc(p.tp || ""), '"></label></div>\n      <div class="tools"><button class="btn" id="pstops" type="button">').concat(esc(t("saveStops")), '</button><button class="btn" id="pclose" type="button">').concat(esc(t("close")), "</button></div>");
+    const qtyTxt = p.cfd ? fmt(D(p.qty).div(p.cfd.contract), qd()) + " " + esc(ct("lots")) : fmt(p.qty, qd());
+    html += '<div class="big '.concat(p.side === "LONG" ? "pnl-pos" : "pnl-neg", '">').concat(p.side, " ").concat(esc(p.symbol), " \xB7 ").concat(qtyTxt, " \xB7 ").concat(fmt(p.lev, 0), '\xD7</div><div class="num">') + row(t("entry"), fmt(p.entry, pd())) + row(t("mark"), '<span id="posMark">'.concat(lastPrice ? fmt(lastPrice, pd()) : "\u2013", "</span>")) + row(t("upnl"), upnlHtml + upnlFx) + row(t("margin"), fmt(p.margin, 2)) + row(p.cfd ? ct("stopOut") : t("liq"), fmt(p.liq, pd())) + (p.cfd ? row("Swap", esc(ct("notModelled"))) : row(t("fundingPaid"), '<span id="posFund">'.concat(fmt(p.funding, 4), "</span>"))) + '</div>\n      <div class="grid2" style="margin-top:8px"><label class="f"><span>'.concat(esc(t("sl")), '</span><input id="psl" inputmode="decimal" value="').concat(esc(p.sl || ""), '"></label>\n      <label class="f"><span>').concat(esc(t("tp")), '</span><input id="ptp" inputmode="decimal" value="').concat(esc(p.tp || ""), '"></label></div>\n      <div class="tools"><button class="btn" id="pstops" type="button">').concat(esc(t("saveStops")), '</button><button class="btn" id="pclose" type="button">').concat(esc(t("close")), "</button></div>");
   } else html += '<p id="posEmpty" style="color:var(--muted);margin:0">'.concat(esc(t("none")), "</p>");
   a.orders.forEach((o) => {
-    html += '<div class="row num" style="margin-top:8px"><span>'.concat(esc(t("order")), ": ").concat(o.side, " ").concat(fmt(o.qty, qd()), " @ ").concat(fmt(o.price, pd()), '</span><span><button class="btn" data-cancel="').concat(o.id, '" type="button">').concat(esc(t("cancel")), "</button></span></div>");
+    html += '<div class="row num" style="margin-top:8px"><span>'.concat(esc(t("order")), ": ").concat(o.side, " ").concat(o.cfd ? fmt(D(o.qty).div(o.cfd.contract), qd()) + " " + esc(ct("lots")) : fmt(o.qty, qd()), " @ ").concat(fmt(o.price, pd()), '</span><span><button class="btn" data-cancel="').concat(o.id, '" type="button">').concat(esc(t("cancel")), "</button></span></div>");
   });
   box.innerHTML = html;
-  wirePositionControls(a);
+  wirePositionControls();
 }
 function renderAccount() {
   const a = A(), eq = lastPrice && (mode !== "live" || !a.position || sameMarket(a)) ? Paper.equity(a, lastPrice) : null;
@@ -3157,6 +3444,13 @@ function renderAccount() {
   $("#s_slip").value = s.slipBps;
   $("#s_mmr").value = s.mmr;
   $("#s_start").value = a.start;
+  if (cfdOn()) {
+    $("#s_cslip").value = s.slipUnits || "0";
+    try {
+      $("#cslipLabel").textContent = ct("slip", { unit: cfdUnitName(cfdSpec()) });
+    } catch (e) {
+    }
+  }
   document.querySelectorAll("[data-i18n=startCap]").forEach((el) => {
     el.textContent = t("startCap").replace("USDT", quoteCcy());
   });
@@ -3181,7 +3475,7 @@ function renderJournal() {
   let html = "<thead><tr>" + ["cTime", "cMarket", "cSide", "cQty", "cEntry", "cExit", "cNet", "cR", "cReason"].map((k) => "<th>".concat(esc(t(k)), "</th>")).join("") + '<th class="l">'.concat(esc(t("cNote")), "</th></tr></thead><tbody>");
   a.trades.slice().reverse().forEach((tr) => {
     const net = D(tr.net);
-    html += "<tr><td>".concat(esc(fmtTime(tr.closeTime, true)), "</td><td>").concat(esc(Paper.EXCHANGES[tr.exchange] ? Paper.EXCHANGES[tr.exchange].name : tr.exchange), " ").concat(esc(Paper.pairLabel ? Paper.pairLabel(tr.exchange, tr.symbol) : tr.symbol + "/USDT"), '</td><td class="').concat(tr.side === "LONG" ? "pnl-pos" : "pnl-neg", '">').concat(tr.side, '</td>\n      <td class="num">').concat(fmt(tr.qty, 4), '</td><td class="num">').concat(fmt(tr.entry, pd()), '</td><td class="num">').concat(fmt(tr.exit, pd()), '</td>\n      <td class="num ').concat(net.lt("0") ? "pnl-neg" : "pnl-pos", '">').concat(fmt(net, 2), '</td><td class="num">').concat(tr.r ? fmt(tr.r, 2) : "\u2013", "</td>\n      <td>").concat(esc(t("r" + tr.reason))).concat(tr.uncertain ? '<span class="tag" title="'.concat(esc(t("uncertainTip")), '">').concat(esc(t("uncertain")), "</span>") : "", '</td>\n      <td class="l"><input data-note="').concat(tr.id, '" value="').concat(esc(tr.note || ""), '" placeholder="').concat(esc(t("notePh")), '"><button type="button" class="btn lwg-tojournal" data-lwg-tojournal="').concat(esc(String(tr.id)), '" data-lwg="toJournalPractice"></button></td></tr>');
+    html += "<tr><td>".concat(esc(fmtTime(tr.closeTime, true)), "</td><td>").concat(esc(Paper.EXCHANGES[tr.exchange] ? Paper.EXCHANGES[tr.exchange].name : tr.exchange), " ").concat(esc(Paper.pairLabel ? Paper.pairLabel(tr.exchange, tr.symbol) : tr.symbol + "/USDT"), '</td><td class="').concat(tr.side === "LONG" ? "pnl-pos" : "pnl-neg", '">').concat(tr.side, '</td>\n      <td class="num">').concat(tr.lots ? fmt(tr.lots, 2) + " " + esc(ct("lots")) : fmt(tr.qty, 4), '</td><td class="num">').concat(fmt(tr.entry, pd()), '</td><td class="num">').concat(fmt(tr.exit, pd()), '</td>\n      <td class="num ').concat(net.lt("0") ? "pnl-neg" : "pnl-pos", '">').concat(fmt(net, 2), '</td><td class="num">').concat(tr.r ? fmt(tr.r, 2) : "\u2013", "</td>\n      <td>").concat(esc(t("r" + tr.reason))).concat(tr.uncertain ? '<span class="tag" title="'.concat(esc(t("uncertainTip")), '">').concat(esc(t("uncertain")), "</span>") : "", '</td>\n      <td class="l"><input data-note="').concat(tr.id, '" value="').concat(esc(tr.note || ""), '" placeholder="').concat(esc(t("notePh")), '"><button type="button" class="btn lwg-tojournal" data-lwg-tojournal="').concat(esc(String(tr.id)), '" data-lwg="toJournalPractice"></button></td></tr>');
   });
   $("#jt").innerHTML = html + "</tbody>";
   $("#jt").querySelectorAll("[data-note]").forEach((inp) => inp.addEventListener("change", () => {
@@ -3202,6 +3496,26 @@ function marketLabel(m) {
 function fillSymbols(prefer) {
   const exId = $("#ex").value;
   const keep = prefer || $("#sym").value;
+  if (isCfdEx(exId)) {
+    const sel2 = $("#sym");
+    sel2.innerHTML = "";
+    LotwiseBrokers.GROUPS.forEach((g) => {
+      const og = document.createElement("optgroup");
+      og.label = ct("g_" + g);
+      LotwiseBrokers.SYMBOLS.filter((s) => s.group === g).forEach((s) => {
+        const o = document.createElement("option");
+        o.value = s.id;
+        o.textContent = cfdSymLabel(s, exId);
+        og.appendChild(o);
+      });
+      sel2.appendChild(og);
+    });
+    sel2.value = LotwiseBrokers.symbol(keep) ? keep : "EURUSD";
+    fillCfdAccounts();
+    updateMetalNote();
+    renderCfdInfo();
+    return;
+  }
   const markets = Paper.marketsForExchange(exId);
   const byCat = { crypto: [], metals: [] };
   markets.forEach((m) => {
@@ -3257,10 +3571,16 @@ function renderTexts() {
     if (k && t(k)) el.setAttribute("aria-label", t(k));
   });
   updateReplayAvailability();
-  $("#qtyLabel").textContent = t("qty", { coin: base() });
+  $("#qtyLabel").textContent = cfdOn() ? ct("lots") : t("qty", { coin: base() });
   $("#rules").innerHTML = t("rules").map((r) => "<li>".concat(esc(r), "</li>")).join("");
   $("#rplay").textContent = playing ? t("pause") : t("play");
   updateMetalNote();
+  if (CFD) {
+    $("#symSearchLabel").textContent = ct("searchLabel");
+    $("#symSearch").placeholder = ct("searchPh");
+  }
+  $("#symSearch").closest(".sym-search").hidden = !CFD;
+  renderCfdInfo();
 }
 function renderAll() {
   renderTexts();
@@ -3319,10 +3639,22 @@ document.querySelectorAll(".modes button").forEach((b) => b.addEventListener("cl
   if (b.dataset.mode === "replay" && ex().capabilities && !ex().capabilities.replay) return;
   setMode(b.dataset.mode);
 }));
+let lastExKind = accKind();
 $("#ex").addEventListener("change", () => {
   Paper.setExchangeBlocked($("#ex").value, false);
   updateReplayAvailability();
   fillSymbols();
+  if (accKind() !== lastExKind) {
+    if (accKind() === "cfd") cfdDefaultLev();
+    else $("#olev").value = "5";
+    lastExKind = accKind();
+    if (replay) {
+      replay = null;
+      replayMeta = null;
+    }
+    renderPosition(true);
+    renderJournal();
+  }
   renderTexts();
   renderAccount();
   if (mode === "live") startLive();
@@ -3337,6 +3669,7 @@ $("#replaySwitch").addEventListener("click", () => {
 });
 $("#sym").addEventListener("change", () => {
   syncExchangeForSymbol();
+  cfdDefaultLev();
   updateMetalNote();
   renderTexts();
   if (mode === "live") startLive();
@@ -3344,6 +3677,98 @@ $("#sym").addEventListener("change", () => {
 $("#tf").addEventListener("change", () => {
   renderTexts();
   if (mode === "live") startLive();
+});
+$("#cfdAcct").addEventListener("change", () => {
+  loadSpec();
+  renderCfdInfo();
+  renderSummary();
+});
+$("#cfdSpread").addEventListener("change", () => {
+  const raw = $("#cfdSpread").value.trim().replace(",", ".");
+  const all = cfdOwnSpreads(), key = cfdSpreadKey();
+  if (raw === "") delete all[key];
+  else if (/^\d+(\.\d+)?$/.test(raw) && Number(raw) < 1e5) all[key] = raw;
+  else {
+    $("#cfdSpread").value = "";
+    delete all[key];
+  }
+  try {
+    localStorage.setItem(CFD_SPREAD_KEY, JSON.stringify(all));
+  } catch (e) {
+  }
+  renderCfdInfo();
+  renderSummary();
+});
+function symSearchName(id) {
+  const s = CFD ? LotwiseBrokers.symbol(id) : null;
+  if (s) return LotwiseCfdI18n.symName(s, lang);
+  return id === "XAU" ? t("metalGold") : id === "XAG" ? t("metalSilver") : id;
+}
+function symSearchRun() {
+  const box = $("#symResults"), q = $("#symSearch").value;
+  if (!CFD || !q.trim()) {
+    box.hidden = true;
+    box.innerHTML = "";
+    return;
+  }
+  const res = LotwiseRef.search(q, { markets: Paper.MARKETS, names: symSearchName });
+  box.innerHTML = res.length ? res.map((r) => {
+    const name = symSearchName(r.id);
+    const label = r.kind === "cfd" ? r.group === "fx" ? r.id : r.id + " \u2013 " + name : name !== r.id ? r.id + " \u2013 " + name : r.id + "/USDT";
+    const sub = ct(r.kind === "cfd" ? "searchCfd" : "searchCrypto", { n: String(r.providers.length) });
+    return '<button type="button" role="option" data-kind="'.concat(r.kind, '" data-id="').concat(esc(r.id), '"><span>').concat(esc(label), "</span><small>").concat(esc(sub), "</small></button>");
+  }).join("") : '<span class="none">'.concat(esc(ct("searchNone")), "</span>");
+  box.hidden = false;
+}
+function symSearchPick(kind, id) {
+  $("#symResults").hidden = true;
+  $("#symSearch").value = "";
+  if ($("#ex").disabled) {
+    showExNote(t("err").POSITION_OPEN || "");
+    return;
+  }
+  let exId = $("#ex").value;
+  if (kind === "cfd") {
+    if (!isCfdEx(exId)) exId = Paper.CFD_ORDER[0];
+  } else {
+    const m = Paper.marketById(id);
+    if (!m) return;
+    if (m.exchanges.indexOf(exId) < 0) exId = m.exchanges.filter((x) => !Paper.isExchangeBlocked(x))[0] || m.exchanges[0];
+  }
+  if (exId !== $("#ex").value) {
+    $("#ex").value = exId;
+    $("#ex").dispatchEvent(new Event("change"));
+  }
+  if ($("#sym").value !== id && lwgHasOpt("#sym", id)) {
+    $("#sym").value = id;
+    $("#sym").dispatchEvent(new Event("change"));
+  }
+}
+$("#symSearch").addEventListener("input", symSearchRun);
+$("#symSearch").addEventListener("keydown", (e) => {
+  if (e.key === "Escape") {
+    $("#symResults").hidden = true;
+    return;
+  }
+  if (e.key === "Enter") {
+    e.preventDefault();
+    const b = $("#symResults button");
+    if (b) symSearchPick(b.dataset.kind, b.dataset.id);
+  }
+  if (e.key === "ArrowDown") {
+    const b = $("#symResults button");
+    if (b) {
+      e.preventDefault();
+      b.focus();
+    }
+  }
+});
+$("#symResults").addEventListener("click", (e) => {
+  const b = e.target.closest("button[data-id]");
+  if (b) symSearchPick(b.dataset.kind, b.dataset.id);
+});
+document.addEventListener("click", (e) => {
+  if (!e.target.closest(".sym-search")) $("#symResults").hidden = true;
 });
 $("#rload").addEventListener("click", loadReplay);
 $("#rstep").addEventListener("click", () => {
@@ -3372,7 +3797,13 @@ $("#ssave").addEventListener("click", () => {
     message(t("err").INVALID);
     return;
   }
+  const cslip = cfdOn() ? v("#s_cslip") || "0" : a.settings.slipUnits || null;
+  if (cfdOn() && (!validNum(cslip) || D(cslip).lt("0"))) {
+    message(t("err").INVALID);
+    return;
+  }
   a.settings = { takerFee: vals[0], makerFee: vals[1], slipBps: vals[2], mmr: vals[3] };
+  if (cslip !== null) a.settings.slipUnits = cslip;
   if (!a.trades.length && !a.position && !a.orders.length) {
     a.start = vals[4];
     a.cash = vals[4];
@@ -3382,7 +3813,9 @@ $("#ssave").addEventListener("click", () => {
   renderAll();
 });
 $("#aexport").addEventListener("click", () => {
-  const blob = new Blob([JSON.stringify({ lotwise: "accounts", version: 1, exported: (/* @__PURE__ */ new Date()).toISOString(), live: acc.live, replay: acc.replay }, null, 1)], { type: "application/json" });
+  const payload = { lotwise: "accounts", version: 1, exported: (/* @__PURE__ */ new Date()).toISOString(), live: accStore.crypto.live, replay: accStore.crypto.replay };
+  if (cfdTouched) payload.cfd = { live: accStore.cfd.live, replay: accStore.cfd.replay };
+  const blob = new Blob([JSON.stringify(payload, null, 1)], { type: "application/json" });
   const url = URL.createObjectURL(blob), aEl = document.createElement("a");
   aEl.href = url;
   aEl.download = "lotwise-accounts.json";
@@ -3403,15 +3836,22 @@ $("#afile").addEventListener("change", () => {
         LotwiseMigrate.applyImport(j, localStorage);
         const ap = LotwiseMigrate.accountsPayload(j);
         if (!ap || !Paper.validAccount(ap.live) || !Paper.validAccount(ap.replay)) throw new Error("bad");
-        acc.live = ap.live;
-        acc.replay = ap.replay;
+        accStore.crypto.live = ap.live;
+        accStore.crypto.replay = ap.replay;
+        cryptoTouched = true;
         save();
         message(t("imported"), true);
         renderAll();
       } else {
         if (j.lotwise !== "accounts" || !Paper.validAccount(j.live) || !Paper.validAccount(j.replay)) throw new Error("bad");
-        acc.live = j.live;
-        acc.replay = j.replay;
+        accStore.crypto.live = j.live;
+        accStore.crypto.replay = j.replay;
+        cryptoTouched = true;
+        if (j.cfd && Paper.validAccount(j.cfd.live) && Paper.validAccount(j.cfd.replay)) {
+          accStore.cfd.live = j.cfd.live;
+          accStore.cfd.replay = j.cfd.replay;
+          cfdTouched = true;
+        }
         save();
         message(t("imported"), true);
         renderAll();
@@ -3466,6 +3906,11 @@ if (lwgQ.from === "calc" || lwgQ.from === "markets" || lwgQ.from === "pro") {
   if (lwgQ.side === "LONG" || lwgQ.side === "SHORT") {
     side = lwgQ.side;
     document.querySelectorAll("#orderCard .side button").forEach((x) => x.setAttribute("aria-pressed", String(x.dataset.side === side)));
+  }
+  if (cfdOn()) {
+    if (lwgQ.acct && lwgHasOpt("#cfdAcct", lwgQ.acct)) $("#cfdAcct").value = lwgQ.acct;
+    cfdDefaultLev();
+    renderCfdInfo();
   }
   [["sl", "#osl"], ["tp", "#otp"], ["qty", "#oqty"], ["lev", "#olev"]].forEach(([k, id]) => {
     if (lwgNum(lwgQ[k])) $(id).value = lwgNum(lwgQ[k]);

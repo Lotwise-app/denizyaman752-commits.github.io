@@ -919,6 +919,7 @@ var Paper = (function () {
     caps: caps, exchangeIds: exchangeIds, exchangeNames: exchangeNames,
     pairLabel: pairLabel, chartTitle: chartTitle, nextHourMs: nextHourMs,
     CFD_ORDER: CFD_ORDER, registerCfd: registerCfd, isCfd: isCfd, cfdEntry: cfdEntry, cfdExitSide: cfdExitSide, cfdComm: cfdComm,
+    cfdLiq: cfdLiq, cfdPlannedRisk: cfdPlannedRisk,
     BINANCE_BLOCKED_KEY: BINANCE_BLOCKED_KEY };
 })();
 if (typeof module !== "undefined") module.exports = Paper;

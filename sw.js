@@ -59,7 +59,7 @@ var PRECACHE = [
   "/datenschutz/",
   "/datenschutz/index.html",
   "/engine.js?v=c8d100cb",
-  "/paper.js?v=e92fc704",
+  "/paper.js?v=c738c915",
   "/migrate.js?v=76c3bda3",
   "/journal.js?v=9e6e2c1b",
   "/learn-math.js?v=3bed3160",

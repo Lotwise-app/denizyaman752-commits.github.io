@@ -66,6 +66,11 @@ var LotwiseCfd = (function () {
     var contract = info(pick(so.contract) || g.contract, commonFor(sym, "contract"));
     var minLot = info(pick(so.minLot) || g.minLot, commonFor(sym, "minLot"));
     var step = info(pick(so.step) || g.step, commonFor(sym, "step"));
+    /* Share CFDs quoted in blocks (e.g. 100 shares per lot) trade in 0.01 lots on MetaTrader; the 1-share default would not fit. */
+    if (sym.group === "stocks" && Dm(contract.v).gt(Dm("1"))) {
+      if (minLot.basis !== "broker") minLot.v = "0.01";
+      if (step.basis !== "broker") step.v = "0.01";
+    }
     if (present(ov.contract)) contract = { v: String(ov.contract), basis: "user", s: null, nv: null };
     if (present(ov.minLot)) minLot = { v: String(ov.minLot), basis: "user", s: null, nv: null };
     if (present(ov.step)) step = { v: String(ov.step), basis: "user", s: null, nv: null };
