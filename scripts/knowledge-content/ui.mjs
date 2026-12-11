@@ -218,5 +218,6 @@ export const FIGL = {
   support: L("Support", "Support", "Destek", "دعم", "Soporte", "Поддержка", "Suporte"),
   range: L("Range: 7 candles – no zone", "Range: 7 Kerzen – keine Zone", "Range: 7 mum – bölge yok", "نطاق: 7 شموع – لا منطقة", "Rango: 7 velas – sin zona", "Диапазон: 7 свечей – не зона", "Range: 7 candles – sem zona"),
   zone1h: L("1h demand", "1h-Demand", "1s talep", "طلب 1h", "Demanda 1h", "Спрос 1h", "Demanda 1h"),
+  zone1hS: L("1h supply", "1h-Supply", "1s arz", "عرض 1h", "Oferta 1h", "Предложение 1h", "Oferta 1h"),
   confirm: L("Engulfing", "Engulfing", "Engulfing", "Engulfing", "Engulfing", "Engulfing", "Engulfing"),
 };

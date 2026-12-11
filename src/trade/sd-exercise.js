@@ -8,7 +8,7 @@
 (function () {
   "use strict";
   var qs = {};
-  try { qs = Object.fromEntries(new URLSearchParams(location.search)); } catch (e) { qs = {}; }
+  try { new URLSearchParams(location.search).forEach(function (v, k) { qs[k] = v; }); } catch (e) { qs = {}; }
   if (qs.sdx !== "1" || typeof LearnMath === "undefined" || typeof chart === "undefined") return;
 
   var TX = {

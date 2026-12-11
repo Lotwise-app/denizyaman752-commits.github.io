@@ -5,7 +5,7 @@
  *  2. paper engine unit tests (must report "0 failed")
  *  3. no ?? / ?. left as JS syntax in built output
  *  4. build is deterministic (second build → identical files)
- *  Includes tests/currency_test.js (own-currency conversion, v1.10.0).
+ *  Includes tests/currency_test.js (own-currency conversion, v1.10.0) and tests/knowledge_test.mjs (v3.3.0 lessons).
  */
 import { spawnSync } from "node:child_process";
 import fs from "node:fs";
@@ -45,6 +45,14 @@ const BUILT = [
   "lotwise-guide-i18n.js",
   "search-data.js",
   "markets.js",
+  "knowledge-calc.js",
+  "knowledge-app.js",
+  "knowledge-terms.js",
+  "lotwise-terms.js",
+  path.join("trade", "sd-exercise.js"),
+  path.join("knowledge", "index.html"),
+  path.join("knowledge", "supply-demand-zones", "index.html"),
+  path.join("ar", "knowledge", "supply-demand-zones", "index.html"),
 ];
 
 function fail(msg) {
@@ -114,6 +122,9 @@ function snapshotBuilt() {
       path.join("faq", "index.html"),
       path.join("storage", "index.html"),
       path.join("legal", "index.html"),
+      path.join("knowledge", "index.html"),
+      path.join("knowledge", "supply-demand-zones", "index.html"),
+      path.join("knowledge", "pip-tick", "index.html"),
     ];
     for (const sub of subs) {
       const rel = path.join(lang, sub);
@@ -395,6 +406,15 @@ console.log("→ csp_test.mjs");
   if (r.stderr) process.stderr.write(r.stderr);
   if (!/\b0 failed\b/.test(r.stdout)) fail('csp_test.mjs did not report "0 failed"');
   console.log('OK: csp_test.mjs reported "0 failed"');
+}
+
+console.log("→ knowledge_test.mjs");
+{
+  const r = run(process.execPath, [path.join("tests", "knowledge_test.mjs")]);
+  process.stdout.write(r.stdout.split("\n").slice(-2).join("\n"));
+  if (r.stderr) process.stderr.write(r.stderr);
+  if (!/\b0 failed\b/.test(r.stdout)) fail('knowledge_test.mjs did not report "0 failed"');
+  console.log('OK: knowledge_test.mjs reported "0 failed"');
 }
 
 console.log("→ provider_status_test.mjs");

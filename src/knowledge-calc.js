@@ -135,6 +135,19 @@
     }
   };
 
+  /** Price inputs that flip sides with Long/Short, and the price they are mirrored around (null = zone middle). */
+  var MIRROR = { risk: ["entry", ["stop"]], rr: ["entry", ["stop", "tp"]], sd: [null, ["target"]] };
+  /** Returns { field: value } for the levels to move when the side switches, so the widget stays a valid plan. */
+  function mirrorSide(name, args) {
+    var spec = MIRROR[name], out = {};
+    if (!spec) return out;
+    try {
+      var ref = spec[0] ? Dx(args[spec[0]]) : Dx(args.top).add(Dx(args.bottom)).div(Dx("2"));
+      spec[1].forEach(function (k) { if (args[k] != null && args[k] !== "") out[k] = ref.mul(Dx("2")).sub(Dx(args[k])).toPlain(); });
+    } catch (e) { return {}; }
+    return out;
+  }
+
   /** Run a calculation; returns { ok, out } or { ok:false, error }. */
   function run(name, args) {
     try {
@@ -151,7 +164,7 @@
     return v.toFixed(n);
   }
 
-  var api = { F: F, run: run, fmt: fmt, D: Dx };
+  var api = { F: F, run: run, fmt: fmt, D: Dx, mirrorSide: mirrorSide };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   root.KnowledgeCalc = api;
 })(typeof globalThis !== "undefined" ? globalThis : this);

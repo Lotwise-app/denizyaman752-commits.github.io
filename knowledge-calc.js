@@ -160,6 +160,20 @@
       };
     }
   };
+  var MIRROR = { risk: ["entry", ["stop"]], rr: ["entry", ["stop", "tp"]], sd: [null, ["target"]] };
+  function mirrorSide(name, args) {
+    var spec = MIRROR[name], out = {};
+    if (!spec) return out;
+    try {
+      var ref = spec[0] ? Dx(args[spec[0]]) : Dx(args.top).add(Dx(args.bottom)).div(Dx("2"));
+      spec[1].forEach(function(k) {
+        if (args[k] != null && args[k] !== "") out[k] = ref.mul(Dx("2")).sub(Dx(args[k])).toPlain();
+      });
+    } catch (e) {
+      return {};
+    }
+    return out;
+  }
   function run(name, args) {
     try {
       if (!F[name]) throw new Error("UNKNOWN");
@@ -173,7 +187,7 @@
     if (typeof v === "boolean") return v ? "yes" : "no";
     return v.toFixed(n);
   }
-  var api = { F, run, fmt, D: Dx };
+  var api = { F, run, fmt, D: Dx, mirrorSide };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   root.KnowledgeCalc = api;
 })(typeof globalThis !== "undefined" ? globalThis : this);

@@ -190,6 +190,20 @@
           else dd.textContent = group(KC.fmt(v, d));
         });
       }
+      var sideSel = f.querySelector("select[data-k=side]");
+      if (sideSel && KC.mirrorSide) {
+        sideSel.addEventListener("change", function() {
+          var args = {};
+          all("input[data-k]", f).forEach(function(inp) {
+            args[inp.getAttribute("data-k")] = String(inp.value).trim().replace(",", ".");
+          });
+          var moved = KC.mirrorSide(fn, args);
+          Object.keys(moved).forEach(function(k) {
+            var inp = f.querySelector("input[data-k=" + k + "]");
+            if (inp) inp.value = moved[k];
+          });
+        });
+      }
       f.addEventListener("input", recalc);
       f.addEventListener("change", recalc);
       f.addEventListener("submit", function(e) {

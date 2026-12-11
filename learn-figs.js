@@ -338,11 +338,20 @@
     }
     if (name === "sdConfirm") {
       var ex = analyzeFig("sdExec", "long").plan, ci = SD_PLAN.sdConfirm.entryClose;
-      var p2 = { zone: ex.zone, confirmI: ci, pattern: LM.candlePatternsAt(cs, ci), entry: cs[ci].c, stop: ex.stop, tp: ex.tp };
-      p2.risk = r6(p2.entry - p2.stop);
-      p2.reward = r6(p2.tp - p2.entry);
+      var hiP = -Infinity, loP = Infinity;
+      DATA.sdConfirm.forEach(function(c) {
+        hiP = Math.max(hiP, c.h);
+        loP = Math.min(loP, c.l);
+      });
+      var M = function(x) {
+        return up ? x : r6(hiP + loP - x);
+      };
+      var zn = { kind: up ? "demand" : "supply", top: up ? ex.zone.top : M(ex.zone.bottom), bottom: up ? ex.zone.bottom : M(ex.zone.top) };
+      var p2 = { zone: zn, confirmI: ci, pattern: LM.candlePatternsAt(cs, ci), entry: cs[ci].c, stop: M(ex.stop), tp: M(ex.tp) };
+      p2.risk = r6(Math.abs(p2.entry - p2.stop));
+      p2.reward = r6(Math.abs(p2.tp - p2.entry));
       p2.rr = r6(p2.reward / p2.risk);
-      p2.inZone = cs[ci - 1].l <= ex.zone.top && cs[ci].l <= ex.zone.top && cs[ci].l >= ex.zone.bottom;
+      p2.inZone = up ? cs[ci - 1].l <= zn.top && cs[ci].l <= zn.top && cs[ci].l >= zn.bottom : cs[ci - 1].h >= zn.bottom && cs[ci].h >= zn.bottom && cs[ci].h <= zn.top;
       out.plan = p2;
     }
     if (name === "levels") {
@@ -492,9 +501,10 @@
     if (P && P.entry != null) {
       var xs = sc.x(P.fillI != null ? P.fillI : P.confirmI != null ? P.confirmI : cs.length - 1) - sc.w;
       if (name === "sdConfirm" && P.zone) {
-        under += box(sc.x(0) - sc.w / 2, sc.right - 4, sc.y(P.zone.top), sc.y(P.zone.bottom), "rgba(34,197,94,.16)", "rgba(34,197,94,.75)");
-        over += text(sc.x(0) - sc.w / 2 + 2, sc.y(P.zone.bottom) + 10, L("zone1h", "1h demand"), "#86EFAC", 9);
-        over += text(sc.x(P.confirmI), sc.y(cs[P.confirmI].l) + 12, L("confirm", "Engulfing"), "#FDE68A", 9, "middle");
+        var zDem = P.zone.kind !== "supply";
+        under += box(sc.x(0) - sc.w / 2, sc.right - 4, sc.y(P.zone.top), sc.y(P.zone.bottom), zDem ? "rgba(34,197,94,.16)" : "rgba(239,68,68,.16)", zDem ? "rgba(34,197,94,.75)" : "rgba(239,68,68,.75)");
+        over += zDem ? text(sc.x(0) - sc.w / 2 + 2, sc.y(P.zone.bottom) + 10, L("zone1h", "1h demand"), "#86EFAC", 9) : text(sc.x(0) - sc.w / 2 + 2, sc.y(P.zone.top) - 3, L("zone1hS", "1h supply"), "#FCA5A5", 9);
+        over += zDem ? text(sc.x(P.confirmI), sc.y(cs[P.confirmI].l) + 12, L("confirm", "Engulfing"), "#FDE68A", 9, "middle") : text(sc.x(P.confirmI), sc.y(cs[P.confirmI].h) - 5, L("confirm", "Engulfing"), "#FDE68A", 9, "middle");
       }
       var yE = sc.y(P.entry), yS = sc.y(P.stop), lx = sc.right - 6;
       over += hline(xs, sc.right - 4, yE, "#E4E8E5", true) + text(lx, yE - 3, L("entry", "Entry"), "#E4E8E5", 9, "end");

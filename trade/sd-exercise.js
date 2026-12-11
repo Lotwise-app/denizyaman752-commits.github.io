@@ -3,7 +3,9 @@
   "use strict";
   var qs = {};
   try {
-    qs = Object.fromEntries(new URLSearchParams(location.search));
+    new URLSearchParams(location.search).forEach(function(v, k) {
+      qs[k] = v;
+    });
   } catch (e) {
     qs = {};
   }

@@ -173,6 +173,13 @@ def run_v330(pw, BASE, check, route_apis, hyperliquid, FAKE_WS, art_dir=None):
     check(pg.inner_text(f"{w} [data-o=liqPrice]").replace(",", "") == "52250.00", f"widget: 20× short → 52,250.00 ({pg.inner_text(w + ' [data-o=liqPrice]')})")
     pg.fill(f"{w} [data-k=leverage]", "abc")
     check(pg.is_visible(f"{w} [data-err]") and pg.get_attribute(f"{w} [data-k=leverage]", "aria-invalid") == "true", "widget: invalid input flagged")
+    pg.goto(BASE + "/knowledge/supply-demand-zones/", wait_until="load")
+    w = "form[data-widget=sd]"
+    pg.select_option(f"{w} [data-k=side]", "SHORT")
+    sw = pg.evaluate("""(w) => ({ target: document.querySelector(w + ' [data-k=target]').value, stop: document.querySelector(w + ' [data-o=stop]').textContent,
+        rr: document.querySelector(w + ' [data-o=rr]').textContent, err: !document.querySelector(w + ' [data-err]').hidden })""", w)
+    check(sw["target"] == "4016" and sw["stop"].replace(",", "") == "4047.50" and sw["rr"] == "3.20" and not sw["err"],
+          f"widget: switching to Short mirrors the target, stop above the zone, still 3.2R ({sw})")
     pg.goto(BASE + "/knowledge/risk-per-trade/", wait_until="load")
     pg.locator("form[data-widget]").first.scroll_into_view_if_needed()
     shot(pg, "v330-risk-widget-390", "form[data-widget]")

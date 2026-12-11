@@ -1,6 +1,7 @@
 /* Generated from src/ – do not edit, run npm run build */
 (function() {
   "use strict";
+  if (typeof window === "undefined" || typeof document === "undefined") return;
   var LOCALES = ["de", "tr", "ar", "es", "ru", "pt"];
   var pop = null, current = null, lastFocus = null;
   function data() {
