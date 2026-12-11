@@ -1,7 +1,51 @@
 {
-  "fetchedAt": "2026-12-10T23:04:59.139Z",
+  "fetchedAt": "2026-12-11T00:33:35.510Z",
   "count": 100,
   "items": [
+    {
+      "title": "Bitcoin prepara una migración poscuántica: plazos, costos y BTC que podrían quedar fuera",
+      "source": "CriptoNoticias",
+      "sourceId": "criptonoticias",
+      "link": "https://www.criptonoticias.com/tecnologia/bitcoin-prepara-migracion-poscuantica-plazos-costos-btc",
+      "publishedAt": "2026-12-11T00:32:32.000Z",
+      "lang": "es",
+      "topics": [
+        "btc"
+      ]
+    },
+    {
+      "title": "A 67-Year-Old Moved $100,000 of Her IRA Into Gold the Day It Hit a Record. It’s Worth $71,125 Now, and Selling Would Lock In the Loss",
+      "source": "Yahoo Finance GC=F",
+      "sourceId": "yahoo-gcf",
+      "link": "https://247wallst.com/personal-finance/2026/12/10/a-67-year-old-moved-100000-of-her-ira-into-gold-the-day-it-hit-a-record-its-worth-71125-now-and-selling-would-lock-in-the-loss/?.tsrc=rss",
+      "publishedAt": "2026-12-11T00:13:00.000Z",
+      "lang": "en",
+      "topics": [
+        "gold"
+      ]
+    },
+    {
+      "title": "Ledger users warned of potential Bitcoin Taproot security flaw",
+      "source": "Cointelegraph",
+      "sourceId": "cointelegraph",
+      "link": "https://cointelegraph.com/news/outdated-ledger-users-warned-of-possible-bitcoin-taproot-security-flaw?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "publishedAt": "2026-12-11T00:11:47.000Z",
+      "lang": "en",
+      "topics": [
+        "btc"
+      ]
+    },
+    {
+      "title": "What Alkane Resources (ASX:ALK)'s New Gold Zones Mean For Shareholders",
+      "source": "Yahoo Finance GC=F",
+      "sourceId": "yahoo-gcf",
+      "link": "https://finance.yahoo.com/markets/stocks/articles/alkane-resources-asx-alk-gold-231831192.html?.tsrc=rss",
+      "publishedAt": "2026-12-10T23:18:31.000Z",
+      "lang": "en",
+      "topics": [
+        "gold"
+      ]
+    },
     {
       "title": "Buterin propone cambios para dar más libertad a Bitcoin ante la amenaza cuántica",
       "source": "CriptoNoticias",
@@ -1069,52 +1113,6 @@
       "topics": [
         "gold",
         "macro"
-      ]
-    },
-    {
-      "title": "Since BlackRock’s Bitcoin ETF Launched, Bitcoin Is Flat. Gold Is Up 89%. Bad News for Strategy",
-      "source": "Yahoo Finance GC=F",
-      "sourceId": "yahoo-gcf",
-      "link": "https://www.tikr.com/blog/since-blackrocks-bitcoin-etf-launched-bitcoin-is-flat-gold-is-up-89-bad-news-for-strategy?ref=yahoofinance&tlnk=yf-261210-9pp77qhf&.tsrc=rss",
-      "publishedAt": "2026-12-10T12:35:31.000Z",
-      "lang": "en",
-      "topics": [
-        "btc",
-        "gold"
-      ]
-    },
-    {
-      "title": "Dormant bitcoin whale moves $28 million in BTC for first time in over 15 years",
-      "source": "The Block",
-      "sourceId": "theblock",
-      "link": "https://www.theblock.co/news/markets/2026-12-10-dormant-bitcoin-whale-moves-28-million-in-btc-for-first-time-in-over-15-years-453214",
-      "publishedAt": "2026-12-10T12:31:57.000Z",
-      "lang": "en",
-      "topics": [
-        "btc"
-      ]
-    },
-    {
-      "title": "Gold prices today, Thursday, December 10, 2026: Gold prices open at highest point since Nov. 17 following Fed rate hike",
-      "source": "Yahoo Finance GC=F",
-      "sourceId": "yahoo-gcf",
-      "link": "https://finance.yahoo.com/personal-finance/investing/article/gold-prices-today-thursday-december-10-2026-gold-prices-open-at-highest-point-since-nov-17-following-fed-rate-hike-123142476.html?.tsrc=rss",
-      "publishedAt": "2026-12-10T12:31:42.000Z",
-      "lang": "en",
-      "topics": [
-        "gold",
-        "macro"
-      ]
-    },
-    {
-      "title": "Ethereum katman-2 geliştiricisi OP Labs, iş gücünün yaklaşık yarısını işten çıkardı",
-      "source": "BTC Haber",
-      "sourceId": "btchaber",
-      "link": "https://www.btchaber.com/ethereum-katman-2-gelistiricisi-op-labs-is-gucunun-yaklasik-yarisini-isten-cikardi",
-      "publishedAt": "2026-12-10T12:31:09.000Z",
-      "lang": "tr",
-      "topics": [
-        "eth"
       ]
     },
     {
