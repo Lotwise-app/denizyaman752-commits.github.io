@@ -49,7 +49,7 @@ function renderPage(page, chrome) {
   const linkHtml = (href, key, label, cls) => {
     const ext = /^https?:/.test(href);
     const h = ext ? href : "../" + href;
-    return `<a class="${cls || "btn"}" href="${esc(h)}"${ext ? ' target="_blank" rel="noopener"' : ""}><span data-i18n="${put(key, label)}">${esc(label.en)}</span>${ext ? EXT : ""}</a>`;
+    return `<a class="${cls || "btn"}" href="${esc(h)}"${ext ? ' target="_blank" rel="noopener noreferrer"' : ""}><span data-i18n="${put(key, label)}">${esc(label.en)}</span>${ext ? EXT : ""}</a>`;
   };
   put("title", page.title);
   put("lead", page.lead);
@@ -92,6 +92,7 @@ function renderPage(page, chrome) {
 <html lang="en" dir="ltr">
 <head>
 <meta charset="utf-8">
+<script>if(location.pathname.indexOf("/src/")===0){try{window.stop()}catch(e){}location.replace("/")}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(page.meta.en.title)}</title>
 <meta name="description" content="${esc(page.meta.en.description)}">

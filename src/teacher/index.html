@@ -2,6 +2,7 @@
 <html lang="en" dir="ltr">
 <head>
 <meta charset="utf-8">
+<script>if(location.pathname.indexOf("/src/")===0){try{window.stop()}catch(e){}location.replace("/")}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Lotwise – For teachers</title>
 <meta name="description" content="Teacher mode for trading schools: create a Replay practice task as a link, students send back a result file. No server, nothing is uploaded.">
@@ -150,7 +151,7 @@ footer a{color:var(--ink)}
           <textarea id="outLink" readonly></textarea>
           <div class="row" style="margin-top:8px">
             <button class="btn" type="button" id="copyBtn" data-i18n="copy">Copy link</button>
-            <a class="btn ghost" id="openLink" target="_blank" rel="noopener" data-i18n="open">Open as student</a>
+            <a class="btn ghost" id="openLink" target="_blank" rel="noopener noreferrer" data-i18n="open">Open as student</a>
             <span class="muted" id="copyMsg" role="status"></span>
           </div>
           <p class="muted"><span data-i18n="taskIdLbl">Task ID</span>: <code id="outId"></code></p>

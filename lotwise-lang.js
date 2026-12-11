@@ -1,6 +1,11 @@
 /* Generated from src/ – do not edit, run npm run build */
 (function() {
   if (typeof document === "undefined") return;
+  try {
+    if (window.self !== window.top) document.documentElement.style.setProperty("display", "none", "important");
+  } catch (e) {
+    document.documentElement.style.setProperty("display", "none", "important");
+  }
   var SITE = "https://lotwise-app.github.io";
   var LANGS = [
     { id: "en", hreflang: "en", native: "English" },
@@ -88,7 +93,7 @@
     return raw.slice(0, 2);
   }
   function enPathFromLocation() {
-    var p = location.pathname || "/";
+    var p = (location.pathname || "/").replace(/\/{2,}/g, "/");
     var m = p.match(/^\/(de|tr|ar|es|ru|pt)(\/|$)/);
     if (m) {
       p = p.slice(m[1].length + 1) || "/";

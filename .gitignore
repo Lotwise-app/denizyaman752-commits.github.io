@@ -16,12 +16,16 @@ apps/android/build/
 apps/android/*.apk
 apps/android/*.apk.idsig
 apps/android/app-release-unsigned-aligned.apk
-# Keep the signed test AAB (explicitly tracked); ignore other bundles under build/
-!apps/android/app-release-bundle.aab
+# Signed bundles are build output: never commit them (the repo root is the public website).
+# The last tracked test AAB is in git history at 7c862c2 and in tag backup/pre-v3.2.1.
+apps/android/*.aab
 
 # Capacitor / iOS
 apps/ios/node_modules/
 apps/ios/www/
 apps/ios/ios/App/Pods/
+# Capacitor copies the built site here on `npm run sync-www` (see apps/ios/ios/.gitignore)
+apps/ios/ios/App/App/public/*
+!apps/ios/ios/App/App/public/google39e7b221d6f55c40.html
 apps/ios/ios/DerivedData/
 **/.DS_Store

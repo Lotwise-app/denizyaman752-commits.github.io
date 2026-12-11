@@ -3,9 +3,14 @@
  * Inline <script> blocks are allowed by their sha256 hash, so injected markup
  * (onerror=…, <script> from data) cannot run. frame-ancestors / report-uri are
  * ignored in <meta> and need a proxy in front of the site.
+ * style-src keeps 'unsafe-inline': pages and scripts use many style="" attributes.
  */
 import crypto from "node:crypto";
+import { createRequire } from "node:module";
 
+const require = createRequire(import.meta.url);
+
+/** Every origin the site fetches from or opens a WebSocket to (exchanges + FX rates). */
 export const CONNECT_HOSTS = [
   "https://fapi.binance.com", "wss://fstream.binance.com", "https://data-api.binance.vision",
   "https://www.okx.com", "wss://ws.okx.com:8443",
@@ -19,7 +24,19 @@ export const CONNECT_HOSTS = [
   "https://api.frankfurter.dev",
 ];
 
-// Optional tawk.to live chat (loads only after consent, see lotwise-chat.js).
+const SITE_HOST = "lotwise-app.github.io";
+
+/** tawk.to hosts are only allowed once a property id is configured in src/lotwise-config.js. */
+export function chatEnabled() {
+  try {
+    const cfg = require("../src/lotwise-config.js");
+    const id = String(cfg.TAWK_PROPERTY_ID || cfg.TAWK_ID || "").trim();
+    return !!id && id !== "BITTE_EINTRAGEN";
+  } catch (e) {
+    return false;
+  }
+}
+
 const TAWK = { script: ["https://embed.tawk.to", "https://cdn.jsdelivr.net"], other: ["https://*.tawk.to"], ws: ["wss://*.tawk.to"] };
 
 export function inlineScriptHashes(html) {
@@ -31,26 +48,54 @@ export function inlineScriptHashes(html) {
   return [...new Set(out)];
 }
 
-export function cspFor(html) {
+export function cspFor(html, opts = {}) {
+  const chat = opts.chat != null ? opts.chat : chatEnabled();
+  const t = chat ? TAWK : { script: [], other: [], ws: [] };
+  const dir = (name, ...vals) => [name, ...vals].join(" ");
   return [
     "default-src 'self'",
-    ["script-src 'self'", ...inlineScriptHashes(html), ...TAWK.script].join(" "),
+    dir("script-src 'self'", ...inlineScriptHashes(html), ...t.script),
     "style-src 'self' 'unsafe-inline'",
-    ["img-src 'self' data: blob:", ...TAWK.other, "https://cdn.jsdelivr.net"].join(" "),
-    ["font-src 'self'", ...TAWK.other].join(" "),
-    ["connect-src 'self'", ...CONNECT_HOSTS, ...TAWK.other, ...TAWK.ws].join(" "),
-    ["frame-src", ...TAWK.other].join(" "),
-    ["media-src 'self'", ...TAWK.other].join(" "),
+    dir("img-src 'self' data: blob:", ...t.other, ...(chat ? ["https://cdn.jsdelivr.net"] : [])),
+    dir("font-src 'self'", ...t.other),
+    dir("connect-src 'self'", ...CONNECT_HOSTS, ...t.other, ...t.ws),
+    chat ? dir("frame-src", ...t.other) : "frame-src 'none'",
+    dir("media-src 'self'", ...t.other),
     "worker-src 'self'",
     "manifest-src 'self'",
     "object-src 'none'",
     "base-uri 'self'",
     "form-action 'self'",
+    "upgrade-insecure-requests",
   ].join("; ");
+}
+
+/** Static external links: never pass window.opener or the referrer. */
+export function hardenLinks(html) {
+  return html.split(/(<script\b[\s\S]*?<\/script>)/i).map((part, i) => (i % 2 ? part : hardenMarkup(part))).join("");
+}
+
+function hardenMarkup(html) {
+  return html.replace(/<a\b([^>]*)>/gi, (tag, attrs) => {
+    const href = /\bhref\s*=\s*"([^"]*)"/i.exec(attrs);
+    if (!href || !/^https?:\/\//i.test(href[1])) return tag;
+    try {
+      if (new URL(href[1]).hostname === SITE_HOST) return tag;
+    } catch (e) {
+      return tag;
+    }
+    const rel = /\brel\s*=\s*"([^"]*)"/i.exec(attrs);
+    if (!rel) return `<a${attrs} rel="noopener noreferrer">`;
+    const parts = new Set(rel[1].split(/\s+/).filter(Boolean));
+    parts.add("noopener");
+    parts.add("noreferrer");
+    return `<a${attrs.replace(rel[0], `rel="${[...parts].join(" ")}"`)}>`;
+  });
 }
 
 /** Insert CSP + referrer meta right after <meta charset>, before any script. Idempotent. */
 export function applyCsp(html) {
+  html = hardenLinks(html);
   if (/http-equiv=["']Content-Security-Policy["']/i.test(html)) return html;
   const tags = `<meta http-equiv="Content-Security-Policy" content="${cspFor(html)}">\n` +
     `<meta name="referrer" content="strict-origin-when-cross-origin">\n`;
