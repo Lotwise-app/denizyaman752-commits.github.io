@@ -67,18 +67,20 @@ def run_v330(pw, BASE, check, route_apis, hyperliquid, FAKE_WS, art_dir=None):
                 pg.goto(BASE + "/" + lang + path, wait_until="load")
                 info = pg.evaluate("""() => ({ dir: document.documentElement.dir, lang: document.documentElement.lang,
                     h1: (document.querySelector('h1') || {}).textContent || '',
+                    edge: (() => { const r = document.querySelector('.kn-main').getBoundingClientRect(), cs = getComputedStyle(document.querySelector('.kn-main'));
+                      return Math.min(r.left + parseFloat(cs.paddingLeft), innerWidth - r.right + parseFloat(cs.paddingRight)); })(),
                     secs: [...document.querySelectorAll('.kn-sec')].map(s => s.id),
                     nav: !!document.querySelector('.lw-nav a[data-nav=knowledge]'), foot: !!document.querySelector('footer a[data-foot=knowledge]'),
                     empty: [...document.querySelectorAll('.kn-main p, .kn-main li, .kn-main td, .kn-main th, .kn-main h2')].filter(e => !e.textContent.trim() && !e.hidden && !e.querySelector('*') && !e.hasAttribute('data-score')).length })""")
                 want_dir = "rtl" if lang == "ar/" else "ltr"
-                ok = info["dir"] == want_dir and info["h1"].strip() and info["nav"] and info["foot"] and overflow(pg) <= 1 and page_errs(errs) == []
+                ok = info["dir"] == want_dir and info["h1"].strip() and info["nav"] and info["foot"] and info["edge"] >= 12 and overflow(pg) <= 1 and page_errs(errs) == []
                 if path != "knowledge/":
                     ok = ok and info["secs"] == [s for s in SECTIONS if s in info["secs"]] and all(s in info["secs"] for s in REQUIRED)
                 else:
                     ok = ok and info["h1"].strip() == HUB_TITLES[lang]
                 if not ok or info["empty"]:
-                    bad.append((lang + path, info["dir"], info["h1"][:20], len(info["secs"]), overflow(pg), page_errs(errs)[:1], info["empty"]))
-        check(bad == [], f"knowledge {width}px: hub + 24 lessons × 7 languages render (dir, title, sections in order, nav/footer link, no overflow, no page errors) {bad[:3]}")
+                    bad.append((lang + path, info["dir"], info["h1"][:20], info["edge"], len(info["secs"]), overflow(pg), page_errs(errs)[:1], info["empty"]))
+        check(bad == [], f"knowledge {width}px: hub + 24 lessons × 7 languages render (dir, title, sections in order, nav/footer link, side margins, no overflow, no page errors) {bad[:3]}")
         ctx.close()
 
     ctx, pg, errs = new_page(1440)
