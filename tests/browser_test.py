@@ -6,6 +6,8 @@ from threading import Thread
 from playwright.sync_api import sync_playwright
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import csp_harness  # noqa: E402
+csp_harness.install()
 from browser_currency import route_fx, fx_okx, run_v220_currency  # noqa: E402
 from browser_v300 import run_v300  # noqa: E402
 from browser_v310 import run_v310  # noqa: E402
@@ -2999,4 +3001,5 @@ with sync_playwright() as _pw:
     if _want("v3.1.0 brokers"): print("=== v3.1.0 brokers"); _safe(lambda: run_v310(_pw, BASE, check, route_apis, hyperliquid, FAKE_WS, ART_DIR))
 with sync_playwright() as _pw:
     if _want("v3.2.0 journal academy trust"): print("=== v3.2.0 journal academy trust"); _safe(lambda: run_v320(_pw, BASE, check, route_apis, hyperliquid, FAKE_WS, ART_DIR))
+check(csp_harness.report() == 0, "no Content-Security-Policy violations during the whole suite")
 print("FAILED:", check.failed); sys.exit(1 if check.failed else 0)
