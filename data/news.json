@@ -1,7 +1,62 @@
 {
-  "fetchedAt": "2026-12-11T02:42:58.924Z",
+  "fetchedAt": "2026-12-11T04:32:19.733Z",
   "count": 100,
   "items": [
+    {
+      "title": "Ledger Kullanıcılarına Bitcoin Uyarısı: Hangi Cüzdanlar Risk Altında Olabilir?",
+      "source": "Koin Bülteni",
+      "sourceId": "koinbulteni",
+      "link": "https://koinbulteni.com/ledger-kullanicilarina-bitcoin-uyarisi-hangi-cuzdanlar-risk-altinda-olabilir-294702.html",
+      "publishedAt": "2026-12-11T03:34:12.000Z",
+      "lang": "tr",
+      "topics": [
+        "btc"
+      ]
+    },
+    {
+      "title": "Bitcoin Hard Fork: Lummis will ETF-Anleger vor schnellen Verkäufen schützen",
+      "source": "BTC-ECHO",
+      "sourceId": "btc-echo",
+      "link": "https://www.btc-echo.de/news/bitcoin-hard-fork-lummis-will-etf-anleger-vor-schnellen-verkaeufen-schuetzen-242351",
+      "publishedAt": "2026-12-11T03:30:00.000Z",
+      "lang": "de",
+      "topics": [
+        "btc"
+      ]
+    },
+    {
+      "title": "Coinbase’in Staking Mücadelesinde Kritik Karar: Washington’da 3,5 Yıllık İhtilaf Sona Erdi",
+      "source": "Koin Bülteni",
+      "sourceId": "koinbulteni",
+      "link": "https://koinbulteni.com/coinbasein-staking-mucadelesinde-kritik-karar-washingtonda-35-yillik-ihtilaf-sona-erdi-294698.html",
+      "publishedAt": "2026-12-11T03:11:33.000Z",
+      "lang": "tr",
+      "topics": [
+        "exchanges"
+      ]
+    },
+    {
+      "title": "Bitcoin developer issues ‘urgent security warning’ on older Ledger devices involving Taproot keys",
+      "source": "The Block",
+      "sourceId": "theblock",
+      "link": "https://www.theblock.co/news/web3/2026-12-10-bitcoin-developer-security-warning-ledger-devices-454668",
+      "publishedAt": "2026-12-11T03:06:42.000Z",
+      "lang": "en",
+      "topics": [
+        "btc"
+      ]
+    },
+    {
+      "title": "Texas Buys $500 Million of Gold Bars With Rainy Day Fund",
+      "source": "Yahoo Finance GC=F",
+      "sourceId": "yahoo-gcf",
+      "link": "https://finance.yahoo.com/markets/commodities/articles/texas-buys-500-million-gold-021132152.html?.tsrc=rss",
+      "publishedAt": "2026-12-11T02:11:32.000Z",
+      "lang": "en",
+      "topics": [
+        "gold"
+      ]
+    },
     {
       "title": "Bithumb Bu Altcoin İçin İşlem Uyarısı Verdi: Yatırma İşlemleri Durduruldu!",
       "source": "Koin Bülteni",
@@ -1055,63 +1110,6 @@
       "lang": "en",
       "topics": [
         "gold"
-      ]
-    },
-    {
-      "title": "NYSE taps Clear Street as clearing broker for planned tokenized stock platform using Avalanche",
-      "source": "The Block",
-      "sourceId": "theblock",
-      "link": "https://www.theblock.co/news/markets/2026-12-10-nyse-taps-clear-street-as-clearing-broker-on-upcoming-tokenized-stock-platform-avalanche-453180",
-      "publishedAt": "2026-12-10T14:00:00.000Z",
-      "lang": "en",
-      "topics": [
-        "altcoins"
-      ]
-    },
-    {
-      "title": "В SEC намерены уточнить статус некастодиальных кошельков",
-      "source": "ForkLog",
-      "sourceId": "forklog",
-      "link": "https://forklog.com/v-sec-namereny-utochnit-status-nekastodialnyh-koshelkov",
-      "publishedAt": "2026-12-10T14:00:00.000Z",
-      "lang": "ru",
-      "topics": [
-        "regulation"
-      ]
-    },
-    {
-      "title": "Nasdaq's tokenized stock market gets 2027 launch target with BNY, Kraken parent on board",
-      "source": "CoinDesk",
-      "sourceId": "coindesk",
-      "link": "https://www.coindesk.com/tokenization/2026/12/10/nasdaq-s-tokenized-stock-market-gets-2027-launch-target-with-bny-kraken-parent-on-board",
-      "publishedAt": "2026-12-10T13:55:11.000Z",
-      "lang": "en",
-      "topics": [
-        "exchanges"
-      ]
-    },
-    {
-      "title": "ABD Enflasyonu Açıklandı: Bitcoin 48 Bin Dolar Sınırına Geriledi",
-      "source": "Koin Bülteni",
-      "sourceId": "koinbulteni",
-      "link": "https://koinbulteni.com/abd-enflasyonu-aciklandi-bitcoin-48-bin-dolar-sinirina-geriledi-294624.html",
-      "publishedAt": "2026-12-10T13:46:37.000Z",
-      "lang": "tr",
-      "topics": [
-        "btc"
-      ]
-    },
-    {
-      "title": "Bitcoin and Gold Jump on US Inflation Data, But Give It All Back in Minutes",
-      "source": "Yahoo Finance GC=F",
-      "sourceId": "yahoo-gcf",
-      "link": "https://beincrypto.com/us-inflation-bitcoin-gold-reverse/?.tsrc=rss",
-      "publishedAt": "2026-12-10T13:37:00.000Z",
-      "lang": "en",
-      "topics": [
-        "btc",
-        "gold",
-        "macro"
       ]
     },
     {
