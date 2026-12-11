@@ -1,9 +1,15 @@
-# Needs Settings → Pages → Source: "GitHub Actions" (owner click). Until then this workflow is inert.
-# Publishes only the built site (allowlist), not src/, tests/, scripts/, apps/, redirect-old/, *.md, package*.json.
+# Deploys only the built website (allowlist in scripts/assemble-site.mjs) – not src/, tests/,
+# scripts/, apps/, redirect-old/, docs/, *.md or package*.json.
+# Active once Settings → Pages → Build and deployment → Source is "GitHub Actions" (owner click).
+# While Pages still deploys from the branch, the "mode" job detects it and build/deploy are skipped.
 name: Deploy Pages
 
 on:
   push:
+    branches: [main]
+  workflow_run:
+    workflows: ["Fetch news RSS"]
+    types: [completed]
     branches: [main]
   workflow_dispatch:
 
@@ -15,26 +21,42 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  build:
+  mode:
     runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      pages: read
+    outputs:
+      build_type: ${{ steps.pages.outputs.build_type }}
+    steps:
+      - id: pages
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          bt="$(gh api "repos/${GITHUB_REPOSITORY}/pages" --jq .build_type 2>/dev/null || echo unknown)"
+          echo "Pages build_type: $bt"
+          echo "build_type=$bt" >> "$GITHUB_OUTPUT"
+
+  build:
+    needs: mode
+    if: needs.mode.outputs.build_type == 'workflow' && (github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success')
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
+          ref: main
           persist-credentials: false
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: "20"
       - run: npm ci
       - run: npm test
+      - run: node scripts/news/validate-news.mjs data/news.json
       - name: Assemble site (allowlist)
-        run: |
-          mkdir _site
-          rsync -a --prune-empty-dirs \
-            --exclude='/src/' --exclude='/tests/' --exclude='/scripts/' --exclude='/apps/' \
-            --exclude='/redirect-old/' --exclude='/node_modules/' --exclude='/docs/' --exclude='/store/' \
-            --exclude='/.git/' --exclude='/.github/' --exclude='/_site/' \
-            --exclude='*.md' --exclude='/package.json' --exclude='/package-lock.json' --exclude='/.gitignore' \
-            ./ _site/
+        run: node scripts/assemble-site.mjs _site
+      - name: Check site (pages, references, nothing extra)
+        run: node scripts/check-site.mjs _site
       - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
         with:
           path: _site
@@ -42,6 +64,7 @@ jobs:
   deploy:
     needs: build
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     permissions:
       pages: write
       id-token: write

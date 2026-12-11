@@ -91,7 +91,7 @@ export function parseFeed(xml) {
     while ((m = entryRe.exec(text))) items.push(m[0]);
     const out = [];
     for (const block of items) {
-      const title = tagText(block, "title");
+      const title = stripHtml(tagText(block, "title"));
       const link = linkFromItem(block);
       if (!title || !link) continue;
       const description = descriptionFromItem(block);

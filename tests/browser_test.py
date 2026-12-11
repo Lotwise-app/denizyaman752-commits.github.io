@@ -1,5 +1,5 @@
 import os
-import json, math, re, sys, time, urllib.parse as up
+import json, math, re, subprocess, sys, time, urllib.parse as up
 from http.server import ThreadingHTTPServer, SimpleHTTPRequestHandler
 from pathlib import Path
 from threading import Thread
@@ -1665,7 +1665,7 @@ if _want("v1.5 languages"): print("=== v1.5 languages"); _safe(lambda: run_v15_l
 
 
 def run_v14_e_store():
-    """Store prep artifacts present; assetlinks placeholder; .nojekyll."""
+    """Store prep artifacts present; assetlinks fingerprints; build outputs not committed; .nojekyll."""
     check((ROOT / "STORE.md").is_file(), "STORE.md present")
     check((ROOT / ".nojekyll").is_file(), ".nojekyll present")
     asset = ROOT / ".well-known" / "assetlinks.json"
@@ -1675,11 +1675,17 @@ def run_v14_e_store():
     check(data[0]["target"].get("package_name") == "io.github.denizyaman752.lotwise",
           "assetlinks package id")
     fps = data[0]["target"].get("sha256_cert_fingerprints") or []
-    check(any("BITTE_SHA256" in str(x) for x in fps), "assetlinks SHA placeholder")
+    check(fps and all(re.fullmatch(r"([0-9A-F]{2}:){31}[0-9A-F]{2}", str(x)) for x in fps),
+          "assetlinks: only valid SHA-256 fingerprints (no placeholder)")
     shots = list((ROOT / "store" / "screenshots").glob("*.png"))
     check(len(shots) >= 5, "store screenshots (>=5) got %s" % len(shots))
     check((ROOT / "store" / "icon-1024.png").is_file(), "Apple 1024 icon")
-    check((ROOT / "apps" / "android" / "app-release-bundle.aab").is_file(), "Android test AAB present")
+    gi = (ROOT / ".gitignore").read_text()
+    check("apps/android/*.aab" in gi, "Android AAB is build output (gitignored, not published)")
+    check((ROOT / "apps" / "android" / "twa-manifest.json").is_file(), "Android TWA project present")
+    tracked = subprocess.run(["git", "ls-files", "apps/ios/ios/App/App/public"], cwd=ROOT, capture_output=True, text=True).stdout.split()
+    check(tracked == ["apps/ios/ios/App/App/public/google39e7b221d6f55c40.html"],
+          "iOS web copy (cap sync output) not committed: %s" % tracked[:3])
     check((ROOT / "apps" / "ios" / "capacitor.config.json").is_file(), "Capacitor iOS config present")
     check((ROOT / "STORE.md").is_file() and "Bubblewrap" in (ROOT / "STORE.md").read_text(),
           "STORE.md covers Bubblewrap")
@@ -1893,7 +1899,7 @@ def run_v180_learn():
     check((ROOT / "learn-math.js").is_file(), "learn-math.js built")
     sw = (ROOT / "sw.js").read_text()
     check("/learn/" in sw and "learn-math.js" in sw and "course-data.js" in sw, "SW precaches learn")
-    check("lotwise-v3.2.0" in sw, "SW cache lotwise-v3.2.0")
+    check("lotwise-v3.2.1" in sw, "SW cache lotwise-v3.2.1")
     langs = ["", "de/", "tr/", "ar/", "es/", "ru/", "pt/"]
     with sync_playwright() as pw:
         b = pw.chromium.launch()

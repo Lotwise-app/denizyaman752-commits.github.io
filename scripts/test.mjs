@@ -388,6 +388,15 @@ for (const name of ["pro_math_test.js", "pro_calc_test.js", "pro_journal_test.js
   console.log("OK: " + name + ' reported "0 failed"');
 }
 
+console.log("→ csp_test.mjs");
+{
+  const r = run(process.execPath, [path.join("tests", "csp_test.mjs")]);
+  process.stdout.write(r.stdout.split("\n").slice(-2).join("\n"));
+  if (r.stderr) process.stderr.write(r.stderr);
+  if (!/\b0 failed\b/.test(r.stdout)) fail('csp_test.mjs did not report "0 failed"');
+  console.log('OK: csp_test.mjs reported "0 failed"');
+}
+
 console.log("→ provider_status_test.mjs");
 {
   const r = run(process.execPath, [path.join("tests", "provider_status_test.mjs")]);

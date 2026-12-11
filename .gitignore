@@ -29,3 +29,5 @@ apps/ios/ios/App/App/public/*
 !apps/ios/ios/App/App/public/google39e7b221d6f55c40.html
 apps/ios/ios/DerivedData/
 **/.DS_Store
+.venv/
+tests/_results/providers.latest.json

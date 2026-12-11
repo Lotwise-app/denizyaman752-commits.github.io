@@ -7,6 +7,7 @@ open/close with spread + commission, calculator, replay; plus closed-market refu
 the /brokers/ page and its compatibility table, 390/768/1440 px, Arabic RTL and no page errors.
 """
 import json
+import os
 import math
 import re
 import time
@@ -540,8 +541,16 @@ def run_v310(pw, BASE, check, route_apis, hyperliquid, FAKE_WS, art_dir=None):
     complete = all(v["status"] != "missing" for r in out["providers"].values() for v in r.values())
     check(complete, "v310 results: every provider × feature was tested")
     if complete:
-        RESULTS_FILE.parent.mkdir(parents=True, exist_ok=True)
-        RESULTS_FILE.write_text(json.dumps(out, indent=1, sort_keys=True) + "\n")
+        # The committed snapshot feeds src/provider-status.js; a normal run must not modify tracked files.
+        # Refresh it on purpose with LOTWISE_UPDATE_RESULTS=1, then run node scripts/provider-status.mjs.
+        text = json.dumps(out, indent=1, sort_keys=True) + "\n"
+        update = os.environ.get("LOTWISE_UPDATE_RESULTS") == "1"
+        target = RESULTS_FILE if update else RESULTS_FILE.with_name("providers.latest.json")
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_text(text)
+        if not update and (not RESULTS_FILE.is_file() or RESULTS_FILE.read_text() != text):
+            print("NOTE: provider results differ from tests/_results/providers.json – see providers.latest.json "
+                  "(LOTWISE_UPDATE_RESULTS=1 to refresh the snapshot)")
 
     # —— plain deep link /trade/?ex=&sym= (help + search links) ——
     ctx, pg, errs = new_page(390)

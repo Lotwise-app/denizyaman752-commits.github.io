@@ -24,7 +24,7 @@ App-Name: **Lotwise**
 - [ ] Google-Play-Entwicklerkonto anlegen und Gebühr zahlen (Betrag in der Play Console prüfen)
 - [ ] Optional lokal: JDK 17 / Android SDK / Bubblewrap, falls du das `.aab` neu bauen willst (Test-`.aab` liegt schon unter `apps/android/`)
 - [ ] Eigenen Upload-Keystore erzeugen und **sicher aufbewahren** (nicht ins Git)
-- [ ] `.well-known/assetlinks.json` mit finalem SHA-256 (Upload- oder Play-App-Signing-Zertifikat)
+- [ ] `.well-known/assetlinks.json`: SHA-256 des Play-App-Signing-Zertifikats ergänzen (Upload-Key ist eingetragen)
 
 ### Apple *(erst wenn du veröffentlichen willst – kostet Geld, braucht Mac)*
 - [ ] Apple-ID
@@ -76,7 +76,7 @@ keytool -list -v \
 Datei: `.well-known/assetlinks.json`  
 - `package_name`: `io.github.denizyaman752.lotwise`  
 - Ein Fingerprint ist der **Test**-Upload-Key aus der lokalen Erzeugung (falls vorhanden).  
-- Platzhalter `BITTE_SHA256_PLAY_APP_SIGNING_ODER_EIGENEN_UPLOAD_SCHLUESSEL_EINTRAGEN` durch den SHA-256 aus der **Play Console → App-Signatur** (und/oder deinen Upload-Key) ersetzen.  
+- Vor dem Play-Release den SHA-256 aus der **Play Console → App-Signatur** als **zweiten** Eintrag in `sha256_cert_fingerprints` ergänzen (Format `AA:BB:…`, 32 Bytes; kein Platzhaltertext – die Datei ist öffentlich).  
 Nach dem Deploy: https://lotwise-app.github.io/.well-known/assetlinks.json im Browser öffnen (HTTP 200).
 
 ### 1.4 Projekt neu bauen (optional)

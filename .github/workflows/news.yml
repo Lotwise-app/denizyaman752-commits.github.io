@@ -23,10 +23,19 @@ jobs:
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: "20"
+      # Feeds are third-party input. Every step below fails closed: on any error nothing is committed.
       - name: Fetch RSS headlines
         run: node scripts/news/fetch-news.mjs
-      - name: Validate news.json (http(s) links only)
+      - name: Validate news.json (strict schema, http(s) links, plain-text titles, length limits)
+        run: node scripts/news/validate-news.mjs data/news.json
+      - name: News regression tests
         run: node tests/news_test.js
+      - name: Only data/news.json may change
+        run: |
+          changed="$(git status --porcelain | awk '{print $2}' | sort -u)"
+          if [ -n "$changed" ] && [ "$changed" != "data/news.json" ]; then
+            echo "Unexpected changes:"; echo "$changed"; exit 1
+          fi
       - name: Commit if changed
         run: |
           git config user.name "github-actions[bot]"

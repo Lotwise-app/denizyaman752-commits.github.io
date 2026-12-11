@@ -1,7 +1,8 @@
 #!/usr/bin/env node
 /**
  * Fetch configured RSS feeds → data/news.json (headlines only).
- * Broken/empty feeds are skipped; process exits 0 unless sources file is missing.
+ * Broken/empty feeds are skipped. Fails closed: if the result does not pass
+ * validate-news.mjs, nothing is written and the process exits 1.
  *
  * Usage:
  *   node scripts/news/fetch-news.mjs [--dry-run]
@@ -12,6 +13,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { parseFeed, normalizeLink, isSafeLink } from "./parse-rss.mjs";
 import { assignTopics } from "./topics.mjs";
+import { cleanText, sanitizeNewsItem, validateNewsPayload, LIMITS } from "./validate-news.mjs";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, "../..");
@@ -43,7 +45,7 @@ export function isAcceptableWgcItem(it) {
 }
 
 export function acceptNewsItem(it, nowMs = Date.now()) {
-  if (!it || !isSafeLink(it.link)) return false;
+  if (!it || !isSafeLink(it.link) || !sanitizeNewsItem(it)) return false;
   if (!isFreshItem(it, nowMs)) return false;
   if (it.sourceId === "world-gold-council" && !isAcceptableWgcItem(it)) return false;
   // Drop items that got no topic tags after assignTopics (noise / unrelated headlines).
@@ -116,8 +118,8 @@ export function buildItem(raw, source) {
   // Topics from title + RSS description only — never source.topicsHint.
   const description = raw.description ? String(raw.description).slice(0, 400) : "";
   return {
-    title: raw.title,
-    source: source.name,
+    title: cleanText(raw.title, LIMITS.title),
+    source: cleanText(source.name, LIMITS.source),
     sourceId: source.id,
     link: normalizeLink(raw.link),
     publishedAt: raw.publishedAt,
@@ -159,7 +161,7 @@ export async function collectFromSources(sources, fetchFn = fetchText) {
     }
   }
   const nowMs = Date.now();
-  const filtered = mergeItems([], incoming).filter((it) => acceptNewsItem(it, nowMs));
+  const filtered = mergeItems([], incoming.map(sanitizeNewsItem).filter(Boolean)).filter((it) => acceptNewsItem(it, nowMs));
   return { items: selectItems(filtered, MAX_ITEMS), errors };
 }
 
@@ -167,7 +169,7 @@ function loadExisting() {
   if (!fs.existsSync(OUT_PATH)) return [];
   try {
     const payload = JSON.parse(fs.readFileSync(OUT_PATH, "utf8"));
-    return Array.isArray(payload.items) ? payload.items : [];
+    return Array.isArray(payload.items) ? payload.items.map(sanitizeNewsItem).filter(Boolean) : [];
   } catch {
     return [];
   }
@@ -177,8 +179,10 @@ function writePayload(items) {
   const payload = {
     fetchedAt: new Date().toISOString(),
     count: items.length,
-    items,
+    items: items.map(sanitizeNewsItem),
   };
+  const errors = validateNewsPayload(payload);
+  if (errors.length) throw new Error("news.json rejected: " + errors.slice(0, 5).join("; "));
   fs.mkdirSync(path.dirname(OUT_PATH), { recursive: true });
   fs.writeFileSync(OUT_PATH, JSON.stringify(payload, null, 2) + "\n");
   return payload;
@@ -233,17 +237,7 @@ const isMain = process.argv[1] && path.resolve(process.argv[1]) === fileURLToPat
 if (isMain) {
   main().catch((e) => {
     console.error(e);
-    // Still exit 0 so cron does not fail the whole Action on unexpected errors
-    // after sources file was readable — write empty shell if needed.
-    try {
-      if (!fs.existsSync(OUT_PATH)) {
-        fs.mkdirSync(path.dirname(OUT_PATH), { recursive: true });
-        fs.writeFileSync(
-          OUT_PATH,
-          JSON.stringify({ fetchedAt: new Date().toISOString(), count: 0, items: [] }, null, 2) + "\n"
-        );
-      }
-    } catch (_) {}
-    process.exit(0);
+    // Fail closed: keep the last published news.json and let the workflow stop before commit.
+    process.exit(1);
   });
 }

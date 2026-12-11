@@ -463,7 +463,7 @@
       try { localStorage.setItem(PLAN_KEY, ta.value || ""); } catch (e) {}
     };
     if (exp) exp.onclick = function () {
-      var blob = new Blob([JSON.stringify({ lotwise: "learn-plan", version: "3.2.0", plan: ta.value || "" }, null, 2)], { type: "application/json" });
+      var blob = new Blob([JSON.stringify({ lotwise: "learn-plan", version: "3.2.1", plan: ta.value || "" }, null, 2)], { type: "application/json" });
       var a = document.createElement("a");
       a.href = URL.createObjectURL(blob);
       a.download = "lotwise-learn-plan.json";

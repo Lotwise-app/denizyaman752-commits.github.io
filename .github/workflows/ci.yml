@@ -4,13 +4,19 @@ on:
   push:
     branches: [main]
   pull_request:
+  workflow_dispatch:
 
 permissions:
   contents: read
 
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   test:
     runs-on: ubuntu-latest
+    timeout-minutes: 120
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -21,4 +27,17 @@ jobs:
       - run: npm ci
       - run: npm test
       - name: Built files are committed
-        run: git diff --exit-code -- . ':(exclude)tests/_results'
+        run: git diff --exit-code
+      - name: News data passes the strict schema
+        run: node scripts/news/validate-news.mjs data/news.json
+      - name: Pages artifact (allowlist) is complete
+        run: node scripts/assemble-site.mjs /tmp/_site && node scripts/check-site.mjs /tmp/_site
+      - name: Install Playwright (Chromium)
+        run: |
+          python3 -m venv .venv
+          .venv/bin/pip install --quiet playwright==1.66.0
+          .venv/bin/python -m playwright install --with-deps chromium
+      - name: Browser suite
+        run: .venv/bin/python tests/browser_test.py
+      - name: Browser suite leaves the tree clean
+        run: git diff --exit-code -- . ':(exclude).venv'
