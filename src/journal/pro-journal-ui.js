@@ -3,7 +3,7 @@
    Files are read only in this browser – nothing is uploaded, no API key. */
 var LotwiseProJournalUI = (function () {
   "use strict";
-  if (typeof ProJournal === "undefined" || typeof LotwisePro === "undefined") return null;
+  if (typeof document === "undefined" || typeof ProJournal === "undefined" || typeof LotwisePro === "undefined") return null;
   var P = LotwisePro, J = ProJournal, t = P.t, esc = P.esc;
   var store = (function () { try { return window.localStorage; } catch (e) { return null; } })();
   var data = store ? J.load(store) : { trades: [], riskUnit: "10", start: "1000" };

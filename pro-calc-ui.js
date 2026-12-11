@@ -1,7 +1,7 @@
 /* Generated from src/ – do not edit, run npm run build */
 var LotwiseProCalcUI = (function() {
   "use strict";
-  if (typeof ProCalc === "undefined" || typeof LotwisePro === "undefined") return null;
+  if (typeof document === "undefined" || typeof ProCalc === "undefined" || typeof LotwisePro === "undefined") return null;
   var P = LotwisePro, t = P.t, esc = P.esc;
   var KEY = "lw_pro_calc";
   var DEF = {

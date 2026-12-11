@@ -2,6 +2,19 @@
 
 Honest flags for human review before shipping ar / es / ru / pt locales.
 
+## v2.0.0 Pro area
+
+| Language | Key / area | Note |
+|----------|------------|------|
+| all | Technical terms | Funding, Open Interest, Long/Short Ratio, Basis, ATR, VWAP, EMA, RSI, MAE/MFE, Take-Profit kept in English (with a plain explanation in each “?” text and in the lexicon). Please check the explanations read naturally. |
+| de | Pro page | „Daten gerade nicht verfügbar“ (as specified); annualized = „Aufs Jahr gerechnet“ (plain instead of „annualisiert“); „Long/Short-Verhältnis“, „Liquidationen“. |
+| tr | Annualized / basis | “Yıllık karşılığı” for annualized and “Baz (basis)” – please confirm both read naturally for traders. |
+| ar | Numbers / RTL | Rates, prices and times stay LTR inside RTL text; “Take-Profit”, “ATR” etc. in Latin letters inside brackets. |
+| es/pt | Exchange | es “exchange”, pt “corretora” (consistent with other pages). |
+| ru | Long/short | «Соотношение long/short» – Latin script kept on purpose; alternative «лонг/шорт». Annualized = «В пересчёте на год». |
+| all | Journal import | Exchange export menu names (e.g. “Trade History”, “Closed P&L”, “Position History”) kept in English because that is how the exchanges label them. |
+| all | Homepage card | “For experienced traders: Pro data, chart tools, pro calculator →” in all 7 languages. |
+
 ## v1.9.0 Teacher mode
 
 | Language | Key / area | Note |

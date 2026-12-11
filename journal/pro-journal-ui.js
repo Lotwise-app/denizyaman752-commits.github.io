@@ -1,7 +1,7 @@
 /* Generated from src/ – do not edit, run npm run build */
 var LotwiseProJournalUI = (function() {
   "use strict";
-  if (typeof ProJournal === "undefined" || typeof LotwisePro === "undefined") return null;
+  if (typeof document === "undefined" || typeof ProJournal === "undefined" || typeof LotwisePro === "undefined") return null;
   var P = LotwisePro, J = ProJournal, t = P.t, esc = P.esc;
   var store = (function() {
     try {
