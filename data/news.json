@@ -1,7 +1,63 @@
 {
-  "fetchedAt": "2026-12-11T00:33:35.510Z",
+  "fetchedAt": "2026-12-11T02:42:58.924Z",
   "count": 100,
   "items": [
+    {
+      "title": "Bithumb Bu Altcoin İçin İşlem Uyarısı Verdi: Yatırma İşlemleri Durduruldu!",
+      "source": "Koin Bülteni",
+      "sourceId": "koinbulteni",
+      "link": "https://koinbulteni.com/bithumb-bu-altcoin-icin-islem-uyarisi-verdi-yatirma-islemleri-durduruldu-2-294694.html",
+      "publishedAt": "2026-12-11T02:08:15.000Z",
+      "lang": "tr",
+      "topics": [
+        "altcoins"
+      ]
+    },
+    {
+      "title": "10 Yılı Aşkın Süre Sonra 128,5 Milyon Dolarlık Ethereum Hareket Etti",
+      "source": "Koin Bülteni",
+      "sourceId": "koinbulteni",
+      "link": "https://koinbulteni.com/10-yili-askin-sure-sonra-1285-milyon-dolarlik-ethereum-hareket-etti-294690.html",
+      "publishedAt": "2026-12-11T01:46:21.000Z",
+      "lang": "tr",
+      "topics": [
+        "eth"
+      ]
+    },
+    {
+      "title": "Gold prices extend losses as sticky U.S. inflation strengthens Fed hike bets",
+      "source": "Yahoo Finance GC=F",
+      "sourceId": "yahoo-gcf",
+      "link": "https://finance.yahoo.com/markets/commodities/articles/gold-prices-extend-losses-sticky-012628429.html?.tsrc=rss",
+      "publishedAt": "2026-12-11T01:26:28.000Z",
+      "lang": "en",
+      "topics": [
+        "gold",
+        "macro"
+      ]
+    },
+    {
+      "title": "Orezone Gold (TSX:ORE) Following Casa Berardi Drill Results Is The Stock A Bargain Or Priced In",
+      "source": "Yahoo Finance GC=F",
+      "sourceId": "yahoo-gcf",
+      "link": "https://finance.yahoo.com/markets/stocks/articles/orezone-gold-tsx-ore-following-011845612.html?.tsrc=rss",
+      "publishedAt": "2026-12-11T01:18:45.000Z",
+      "lang": "en",
+      "topics": [
+        "gold"
+      ]
+    },
+    {
+      "title": "Triple-leveraged Bitcoin ETF sheds 16.5% on first day of trading",
+      "source": "Cointelegraph",
+      "sourceId": "cointelegraph",
+      "link": "https://cointelegraph.com/news/triple-leveraged-bitcoin-etf-sheds-first-day-trading?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "publishedAt": "2026-12-11T00:55:47.000Z",
+      "lang": "en",
+      "topics": [
+        "btc"
+      ]
+    },
     {
       "title": "Bitcoin prepara una migración poscuántica: plazos, costos y BTC que podrían quedar fuera",
       "source": "CriptoNoticias",
@@ -1054,63 +1110,6 @@
       "lang": "en",
       "topics": [
         "btc",
-        "gold",
-        "macro"
-      ]
-    },
-    {
-      "title": "OG Bitcoin Miner Wakes After 15 Years to Move $27M in BTC",
-      "source": "Decrypt",
-      "sourceId": "decrypt",
-      "link": "https://decrypt.co/384935/og-bitcoin-miner-wakes-after-15-years-to-move-27m-in-btc",
-      "publishedAt": "2026-12-10T13:34:20.000Z",
-      "lang": "en",
-      "topics": [
-        "btc"
-      ]
-    },
-    {
-      "title": "Silver Hammer Fall Exploration Program Expands Surface Gold Anomaly and Grab Samples Return up to 9,102 g/t Silver and 10.84% Copper at the Eliza Silver Project in Nevada",
-      "source": "Yahoo Finance GC=F",
-      "sourceId": "yahoo-gcf",
-      "link": "https://finance.yahoo.com/markets/commodities/articles/silver-hammer-fall-exploration-program-133000637.html?.tsrc=rss",
-      "publishedAt": "2026-12-10T13:30:00.000Z",
-      "lang": "en",
-      "topics": [
-        "silver",
-        "gold"
-      ]
-    },
-    {
-      "title": "Ethereum Foundation sets first Kernel funding review for Q2 2027",
-      "source": "Cointelegraph",
-      "sourceId": "cointelegraph",
-      "link": "https://cointelegraph.com/news/ethereum-foundation-framework-funding-critical-infrastructure?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-      "publishedAt": "2026-12-10T13:20:33.000Z",
-      "lang": "en",
-      "topics": [
-        "eth"
-      ]
-    },
-    {
-      "title": "AVAX-Kurs vor dem Sprung? Tochter von Chinas Handelsriese JD setzt auf Avalanche",
-      "source": "BTC-ECHO",
-      "sourceId": "btc-echo",
-      "link": "https://www.btc-echo.de/news/avax-kurs-vor-dem-sprung-tochter-von-chinas-handelsriese-jd-setzt-auf-avalanche-242361",
-      "publishedAt": "2026-12-10T13:00:00.000Z",
-      "lang": "de",
-      "topics": [
-        "altcoins"
-      ]
-    },
-    {
-      "title": "TSX futures drop as gold slips after Fed decision",
-      "source": "Yahoo Finance GC=F",
-      "sourceId": "yahoo-gcf",
-      "link": "https://finance.yahoo.com/markets/stocks/articles/tsx-futures-drop-gold-slips-124416577.html?.tsrc=rss",
-      "publishedAt": "2026-12-10T12:44:16.000Z",
-      "lang": "en",
-      "topics": [
         "gold",
         "macro"
       ]
