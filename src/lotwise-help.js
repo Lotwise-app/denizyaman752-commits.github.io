@@ -277,6 +277,7 @@
     var qFold = fold(query);
     if (!qFold) return 0;
     var qPad = " " + qFold + " ";
+    var strictKw = /^(ar|es|ru|pt)$/.test(lang);
     var qToks = tokens(query).filter(function (w) { return w.length >= 3 && !STOP[w]; });
     var hay = entryText(entry);
     var hayToks = hay.split(" ").filter(Boolean);
@@ -297,7 +298,8 @@
       for (var k = 0; k < kw.length; k++) {
         var kf = fold(kw[k]);
         if (!kf || STOP[kf]) continue;
-        if (qPad.indexOf(" " + kf + " ") >= 0) score += 4 + Math.min(3, kf.split(" ").length);
+        /* On ar/es/ru/pt pages short keywords ("pro", "de") only count as whole words; en/de/tr keep stem matching ("liq"). */
+        if (strictKw && kf.length < 5 ? qPad.indexOf(" " + kf + " ") >= 0 : qFold.indexOf(kf) >= 0) score += 4 + Math.min(3, kf.split(" ").length);
         for (var qi = 0; qi < qToks.length; qi++) {
           if (kf.indexOf(" ") >= 0) continue;
           score += fuzzyTokenHit(qToks[qi], [kf]) * 1.6;

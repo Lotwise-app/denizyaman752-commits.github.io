@@ -2,7 +2,7 @@
    tests/_live/sources.json) – do not edit by hand. */
 var LotwiseProviderStatus = {
  "version": 1,
- "tested": "2026-12-11T12:59:08Z",
+ "tested": "2026-12-11T13:47:08Z",
  "live": "2026-12-11T12:23:07Z",
  "suite": "tests/browser_v310.py",
  "features": [
