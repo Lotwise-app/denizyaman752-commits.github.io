@@ -1,0 +1,216 @@
+{
+ "checked": "2026-12-11T10:58:59Z",
+ "origin": "https://lotwise-app.github.io/",
+ "rows": [
+  {
+   "ok": true,
+   "status": 200,
+   "detail": "721 candles, last close 1.08325",
+   "ms": 125,
+   "id": "kraken_rest",
+   "name": "Kraken spot REST (FX OHLC)",
+   "kind": "rest",
+   "url": "https://api.kraken.com/0/public/OHLC?pair=EURUSD&interval=60"
+  },
+  {
+   "ok": true,
+   "status": 200,
+   "detail": "3 pairs",
+   "ms": 117,
+   "id": "kraken_pairs",
+   "name": "Kraken spot REST (symbol list)",
+   "kind": "rest",
+   "url": "https://api.kraken.com/0/public/AssetPairs?pair=EURUSD,GBPUSD,USDJPY"
+  },
+  {
+   "ok": true,
+   "status": 200,
+   "detail": "73 candles, last close 3729.2",
+   "ms": 325,
+   "id": "hl_xyz_rest",
+   "name": "Hyperliquid xyz REST (TradFi candles)",
+   "kind": "rest",
+   "url": "https://api.hyperliquid.xyz/info"
+  },
+  {
+   "ok": true,
+   "status": 200,
+   "detail": "155 markets",
+   "ms": 193,
+   "id": "hl_xyz_meta",
+   "name": "Hyperliquid xyz REST (symbol list)",
+   "kind": "rest",
+   "url": "https://api.hyperliquid.xyz/info"
+  },
+  {
+   "ok": true,
+   "status": 200,
+   "detail": "SP500 7044.45",
+   "ms": 151,
+   "id": "hl_xyz_mids",
+   "name": "Hyperliquid xyz REST (latest prices)",
+   "kind": "rest",
+   "url": "https://api.hyperliquid.xyz/info"
+  },
+  {
+   "ok": true,
+   "status": 200,
+   "detail": "USDJPY 161.2 (2026-12-10)",
+   "ms": 256,
+   "id": "frankfurter",
+   "name": "Frankfurter / ECB (daily FX)",
+   "kind": "rest",
+   "url": "https://api.frankfurter.dev/v1/latest?from=USD&to=EUR,JPY,GBP,CHF,CAD,AUD"
+  },
+  {
+   "ok": false,
+   "status": 0,
+   "detail": "browser blocked: Failed to fetch",
+   "ms": 46,
+   "id": "pyth_benchmarks",
+   "name": "Pyth Benchmarks TradingView history",
+   "kind": "rest",
+   "url": "https://benchmarks.pyth.network/v1/shims/tradingview/history?symbol=FX.EUR/USD&resolution=60&from=1796900312&to=1796986712"
+  },
+  {
+   "ok": false,
+   "status": 0,
+   "detail": "browser blocked: Failed to fetch",
+   "ms": 21,
+   "id": "pyth_hermes",
+   "name": "Pyth Hermes latest price",
+   "kind": "rest",
+   "url": "https://hermes.pyth.network/v2/updates/price/latest?ids[]=a995d00bb36a63cef7fd2c287dc105fc8f3d93779f062f09551b0af3e81ec30b&parsed=true"
+  },
+  {
+   "ok": false,
+   "status": 0,
+   "detail": "browser blocked: Failed to fetch",
+   "ms": 32,
+   "id": "pyth_pro_history",
+   "name": "Pyth Pro history (needs API key)",
+   "kind": "rest",
+   "url": "https://pyth.dourolabs.app/v1/fixed_rate@200ms/history?symbol=FX.EUR/USD&resolution=60&from=1796979512&to=1796986712"
+  },
+  {
+   "ok": false,
+   "status": 0,
+   "detail": "browser blocked: Failed to fetch",
+   "ms": 23,
+   "id": "pyth_pro_search",
+   "name": "Pyth Pro symbol search (keyless)",
+   "kind": "rest",
+   "url": "https://pyth.dourolabs.app/v1/fixed_rate@200ms/search?query=EUR&limit=3"
+  },
+  {
+   "ok": true,
+   "status": 200,
+   "detail": "5 candles",
+   "ms": 171,
+   "id": "okx_rest",
+   "name": "OKX REST (XAU perp)",
+   "kind": "rest",
+   "url": "https://www.okx.com/api/v5/market/candles?instId=XAU-USDT-SWAP&bar=1H&limit=5"
+  },
+  {
+   "ok": true,
+   "status": 200,
+   "detail": "5 candles",
+   "ms": 203,
+   "id": "bitget_rest",
+   "name": "Bitget REST",
+   "kind": "rest",
+   "url": "https://api.bitget.com/api/v2/mix/market/candles?productType=USDT-FUTURES&symbol=BTCUSDT&granularity=1H&limit=5"
+  },
+  {
+   "ok": true,
+   "status": 200,
+   "detail": "5 candles",
+   "ms": 459,
+   "id": "gate_rest",
+   "name": "Gate REST",
+   "kind": "rest",
+   "url": "https://api.gateio.ws/api/v4/futures/usdt/candlesticks?contract=BTC_USDT&interval=1h&limit=5"
+  },
+  {
+   "ok": true,
+   "status": 200,
+   "detail": "BTC 46857.5",
+   "ms": 157,
+   "id": "hl_rest",
+   "name": "Hyperliquid REST (crypto)",
+   "kind": "rest",
+   "url": "https://api.hyperliquid.xyz/info"
+  },
+  {
+   "ok": false,
+   "status": 0,
+   "detail": "browser blocked: Failed to fetch",
+   "ms": 32,
+   "id": "binance_rest",
+   "name": "Binance USDT-M REST",
+   "kind": "rest",
+   "url": "https://fapi.binance.com/fapi/v1/klines?symbol=BTCUSDT&interval=1h&limit=5"
+  },
+  {
+   "ok": false,
+   "status": 0,
+   "detail": "browser blocked: Failed to fetch",
+   "ms": 36,
+   "id": "bybit_rest",
+   "name": "Bybit REST",
+   "kind": "rest",
+   "url": "https://api.bybit.com/v5/market/kline?category=linear&symbol=BTCUSDT&interval=60&limit=5"
+  },
+  {
+   "ok": true,
+   "status": 101,
+   "detail": "close 1.08261",
+   "ms": 227,
+   "id": "kraken_ws",
+   "name": "Kraken WebSocket v2 (FX OHLC)",
+   "kind": "ws",
+   "url": "wss://ws.kraken.com/v2"
+  },
+  {
+   "ok": true,
+   "status": 101,
+   "detail": "close 3729.2",
+   "ms": 6283,
+   "id": "hl_xyz_ws",
+   "name": "Hyperliquid WebSocket (xyz candles)",
+   "kind": "ws",
+   "url": "wss://api.hyperliquid.xyz/ws"
+  },
+  {
+   "ok": true,
+   "status": 101,
+   "detail": "close 3732.2",
+   "ms": 722,
+   "id": "okx_ws",
+   "name": "OKX WebSocket",
+   "kind": "ws",
+   "url": "wss://ws.okx.com:8443/ws/v5/business"
+  },
+  {
+   "ok": false,
+   "status": 0,
+   "detail": "no message within 15 s",
+   "ms": 15001,
+   "id": "binance_ws",
+   "name": "Binance WebSocket",
+   "kind": "ws",
+   "url": "wss://fstream.binance.com/ws/btcusdt@kline_1m"
+  },
+  {
+   "ok": true,
+   "status": 101,
+   "detail": "close 46825.2",
+   "ms": 649,
+   "id": "bybit_ws",
+   "name": "Bybit WebSocket",
+   "kind": "ws",
+   "url": "wss://stream.bybit.com/v5/public/linear"
+  }
+ ]
+}
