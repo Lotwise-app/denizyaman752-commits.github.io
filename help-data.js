@@ -4625,5 +4625,937 @@ var LOTWISE_HELP_DATA = [
     "related": [
       "no-signals"
     ]
+  },
+  {
+    "id": "teacher-mode",
+    "q": {
+      "en": "How does Teacher mode work?",
+      "de": "Wie funktioniert der Teacher-Modus?",
+      "tr": "Teacher modu nas\u0131l \xE7al\u0131\u015F\u0131r?",
+      "ar": "\u0643\u064A\u0641 \u064A\u0639\u0645\u0644 \u0648\u0636\u0639 Teacher\u061F",
+      "es": "\xBFC\xF3mo funciona el modo Teacher?",
+      "ru": "\u041A\u0430\u043A \u0440\u0430\u0431\u043E\u0442\u0430\u0435\u0442 \u0440\u0435\u0436\u0438\u043C Teacher?",
+      "pt": "Como funciona o modo Teacher?"
+    },
+    "a": {
+      "en": "Teacher mode lets a teacher give practice tasks without a server. 1) Create a task (market, time, rules) and copy the task code or link. 2) The student opens it in Practice and trades the task in Replay. 3) The student sends back a result code. 4) Paste it under Teacher \u2192 Review to see the trades and rule checks.",
+      "de": "Mit dem Teacher-Modus gibt eine Lehrkraft \xDCbungsaufgaben \u2013 ohne Server. 1) Aufgabe anlegen (Markt, Zeit, Regeln) und Aufgaben-Code oder Link kopieren. 2) Der Sch\xFCler \xF6ffnet sie in \xDCben und handelt die Aufgabe im Replay. 3) Er schickt einen Ergebnis-Code zur\xFCck. 4) Code unter Teacher \u2192 Auswertung einf\xFCgen und Trades und Regelpr\xFCfung ansehen.",
+      "tr": "Teacher modu, bir \xF6\u011Fretmenin sunucu olmadan al\u0131\u015Ft\u0131rma g\xF6revi vermesini sa\u011Flar. 1) G\xF6rev olu\u015Fturun (piyasa, zaman, kurallar) ve g\xF6rev kodunu ya da ba\u011Flant\u0131s\u0131n\u0131 kopyalay\u0131n. 2) \xD6\u011Frenci g\xF6revi Pratik'te a\xE7ar ve Replay'de i\u015Flem yapar. 3) \xD6\u011Frenci bir sonu\xE7 kodu g\xF6nderir. 4) Kodu Teacher \u2192 De\u011Ferlendirme b\xF6l\xFCm\xFCne yap\u0131\u015Ft\u0131r\u0131n; i\u015Flemleri ve kural kontrollerini g\xF6r\xFCn.",
+      "ar": "\u064A\u062A\u064A\u062D \u0648\u0636\u0639 Teacher \u0644\u0644\u0645\u0639\u0644\u0651\u0645 \u0625\u0639\u0637\u0627\u0621 \u0645\u0647\u0627\u0645 \u062A\u062F\u0631\u064A\u0628 \u0628\u062F\u0648\u0646 \u062E\u0627\u062F\u0645. 1) \u0623\u0646\u0634\u0626 \u0645\u0647\u0645\u0629 (\u0627\u0644\u0633\u0648\u0642\u060C \u0627\u0644\u0648\u0642\u062A\u060C \u0627\u0644\u0642\u0648\u0627\u0639\u062F) \u0648\u0627\u0646\u0633\u062E \u0631\u0645\u0632 \u0627\u0644\u0645\u0647\u0645\u0629 \u0623\u0648 \u0627\u0644\u0631\u0627\u0628\u0637. 2) \u064A\u0641\u062A\u062D\u0647\u0627 \u0627\u0644\u0637\u0627\u0644\u0628 \u0641\u064A \u0627\u0644\u062A\u062F\u0631\u064A\u0628 \u0648\u064A\u062A\u062F\u0627\u0648\u0644 \u0627\u0644\u0645\u0647\u0645\u0629 \u0641\u064A Replay. 3) \u064A\u0631\u0633\u0644 \u0627\u0644\u0637\u0627\u0644\u0628 \u0631\u0645\u0632 \u0627\u0644\u0646\u062A\u064A\u062C\u0629. 4) \u0627\u0644\u0635\u0642 \u0627\u0644\u0631\u0645\u0632 \u0641\u064A Teacher \u2190 \u0627\u0644\u0645\u0631\u0627\u062C\u0639\u0629 \u0644\u062A\u0631\u0649 \u0627\u0644\u0635\u0641\u0642\u0627\u062A \u0648\u0641\u062D\u0635 \u0627\u0644\u0642\u0648\u0627\u0639\u062F.",
+      "es": "El modo Teacher permite a un profesor dar tareas de pr\xE1ctica sin servidor. 1) Crea una tarea (mercado, hora, reglas) y copia el c\xF3digo o enlace. 2) El alumno la abre en Pr\xE1ctica y opera la tarea en Replay. 3) El alumno env\xEDa un c\xF3digo de resultado. 4) P\xE9galo en Teacher \u2192 Revisi\xF3n para ver las operaciones y las reglas.",
+      "ru": "\u0420\u0435\u0436\u0438\u043C Teacher \u043F\u043E\u0437\u0432\u043E\u043B\u044F\u0435\u0442 \u043F\u0440\u0435\u043F\u043E\u0434\u0430\u0432\u0430\u0442\u0435\u043B\u044E \u0434\u0430\u0432\u0430\u0442\u044C \u0443\u0447\u0435\u0431\u043D\u044B\u0435 \u0437\u0430\u0434\u0430\u043D\u0438\u044F \u0431\u0435\u0437 \u0441\u0435\u0440\u0432\u0435\u0440\u0430. 1) \u0421\u043E\u0437\u0434\u0430\u0439\u0442\u0435 \u0437\u0430\u0434\u0430\u043D\u0438\u0435 (\u0440\u044B\u043D\u043E\u043A, \u0432\u0440\u0435\u043C\u044F, \u043F\u0440\u0430\u0432\u0438\u043B\u0430) \u0438 \u0441\u043A\u043E\u043F\u0438\u0440\u0443\u0439\u0442\u0435 \u043A\u043E\u0434 \u0438\u043B\u0438 \u0441\u0441\u044B\u043B\u043A\u0443. 2) \u0423\u0447\u0435\u043D\u0438\u043A \u043E\u0442\u043A\u0440\u044B\u0432\u0430\u0435\u0442 \u0435\u0433\u043E \u0432 \u041F\u0440\u0430\u043A\u0442\u0438\u043A\u0435 \u0438 \u0442\u043E\u0440\u0433\u0443\u0435\u0442 \u0437\u0430\u0434\u0430\u043D\u0438\u0435 \u0432 Replay. 3) \u0423\u0447\u0435\u043D\u0438\u043A \u043E\u0442\u043F\u0440\u0430\u0432\u043B\u044F\u0435\u0442 \u043A\u043E\u0434 \u0440\u0435\u0437\u0443\u043B\u044C\u0442\u0430\u0442\u0430. 4) \u0412\u0441\u0442\u0430\u0432\u044C\u0442\u0435 \u0435\u0433\u043E \u0432 Teacher \u2192 \u041F\u0440\u043E\u0432\u0435\u0440\u043A\u0430, \u0447\u0442\u043E\u0431\u044B \u0443\u0432\u0438\u0434\u0435\u0442\u044C \u0441\u0434\u0435\u043B\u043A\u0438 \u0438 \u043F\u0440\u043E\u0432\u0435\u0440\u043A\u0443 \u043F\u0440\u0430\u0432\u0438\u043B.",
+      "pt": "O modo Teacher permite que um professor passe tarefas de pr\xE1tica sem servidor. 1) Crie uma tarefa (mercado, hor\xE1rio, regras) e copie o c\xF3digo ou link. 2) O aluno abre na Pr\xE1tica e opera a tarefa no Replay. 3) O aluno envia um c\xF3digo de resultado. 4) Cole em Teacher \u2192 Revis\xE3o para ver as opera\xE7\xF5es e as regras."
+    },
+    "keywords": {
+      "en": [
+        "teacher",
+        "task",
+        "student",
+        "class",
+        "code"
+      ],
+      "de": [
+        "teacher",
+        "lehrer",
+        "aufgabe",
+        "sch\xFCler",
+        "klasse"
+      ],
+      "tr": [
+        "teacher",
+        "\xF6\u011Fretmen",
+        "g\xF6rev",
+        "\xF6\u011Frenci",
+        "s\u0131n\u0131f"
+      ],
+      "ar": [
+        "teacher",
+        "\u0645\u0639\u0644\u0645",
+        "\u0645\u0647\u0645\u0629",
+        "\u0637\u0627\u0644\u0628"
+      ],
+      "es": [
+        "teacher",
+        "profesor",
+        "tarea",
+        "alumno"
+      ],
+      "ru": [
+        "teacher",
+        "\u0443\u0447\u0438\u0442\u0435\u043B\u044C",
+        "\u0437\u0430\u0434\u0430\u043D\u0438\u0435",
+        "\u0443\u0447\u0435\u043D\u0438\u043A"
+      ],
+      "pt": [
+        "teacher",
+        "professor",
+        "tarefa",
+        "aluno"
+      ]
+    },
+    "link": {
+      "path": "/teacher/",
+      "label": {
+        "en": "Open Teacher",
+        "de": "Teacher \xF6ffnen",
+        "tr": "Teacher'\u0131 a\xE7",
+        "ar": "\u0627\u0641\u062A\u062D Teacher",
+        "es": "Abrir Teacher",
+        "ru": "\u041E\u0442\u043A\u0440\u044B\u0442\u044C Teacher",
+        "pt": "Abrir Teacher"
+      }
+    },
+    "related": [
+      "replay-practice"
+    ]
+  },
+  {
+    "id": "pro-data",
+    "q": {
+      "en": "What does the Pro page show?",
+      "de": "Was zeigt die Pro-Seite?",
+      "tr": "Pro sayfas\u0131 ne g\xF6sterir?",
+      "ar": "\u0645\u0627\u0630\u0627 \u062A\u0639\u0631\u0636 \u0635\u0641\u062D\u0629 Pro\u061F",
+      "es": "\xBFQu\xE9 muestra la p\xE1gina Pro?",
+      "ru": "\u0427\u0442\u043E \u043F\u043E\u043A\u0430\u0437\u044B\u0432\u0430\u0435\u0442 \u0441\u0442\u0440\u0430\u043D\u0438\u0446\u0430 Pro?",
+      "pt": "O que a p\xE1gina Pro mostra?"
+    },
+    "a": {
+      "en": "Pro shows public market data side by side \u2013 no signals. 1) Funding: the periodic fee between long and short holders, per exchange. 2) Open interest (OI): how many contracts are open. 3) Correlation: how similar two coins moved. 4) Use the buttons to take a market into the calculator or into Practice.",
+      "de": "Pro zeigt \xF6ffentliche Marktdaten nebeneinander \u2013 keine Signale. 1) Funding: die regelm\xE4\xDFige Geb\xFChr zwischen Long- und Short-Haltern, je B\xF6rse. 2) Open Interest (OI): wie viele Kontrakte offen sind. 3) Korrelation: wie \xE4hnlich sich zwei Coins bewegt haben. 4) Mit den Buttons \xFCbernimmst du einen Markt in den Rechner oder ins \xDCben.",
+      "tr": "Pro, herkese a\xE7\u0131k piyasa verilerini yan yana g\xF6sterir \u2013 sinyal yok. 1) Funding: long ve short tutanlar aras\u0131ndaki d\xF6nemsel \xFCcret, borsa ba\u015F\u0131na. 2) Open interest (OI): ka\xE7 s\xF6zle\u015Fmenin a\xE7\u0131k oldu\u011Fu. 3) Korelasyon: iki coinin ne kadar benzer hareket etti\u011Fi. 4) D\xFC\u011Fmelerle bir piyasay\u0131 hesaplay\u0131c\u0131ya veya Pratik'e aktar\u0131n.",
+      "ar": "\u062A\u0639\u0631\u0636 Pro \u0628\u064A\u0627\u0646\u0627\u062A \u0627\u0644\u0633\u0648\u0642 \u0627\u0644\u0639\u0627\u0645\u0629 \u062C\u0646\u0628\u0627\u064B \u0625\u0644\u0649 \u062C\u0646\u0628 \u2013 \u0628\u062F\u0648\u0646 \u0625\u0634\u0627\u0631\u0627\u062A. 1) Funding: \u0627\u0644\u0631\u0633\u0648\u0645 \u0627\u0644\u062F\u0648\u0631\u064A\u0629 \u0628\u064A\u0646 \u062D\u0627\u0645\u0644\u064A long \u0648short \u0644\u0643\u0644 \u0645\u0646\u0635\u0629. 2) Open interest (OI): \u0639\u062F\u062F \u0627\u0644\u0639\u0642\u0648\u062F \u0627\u0644\u0645\u0641\u062A\u0648\u062D\u0629. 3) \u0627\u0644\u0627\u0631\u062A\u0628\u0627\u0637 (Correlation): \u0645\u062F\u0649 \u062A\u0634\u0627\u0628\u0647 \u062D\u0631\u0643\u0629 \u0639\u0645\u0644\u062A\u064A\u0646. 4) \u0627\u0633\u062A\u062E\u062F\u0645 \u0627\u0644\u0623\u0632\u0631\u0627\u0631 \u0644\u0646\u0642\u0644 \u0627\u0644\u0633\u0648\u0642 \u0625\u0644\u0649 \u0627\u0644\u062D\u0627\u0633\u0628\u0629 \u0623\u0648 \u0625\u0644\u0649 \u0627\u0644\u062A\u062F\u0631\u064A\u0628.",
+      "es": "Pro muestra datos p\xFAblicos de mercado lado a lado, sin se\xF1ales. 1) Funding: la comisi\xF3n peri\xF3dica entre posiciones long y short, por exchange. 2) Open interest (OI): cu\xE1ntos contratos est\xE1n abiertos. 3) Correlaci\xF3n: cu\xE1n parecido se movieron dos monedas. 4) Con los botones llevas un mercado a la calculadora o a Pr\xE1ctica.",
+      "ru": "Pro \u043F\u043E\u043A\u0430\u0437\u044B\u0432\u0430\u0435\u0442 \u043F\u0443\u0431\u043B\u0438\u0447\u043D\u044B\u0435 \u0440\u044B\u043D\u043E\u0447\u043D\u044B\u0435 \u0434\u0430\u043D\u043D\u044B\u0435 \u0440\u044F\u0434\u043E\u043C \u2013 \u0431\u0435\u0437 \u0441\u0438\u0433\u043D\u0430\u043B\u043E\u0432. 1) Funding: \u043F\u0435\u0440\u0438\u043E\u0434\u0438\u0447\u0435\u0441\u043A\u0430\u044F \u043F\u043B\u0430\u0442\u0430 \u043C\u0435\u0436\u0434\u0443 \u0434\u0435\u0440\u0436\u0430\u0442\u0435\u043B\u044F\u043C\u0438 long \u0438 short, \u043F\u043E \u0431\u0438\u0440\u0436\u0430\u043C. 2) Open interest (OI): \u0441\u043A\u043E\u043B\u044C\u043A\u043E \u043A\u043E\u043D\u0442\u0440\u0430\u043A\u0442\u043E\u0432 \u043E\u0442\u043A\u0440\u044B\u0442\u043E. 3) \u041A\u043E\u0440\u0440\u0435\u043B\u044F\u0446\u0438\u044F: \u043D\u0430\u0441\u043A\u043E\u043B\u044C\u043A\u043E \u043F\u043E\u0445\u043E\u0436\u0435 \u0434\u0432\u0438\u0433\u0430\u043B\u0438\u0441\u044C \u0434\u0432\u0435 \u043C\u043E\u043D\u0435\u0442\u044B. 4) \u041A\u043D\u043E\u043F\u043A\u0430\u043C\u0438 \u043C\u043E\u0436\u043D\u043E \u043F\u0435\u0440\u0435\u043D\u0435\u0441\u0442\u0438 \u0440\u044B\u043D\u043E\u043A \u0432 \u043A\u0430\u043B\u044C\u043A\u0443\u043B\u044F\u0442\u043E\u0440 \u0438\u043B\u0438 \u0432 \u041F\u0440\u0430\u043A\u0442\u0438\u043A\u0443.",
+      "pt": "Pro mostra dados p\xFAblicos de mercado lado a lado, sem sinais. 1) Funding: a taxa peri\xF3dica entre posi\xE7\xF5es long e short, por corretora. 2) Open interest (OI): quantos contratos est\xE3o abertos. 3) Correla\xE7\xE3o: qu\xE3o parecido duas moedas se moveram. 4) Use os bot\xF5es para levar um mercado \xE0 calculadora ou \xE0 Pr\xE1tica."
+    },
+    "keywords": {
+      "en": [
+        "pro",
+        "open interest",
+        "oi",
+        "correlation",
+        "funding comparison"
+      ],
+      "de": [
+        "pro",
+        "open interest",
+        "korrelation",
+        "funding vergleich"
+      ],
+      "tr": [
+        "pro",
+        "open interest",
+        "korelasyon",
+        "funding kar\u015F\u0131la\u015Ft\u0131rma"
+      ],
+      "ar": [
+        "pro",
+        "open interest",
+        "\u0627\u0631\u062A\u0628\u0627\u0637"
+      ],
+      "es": [
+        "pro",
+        "open interest",
+        "correlaci\xF3n"
+      ],
+      "ru": [
+        "pro",
+        "open interest",
+        "\u043A\u043E\u0440\u0440\u0435\u043B\u044F\u0446\u0438\u044F"
+      ],
+      "pt": [
+        "pro",
+        "open interest",
+        "correla\xE7\xE3o"
+      ]
+    },
+    "link": {
+      "path": "/pro/",
+      "label": {
+        "en": "Open Pro",
+        "de": "Pro \xF6ffnen",
+        "tr": "Pro'yu a\xE7",
+        "ar": "\u0627\u0641\u062A\u062D Pro",
+        "es": "Abrir Pro",
+        "ru": "\u041E\u0442\u043A\u0440\u044B\u0442\u044C Pro",
+        "pt": "Abrir Pro"
+      }
+    },
+    "related": [
+      "funding"
+    ]
+  },
+  {
+    "id": "chart-tools",
+    "q": {
+      "en": "How do I draw on the chart?",
+      "de": "Wie zeichne ich im Chart?",
+      "tr": "Grafi\u011Fe nas\u0131l \xE7izerim?",
+      "ar": "\u0643\u064A\u0641 \u0623\u0631\u0633\u0645 \u0639\u0644\u0649 \u0627\u0644\u0631\u0633\u0645 \u0627\u0644\u0628\u064A\u0627\u0646\u064A\u061F",
+      "es": "\xBFC\xF3mo dibujo en el gr\xE1fico?",
+      "ru": "\u041A\u0430\u043A \u0440\u0438\u0441\u043E\u0432\u0430\u0442\u044C \u043D\u0430 \u0433\u0440\u0430\u0444\u0438\u043A\u0435?",
+      "pt": "Como desenho no gr\xE1fico?"
+    },
+    "a": {
+      "en": "1) Open Practice and pick a drawing tool above the chart (line, horizontal level, rectangle, Fibonacci). 2) Click or tap two points on the chart. 3) Drag a drawing to move it; select it and press Delete to remove it. Drawings are saved per market on this device only.",
+      "de": "1) \xD6ffne \xDCben und w\xE4hle \xFCber dem Chart ein Zeichenwerkzeug (Linie, horizontales Level, Rechteck, Fibonacci). 2) Klicke oder tippe zwei Punkte im Chart an. 3) Ziehe eine Zeichnung zum Verschieben; markiere sie und dr\xFCcke Entf zum L\xF6schen. Zeichnungen werden je Markt nur auf diesem Ger\xE4t gespeichert.",
+      "tr": "1) Pratik'i a\xE7\u0131n ve grafi\u011Fin \xFCst\xFCnden bir \xE7izim arac\u0131 se\xE7in (\xE7izgi, yatay seviye, dikd\xF6rtgen, Fibonacci). 2) Grafikte iki noktaya t\u0131klay\u0131n veya dokunun. 3) Ta\u015F\u0131mak i\xE7in \xE7izimi s\xFCr\xFCkleyin; se\xE7ip Delete ile silin. \xC7izimler piyasa ba\u015F\u0131na yaln\u0131zca bu cihazda saklan\u0131r.",
+      "ar": "1) \u0627\u0641\u062A\u062D \u0627\u0644\u062A\u062F\u0631\u064A\u0628 \u0648\u0627\u062E\u062A\u0631 \u0623\u062F\u0627\u0629 \u0631\u0633\u0645 \u0641\u0648\u0642 \u0627\u0644\u0631\u0633\u0645 \u0627\u0644\u0628\u064A\u0627\u0646\u064A (\u062E\u0637\u060C \u0645\u0633\u062A\u0648\u0649 \u0623\u0641\u0642\u064A\u060C \u0645\u0633\u062A\u0637\u064A\u0644\u060C Fibonacci). 2) \u0627\u0646\u0642\u0631 \u0623\u0648 \u0627\u0644\u0645\u0633 \u0646\u0642\u0637\u062A\u064A\u0646 \u0639\u0644\u0649 \u0627\u0644\u0631\u0633\u0645. 3) \u0627\u0633\u062D\u0628 \u0627\u0644\u0631\u0633\u0645 \u0644\u062A\u062D\u0631\u064A\u0643\u0647\u061B \u062D\u062F\u0651\u062F\u0647 \u0648\u0627\u0636\u063A\u0637 Delete \u0644\u062D\u0630\u0641\u0647. \u062A\u064F\u062D\u0641\u0638 \u0627\u0644\u0631\u0633\u0648\u0645\u0627\u062A \u0644\u0643\u0644 \u0633\u0648\u0642 \u0639\u0644\u0649 \u0647\u0630\u0627 \u0627\u0644\u062C\u0647\u0627\u0632 \u0641\u0642\u0637.",
+      "es": "1) Abre Pr\xE1ctica y elige una herramienta de dibujo sobre el gr\xE1fico (l\xEDnea, nivel horizontal, rect\xE1ngulo, Fibonacci). 2) Haz clic o toca dos puntos del gr\xE1fico. 3) Arrastra un dibujo para moverlo; selecci\xF3nalo y pulsa Supr para borrarlo. Los dibujos se guardan por mercado solo en este dispositivo.",
+      "ru": "1) \u041E\u0442\u043A\u0440\u043E\u0439\u0442\u0435 \u041F\u0440\u0430\u043A\u0442\u0438\u043A\u0443 \u0438 \u0432\u044B\u0431\u0435\u0440\u0438\u0442\u0435 \u0438\u043D\u0441\u0442\u0440\u0443\u043C\u0435\u043D\u0442 \u043D\u0430\u0434 \u0433\u0440\u0430\u0444\u0438\u043A\u043E\u043C (\u043B\u0438\u043D\u0438\u044F, \u0433\u043E\u0440\u0438\u0437\u043E\u043D\u0442\u0430\u043B\u044C\u043D\u044B\u0439 \u0443\u0440\u043E\u0432\u0435\u043D\u044C, \u043F\u0440\u044F\u043C\u043E\u0443\u0433\u043E\u043B\u044C\u043D\u0438\u043A, Fibonacci). 2) \u0429\u0451\u043B\u043A\u043D\u0438\u0442\u0435 \u0438\u043B\u0438 \u043A\u043E\u0441\u043D\u0438\u0442\u0435\u0441\u044C \u0434\u0432\u0443\u0445 \u0442\u043E\u0447\u0435\u043A \u043D\u0430 \u0433\u0440\u0430\u0444\u0438\u043A\u0435. 3) \u041F\u0435\u0440\u0435\u0442\u0430\u0449\u0438\u0442\u0435 \u0440\u0438\u0441\u0443\u043D\u043E\u043A, \u0447\u0442\u043E\u0431\u044B \u0441\u0434\u0432\u0438\u043D\u0443\u0442\u044C; \u0432\u044B\u0434\u0435\u043B\u0438\u0442\u0435 \u0438 \u043D\u0430\u0436\u043C\u0438\u0442\u0435 Delete, \u0447\u0442\u043E\u0431\u044B \u0443\u0434\u0430\u043B\u0438\u0442\u044C. \u0420\u0438\u0441\u0443\u043D\u043A\u0438 \u0445\u0440\u0430\u043D\u044F\u0442\u0441\u044F \u043F\u043E \u0440\u044B\u043D\u043A\u0443 \u0442\u043E\u043B\u044C\u043A\u043E \u043D\u0430 \u044D\u0442\u043E\u043C \u0443\u0441\u0442\u0440\u043E\u0439\u0441\u0442\u0432\u0435.",
+      "pt": "1) Abra a Pr\xE1tica e escolha uma ferramenta de desenho acima do gr\xE1fico (linha, n\xEDvel horizontal, ret\xE2ngulo, Fibonacci). 2) Clique ou toque em dois pontos do gr\xE1fico. 3) Arraste um desenho para mov\xEA-lo; selecione e pressione Delete para apagar. Os desenhos ficam salvos por mercado s\xF3 neste aparelho."
+    },
+    "keywords": {
+      "en": [
+        "draw",
+        "drawing",
+        "line",
+        "rectangle",
+        "fibonacci",
+        "chart tools"
+      ],
+      "de": [
+        "zeichnen",
+        "linie",
+        "rechteck",
+        "fibonacci",
+        "chart werkzeuge"
+      ],
+      "tr": [
+        "\xE7izim",
+        "\xE7izgi",
+        "dikd\xF6rtgen",
+        "fibonacci"
+      ],
+      "ar": [
+        "\u0631\u0633\u0645",
+        "\u062E\u0637",
+        "fibonacci"
+      ],
+      "es": [
+        "dibujar",
+        "l\xEDnea",
+        "rect\xE1ngulo",
+        "fibonacci"
+      ],
+      "ru": [
+        "\u0440\u0438\u0441\u043E\u0432\u0430\u0442\u044C",
+        "\u043B\u0438\u043D\u0438\u044F",
+        "fibonacci"
+      ],
+      "pt": [
+        "desenhar",
+        "linha",
+        "ret\xE2ngulo",
+        "fibonacci"
+      ]
+    },
+    "link": {
+      "path": "/trade/",
+      "label": {
+        "en": "Open Practice",
+        "de": "\xDCben \xF6ffnen",
+        "tr": "Pratik'i a\xE7",
+        "ar": "\u0627\u0641\u062A\u062D \u0627\u0644\u062A\u062F\u0631\u064A\u0628",
+        "es": "Abrir Pr\xE1ctica",
+        "ru": "\u041E\u0442\u043A\u0440\u044B\u0442\u044C \u041F\u0440\u0430\u043A\u0442\u0438\u043A\u0443",
+        "pt": "Abrir Pr\xE1tica"
+      }
+    },
+    "related": [
+      "replay-practice"
+    ]
+  },
+  {
+    "id": "pro-calculator",
+    "q": {
+      "en": "What is the Pro calculator?",
+      "de": "Was ist der Pro-Rechner?",
+      "tr": "Pro hesaplay\u0131c\u0131 nedir?",
+      "ar": "\u0645\u0627 \u0647\u064A \u062D\u0627\u0633\u0628\u0629 Pro\u061F",
+      "es": "\xBFQu\xE9 es la calculadora Pro?",
+      "ru": "\u0427\u0442\u043E \u0442\u0430\u043A\u043E\u0435 Pro-\u043A\u0430\u043B\u044C\u043A\u0443\u043B\u044F\u0442\u043E\u0440?",
+      "pt": "O que \xE9 a calculadora Pro?"
+    },
+    "a": {
+      "en": "The Pro calculator is a tab on the calculator page for advanced planning. 1) Open the calculator and switch to the Pro tab. 2) Plan several take-profits (partial exits), a stop from ATR (Average True Range \u2013 typical candle size) or a scaled entry. 3) Read the blended risk and R per scenario. It only calculates \u2013 it does not suggest trades.",
+      "de": "Der Pro-Rechner ist ein Tab auf der Rechner-Seite f\xFCr fortgeschrittene Planung. 1) \xD6ffne den Rechner und wechsle zum Tab Pro. 2) Plane mehrere Take-Profits (Teilverk\xE4ufe), einen Stop aus der ATR (Average True Range \u2013 typische Kerzengr\xF6\xDFe) oder einen gestaffelten Einstieg. 3) Lies das gesamte Risiko und R je Szenario ab. Er rechnet nur \u2013 er schl\xE4gt keine Trades vor.",
+      "tr": "Pro hesaplay\u0131c\u0131, geli\u015Fmi\u015F planlama i\xE7in hesaplay\u0131c\u0131 sayfas\u0131ndaki bir sekmedir. 1) Hesaplay\u0131c\u0131y\u0131 a\xE7\u0131n ve Pro sekmesine ge\xE7in. 2) Birden \xE7ok take-profit (k\u0131smi \xE7\u0131k\u0131\u015F), ATR'den (Average True Range \u2013 tipik mum boyu) stop veya kademeli giri\u015F planlay\u0131n. 3) Senaryo ba\u015F\u0131na toplam riski ve R'yi okuyun. Yaln\u0131zca hesaplar \u2013 i\u015Flem \xF6nermez.",
+      "ar": "\u062D\u0627\u0633\u0628\u0629 Pro \u062A\u0628\u0648\u064A\u0628 \u0641\u064A \u0635\u0641\u062D\u0629 \u0627\u0644\u062D\u0627\u0633\u0628\u0629 \u0644\u0644\u062A\u062E\u0637\u064A\u0637 \u0627\u0644\u0645\u062A\u0642\u062F\u0645. 1) \u0627\u0641\u062A\u062D \u0627\u0644\u062D\u0627\u0633\u0628\u0629 \u0648\u0627\u0646\u062A\u0642\u0644 \u0625\u0644\u0649 \u062A\u0628\u0648\u064A\u0628 Pro. 2) \u062E\u0637\u0651\u0637 \u0644\u0639\u062F\u0629 \u0623\u0647\u062F\u0627\u0641 Take-Profit (\u062E\u0631\u0648\u062C \u062C\u0632\u0626\u064A)\u060C \u0623\u0648 Stop \u0645\u0646 ATR (Average True Range \u2013 \u062D\u062C\u0645 \u0627\u0644\u0634\u0645\u0639\u0629 \u0627\u0644\u0645\u0639\u062A\u0627\u062F)\u060C \u0623\u0648 \u062F\u062E\u0648\u0644 \u0645\u062A\u062F\u0631\u0651\u062C. 3) \u0627\u0642\u0631\u0623 \u0627\u0644\u0645\u062E\u0627\u0637\u0631\u0629 \u0627\u0644\u0625\u062C\u0645\u0627\u0644\u064A\u0629 \u0648R \u0644\u0643\u0644 \u0633\u064A\u0646\u0627\u0631\u064A\u0648. \u0647\u064A \u062A\u062D\u0633\u0628 \u0641\u0642\u0637 \u2013 \u0644\u0627 \u062A\u0642\u062A\u0631\u062D \u0635\u0641\u0642\u0627\u062A.",
+      "es": "La calculadora Pro es una pesta\xF1a de la calculadora para planificar en detalle. 1) Abre la calculadora y cambia a la pesta\xF1a Pro. 2) Planifica varios take-profits (salidas parciales), un stop por ATR (Average True Range \u2013 tama\xF1o t\xEDpico de vela) o una entrada escalonada. 3) Lee el riesgo total y la R por escenario. Solo calcula, no sugiere operaciones.",
+      "ru": "Pro-\u043A\u0430\u043B\u044C\u043A\u0443\u043B\u044F\u0442\u043E\u0440 \u2013 \u0432\u043A\u043B\u0430\u0434\u043A\u0430 \u043D\u0430 \u0441\u0442\u0440\u0430\u043D\u0438\u0446\u0435 \u043A\u0430\u043B\u044C\u043A\u0443\u043B\u044F\u0442\u043E\u0440\u0430 \u0434\u043B\u044F \u043F\u043E\u0434\u0440\u043E\u0431\u043D\u043E\u0433\u043E \u043F\u043B\u0430\u043D\u0438\u0440\u043E\u0432\u0430\u043D\u0438\u044F. 1) \u041E\u0442\u043A\u0440\u043E\u0439\u0442\u0435 \u043A\u0430\u043B\u044C\u043A\u0443\u043B\u044F\u0442\u043E\u0440 \u0438 \u043F\u0435\u0440\u0435\u0439\u0434\u0438\u0442\u0435 \u043D\u0430 \u0432\u043A\u043B\u0430\u0434\u043A\u0443 Pro. 2) \u0421\u043F\u043B\u0430\u043D\u0438\u0440\u0443\u0439\u0442\u0435 \u043D\u0435\u0441\u043A\u043E\u043B\u044C\u043A\u043E \u0442\u0435\u0439\u043A-\u043F\u0440\u043E\u0444\u0438\u0442\u043E\u0432 (\u0447\u0430\u0441\u0442\u0438\u0447\u043D\u044B\u0435 \u0432\u044B\u0445\u043E\u0434\u044B), \u0441\u0442\u043E\u043F \u043F\u043E ATR (Average True Range \u2013 \u0442\u0438\u043F\u0438\u0447\u043D\u044B\u0439 \u0440\u0430\u0437\u043C\u0435\u0440 \u0441\u0432\u0435\u0447\u0438) \u0438\u043B\u0438 \u0432\u0445\u043E\u0434 \u0447\u0430\u0441\u0442\u044F\u043C\u0438. 3) \u0421\u043C\u043E\u0442\u0440\u0438\u0442\u0435 \u043E\u0431\u0449\u0438\u0439 \u0440\u0438\u0441\u043A \u0438 R \u043F\u043E \u0441\u0446\u0435\u043D\u0430\u0440\u0438\u044E. \u041E\u043D \u0442\u043E\u043B\u044C\u043A\u043E \u0441\u0447\u0438\u0442\u0430\u0435\u0442 \u0438 \u043D\u0435 \u043F\u0440\u0435\u0434\u043B\u0430\u0433\u0430\u0435\u0442 \u0441\u0434\u0435\u043B\u043A\u0438.",
+      "pt": "A calculadora Pro \xE9 uma aba da calculadora para planejamento avan\xE7ado. 1) Abra a calculadora e mude para a aba Pro. 2) Planeje v\xE1rios take-profits (sa\xEDdas parciais), um stop pelo ATR (Average True Range \u2013 tamanho t\xEDpico do candle) ou uma entrada escalonada. 3) Veja o risco total e o R por cen\xE1rio. Ela s\xF3 calcula, n\xE3o sugere opera\xE7\xF5es."
+    },
+    "keywords": {
+      "en": [
+        "pro calculator",
+        "partial",
+        "take profits",
+        "scale",
+        "atr stop"
+      ],
+      "de": [
+        "pro rechner",
+        "teilverkauf",
+        "mehrere take profits",
+        "staffel"
+      ],
+      "tr": [
+        "pro hesaplay\u0131c\u0131",
+        "k\u0131smi",
+        "kademeli"
+      ],
+      "ar": [
+        "\u062D\u0627\u0633\u0628\u0629 pro",
+        "\u062C\u0632\u0626\u064A"
+      ],
+      "es": [
+        "calculadora pro",
+        "parcial",
+        "escalonada"
+      ],
+      "ru": [
+        "pro \u043A\u0430\u043B\u044C\u043A\u0443\u043B\u044F\u0442\u043E\u0440",
+        "\u0447\u0430\u0441\u0442\u0438\u0447\u043D\u044B\u0439"
+      ],
+      "pt": [
+        "calculadora pro",
+        "parcial",
+        "escalonada"
+      ]
+    },
+    "link": {
+      "path": "/#pro",
+      "label": {
+        "en": "Open Pro calculator",
+        "de": "Pro-Rechner \xF6ffnen",
+        "tr": "Pro hesaplay\u0131c\u0131y\u0131 a\xE7",
+        "ar": "\u0627\u0641\u062A\u062D \u062D\u0627\u0633\u0628\u0629 Pro",
+        "es": "Abrir calculadora Pro",
+        "ru": "\u041E\u0442\u043A\u0440\u044B\u0442\u044C Pro-\u043A\u0430\u043B\u044C\u043A\u0443\u043B\u044F\u0442\u043E\u0440",
+        "pt": "Abrir calculadora Pro"
+      }
+    },
+    "related": [
+      "position-size",
+      "learn-atr"
+    ]
+  },
+  {
+    "id": "csv-import",
+    "q": {
+      "en": "How do I import my exchange trades (CSV)?",
+      "de": "Wie importiere ich meine B\xF6rsen-Trades (CSV)?",
+      "tr": "Borsa i\u015Flemlerimi (CSV) nas\u0131l i\xE7e aktar\u0131r\u0131m?",
+      "ar": "\u0643\u064A\u0641 \u0623\u0633\u062A\u0648\u0631\u062F \u0635\u0641\u0642\u0627\u062A \u0627\u0644\u0645\u0646\u0635\u0629 (CSV)\u061F",
+      "es": "\xBFC\xF3mo importo mis operaciones del exchange (CSV)?",
+      "ru": "\u041A\u0430\u043A \u0438\u043C\u043F\u043E\u0440\u0442\u0438\u0440\u043E\u0432\u0430\u0442\u044C \u0441\u0434\u0435\u043B\u043A\u0438 \u0441 \u0431\u0438\u0440\u0436\u0438 (CSV)?",
+      "pt": "Como importo minhas opera\xE7\xF5es da corretora (CSV)?"
+    },
+    "a": {
+      "en": "1) On your exchange, download your trade history as a CSV file (a simple table file). 2) Open Journal \u2192 Pro and choose the file. 3) Lotwise reads it on your device \u2013 nothing is uploaded \u2013 and shows statistics per market, weekday and hour. No API key is needed.",
+      "de": "1) Lade bei deiner B\xF6rse den Trade-Verlauf als CSV-Datei herunter (eine einfache Tabellen-Datei). 2) \xD6ffne Journal \u2192 Pro und w\xE4hle die Datei. 3) Lotwise liest sie auf deinem Ger\xE4t \u2013 nichts wird hochgeladen \u2013 und zeigt Statistiken je Markt, Wochentag und Uhrzeit. Ein API-Key ist nicht n\xF6tig.",
+      "tr": "1) Borsan\u0131zdan i\u015Flem ge\xE7mi\u015Fini CSV dosyas\u0131 (basit bir tablo dosyas\u0131) olarak indirin. 2) G\xFCnl\xFCk \u2192 Pro'yu a\xE7\u0131n ve dosyay\u0131 se\xE7in. 3) Lotwise dosyay\u0131 cihaz\u0131n\u0131zda okur \u2013 hi\xE7bir \u015Fey y\xFCklenmez \u2013 ve piyasa, g\xFCn ve saate g\xF6re istatistik g\xF6sterir. API anahtar\u0131 gerekmez.",
+      "ar": "1) \u0645\u0646 \u0645\u0646\u0635\u062A\u0643\u060C \u0646\u0632\u0651\u0644 \u0633\u062C\u0644 \u0627\u0644\u0635\u0641\u0642\u0627\u062A \u0643\u0645\u0644\u0641 CSV (\u0645\u0644\u0641 \u062C\u062F\u0648\u0644 \u0628\u0633\u064A\u0637). 2) \u0627\u0641\u062A\u062D \u0627\u0644\u0633\u062C\u0644 \u2190 Pro \u0648\u0627\u062E\u062A\u0631 \u0627\u0644\u0645\u0644\u0641. 3) \u064A\u0642\u0631\u0623\u0647 Lotwise \u0639\u0644\u0649 \u062C\u0647\u0627\u0632\u0643 \u2013 \u0644\u0627 \u064A\u064F\u0631\u0641\u0639 \u0634\u064A\u0621 \u2013 \u0648\u064A\u0639\u0631\u0636 \u0625\u062D\u0635\u0627\u0621\u0627\u062A \u062D\u0633\u0628 \u0627\u0644\u0633\u0648\u0642 \u0648\u0627\u0644\u064A\u0648\u0645 \u0648\u0627\u0644\u0633\u0627\u0639\u0629. \u0644\u0627 \u062D\u0627\u062C\u0629 \u0625\u0644\u0649 \u0645\u0641\u062A\u0627\u062D API.",
+      "es": "1) En tu exchange, descarga el historial de operaciones como archivo CSV (un archivo de tabla simple). 2) Abre Diario \u2192 Pro y elige el archivo. 3) Lotwise lo lee en tu dispositivo (no se sube nada) y muestra estad\xEDsticas por mercado, d\xEDa y hora. No hace falta API key.",
+      "ru": "1) \u041D\u0430 \u0431\u0438\u0440\u0436\u0435 \u0441\u043A\u0430\u0447\u0430\u0439\u0442\u0435 \u0438\u0441\u0442\u043E\u0440\u0438\u044E \u0441\u0434\u0435\u043B\u043E\u043A \u043A\u0430\u043A \u0444\u0430\u0439\u043B CSV (\u043F\u0440\u043E\u0441\u0442\u0430\u044F \u0442\u0430\u0431\u043B\u0438\u0446\u0430). 2) \u041E\u0442\u043A\u0440\u043E\u0439\u0442\u0435 \u0416\u0443\u0440\u043D\u0430\u043B \u2192 Pro \u0438 \u0432\u044B\u0431\u0435\u0440\u0438\u0442\u0435 \u0444\u0430\u0439\u043B. 3) Lotwise \u0447\u0438\u0442\u0430\u0435\u0442 \u0435\u0433\u043E \u043D\u0430 \u0432\u0430\u0448\u0435\u043C \u0443\u0441\u0442\u0440\u043E\u0439\u0441\u0442\u0432\u0435 \u2013 \u043D\u0438\u0447\u0435\u0433\u043E \u043D\u0435 \u0437\u0430\u0433\u0440\u0443\u0436\u0430\u0435\u0442\u0441\u044F \u2013 \u0438 \u043F\u043E\u043A\u0430\u0437\u044B\u0432\u0430\u0435\u0442 \u0441\u0442\u0430\u0442\u0438\u0441\u0442\u0438\u043A\u0443 \u043F\u043E \u0440\u044B\u043D\u043A\u0443, \u0434\u043D\u044E \u043D\u0435\u0434\u0435\u043B\u0438 \u0438 \u0447\u0430\u0441\u0443. API-\u043A\u043B\u044E\u0447 \u043D\u0435 \u043D\u0443\u0436\u0435\u043D.",
+      "pt": "1) Na corretora, baixe o hist\xF3rico de opera\xE7\xF5es como arquivo CSV (um arquivo de tabela simples). 2) Abra Di\xE1rio \u2192 Pro e escolha o arquivo. 3) O Lotwise l\xEA no seu aparelho (nada \xE9 enviado) e mostra estat\xEDsticas por mercado, dia e hora. N\xE3o precisa de API key."
+    },
+    "keywords": {
+      "en": [
+        "csv",
+        "import",
+        "exchange history",
+        "trade history"
+      ],
+      "de": [
+        "csv",
+        "importieren",
+        "b\xF6rsen verlauf",
+        "trade verlauf"
+      ],
+      "tr": [
+        "csv",
+        "i\xE7e aktar",
+        "i\u015Flem ge\xE7mi\u015Fi"
+      ],
+      "ar": [
+        "csv",
+        "\u0627\u0633\u062A\u064A\u0631\u0627\u062F"
+      ],
+      "es": [
+        "csv",
+        "importar",
+        "historial"
+      ],
+      "ru": [
+        "csv",
+        "\u0438\u043C\u043F\u043E\u0440\u0442",
+        "\u0438\u0441\u0442\u043E\u0440\u0438\u044F"
+      ],
+      "pt": [
+        "csv",
+        "importar",
+        "hist\xF3rico"
+      ]
+    },
+    "link": {
+      "path": "/journal/#pro",
+      "label": {
+        "en": "Open Pro journal",
+        "de": "Pro-Journal \xF6ffnen",
+        "tr": "Pro g\xFCnl\xFC\u011F\xFC a\xE7",
+        "ar": "\u0627\u0641\u062A\u062D \u0633\u062C\u0644 Pro",
+        "es": "Abrir diario Pro",
+        "ru": "\u041E\u0442\u043A\u0440\u044B\u0442\u044C Pro-\u0436\u0443\u0440\u043D\u0430\u043B",
+        "pt": "Abrir di\xE1rio Pro"
+      }
+    },
+    "related": [
+      "learn-api-keys"
+    ]
+  },
+  {
+    "id": "guided-tours",
+    "q": {
+      "en": "How do the guided tours work?",
+      "de": "Wie funktionieren die gef\xFChrten Touren?",
+      "tr": "Rehberli turlar nas\u0131l \xE7al\u0131\u015F\u0131r?",
+      "ar": "\u0643\u064A\u0641 \u062A\u0639\u0645\u0644 \u0627\u0644\u062C\u0648\u0644\u0627\u062A \u0627\u0644\u0625\u0631\u0634\u0627\u062F\u064A\u0629\u061F",
+      "es": "\xBFC\xF3mo funcionan los recorridos guiados?",
+      "ru": "\u041A\u0430\u043A \u0440\u0430\u0431\u043E\u0442\u0430\u044E\u0442 \u043E\u0431\u0443\u0447\u0430\u044E\u0449\u0438\u0435 \u0442\u0443\u0440\u044B?",
+      "pt": "Como funcionam os tours guiados?"
+    },
+    "a": {
+      "en": "Each main page has a short tour of 4\u20137 steps. 1) Tap the \u201CHow it works\u201D button below the page title. 2) Use Next / Back or the arrow keys; Esc ends the tour. 3) On your first visit Lotwise asks once whether you want the tour \u2013 you can say no.",
+      "de": "Jede Hauptseite hat eine kurze Tour mit 4\u20137 Schritten. 1) Tippe unter dem Seitentitel auf den Button \u201ESo funktioniert\u2019s\u201C. 2) Mit Weiter / Zur\xFCck oder den Pfeiltasten bl\xE4tterst du; Esc beendet die Tour. 3) Beim ersten Besuch fragt Lotwise einmal, ob du die Tour m\xF6chtest \u2013 du kannst ablehnen.",
+      "tr": "Her ana sayfada 4\u20137 ad\u0131ml\u0131k k\u0131sa bir tur var. 1) Sayfa ba\u015Fl\u0131\u011F\u0131n\u0131n alt\u0131ndaki \u201CNas\u0131l \xE7al\u0131\u015F\u0131r\u201D d\xFC\u011Fmesine dokunun. 2) \u0130leri / Geri veya ok tu\u015Flar\u0131yla ilerleyin; Esc turu bitirir. 3) \u0130lk ziyaretinizde Lotwise turu isteyip istemedi\u011Finizi bir kez sorar \u2013 hay\u0131r diyebilirsiniz.",
+      "ar": "\u0644\u0643\u0644 \u0635\u0641\u062D\u0629 \u0631\u0626\u064A\u0633\u064A\u0629 \u062C\u0648\u0644\u0629 \u0642\u0635\u064A\u0631\u0629 \u0645\u0646 4\u20137 \u062E\u0637\u0648\u0627\u062A. 1) \u0627\u0636\u063A\u0637 \u0632\u0631 \xAB\u0643\u064A\u0641 \u064A\u0639\u0645\u0644\xBB \u062A\u062D\u062A \u0639\u0646\u0648\u0627\u0646 \u0627\u0644\u0635\u0641\u062D\u0629. 2) \u0627\u0633\u062A\u062E\u062F\u0645 \u0627\u0644\u062A\u0627\u0644\u064A / \u0627\u0644\u0633\u0627\u0628\u0642 \u0623\u0648 \u0645\u0641\u0627\u062A\u064A\u062D \u0627\u0644\u0623\u0633\u0647\u0645\u061B Esc \u064A\u0646\u0647\u064A \u0627\u0644\u062C\u0648\u0644\u0629. 3) \u0641\u064A \u0632\u064A\u0627\u0631\u062A\u0643 \u0627\u0644\u0623\u0648\u0644\u0649 \u064A\u0633\u0623\u0644\u0643 Lotwise \u0645\u0631\u0629 \u0648\u0627\u062D\u062F\u0629 \u0625\u0646 \u0643\u0646\u062A \u062A\u0631\u064A\u062F \u0627\u0644\u062C\u0648\u0644\u0629 \u2013 \u064A\u0645\u0643\u0646\u0643 \u0627\u0644\u0631\u0641\u0636.",
+      "es": "Cada p\xE1gina principal tiene un recorrido corto de 4\u20137 pasos. 1) Toca el bot\xF3n \xABC\xF3mo funciona\xBB debajo del t\xEDtulo de la p\xE1gina. 2) Usa Siguiente / Atr\xE1s o las flechas; Esc termina el recorrido. 3) En tu primera visita Lotwise pregunta una vez si quieres el recorrido; puedes decir que no.",
+      "ru": "\u041D\u0430 \u043A\u0430\u0436\u0434\u043E\u0439 \u0433\u043B\u0430\u0432\u043D\u043E\u0439 \u0441\u0442\u0440\u0430\u043D\u0438\u0446\u0435 \u0435\u0441\u0442\u044C \u043A\u043E\u0440\u043E\u0442\u043A\u0438\u0439 \u0442\u0443\u0440 \u0438\u0437 4\u20137 \u0448\u0430\u0433\u043E\u0432. 1) \u041D\u0430\u0436\u043C\u0438\u0442\u0435 \u043A\u043D\u043E\u043F\u043A\u0443 \xAB\u041A\u0430\u043A \u044D\u0442\u043E \u0440\u0430\u0431\u043E\u0442\u0430\u0435\u0442\xBB \u043F\u043E\u0434 \u0437\u0430\u0433\u043E\u043B\u043E\u0432\u043A\u043E\u043C \u0441\u0442\u0440\u0430\u043D\u0438\u0446\u044B. 2) \u041B\u0438\u0441\u0442\u0430\u0439\u0442\u0435 \u043A\u043D\u043E\u043F\u043A\u0430\u043C\u0438 \u0414\u0430\u043B\u0435\u0435 / \u041D\u0430\u0437\u0430\u0434 \u0438\u043B\u0438 \u0441\u0442\u0440\u0435\u043B\u043A\u0430\u043C\u0438; Esc \u0437\u0430\u0432\u0435\u0440\u0448\u0430\u0435\u0442 \u0442\u0443\u0440. 3) \u041F\u0440\u0438 \u043F\u0435\u0440\u0432\u043E\u043C \u0432\u0438\u0437\u0438\u0442\u0435 Lotwise \u043E\u0434\u0438\u043D \u0440\u0430\u0437 \u0441\u043F\u0440\u043E\u0441\u0438\u0442, \u043D\u0443\u0436\u0435\u043D \u043B\u0438 \u0442\u0443\u0440 \u2013 \u043C\u043E\u0436\u043D\u043E \u043E\u0442\u043A\u0430\u0437\u0430\u0442\u044C\u0441\u044F.",
+      "pt": "Cada p\xE1gina principal tem um tour curto de 4\u20137 passos. 1) Toque no bot\xE3o \xABComo funciona\xBB abaixo do t\xEDtulo da p\xE1gina. 2) Use Pr\xF3ximo / Voltar ou as setas; Esc encerra o tour. 3) Na primeira visita o Lotwise pergunta uma vez se voc\xEA quer o tour; voc\xEA pode recusar."
+    },
+    "keywords": {
+      "en": [
+        "tour",
+        "guided tour",
+        "walkthrough",
+        "introduction",
+        "onboarding"
+      ],
+      "de": [
+        "tour",
+        "gef\xFChrte tour",
+        "einf\xFChrung",
+        "rundgang"
+      ],
+      "tr": [
+        "tur",
+        "rehberli tur",
+        "tan\u0131t\u0131m"
+      ],
+      "ar": [
+        "\u062C\u0648\u0644\u0629",
+        "\u0634\u0631\u062D"
+      ],
+      "es": [
+        "recorrido",
+        "tour",
+        "introducci\xF3n"
+      ],
+      "ru": [
+        "\u0442\u0443\u0440",
+        "\u043E\u0431\u0443\u0447\u0435\u043D\u0438\u0435",
+        "\u0437\u043D\u0430\u043A\u043E\u043C\u0441\u0442\u0432\u043E"
+      ],
+      "pt": [
+        "tour",
+        "introdu\xE7\xE3o",
+        "passo a passo"
+      ]
+    },
+    "link": {
+      "path": "/trade/?tour=1",
+      "label": {
+        "en": "Start the Practice tour",
+        "de": "\xDCben-Tour starten",
+        "tr": "Pratik turunu ba\u015Flat",
+        "ar": "\u0627\u0628\u062F\u0623 \u062C\u0648\u0644\u0629 \u0627\u0644\u062A\u062F\u0631\u064A\u0628",
+        "es": "Iniciar el recorrido de Pr\xE1ctica",
+        "ru": "\u041D\u0430\u0447\u0430\u0442\u044C \u0442\u0443\u0440 \u043F\u043E \u041F\u0440\u0430\u043A\u0442\u0438\u043A\u0435",
+        "pt": "Iniciar o tour da Pr\xE1tica"
+      }
+    },
+    "related": [
+      "what-is-lotwise"
+    ]
+  },
+  {
+    "id": "my-data",
+    "q": {
+      "en": "How do I back up or move all my data?",
+      "de": "Wie sichere oder \xFCbertrage ich alle meine Daten?",
+      "tr": "T\xFCm verilerimi nas\u0131l yedeklerim veya ta\u015F\u0131r\u0131m?",
+      "ar": "\u0643\u064A\u0641 \u0623\u0646\u0633\u062E \u0627\u062D\u062A\u064A\u0627\u0637\u064A\u0627\u064B \u0623\u0648 \u0623\u0646\u0642\u0644 \u0643\u0644 \u0628\u064A\u0627\u0646\u0627\u062A\u064A\u061F",
+      "es": "\xBFC\xF3mo hago copia o traslado de todos mis datos?",
+      "ru": "\u041A\u0430\u043A \u0441\u043E\u0445\u0440\u0430\u043D\u0438\u0442\u044C \u0438\u043B\u0438 \u043F\u0435\u0440\u0435\u043D\u0435\u0441\u0442\u0438 \u0432\u0441\u0435 \u043C\u043E\u0438 \u0434\u0430\u043D\u043D\u044B\u0435?",
+      "pt": "Como fa\xE7o backup ou levo todos os meus dados?"
+    },
+    "a": {
+      "en": "All Lotwise data lives only in this browser. 1) Open \u201CMy data\u201D (the button at the top). 2) Tap \u201CExport everything (one file)\u201D \u2013 you get one file with journal, practice, learning progress, plan, drawings and settings. 3) On another device open \u201CMy data\u201D \u2192 \u201CImport file\u201D and pick that file. Lotwise reminds you every 14 days to make a backup.",
+      "de": "Alle Lotwise-Daten liegen nur in diesem Browser. 1) \xD6ffne \u201EMeine Daten\u201C (Button oben). 2) Tippe \u201EAlles exportieren (eine Datei)\u201C \u2013 du bekommst eine Datei mit Journal, \xDCben, Lernfortschritt, Plan, Zeichnungen und Einstellungen. 3) Auf einem anderen Ger\xE4t \u201EMeine Daten\u201C \u2192 \u201EDatei importieren\u201C \xF6ffnen und die Datei w\xE4hlen. Lotwise erinnert dich alle 14 Tage an ein Backup.",
+      "tr": "T\xFCm Lotwise verileri yaln\u0131zca bu taray\u0131c\u0131da durur. 1) \u201CVerilerim\u201Di a\xE7\u0131n (\xFCstteki d\xFC\u011Fme). 2) \u201CHer \u015Feyi d\u0131\u015Fa aktar (tek dosya)\u201Da dokunun \u2013 g\xFCnl\xFCk, pratik, \xF6\u011Frenme ilerlemesi, plan, \xE7izimler ve ayarlar tek dosyada gelir. 3) Ba\u015Fka bir cihazda \u201CVerilerim\u201D \u2192 \u201CDosya i\xE7e aktar\u201D\u0131 a\xE7\u0131p dosyay\u0131 se\xE7in. Lotwise her 14 g\xFCnde bir yedek hat\u0131rlat\u0131r.",
+      "ar": "\u0643\u0644 \u0628\u064A\u0627\u0646\u0627\u062A Lotwise \u0645\u0648\u062C\u0648\u062F\u0629 \u0641\u064A \u0647\u0630\u0627 \u0627\u0644\u0645\u062A\u0635\u0641\u062D \u0641\u0642\u0637. 1) \u0627\u0641\u062A\u062D \xAB\u0628\u064A\u0627\u0646\u0627\u062A\u064A\xBB (\u0627\u0644\u0632\u0631 \u0641\u064A \u0627\u0644\u0623\u0639\u0644\u0649). 2) \u0627\u0636\u063A\u0637 \xAB\u0635\u062F\u0651\u0631 \u0643\u0644 \u0634\u064A\u0621 (\u0645\u0644\u0641 \u0648\u0627\u062D\u062F)\xBB \u2013 \u062A\u062D\u0635\u0644 \u0639\u0644\u0649 \u0645\u0644\u0641 \u0648\u0627\u062D\u062F \u0641\u064A\u0647 \u0627\u0644\u0633\u062C\u0644 \u0648\u0627\u0644\u062A\u062F\u0631\u064A\u0628 \u0648\u062A\u0642\u062F\u0651\u0645 \u0627\u0644\u062A\u0639\u0644\u0651\u0645 \u0648\u0627\u0644\u062E\u0637\u0629 \u0648\u0627\u0644\u0631\u0633\u0648\u0645\u0627\u062A \u0648\u0627\u0644\u0625\u0639\u062F\u0627\u062F\u0627\u062A. 3) \u0639\u0644\u0649 \u062C\u0647\u0627\u0632 \u0622\u062E\u0631 \u0627\u0641\u062A\u062D \xAB\u0628\u064A\u0627\u0646\u0627\u062A\u064A\xBB \u2190 \xAB\u0627\u0633\u062A\u0648\u0631\u062F \u0645\u0644\u0641\u064B\u0627\xBB \u0648\u0627\u062E\u062A\u0631 \u0627\u0644\u0645\u0644\u0641. \u064A\u0630\u0643\u0651\u0631\u0643 Lotwise \u0643\u0644 14 \u064A\u0648\u0645\u0627\u064B \u0628\u0639\u0645\u0644 \u0646\u0633\u062E\u0629 \u0627\u062D\u062A\u064A\u0627\u0637\u064A\u0629.",
+      "es": "Todos los datos de Lotwise est\xE1n solo en este navegador. 1) Abre \xABMis datos\xBB (bot\xF3n de arriba). 2) Toca \xABExportar todo (un archivo)\xBB: obtienes un archivo con diario, pr\xE1ctica, progreso, plan, dibujos y ajustes. 3) En otro dispositivo abre \xABMis datos\xBB \u2192 \xABImportar archivo\xBB y elige el archivo. Lotwise te recuerda cada 14 d\xEDas hacer una copia.",
+      "ru": "\u0412\u0441\u0435 \u0434\u0430\u043D\u043D\u044B\u0435 Lotwise \u0445\u0440\u0430\u043D\u044F\u0442\u0441\u044F \u0442\u043E\u043B\u044C\u043A\u043E \u0432 \u044D\u0442\u043E\u043C \u0431\u0440\u0430\u0443\u0437\u0435\u0440\u0435. 1) \u041E\u0442\u043A\u0440\u043E\u0439\u0442\u0435 \xAB\u041C\u043E\u0438 \u0434\u0430\u043D\u043D\u044B\u0435\xBB (\u043A\u043D\u043E\u043F\u043A\u0430 \u0432\u0432\u0435\u0440\u0445\u0443). 2) \u041D\u0430\u0436\u043C\u0438\u0442\u0435 \xAB\u042D\u043A\u0441\u043F\u043E\u0440\u0442\u0438\u0440\u043E\u0432\u0430\u0442\u044C \u0432\u0441\u0451 (\u043E\u0434\u0438\u043D \u0444\u0430\u0439\u043B)\xBB \u2013 \u0432\u044B \u043F\u043E\u043B\u0443\u0447\u0438\u0442\u0435 \u043E\u0434\u0438\u043D \u0444\u0430\u0439\u043B \u0441 \u0436\u0443\u0440\u043D\u0430\u043B\u043E\u043C, \u043F\u0440\u0430\u043A\u0442\u0438\u043A\u043E\u0439, \u043F\u0440\u043E\u0433\u0440\u0435\u0441\u0441\u043E\u043C \u043E\u0431\u0443\u0447\u0435\u043D\u0438\u044F, \u043F\u043B\u0430\u043D\u043E\u043C, \u0440\u0438\u0441\u0443\u043D\u043A\u0430\u043C\u0438 \u0438 \u043D\u0430\u0441\u0442\u0440\u043E\u0439\u043A\u0430\u043C\u0438. 3) \u041D\u0430 \u0434\u0440\u0443\u0433\u043E\u043C \u0443\u0441\u0442\u0440\u043E\u0439\u0441\u0442\u0432\u0435 \u043E\u0442\u043A\u0440\u043E\u0439\u0442\u0435 \xAB\u041C\u043E\u0438 \u0434\u0430\u043D\u043D\u044B\u0435\xBB \u2192 \xAB\u0418\u043C\u043F\u043E\u0440\u0442\u0438\u0440\u043E\u0432\u0430\u0442\u044C \u0444\u0430\u0439\u043B\xBB \u0438 \u0432\u044B\u0431\u0435\u0440\u0438\u0442\u0435 \u0444\u0430\u0439\u043B. Lotwise \u043D\u0430\u043F\u043E\u043C\u0438\u043D\u0430\u0435\u0442 \u043E \u0440\u0435\u0437\u0435\u0440\u0432\u043D\u043E\u0439 \u043A\u043E\u043F\u0438\u0438 \u043A\u0430\u0436\u0434\u044B\u0435 14 \u0434\u043D\u0435\u0439.",
+      "pt": "Todos os dados do Lotwise ficam s\xF3 neste navegador. 1) Abra \xABMeus dados\xBB (bot\xE3o no topo). 2) Toque em \xABExportar tudo (um arquivo)\xBB: voc\xEA recebe um arquivo com di\xE1rio, pr\xE1tica, progresso, plano, desenhos e ajustes. 3) Em outro aparelho abra \xABMeus dados\xBB \u2192 \xABImportar arquivo\xBB e escolha o arquivo. O Lotwise lembra a cada 14 dias de fazer backup."
+    },
+    "keywords": {
+      "en": [
+        "backup",
+        "export",
+        "my data",
+        "move data",
+        "new device",
+        "restore",
+        "back up",
+        "all my data",
+        "save my data"
+      ],
+      "de": [
+        "backup",
+        "sichern",
+        "exportieren",
+        "meine daten",
+        "neues ger\xE4t",
+        "\xFCbertragen",
+        "alle daten",
+        "daten sichern"
+      ],
+      "tr": [
+        "yedek",
+        "d\u0131\u015Fa aktar",
+        "verilerim",
+        "yeni cihaz",
+        "ta\u015F\u0131",
+        "t\xFCm veriler",
+        "verileri yedekle"
+      ],
+      "ar": [
+        "\u0646\u0633\u062E\u0629 \u0627\u062D\u062A\u064A\u0627\u0637\u064A\u0629",
+        "\u062A\u0635\u062F\u064A\u0631",
+        "\u0628\u064A\u0627\u0646\u0627\u062A\u064A"
+      ],
+      "es": [
+        "copia",
+        "exportar",
+        "mis datos",
+        "nuevo dispositivo"
+      ],
+      "ru": [
+        "\u0440\u0435\u0437\u0435\u0440\u0432\u043D\u0430\u044F \u043A\u043E\u043F\u0438\u044F",
+        "\u044D\u043A\u0441\u043F\u043E\u0440\u0442",
+        "\u043C\u043E\u0438 \u0434\u0430\u043D\u043D\u044B\u0435"
+      ],
+      "pt": [
+        "backup",
+        "exportar",
+        "meus dados",
+        "novo aparelho"
+      ]
+    },
+    "link": {
+      "path": "/#my-data",
+      "label": {
+        "en": "Open My data",
+        "de": "Meine Daten \xF6ffnen",
+        "tr": "Verilerimi a\xE7",
+        "ar": "\u0627\u0641\u062A\u062D \u0628\u064A\u0627\u0646\u0627\u062A\u064A",
+        "es": "Abrir Mis datos",
+        "ru": "\u041E\u0442\u043A\u0440\u044B\u0442\u044C \u041C\u043E\u0438 \u0434\u0430\u043D\u043D\u044B\u0435",
+        "pt": "Abrir Meus dados"
+      }
+    },
+    "related": [
+      "privacy-local"
+    ]
+  },
+  {
+    "id": "sample-data",
+    "q": {
+      "en": "What is sample data and how do I remove it?",
+      "de": "Was sind Beispieldaten und wie entferne ich sie?",
+      "tr": "\xD6rnek veriler nedir, nas\u0131l kald\u0131r\u0131r\u0131m?",
+      "ar": "\u0645\u0627 \u0647\u064A \u0627\u0644\u0628\u064A\u0627\u0646\u0627\u062A \u0627\u0644\u062A\u062C\u0631\u064A\u0628\u064A\u0629 \u0648\u0643\u064A\u0641 \u0623\u062D\u0630\u0641\u0647\u0627\u061F",
+      "es": "\xBFQu\xE9 son los datos de ejemplo y c\xF3mo los quito?",
+      "ru": "\u0427\u0442\u043E \u0442\u0430\u043A\u043E\u0435 \u043F\u0440\u0438\u043C\u0435\u0440\u043D\u044B\u0435 \u0434\u0430\u043D\u043D\u044B\u0435 \u0438 \u043A\u0430\u043A \u0438\u0445 \u0443\u0434\u0430\u043B\u0438\u0442\u044C?",
+      "pt": "O que s\xE3o dados de exemplo e como removo?"
+    },
+    "a": {
+      "en": "Sample data are invented trades so you can see how statistics and reviews look before you have your own. 1) On an empty Journal, Practice, Pro or Teacher page tap \u201CLoad sample data\u201D. 2) A yellow banner shows that you are looking at examples. 3) Tap \u201CRemove sample data\u201D \u2013 all examples are gone in one click. They are stored separately and never mix with your real trades or backups.",
+      "de": "Beispieldaten sind erfundene Trades, damit du siehst, wie Statistik und R\xFCckblick aussehen, bevor du eigene hast. 1) Auf einer leeren Journal-, \xDCben-, Pro- oder Teacher-Seite \u201EBeispieldaten laden\u201C tippen. 2) Ein gelbes Banner zeigt, dass du Beispiele siehst. 3) \u201EBeispieldaten entfernen\u201C tippen \u2013 alle Beispiele sind mit einem Klick weg. Sie liegen getrennt und mischen sich nie mit echten Trades oder Backups.",
+      "tr": "\xD6rnek veriler, kendi verileriniz olmadan istatistik ve de\u011Ferlendirmenin nas\u0131l g\xF6r\xFCnd\xFC\u011F\xFCn\xFC g\xF6rmeniz i\xE7in uydurulmu\u015F i\u015Flemlerdir. 1) Bo\u015F bir G\xFCnl\xFCk, Pratik, Pro veya Teacher sayfas\u0131nda \u201C\xD6rnek verileri y\xFCkle\u201Dye dokunun. 2) Sar\u0131 bir \u015Ferit \xF6rneklere bakt\u0131\u011F\u0131n\u0131z\u0131 g\xF6sterir. 3) \u201C\xD6rnek verileri kald\u0131r\u201Da dokunun \u2013 t\xFCm \xF6rnekler tek t\u0131kla silinir. Ayr\u0131 saklan\u0131r, ger\xE7ek i\u015Flemlerinize veya yedeklerinize asla kar\u0131\u015Fmaz.",
+      "ar": "\u0627\u0644\u0628\u064A\u0627\u0646\u0627\u062A \u0627\u0644\u062A\u062C\u0631\u064A\u0628\u064A\u0629 \u0635\u0641\u0642\u0627\u062A \u0645\u062E\u062A\u0644\u064E\u0642\u0629 \u0644\u062A\u0631\u0649 \u0634\u0643\u0644 \u0627\u0644\u0625\u062D\u0635\u0627\u0621\u0627\u062A \u0648\u0627\u0644\u0645\u0631\u0627\u062C\u0639\u0629 \u0642\u0628\u0644 \u0623\u0646 \u062A\u0643\u0648\u0646 \u0644\u062F\u064A\u0643 \u0628\u064A\u0627\u0646\u0627\u062A\u0643. 1) \u0641\u064A \u0635\u0641\u062D\u0629 \u0633\u062C\u0644 \u0623\u0648 \u062A\u062F\u0631\u064A\u0628 \u0623\u0648 Pro \u0623\u0648 Teacher \u0641\u0627\u0631\u063A\u0629 \u0627\u0636\u063A\u0637 \xAB\u062D\u0645\u0651\u0644 \u0628\u064A\u0627\u0646\u0627\u062A \u062A\u062C\u0631\u064A\u0628\u064A\u0629\xBB. 2) \u064A\u0638\u0647\u0631 \u0634\u0631\u064A\u0637 \u0623\u0635\u0641\u0631 \u064A\u0648\u0636\u062D \u0623\u0646\u0643 \u062A\u0631\u0649 \u0623\u0645\u062B\u0644\u0629. 3) \u0627\u0636\u063A\u0637 \xAB\u0623\u0632\u0644 \u0627\u0644\u0628\u064A\u0627\u0646\u0627\u062A \u0627\u0644\u062A\u062C\u0631\u064A\u0628\u064A\u0629\xBB \u2013 \u062A\u064F\u062D\u0630\u0641 \u0643\u0644 \u0627\u0644\u0623\u0645\u062B\u0644\u0629 \u0628\u0646\u0642\u0631\u0629 \u0648\u0627\u062D\u062F\u0629. \u062A\u064F\u062D\u0641\u0638 \u0645\u0646\u0641\u0635\u0644\u0629 \u0648\u0644\u0627 \u062A\u062E\u062A\u0644\u0637 \u0623\u0628\u062F\u0627\u064B \u0628\u0635\u0641\u0642\u0627\u062A\u0643 \u0627\u0644\u062D\u0642\u064A\u0642\u064A\u0629 \u0623\u0648 \u0627\u0644\u0646\u0633\u062E \u0627\u0644\u0627\u062D\u062A\u064A\u0627\u0637\u064A\u0629.",
+      "es": "Los datos de ejemplo son operaciones inventadas para ver c\xF3mo lucen las estad\xEDsticas y la revisi\xF3n antes de tener las tuyas. 1) En una p\xE1gina vac\xEDa de Diario, Pr\xE1ctica, Pro o Teacher toca \xABCargar datos de ejemplo\xBB. 2) Un aviso amarillo indica que ves ejemplos. 3) Toca \xABQuitar datos de ejemplo\xBB: todo desaparece con un clic. Se guardan aparte y nunca se mezclan con tus operaciones reales ni con copias.",
+      "ru": "\u041F\u0440\u0438\u043C\u0435\u0440\u043D\u044B\u0435 \u0434\u0430\u043D\u043D\u044B\u0435 \u2013 \u0432\u044B\u0434\u0443\u043C\u0430\u043D\u043D\u044B\u0435 \u0441\u0434\u0435\u043B\u043A\u0438, \u0447\u0442\u043E\u0431\u044B \u0443\u0432\u0438\u0434\u0435\u0442\u044C \u0441\u0442\u0430\u0442\u0438\u0441\u0442\u0438\u043A\u0443 \u0438 \u043E\u0431\u0437\u043E\u0440 \u0434\u043E \u043F\u043E\u044F\u0432\u043B\u0435\u043D\u0438\u044F \u0441\u0432\u043E\u0438\u0445. 1) \u041D\u0430 \u043F\u0443\u0441\u0442\u043E\u0439 \u0441\u0442\u0440\u0430\u043D\u0438\u0446\u0435 \u0416\u0443\u0440\u043D\u0430\u043B\u0430, \u041F\u0440\u0430\u043A\u0442\u0438\u043A\u0438, Pro \u0438\u043B\u0438 Teacher \u043D\u0430\u0436\u043C\u0438\u0442\u0435 \xAB\u0417\u0430\u0433\u0440\u0443\u0437\u0438\u0442\u044C \u043F\u0440\u0438\u043C\u0435\u0440 \u0434\u0430\u043D\u043D\u044B\u0445\xBB. 2) \u0416\u0451\u043B\u0442\u0430\u044F \u043F\u043E\u043B\u043E\u0441\u0430 \u043F\u043E\u043A\u0430\u0437\u044B\u0432\u0430\u0435\u0442, \u0447\u0442\u043E \u0432\u044B \u0441\u043C\u043E\u0442\u0440\u0438\u0442\u0435 \u043F\u0440\u0438\u043C\u0435\u0440\u044B. 3) \u041D\u0430\u0436\u043C\u0438\u0442\u0435 \xAB\u0423\u0434\u0430\u043B\u0438\u0442\u044C \u043F\u0440\u0438\u043C\u0435\u0440 \u0434\u0430\u043D\u043D\u044B\u0445\xBB \u2013 \u0432\u0441\u0451 \u0438\u0441\u0447\u0435\u0437\u043D\u0435\u0442 \u043E\u0434\u043D\u0438\u043C \u043D\u0430\u0436\u0430\u0442\u0438\u0435\u043C. \u041E\u043D\u0438 \u0445\u0440\u0430\u043D\u044F\u0442\u0441\u044F \u043E\u0442\u0434\u0435\u043B\u044C\u043D\u043E \u0438 \u043D\u0438\u043A\u043E\u0433\u0434\u0430 \u043D\u0435 \u0441\u043C\u0435\u0448\u0438\u0432\u0430\u044E\u0442\u0441\u044F \u0441 \u0440\u0435\u0430\u043B\u044C\u043D\u044B\u043C\u0438 \u0441\u0434\u0435\u043B\u043A\u0430\u043C\u0438 \u0438 \u043A\u043E\u043F\u0438\u044F\u043C\u0438.",
+      "pt": "Dados de exemplo s\xE3o opera\xE7\xF5es inventadas para voc\xEA ver como ficam estat\xEDsticas e revis\xE3o antes de ter as suas. 1) Numa p\xE1gina vazia de Di\xE1rio, Pr\xE1tica, Pro ou Teacher toque em \xABCarregar dados de exemplo\xBB. 2) Uma faixa amarela mostra que s\xE3o exemplos. 3) Toque em \xABRemover dados de exemplo\xBB: tudo some com um clique. Ficam separados e nunca se misturam com opera\xE7\xF5es reais ou backups."
+    },
+    "keywords": {
+      "en": [
+        "sample",
+        "example data",
+        "demo",
+        "remove sample"
+      ],
+      "de": [
+        "beispieldaten",
+        "beispiel",
+        "demo",
+        "entfernen"
+      ],
+      "tr": [
+        "\xF6rnek veri",
+        "\xF6rnek",
+        "demo",
+        "kald\u0131r"
+      ],
+      "ar": [
+        "\u0628\u064A\u0627\u0646\u0627\u062A \u062A\u062C\u0631\u064A\u0628\u064A\u0629",
+        "\u0645\u062B\u0627\u0644"
+      ],
+      "es": [
+        "datos de ejemplo",
+        "ejemplo",
+        "demo"
+      ],
+      "ru": [
+        "\u043F\u0440\u0438\u043C\u0435\u0440\u044B",
+        "\u043F\u0440\u0438\u043C\u0435\u0440",
+        "\u0434\u0435\u043C\u043E"
+      ],
+      "pt": [
+        "dados de exemplo",
+        "exemplo",
+        "demo"
+      ]
+    },
+    "link": {
+      "path": "/journal/",
+      "label": {
+        "en": "Open Journal",
+        "de": "Journal \xF6ffnen",
+        "tr": "G\xFCnl\xFC\u011F\xFC a\xE7",
+        "ar": "\u0627\u0641\u062A\u062D \u0627\u0644\u0633\u062C\u0644",
+        "es": "Abrir Diario",
+        "ru": "\u041E\u0442\u043A\u0440\u044B\u0442\u044C \u0416\u0443\u0440\u043D\u0430\u043B",
+        "pt": "Abrir Di\xE1rio"
+      }
+    },
+    "related": [
+      "journal-why"
+    ]
+  },
+  {
+    "id": "weekly-review",
+    "q": {
+      "en": "How does the weekly review work?",
+      "de": "Wie funktioniert der Wochenr\xFCckblick?",
+      "tr": "Haftal\u0131k de\u011Ferlendirme nas\u0131l \xE7al\u0131\u015F\u0131r?",
+      "ar": "\u0643\u064A\u0641 \u062A\u0639\u0645\u0644 \u0627\u0644\u0645\u0631\u0627\u062C\u0639\u0629 \u0627\u0644\u0623\u0633\u0628\u0648\u0639\u064A\u0629\u061F",
+      "es": "\xBFC\xF3mo funciona la revisi\xF3n semanal?",
+      "ru": "\u041A\u0430\u043A \u0440\u0430\u0431\u043E\u0442\u0430\u0435\u0442 \u043D\u0435\u0434\u0435\u043B\u044C\u043D\u044B\u0439 \u043E\u0431\u0437\u043E\u0440?",
+      "pt": "Como funciona a revis\xE3o semanal?"
+    },
+    "a": {
+      "en": "1) Open Journal \u2192 Weekly review. 2) See your week: number of trades, sum in R (result as multiple of your risk), rule breaks, best and worst trade, and on how many days you kept your daily limit. 3) Write one sentence under \u201CWhat do I take away?\u201D and save. After a weekend with trades, a short note reminds you once.",
+      "de": "1) \xD6ffne Journal \u2192 Wochenr\xFCckblick. 2) Sieh deine Woche: Anzahl Trades, Summe in R (Ergebnis als Vielfaches deines Risikos), Regelbr\xFCche, bester und schlechtester Trade und an wie vielen Tagen du dein Tageslimit gehalten hast. 3) Schreib einen Satz unter \u201EWas nehme ich mit?\u201C und speichere. Nach einem Wochenende mit Trades erinnert dich ein kurzer Hinweis einmal.",
+      "tr": "1) G\xFCnl\xFCk \u2192 Haftal\u0131k de\u011Ferlendirme'yi a\xE7\u0131n. 2) Haftan\u0131z\u0131 g\xF6r\xFCn: i\u015Flem say\u0131s\u0131, R cinsinden toplam (riskinizin kat\u0131 olarak sonu\xE7), kural ihlalleri, en iyi ve en k\xF6t\xFC i\u015Flem ve g\xFCnl\xFCk limitinizi ka\xE7 g\xFCn korudu\u011Funuz. 3) \u201CBundan ne \xE7\u0131kar\u0131yorum?\u201D alt\u0131na bir c\xFCmle yaz\u0131p kaydedin. \u0130\u015Flemli bir hafta sonundan sonra k\u0131sa bir not sizi bir kez hat\u0131rlat\u0131r.",
+      "ar": "1) \u0627\u0641\u062A\u062D \u0627\u0644\u0633\u062C\u0644 \u2190 \u0627\u0644\u0645\u0631\u0627\u062C\u0639\u0629 \u0627\u0644\u0623\u0633\u0628\u0648\u0639\u064A\u0629. 2) \u0634\u0627\u0647\u062F \u0623\u0633\u0628\u0648\u0639\u0643: \u0639\u062F\u062F \u0627\u0644\u0635\u0641\u0642\u0627\u062A\u060C \u0627\u0644\u0645\u062C\u0645\u0648\u0639 \u0628\u0648\u062D\u062F\u0629 R (\u0627\u0644\u0646\u062A\u064A\u062C\u0629 \u0643\u0645\u0636\u0627\u0639\u0641 \u0644\u0645\u062E\u0627\u0637\u0631\u062A\u0643)\u060C \u0643\u0633\u0631 \u0627\u0644\u0642\u0648\u0627\u0639\u062F\u060C \u0623\u0641\u0636\u0644 \u0648\u0623\u0633\u0648\u0623 \u0635\u0641\u0642\u0629\u060C \u0648\u0641\u064A \u0643\u0645 \u064A\u0648\u0645\u0627\u064B \u0627\u0644\u062A\u0632\u0645\u062A \u0628\u062D\u062F\u0651\u0643 \u0627\u0644\u064A\u0648\u0645\u064A. 3) \u0627\u0643\u062A\u0628 \u062C\u0645\u0644\u0629 \u062A\u062D\u062A \xAB\u0645\u0627\u0630\u0627 \u0623\u0633\u062A\u062E\u0644\u0635\u061F\xBB \u0648\u0627\u062D\u0641\u0638. \u0628\u0639\u062F \u0639\u0637\u0644\u0629 \u0623\u0633\u0628\u0648\u0639\u064A\u0629 \u0641\u064A\u0647\u0627 \u0635\u0641\u0642\u0627\u062A \u064A\u0630\u0643\u0651\u0631\u0643 \u062A\u0646\u0628\u064A\u0647 \u0642\u0635\u064A\u0631 \u0645\u0631\u0629 \u0648\u0627\u062D\u062F\u0629.",
+      "es": "1) Abre Diario \u2192 Revisi\xF3n semanal. 2) Mira tu semana: n\xFAmero de operaciones, suma en R (resultado como m\xFAltiplo de tu riesgo), reglas rotas, mejor y peor operaci\xF3n y cu\xE1ntos d\xEDas respetaste tu l\xEDmite diario. 3) Escribe una frase en \xAB\xBFQu\xE9 me llevo?\xBB y guarda. Tras un fin de semana con operaciones, un aviso corto te lo recuerda una vez.",
+      "ru": "1) \u041E\u0442\u043A\u0440\u043E\u0439\u0442\u0435 \u0416\u0443\u0440\u043D\u0430\u043B \u2192 \u041D\u0435\u0434\u0435\u043B\u044C\u043D\u044B\u0439 \u043E\u0431\u0437\u043E\u0440. 2) \u0421\u043C\u043E\u0442\u0440\u0438\u0442\u0435 \u043D\u0435\u0434\u0435\u043B\u044E: \u0447\u0438\u0441\u043B\u043E \u0441\u0434\u0435\u043B\u043E\u043A, \u0441\u0443\u043C\u043C\u0430 \u0432 R (\u0440\u0435\u0437\u0443\u043B\u044C\u0442\u0430\u0442 \u0432 \u0434\u043E\u043B\u044F\u0445 \u0440\u0438\u0441\u043A\u0430), \u043D\u0430\u0440\u0443\u0448\u0435\u043D\u0438\u044F \u043F\u0440\u0430\u0432\u0438\u043B, \u043B\u0443\u0447\u0448\u0430\u044F \u0438 \u0445\u0443\u0434\u0448\u0430\u044F \u0441\u0434\u0435\u043B\u043A\u0430 \u0438 \u0441\u043A\u043E\u043B\u044C\u043A\u043E \u0434\u043D\u0435\u0439 \u0432\u044B \u0441\u043E\u0431\u043B\u044E\u0434\u0430\u043B\u0438 \u0434\u043D\u0435\u0432\u043D\u043E\u0439 \u043B\u0438\u043C\u0438\u0442. 3) \u041D\u0430\u043F\u0438\u0448\u0438\u0442\u0435 \u043E\u0434\u043D\u043E \u043F\u0440\u0435\u0434\u043B\u043E\u0436\u0435\u043D\u0438\u0435 \u0432 \xAB\u041A\u0430\u043A\u043E\u0439 \u0432\u044B\u0432\u043E\u0434 \u044F \u0434\u0435\u043B\u0430\u044E?\xBB \u0438 \u0441\u043E\u0445\u0440\u0430\u043D\u0438\u0442\u0435. \u041F\u043E\u0441\u043B\u0435 \u0432\u044B\u0445\u043E\u0434\u043D\u044B\u0445 \u0441\u043E \u0441\u0434\u0435\u043B\u043A\u0430\u043C\u0438 \u043A\u043E\u0440\u043E\u0442\u043A\u043E\u0435 \u0443\u0432\u0435\u0434\u043E\u043C\u043B\u0435\u043D\u0438\u0435 \u043D\u0430\u043F\u043E\u043C\u043D\u0438\u0442 \u043E\u0434\u0438\u043D \u0440\u0430\u0437.",
+      "pt": "1) Abra Di\xE1rio \u2192 Revis\xE3o semanal. 2) Veja sua semana: n\xFAmero de opera\xE7\xF5es, soma em R (resultado como m\xFAltiplo do seu risco), regras quebradas, melhor e pior opera\xE7\xE3o e em quantos dias voc\xEA respeitou o limite di\xE1rio. 3) Escreva uma frase em \xABO que eu levo disso?\xBB e salve. Depois de um fim de semana com opera\xE7\xF5es, um aviso curto lembra uma vez."
+    },
+    "keywords": {
+      "en": [
+        "weekly review",
+        "week",
+        "review",
+        "take away"
+      ],
+      "de": [
+        "wochenr\xFCckblick",
+        "woche",
+        "r\xFCckblick",
+        "mitnehmen"
+      ],
+      "tr": [
+        "haftal\u0131k de\u011Ferlendirme",
+        "hafta",
+        "de\u011Ferlendirme"
+      ],
+      "ar": [
+        "\u0645\u0631\u0627\u062C\u0639\u0629 \u0623\u0633\u0628\u0648\u0639\u064A\u0629",
+        "\u0623\u0633\u0628\u0648\u0639"
+      ],
+      "es": [
+        "revisi\xF3n semanal",
+        "semana",
+        "revisi\xF3n"
+      ],
+      "ru": [
+        "\u043D\u0435\u0434\u0435\u043B\u044C\u043D\u044B\u0439 \u043E\u0431\u0437\u043E\u0440",
+        "\u043D\u0435\u0434\u0435\u043B\u044F",
+        "\u043E\u0431\u0437\u043E\u0440"
+      ],
+      "pt": [
+        "revis\xE3o semanal",
+        "semana",
+        "revis\xE3o"
+      ]
+    },
+    "link": {
+      "path": "/journal/#review",
+      "label": {
+        "en": "Open weekly review",
+        "de": "Wochenr\xFCckblick \xF6ffnen",
+        "tr": "Haftal\u0131k de\u011Ferlendirmeyi a\xE7",
+        "ar": "\u0627\u0641\u062A\u062D \u0627\u0644\u0645\u0631\u0627\u062C\u0639\u0629 \u0627\u0644\u0623\u0633\u0628\u0648\u0639\u064A\u0629",
+        "es": "Abrir revisi\xF3n semanal",
+        "ru": "\u041E\u0442\u043A\u0440\u044B\u0442\u044C \u043D\u0435\u0434\u0435\u043B\u044C\u043D\u044B\u0439 \u043E\u0431\u0437\u043E\u0440",
+        "pt": "Abrir revis\xE3o semanal"
+      }
+    },
+    "related": [
+      "journal-why",
+      "insights"
+    ]
+  },
+  {
+    "id": "insights",
+    "q": {
+      "en": "What are the insights in my statistics?",
+      "de": "Was sind die Auff\xE4lligkeiten in meiner Statistik?",
+      "tr": "\u0130statistiklerimdeki bulgular nedir?",
+      "ar": "\u0645\u0627 \u0647\u064A \u0627\u0644\u0645\u0644\u0627\u062D\u0638\u0627\u062A \u0641\u064A \u0625\u062D\u0635\u0627\u0621\u0627\u062A\u064A\u061F",
+      "es": "\xBFQu\xE9 son las observaciones en mis estad\xEDsticas?",
+      "ru": "\u0427\u0442\u043E \u0437\u0430 \u043D\u0430\u0431\u043B\u044E\u0434\u0435\u043D\u0438\u044F \u0432 \u043C\u043E\u0435\u0439 \u0441\u0442\u0430\u0442\u0438\u0441\u0442\u0438\u043A\u0435?",
+      "pt": "O que s\xE3o as observa\xE7\xF5es nas minhas estat\xEDsticas?"
+    },
+    "a": {
+      "en": "Insights describe patterns in your own closed journal trades \u2013 they are not advice. 1) Log at least 10 trades with a result. 2) Open Journal \u2192 Statistics. 3) Read lines like \u201CWith the rule break \u2018moved stop\u2019 your average was \u22120.8 R (4 trades), without +0.3 R (20 trades)\u201D. Every line shows how many trades it is based on; small numbers can be chance.",
+      "de": "Auff\xE4lligkeiten beschreiben Muster in deinen eigenen abgeschlossenen Journal-Trades \u2013 sie sind keine Empfehlung. 1) Trage mindestens 10 Trades mit Ergebnis ein. 2) \xD6ffne Journal \u2192 Statistik. 3) Lies Zeilen wie \u201EMit dem Regelbruch \u201AStop verschoben\u2018 lag dein Schnitt bei \u22120,8 R (4 Trades), ohne bei +0,3 R (20 Trades)\u201C. Jede Zeile zeigt, auf wie vielen Trades sie beruht; kleine Zahlen k\xF6nnen Zufall sein.",
+      "tr": "Bulgular, kendi kapanm\u0131\u015F g\xFCnl\xFCk i\u015Flemlerinizdeki \xF6r\xFCnt\xFCleri tan\u0131mlar \u2013 tavsiye de\u011Fildir. 1) Sonucu olan en az 10 i\u015Flem girin. 2) G\xFCnl\xFCk \u2192 \u0130statistik'i a\xE7\u0131n. 3) \u201C\u2018Stop kayd\u0131r\u0131ld\u0131\u2019 kural ihlaliyle ortalaman\u0131z \u22120,8 R (4 i\u015Flem), ihlalsiz +0,3 R (20 i\u015Flem)\u201D gibi sat\u0131rlar\u0131 okuyun. Her sat\u0131r ka\xE7 i\u015Fleme dayand\u0131\u011F\u0131n\u0131 g\xF6sterir; k\xFC\xE7\xFCk say\u0131lar tesad\xFCf olabilir.",
+      "ar": "\u062A\u0635\u0641 \u0627\u0644\u0645\u0644\u0627\u062D\u0638\u0627\u062A \u0623\u0646\u0645\u0627\u0637\u0627\u064B \u0641\u064A \u0635\u0641\u0642\u0627\u062A\u0643 \u0627\u0644\u0645\u063A\u0644\u0642\u0629 \u0641\u064A \u0627\u0644\u0633\u062C\u0644 \u2013 \u0648\u0644\u064A\u0633\u062A \u0646\u0635\u064A\u062D\u0629. 1) \u0633\u062C\u0651\u0644 10 \u0635\u0641\u0642\u0627\u062A \u0639\u0644\u0649 \u0627\u0644\u0623\u0642\u0644 \u0645\u0639 \u0627\u0644\u0646\u062A\u064A\u062C\u0629. 2) \u0627\u0641\u062A\u062D \u0627\u0644\u0633\u062C\u0644 \u2190 \u0627\u0644\u0625\u062D\u0635\u0627\u0621\u0627\u062A. 3) \u0627\u0642\u0631\u0623 \u0623\u0633\u0637\u0631\u0627\u064B \u0645\u062B\u0644 \xAB\u0645\u0639 \u0643\u0633\u0631 \u0627\u0644\u0642\u0627\u0639\u062F\u0629 \u2039\u062A\u062D\u0631\u064A\u0643 \u0627\u0644\u0633\u062A\u0648\u0628\u203A \u0643\u0627\u0646 \u0645\u062A\u0648\u0633\u0637\u0643 \u200E\u22120.8 R (4 \u0635\u0641\u0642\u0627\u062A)\u060C \u0648\u0628\u062F\u0648\u0646\u0647 \u200E+0.3 R (20 \u0635\u0641\u0642\u0629)\xBB. \u0643\u0644 \u0633\u0637\u0631 \u064A\u0628\u064A\u0651\u0646 \u0639\u062F\u062F \u0627\u0644\u0635\u0641\u0642\u0627\u062A \u0627\u0644\u062A\u064A \u064A\u0633\u062A\u0646\u062F \u0625\u0644\u064A\u0647\u0627\u061B \u0627\u0644\u0623\u0639\u062F\u0627\u062F \u0627\u0644\u0635\u063A\u064A\u0631\u0629 \u0642\u062F \u062A\u0643\u0648\u0646 \u0635\u062F\u0641\u0629.",
+      "es": "Las observaciones describen patrones en tus propias operaciones cerradas del diario; no son consejos. 1) Registra al menos 10 operaciones con resultado. 2) Abre Diario \u2192 Estad\xEDsticas. 3) Lee l\xEDneas como \xABCon la regla rota \u2039stop movido\u203A tu media fue \u22120,8 R (4 operaciones), sin ella +0,3 R (20 operaciones)\xBB. Cada l\xEDnea muestra en cu\xE1ntas operaciones se basa; los n\xFAmeros peque\xF1os pueden ser azar.",
+      "ru": "\u041D\u0430\u0431\u043B\u044E\u0434\u0435\u043D\u0438\u044F \u043E\u043F\u0438\u0441\u044B\u0432\u0430\u044E\u0442 \u0437\u0430\u043A\u043E\u043D\u043E\u043C\u0435\u0440\u043D\u043E\u0441\u0442\u0438 \u0432 \u0432\u0430\u0448\u0438\u0445 \u0437\u0430\u043A\u0440\u044B\u0442\u044B\u0445 \u0441\u0434\u0435\u043B\u043A\u0430\u0445 \u0436\u0443\u0440\u043D\u0430\u043B\u0430 \u2013 \u044D\u0442\u043E \u043D\u0435 \u0441\u043E\u0432\u0435\u0442\u044B. 1) \u0412\u043D\u0435\u0441\u0438\u0442\u0435 \u043D\u0435 \u043C\u0435\u043D\u044C\u0448\u0435 10 \u0441\u0434\u0435\u043B\u043E\u043A \u0441 \u0440\u0435\u0437\u0443\u043B\u044C\u0442\u0430\u0442\u043E\u043C. 2) \u041E\u0442\u043A\u0440\u043E\u0439\u0442\u0435 \u0416\u0443\u0440\u043D\u0430\u043B \u2192 \u0421\u0442\u0430\u0442\u0438\u0441\u0442\u0438\u043A\u0430. 3) \u0427\u0438\u0442\u0430\u0439\u0442\u0435 \u0441\u0442\u0440\u043E\u043A\u0438 \u0432\u0440\u043E\u0434\u0435 \xAB\u0421 \u043D\u0430\u0440\u0443\u0448\u0435\u043D\u0438\u0435\u043C \u2039\u0441\u0434\u0432\u0438\u043D\u0443\u0442 \u0441\u0442\u043E\u043F\u203A \u0441\u0440\u0435\u0434\u043D\u0435\u0435 \u22120,8 R (4 \u0441\u0434\u0435\u043B\u043A\u0438), \u0431\u0435\u0437 \u043D\u0435\u0433\u043E +0,3 R (20 \u0441\u0434\u0435\u043B\u043E\u043A)\xBB. \u041A\u0430\u0436\u0434\u0430\u044F \u0441\u0442\u0440\u043E\u043A\u0430 \u043F\u043E\u043A\u0430\u0437\u044B\u0432\u0430\u0435\u0442, \u043D\u0430 \u0441\u043A\u043E\u043B\u044C\u043A\u0438\u0445 \u0441\u0434\u0435\u043B\u043A\u0430\u0445 \u043E\u0441\u043D\u043E\u0432\u0430\u043D\u0430; \u043C\u0430\u043B\u044B\u0435 \u0447\u0438\u0441\u043B\u0430 \u043C\u043E\u0433\u0443\u0442 \u0431\u044B\u0442\u044C \u0441\u043B\u0443\u0447\u0430\u0439\u043D\u043E\u0441\u0442\u044C\u044E.",
+      "pt": "As observa\xE7\xF5es descrevem padr\xF5es nas suas pr\xF3prias opera\xE7\xF5es fechadas do di\xE1rio; n\xE3o s\xE3o conselhos. 1) Registre pelo menos 10 opera\xE7\xF5es com resultado. 2) Abra Di\xE1rio \u2192 Estat\xEDsticas. 3) Leia linhas como \xABCom a regra quebrada \u2039stop movido\u203A sua m\xE9dia foi \u22120,8 R (4 opera\xE7\xF5es), sem ela +0,3 R (20 opera\xE7\xF5es)\xBB. Cada linha mostra em quantas opera\xE7\xF5es se baseia; n\xFAmeros pequenos podem ser acaso."
+    },
+    "keywords": {
+      "en": [
+        "insights",
+        "statistics",
+        "patterns",
+        "rule break",
+        "average r"
+      ],
+      "de": [
+        "auff\xE4lligkeiten",
+        "statistik",
+        "muster",
+        "regelbruch"
+      ],
+      "tr": [
+        "bulgular",
+        "istatistik",
+        "\xF6r\xFCnt\xFC",
+        "kural ihlali"
+      ],
+      "ar": [
+        "\u0645\u0644\u0627\u062D\u0638\u0627\u062A",
+        "\u0625\u062D\u0635\u0627\u0621\u0627\u062A",
+        "\u0623\u0646\u0645\u0627\u0637"
+      ],
+      "es": [
+        "observaciones",
+        "estad\xEDsticas",
+        "patrones"
+      ],
+      "ru": [
+        "\u043D\u0430\u0431\u043B\u044E\u0434\u0435\u043D\u0438\u044F",
+        "\u0441\u0442\u0430\u0442\u0438\u0441\u0442\u0438\u043A\u0430",
+        "\u0437\u0430\u043A\u043E\u043D\u043E\u043C\u0435\u0440\u043D\u043E\u0441\u0442\u0438"
+      ],
+      "pt": [
+        "observa\xE7\xF5es",
+        "estat\xEDsticas",
+        "padr\xF5es"
+      ]
+    },
+    "link": {
+      "path": "/journal/#stats",
+      "label": {
+        "en": "Open statistics",
+        "de": "Statistik \xF6ffnen",
+        "tr": "\u0130statistikleri a\xE7",
+        "ar": "\u0627\u0641\u062A\u062D \u0627\u0644\u0625\u062D\u0635\u0627\u0621\u0627\u062A",
+        "es": "Abrir estad\xEDsticas",
+        "ru": "\u041E\u0442\u043A\u0440\u044B\u0442\u044C \u0441\u0442\u0430\u0442\u0438\u0441\u0442\u0438\u043A\u0443",
+        "pt": "Abrir estat\xEDsticas"
+      }
+    },
+    "related": [
+      "weekly-review",
+      "journal-why"
+    ]
+  },
+  {
+    "id": "global-search",
+    "q": {
+      "en": "How do I search Lotwise?",
+      "de": "Wie durchsuche ich Lotwise?",
+      "tr": "Lotwise'da nas\u0131l arama yapar\u0131m?",
+      "ar": "\u0643\u064A\u0641 \u0623\u0628\u062D\u062B \u0641\u064A Lotwise\u061F",
+      "es": "\xBFC\xF3mo busco en Lotwise?",
+      "ru": "\u041A\u0430\u043A \u0438\u0441\u043A\u0430\u0442\u044C \u0432 Lotwise?",
+      "pt": "Como pesquiso no Lotwise?"
+    },
+    "a": {
+      "en": "1) Press \u201C/\u201D on the keyboard or tap the magnifier at the top of any page. 2) Type a word, for example \u201Cfunding\u201D or \u201CFVG\u201D. 3) Results are grouped into pages, features, Learn chapters and lexicon terms \u2013 pick one with the arrow keys and Enter, or tap it. The search runs on your device.",
+      "de": "1) Dr\xFCcke \u201E/\u201C auf der Tastatur oder tippe oben auf einer Seite auf die Lupe. 2) Gib ein Wort ein, zum Beispiel \u201EFunding\u201C oder \u201EFVG\u201C. 3) Die Treffer sind nach Seiten, Funktionen, Lernkapiteln und Lexikon-Begriffen gruppiert \u2013 w\xE4hle mit Pfeiltasten und Enter oder tippe. Die Suche l\xE4uft auf deinem Ger\xE4t.",
+      "tr": "1) Klavyede \u201C/\u201D tu\u015Funa bas\u0131n veya herhangi bir sayfan\u0131n \xFCst\xFCndeki b\xFCy\xFCtece dokunun. 2) Bir kelime yaz\u0131n, \xF6rne\u011Fin \u201Cfunding\u201D veya \u201CFVG\u201D. 3) Sonu\xE7lar sayfalar, \xF6zellikler, \xD6\u011Fren b\xF6l\xFCmleri ve s\xF6zl\xFCk terimleri olarak gruplan\u0131r \u2013 ok tu\u015Flar\u0131 ve Enter ile se\xE7in ya da dokunun. Arama cihaz\u0131n\u0131zda \xE7al\u0131\u015F\u0131r.",
+      "ar": "1) \u0627\u0636\u063A\u0637 \xAB/\xBB \u0639\u0644\u0649 \u0644\u0648\u062D\u0629 \u0627\u0644\u0645\u0641\u0627\u062A\u064A\u062D \u0623\u0648 \u0627\u0644\u0645\u0633 \u0627\u0644\u0639\u062F\u0633\u0629 \u0623\u0639\u0644\u0649 \u0623\u064A \u0635\u0641\u062D\u0629. 2) \u0627\u0643\u062A\u0628 \u0643\u0644\u0645\u0629\u060C \u0645\u062B\u0644 \xABfunding\xBB \u0623\u0648 \xABFVG\xBB. 3) \u062A\u064F\u062C\u0645\u064E\u0651\u0639 \u0627\u0644\u0646\u062A\u0627\u0626\u062C \u0625\u0644\u0649 \u0635\u0641\u062D\u0627\u062A \u0648\u0645\u064A\u0632\u0627\u062A \u0648\u0641\u0635\u0648\u0644 \u062A\u0639\u0644\u0651\u0645 \u0648\u0645\u0635\u0637\u0644\u062D\u0627\u062A \u0627\u0644\u0642\u0627\u0645\u0648\u0633 \u2013 \u0627\u062E\u062A\u0631 \u0628\u0627\u0644\u0623\u0633\u0647\u0645 \u0648Enter \u0623\u0648 \u0627\u0644\u0645\u0633 \u0627\u0644\u0646\u062A\u064A\u062C\u0629. \u064A\u0639\u0645\u0644 \u0627\u0644\u0628\u062D\u062B \u0639\u0644\u0649 \u062C\u0647\u0627\u0632\u0643.",
+      "es": "1) Pulsa \xAB/\xBB en el teclado o toca la lupa arriba en cualquier p\xE1gina. 2) Escribe una palabra, por ejemplo \xABfunding\xBB o \xABFVG\xBB. 3) Los resultados se agrupan en p\xE1ginas, funciones, cap\xEDtulos de Aprender y t\xE9rminos del glosario; elige con flechas y Enter o t\xF3calo. La b\xFAsqueda funciona en tu dispositivo.",
+      "ru": "1) \u041D\u0430\u0436\u043C\u0438\u0442\u0435 \xAB/\xBB \u043D\u0430 \u043A\u043B\u0430\u0432\u0438\u0430\u0442\u0443\u0440\u0435 \u0438\u043B\u0438 \u043B\u0443\u043F\u0443 \u0432\u0432\u0435\u0440\u0445\u0443 \u043B\u044E\u0431\u043E\u0439 \u0441\u0442\u0440\u0430\u043D\u0438\u0446\u044B. 2) \u0412\u0432\u0435\u0434\u0438\u0442\u0435 \u0441\u043B\u043E\u0432\u043E, \u043D\u0430\u043F\u0440\u0438\u043C\u0435\u0440 \xABfunding\xBB \u0438\u043B\u0438 \xABFVG\xBB. 3) \u0420\u0435\u0437\u0443\u043B\u044C\u0442\u0430\u0442\u044B \u0441\u0433\u0440\u0443\u043F\u043F\u0438\u0440\u043E\u0432\u0430\u043D\u044B: \u0441\u0442\u0440\u0430\u043D\u0438\u0446\u044B, \u0444\u0443\u043D\u043A\u0446\u0438\u0438, \u0433\u043B\u0430\u0432\u044B \u043E\u0431\u0443\u0447\u0435\u043D\u0438\u044F \u0438 \u0442\u0435\u0440\u043C\u0438\u043D\u044B \u0441\u043B\u043E\u0432\u0430\u0440\u044F \u2013 \u0432\u044B\u0431\u0435\u0440\u0438\u0442\u0435 \u0441\u0442\u0440\u0435\u043B\u043A\u0430\u043C\u0438 \u0438 Enter \u0438\u043B\u0438 \u043D\u0430\u0436\u043C\u0438\u0442\u0435. \u041F\u043E\u0438\u0441\u043A \u0440\u0430\u0431\u043E\u0442\u0430\u0435\u0442 \u043D\u0430 \u0432\u0430\u0448\u0435\u043C \u0443\u0441\u0442\u0440\u043E\u0439\u0441\u0442\u0432\u0435.",
+      "pt": "1) Pressione \xAB/\xBB no teclado ou toque na lupa no topo de qualquer p\xE1gina. 2) Digite uma palavra, por exemplo \xABfunding\xBB ou \xABFVG\xBB. 3) Os resultados s\xE3o agrupados em p\xE1ginas, fun\xE7\xF5es, cap\xEDtulos do Aprender e termos do gloss\xE1rio; escolha com as setas e Enter ou toque. A busca roda no seu aparelho."
+    },
+    "keywords": {
+      "en": [
+        "search",
+        "find",
+        "magnifier",
+        "lookup"
+      ],
+      "de": [
+        "suche",
+        "suchen",
+        "finden",
+        "lupe"
+      ],
+      "tr": [
+        "ara",
+        "arama",
+        "bul",
+        "b\xFCy\xFCte\xE7"
+      ],
+      "ar": [
+        "\u0628\u062D\u062B",
+        "\u0627\u0628\u062D\u062B"
+      ],
+      "es": [
+        "buscar",
+        "b\xFAsqueda",
+        "lupa"
+      ],
+      "ru": [
+        "\u043F\u043E\u0438\u0441\u043A",
+        "\u0438\u0441\u043A\u0430\u0442\u044C",
+        "\u043D\u0430\u0439\u0442\u0438"
+      ],
+      "pt": [
+        "pesquisar",
+        "busca",
+        "lupa"
+      ]
+    },
+    "link": {
+      "path": "/learn/",
+      "label": {
+        "en": "Open Learn",
+        "de": "Lernen \xF6ffnen",
+        "tr": "\xD6\u011Fren'i a\xE7",
+        "ar": "\u0627\u0641\u062A\u062D \u0627\u0644\u062A\u0639\u0644\u0651\u0645",
+        "es": "Abrir Aprender",
+        "ru": "\u041E\u0442\u043A\u0440\u044B\u0442\u044C \u041E\u0431\u0443\u0447\u0435\u043D\u0438\u0435",
+        "pt": "Abrir Aprender"
+      }
+    },
+    "related": [
+      "what-is-lotwise"
+    ]
+  },
+  {
+    "id": "connect-features",
+    "q": {
+      "en": "How do calculator, Practice and Journal work together?",
+      "de": "Wie h\xE4ngen Rechner, \xDCben und Journal zusammen?",
+      "tr": "Hesaplay\u0131c\u0131, Pratik ve G\xFCnl\xFCk birlikte nas\u0131l \xE7al\u0131\u015F\u0131r?",
+      "ar": "\u0643\u064A\u0641 \u062A\u0639\u0645\u0644 \u0627\u0644\u062D\u0627\u0633\u0628\u0629 \u0648\u0627\u0644\u062A\u062F\u0631\u064A\u0628 \u0648\u0627\u0644\u0633\u062C\u0644 \u0645\u0639\u0627\u064B\u061F",
+      "es": "\xBFC\xF3mo se conectan calculadora, Pr\xE1ctica y Diario?",
+      "ru": "\u041A\u0430\u043A \u0441\u0432\u044F\u0437\u0430\u043D\u044B \u043A\u0430\u043B\u044C\u043A\u0443\u043B\u044F\u0442\u043E\u0440, \u041F\u0440\u0430\u043A\u0442\u0438\u043A\u0430 \u0438 \u0416\u0443\u0440\u043D\u0430\u043B?",
+      "pt": "Como calculadora, Pr\xE1tica e Di\xE1rio se conectam?"
+    },
+    "a": {
+      "en": "1) Plan a trade in the calculator and tap \u201COpen in Practice\u201D \u2013 market, side, stop, take-profit and size are filled in. 2) Or tap \u201CAdd to journal\u201D to keep the plan. 3) After a practice trade closes, use \u201CTo journal\u201D in the trade list \u2013 it is saved with the source \u201CPractice\u201D, and the Journal can filter Real / Practice. 4) In the Journal, \u201CView in Replay\u201D opens the chart at the entry time with entry, stop and exit marked.",
+      "de": "1) Plane einen Trade im Rechner und tippe \u201EIm \xDCben \xF6ffnen\u201C \u2013 Markt, Richtung, Stop, Take-Profit und Gr\xF6\xDFe sind ausgef\xFCllt. 2) Oder tippe \u201EIns Journal\u201C, um den Plan zu behalten. 3) Nach einem geschlossenen \xDCbungs-Trade nutze \u201EIns Journal\u201C in der Trade-Liste \u2013 er wird mit der Quelle \u201E\xDCbung\u201C gespeichert, und das Journal filtert Echt / \xDCben. 4) Im Journal \xF6ffnet \u201EIm Replay ansehen\u201C den Chart zur Einstiegszeit mit markiertem Entry, Stop und Exit.",
+      "tr": "1) Hesaplay\u0131c\u0131da bir i\u015Flem planlay\u0131n ve \u201CPratikte a\xE7\u201Dye dokunun \u2013 piyasa, y\xF6n, stop, take-profit ve b\xFCy\xFCkl\xFCk doldurulur. 2) Ya da plan\u0131 saklamak i\xE7in \u201CG\xFCnl\xFC\u011Fe ekle\u201De dokunun. 3) Bir pratik i\u015Flemi kapand\u0131ktan sonra i\u015Flem listesinde \u201CG\xFCnl\xFC\u011Fe\u201Dyi kullan\u0131n \u2013 \u201CPratik\u201D kayna\u011F\u0131yla kaydedilir ve G\xFCnl\xFCk Ger\xE7ek / Pratik diye filtreler. 4) G\xFCnl\xFCkte \u201CReplay'de g\xF6r\u201D, grafi\u011Fi giri\u015F zaman\u0131nda giri\u015F, stop ve \xE7\u0131k\u0131\u015F i\u015Faretli a\xE7ar.",
+      "ar": "1) \u062E\u0637\u0651\u0637 \u0644\u0635\u0641\u0642\u0629 \u0641\u064A \u0627\u0644\u062D\u0627\u0633\u0628\u0629 \u0648\u0627\u0636\u063A\u0637 \xAB\u0627\u0641\u062A\u062D \u0641\u064A \u0627\u0644\u062A\u062F\u0631\u064A\u0628\xBB \u2013 \u064A\u064F\u0645\u0644\u0623 \u0627\u0644\u0633\u0648\u0642 \u0648\u0627\u0644\u0627\u062A\u062C\u0627\u0647 \u0648\u0627\u0644\u0633\u062A\u0648\u0628 \u0648Take-Profit \u0648\u0627\u0644\u062D\u062C\u0645. 2) \u0623\u0648 \u0627\u0636\u063A\u0637 \xAB\u0623\u0636\u0641 \u0625\u0644\u0649 \u0627\u0644\u064A\u0648\u0645\u064A\u0629\xBB \u0644\u0644\u0627\u062D\u062A\u0641\u0627\u0638 \u0628\u0627\u0644\u062E\u0637\u0629. 3) \u0628\u0639\u062F \u0625\u063A\u0644\u0627\u0642 \u0635\u0641\u0642\u0629 \u062A\u062F\u0631\u064A\u0628 \u0627\u0633\u062A\u062E\u062F\u0645 \xAB\u0625\u0644\u0649 \u0627\u0644\u064A\u0648\u0645\u064A\u0629\xBB \u0641\u064A \u0642\u0627\u0626\u0645\u0629 \u0627\u0644\u0635\u0641\u0642\u0627\u062A \u2013 \u062A\u064F\u062D\u0641\u0638 \u0628\u0627\u0644\u0645\u0635\u062F\u0631 \xAB\u062A\u062F\u0631\u064A\u0628\xBB\u060C \u0648\u064A\u0645\u0643\u0646 \u0644\u0644\u0633\u062C\u0644 \u0627\u0644\u062A\u0635\u0641\u064A\u0629 \u062D\u0642\u064A\u0642\u064A / \u062A\u062F\u0631\u064A\u0628. 4) \u0641\u064A \u0627\u0644\u0633\u062C\u0644 \u064A\u0641\u062A\u062D \xAB\u0627\u0639\u0631\u0636 \u0641\u064A Replay\xBB \u0627\u0644\u0631\u0633\u0645 \u0639\u0646\u062F \u0648\u0642\u062A \u0627\u0644\u062F\u062E\u0648\u0644 \u0645\u0639 \u062A\u0639\u0644\u064A\u0645 \u0627\u0644\u062F\u062E\u0648\u0644 \u0648\u0627\u0644\u0633\u062A\u0648\u0628 \u0648\u0627\u0644\u062E\u0631\u0648\u062C.",
+      "es": "1) Planifica una operaci\xF3n en la calculadora y toca \xABAbrir en Pr\xE1ctica\xBB: mercado, direcci\xF3n, stop, take-profit y tama\xF1o se rellenan. 2) O toca \xABA\xF1adir al diario\xBB para conservar el plan. 3) Tras cerrar una operaci\xF3n de pr\xE1ctica usa \xABAl diario\xBB en la lista: se guarda con la fuente \xABPr\xE1ctica\xBB y el Diario filtra Real / Pr\xE1ctica. 4) En el Diario, \xABVer en Replay\xBB abre el gr\xE1fico en la hora de entrada con entrada, stop y salida marcados.",
+      "ru": "1) \u0421\u043F\u043B\u0430\u043D\u0438\u0440\u0443\u0439\u0442\u0435 \u0441\u0434\u0435\u043B\u043A\u0443 \u0432 \u043A\u0430\u043B\u044C\u043A\u0443\u043B\u044F\u0442\u043E\u0440\u0435 \u0438 \u043D\u0430\u0436\u043C\u0438\u0442\u0435 \xAB\u041E\u0442\u043A\u0440\u044B\u0442\u044C \u0432 \u043F\u0440\u0430\u043A\u0442\u0438\u043A\u0435\xBB \u2013 \u0440\u044B\u043D\u043E\u043A, \u043D\u0430\u043F\u0440\u0430\u0432\u043B\u0435\u043D\u0438\u0435, \u0441\u0442\u043E\u043F, \u0442\u0435\u0439\u043A-\u043F\u0440\u043E\u0444\u0438\u0442 \u0438 \u0440\u0430\u0437\u043C\u0435\u0440 \u0437\u0430\u043F\u043E\u043B\u043D\u044F\u0442\u0441\u044F. 2) \u0418\u043B\u0438 \u043D\u0430\u0436\u043C\u0438\u0442\u0435 \xAB\u0412 \u0436\u0443\u0440\u043D\u0430\u043B\xBB, \u0447\u0442\u043E\u0431\u044B \u0441\u043E\u0445\u0440\u0430\u043D\u0438\u0442\u044C \u043F\u043B\u0430\u043D. 3) \u041F\u043E\u0441\u043B\u0435 \u0437\u0430\u043A\u0440\u044B\u0442\u0438\u044F \u0443\u0447\u0435\u0431\u043D\u043E\u0439 \u0441\u0434\u0435\u043B\u043A\u0438 \u043D\u0430\u0436\u043C\u0438\u0442\u0435 \xAB\u0412 \u0436\u0443\u0440\u043D\u0430\u043B\xBB \u0432 \u0441\u043F\u0438\u0441\u043A\u0435 \u2013 \u043E\u043D\u0430 \u0441\u043E\u0445\u0440\u0430\u043D\u0438\u0442\u0441\u044F \u0441 \u0438\u0441\u0442\u043E\u0447\u043D\u0438\u043A\u043E\u043C \xAB\u041F\u0440\u0430\u043A\u0442\u0438\u043A\u0430\xBB, \u0430 \u0416\u0443\u0440\u043D\u0430\u043B \u0444\u0438\u043B\u044C\u0442\u0440\u0443\u0435\u0442 \u0420\u0435\u0430\u043B\u044C\u043D\u044B\u0435 / \u041F\u0440\u0430\u043A\u0442\u0438\u043A\u0430. 4) \u0412 \u0416\u0443\u0440\u043D\u0430\u043B\u0435 \xAB\u0421\u043C\u043E\u0442\u0440\u0435\u0442\u044C \u0432 Replay\xBB \u043E\u0442\u043A\u0440\u044B\u0432\u0430\u0435\u0442 \u0433\u0440\u0430\u0444\u0438\u043A \u043D\u0430 \u0432\u0440\u0435\u043C\u0435\u043D\u0438 \u0432\u0445\u043E\u0434\u0430 \u0441 \u043E\u0442\u043C\u0435\u0447\u0435\u043D\u043D\u044B\u043C\u0438 \u0432\u0445\u043E\u0434\u043E\u043C, \u0441\u0442\u043E\u043F\u043E\u043C \u0438 \u0432\u044B\u0445\u043E\u0434\u043E\u043C.",
+      "pt": "1) Planeje uma opera\xE7\xE3o na calculadora e toque em \xABAbrir na Pr\xE1tica\xBB: mercado, dire\xE7\xE3o, stop, take-profit e tamanho s\xE3o preenchidos. 2) Ou toque em \xABAdicionar ao di\xE1rio\xBB para guardar o plano. 3) Depois de fechar uma opera\xE7\xE3o de pr\xE1tica use \xABPara o di\xE1rio\xBB na lista: ela \xE9 salva com a fonte \xABPr\xE1tica\xBB e o Di\xE1rio filtra Real / Pr\xE1tica. 4) No Di\xE1rio, \xABVer no Replay\xBB abre o gr\xE1fico no hor\xE1rio de entrada com entrada, stop e sa\xEDda marcados."
+    },
+    "keywords": {
+      "en": [
+        "try in practice",
+        "save to journal",
+        "connect",
+        "replay from journal",
+        "real or practice"
+      ],
+      "de": [
+        "im \xFCben ausprobieren",
+        "ins journal",
+        "verbinden",
+        "replay aus journal",
+        "echt oder \xFCben"
+      ],
+      "tr": [
+        "pratikte dene",
+        "g\xFCnl\xFC\u011Fe kaydet",
+        "ba\u011Fla"
+      ],
+      "ar": [
+        "\u062C\u0631\u0651\u0628 \u0641\u064A \u0627\u0644\u062A\u062F\u0631\u064A\u0628",
+        "\u0627\u062D\u0641\u0638 \u0641\u064A \u0627\u0644\u0633\u062C\u0644"
+      ],
+      "es": [
+        "probar en pr\xE1ctica",
+        "guardar en el diario"
+      ],
+      "ru": [
+        "\u043F\u043E\u043F\u0440\u043E\u0431\u043E\u0432\u0430\u0442\u044C \u0432 \u043F\u0440\u0430\u043A\u0442\u0438\u043A\u0435",
+        "\u0441\u043E\u0445\u0440\u0430\u043D\u0438\u0442\u044C \u0432 \u0436\u0443\u0440\u043D\u0430\u043B"
+      ],
+      "pt": [
+        "testar na pr\xE1tica",
+        "salvar no di\xE1rio"
+      ]
+    },
+    "link": {
+      "path": "/",
+      "label": {
+        "en": "Open calculator",
+        "de": "Rechner \xF6ffnen",
+        "tr": "Hesaplay\u0131c\u0131y\u0131 a\xE7",
+        "ar": "\u0627\u0641\u062A\u062D \u0627\u0644\u062D\u0627\u0633\u0628\u0629",
+        "es": "Abrir calculadora",
+        "ru": "\u041E\u0442\u043A\u0440\u044B\u0442\u044C \u043A\u0430\u043B\u044C\u043A\u0443\u043B\u044F\u0442\u043E\u0440",
+        "pt": "Abrir calculadora"
+      }
+    },
+    "related": [
+      "replay-practice",
+      "journal-why"
+    ]
   }
 ];

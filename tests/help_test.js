@@ -167,5 +167,34 @@ function loadHelp(lang, opts) {
   ok(bos.type === "hit" && /Close/i.test(bos.answer || ""), "BOS help mentions Close");
 }
 
+// v2.1: every feature is known, answered in steps, with a button link
+{
+  const cases = [
+    ["en", "How does Teacher mode work?", "teacher-mode", "/teacher/"],
+    ["en", "What does the Pro page show? open interest", "pro-data", "/pro/"],
+    ["en", "How do I draw a rectangle on the chart?", "chart-tools", "/trade/"],
+    ["en", "pro calculator partial take profits", "pro-calculator", "/#pro"],
+    ["en", "How do I import a CSV from my exchange?", "csv-import", "/journal/#pro"],
+    ["en", "guided tour", "guided-tours", "/trade/?tour=1"],
+    ["en", "How do I back up all my data?", "my-data", "/#my-data"],
+    ["en", "remove sample data", "sample-data", "/journal/"],
+    ["en", "weekly review", "weekly-review", "/journal/#review"],
+    ["en", "What are the insights in my statistics?", "insights", "/journal/#stats"],
+    ["en", "How do I search?", "global-search", "/learn/"],
+    ["en", "try in practice from calculator", "connect-features", "/"],
+    ["de", "Wochenrückblick", "weekly-review", "/de/journal/#review"],
+    ["de", "Beispieldaten entfernen", "sample-data", "/de/journal/"],
+    ["tr", "yedek", "my-data", "/tr/#my-data"],
+    ["de", "Backup auf neues Gerät", "my-data", "/de/#my-data"]
+  ];
+  for (const [lang, q, id, href] of cases) {
+    const ctx = loadHelp(lang);
+    const r = ctx.LotwiseHelp.ask(q);
+    ok(r.type === "hit" && r.entry && r.entry.id === id, lang + " '" + q + "' → " + id + " (got " + (r.entry && r.entry.id) + ")");
+    ok(r.link && r.link.href === href && r.link.label, lang + " '" + q + "' link " + href + " (got " + (r.link && r.link.href) + ")");
+    ok(/1\)[\s\S]*2\)/.test(r.answer || ""), lang + " '" + q + "' answer has steps");
+  }
+}
+
 console.log(passed + " passed, " + failed + " failed");
 process.exit(failed ? 1 : 0);

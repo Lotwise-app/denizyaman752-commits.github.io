@@ -4628,5 +4628,937 @@ var LOTWISE_HELP_DATA = [
     "related": [
       "no-signals"
     ]
+  },
+  {
+    "id": "teacher-mode",
+    "q": {
+      "en": "How does Teacher mode work?",
+      "de": "Wie funktioniert der Teacher-Modus?",
+      "tr": "Teacher modu nasıl çalışır?",
+      "ar": "كيف يعمل وضع Teacher؟",
+      "es": "¿Cómo funciona el modo Teacher?",
+      "ru": "Как работает режим Teacher?",
+      "pt": "Como funciona o modo Teacher?"
+    },
+    "a": {
+      "en": "Teacher mode lets a teacher give practice tasks without a server. 1) Create a task (market, time, rules) and copy the task code or link. 2) The student opens it in Practice and trades the task in Replay. 3) The student sends back a result code. 4) Paste it under Teacher → Review to see the trades and rule checks.",
+      "de": "Mit dem Teacher-Modus gibt eine Lehrkraft Übungsaufgaben – ohne Server. 1) Aufgabe anlegen (Markt, Zeit, Regeln) und Aufgaben-Code oder Link kopieren. 2) Der Schüler öffnet sie in Üben und handelt die Aufgabe im Replay. 3) Er schickt einen Ergebnis-Code zurück. 4) Code unter Teacher → Auswertung einfügen und Trades und Regelprüfung ansehen.",
+      "tr": "Teacher modu, bir öğretmenin sunucu olmadan alıştırma görevi vermesini sağlar. 1) Görev oluşturun (piyasa, zaman, kurallar) ve görev kodunu ya da bağlantısını kopyalayın. 2) Öğrenci görevi Pratik'te açar ve Replay'de işlem yapar. 3) Öğrenci bir sonuç kodu gönderir. 4) Kodu Teacher → Değerlendirme bölümüne yapıştırın; işlemleri ve kural kontrollerini görün.",
+      "ar": "يتيح وضع Teacher للمعلّم إعطاء مهام تدريب بدون خادم. 1) أنشئ مهمة (السوق، الوقت، القواعد) وانسخ رمز المهمة أو الرابط. 2) يفتحها الطالب في التدريب ويتداول المهمة في Replay. 3) يرسل الطالب رمز النتيجة. 4) الصق الرمز في Teacher ← المراجعة لترى الصفقات وفحص القواعد.",
+      "es": "El modo Teacher permite a un profesor dar tareas de práctica sin servidor. 1) Crea una tarea (mercado, hora, reglas) y copia el código o enlace. 2) El alumno la abre en Práctica y opera la tarea en Replay. 3) El alumno envía un código de resultado. 4) Pégalo en Teacher → Revisión para ver las operaciones y las reglas.",
+      "ru": "Режим Teacher позволяет преподавателю давать учебные задания без сервера. 1) Создайте задание (рынок, время, правила) и скопируйте код или ссылку. 2) Ученик открывает его в Практике и торгует задание в Replay. 3) Ученик отправляет код результата. 4) Вставьте его в Teacher → Проверка, чтобы увидеть сделки и проверку правил.",
+      "pt": "O modo Teacher permite que um professor passe tarefas de prática sem servidor. 1) Crie uma tarefa (mercado, horário, regras) e copie o código ou link. 2) O aluno abre na Prática e opera a tarefa no Replay. 3) O aluno envia um código de resultado. 4) Cole em Teacher → Revisão para ver as operações e as regras."
+    },
+    "keywords": {
+      "en": [
+        "teacher",
+        "task",
+        "student",
+        "class",
+        "code"
+      ],
+      "de": [
+        "teacher",
+        "lehrer",
+        "aufgabe",
+        "schüler",
+        "klasse"
+      ],
+      "tr": [
+        "teacher",
+        "öğretmen",
+        "görev",
+        "öğrenci",
+        "sınıf"
+      ],
+      "ar": [
+        "teacher",
+        "معلم",
+        "مهمة",
+        "طالب"
+      ],
+      "es": [
+        "teacher",
+        "profesor",
+        "tarea",
+        "alumno"
+      ],
+      "ru": [
+        "teacher",
+        "учитель",
+        "задание",
+        "ученик"
+      ],
+      "pt": [
+        "teacher",
+        "professor",
+        "tarefa",
+        "aluno"
+      ]
+    },
+    "link": {
+      "path": "/teacher/",
+      "label": {
+        "en": "Open Teacher",
+        "de": "Teacher öffnen",
+        "tr": "Teacher'ı aç",
+        "ar": "افتح Teacher",
+        "es": "Abrir Teacher",
+        "ru": "Открыть Teacher",
+        "pt": "Abrir Teacher"
+      }
+    },
+    "related": [
+      "replay-practice"
+    ]
+  },
+  {
+    "id": "pro-data",
+    "q": {
+      "en": "What does the Pro page show?",
+      "de": "Was zeigt die Pro-Seite?",
+      "tr": "Pro sayfası ne gösterir?",
+      "ar": "ماذا تعرض صفحة Pro؟",
+      "es": "¿Qué muestra la página Pro?",
+      "ru": "Что показывает страница Pro?",
+      "pt": "O que a página Pro mostra?"
+    },
+    "a": {
+      "en": "Pro shows public market data side by side – no signals. 1) Funding: the periodic fee between long and short holders, per exchange. 2) Open interest (OI): how many contracts are open. 3) Correlation: how similar two coins moved. 4) Use the buttons to take a market into the calculator or into Practice.",
+      "de": "Pro zeigt öffentliche Marktdaten nebeneinander – keine Signale. 1) Funding: die regelmäßige Gebühr zwischen Long- und Short-Haltern, je Börse. 2) Open Interest (OI): wie viele Kontrakte offen sind. 3) Korrelation: wie ähnlich sich zwei Coins bewegt haben. 4) Mit den Buttons übernimmst du einen Markt in den Rechner oder ins Üben.",
+      "tr": "Pro, herkese açık piyasa verilerini yan yana gösterir – sinyal yok. 1) Funding: long ve short tutanlar arasındaki dönemsel ücret, borsa başına. 2) Open interest (OI): kaç sözleşmenin açık olduğu. 3) Korelasyon: iki coinin ne kadar benzer hareket ettiği. 4) Düğmelerle bir piyasayı hesaplayıcıya veya Pratik'e aktarın.",
+      "ar": "تعرض Pro بيانات السوق العامة جنباً إلى جنب – بدون إشارات. 1) Funding: الرسوم الدورية بين حاملي long وshort لكل منصة. 2) Open interest (OI): عدد العقود المفتوحة. 3) الارتباط (Correlation): مدى تشابه حركة عملتين. 4) استخدم الأزرار لنقل السوق إلى الحاسبة أو إلى التدريب.",
+      "es": "Pro muestra datos públicos de mercado lado a lado, sin señales. 1) Funding: la comisión periódica entre posiciones long y short, por exchange. 2) Open interest (OI): cuántos contratos están abiertos. 3) Correlación: cuán parecido se movieron dos monedas. 4) Con los botones llevas un mercado a la calculadora o a Práctica.",
+      "ru": "Pro показывает публичные рыночные данные рядом – без сигналов. 1) Funding: периодическая плата между держателями long и short, по биржам. 2) Open interest (OI): сколько контрактов открыто. 3) Корреляция: насколько похоже двигались две монеты. 4) Кнопками можно перенести рынок в калькулятор или в Практику.",
+      "pt": "Pro mostra dados públicos de mercado lado a lado, sem sinais. 1) Funding: a taxa periódica entre posições long e short, por corretora. 2) Open interest (OI): quantos contratos estão abertos. 3) Correlação: quão parecido duas moedas se moveram. 4) Use os botões para levar um mercado à calculadora ou à Prática."
+    },
+    "keywords": {
+      "en": [
+        "pro",
+        "open interest",
+        "oi",
+        "correlation",
+        "funding comparison"
+      ],
+      "de": [
+        "pro",
+        "open interest",
+        "korrelation",
+        "funding vergleich"
+      ],
+      "tr": [
+        "pro",
+        "open interest",
+        "korelasyon",
+        "funding karşılaştırma"
+      ],
+      "ar": [
+        "pro",
+        "open interest",
+        "ارتباط"
+      ],
+      "es": [
+        "pro",
+        "open interest",
+        "correlación"
+      ],
+      "ru": [
+        "pro",
+        "open interest",
+        "корреляция"
+      ],
+      "pt": [
+        "pro",
+        "open interest",
+        "correlação"
+      ]
+    },
+    "link": {
+      "path": "/pro/",
+      "label": {
+        "en": "Open Pro",
+        "de": "Pro öffnen",
+        "tr": "Pro'yu aç",
+        "ar": "افتح Pro",
+        "es": "Abrir Pro",
+        "ru": "Открыть Pro",
+        "pt": "Abrir Pro"
+      }
+    },
+    "related": [
+      "funding"
+    ]
+  },
+  {
+    "id": "chart-tools",
+    "q": {
+      "en": "How do I draw on the chart?",
+      "de": "Wie zeichne ich im Chart?",
+      "tr": "Grafiğe nasıl çizerim?",
+      "ar": "كيف أرسم على الرسم البياني؟",
+      "es": "¿Cómo dibujo en el gráfico?",
+      "ru": "Как рисовать на графике?",
+      "pt": "Como desenho no gráfico?"
+    },
+    "a": {
+      "en": "1) Open Practice and pick a drawing tool above the chart (line, horizontal level, rectangle, Fibonacci). 2) Click or tap two points on the chart. 3) Drag a drawing to move it; select it and press Delete to remove it. Drawings are saved per market on this device only.",
+      "de": "1) Öffne Üben und wähle über dem Chart ein Zeichenwerkzeug (Linie, horizontales Level, Rechteck, Fibonacci). 2) Klicke oder tippe zwei Punkte im Chart an. 3) Ziehe eine Zeichnung zum Verschieben; markiere sie und drücke Entf zum Löschen. Zeichnungen werden je Markt nur auf diesem Gerät gespeichert.",
+      "tr": "1) Pratik'i açın ve grafiğin üstünden bir çizim aracı seçin (çizgi, yatay seviye, dikdörtgen, Fibonacci). 2) Grafikte iki noktaya tıklayın veya dokunun. 3) Taşımak için çizimi sürükleyin; seçip Delete ile silin. Çizimler piyasa başına yalnızca bu cihazda saklanır.",
+      "ar": "1) افتح التدريب واختر أداة رسم فوق الرسم البياني (خط، مستوى أفقي، مستطيل، Fibonacci). 2) انقر أو المس نقطتين على الرسم. 3) اسحب الرسم لتحريكه؛ حدّده واضغط Delete لحذفه. تُحفظ الرسومات لكل سوق على هذا الجهاز فقط.",
+      "es": "1) Abre Práctica y elige una herramienta de dibujo sobre el gráfico (línea, nivel horizontal, rectángulo, Fibonacci). 2) Haz clic o toca dos puntos del gráfico. 3) Arrastra un dibujo para moverlo; selecciónalo y pulsa Supr para borrarlo. Los dibujos se guardan por mercado solo en este dispositivo.",
+      "ru": "1) Откройте Практику и выберите инструмент над графиком (линия, горизонтальный уровень, прямоугольник, Fibonacci). 2) Щёлкните или коснитесь двух точек на графике. 3) Перетащите рисунок, чтобы сдвинуть; выделите и нажмите Delete, чтобы удалить. Рисунки хранятся по рынку только на этом устройстве.",
+      "pt": "1) Abra a Prática e escolha uma ferramenta de desenho acima do gráfico (linha, nível horizontal, retângulo, Fibonacci). 2) Clique ou toque em dois pontos do gráfico. 3) Arraste um desenho para movê-lo; selecione e pressione Delete para apagar. Os desenhos ficam salvos por mercado só neste aparelho."
+    },
+    "keywords": {
+      "en": [
+        "draw",
+        "drawing",
+        "line",
+        "rectangle",
+        "fibonacci",
+        "chart tools"
+      ],
+      "de": [
+        "zeichnen",
+        "linie",
+        "rechteck",
+        "fibonacci",
+        "chart werkzeuge"
+      ],
+      "tr": [
+        "çizim",
+        "çizgi",
+        "dikdörtgen",
+        "fibonacci"
+      ],
+      "ar": [
+        "رسم",
+        "خط",
+        "fibonacci"
+      ],
+      "es": [
+        "dibujar",
+        "línea",
+        "rectángulo",
+        "fibonacci"
+      ],
+      "ru": [
+        "рисовать",
+        "линия",
+        "fibonacci"
+      ],
+      "pt": [
+        "desenhar",
+        "linha",
+        "retângulo",
+        "fibonacci"
+      ]
+    },
+    "link": {
+      "path": "/trade/",
+      "label": {
+        "en": "Open Practice",
+        "de": "Üben öffnen",
+        "tr": "Pratik'i aç",
+        "ar": "افتح التدريب",
+        "es": "Abrir Práctica",
+        "ru": "Открыть Практику",
+        "pt": "Abrir Prática"
+      }
+    },
+    "related": [
+      "replay-practice"
+    ]
+  },
+  {
+    "id": "pro-calculator",
+    "q": {
+      "en": "What is the Pro calculator?",
+      "de": "Was ist der Pro-Rechner?",
+      "tr": "Pro hesaplayıcı nedir?",
+      "ar": "ما هي حاسبة Pro؟",
+      "es": "¿Qué es la calculadora Pro?",
+      "ru": "Что такое Pro-калькулятор?",
+      "pt": "O que é a calculadora Pro?"
+    },
+    "a": {
+      "en": "The Pro calculator is a tab on the calculator page for advanced planning. 1) Open the calculator and switch to the Pro tab. 2) Plan several take-profits (partial exits), a stop from ATR (Average True Range – typical candle size) or a scaled entry. 3) Read the blended risk and R per scenario. It only calculates – it does not suggest trades.",
+      "de": "Der Pro-Rechner ist ein Tab auf der Rechner-Seite für fortgeschrittene Planung. 1) Öffne den Rechner und wechsle zum Tab Pro. 2) Plane mehrere Take-Profits (Teilverkäufe), einen Stop aus der ATR (Average True Range – typische Kerzengröße) oder einen gestaffelten Einstieg. 3) Lies das gesamte Risiko und R je Szenario ab. Er rechnet nur – er schlägt keine Trades vor.",
+      "tr": "Pro hesaplayıcı, gelişmiş planlama için hesaplayıcı sayfasındaki bir sekmedir. 1) Hesaplayıcıyı açın ve Pro sekmesine geçin. 2) Birden çok take-profit (kısmi çıkış), ATR'den (Average True Range – tipik mum boyu) stop veya kademeli giriş planlayın. 3) Senaryo başına toplam riski ve R'yi okuyun. Yalnızca hesaplar – işlem önermez.",
+      "ar": "حاسبة Pro تبويب في صفحة الحاسبة للتخطيط المتقدم. 1) افتح الحاسبة وانتقل إلى تبويب Pro. 2) خطّط لعدة أهداف Take-Profit (خروج جزئي)، أو Stop من ATR (Average True Range – حجم الشمعة المعتاد)، أو دخول متدرّج. 3) اقرأ المخاطرة الإجمالية وR لكل سيناريو. هي تحسب فقط – لا تقترح صفقات.",
+      "es": "La calculadora Pro es una pestaña de la calculadora para planificar en detalle. 1) Abre la calculadora y cambia a la pestaña Pro. 2) Planifica varios take-profits (salidas parciales), un stop por ATR (Average True Range – tamaño típico de vela) o una entrada escalonada. 3) Lee el riesgo total y la R por escenario. Solo calcula, no sugiere operaciones.",
+      "ru": "Pro-калькулятор – вкладка на странице калькулятора для подробного планирования. 1) Откройте калькулятор и перейдите на вкладку Pro. 2) Спланируйте несколько тейк-профитов (частичные выходы), стоп по ATR (Average True Range – типичный размер свечи) или вход частями. 3) Смотрите общий риск и R по сценарию. Он только считает и не предлагает сделки.",
+      "pt": "A calculadora Pro é uma aba da calculadora para planejamento avançado. 1) Abra a calculadora e mude para a aba Pro. 2) Planeje vários take-profits (saídas parciais), um stop pelo ATR (Average True Range – tamanho típico do candle) ou uma entrada escalonada. 3) Veja o risco total e o R por cenário. Ela só calcula, não sugere operações."
+    },
+    "keywords": {
+      "en": [
+        "pro calculator",
+        "partial",
+        "take profits",
+        "scale",
+        "atr stop"
+      ],
+      "de": [
+        "pro rechner",
+        "teilverkauf",
+        "mehrere take profits",
+        "staffel"
+      ],
+      "tr": [
+        "pro hesaplayıcı",
+        "kısmi",
+        "kademeli"
+      ],
+      "ar": [
+        "حاسبة pro",
+        "جزئي"
+      ],
+      "es": [
+        "calculadora pro",
+        "parcial",
+        "escalonada"
+      ],
+      "ru": [
+        "pro калькулятор",
+        "частичный"
+      ],
+      "pt": [
+        "calculadora pro",
+        "parcial",
+        "escalonada"
+      ]
+    },
+    "link": {
+      "path": "/#pro",
+      "label": {
+        "en": "Open Pro calculator",
+        "de": "Pro-Rechner öffnen",
+        "tr": "Pro hesaplayıcıyı aç",
+        "ar": "افتح حاسبة Pro",
+        "es": "Abrir calculadora Pro",
+        "ru": "Открыть Pro-калькулятор",
+        "pt": "Abrir calculadora Pro"
+      }
+    },
+    "related": [
+      "position-size",
+      "learn-atr"
+    ]
+  },
+  {
+    "id": "csv-import",
+    "q": {
+      "en": "How do I import my exchange trades (CSV)?",
+      "de": "Wie importiere ich meine Börsen-Trades (CSV)?",
+      "tr": "Borsa işlemlerimi (CSV) nasıl içe aktarırım?",
+      "ar": "كيف أستورد صفقات المنصة (CSV)؟",
+      "es": "¿Cómo importo mis operaciones del exchange (CSV)?",
+      "ru": "Как импортировать сделки с биржи (CSV)?",
+      "pt": "Como importo minhas operações da corretora (CSV)?"
+    },
+    "a": {
+      "en": "1) On your exchange, download your trade history as a CSV file (a simple table file). 2) Open Journal → Pro and choose the file. 3) Lotwise reads it on your device – nothing is uploaded – and shows statistics per market, weekday and hour. No API key is needed.",
+      "de": "1) Lade bei deiner Börse den Trade-Verlauf als CSV-Datei herunter (eine einfache Tabellen-Datei). 2) Öffne Journal → Pro und wähle die Datei. 3) Lotwise liest sie auf deinem Gerät – nichts wird hochgeladen – und zeigt Statistiken je Markt, Wochentag und Uhrzeit. Ein API-Key ist nicht nötig.",
+      "tr": "1) Borsanızdan işlem geçmişini CSV dosyası (basit bir tablo dosyası) olarak indirin. 2) Günlük → Pro'yu açın ve dosyayı seçin. 3) Lotwise dosyayı cihazınızda okur – hiçbir şey yüklenmez – ve piyasa, gün ve saate göre istatistik gösterir. API anahtarı gerekmez.",
+      "ar": "1) من منصتك، نزّل سجل الصفقات كملف CSV (ملف جدول بسيط). 2) افتح السجل ← Pro واختر الملف. 3) يقرأه Lotwise على جهازك – لا يُرفع شيء – ويعرض إحصاءات حسب السوق واليوم والساعة. لا حاجة إلى مفتاح API.",
+      "es": "1) En tu exchange, descarga el historial de operaciones como archivo CSV (un archivo de tabla simple). 2) Abre Diario → Pro y elige el archivo. 3) Lotwise lo lee en tu dispositivo (no se sube nada) y muestra estadísticas por mercado, día y hora. No hace falta API key.",
+      "ru": "1) На бирже скачайте историю сделок как файл CSV (простая таблица). 2) Откройте Журнал → Pro и выберите файл. 3) Lotwise читает его на вашем устройстве – ничего не загружается – и показывает статистику по рынку, дню недели и часу. API-ключ не нужен.",
+      "pt": "1) Na corretora, baixe o histórico de operações como arquivo CSV (um arquivo de tabela simples). 2) Abra Diário → Pro e escolha o arquivo. 3) O Lotwise lê no seu aparelho (nada é enviado) e mostra estatísticas por mercado, dia e hora. Não precisa de API key."
+    },
+    "keywords": {
+      "en": [
+        "csv",
+        "import",
+        "exchange history",
+        "trade history"
+      ],
+      "de": [
+        "csv",
+        "importieren",
+        "börsen verlauf",
+        "trade verlauf"
+      ],
+      "tr": [
+        "csv",
+        "içe aktar",
+        "işlem geçmişi"
+      ],
+      "ar": [
+        "csv",
+        "استيراد"
+      ],
+      "es": [
+        "csv",
+        "importar",
+        "historial"
+      ],
+      "ru": [
+        "csv",
+        "импорт",
+        "история"
+      ],
+      "pt": [
+        "csv",
+        "importar",
+        "histórico"
+      ]
+    },
+    "link": {
+      "path": "/journal/#pro",
+      "label": {
+        "en": "Open Pro journal",
+        "de": "Pro-Journal öffnen",
+        "tr": "Pro günlüğü aç",
+        "ar": "افتح سجل Pro",
+        "es": "Abrir diario Pro",
+        "ru": "Открыть Pro-журнал",
+        "pt": "Abrir diário Pro"
+      }
+    },
+    "related": [
+      "learn-api-keys"
+    ]
+  },
+  {
+    "id": "guided-tours",
+    "q": {
+      "en": "How do the guided tours work?",
+      "de": "Wie funktionieren die geführten Touren?",
+      "tr": "Rehberli turlar nasıl çalışır?",
+      "ar": "كيف تعمل الجولات الإرشادية؟",
+      "es": "¿Cómo funcionan los recorridos guiados?",
+      "ru": "Как работают обучающие туры?",
+      "pt": "Como funcionam os tours guiados?"
+    },
+    "a": {
+      "en": "Each main page has a short tour of 4–7 steps. 1) Tap the “How it works” button below the page title. 2) Use Next / Back or the arrow keys; Esc ends the tour. 3) On your first visit Lotwise asks once whether you want the tour – you can say no.",
+      "de": "Jede Hauptseite hat eine kurze Tour mit 4–7 Schritten. 1) Tippe unter dem Seitentitel auf den Button „So funktioniert’s“. 2) Mit Weiter / Zurück oder den Pfeiltasten blätterst du; Esc beendet die Tour. 3) Beim ersten Besuch fragt Lotwise einmal, ob du die Tour möchtest – du kannst ablehnen.",
+      "tr": "Her ana sayfada 4–7 adımlık kısa bir tur var. 1) Sayfa başlığının altındaki “Nasıl çalışır” düğmesine dokunun. 2) İleri / Geri veya ok tuşlarıyla ilerleyin; Esc turu bitirir. 3) İlk ziyaretinizde Lotwise turu isteyip istemediğinizi bir kez sorar – hayır diyebilirsiniz.",
+      "ar": "لكل صفحة رئيسية جولة قصيرة من 4–7 خطوات. 1) اضغط زر «كيف يعمل» تحت عنوان الصفحة. 2) استخدم التالي / السابق أو مفاتيح الأسهم؛ Esc ينهي الجولة. 3) في زيارتك الأولى يسألك Lotwise مرة واحدة إن كنت تريد الجولة – يمكنك الرفض.",
+      "es": "Cada página principal tiene un recorrido corto de 4–7 pasos. 1) Toca el botón «Cómo funciona» debajo del título de la página. 2) Usa Siguiente / Atrás o las flechas; Esc termina el recorrido. 3) En tu primera visita Lotwise pregunta una vez si quieres el recorrido; puedes decir que no.",
+      "ru": "На каждой главной странице есть короткий тур из 4–7 шагов. 1) Нажмите кнопку «Как это работает» под заголовком страницы. 2) Листайте кнопками Далее / Назад или стрелками; Esc завершает тур. 3) При первом визите Lotwise один раз спросит, нужен ли тур – можно отказаться.",
+      "pt": "Cada página principal tem um tour curto de 4–7 passos. 1) Toque no botão «Como funciona» abaixo do título da página. 2) Use Próximo / Voltar ou as setas; Esc encerra o tour. 3) Na primeira visita o Lotwise pergunta uma vez se você quer o tour; você pode recusar."
+    },
+    "keywords": {
+      "en": [
+        "tour",
+        "guided tour",
+        "walkthrough",
+        "introduction",
+        "onboarding"
+      ],
+      "de": [
+        "tour",
+        "geführte tour",
+        "einführung",
+        "rundgang"
+      ],
+      "tr": [
+        "tur",
+        "rehberli tur",
+        "tanıtım"
+      ],
+      "ar": [
+        "جولة",
+        "شرح"
+      ],
+      "es": [
+        "recorrido",
+        "tour",
+        "introducción"
+      ],
+      "ru": [
+        "тур",
+        "обучение",
+        "знакомство"
+      ],
+      "pt": [
+        "tour",
+        "introdução",
+        "passo a passo"
+      ]
+    },
+    "link": {
+      "path": "/trade/?tour=1",
+      "label": {
+        "en": "Start the Practice tour",
+        "de": "Üben-Tour starten",
+        "tr": "Pratik turunu başlat",
+        "ar": "ابدأ جولة التدريب",
+        "es": "Iniciar el recorrido de Práctica",
+        "ru": "Начать тур по Практике",
+        "pt": "Iniciar o tour da Prática"
+      }
+    },
+    "related": [
+      "what-is-lotwise"
+    ]
+  },
+  {
+    "id": "my-data",
+    "q": {
+      "en": "How do I back up or move all my data?",
+      "de": "Wie sichere oder übertrage ich alle meine Daten?",
+      "tr": "Tüm verilerimi nasıl yedeklerim veya taşırım?",
+      "ar": "كيف أنسخ احتياطياً أو أنقل كل بياناتي؟",
+      "es": "¿Cómo hago copia o traslado de todos mis datos?",
+      "ru": "Как сохранить или перенести все мои данные?",
+      "pt": "Como faço backup ou levo todos os meus dados?"
+    },
+    "a": {
+      "en": "All Lotwise data lives only in this browser. 1) Open “My data” (the button at the top). 2) Tap “Export everything (one file)” – you get one file with journal, practice, learning progress, plan, drawings and settings. 3) On another device open “My data” → “Import file” and pick that file. Lotwise reminds you every 14 days to make a backup.",
+      "de": "Alle Lotwise-Daten liegen nur in diesem Browser. 1) Öffne „Meine Daten“ (Button oben). 2) Tippe „Alles exportieren (eine Datei)“ – du bekommst eine Datei mit Journal, Üben, Lernfortschritt, Plan, Zeichnungen und Einstellungen. 3) Auf einem anderen Gerät „Meine Daten“ → „Datei importieren“ öffnen und die Datei wählen. Lotwise erinnert dich alle 14 Tage an ein Backup.",
+      "tr": "Tüm Lotwise verileri yalnızca bu tarayıcıda durur. 1) “Verilerim”i açın (üstteki düğme). 2) “Her şeyi dışa aktar (tek dosya)”a dokunun – günlük, pratik, öğrenme ilerlemesi, plan, çizimler ve ayarlar tek dosyada gelir. 3) Başka bir cihazda “Verilerim” → “Dosya içe aktar”ı açıp dosyayı seçin. Lotwise her 14 günde bir yedek hatırlatır.",
+      "ar": "كل بيانات Lotwise موجودة في هذا المتصفح فقط. 1) افتح «بياناتي» (الزر في الأعلى). 2) اضغط «صدّر كل شيء (ملف واحد)» – تحصل على ملف واحد فيه السجل والتدريب وتقدّم التعلّم والخطة والرسومات والإعدادات. 3) على جهاز آخر افتح «بياناتي» ← «استورد ملفًا» واختر الملف. يذكّرك Lotwise كل 14 يوماً بعمل نسخة احتياطية.",
+      "es": "Todos los datos de Lotwise están solo en este navegador. 1) Abre «Mis datos» (botón de arriba). 2) Toca «Exportar todo (un archivo)»: obtienes un archivo con diario, práctica, progreso, plan, dibujos y ajustes. 3) En otro dispositivo abre «Mis datos» → «Importar archivo» y elige el archivo. Lotwise te recuerda cada 14 días hacer una copia.",
+      "ru": "Все данные Lotwise хранятся только в этом браузере. 1) Откройте «Мои данные» (кнопка вверху). 2) Нажмите «Экспортировать всё (один файл)» – вы получите один файл с журналом, практикой, прогрессом обучения, планом, рисунками и настройками. 3) На другом устройстве откройте «Мои данные» → «Импортировать файл» и выберите файл. Lotwise напоминает о резервной копии каждые 14 дней.",
+      "pt": "Todos os dados do Lotwise ficam só neste navegador. 1) Abra «Meus dados» (botão no topo). 2) Toque em «Exportar tudo (um arquivo)»: você recebe um arquivo com diário, prática, progresso, plano, desenhos e ajustes. 3) Em outro aparelho abra «Meus dados» → «Importar arquivo» e escolha o arquivo. O Lotwise lembra a cada 14 dias de fazer backup."
+    },
+    "keywords": {
+      "en": [
+        "backup",
+        "export",
+        "my data",
+        "move data",
+        "new device",
+        "restore",
+        "back up",
+        "all my data",
+        "save my data"
+      ],
+      "de": [
+        "backup",
+        "sichern",
+        "exportieren",
+        "meine daten",
+        "neues gerät",
+        "übertragen",
+        "alle daten",
+        "daten sichern"
+      ],
+      "tr": [
+        "yedek",
+        "dışa aktar",
+        "verilerim",
+        "yeni cihaz",
+        "taşı",
+        "tüm veriler",
+        "verileri yedekle"
+      ],
+      "ar": [
+        "نسخة احتياطية",
+        "تصدير",
+        "بياناتي"
+      ],
+      "es": [
+        "copia",
+        "exportar",
+        "mis datos",
+        "nuevo dispositivo"
+      ],
+      "ru": [
+        "резервная копия",
+        "экспорт",
+        "мои данные"
+      ],
+      "pt": [
+        "backup",
+        "exportar",
+        "meus dados",
+        "novo aparelho"
+      ]
+    },
+    "link": {
+      "path": "/#my-data",
+      "label": {
+        "en": "Open My data",
+        "de": "Meine Daten öffnen",
+        "tr": "Verilerimi aç",
+        "ar": "افتح بياناتي",
+        "es": "Abrir Mis datos",
+        "ru": "Открыть Мои данные",
+        "pt": "Abrir Meus dados"
+      }
+    },
+    "related": [
+      "privacy-local"
+    ]
+  },
+  {
+    "id": "sample-data",
+    "q": {
+      "en": "What is sample data and how do I remove it?",
+      "de": "Was sind Beispieldaten und wie entferne ich sie?",
+      "tr": "Örnek veriler nedir, nasıl kaldırırım?",
+      "ar": "ما هي البيانات التجريبية وكيف أحذفها؟",
+      "es": "¿Qué son los datos de ejemplo y cómo los quito?",
+      "ru": "Что такое примерные данные и как их удалить?",
+      "pt": "O que são dados de exemplo e como removo?"
+    },
+    "a": {
+      "en": "Sample data are invented trades so you can see how statistics and reviews look before you have your own. 1) On an empty Journal, Practice, Pro or Teacher page tap “Load sample data”. 2) A yellow banner shows that you are looking at examples. 3) Tap “Remove sample data” – all examples are gone in one click. They are stored separately and never mix with your real trades or backups.",
+      "de": "Beispieldaten sind erfundene Trades, damit du siehst, wie Statistik und Rückblick aussehen, bevor du eigene hast. 1) Auf einer leeren Journal-, Üben-, Pro- oder Teacher-Seite „Beispieldaten laden“ tippen. 2) Ein gelbes Banner zeigt, dass du Beispiele siehst. 3) „Beispieldaten entfernen“ tippen – alle Beispiele sind mit einem Klick weg. Sie liegen getrennt und mischen sich nie mit echten Trades oder Backups.",
+      "tr": "Örnek veriler, kendi verileriniz olmadan istatistik ve değerlendirmenin nasıl göründüğünü görmeniz için uydurulmuş işlemlerdir. 1) Boş bir Günlük, Pratik, Pro veya Teacher sayfasında “Örnek verileri yükle”ye dokunun. 2) Sarı bir şerit örneklere baktığınızı gösterir. 3) “Örnek verileri kaldır”a dokunun – tüm örnekler tek tıkla silinir. Ayrı saklanır, gerçek işlemlerinize veya yedeklerinize asla karışmaz.",
+      "ar": "البيانات التجريبية صفقات مختلَقة لترى شكل الإحصاءات والمراجعة قبل أن تكون لديك بياناتك. 1) في صفحة سجل أو تدريب أو Pro أو Teacher فارغة اضغط «حمّل بيانات تجريبية». 2) يظهر شريط أصفر يوضح أنك ترى أمثلة. 3) اضغط «أزل البيانات التجريبية» – تُحذف كل الأمثلة بنقرة واحدة. تُحفظ منفصلة ولا تختلط أبداً بصفقاتك الحقيقية أو النسخ الاحتياطية.",
+      "es": "Los datos de ejemplo son operaciones inventadas para ver cómo lucen las estadísticas y la revisión antes de tener las tuyas. 1) En una página vacía de Diario, Práctica, Pro o Teacher toca «Cargar datos de ejemplo». 2) Un aviso amarillo indica que ves ejemplos. 3) Toca «Quitar datos de ejemplo»: todo desaparece con un clic. Se guardan aparte y nunca se mezclan con tus operaciones reales ni con copias.",
+      "ru": "Примерные данные – выдуманные сделки, чтобы увидеть статистику и обзор до появления своих. 1) На пустой странице Журнала, Практики, Pro или Teacher нажмите «Загрузить пример данных». 2) Жёлтая полоса показывает, что вы смотрите примеры. 3) Нажмите «Удалить пример данных» – всё исчезнет одним нажатием. Они хранятся отдельно и никогда не смешиваются с реальными сделками и копиями.",
+      "pt": "Dados de exemplo são operações inventadas para você ver como ficam estatísticas e revisão antes de ter as suas. 1) Numa página vazia de Diário, Prática, Pro ou Teacher toque em «Carregar dados de exemplo». 2) Uma faixa amarela mostra que são exemplos. 3) Toque em «Remover dados de exemplo»: tudo some com um clique. Ficam separados e nunca se misturam com operações reais ou backups."
+    },
+    "keywords": {
+      "en": [
+        "sample",
+        "example data",
+        "demo",
+        "remove sample"
+      ],
+      "de": [
+        "beispieldaten",
+        "beispiel",
+        "demo",
+        "entfernen"
+      ],
+      "tr": [
+        "örnek veri",
+        "örnek",
+        "demo",
+        "kaldır"
+      ],
+      "ar": [
+        "بيانات تجريبية",
+        "مثال"
+      ],
+      "es": [
+        "datos de ejemplo",
+        "ejemplo",
+        "demo"
+      ],
+      "ru": [
+        "примеры",
+        "пример",
+        "демо"
+      ],
+      "pt": [
+        "dados de exemplo",
+        "exemplo",
+        "demo"
+      ]
+    },
+    "link": {
+      "path": "/journal/",
+      "label": {
+        "en": "Open Journal",
+        "de": "Journal öffnen",
+        "tr": "Günlüğü aç",
+        "ar": "افتح السجل",
+        "es": "Abrir Diario",
+        "ru": "Открыть Журнал",
+        "pt": "Abrir Diário"
+      }
+    },
+    "related": [
+      "journal-why"
+    ]
+  },
+  {
+    "id": "weekly-review",
+    "q": {
+      "en": "How does the weekly review work?",
+      "de": "Wie funktioniert der Wochenrückblick?",
+      "tr": "Haftalık değerlendirme nasıl çalışır?",
+      "ar": "كيف تعمل المراجعة الأسبوعية؟",
+      "es": "¿Cómo funciona la revisión semanal?",
+      "ru": "Как работает недельный обзор?",
+      "pt": "Como funciona a revisão semanal?"
+    },
+    "a": {
+      "en": "1) Open Journal → Weekly review. 2) See your week: number of trades, sum in R (result as multiple of your risk), rule breaks, best and worst trade, and on how many days you kept your daily limit. 3) Write one sentence under “What do I take away?” and save. After a weekend with trades, a short note reminds you once.",
+      "de": "1) Öffne Journal → Wochenrückblick. 2) Sieh deine Woche: Anzahl Trades, Summe in R (Ergebnis als Vielfaches deines Risikos), Regelbrüche, bester und schlechtester Trade und an wie vielen Tagen du dein Tageslimit gehalten hast. 3) Schreib einen Satz unter „Was nehme ich mit?“ und speichere. Nach einem Wochenende mit Trades erinnert dich ein kurzer Hinweis einmal.",
+      "tr": "1) Günlük → Haftalık değerlendirme'yi açın. 2) Haftanızı görün: işlem sayısı, R cinsinden toplam (riskinizin katı olarak sonuç), kural ihlalleri, en iyi ve en kötü işlem ve günlük limitinizi kaç gün koruduğunuz. 3) “Bundan ne çıkarıyorum?” altına bir cümle yazıp kaydedin. İşlemli bir hafta sonundan sonra kısa bir not sizi bir kez hatırlatır.",
+      "ar": "1) افتح السجل ← المراجعة الأسبوعية. 2) شاهد أسبوعك: عدد الصفقات، المجموع بوحدة R (النتيجة كمضاعف لمخاطرتك)، كسر القواعد، أفضل وأسوأ صفقة، وفي كم يوماً التزمت بحدّك اليومي. 3) اكتب جملة تحت «ماذا أستخلص؟» واحفظ. بعد عطلة أسبوعية فيها صفقات يذكّرك تنبيه قصير مرة واحدة.",
+      "es": "1) Abre Diario → Revisión semanal. 2) Mira tu semana: número de operaciones, suma en R (resultado como múltiplo de tu riesgo), reglas rotas, mejor y peor operación y cuántos días respetaste tu límite diario. 3) Escribe una frase en «¿Qué me llevo?» y guarda. Tras un fin de semana con operaciones, un aviso corto te lo recuerda una vez.",
+      "ru": "1) Откройте Журнал → Недельный обзор. 2) Смотрите неделю: число сделок, сумма в R (результат в долях риска), нарушения правил, лучшая и худшая сделка и сколько дней вы соблюдали дневной лимит. 3) Напишите одно предложение в «Какой вывод я делаю?» и сохраните. После выходных со сделками короткое уведомление напомнит один раз.",
+      "pt": "1) Abra Diário → Revisão semanal. 2) Veja sua semana: número de operações, soma em R (resultado como múltiplo do seu risco), regras quebradas, melhor e pior operação e em quantos dias você respeitou o limite diário. 3) Escreva uma frase em «O que eu levo disso?» e salve. Depois de um fim de semana com operações, um aviso curto lembra uma vez."
+    },
+    "keywords": {
+      "en": [
+        "weekly review",
+        "week",
+        "review",
+        "take away"
+      ],
+      "de": [
+        "wochenrückblick",
+        "woche",
+        "rückblick",
+        "mitnehmen"
+      ],
+      "tr": [
+        "haftalık değerlendirme",
+        "hafta",
+        "değerlendirme"
+      ],
+      "ar": [
+        "مراجعة أسبوعية",
+        "أسبوع"
+      ],
+      "es": [
+        "revisión semanal",
+        "semana",
+        "revisión"
+      ],
+      "ru": [
+        "недельный обзор",
+        "неделя",
+        "обзор"
+      ],
+      "pt": [
+        "revisão semanal",
+        "semana",
+        "revisão"
+      ]
+    },
+    "link": {
+      "path": "/journal/#review",
+      "label": {
+        "en": "Open weekly review",
+        "de": "Wochenrückblick öffnen",
+        "tr": "Haftalık değerlendirmeyi aç",
+        "ar": "افتح المراجعة الأسبوعية",
+        "es": "Abrir revisión semanal",
+        "ru": "Открыть недельный обзор",
+        "pt": "Abrir revisão semanal"
+      }
+    },
+    "related": [
+      "journal-why",
+      "insights"
+    ]
+  },
+  {
+    "id": "insights",
+    "q": {
+      "en": "What are the insights in my statistics?",
+      "de": "Was sind die Auffälligkeiten in meiner Statistik?",
+      "tr": "İstatistiklerimdeki bulgular nedir?",
+      "ar": "ما هي الملاحظات في إحصاءاتي؟",
+      "es": "¿Qué son las observaciones en mis estadísticas?",
+      "ru": "Что за наблюдения в моей статистике?",
+      "pt": "O que são as observações nas minhas estatísticas?"
+    },
+    "a": {
+      "en": "Insights describe patterns in your own closed journal trades – they are not advice. 1) Log at least 10 trades with a result. 2) Open Journal → Statistics. 3) Read lines like “With the rule break ‘moved stop’ your average was −0.8 R (4 trades), without +0.3 R (20 trades)”. Every line shows how many trades it is based on; small numbers can be chance.",
+      "de": "Auffälligkeiten beschreiben Muster in deinen eigenen abgeschlossenen Journal-Trades – sie sind keine Empfehlung. 1) Trage mindestens 10 Trades mit Ergebnis ein. 2) Öffne Journal → Statistik. 3) Lies Zeilen wie „Mit dem Regelbruch ‚Stop verschoben‘ lag dein Schnitt bei −0,8 R (4 Trades), ohne bei +0,3 R (20 Trades)“. Jede Zeile zeigt, auf wie vielen Trades sie beruht; kleine Zahlen können Zufall sein.",
+      "tr": "Bulgular, kendi kapanmış günlük işlemlerinizdeki örüntüleri tanımlar – tavsiye değildir. 1) Sonucu olan en az 10 işlem girin. 2) Günlük → İstatistik'i açın. 3) “‘Stop kaydırıldı’ kural ihlaliyle ortalamanız −0,8 R (4 işlem), ihlalsiz +0,3 R (20 işlem)” gibi satırları okuyun. Her satır kaç işleme dayandığını gösterir; küçük sayılar tesadüf olabilir.",
+      "ar": "تصف الملاحظات أنماطاً في صفقاتك المغلقة في السجل – وليست نصيحة. 1) سجّل 10 صفقات على الأقل مع النتيجة. 2) افتح السجل ← الإحصاءات. 3) اقرأ أسطراً مثل «مع كسر القاعدة ‹تحريك الستوب› كان متوسطك ‎−0.8 R (4 صفقات)، وبدونه ‎+0.3 R (20 صفقة)». كل سطر يبيّن عدد الصفقات التي يستند إليها؛ الأعداد الصغيرة قد تكون صدفة.",
+      "es": "Las observaciones describen patrones en tus propias operaciones cerradas del diario; no son consejos. 1) Registra al menos 10 operaciones con resultado. 2) Abre Diario → Estadísticas. 3) Lee líneas como «Con la regla rota ‹stop movido› tu media fue −0,8 R (4 operaciones), sin ella +0,3 R (20 operaciones)». Cada línea muestra en cuántas operaciones se basa; los números pequeños pueden ser azar.",
+      "ru": "Наблюдения описывают закономерности в ваших закрытых сделках журнала – это не советы. 1) Внесите не меньше 10 сделок с результатом. 2) Откройте Журнал → Статистика. 3) Читайте строки вроде «С нарушением ‹сдвинут стоп› среднее −0,8 R (4 сделки), без него +0,3 R (20 сделок)». Каждая строка показывает, на скольких сделках основана; малые числа могут быть случайностью.",
+      "pt": "As observações descrevem padrões nas suas próprias operações fechadas do diário; não são conselhos. 1) Registre pelo menos 10 operações com resultado. 2) Abra Diário → Estatísticas. 3) Leia linhas como «Com a regra quebrada ‹stop movido› sua média foi −0,8 R (4 operações), sem ela +0,3 R (20 operações)». Cada linha mostra em quantas operações se baseia; números pequenos podem ser acaso."
+    },
+    "keywords": {
+      "en": [
+        "insights",
+        "statistics",
+        "patterns",
+        "rule break",
+        "average r"
+      ],
+      "de": [
+        "auffälligkeiten",
+        "statistik",
+        "muster",
+        "regelbruch"
+      ],
+      "tr": [
+        "bulgular",
+        "istatistik",
+        "örüntü",
+        "kural ihlali"
+      ],
+      "ar": [
+        "ملاحظات",
+        "إحصاءات",
+        "أنماط"
+      ],
+      "es": [
+        "observaciones",
+        "estadísticas",
+        "patrones"
+      ],
+      "ru": [
+        "наблюдения",
+        "статистика",
+        "закономерности"
+      ],
+      "pt": [
+        "observações",
+        "estatísticas",
+        "padrões"
+      ]
+    },
+    "link": {
+      "path": "/journal/#stats",
+      "label": {
+        "en": "Open statistics",
+        "de": "Statistik öffnen",
+        "tr": "İstatistikleri aç",
+        "ar": "افتح الإحصاءات",
+        "es": "Abrir estadísticas",
+        "ru": "Открыть статистику",
+        "pt": "Abrir estatísticas"
+      }
+    },
+    "related": [
+      "weekly-review",
+      "journal-why"
+    ]
+  },
+  {
+    "id": "global-search",
+    "q": {
+      "en": "How do I search Lotwise?",
+      "de": "Wie durchsuche ich Lotwise?",
+      "tr": "Lotwise'da nasıl arama yaparım?",
+      "ar": "كيف أبحث في Lotwise؟",
+      "es": "¿Cómo busco en Lotwise?",
+      "ru": "Как искать в Lotwise?",
+      "pt": "Como pesquiso no Lotwise?"
+    },
+    "a": {
+      "en": "1) Press “/” on the keyboard or tap the magnifier at the top of any page. 2) Type a word, for example “funding” or “FVG”. 3) Results are grouped into pages, features, Learn chapters and lexicon terms – pick one with the arrow keys and Enter, or tap it. The search runs on your device.",
+      "de": "1) Drücke „/“ auf der Tastatur oder tippe oben auf einer Seite auf die Lupe. 2) Gib ein Wort ein, zum Beispiel „Funding“ oder „FVG“. 3) Die Treffer sind nach Seiten, Funktionen, Lernkapiteln und Lexikon-Begriffen gruppiert – wähle mit Pfeiltasten und Enter oder tippe. Die Suche läuft auf deinem Gerät.",
+      "tr": "1) Klavyede “/” tuşuna basın veya herhangi bir sayfanın üstündeki büyütece dokunun. 2) Bir kelime yazın, örneğin “funding” veya “FVG”. 3) Sonuçlar sayfalar, özellikler, Öğren bölümleri ve sözlük terimleri olarak gruplanır – ok tuşları ve Enter ile seçin ya da dokunun. Arama cihazınızda çalışır.",
+      "ar": "1) اضغط «/» على لوحة المفاتيح أو المس العدسة أعلى أي صفحة. 2) اكتب كلمة، مثل «funding» أو «FVG». 3) تُجمَّع النتائج إلى صفحات وميزات وفصول تعلّم ومصطلحات القاموس – اختر بالأسهم وEnter أو المس النتيجة. يعمل البحث على جهازك.",
+      "es": "1) Pulsa «/» en el teclado o toca la lupa arriba en cualquier página. 2) Escribe una palabra, por ejemplo «funding» o «FVG». 3) Los resultados se agrupan en páginas, funciones, capítulos de Aprender y términos del glosario; elige con flechas y Enter o tócalo. La búsqueda funciona en tu dispositivo.",
+      "ru": "1) Нажмите «/» на клавиатуре или лупу вверху любой страницы. 2) Введите слово, например «funding» или «FVG». 3) Результаты сгруппированы: страницы, функции, главы обучения и термины словаря – выберите стрелками и Enter или нажмите. Поиск работает на вашем устройстве.",
+      "pt": "1) Pressione «/» no teclado ou toque na lupa no topo de qualquer página. 2) Digite uma palavra, por exemplo «funding» ou «FVG». 3) Os resultados são agrupados em páginas, funções, capítulos do Aprender e termos do glossário; escolha com as setas e Enter ou toque. A busca roda no seu aparelho."
+    },
+    "keywords": {
+      "en": [
+        "search",
+        "find",
+        "magnifier",
+        "lookup"
+      ],
+      "de": [
+        "suche",
+        "suchen",
+        "finden",
+        "lupe"
+      ],
+      "tr": [
+        "ara",
+        "arama",
+        "bul",
+        "büyüteç"
+      ],
+      "ar": [
+        "بحث",
+        "ابحث"
+      ],
+      "es": [
+        "buscar",
+        "búsqueda",
+        "lupa"
+      ],
+      "ru": [
+        "поиск",
+        "искать",
+        "найти"
+      ],
+      "pt": [
+        "pesquisar",
+        "busca",
+        "lupa"
+      ]
+    },
+    "link": {
+      "path": "/learn/",
+      "label": {
+        "en": "Open Learn",
+        "de": "Lernen öffnen",
+        "tr": "Öğren'i aç",
+        "ar": "افتح التعلّم",
+        "es": "Abrir Aprender",
+        "ru": "Открыть Обучение",
+        "pt": "Abrir Aprender"
+      }
+    },
+    "related": [
+      "what-is-lotwise"
+    ]
+  },
+  {
+    "id": "connect-features",
+    "q": {
+      "en": "How do calculator, Practice and Journal work together?",
+      "de": "Wie hängen Rechner, Üben und Journal zusammen?",
+      "tr": "Hesaplayıcı, Pratik ve Günlük birlikte nasıl çalışır?",
+      "ar": "كيف تعمل الحاسبة والتدريب والسجل معاً؟",
+      "es": "¿Cómo se conectan calculadora, Práctica y Diario?",
+      "ru": "Как связаны калькулятор, Практика и Журнал?",
+      "pt": "Como calculadora, Prática e Diário se conectam?"
+    },
+    "a": {
+      "en": "1) Plan a trade in the calculator and tap “Open in Practice” – market, side, stop, take-profit and size are filled in. 2) Or tap “Add to journal” to keep the plan. 3) After a practice trade closes, use “To journal” in the trade list – it is saved with the source “Practice”, and the Journal can filter Real / Practice. 4) In the Journal, “View in Replay” opens the chart at the entry time with entry, stop and exit marked.",
+      "de": "1) Plane einen Trade im Rechner und tippe „Im Üben öffnen“ – Markt, Richtung, Stop, Take-Profit und Größe sind ausgefüllt. 2) Oder tippe „Ins Journal“, um den Plan zu behalten. 3) Nach einem geschlossenen Übungs-Trade nutze „Ins Journal“ in der Trade-Liste – er wird mit der Quelle „Übung“ gespeichert, und das Journal filtert Echt / Üben. 4) Im Journal öffnet „Im Replay ansehen“ den Chart zur Einstiegszeit mit markiertem Entry, Stop und Exit.",
+      "tr": "1) Hesaplayıcıda bir işlem planlayın ve “Pratikte aç”ye dokunun – piyasa, yön, stop, take-profit ve büyüklük doldurulur. 2) Ya da planı saklamak için “Günlüğe ekle”e dokunun. 3) Bir pratik işlemi kapandıktan sonra işlem listesinde “Günlüğe”yi kullanın – “Pratik” kaynağıyla kaydedilir ve Günlük Gerçek / Pratik diye filtreler. 4) Günlükte “Replay'de gör”, grafiği giriş zamanında giriş, stop ve çıkış işaretli açar.",
+      "ar": "1) خطّط لصفقة في الحاسبة واضغط «افتح في التدريب» – يُملأ السوق والاتجاه والستوب وTake-Profit والحجم. 2) أو اضغط «أضف إلى اليومية» للاحتفاظ بالخطة. 3) بعد إغلاق صفقة تدريب استخدم «إلى اليومية» في قائمة الصفقات – تُحفظ بالمصدر «تدريب»، ويمكن للسجل التصفية حقيقي / تدريب. 4) في السجل يفتح «اعرض في Replay» الرسم عند وقت الدخول مع تعليم الدخول والستوب والخروج.",
+      "es": "1) Planifica una operación en la calculadora y toca «Abrir en Práctica»: mercado, dirección, stop, take-profit y tamaño se rellenan. 2) O toca «Añadir al diario» para conservar el plan. 3) Tras cerrar una operación de práctica usa «Al diario» en la lista: se guarda con la fuente «Práctica» y el Diario filtra Real / Práctica. 4) En el Diario, «Ver en Replay» abre el gráfico en la hora de entrada con entrada, stop y salida marcados.",
+      "ru": "1) Спланируйте сделку в калькуляторе и нажмите «Открыть в практике» – рынок, направление, стоп, тейк-профит и размер заполнятся. 2) Или нажмите «В журнал», чтобы сохранить план. 3) После закрытия учебной сделки нажмите «В журнал» в списке – она сохранится с источником «Практика», а Журнал фильтрует Реальные / Практика. 4) В Журнале «Смотреть в Replay» открывает график на времени входа с отмеченными входом, стопом и выходом.",
+      "pt": "1) Planeje uma operação na calculadora e toque em «Abrir na Prática»: mercado, direção, stop, take-profit e tamanho são preenchidos. 2) Ou toque em «Adicionar ao diário» para guardar o plano. 3) Depois de fechar uma operação de prática use «Para o diário» na lista: ela é salva com a fonte «Prática» e o Diário filtra Real / Prática. 4) No Diário, «Ver no Replay» abre o gráfico no horário de entrada com entrada, stop e saída marcados."
+    },
+    "keywords": {
+      "en": [
+        "try in practice",
+        "save to journal",
+        "connect",
+        "replay from journal",
+        "real or practice"
+      ],
+      "de": [
+        "im üben ausprobieren",
+        "ins journal",
+        "verbinden",
+        "replay aus journal",
+        "echt oder üben"
+      ],
+      "tr": [
+        "pratikte dene",
+        "günlüğe kaydet",
+        "bağla"
+      ],
+      "ar": [
+        "جرّب في التدريب",
+        "احفظ في السجل"
+      ],
+      "es": [
+        "probar en práctica",
+        "guardar en el diario"
+      ],
+      "ru": [
+        "попробовать в практике",
+        "сохранить в журнал"
+      ],
+      "pt": [
+        "testar na prática",
+        "salvar no diário"
+      ]
+    },
+    "link": {
+      "path": "/",
+      "label": {
+        "en": "Open calculator",
+        "de": "Rechner öffnen",
+        "tr": "Hesaplayıcıyı aç",
+        "ar": "افتح الحاسبة",
+        "es": "Abrir calculadora",
+        "ru": "Открыть калькулятор",
+        "pt": "Abrir calculadora"
+      }
+    },
+    "related": [
+      "replay-practice",
+      "journal-why"
+    ]
   }
 ];
