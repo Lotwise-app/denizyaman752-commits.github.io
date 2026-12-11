@@ -113,8 +113,6 @@ html[dir="rtl"] .kn-wout dd{text-align:end}
 .kn-q.is-wrong [data-verdict]{color:var(--lw-red-soft)}
 .kn-score{margin:0;font-weight:700;color:var(--lw-white)}
 
-/* term popovers (calculator, brokers, trade, journal) */
-.lw-term{display:inline-flex;align-items:center;gap:4px;min-height:28px;padding:2px 9px;border-radius:999px;border:1px solid var(--lw-border);background:var(--lw-surface-2);color:var(--lw-green-soft);font:600 13px var(--lw-font);cursor:pointer}
 
 @media (max-width:640px){
   .card{padding:16px}

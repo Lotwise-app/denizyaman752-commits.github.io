@@ -85,6 +85,7 @@ footer a{color:var(--ink)}
   <h1 data-i18n="title">Brokers &amp; exchanges</h1>
   <p class="lead" data-i18n="lead">Which providers work in Lotwise, and how well – straight from our automated tests. Crypto exchanges are connected live. CFD and forex brokers are profiles with neutral reference prices.</p>
   <p class="notice" id="notAffiliated" data-i18n="noteText">Lotwise is not affiliated with any broker or exchange. No real orders, no account access, no API keys – everything stays in your browser.</p>
+  <div data-lw-terms="spread,commission,lot,margin,swap"></div>
   <p class="cta"><a href="../calculator/#cfd" data-i18n="ctaCalc">Open the CFD calculator →</a><a href="../trade/?from=calc&amp;ex=icmarkets&amp;sym=EURUSD" data-i18n="ctaTrade">Practise CFDs with virtual money →</a></p>
 
   <section id="compat" aria-labelledby="compatTitle">
@@ -463,6 +464,8 @@ document.querySelectorAll("[data-i18n]").forEach(el => { el.textContent = t(el.d
 <script src="../lotwise-pwa.js"></script>
 <script src="../lotwise-native.js"></script>
 <script src="../lotwise-config.js"></script>
+<script src="../knowledge-terms.js"></script>
+<script src="../lotwise-terms.js"></script>
 <script src="../help-data.js"></script>
 <script src="../lotwise-chat.js"></script>
 <script src="../lotwise-help.js"></script>

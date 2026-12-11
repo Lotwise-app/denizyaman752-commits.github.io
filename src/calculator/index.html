@@ -180,6 +180,7 @@ button.group{display:flex;align-items:center;gap:8px;width:100%;background:none;
 </style>
 <main class="wrap">
   <ol class="steps"><li data-i18n="s1">Choose pair and account size</li><li data-i18n="s2">Set risk in % or USDT</li><li data-i18n="s3">Enter entry and stop-loss</li><li data-i18n="s4">Read off position size</li></ol>
+  <div data-lw-terms="pip,stopLoss,leverage,margin,lot,contractSize,rr,positionSize"></div>
   <div class="tabs" role="tablist" aria-label="Calculator" data-i18n-aria="tabsAria">
     <button role="tab" id="tab_ps" aria-controls="panel" data-tab="ps" aria-selected="true" tabindex="0" data-i18n="tabPs">Position size + R:R</button>
     <button role="tab" id="tab_pnl" aria-controls="panel" data-tab="pnl" aria-selected="false" tabindex="-1" data-i18n="tabPnl">Trade PnL</button>
@@ -2911,6 +2912,8 @@ else if (location.hash === "#cfd") { const cb = document.getElementById("tab_cfd
 <script src="../lotwise-pwa.js"></script>
 <script src="../lotwise-native.js"></script>
 <script src="../lotwise-config.js"></script>
+<script src="../knowledge-terms.js"></script>
+<script src="../lotwise-terms.js"></script>
 <script src="../help-data.js"></script>
 <script src="../lotwise-chat.js"></script>
 <script src="../lotwise-help.js"></script>

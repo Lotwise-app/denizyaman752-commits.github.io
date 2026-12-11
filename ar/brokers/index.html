@@ -85,7 +85,7 @@ footer a{color:var(--ink)}
 <link rel="stylesheet" href="../../lotwise-fonts.css?v=1181694d">
 <link rel="stylesheet" href="../../lotwise-rtl.css?v=b9464d18">
 <link rel="stylesheet" href="../../lotwise-chrome.css?v=2f11cffe">
-<link rel="stylesheet" href="../../lotwise-theme.css?v=b316b0c2">
+<link rel="stylesheet" href="../../lotwise-theme.css?v=e3eb3124">
 <style>.lang-select{appearance:none;background:var(--panel2,#1B2420);border:1px solid var(--line,#2A3630);border-radius:8px;color:var(--ink,#E4E8E5);padding:6px 28px 6px 10px;font:600 13px/1.2 Inter,system-ui,sans-serif;min-height:36px;cursor:pointer}.lang{background:transparent;border:0;padding:0}.visually-hidden{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);border:0}</style>
 </head>
 <body>
@@ -96,6 +96,7 @@ footer a{color:var(--ink)}
   <h1 data-i18n="title">الوسطاء والمنصات</h1>
   <p class="lead" data-i18n="lead">أي المزوّدين يعملون في Lotwise ومدى جودتهم – مباشرة من اختباراتنا الآلية. منصات العملات الرقمية متصلة مباشرة. وسطاء العقود مقابل الفروقات والفوركس هم ملفات تعريف بأسعار مرجعية محايدة.</p>
   <p class="notice" id="notAffiliated" data-i18n="noteText">Lotwise غير تابع لأي وسيط أو منصة. لا أوامر حقيقية، ولا وصول إلى الحسابات، ولا مفاتيح API – كل شيء يبقى في متصفحك.</p>
+  <div data-lw-terms="spread,commission,lot,margin,swap"></div>
   <p class="cta"><a href="../calculator/#cfd" data-i18n="ctaCalc">افتح حاسبة العقود مقابل الفروقات ←</a><a href="../trade/?from=calc&amp;ex=icmarkets&amp;sym=EURUSD" data-i18n="ctaTrade">تدرّب على العقود مقابل الفروقات بأموال افتراضية ←</a></p>
 
   <section id="compat" aria-labelledby="compatTitle">
@@ -480,6 +481,8 @@ document.querySelectorAll("[data-i18n]").forEach((el) => {
 <script src="../../lotwise-pwa.js?v=8275d8f0"></script>
 <script src="../../lotwise-native.js?v=2638d06c"></script>
 <script src="../../lotwise-config.js?v=f416a5ed"></script>
+<script src="../../knowledge-terms.js?v=508a957c"></script>
+<script src="../../lotwise-terms.js?v=2b1fe94e"></script>
 <script src="../../help-data.js?v=882b3406"></script>
 <script src="../../lotwise-chat.js?v=a4fbc3a9"></script>
 <script src="../../lotwise-help.js?v=b76e9cbc"></script>

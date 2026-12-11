@@ -271,3 +271,48 @@ footer a:hover { color: var(--lw-green-soft); }
 .lw-trustnav a { display: inline-flex; align-items: center; min-height: 40px; padding: 0 12px; border: 1px solid var(--lw-border); border-radius: 10px; color: var(--lw-text); font-size: 14px; font-weight: 600; text-decoration: none; }
 .lw-trustnav a:hover { border-color: var(--lw-green); }
 .lw-trustnav a[aria-current="page"] { border-color: var(--lw-green); background: rgba(53, 201, 130, .1); }
+
+/* ───────── term popovers (v3.3.0, lotwise-terms.js) ───────── */
+.lw-terms { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 0 0 16px; }
+.lw-terms-label { font: 600 13px/1.2 var(--lw-font); color: var(--lw-text-dim); margin-inline-end: 2px; }
+.lw-term {
+  display: inline-flex; align-items: center; min-height: 32px; padding: 4px 11px; border-radius: 999px; cursor: pointer;
+  border: 1px solid var(--lw-border); background: var(--lw-surface-2); color: var(--lw-green-soft); font: 600 13px/1.2 var(--lw-font);
+}
+.lw-term:hover, .lw-term[aria-expanded="true"] { border-color: var(--lw-green); color: var(--lw-white); }
+.lw-term-pop {
+  position: absolute; z-index: 10010; width: min(340px, calc(100vw - 16px)); padding: 14px 16px 16px;
+  background: var(--lw-surface-1); color: var(--lw-text); border: 1px solid var(--lw-border-strong); border-radius: var(--lw-radius);
+  box-shadow: 0 16px 40px rgba(0, 0, 0, .55); font: 15px/1.5 var(--lw-font);
+}
+.lw-term-pop[hidden] { display: none; }
+.lw-term-pop.is-sheet {
+  position: fixed; inset-inline: 0; bottom: 0; top: auto; width: auto; max-height: 70vh; overflow-y: auto;
+  border-radius: 16px 16px 0 0; padding-bottom: max(16px, env(safe-area-inset-bottom));
+}
+.lw-term-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
+.lw-term-title { margin: 0 0 6px; font-size: 17px; line-height: 1.3; color: var(--lw-white); }
+.lw-term-close {
+  flex: 0 0 auto; width: 36px; height: 36px; margin: -6px; border-radius: 9px; border: 1px solid transparent; cursor: pointer;
+  background: none; color: var(--lw-grey); font: 700 22px/1 var(--lw-font);
+}
+.lw-term-close:hover { border-color: var(--lw-border); color: var(--lw-white); }
+.lw-term-def { margin: 0 0 12px; color: var(--lw-text); }
+.lw-term-more {
+  display: inline-flex; align-items: center; min-height: 40px; padding: 6px 14px; border-radius: 10px;
+  background: var(--lw-green); color: var(--lw-on-green); font-weight: 700; text-decoration: none;
+}
+.lw-term-more:hover { background: var(--lw-green-press); }
+
+/* ───────── S&D drawing exercise on /trade/?sdx=1 (v3.3.0, trade/sd-exercise.js) ───────── */
+.sdx { margin: 10px 0 12px; padding: 14px 16px; border-radius: var(--lw-radius); border: 1px solid rgba(59, 130, 246, .55); background: rgba(59, 130, 246, .08); }
+.sdx h2 { margin: 0 0 6px; font-size: 17px; }
+.sdx-intro, .sdx-note { margin: 0 0 10px; font-size: 14px; color: var(--lw-text); }
+.sdx-note { color: var(--lw-text-dim); font-size: 13px; margin: 8px 0 0; }
+.sdx-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.sdx-actions .btn { min-height: 44px; text-decoration: none; display: inline-flex; align-items: center; }
+.sdx-out { margin: 10px 0 0; font-weight: 600; }
+.sdx-out:empty { display: none; }
+.sdx-out[data-code="match"] { color: var(--lw-green); }
+.sdx-out[data-code="tooWide"], .sdx-out[data-code="tooNarrow"], .sdx-out[data-code="offset"] { color: #FCD34D; }
+.sdx-out[data-code="miss"] { color: var(--lw-red-soft); }

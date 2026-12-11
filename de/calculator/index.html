@@ -56,7 +56,7 @@ button,input,select{font:inherit;color:inherit}
 <link rel="stylesheet" href="../../lotwise-fonts.css?v=1181694d">
 <link rel="stylesheet" href="../../lotwise-rtl.css?v=b9464d18">
 <link rel="stylesheet" href="../../lotwise-chrome.css?v=2f11cffe">
-<link rel="stylesheet" href="../../lotwise-theme.css?v=b316b0c2">
+<link rel="stylesheet" href="../../lotwise-theme.css?v=e3eb3124">
 <style>.lang-select{appearance:none;background:var(--panel2,#1B2420);border:1px solid var(--line,#2A3630);border-radius:8px;color:var(--ink,#E4E8E5);padding:6px 28px 6px 10px;font:600 13px/1.2 Inter,system-ui,sans-serif;min-height:36px;cursor:pointer}.lang{background:transparent;border:0;padding:0}.visually-hidden{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);border:0}</style>
 </head>
 <body>
@@ -191,6 +191,7 @@ button.group{display:flex;align-items:center;gap:8px;width:100%;background:none;
 </style>
 <main class="wrap">
   <ol class="steps"><li data-i18n="s1">Paar und Kontogröße wählen</li><li data-i18n="s2">Risiko in % oder USDT festlegen</li><li data-i18n="s3">Entry und Stop-Loss eintragen</li><li data-i18n="s4">Positionsgröße ablesen</li></ol>
+  <div data-lw-terms="pip,stopLoss,leverage,margin,lot,contractSize,rr,positionSize"></div>
   <div class="tabs" role="tablist" aria-label="Rechner" data-i18n-aria="tabsAria">
     <button role="tab" id="tab_ps" aria-controls="panel" data-tab="ps" aria-selected="true" tabindex="0" data-i18n="tabPs">Positionsgröße + R:R</button>
     <button role="tab" id="tab_pnl" aria-controls="panel" data-tab="pnl" aria-selected="false" tabindex="-1" data-i18n="tabPnl">Gewinn/Verlust</button>
@@ -3142,6 +3143,8 @@ if (location.hash === "#pro") {
 <script src="../../lotwise-pwa.js?v=8275d8f0"></script>
 <script src="../../lotwise-native.js?v=2638d06c"></script>
 <script src="../../lotwise-config.js?v=f416a5ed"></script>
+<script src="../../knowledge-terms.js?v=508a957c"></script>
+<script src="../../lotwise-terms.js?v=2b1fe94e"></script>
 <script src="../../help-data.js?v=882b3406"></script>
 <script src="../../lotwise-chat.js?v=a4fbc3a9"></script>
 <script src="../../lotwise-help.js?v=b76e9cbc"></script>

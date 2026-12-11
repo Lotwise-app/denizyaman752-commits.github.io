@@ -59,7 +59,7 @@ def run_v300(pw, BASE, check, route_apis, route_pro, FAKE_WS, art_dir=None):
                     pg.goto(BASE + "/" + lang + path, wait_until="load")
                     pg.wait_for_timeout(200)
                     ov = overflow(pg)
-                    hdr = pg.evaluate("!!document.querySelector('.lw-top .brand') && document.querySelectorAll('.lw-nav a[data-nav]').length === 16")
+                    hdr = pg.evaluate("!!document.querySelector('.lw-top .brand') && document.querySelectorAll('.lw-nav a[data-nav]').length === 17")
                     if ov > 1 or errs or not hdr:
                         bad.append((lang + path, ov, errs[:1], hdr))
             ctx.close()
