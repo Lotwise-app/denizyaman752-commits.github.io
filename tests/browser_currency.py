@@ -109,7 +109,8 @@ def run_v220_currency(pw, BASE, check, route_apis, FAKE_WS, shot_dir=None, art_d
         return pg.evaluate("document.querySelector('#out .big').firstChild.textContent.trim()")
 
     def setup_calc(pg, url):
-        pg.goto(url, wait_until="domcontentloaded")
+        """url = language root (BASE + "/de/"); the calculator lives at <root>calculator/ since v3.0.0."""
+        pg.goto(url + "calculator/", wait_until="domcontentloaded")
         pg.wait_for_selector("#i_entry", timeout=10000)
         pg.wait_for_function("() => { const e = document.getElementById('i_entry'); return e && e.value; }", timeout=10000)
         pg.fill("#i_entry", "100")
@@ -177,7 +178,7 @@ def run_v220_currency(pw, BASE, check, route_apis, FAKE_WS, shot_dir=None, art_d
     # —— currency picker: header (next to language) + "My data" panel; backup includes it ——
     ctx, pg, errs = new_page("TRY")
     pg.goto(BASE + "/de/datenschutz/", wait_until="domcontentloaded")
-    pg.wait_for_selector("#curSelect", timeout=10000)
+    pg.wait_for_selector("#curSelect", state="attached", timeout=10000)
     check(pg.get_attribute("#curSelect", "aria-label") == "Meine Währung", "picker: header select next to language")
     check(pg.locator("#myData, #fxMyData").count() == 0, "privacy: temporary 'Meine Daten' section removed")
     check("Binance" in pg.inner_text("main") and "api.frankfurter.dev" in pg.inner_text("main"), "privacy: rate sources named")

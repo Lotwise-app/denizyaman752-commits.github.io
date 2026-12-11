@@ -112,7 +112,7 @@
   var ST = typeof LotwiseState !== "undefined" ? LotwiseState : null;
   var SOURCE = "OKX / Binance";
   async function fetchJson(url) {
-    var res = ST ? await ST.fetchTimeout(url, { cache: "no-store" }, 8e3) : await fetch(url, { cache: "no-store" });
+    var res = ST ? await ST.fetchTimeout(url, { cache: "no-store" }, 6e3) : await fetch(url, { cache: "no-store" });
     if (!res.ok) throw new Error("HTTP " + res.status);
     return res.json();
   }
@@ -683,7 +683,7 @@
     var el = document.querySelector('.mcard[data-market="' + m.id + '"] .m-body');
     showLoading(el);
     try {
-      var data = ST ? await ST.withTimeout(loadMarket(m), 25e3) : await loadMarket(m);
+      var data = ST ? await ST.withTimeout(loadMarket(m), 15e3) : await loadMarket(m);
       renderCard(m, data);
       renderHeadlines(m, lastNews.items, lastNews.api);
     } catch (e) {

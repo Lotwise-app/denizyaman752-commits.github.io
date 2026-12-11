@@ -492,6 +492,11 @@
     });
     var per = Promise.all([renderOi(force), renderLs(force), renderBasis(force), renderVol(), renderLiq(force)]);
     var corr = loadDaily().then(renderCorr);
+    setTimeout(function() {
+      document.querySelectorAll("main .lw-state-loading").forEach(function(e) {
+        e.outerHTML = unavailable();
+      });
+    }, 15e3);
     return Promise.all([fund, per, corr]).then(function() {
       state.busy = false;
       tick();

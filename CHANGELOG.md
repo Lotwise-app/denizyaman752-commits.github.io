@@ -1,3 +1,49 @@
+## v3.0.0 – Design & navigation
+
+### New corporate design on every page
+- One token system in the new shared stylesheet `lotwise-theme.css`, built on exactly five brand colours: `#101412` (background), `#153D2B` (surfaces / active), `#35C982` (primary, active navigation, positive values), `#A1AAA3` (secondary text) and `#F2F4F2` (headings). Only the neutrals that are needed are derived from them (surface steps, borders, body text). Red stays for losses, short and errors; amber stays for warnings.
+- The old blue/purple accents were replaced in all pages and widgets: calculator, practice (Live + Replay), journal, Learn course and chapters, markets, news, Pro data, teacher mode, contact, privacy, 404, the help widget, search, “My data”, tours, banners and notices. Chart drawing colours that are stored with saved drawings, indicator colours, and the colours the Learn figures describe in their text were deliberately left unchanged.
+- Matte look: no gloss, no heavy gradients, no neon. Unified buttons (primary, secondary, ghost, danger), cards, badges, tabs, forms and tables. Text meets WCAG AA contrast. Animations respect `prefers-reduced-motion`.
+- System font stack only. No web fonts and nothing loaded from a CDN.
+
+### New homepage
+- Hero “LOTWISE – Learn. Practice. Improve.” (the brand line stays in English) with the sub-line “Learn trading. Without risking real money.” in all 7 languages. Three calls to action: practise for free (→ `/trade/`), learn trading (→ `/learn/`) and open the calculator (→ `/calculator/`).
+- Trust row: free, no login, no API keys, data stays in your browser, no signals.
+- Four feature cards, each with its own small UI or SVG visual: position-size calculator and risk, paper trading with virtual money, historical chart replay, and journal and analysis.
+- The experience picker, first-steps checklist, Pro card, Learn course card and teacher card stay on the homepage, ordered by experience level as before.
+
+### Calculator moved to `/calculator/`
+- The position-size calculator (incl. Pro tab and the 12 lessons) now lives at `/calculator/` in all 7 languages (`/de/calculator/`, `/tr/calculator/`, …), with canonical, hreflang and sitemap entries.
+- Old deep links keep working: the homepage forwards calculator URLs (`/?pair=ETH`, `/#pro`, `/#lesson6`, `/de/?pair=XAU&entry=…`, `?tour=1`, …) to `/calculator/` with all parameters and the hash preserved. Homepage links (`/#my-data`, `?level=1`, `?steps=1`) stay on the homepage. Help answers, search results, checklist steps, market cards and Pro links point to the new address.
+
+### Navigation
+- New header on every page: logo, main navigation Home · Trade · Learn · Journal · Markets · News · For teachers · Contact (translated), a “More” menu with Calculator, Pro data and Privacy, plus search, “My data”, language and currency. The current page is marked (`aria-current="page"`, in green).
+- Mobile and tablet (≤ 1199 px): compact header with search, “My data” and a menu button. The menu opens as a side panel with large tap targets, the active item marked, and language and currency at the bottom. It works with the keyboard (focus moves into the menu and is kept there, Esc closes it, focus returns to the button), has dialog semantics for screen readers, and opens from the left in Arabic (RTL).
+- The header currency select now shows only the short code (e.g. “TRY”); the full state (“TRY – rate not available”) is in the tooltip and the accessible name. This fixes the cut-off label on small screens.
+
+### Loading and error states
+- New shared module `lotwise-state.js` (7 languages): a spinner while loading, then, after a timeout, a plain-language message (“Data currently unavailable – OKX / Binance is not responding.”) with a “Try again” button. There are no endless spinners any more.
+- Markets: 6 s timeout per request, cards load in parallel, and each card and the correlation box gets its own error state with retry. News: timeout plus an error state with retry; outdated news shows the time of the last update. Pro data: unavailable sections offer “Try again”, and spinners that are still running are replaced after 15 s. Practice: a load error shows an error state with retry over the chart.
+- Practice: when the chosen exchange has no Replay, the note now names an exchange that has it, with a one-click switch (“Use OKX for Replay”).
+
+### Unchanged
+- No storage keys or formats changed. Data from v2.2.0 (journal, practice accounts, Learn progress and plan, settings) is used as is. A browser test seeds real v2.2.0 data and checks that it is untouched.
+- No features or content removed. All calculations, texts and disclaimers are the same.
+
+### Tests
+- New `tests/browser_v300.py`:
+  - all 18 pages × 7 languages at 390 and 1440 px (no page errors, no horizontal overflow, full header);
+  - 360, 768 and 1024 px on key pages;
+  - palette tokens;
+  - desktop and mobile navigation reachability (incl. Calculator and Pro), active state, keyboard and RTL;
+  - old deep links;
+  - homepage content in 7 languages;
+  - error states with mocked failing and hanging APIs;
+  - the replay suggestion;
+  - v2.2.0 data preservation.
+- `tests/browser_test.py`: calculator URLs moved to `/calculator/`; each section now runs isolated, so a crash counts as a failure without stopping the run; `LW_ONLY=<name>` runs selected sections locally.
+- Service worker cache `lotwise-v3.0.0`.
+
 ## v2.2.0
 
 ### Own currency (display & input)

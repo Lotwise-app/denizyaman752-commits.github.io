@@ -395,6 +395,9 @@
     var fund = loadFunding(force).then(function () { renderFunding(); return loadFundingHistory(); });
     var per = Promise.all([renderOi(force), renderLs(force), renderBasis(force), renderVol(), renderLiq(force)]);
     var corr = loadDaily().then(renderCorr);
+    setTimeout(function () {
+      document.querySelectorAll("main .lw-state-loading").forEach(function (e) { e.outerHTML = unavailable(); });
+    }, 15000);
     return Promise.all([fund, per, corr]).then(function () {
       state.busy = false;
       tick();

@@ -7,6 +7,7 @@ from playwright.sync_api import sync_playwright
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from browser_currency import route_fx, fx_okx, run_v220_currency  # noqa: E402
+from browser_v300 import run_v300  # noqa: E402
 
 # Repo root = parent of tests/; serve built pages via a tiny local server
 ROOT = Path(__file__).resolve().parents[1]
@@ -27,12 +28,25 @@ def _start_server():
 _httpd = _start_server()
 BASE = f"http://127.0.0.1:{_httpd.server_address[1]}"
 SITE = f"{BASE}/trade/index.html"
-CALC = f"{BASE}/index.html"
+CALC = f"{BASE}/calculator/index.html"
+HOME = f"{BASE}/"
 JOURNAL = f"{BASE}/journal/index.html"
 SITE_DE = f"{BASE}/de/trade/"
 SITE_TR = f"{BASE}/tr/trade/"
-CALC_DE = f"{BASE}/de/"
-CALC_TR = f"{BASE}/tr/"
+CALC_DE = f"{BASE}/de/calculator/"
+CALC_TR = f"{BASE}/tr/calculator/"
+
+def _safe(fn):
+    try:
+        fn()
+    except Exception as e:  # a crashed section counts as a failure, the rest still runs
+        import traceback; traceback.print_exc()
+        check(False, f"section crashed: {type(e).__name__}: {str(e)[:200]}")
+
+def _want(name):
+    """LW_ONLY=part1,part2 runs only matching sections (local debugging); default: all."""
+    only = os.environ.get("LW_ONLY", "")
+    return not only or any(x and x in name for x in only.split(","))
 JOURNAL_DE = f"{BASE}/de/journal/"
 JOURNAL_TR = f"{BASE}/tr/journal/"
 MARKETS = f"{BASE}/markets/"
@@ -720,11 +734,11 @@ def run_lessons_and_locale_pages():
         check(pg.query_selector("#lesson-12") is not None, "lesson 12 present")
         check("45,250" in pg.inner_text("#lesson6") or "45250" in pg.inner_text("#lesson6").replace(".", ""),
               "lesson6 liquidation example")
-        check(pg.query_selector("#lesson9 a[href='journal/']") is not None, "lesson9 journal link")
-        check(pg.query_selector("#lesson10 a[href='trade/']") is not None, "lesson10 replay link")
+        check(pg.query_selector("#lesson9 a[href='../journal/']") is not None, "lesson9 journal link")
+        check(pg.query_selector("#lesson10 a[href='../trade/']") is not None, "lesson10 replay link")
         check("Beta" in pg.inner_text("#lesson-11") or "beta" in pg.inner_text("#lesson-11").lower(),
               "lesson11 mentions beta")
-        check(pg.query_selector("#lesson-12 a[href='learn/']") is not None, "lesson12 learn link")
+        check(pg.query_selector("#lesson-12 a[href='../learn/']") is not None, "lesson12 learn link")
         # DE static page already translated
         pg.goto(CALC_DE)
         check(pg.evaluate("document.documentElement.lang") == "de", "de page html lang")
@@ -749,8 +763,8 @@ def run_lessons_and_locale_pages():
         check("cookie" in body or "tracking" in body or "login" in body, "privacy no tracking")
         # Footer links on calc
         pg.goto(CALC)
-        check(pg.query_selector('a[href="kontakt/"]') is not None, "footer contact")
-        check(pg.query_selector('a[href="datenschutz/"]') is not None, "footer privacy")
+        check(pg.query_selector('footer a[href="../kontakt/"]') is not None, "footer contact")
+        check(pg.query_selector('footer a[href="../datenschutz/"]') is not None, "footer privacy")
         ctx.close()
         b.close()
 
@@ -841,19 +855,19 @@ def run_new_exchanges():
 ART_DIR = os.environ.get("LW_ART_DIR")
 if os.environ.get("LW_ONLY") == "v220":
     with sync_playwright() as _pw:
-        print("=== v2.2.0 own currency"); run_v220_currency(_pw, BASE, check, route_apis, FAKE_WS, str(SHOT_DIR) if SHOT_DIR else None, ART_DIR)
+        print("=== v2.2.0 own currency"); _safe(lambda: run_v220_currency(_pw, BASE, check, route_apis, FAKE_WS, str(SHOT_DIR) if SHOT_DIR else None, ART_DIR))
     print("FAILED:", check.failed); sys.exit(1 if check.failed else 0)
 
-print("=== normal browser"); run(shots=True)
-print("=== old browser (no BigInt)"); run(old=True)
-print("=== ws throw → REST poll + SL"); run_ws_fallback()
-print("=== binance network abort → OKX"); run_binance_network_fail()
-print("=== binance+okx abort → error, no remember"); run_both_exchanges_fail()
-print("=== live price clears example SL/TP"); run_live_price_clears_examples()
-print("=== binance manual reselect clears marker"); run_binance_manual_reselect()
-print("=== journal UX"); run_journal_ux()
-print("=== calc seed pair + fallback"); run_calc_seed_pair_and_fallback()
-print("=== lessons + locale pages"); run_lessons_and_locale_pages()
+if _want("normal browser"): print("=== normal browser"); _safe(lambda: run(shots=True))
+if _want("old browser (no BigInt)"): print("=== old browser (no BigInt)"); _safe(lambda: run(old=True))
+if _want("ws throw → REST poll + SL"): print("=== ws throw → REST poll + SL"); _safe(lambda: run_ws_fallback())
+if _want("binance network abort → OKX"): print("=== binance network abort → OKX"); _safe(lambda: run_binance_network_fail())
+if _want("binance+okx abort → error, no remember"): print("=== binance+okx abort → error, no remember"); _safe(lambda: run_both_exchanges_fail())
+if _want("live price clears example SL/TP"): print("=== live price clears example SL/TP"); _safe(lambda: run_live_price_clears_examples())
+if _want("binance manual reselect clears marker"): print("=== binance manual reselect clears marker"); _safe(lambda: run_binance_manual_reselect())
+if _want("journal UX"): print("=== journal UX"); _safe(lambda: run_journal_ux())
+if _want("calc seed pair + fallback"): print("=== calc seed pair + fallback"); _safe(lambda: run_calc_seed_pair_and_fallback())
+if _want("lessons + locale pages"): print("=== lessons + locale pages"); _safe(lambda: run_lessons_and_locale_pages())
 
 def run_polish_v13():
     """Mobile form-first order, live-only labels/timeout, chart title, geo vs unreachable copy."""
@@ -965,7 +979,7 @@ window.WebSocket.prototype.close = function () {};
         ctx.close()
         b.close()
 
-print("=== new exchanges"); run_new_exchanges()
+if _want("new exchanges"): print("=== new exchanges"); _safe(lambda: run_new_exchanges())
 
 def run_live_only_history():
     """Borrowed history must survive live ticks; title stays History/Live for bybit/mexc/bingx."""
@@ -1040,7 +1054,7 @@ def run_live_only_history():
         b.close()
 
 
-print("=== polish v1.3"); run_polish_v13()
+if _want("polish v1.3"): print("=== polish v1.3"); _safe(lambda: run_polish_v13())
 
 def run_v14_b_small():
     """Calc uses OKX seed when exchange blocked; HL account shows USDC."""
@@ -1076,7 +1090,7 @@ def run_v14_b_small():
         ctx.close()
         b.close()
 
-print("=== live-only history"); run_live_only_history()
+if _want("live-only history"): print("=== live-only history"); _safe(lambda: run_live_only_history())
 
 def run_v14_c_chat():
     """Without TAWK id: chat UI/sections hidden. With __LW_TAWK_ID: Help offers Live-Chat."""
@@ -1134,8 +1148,8 @@ def run_v14_c_chat():
         ctx.close()
         b.close()
 
-print("=== v1.4 B small"); run_v14_b_small()
-print("=== v1.4 C chat"); run_v14_c_chat()
+if _want("v1.4 B small"): print("=== v1.4 B small"); _safe(lambda: run_v14_b_small())
+if _want("v1.4 C chat"): print("=== v1.4 C chat"); _safe(lambda: run_v14_c_chat())
 
 def run_v14_d_pwa():
     """Manifest, SW registration, install UI, market hosts never cached."""
@@ -1191,7 +1205,7 @@ def run_v14_d_pwa():
         check(foot == "App installieren", "DE footer install label (%r)" % foot)
         ctx.close(); b.close()
 
-print("=== v1.4 D PWA"); run_v14_d_pwa()
+if _want("v1.4 D PWA"): print("=== v1.4 D PWA"); _safe(lambda: run_v14_d_pwa())
 
 def run_v14_help():
     """Offline help assistant: FAQ hits (typos + DE/TR) and signal refusal."""
@@ -1264,7 +1278,7 @@ def run_v14_help():
         check(len(chips) >= 4, "4 starter chips (%s)" % len(chips))
         ctx.close(); b.close()
 
-print("=== v1.4 help"); run_v14_help()
+if _want("v1.4 help"): print("=== v1.4 help"); _safe(lambda: run_v14_help())
 
 
 def run_v14_0_live_fixes():
@@ -1415,7 +1429,7 @@ def run_v14_0_live_fixes():
         check(dot_ok, "dot entry accepted")
         ctx.close(); b.close()
 
-print("=== v1.4.1 live-test fixes"); run_v14_0_live_fixes()
+if _want("v1.4.1 live-test fixes"): print("=== v1.4.1 live-test fixes"); _safe(lambda: run_v14_0_live_fixes())
 
 
 def run_v15_markets():
@@ -1448,7 +1462,7 @@ def run_v15_markets():
         check("CPI" in cal_txt or "FOMC" in cal_txt or "Employment" in cal_txt or "NFP" in cal_txt or "Next" in cal_txt or "important" in cal_txt.lower(),
               "calendar shows event chrome offline")
         # Nav
-        check(pg.query_selector('a[data-i18n="navMarkets"][aria-current="page"]') is not None, "markets nav current")
+        check(pg.query_selector('a[data-nav="markets"][aria-current="page"]') is not None, "markets nav current")
         # DE locale
         pg.goto(MARKETS_DE)
         pg.wait_for_selector("#calBox")
@@ -1469,7 +1483,7 @@ def run_v15_markets():
                   "help %r → %s" % (q, expect))
         ctx.close(); b.close()
 
-print("=== v1.5 markets"); run_v15_markets()
+if _want("v1.5 markets"): print("=== v1.5 markets"); _safe(lambda: run_v15_markets())
 
 
 def run_v151_live_fixes():
@@ -1550,15 +1564,15 @@ def run_v151_live_fixes():
         ctx.close()
         b.close()
 
-print("=== v1.5.1 live fixes"); run_v151_live_fixes()
+if _want("v1.5.1 live fixes"): print("=== v1.5.1 live fixes"); _safe(lambda: run_v151_live_fixes())
 
 
 def run_v15_languages():
     """ar/es/ru/pt pages, RTL mirror, comma/dot parity, 390px FAB clear of inputs."""
-    CALC_AR = f"{BASE}/ar/"
-    CALC_ES = f"{BASE}/es/"
-    CALC_RU = f"{BASE}/ru/"
-    CALC_PT = f"{BASE}/pt/"
+    CALC_AR = f"{BASE}/ar/calculator/"
+    CALC_ES = f"{BASE}/es/calculator/"
+    CALC_RU = f"{BASE}/ru/calculator/"
+    CALC_PT = f"{BASE}/pt/calculator/"
     with sync_playwright() as pw:
         b = pw.chromium.launch()
         # All locale calc pages load with lang select + no missing visible TODO
@@ -1645,7 +1659,7 @@ def run_v15_languages():
         ctx.close()
         b.close()
 
-print("=== v1.5 languages"); run_v15_languages()
+if _want("v1.5 languages"): print("=== v1.5 languages"); _safe(lambda: run_v15_languages())
 
 
 def run_v14_e_store():
@@ -1668,8 +1682,8 @@ def run_v14_e_store():
     check((ROOT / "STORE.md").is_file() and "Bubblewrap" in (ROOT / "STORE.md").read_text(),
           "STORE.md covers Bubblewrap")
 
-print("=== v1.4 E store"); run_v14_e_store()
-print("=== 375px screenshots + tabs"); run_tab_shots_375()
+if _want("v1.4 E store"): print("=== v1.4 E store"); _safe(lambda: run_v14_e_store())
+if _want("375px screenshots + tabs"): print("=== 375px screenshots + tabs"); _safe(lambda: run_tab_shots_375())
 
 
 def run_calc_metal_pair_query():
@@ -1692,7 +1706,7 @@ def run_calc_metal_pair_query():
             ctx.close()
         b.close()
 
-print("=== calc metal pair query"); run_calc_metal_pair_query()
+if _want("calc metal pair query"): print("=== calc metal pair query"); _safe(lambda: run_calc_metal_pair_query())
 
 
 def run_v164_position_panel_and_rtl():
@@ -1806,8 +1820,8 @@ def run_v165_remembered_pair_and_sessions():
         ctx.close()
         b.close()
 
-print("=== v1.6.4 position panel + ar RTL"); run_v164_position_panel_and_rtl()
-print("=== v1.6.5 remembered pair + sessions"); run_v165_remembered_pair_and_sessions()
+if _want("v1.6.4 position panel + ar RTL"): print("=== v1.6.4 position panel + ar RTL"); _safe(lambda: run_v164_position_panel_and_rtl())
+if _want("v1.6.5 remembered pair + sessions"): print("=== v1.6.5 remembered pair + sessions"); _safe(lambda: run_v165_remembered_pair_and_sessions())
 
 def run_v166_help_console():
     """Help Live-Chat unavailable copy; blocked Binance init has no pageerrors on /de/ + kontakt."""
@@ -1844,7 +1858,7 @@ def run_v166_help_console():
         ctx.close()
 
         # lw_binance_blocked=1 → no pageerrors on calculator + contact
-        for path in ("/de/", "/de/kontakt/"):
+        for path in ("/de/calculator/", "/de/kontakt/"):
             errs = []
             ctx = b.new_context(viewport={"width": 1280, "height": 900})
             route_apis(ctx)
@@ -1853,7 +1867,7 @@ def run_v166_help_console():
             pg.on("pageerror", lambda e: errs.append(str(e)))
             pg.goto(BASE + path)
             pg.wait_for_timeout(1200)
-            if path == "/de/":
+            if path == "/de/calculator/":
                 pg.wait_for_selector("#fields", timeout=8000)
                 # Prefer OKX when Binance marked blocked
                 ex = pg.evaluate("""() => {
@@ -1865,7 +1879,7 @@ def run_v166_help_console():
             ctx.close()
         b.close()
 
-print("=== v1.6.6 help + console"); run_v166_help_console()
+if _want("v1.6.6 help + console"): print("=== v1.6.6 help + console"); _safe(lambda: run_v166_help_console())
 
 def run_v180_learn():
     """7-stage Learn × 7 langs, overlay toggles, progress smoke, 390px overflow."""
@@ -2228,9 +2242,9 @@ def run_v190_teacher():
             ctx.close()
         b.close()
 
-print("=== v1.8.0 learn"); run_v180_learn()
-print("=== v1.8.1 learn"); run_v181_learn()
-print("=== v1.9.0 teacher"); run_v190_teacher()
+if _want("v1.8.0 learn"): print("=== v1.8.0 learn"); _safe(lambda: run_v180_learn())
+if _want("v1.8.1 learn"): print("=== v1.8.1 learn"); _safe(lambda: run_v181_learn())
+if _want("v1.9.0 teacher"): print("=== v1.9.0 teacher"); _safe(lambda: run_v190_teacher())
 # ───────────────────────────── v2.0.0 Pro ─────────────────────────────
 PRO_SYMS = ["BTC","ETH","SOL","XRP","BNB","DOGE","XAU","XAG"]
 PRO_PX = {"BTC":60000,"ETH":3000,"SOL":150,"XRP":0.6,"BNB":600,"DOGE":0.15,"XAU":2400,"XAG":30}
@@ -2534,6 +2548,7 @@ def run_v200_pro():
             tag = f"{lang or 'en/'}calc pro"
             pg.goto(BASE + f"/{lang}", wait_until="domcontentloaded")
             check(pg.query_selector("a[href$='pro/'].pro-card, .pro-card a[href$='pro/']") is not None, f"{lang or 'en/'}home: Pro card links to /pro/")
+            pg.goto(BASE + f"/{lang}calculator/", wait_until="domcontentloaded")
             pg.click("[data-i18n='tabPro']")
             pg.wait_for_selector("#pcTpOut", timeout=5000)
             tp = pg.inner_text("#pcTpOut"); sc = pg.inner_text("#pcScOut")
@@ -2594,12 +2609,12 @@ def run_v200_pro():
             ctx.close()
         b.close()
 
-print("=== v2.0.0 pro"); run_v200_pro()
+if _want("v2.0.0 pro"): print("=== v2.0.0 pro"); _safe(lambda: run_v200_pro())
 # ───────────── v2.1.0: onboarding, tours, connections, insights, weekly review, sample data, search, My data ─────────────
-V210_PAGES = ["", "trade/", "journal/", "learn/", "learn/1/", "learn/2/", "learn/3/", "learn/4/", "learn/5/", "learn/6/", "learn/7/",
+V210_PAGES = ["", "calculator/", "trade/", "journal/", "learn/", "learn/1/", "learn/2/", "learn/3/", "learn/4/", "learn/5/", "learn/6/", "learn/7/",
               "markets/", "news/", "pro/", "teacher/", "kontakt/", "datenschutz/"]
 V210_LANGS = ["", "de/", "tr/", "ar/", "es/", "ru/", "pt/"]
-V210_TOURS = {"calc": "", "practice": "trade/", "journal": "journal/", "markets": "markets/", "news": "news/", "pro": "pro/", "teacher": "teacher/", "learn": "learn/4/"}
+V210_TOURS = {"calc": "calculator/", "practice": "trade/", "journal": "journal/", "markets": "markets/", "news": "news/", "pro": "pro/", "teacher": "teacher/", "learn": "learn/4/"}
 
 TOUR_STATE_JS = """() => { const p = document.getElementById('lwgPop'); if (!p) return null;
   const hs = document.getElementById('lwgHl').style, r = p.getBoundingClientRect();
@@ -2654,10 +2669,9 @@ def run_v210():
 
         # —— new user: experience picker → checklist → calc → practice → journal → stats ——
         ctx, pg, errs = new_page(b, accept_downloads=True)
-        pg.goto(CALC, wait_until="domcontentloaded")
+        pg.goto(HOME, wait_until="domcontentloaded")
         pg.wait_for_selector("#lwgExpCard")
         check(pg.evaluate("document.querySelectorAll('#lwgExpCard [data-level]').length") == 3, "home: experience picker with 3 levels")
-        check(pg.is_visible("#lwgOffer"), "home: first visit offers the tour once")
         if art:
             pg.query_selector("#lwgExpCard").scroll_into_view_if_needed()
             top = pg.evaluate("document.querySelector('#lwgExpCard').getBoundingClientRect().top + scrollY")
@@ -2673,7 +2687,11 @@ def run_v210():
         check(order()[0] == "learn", f"home beginner: Learn first ({order()})")
         check(pg.evaluate("document.querySelectorAll('#lwgChecklist li[data-step]').length") == 7, "checklist: 7 steps")
         check(checklist_done(pg) == [], "checklist: nothing done for a new user")
-        check(pg.evaluate("[...document.querySelectorAll('#form, #fields, #out')].length") >= 2, "home: calculator itself unchanged")
+        check(pg.evaluate("[...document.querySelectorAll('#lwgChecklist li[data-step=calc] a')].some(a => /calculator\\/$/.test(a.getAttribute('href')))"), "checklist: step 1 links to /calculator/")
+        pg.goto(CALC, wait_until="domcontentloaded")
+        pg.wait_for_selector("#lwgOffer")
+        check(pg.is_visible("#lwgOffer"), "calculator: first visit offers the tour once")
+        check(pg.evaluate("[...document.querySelectorAll('#form, #fields, #out')].length") >= 2, "calculator: calculator itself unchanged")
         pg.click("#lwgOfferNo")
         check(pg.query_selector("#lwgOffer") is None and ls(pg, "lw_tour_calc") == "no", "tour offer: 'No thanks' remembered")
         # calculator → practice
@@ -2682,16 +2700,15 @@ def run_v210():
         pg.fill("#i_equity", "1000"); pg.fill("#i_risk", "1")
         pg.fill("#i_stop", f"{entry * 0.98:.2f}"); pg.fill("#i_tp", f"{entry * 1.04:.2f}")
         pg.wait_for_selector("#lwgCalcConnect:not([hidden])", timeout=5000)
-        pg.wait_for_function("document.querySelector('#lwgChecklist li[data-step=calc]').classList.contains('done')", timeout=5000)
+        pg.wait_for_function("LotwiseGuideCore.checklist(localStorage).steps.some(s => s.id === 'calc' && s.done)", timeout=5000)
         check(True, "checklist: step 1 (calculator) ticked automatically")
         if art:
-            pg.query_selector("#lwgChecklist").screenshot(path=f"{art}/v210-checklist-390.png")
             pg.query_selector("#lwgCalcConnect").scroll_into_view_if_needed()
             top = pg.evaluate("document.querySelector('#out').getBoundingClientRect().top + scrollY")
             bot = pg.evaluate("document.querySelector('#lwgCalcConnect').getBoundingClientRect().bottom + scrollY")
             pg.screenshot(path=f"{art}/v210-calc-to-practice-390.png", full_page=True, clip={"x": 0, "y": max(0, bot - 520), "width": 390, "height": min(520, bot + 12)})
         calc = pg.evaluate("window.lwgCalc")
-        check(overflow(pg) <= 1, "home: 390px no overflow")
+        check(overflow(pg) <= 1, "calculator: 390px no overflow")
         pg.click("#lwgToPractice")
         pg.wait_for_url("**/trade/?from=calc*")
         pg.wait_for_function("document.getElementById('status').textContent.indexOf('Live') === 0", timeout=15000)
@@ -2733,7 +2750,9 @@ def run_v210():
         rl = pg.evaluate("({ n: (chart.refLines || []).length, t: (chart.refTimes || []).length, mode: mode })")
         check(rl["mode"] == "replay" and rl["n"] >= 3 and rl["t"] >= 1, f"replay from journal: entry/stop/exit markers + entry time ({rl})")
         check(pg.is_visible("#lwgFromJournal"), "replay from journal: notice shown")
-        pg.goto(CALC, wait_until="domcontentloaded"); pg.wait_for_selector("#lwgChecklist")
+        pg.goto(HOME, wait_until="domcontentloaded"); pg.wait_for_selector("#lwgChecklist")
+        if art:
+            pg.query_selector("#lwgChecklist").screenshot(path=f"{art}/v210-checklist-390.png")
         done = pg.evaluate("document.querySelectorAll('#lwgChecklist li.done').length")
         check(done == 4, f"home: checklist shows 4 of 7 done after the new-user flow ({done})")
         check("4" in pg.inner_text("#lwgClProgress") and "7" in pg.inner_text("#lwgClProgress"), "checklist: progress 4/7")
@@ -2775,7 +2794,7 @@ def run_v210():
 
         # —— import the backup into a fresh browser (round trip) + old journal export ——
         ctx, pg, errs = new_page(b)
-        pg.goto(CALC + "#my-data", wait_until="domcontentloaded")
+        pg.goto(HOME + "#my-data", wait_until="domcontentloaded")
         pg.wait_for_selector("#lwgMyData")
         pg.set_input_files("#lwgImportFile", str(backup_path))
         pg.wait_for_load_state("load"); pg.wait_for_timeout(1500)
@@ -2783,7 +2802,7 @@ def run_v210():
         check(len(json.loads(ls(pg, "lw_journal"))["trades"]) == 1 and restored >= len(keys) - 1, f"my data: backup imported in a fresh browser ({restored} keys)")
         old = {"lotwise": "journal", "version": 1, "exported": "2026-01-01", "data": {"version": 1, "trades": json.loads(ls(pg, "lw_journal"))["trades"] * 1, "seq": 9}, "learn": {"completed": {"1.1": True}, "stageTests": {}}}
         oldf = ROOT / "tests" / "_shots" / "old-journal-export.json"; oldf.write_text(json.dumps(old))
-        pg.evaluate("localStorage.clear()"); pg.goto(CALC + "#my-data", wait_until="domcontentloaded"); pg.wait_for_selector("#lwgMyData")
+        pg.evaluate("localStorage.clear()"); pg.goto(HOME + "#my-data", wait_until="domcontentloaded"); pg.wait_for_selector("#lwgMyData")
         pg.set_input_files("#lwgImportFile", str(oldf))
         pg.wait_for_timeout(1500)
         check(json.loads(ls(pg, "lw_learn_progress") or "{}").get("completed", {}).get("1.1") is True and ls(pg, "lw_journal") is not None, "my data: old journal export (with learn progress) still imports")
@@ -2947,7 +2966,7 @@ def run_v210():
         check(page_errs(errs) == [], f"ar: no page errors {page_errs(errs)[:3]}")
         ctx.close()
 
-        # —— all 17 pages × 7 languages: header buttons, no overflow, no page errors ——
+        # —— all 18 pages × 7 languages: header buttons, no overflow, no page errors ——
         bad = []
         for routes, subset in (("trade", [p for p in V210_PAGES if p not in ("pro/", "markets/")]), ("pro", ["pro/", "markets/"])):
             ctx, pg, errs = new_page(b, routes=routes)
@@ -2963,7 +2982,9 @@ def run_v210():
         check(bad == [], f"all pages × 7 languages: search + My data buttons, 390px no overflow, no page errors ({bad[:4]})")
         b.close()
 
-print("=== v2.1.0 connect"); run_v210()
+if _want("v2.1.0 connect"): print("=== v2.1.0 connect"); _safe(lambda: run_v210())
 with sync_playwright() as _pw:
-    print("=== v2.2.0 own currency"); run_v220_currency(_pw, BASE, check, route_apis, FAKE_WS, str(SHOT_DIR) if SHOT_DIR else None, ART_DIR)
+    if _want("v2.2.0 own currency"): print("=== v2.2.0 own currency"); _safe(lambda: run_v220_currency(_pw, BASE, check, route_apis, FAKE_WS, str(SHOT_DIR) if SHOT_DIR else None, ART_DIR))
+with sync_playwright() as _pw:
+    if _want("v3.0.0 design + navigation"): print("=== v3.0.0 design + navigation"); _safe(lambda: run_v300(_pw, BASE, check, route_apis, route_pro, FAKE_WS, ART_DIR))
 print("FAILED:", check.failed); sys.exit(1 if check.failed else 0)
