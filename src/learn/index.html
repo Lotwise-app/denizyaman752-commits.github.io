@@ -68,6 +68,7 @@ h2{font-size:clamp(20px,3vw,26px);margin:22px 0 10px}
 .glossary{list-style:none;margin:0;padding:0;display:grid;gap:10px}
 .glossary li{padding:10px 12px;background:var(--panel);border:1px solid var(--line);border-radius:10px;font-size:14px;color:var(--muted)}
 .glossary li b{color:var(--ink)}
+.glossary li.lex-hit{border-color:var(--accent);box-shadow:0 0 0 2px rgba(59,130,246,.35)}
 .stage-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px;margin:0 0 28px}
 .stage-card{display:flex;flex-direction:column;gap:6px;padding:16px;background:var(--panel);border:1px solid var(--line);border-radius:14px;text-decoration:none;color:var(--ink)}
 .stage-card:hover{border-color:var(--accent)}
@@ -109,6 +110,7 @@ footer a{color:var(--ink)}
       <a href="./" aria-current="page" data-i18n="navLearn">Learn</a>
       <a href="../markets/" data-i18n="navMarkets">Markets today</a>
       <a href="../news/" data-i18n="navNews">News</a>
+      <a href="../pro/" data-i18n="navPro">Pro data</a>
     </nav>
     <div class="lang"><label class="lang-label"><span class="visually-hidden" data-i18n="langAria">Language</span>
         <select id="langSelect" class="lang-select" aria-label="Language" data-i18n-aria="langAria" data-en-path="/learn/">
@@ -131,7 +133,7 @@ footer a{color:var(--ink)}
 </main>
 <footer>
   <div class="wrap">
-    <div>Lotwise v1.9.0 · <a href="../" data-i18n="navCalc">Calculator</a> · <a href="../trade/" data-i18n="navTrade">Practice</a> · <a href="../journal/" data-i18n="navJournal">Journal</a> · <a href="./" data-i18n="navLearn">Learn</a> · <a href="../markets/" data-i18n="navMarkets">Markets today</a> · <a href="../news/" data-i18n="navNews">News</a> · <a href="../teacher/" data-i18n="navTeacher">For teachers</a> · <a href="../kontakt/" data-i18n="navContact">Contact</a> · <a href="../datenschutz/" data-i18n="navPrivacy">Privacy</a> · <a href="https://github.com/denizyaman752-commits/trading-companion">GitHub</a> · <a href="https://github.com/denizyaman752-commits/trading-companion/issues" data-i18n="bug">Report a bug</a> · <a href="https://github.com/Lotwise-app/lotwise-app.github.io/issues/new?template=translation.yml" data-i18n="reportTranslation">Report a translation issue</a></div>
+    <div>Lotwise v2.0.0 · <a href="../" data-i18n="navCalc">Calculator</a> · <a href="../trade/" data-i18n="navTrade">Practice</a> · <a href="../journal/" data-i18n="navJournal">Journal</a> · <a href="./" data-i18n="navLearn">Learn</a> · <a href="../markets/" data-i18n="navMarkets">Markets today</a> · <a href="../news/" data-i18n="navNews">News</a> · <a href="../pro/" data-i18n="navPro">Pro data</a> · <a href="../teacher/" data-i18n="navTeacher">For teachers</a> · <a href="../kontakt/" data-i18n="navContact">Contact</a> · <a href="../datenschutz/" data-i18n="navPrivacy">Privacy</a> · <a href="https://github.com/denizyaman752-commits/trading-companion">GitHub</a> · <a href="https://github.com/denizyaman752-commits/trading-companion/issues" data-i18n="bug">Report a bug</a> · <a href="https://github.com/Lotwise-app/lotwise-app.github.io/issues/new?template=translation.yml" data-i18n="reportTranslation">Report a translation issue</a></div>
   </div>
 </footer>
 <script>
@@ -145,6 +147,7 @@ const T = {
     navLearn: "Learn",
     navMarkets: "Markets today",
     navNews: "News",
+    navPro: "Pro data",
     navContact: "Contact",
     navTeacher: "For teachers",
     learnTeacher: "For teachers: create a practice task for your class",
@@ -182,6 +185,7 @@ const T = {
     navLearn: "Lernen",
     navMarkets: "Markt heute",
     navNews: "News",
+    navPro: "Pro-Daten",
     navContact: "Kontakt",
     navTeacher: "Für Lehrer",
     learnTeacher: "Für Lehrer: Übungsaufgabe für deine Klasse erstellen",
@@ -219,6 +223,7 @@ const T = {
     navLearn: "Öğren",
     navMarkets: "Piyasa bugün",
     navNews: "Haberler",
+    navPro: "Pro veriler",
     navContact: "İletişim",
     navTeacher: "Eğitmenler için",
     learnTeacher: "Eğitmenler için: sınıfınıza alıştırma görevi oluşturun",
@@ -256,6 +261,7 @@ const T = {
     navLearn: "تعلّم",
     navMarkets: "الأسواق اليوم",
     navNews: "الأخبار",
+    navPro: "بيانات Pro",
     navContact: "اتصل بنا",
     navTeacher: "للمعلّمين",
     learnTeacher: "للمعلّمين: أنشئ مهمة تدريب لصفك",
@@ -293,6 +299,7 @@ const T = {
     navLearn: "Aprender",
     navMarkets: "Mercados hoy",
     navNews: "Noticias",
+    navPro: "Datos Pro",
     navContact: "Contacto",
     navTeacher: "Para profesores",
     learnTeacher: "Para profesores: crea una tarea de práctica para tu clase",
@@ -330,6 +337,7 @@ const T = {
     navLearn: "Обучение",
     navMarkets: "Рынки сегодня",
     navNews: "Новости",
+    navPro: "Pro-данные",
     navContact: "Контакты",
     navTeacher: "Для преподавателей",
     learnTeacher: "Для преподавателей: создайте учебное задание для класса",
@@ -367,6 +375,7 @@ const T = {
     navLearn: "Aprender",
     navMarkets: "Mercados hoje",
     navNews: "Notícias",
+    navPro: "Dados Pro",
     navContact: "Contato",
     navTeacher: "Para professores",
     learnTeacher: "Para professores: crie uma tarefa de prática para sua turma",

@@ -598,7 +598,7 @@ for (const st of STAGES) {
 const lexicon = (await load("lexicon.mjs")).map(([term, def]) => {
   for (const lang of LANGS) if (!def[lang]) throw new Error("Lexicon " + term + " misses " + lang);
   return { term, def };
-});
+}).sort((a, b) => a.term.toLowerCase().localeCompare(b.term.toLowerCase(), "en"));
 
 const COURSE = {
   version: "1.8.1",

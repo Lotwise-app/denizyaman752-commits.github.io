@@ -77,6 +77,7 @@ header{border-bottom:1px solid var(--line);background:linear-gradient(180deg,#0E
 <a href="learn/" data-i18n="navLearn">Aprender</a>
 <a href="markets/" data-i18n="navMarkets">Mercados hoje</a>
       <a href="news/" data-i18n="navNews">Notícias</a>
+      <a href="pro/" data-i18n="navPro">Dados Pro</a>
       </nav>
       <div class="lang"><label class="lang-label"><span class="visually-hidden">Idioma</span><select id="langSelect" class="lang-select" aria-label="Idioma" data-i18n-aria="langAria" data-en-path="/"><option value="en" lang="en" hreflang="en">English</option><option value="de" lang="de" hreflang="de">Deutsch</option><option value="tr" lang="tr" hreflang="tr">Türkçe</option><option value="ar" lang="ar" hreflang="ar">العربية</option><option value="es" lang="es" hreflang="es">Español</option><option value="ru" lang="ru" hreflang="ru">Русский</option><option value="pt" lang="pt-BR" hreflang="pt-BR" selected>Português (Brasil)</option></select></label></div>
     </div>
@@ -242,7 +243,7 @@ footer a{color:var(--ink)}
 <footer>
   <div class="wrap">
     <div data-i18n="disclaimer">Somente cálculo. Sem sinais, sem auto-trading, sem assessoria de investimento. Margem e custos são estimativas; em gaps a perda pode ser maior. Liquidação é só estimativa (lição 6) – cada exchange calcula diferente.</div>
-    <div>Lotwise v1.9.0 · <a href="./" data-i18n="navCalc">Calculadora</a> · <a href="trade/" data-i18n="navTrade">Prática</a> · <a href="journal/" data-i18n="navJournal">Diário</a> · <a href="learn/" data-i18n="navLearn">Aprender</a> · <a href="markets/" data-i18n="navMarkets">Mercados hoje</a> · <a href="news/" data-i18n="navNews">Notícias</a> · <a href="teacher/" data-i18n="navTeacher">Para professores</a> · <a href="kontakt/" data-i18n="navContact">Contato</a> · <a href="datenschutz/" data-i18n="navPrivacy">Privacidade</a> · <a href="https://github.com/denizyaman752-commits/trading-companion">GitHub</a> · <a href="https://github.com/denizyaman752-commits/trading-companion/issues" data-i18n="bug">Reportar um bug</a> · <a href="https://github.com/Lotwise-app/lotwise-app.github.io/issues/new?template=translation.yml" data-i18n="reportTranslation">Reportar problema de tradução</a></div>
+    <div>Lotwise v2.0.0 · <a href="./" data-i18n="navCalc">Calculadora</a> · <a href="trade/" data-i18n="navTrade">Prática</a> · <a href="journal/" data-i18n="navJournal">Diário</a> · <a href="learn/" data-i18n="navLearn">Aprender</a> · <a href="markets/" data-i18n="navMarkets">Mercados hoje</a> · <a href="news/" data-i18n="navNews">Notícias</a> · <a href="pro/" data-i18n="navPro">Dados Pro</a> · <a href="teacher/" data-i18n="navTeacher">Para professores</a> · <a href="kontakt/" data-i18n="navContact">Contato</a> · <a href="datenschutz/" data-i18n="navPrivacy">Privacidade</a> · <a href="https://github.com/denizyaman752-commits/trading-companion">GitHub</a> · <a href="https://github.com/denizyaman752-commits/trading-companion/issues" data-i18n="bug">Reportar um bug</a> · <a href="https://github.com/Lotwise-app/lotwise-app.github.io/issues/new?template=translation.yml" data-i18n="reportTranslation">Reportar problema de tradução</a></div>
   </div>
 </footer>
 <script src="../engine.js?v=c8d100cb"></script>
@@ -749,6 +750,7 @@ var __spreadProps = (a, b) => __defProps(a, __getOwnPropDescs(b));
   const T = {
     en: {
       navNews: "News",
+      navPro: "Pro data",
       riskUnitAria: "Risk unit",
       tabsAria: "Calculator",
       langAria: "Language",
@@ -948,6 +950,7 @@ var __spreadProps = (a, b) => __defProps(a, __getOwnPropDescs(b));
     },
     de: {
       navNews: "News",
+      navPro: "Pro-Daten",
       riskUnitAria: "Risiko-Einheit",
       tabsAria: "Rechner",
       langAria: "Sprache",
@@ -1147,6 +1150,7 @@ var __spreadProps = (a, b) => __defProps(a, __getOwnPropDescs(b));
     },
     tr: {
       navNews: "Haberler",
+      navPro: "Pro veriler",
       riskUnitAria: "Risk birimi",
       tabsAria: "Hesaplay\u0131c\u0131",
       langAria: "Dil",
@@ -1346,6 +1350,7 @@ var __spreadProps = (a, b) => __defProps(a, __getOwnPropDescs(b));
     },
     ar: {
       navNews: "\u0627\u0644\u0623\u062E\u0628\u0627\u0631",
+      navPro: "\u0628\u064A\u0627\u0646\u0627\u062A Pro",
       riskUnitAria: "\u0648\u062D\u062F\u0629 \u0627\u0644\u0645\u062E\u0627\u0637\u0631\u0629",
       tabsAria: "\u0627\u0644\u062D\u0627\u0633\u0628\u0629",
       langAria: "\u0627\u0644\u0644\u063A\u0629",
@@ -1565,6 +1570,7 @@ var __spreadProps = (a, b) => __defProps(a, __getOwnPropDescs(b));
     },
     es: {
       navNews: "Noticias",
+      navPro: "Datos Pro",
       riskUnitAria: "Unidad de riesgo",
       tabsAria: "Calculadora",
       langAria: "Idioma",
@@ -1784,6 +1790,7 @@ var __spreadProps = (a, b) => __defProps(a, __getOwnPropDescs(b));
     },
     ru: {
       navNews: "\u041D\u043E\u0432\u043E\u0441\u0442\u0438",
+      navPro: "Pro-\u0434\u0430\u043D\u043D\u044B\u0435",
       riskUnitAria: "\u0415\u0434\u0438\u043D\u0438\u0446\u0430 \u0440\u0438\u0441\u043A\u0430",
       tabsAria: "\u041A\u0430\u043B\u044C\u043A\u0443\u043B\u044F\u0442\u043E\u0440",
       langAria: "\u042F\u0437\u044B\u043A",
@@ -2003,6 +2010,7 @@ var __spreadProps = (a, b) => __defProps(a, __getOwnPropDescs(b));
     },
     pt: {
       navNews: "Not\xEDcias",
+      navPro: "Dados Pro",
       riskUnitAria: "Unidade de risco",
       tabsAria: "Calculadora",
       langAria: "Idioma",

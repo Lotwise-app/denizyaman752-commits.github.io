@@ -22,7 +22,7 @@ const SHARED_COMMON = new Set([
   "safetyNoSignals", "safetyVirtual", "safetyNoOrders",
   "install", "later", "banner", "update", "iosTitle", "iosBody", "close",
   "ask", "askShort", "helpTitle", "placeholder", "send", "empty", "refuse",
-  "langAria", "navNews"
+  "langAria", "navNews", "navPro"
 ]);
 
 /** Markets page keys from common.json (plus shared). */
@@ -36,7 +36,7 @@ const MARKETS_EXTRA = new Set([
   "calTitle", "calDisclaimer", "nextEvent", "today", "thisWeekCal",
   "noneToday", "noneWeek", "now",
   "metalGold", "metalSilver", "imp_high", "imp_medium", "cd_d", "cd_h", "cd_m", "langAria",
-  "newsDisclaimer", "newsStale", "headlines", "moreNews", "justNow", "minsAgo", "hoursAgo", "daysAgo", "navNews",
+  "newsDisclaimer", "newsStale", "headlines", "moreNews", "justNow", "minsAgo", "hoursAgo", "daysAgo", "navNews", "navPro",
   "corrTitle", "corrExplain", "corr30", "corr90", "corrStrong", "corrMedium", "corrWeak",
   "beta30", "betaMoved", "betaStronger", "betaSimilar", "betaWeaker", "onBtcUp", "onBtcDown", "scatterCaption", "barsCaption",
   "yourTime", "noGoldNews", "noCryptoNews"

@@ -18,6 +18,7 @@ const PAGES = [
   path.join("news", "index.html"),
   path.join("kontakt", "index.html"),
   path.join("datenschutz", "index.html"),
+  path.join("pro", "index.html"),
 ];
 
 const BANNED = [

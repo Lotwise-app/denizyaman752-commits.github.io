@@ -1,0 +1,5 @@
+Contracts,Closing Direction,Qty,Entry Price,Exit Price,Closed P&L,Opening Fee,Closing Fee,Funding Fee,Exit Type,Trade Time(UTC+0)
+BTCUSDT,Close Long,0.02,60500,61500,19.5,0.33,0.34,0,Trade,2026-11-06 09:30:00
+ETHUSDT,Close Short,1,3100,3050,49.2,0.43,0.42,0,Trade,2026-11-06 15:00:00
+XRPUSDT,Close Long,1000,0.62,0.6,-20.6,0.17,0.17,0,Trade,2026-11-07 07:45:00
+"DOGEUSDT",Close Short,5000,0.15,0.152,-10.4,0.21,0.21,0,Trade,2026-11-08 21:15:00

@@ -109,6 +109,7 @@ footer a{color:var(--ink)}
       <a href="../learn/" data-i18n="navLearn">تعلّم</a>
       <a href="./" aria-current="page" data-i18n="navMarkets">الأسواق اليوم</a>
       <a href="../news/" data-i18n="navNews">الأخبار</a>
+      <a href="../pro/" data-i18n="navPro">بيانات Pro</a>
     </nav>
     <div class="lang"><label class="lang-label"><span class="visually-hidden">اللغة</span><select id="langSelect" class="lang-select" aria-label="اللغة" data-i18n-aria="langAria" data-en-path="/markets/"><option value="en" lang="en" hreflang="en">English</option><option value="de" lang="de" hreflang="de">Deutsch</option><option value="tr" lang="tr" hreflang="tr">Türkçe</option><option value="ar" lang="ar" hreflang="ar" selected>العربية</option><option value="es" lang="es" hreflang="es">Español</option><option value="ru" lang="ru" hreflang="ru">Русский</option><option value="pt" lang="pt-BR" hreflang="pt-BR">Português (Brasil)</option></select></label></div>
   </div>
@@ -139,7 +140,7 @@ footer a{color:var(--ink)}
 </main>
 <footer>
   <div class="wrap">
-    <div>Lotwise v1.9.0 · <a href="../" data-i18n="navCalc">الحاسبة</a> · <a href="../trade/" data-i18n="navTrade">التدريب</a> · <a href="../journal/" data-i18n="navJournal">اليومية</a> · <a href="../learn/" data-i18n="navLearn">تعلّم</a> · <a href="../markets/" data-i18n="navMarkets">الأسواق اليوم</a> · <a href="../news/" data-i18n="navNews">الأخبار</a> · <a href="../teacher/" data-i18n="navTeacher">للمعلّمين</a> · <a href="../kontakt/" data-i18n="navContact">اتصل بنا</a> · <a href="../datenschutz/" data-i18n="navPrivacy">الخصوصية</a> · <a href="https://github.com/denizyaman752-commits/trading-companion">GitHub</a> · <a href="https://github.com/denizyaman752-commits/trading-companion/issues" data-i18n="bug">الإبلاغ عن خلل</a> · <a href="https://github.com/Lotwise-app/lotwise-app.github.io/issues/new?template=translation.yml" data-i18n="reportTranslation">الإبلاغ عن مشكلة في الترجمة</a></div>
+    <div>Lotwise v2.0.0 · <a href="../" data-i18n="navCalc">الحاسبة</a> · <a href="../trade/" data-i18n="navTrade">التدريب</a> · <a href="../journal/" data-i18n="navJournal">اليومية</a> · <a href="../learn/" data-i18n="navLearn">تعلّم</a> · <a href="../markets/" data-i18n="navMarkets">الأسواق اليوم</a> · <a href="../news/" data-i18n="navNews">الأخبار</a> · <a href="../pro/" data-i18n="navPro">بيانات Pro</a> · <a href="../teacher/" data-i18n="navTeacher">للمعلّمين</a> · <a href="../kontakt/" data-i18n="navContact">اتصل بنا</a> · <a href="../datenschutz/" data-i18n="navPrivacy">الخصوصية</a> · <a href="https://github.com/denizyaman752-commits/trading-companion">GitHub</a> · <a href="https://github.com/denizyaman752-commits/trading-companion/issues" data-i18n="bug">الإبلاغ عن خلل</a> · <a href="https://github.com/Lotwise-app/lotwise-app.github.io/issues/new?template=translation.yml" data-i18n="reportTranslation">الإبلاغ عن مشكلة في الترجمة</a></div>
   </div>
 </footer>
 <script>
@@ -164,6 +165,7 @@ const T = {
     corrExplain: "Past values, not a forecast. In strong phases, memecoins often move much more than BTC \u2013 in both directions. That can change quickly.",
     corrTitle: "How do coins follow BTC?",
     navNews: "News",
+    navPro: "Pro data",
     daysAgo: "%s d ago",
     hoursAgo: "%s h ago",
     minsAgo: "%s min ago",
@@ -249,6 +251,7 @@ const T = {
     corrExplain: "Vergangene Werte, keine Vorhersage. In starken Phasen bewegen sich Memecoins oft deutlich st\xE4rker als BTC \u2013 in beide Richtungen. Das kann sich schnell \xE4ndern.",
     corrTitle: "Wie folgen Coins BTC?",
     navNews: "News",
+    navPro: "Pro-Daten",
     daysAgo: "vor %s T.",
     hoursAgo: "vor %s Std.",
     minsAgo: "vor %s Min.",
@@ -334,6 +337,7 @@ const T = {
     corrExplain: "Ge\xE7mi\u015F de\u011Ferler, tahmin de\u011Fil. G\xFC\xE7l\xFC d\xF6nemlerde memecoinler BTC\u2019den s\u0131k\xE7a \xE7ok daha fazla hareket eder \u2013 her iki y\xF6nde. Bu h\u0131zla de\u011Fi\u015Febilir.",
     corrTitle: "Coinler BTC\u2019yi nas\u0131l takip eder?",
     navNews: "Haberler",
+    navPro: "Pro veriler",
     daysAgo: "%s g \xF6nce",
     hoursAgo: "%s sa \xF6nce",
     minsAgo: "%s dk \xF6nce",
@@ -419,6 +423,7 @@ const T = {
     corrExplain: "\u0642\u064A\u0645 \u0633\u0627\u0628\u0642\u0629 \u0648\u0644\u064A\u0633\u062A \u062A\u0646\u0628\u0624\u064B\u0627. \u063A\u0627\u0644\u0628\u064B\u0627 \u062A\u062A\u062D\u0631\u0643 \u0627\u0644\u0645\u064A\u0645\u0643\u0648\u064A\u0646 \u0623\u0643\u062B\u0631 \u0645\u0646 BTC \u2014 \u0635\u0639\u0648\u062F\u064B\u0627 \u0648\u0647\u0628\u0648\u0637\u064B\u0627. \u0642\u062F \u062A\u062A\u063A\u064A\u0651\u0631 \u0627\u0644\u0627\u0631\u062A\u0628\u0627\u0637\u0627\u062A \u0641\u064A \u0623\u064A \u0648\u0642\u062A.",
     corrTitle: "\u0643\u064A\u0641 \u062A\u062A\u0628\u0639 \u0627\u0644\u0639\u0645\u0644\u0627\u062A BTC\u061F",
     navNews: "\u0627\u0644\u0623\u062E\u0628\u0627\u0631",
+    navPro: "\u0628\u064A\u0627\u0646\u0627\u062A Pro",
     daysAgo: "\u0645\u0646\u0630 %s \u064A",
     hoursAgo: "\u0645\u0646\u0630 %s \u0633",
     minsAgo: "\u0645\u0646\u0630 %s \u062F",
@@ -526,6 +531,7 @@ const T = {
     corrExplain: "Valores pasados, no un pron\xF3stico. Los memecoins suelen moverse m\xE1s que BTC \u2013 al alza Y a la baja. Las correlaciones pueden cambiar en cualquier momento.",
     corrTitle: "\xBFC\xF3mo siguen las monedas a BTC?",
     navNews: "Noticias",
+    navPro: "Datos Pro",
     daysAgo: "hace %s d",
     hoursAgo: "hace %s h",
     minsAgo: "hace %s min",
@@ -633,6 +639,7 @@ const T = {
     corrExplain: "\u041F\u0440\u043E\u0448\u043B\u044B\u0435 \u0437\u043D\u0430\u0447\u0435\u043D\u0438\u044F, \u043D\u0435 \u043F\u0440\u043E\u0433\u043D\u043E\u0437. \u041C\u0435\u043C\u043A\u043E\u0438\u043D\u044B \u0447\u0430\u0441\u0442\u043E \u0434\u0432\u0438\u0433\u0430\u044E\u0442\u0441\u044F \u0441\u0438\u043B\u044C\u043D\u0435\u0435 BTC \u2014 \u0432\u0432\u0435\u0440\u0445 \u0418 \u0432\u043D\u0438\u0437. \u041A\u043E\u0440\u0440\u0435\u043B\u044F\u0446\u0438\u0438 \u043C\u043E\u0433\u0443\u0442 \u043C\u0435\u043D\u044F\u0442\u044C\u0441\u044F \u0432 \u043B\u044E\u0431\u043E\u0439 \u043C\u043E\u043C\u0435\u043D\u0442.",
     corrTitle: "\u041A\u0430\u043A \u043C\u043E\u043D\u0435\u0442\u044B \u0441\u043B\u0435\u0434\u0443\u044E\u0442 \u0437\u0430 BTC?",
     navNews: "\u041D\u043E\u0432\u043E\u0441\u0442\u0438",
+    navPro: "Pro-\u0434\u0430\u043D\u043D\u044B\u0435",
     daysAgo: "%s \u0434 \u043D\u0430\u0437\u0430\u0434",
     hoursAgo: "%s \u0447 \u043D\u0430\u0437\u0430\u0434",
     minsAgo: "%s \u043C\u0438\u043D \u043D\u0430\u0437\u0430\u0434",
@@ -740,6 +747,7 @@ const T = {
     corrExplain: "Valores passados, n\xE3o previs\xE3o. Memecoins costumam se mover mais que o BTC \u2013 para cima E para baixo. Correla\xE7\xF5es podem mudar a qualquer momento.",
     corrTitle: "Como as moedas seguem o BTC?",
     navNews: "Not\xEDcias",
+    navPro: "Dados Pro",
     daysAgo: "h\xE1 %s d",
     hoursAgo: "h\xE1 %s h",
     minsAgo: "h\xE1 %s min",

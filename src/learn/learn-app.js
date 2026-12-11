@@ -348,7 +348,7 @@
       try { localStorage.setItem(PLAN_KEY, ta.value || ""); } catch (e) {}
     };
     if (exp) exp.onclick = function () {
-      var blob = new Blob([JSON.stringify({ lotwise: "learn-plan", version: "1.9.0", plan: ta.value || "" }, null, 2)], { type: "application/json" });
+      var blob = new Blob([JSON.stringify({ lotwise: "learn-plan", version: "2.0.0", plan: ta.value || "" }, null, 2)], { type: "application/json" });
       var a = document.createElement("a");
       a.href = URL.createObjectURL(blob);
       a.download = "lotwise-learn-plan.json";
@@ -524,7 +524,8 @@
     html += '<input type="search" id="lexSearch" class="lex-search" placeholder="' + esc(ui("lexiconSearch")) + '" autocomplete="off">';
     html += '<ul class="glossary" id="lexList">';
     (COURSE.lexicon || []).forEach(function (row) {
-      html += '<li data-term="' + esc(row.term.toLowerCase()) + '"><b>' + esc(row.term) + "</b> — " + esc(tt(row.def)) + "</li>";
+      var slug = row.term.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
+      html += '<li id="lex-' + slug + '" data-term="' + esc(row.term.toLowerCase()) + '"><b>' + esc(row.term) + "</b> — " + esc(tt(row.def)) + "</li>";
     });
     html += "</ul></section>";
     root.innerHTML = html;
@@ -544,6 +545,14 @@
         li.hidden = q && t.indexOf(q) < 0 && text.indexOf(q) < 0;
       });
     };
+    var hash = (location.hash || "").slice(1);
+    if (/^lex-[a-z0-9-]+$/.test(hash)) {
+      var target = document.getElementById(hash);
+      if (target) {
+        target.classList.add("lex-hit");
+        setTimeout(function () { target.scrollIntoView({ block: "center" }); }, 0);
+      }
+    }
   }
 
   function renderStage() {

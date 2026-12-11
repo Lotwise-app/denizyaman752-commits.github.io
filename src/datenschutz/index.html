@@ -59,6 +59,7 @@ footer a{color:var(--ink)}
 <a href="../learn/" data-i18n="navLearn">Learn</a>
 <a href="../markets/" data-i18n="navMarkets">Markets today</a>
       <a href="../news/" data-i18n="navNews">News</a>
+      <a href="../pro/" data-i18n="navPro">Pro data</a>
     </nav>
     <div class="lang"><label class="lang-label"><span class="visually-hidden" data-i18n="langAria">Language</span>
         <select id="langSelect" class="lang-select" aria-label="Language" data-i18n-aria="langAria" data-en-path="/datenschutz/">
@@ -100,7 +101,7 @@ footer a{color:var(--ink)}
 </main>
 <footer>
   <div class="wrap">
-    <div>Lotwise v1.9.0 · <a href="../" data-i18n="navCalc">Calculator</a> · <a href="../trade/" data-i18n="navTrade">Practice</a> · <a href="../journal/" data-i18n="navJournal">Journal</a> · <a href="../learn/" data-i18n="navLearn">Learn</a> · <a href="../markets/" data-i18n="navMarkets">Markets today</a> · <a href="../news/" data-i18n="navNews">News</a> · <a href="../teacher/" data-i18n="navTeacher">For teachers</a> · <a href="../kontakt/" data-i18n="navContact">Contact</a> · <a href="../datenschutz/" data-i18n="navPrivacy">Privacy</a> · <a href="https://github.com/denizyaman752-commits/trading-companion">GitHub</a> · <a href="https://github.com/denizyaman752-commits/trading-companion/issues" data-i18n="bug">Report a bug</a> · <a href="https://github.com/Lotwise-app/lotwise-app.github.io/issues/new?template=translation.yml" data-i18n="reportTranslation">Report a translation issue</a></div>
+    <div>Lotwise v2.0.0 · <a href="../" data-i18n="navCalc">Calculator</a> · <a href="../trade/" data-i18n="navTrade">Practice</a> · <a href="../journal/" data-i18n="navJournal">Journal</a> · <a href="../learn/" data-i18n="navLearn">Learn</a> · <a href="../markets/" data-i18n="navMarkets">Markets today</a> · <a href="../news/" data-i18n="navNews">News</a> · <a href="../pro/" data-i18n="navPro">Pro data</a> · <a href="../teacher/" data-i18n="navTeacher">For teachers</a> · <a href="../kontakt/" data-i18n="navContact">Contact</a> · <a href="../datenschutz/" data-i18n="navPrivacy">Privacy</a> · <a href="https://github.com/denizyaman752-commits/trading-companion">GitHub</a> · <a href="https://github.com/denizyaman752-commits/trading-companion/issues" data-i18n="bug">Report a bug</a> · <a href="https://github.com/Lotwise-app/lotwise-app.github.io/issues/new?template=translation.yml" data-i18n="reportTranslation">Report a translation issue</a></div>
   </div>
 </footer>
 <script>
@@ -109,6 +110,7 @@ const T = {
     pNews: "News headlines are loaded from a JSON file hosted with this site on GitHub (updated by a scheduled GitHub Action from public RSS feeds). Lotwise stores only titles, source names, links, times, language and topics — not article text or images. When you click a headline you leave Lotwise and visit the publisher’s website.",
     hNews: "News headlines",
     navNews: "News",
+    navPro: "Pro data",
     langAria: "Language",
     navCalc: "Calculator",
     navTrade: "Practice",
@@ -142,6 +144,7 @@ const T = {
     pNews: "News-Überschriften werden aus einer JSON-Datei geladen, die mit dieser Seite auf GitHub liegt (Aktualisierung per geplanter GitHub Action aus öffentlichen RSS-Feeds). Lotwise speichert nur Titel, Quellenname, Link, Zeit, Sprache und Themen — keine Artikeltexte und keine Bilder. Beim Klick auf eine Überschrift verlassen Sie Lotwise und öffnen die Website des Herausgebers.",
     hNews: "News-Überschriften",
     navNews: "News",
+    navPro: "Pro-Daten",
     langAria: "Sprache",
     navCalc: "Rechner",
     navTrade: "Üben",
@@ -175,6 +178,7 @@ const T = {
     pNews: "Haber başlıkları, bu siteyle birlikte GitHub’da barındırılan bir JSON dosyasından yüklenir (herkese açık RSS beslemelerinden zamanlanmış bir GitHub Action ile güncellenir). Lotwise yalnızca başlık, kaynak adı, bağlantı, zaman, dil ve konuları saklar — makale metni veya görsel yok. Bir başlığa tıkladığınızda Lotwise’tan çıkıp yayıncının sitesine gidersiniz.",
     hNews: "Haber başlıkları",
     navNews: "Haberler",
+    navPro: "Pro veriler",
     langAria: "Dil",
     navCalc: "Hesaplayıcı",
     navTrade: "Pratik",
@@ -208,6 +212,7 @@ const T = {
     pNews: "تُحمَّل عناوين الأخبار من ملف JSON يُستضاف مع هذا الموقع على GitHub (يُحدَّث عبر GitHub Action مجدولة من موجزات RSS العامة). يخزّن Lotwise العناوين واسم المصدر والرابط والوقت واللغة والمواضيع فقط — دون نص المقال أو صور. عند النقر على عنوان تغادر Lotwise وتزور موقع الناشر.",
     hNews: "عناوين الأخبار",
     navNews: "الأخبار",
+    navPro: "بيانات Pro",
     langAria: "اللغة",
     navCalc: "الحاسبة",
     navTrade: "التدريب",
@@ -263,6 +268,7 @@ const T = {
     pNews: "Los titulares se cargan desde un JSON alojado con este sitio en GitHub (actualizado por una GitHub Action programada desde feeds RSS públicos). Lotwise solo guarda títulos, fuente, enlace, hora, idioma y temas — no el texto del artículo ni imágenes. Al hacer clic en un titular sales de Lotwise y visitas el sitio del editor.",
     hNews: "Titulares de noticias",
     navNews: "Noticias",
+    navPro: "Datos Pro",
     langAria: "Idioma",
     navCalc: "Calculadora",
     navTrade: "Práctica",
@@ -318,6 +324,7 @@ const T = {
     pNews: "Заголовки загружаются из JSON-файла на GitHub вместе с этим сайтом (обновляется по расписанию GitHub Action из публичных RSS). Lotwise хранит только заголовки, источник, ссылку, время, язык и темы — без текста статей и изображений. По клику на заголовок вы покидаете Lotwise и открываете сайт издателя.",
     hNews: "Заголовки новостей",
     navNews: "Новости",
+    navPro: "Pro-данные",
     langAria: "Язык",
     navCalc: "Калькулятор",
     navTrade: "Практика",
@@ -373,6 +380,7 @@ const T = {
     pNews: "As manchetes são carregadas de um JSON hospedado com este site no GitHub (atualizado por uma GitHub Action agendada a partir de feeds RSS públicos). A Lotwise guarda só títulos, fonte, link, horário, idioma e temas — sem texto do artigo nem imagens. Ao clicar numa manchete você sai da Lotwise e visita o site do editor.",
     hNews: "Manchetes",
     navNews: "Notícias",
+    navPro: "Dados Pro",
     langAria: "Idioma",
     navCalc: "Calculadora",
     navTrade: "Prática",

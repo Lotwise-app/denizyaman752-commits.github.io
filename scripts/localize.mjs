@@ -394,6 +394,20 @@ export const PAGE_SPECS = [
     },
   },
   {
+    src: path.join("pro", "index.html"),
+    key: "pro",
+    enPath: "/pro/",
+    meta: {
+      en: { title: "Lotwise – Pro data: funding, open interest, basis, volatility", description: "Pro data for crypto, gold and silver futures: funding comparison across 6 exchanges (annualized per interval), open interest, long/short ratio, liquidations, basis, ATR, realized volatility and correlation. Every number with source and time. No signals." },
+      de: { title: "Lotwise – Pro-Daten: Funding, Open Interest, Basis, Volatilität", description: "Pro-Daten für Krypto-, Gold- und Silber-Futures: Funding-Vergleich über 6 Börsen (annualisiert je Intervall), Open Interest, Long/Short-Verhältnis, Liquidationen, Basis, ATR, realisierte Volatilität und Korrelation. Jede Zahl mit Quelle und Zeit. Keine Signale." },
+      tr: { title: "Lotwise – Pro veriler: funding, open interest, baz, volatilite", description: "Kripto, altın ve gümüş vadelileri için pro veriler: 6 borsada funding karşılaştırması (aralığa göre yıllık), open interest, long/short oranı, likidasyonlar, baz, ATR, gerçekleşen volatilite ve korelasyon. Her sayı kaynak ve zamanla. Sinyal yok." },
+      ar: { title: "Lotwise – بيانات Pro: التمويل والفائدة المفتوحة والأساس والتقلب", description: "بيانات Pro للعقود الآجلة للعملات المشفرة والذهب والفضة: مقارنة التمويل عبر 6 منصات (سنويًا حسب الفترة)، الفائدة المفتوحة، نسبة Long/Short، التصفيات، الأساس، ATR، التقلب المحقق والارتباط. كل رقم بمصدره ووقته. بلا إشارات." },
+      es: { title: "Lotwise – Datos Pro: funding, open interest, basis, volatilidad", description: "Datos Pro de futuros de cripto, oro y plata: comparativa de funding en 6 exchanges (anualizado según intervalo), open interest, ratio long/short, liquidaciones, basis, ATR, volatilidad realizada y correlación. Cada número con fuente y hora. Sin señales." },
+      ru: { title: "Lotwise – Pro-данные: funding, open interest, базис, волатильность", description: "Pro-данные по фьючерсам на криптовалюты, золото и серебро: сравнение funding на 6 биржах (в годовых по интервалу), open interest, соотношение long/short, ликвидации, базис, ATR, реализованная волатильность и корреляция. У каждого числа источник и время. Без сигналов." },
+      pt: { title: "Lotwise – Dados Pro: funding, open interest, basis, volatilidade", description: "Dados Pro de futuros de cripto, ouro e prata: comparação de funding em 6 corretoras (anualizado por intervalo), open interest, razão long/short, liquidações, basis, ATR, volatilidade realizada e correlação. Cada número com fonte e horário. Sem sinais." },
+    },
+  },
+  {
     src: path.join("datenschutz", "index.html"),
     key: "datenschutz",
     enPath: "/datenschutz/",

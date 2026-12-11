@@ -23,6 +23,17 @@ const BUILT = [
   "journal.js",
   path.join("trade", "index.html"),
   path.join("journal", "index.html"),
+  path.join("pro", "index.html"),
+  path.join("pro", "pro-app.js"),
+  "pro-i18n.js",
+  "pro-math.js",
+  "pro-data.js",
+  "pro-charts.js",
+  "pro-calc.js",
+  "pro-calc-ui.js",
+  "pro-journal.js",
+  path.join("journal", "pro-journal-ui.js"),
+  path.join("trade", "chart-tools.js"),
 ];
 
 function fail(msg) {
@@ -85,6 +96,7 @@ function snapshotBuilt() {
       path.join("news", "index.html"),
       path.join("kontakt", "index.html"),
       path.join("datenschutz", "index.html"),
+      path.join("pro", "index.html"),
     ];
     for (const sub of subs) {
       const rel = path.join(lang, sub);
@@ -179,6 +191,10 @@ function checkLocalePages() {
     path.join("tr", "datenschutz", "index.html"),
     path.join("ar", "datenschutz", "index.html"),
     path.join("pt", "kontakt", "index.html"),
+    path.join("pro", "index.html"),
+    path.join("de", "pro", "index.html"),
+    path.join("ar", "pro", "index.html"),
+    path.join("pt", "pro", "index.html"),
   ];
   for (const rel of need) {
     const full = path.join(ROOT, rel);
@@ -303,6 +319,15 @@ process.stdout.write(help.stdout);
 if (help.stderr) process.stderr.write(help.stderr);
 if (!/\b0 failed\b/.test(help.stdout)) fail('help_test.js did not report "0 failed"');
 console.log('OK: help_test.js reported "0 failed"');
+
+for (const name of ["pro_math_test.js", "pro_calc_test.js", "pro_journal_test.js", "pro_i18n_test.js"]) {
+  console.log("→ " + name);
+  const r = run(process.execPath, [path.join("tests", name), "."]);
+  process.stdout.write(r.stdout.split("\n").slice(-2).join("\n"));
+  if (r.stderr) process.stderr.write(r.stderr);
+  if (!/\b0 failed\b/.test(r.stdout)) fail(name + ' did not report "0 failed"');
+  console.log("OK: " + name + ' reported "0 failed"');
+}
 
 // --- 3. no ?? / ?. ---
 checkNoModernSyntax();

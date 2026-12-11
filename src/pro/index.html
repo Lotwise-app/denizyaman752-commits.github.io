@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lotwise – Pro data: funding, open interest, basis, volatility</title>
+<meta name="description" content="Pro data for crypto, gold and silver futures: funding comparison across 6 exchanges (annualized per interval), open interest, long/short ratio, liquidations, basis, ATR, realized volatility and correlation. Every number with source and time. No signals.">
+<link rel="canonical" href="https://lotwise-app.github.io/pro/">
+<link rel="alternate" hreflang="en" href="https://lotwise-app.github.io/pro/">
+<link rel="alternate" hreflang="de" href="https://lotwise-app.github.io/de/pro/">
+<link rel="alternate" hreflang="tr" href="https://lotwise-app.github.io/tr/pro/">
+<link rel="alternate" hreflang="ar" href="https://lotwise-app.github.io/ar/pro/">
+<link rel="alternate" hreflang="es" href="https://lotwise-app.github.io/es/pro/">
+<link rel="alternate" hreflang="ru" href="https://lotwise-app.github.io/ru/pro/">
+<link rel="alternate" hreflang="pt-BR" href="https://lotwise-app.github.io/pt/pro/">
+<link rel="alternate" hreflang="x-default" href="https://lotwise-app.github.io/pro/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Lotwise – Pro data: funding, open interest, basis, volatility">
+<meta property="og:description" content="Funding across 6 exchanges, open interest, long/short ratio, liquidations, basis, ATR, volatility and correlation – with source and time. No signals.">
+<meta property="og:url" content="https://lotwise-app.github.io/pro/">
+<meta property="og:image" content="https://lotwise-app.github.io/img/og-pro.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://lotwise-app.github.io/img/og-pro.png">
+<style>
+:root{--bg:#0B1220;--panel:#111A2E;--panel2:#16213A;--line:#24314F;--ink:#E6ECF7;--muted:#93A2C0;--accent:#3B82F6;--good:#22C55E;--bad:#EF4444;--warn:#F59E0B}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:1120px;margin:0 auto;padding:0 max(4vw,16px)}
+.num{font-family:"JetBrains Mono",ui-monospace,Menlo,monospace;font-variant-numeric:tabular-nums}
+header{border-bottom:1px solid var(--line);background:linear-gradient(180deg,#0E1730,var(--bg))}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:22px 0;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;color:var(--ink);text-decoration:none}
+.logo{width:32px;height:32px;border-radius:8px;background:var(--accent);display:grid;place-items:center}
+.nav{display:flex;gap:4px;flex-wrap:wrap}
+.nav a{color:var(--muted);text-decoration:none;padding:6px 10px;border-radius:8px;font-weight:600;font-size:14px}
+.nav a[aria-current=page]{color:var(--ink);background:var(--panel2)}
+main{padding:28px 0 48px}
+h1{font-size:clamp(28px,4vw,40px);margin:0 0 10px;letter-spacing:-.01em}
+.lead{color:var(--muted);margin:0 0 14px;max-width:760px}
+.disclaimer{background:rgba(245,158,11,.1);border:1px solid var(--warn);color:#FDE68A;border-radius:12px;padding:12px 14px;margin:0 0 18px;font-size:14px}
+.mkts{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 10px}
+.mkts button{min-height:44px;min-width:56px;padding:0 14px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font:700 14px/1 Inter,system-ui,sans-serif;cursor:pointer}
+.mkts button[aria-selected=true]{background:var(--accent);border-color:var(--accent);color:#fff}
+.status{display:flex;gap:10px;align-items:center;flex-wrap:wrap;color:var(--muted);font-size:13px;margin:0 0 18px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 14px;border-radius:10px;background:var(--panel2);border:1px solid var(--line);color:var(--ink);font:600 14px/1.2 Inter,system-ui,sans-serif;cursor:pointer;text-decoration:none}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+.toc{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 18px;font-size:13px}
+.toc a{color:#93C5FD;text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:4px 10px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:16px}
+.card h2{margin:0;font-size:19px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.qbtn{width:28px;height:28px;border-radius:50%;border:1px solid var(--line);background:var(--panel2);color:var(--ink);font:700 14px/1 Inter,system-ui,sans-serif;cursor:pointer;flex:0 0 auto}
+.qbtn[aria-expanded=true]{background:var(--accent);border-color:var(--accent)}
+.help{background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin:10px 0 0;font-size:14px}
+.help a{color:#93C5FD;font-weight:600}
+.src{color:var(--muted);font-size:12px;margin:6px 0 10px}
+.body{margin-top:6px}
+.unav{color:#FCA5A5;font-weight:600;font-size:14px}
+.tablewrap{overflow-x:auto;border:1px solid var(--line);border-radius:10px;scrollbar-color:#24314F #0B1220}
+table{border-collapse:collapse;width:100%;font-size:13px}
+th,td{padding:7px 9px;border-bottom:1px solid var(--line);text-align:end;white-space:nowrap}
+th{color:var(--muted);font-weight:600}
+th:first-child,td:first-child{text-align:start}
+td small{color:var(--muted)}
+.pos{color:var(--good)}.neg{color:var(--bad)}
+.kv{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.kv div{background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:10px}
+.kv span{display:block;color:var(--muted);font-size:12px}
+.kv b{font-size:17px}
+canvas.mini{width:100%;height:150px;display:block;border:1px solid var(--line);border-radius:10px;background:#0B1220;margin-top:10px}
+canvas.hist{height:190px}
+.legend{display:flex;gap:10px;flex-wrap:wrap;font-size:12px;color:var(--muted);margin-top:6px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-inline-end:4px;vertical-align:-1px}
+.note{color:var(--muted);font-size:12px;margin:8px 0 0}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.seg button{min-height:40px;padding:0 14px;border:0;background:var(--panel2);color:var(--muted);font-weight:700;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--accent);color:#fff}
+.corr{border-collapse:separate;border-spacing:3px;font-size:12px;width:auto;margin-top:10px}
+.corr th,.corr td{border:0;padding:0;text-align:center}
+.corr td button{width:44px;height:36px;border-radius:6px;border:1px solid transparent;color:#0B1220;font:700 11px/1 ui-monospace,Menlo,monospace;cursor:pointer}
+.corr td button[aria-pressed=true]{border-color:#fff;outline:2px solid #fff}
+.corr th{color:var(--muted);font-weight:700;padding:2px 4px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}
+footer{border-top:1px solid var(--line);padding:22px 0 40px;color:var(--muted);font-size:14px}
+footer a{color:var(--ink)}
+[hidden]{display:none!important}
+</style>
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#0B1220">
+<link rel="icon" type="image/png" sizes="192x192" href="/img/icon-192.png">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<link rel="stylesheet" href="../lotwise-fonts.css">
+<link rel="stylesheet" href="../lotwise-rtl.css">
+<link rel="stylesheet" href="../lotwise-chrome.css">
+<style>.lang-select{appearance:none;background:var(--panel2,#16213A);border:1px solid var(--line,#24314F);border-radius:8px;color:var(--ink,#E6ECF7);padding:6px 28px 6px 10px;font:600 13px/1.2 Inter,system-ui,sans-serif;min-height:36px;cursor:pointer}.lang{background:transparent;border:0;padding:0}.visually-hidden{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);border:0}</style>
+</head>
+<body>
+<header>
+  <div class="wrap top">
+    <a class="brand" href="../"><span class="logo"><svg width="18" height="18" viewBox="0 0 20 20" fill="none"><path d="M3 14l4-5 3 3 6-8" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Lotwise</a>
+    <nav class="nav">
+      <a href="../" data-i18n="navCalc">Calculator</a>
+      <a href="../trade/" data-i18n="navTrade">Practice</a>
+      <a href="../journal/" data-i18n="navJournal">Journal</a>
+      <a href="../learn/" data-i18n="navLearn">Learn</a>
+      <a href="../markets/" data-i18n="navMarkets">Markets today</a>
+      <a href="../news/" data-i18n="navNews">News</a>
+      <a href="./" aria-current="page" data-i18n="navPro">Pro data</a>
+    </nav>
+    <div class="lang"><label class="lang-label"><span class="visually-hidden" data-i18n="langAria">Language</span>
+        <select id="langSelect" class="lang-select" aria-label="Language" data-i18n-aria="langAria" data-en-path="/pro/">
+          <option value="en" lang="en" hreflang="en" selected>English</option>
+          <option value="de" lang="de" hreflang="de">Deutsch</option>
+          <option value="tr" lang="tr" hreflang="tr">Türkçe</option>
+          <option value="ar" lang="ar" hreflang="ar">العربية</option>
+          <option value="es" lang="es" hreflang="es">Español</option>
+          <option value="ru" lang="ru" hreflang="ru">Русский</option>
+          <option value="pt" lang="pt-BR" hreflang="pt-BR">Português (Brasil)</option>
+        </select></label></div>
+  </div>
+</header>
+<main class="wrap">
+  <h1 data-i18n="title">Pro data</h1>
+  <p class="lead" data-i18n="lead">Funding, open interest, long/short ratio, liquidations, basis, volatility and correlation for BTC, ETH, SOL, XRP, BNB, DOGE, gold and silver – straight from public exchange data. Every number shows its source and time.</p>
+  <p class="disclaimer" data-i18n="disclaimer">Data and tools only – no signals, no buy or sell recommendations, no forecasts. Data comes directly from the exchanges into your browser; no account, no API key.</p>
+
+  <div class="mkts" role="tablist" aria-label="Market" data-i18n-aria="marketAria" id="mkts"></div>
+  <div class="status"><span id="autoNote" data-i18n="autoNote">Updates automatically every 60 s.</span><span id="nextUp" class="num"></span><button class="btn" type="button" id="refresh" data-i18n="refresh">Update now</button></div>
+  <nav class="toc" aria-label="Sections" data-i18n-aria="tocAria">
+    <a href="#funding" data-i18n="hFunding">Funding comparison</a>
+    <a href="#oi" data-i18n="hOi">Open interest</a>
+    <a href="#ls" data-i18n="hLs">Long/short ratio</a>
+    <a href="#liq" data-i18n="hLiq">Liquidations</a>
+    <a href="#basis" data-i18n="hBasis">Basis</a>
+    <a href="#vol" data-i18n="hVol">Volatility</a>
+    <a href="#corr" data-i18n="hCorr">Correlation</a>
+  </nav>
+
+  <section class="card" id="funding" data-help="funding" data-lex="Funding">
+    <h2><span data-i18n="hFunding">Funding comparison</span></h2>
+    <div class="body" id="fundingBody"><p class="muted" data-i18n="loading">Loading…</p></div>
+    <canvas class="mini hist" id="fundHist" aria-label="Funding history"></canvas>
+    <div class="legend" id="fundLegend"></div>
+    <div id="fundAll"></div>
+  </section>
+
+  <div class="grid2">
+    <section class="card" id="oi" data-help="oi" data-lex="Open Interest">
+      <h2><span data-i18n="hOi">Open interest</span></h2>
+      <div class="body" id="oiBody"><p data-i18n="loading">Loading…</p></div>
+    </section>
+    <section class="card" id="ls" data-help="ls" data-lex="Long/Short Ratio">
+      <h2><span data-i18n="hLs">Long/short ratio</span></h2>
+      <div class="body" id="lsBody"><p data-i18n="loading">Loading…</p></div>
+    </section>
+  </div>
+
+  <section class="card" id="liq" data-help="liq" data-lex="Liquidation">
+    <h2><span data-i18n="hLiq">Liquidations</span></h2>
+    <div class="body" id="liqBody"><p data-i18n="loading">Loading…</p></div>
+  </section>
+
+  <div class="grid2">
+    <section class="card" id="basis" data-help="basis" data-lex="Basis">
+      <h2><span data-i18n="hBasis">Basis</span></h2>
+      <div class="body" id="basisBody"><p data-i18n="loading">Loading…</p></div>
+    </section>
+    <section class="card" id="vol" data-help="vol" data-lex="ATR">
+      <h2><span data-i18n="hVol">Volatility</span></h2>
+      <div class="body" id="volBody"><p data-i18n="loading">Loading…</p></div>
+    </section>
+  </div>
+
+  <section class="card" id="corr" data-help="corr" data-lex="Correlation">
+    <h2><span data-i18n="hCorr">Correlation</span></h2>
+    <div class="body">
+      <div class="seg" role="group"><button type="button" data-days="30" aria-pressed="true">30</button><button type="button" data-days="90" aria-pressed="false">90</button></div>
+      <div id="corrBody"><p data-i18n="loading">Loading…</p></div>
+      <canvas class="mini" id="corrScatter" aria-label="Scatter plot" hidden></canvas>
+      <p class="note" id="corrCap"></p>
+    </div>
+  </section>
+
+  <p class="note" data-i18n="limitsNote">Public endpoints only. Bybit and Binance block some regions – then their rows show “Data currently unavailable”. Current open interest, liquidation orders and basis come from OKX; hourly history (open interest, long/short ratio, liquidation sums) comes from Gate, because OKX statistics cannot be read from a browser.</p>
+</main>
+<footer>
+  <div class="wrap">
+    <div>Lotwise v2.0.0 · <a href="../" data-i18n="navCalc">Calculator</a> · <a href="../trade/" data-i18n="navTrade">Practice</a> · <a href="../journal/" data-i18n="navJournal">Journal</a> · <a href="../learn/" data-i18n="navLearn">Learn</a> · <a href="../markets/" data-i18n="navMarkets">Markets today</a> · <a href="../news/" data-i18n="navNews">News</a> · <a href="../pro/" data-i18n="navPro">Pro data</a> · <a href="../teacher/" data-i18n="navTeacher">For teachers</a> · <a href="../kontakt/" data-i18n="navContact">Contact</a> · <a href="../datenschutz/" data-i18n="navPrivacy">Privacy</a> · <a href="https://github.com/denizyaman752-commits/trading-companion">GitHub</a> · <a href="https://github.com/denizyaman752-commits/trading-companion/issues" data-i18n="bug">Report a bug</a> · <a href="https://github.com/Lotwise-app/lotwise-app.github.io/issues/new?template=translation.yml" data-i18n="reportTranslation">Report a translation issue</a></div>
+  </div>
+</footer>
+<script>
+const T = {
+  en: {
+    langAria: "Language", navCalc: "Calculator", navTrade: "Practice", navJournal: "Journal", navLearn: "Learn", navMarkets: "Markets today", navNews: "News", navPro: "Pro data",
+    navTeacher: "For teachers", navContact: "Contact", navPrivacy: "Privacy", bug: "Report a bug", reportTranslation: "Report a translation issue",
+    title: "Pro data",
+    lead: "Funding, open interest, long/short ratio, liquidations, basis, volatility and correlation for BTC, ETH, SOL, XRP, BNB, DOGE, gold and silver – straight from public exchange data. Every number shows its source and time.",
+    disclaimer: "Data and tools only – no signals, no buy or sell recommendations, no forecasts. Data comes directly from the exchanges into your browser; no account, no API key.",
+    marketAria: "Market", tocAria: "Sections", autoNote: "Updates automatically every 60 s.", refresh: "Update now", loading: "Loading…",
+    hFunding: "Funding comparison", hOi: "Open interest", hLs: "Long/short ratio", hLiq: "Liquidations", hBasis: "Basis", hVol: "Volatility", hCorr: "Correlation",
+    limitsNote: "Public endpoints only. Bybit and Binance block some regions – then their rows show “Data currently unavailable”. Current open interest, liquidation orders and basis come from OKX; hourly history (open interest, long/short ratio, liquidation sums) comes from Gate, because OKX statistics cannot be read from a browser."
+  },
+  de: {
+    langAria: "Sprache", navCalc: "Rechner", navTrade: "Üben", navJournal: "Journal", navLearn: "Lernen", navMarkets: "Markt heute", navNews: "News", navPro: "Pro-Daten",
+    navTeacher: "Für Lehrer", navContact: "Kontakt", navPrivacy: "Datenschutz", bug: "Fehler melden", reportTranslation: "Übersetzungsfehler melden",
+    title: "Pro-Daten",
+    lead: "Funding, Open Interest, Long/Short-Verhältnis, Liquidationen, Basis, Volatilität und Korrelation für BTC, ETH, SOL, XRP, BNB, DOGE, Gold und Silber – direkt aus öffentlichen Börsendaten. Jede Zahl zeigt Quelle und Zeit.",
+    disclaimer: "Nur Daten und Werkzeuge – keine Signale, keine Kauf- oder Verkaufsempfehlungen, keine Prognosen. Die Daten kommen direkt von den Börsen in deinen Browser; kein Konto, kein API-Schlüssel.",
+    marketAria: "Markt", tocAria: "Abschnitte", autoNote: "Aktualisiert sich automatisch alle 60 s.", refresh: "Jetzt aktualisieren", loading: "Wird geladen…",
+    hFunding: "Funding-Vergleich", hOi: "Open Interest", hLs: "Long/Short-Verhältnis", hLiq: "Liquidationen", hBasis: "Basis", hVol: "Volatilität", hCorr: "Korrelation",
+    limitsNote: "Nur öffentliche Schnittstellen. Bybit und Binance sperren manche Regionen – dann zeigen ihre Zeilen „Daten gerade nicht verfügbar“. Aktuelles Open Interest, Liquidationsaufträge und Basis kommen von OKX; der stündliche Verlauf (Open Interest, Long/Short-Verhältnis, Liquidationssummen) kommt von Gate, weil die OKX-Statistik im Browser nicht lesbar ist."
+  },
+  tr: {
+    langAria: "Dil", navCalc: "Hesaplayıcı", navTrade: "Pratik", navJournal: "Günlük", navLearn: "Öğren", navMarkets: "Piyasa bugün", navNews: "Haberler", navPro: "Pro veriler",
+    navTeacher: "Eğitmenler için", navContact: "İletişim", navPrivacy: "Gizlilik", bug: "Hata bildir", reportTranslation: "Çeviri hatası bildir",
+    title: "Pro veriler",
+    lead: "BTC, ETH, SOL, XRP, BNB, DOGE, altın ve gümüş için funding, open interest, long/short oranı, likidasyonlar, baz, volatilite ve korelasyon – doğrudan herkese açık borsa verilerinden. Her sayı kaynağını ve zamanını gösterir.",
+    disclaimer: "Yalnızca veri ve araçlar – sinyal yok, alım veya satım tavsiyesi yok, tahmin yok. Veriler doğrudan borsalardan tarayıcınıza gelir; hesap yok, API anahtarı yok.",
+    marketAria: "Piyasa", tocAria: "Bölümler", autoNote: "Her 60 saniyede otomatik güncellenir.", refresh: "Şimdi güncelle", loading: "Yükleniyor…",
+    hFunding: "Funding karşılaştırması", hOi: "Open interest", hLs: "Long/short oranı", hLiq: "Likidasyonlar", hBasis: "Baz (basis)", hVol: "Volatilite", hCorr: "Korelasyon",
+    limitsNote: "Yalnızca herkese açık uç noktalar. Bybit ve Binance bazı bölgeleri engeller – o zaman satırlarında “Veriler şu anda kullanılamıyor” yazar. Güncel open interest, likidasyon emirleri ve baz OKX'ten gelir; saatlik geçmiş (open interest, long/short oranı, likidasyon toplamları) Gate'ten gelir, çünkü OKX istatistikleri tarayıcıdan okunamaz."
+  },
+  ar: {
+    langAria: "اللغة", navCalc: "الحاسبة", navTrade: "التدريب", navJournal: "اليومية", navLearn: "تعلّم", navMarkets: "الأسواق اليوم", navNews: "الأخبار", navPro: "بيانات Pro",
+    navTeacher: "للمعلّمين", navContact: "اتصل بنا", navPrivacy: "الخصوصية", bug: "الإبلاغ عن خطأ", reportTranslation: "الإبلاغ عن خطأ في الترجمة",
+    title: "بيانات Pro",
+    lead: "التمويل والفائدة المفتوحة ونسبة Long/Short والتصفيات والأساس والتقلب والارتباط لـ BTC وETH وSOL وXRP وBNB وDOGE والذهب والفضة – مباشرةً من بيانات المنصات العامة. كل رقم يُظهر مصدره ووقته.",
+    disclaimer: "بيانات وأدوات فقط – بلا إشارات وبلا توصيات شراء أو بيع وبلا توقعات. تصل البيانات من المنصات مباشرةً إلى متصفحك؛ بلا حساب وبلا مفتاح API.",
+    marketAria: "السوق", tocAria: "الأقسام", autoNote: "يتحدّث تلقائيًا كل 60 ثانية.", refresh: "حدّث الآن", loading: "جارٍ التحميل…",
+    hFunding: "مقارنة التمويل (Funding)", hOi: "الفائدة المفتوحة (Open Interest)", hLs: "نسبة Long/Short", hLiq: "التصفيات", hBasis: "الأساس (Basis)", hVol: "التقلب", hCorr: "الارتباط",
+    limitsNote: "نقاط وصول عامة فقط. تحجب Bybit وBinance بعض المناطق – عندها تُظهر صفوفها «البيانات غير متاحة حاليًا». الفائدة المفتوحة الحالية وأوامر التصفية والأساس من OKX؛ والسجل الساعي (الفائدة المفتوحة ونسبة Long/Short ومجاميع التصفيات) من Gate، لأن إحصاءات OKX لا تُقرأ من المتصفح."
+  },
+  es: {
+    langAria: "Idioma", navCalc: "Calculadora", navTrade: "Práctica", navJournal: "Diario", navLearn: "Aprender", navMarkets: "Mercados hoy", navNews: "Noticias", navPro: "Datos Pro",
+    navTeacher: "Para profesores", navContact: "Contacto", navPrivacy: "Privacidad", bug: "Informar de un error", reportTranslation: "Informar de un error de traducción",
+    title: "Datos Pro",
+    lead: "Funding, open interest, ratio long/short, liquidaciones, basis, volatilidad y correlación de BTC, ETH, SOL, XRP, BNB, DOGE, oro y plata – directamente de datos públicos de los exchanges. Cada número muestra su fuente y su hora.",
+    disclaimer: "Solo datos y herramientas – sin señales, sin recomendaciones de compra o venta, sin pronósticos. Los datos llegan directamente de los exchanges a tu navegador; sin cuenta y sin clave API.",
+    marketAria: "Mercado", tocAria: "Secciones", autoNote: "Se actualiza automáticamente cada 60 s.", refresh: "Actualizar ahora", loading: "Cargando…",
+    hFunding: "Comparativa de funding", hOi: "Open interest", hLs: "Ratio long/short", hLiq: "Liquidaciones", hBasis: "Basis", hVol: "Volatilidad", hCorr: "Correlación",
+    limitsNote: "Solo endpoints públicos. Bybit y Binance bloquean algunas regiones – entonces sus filas muestran «Datos no disponibles en este momento». El open interest actual, las órdenes de liquidación y el basis vienen de OKX; el historial por hora (open interest, ratio long/short, sumas de liquidaciones) viene de Gate, porque las estadísticas de OKX no se pueden leer desde el navegador."
+  },
+  ru: {
+    langAria: "Язык", navCalc: "Калькулятор", navTrade: "Практика", navJournal: "Журнал", navLearn: "Обучение", navMarkets: "Рынки сегодня", navNews: "Новости", navPro: "Pro-данные",
+    navTeacher: "Для преподавателей", navContact: "Контакты", navPrivacy: "Конфиденциальность", bug: "Сообщить об ошибке", reportTranslation: "Сообщить об ошибке перевода",
+    title: "Pro-данные",
+    lead: "Funding, open interest, соотношение long/short, ликвидации, базис, волатильность и корреляция для BTC, ETH, SOL, XRP, BNB, DOGE, золота и серебра – напрямую из публичных данных бирж. У каждого числа указаны источник и время.",
+    disclaimer: "Только данные и инструменты – без сигналов, без рекомендаций покупать или продавать, без прогнозов. Данные идут напрямую с бирж в ваш браузер; без аккаунта и API-ключа.",
+    marketAria: "Рынок", tocAria: "Разделы", autoNote: "Обновляется автоматически каждые 60 с.", refresh: "Обновить сейчас", loading: "Загрузка…",
+    hFunding: "Сравнение funding", hOi: "Open interest", hLs: "Соотношение long/short", hLiq: "Ликвидации", hBasis: "Базис", hVol: "Волатильность", hCorr: "Корреляция",
+    limitsNote: "Только публичные эндпоинты. Bybit и Binance блокируют некоторые регионы – тогда в их строках «Данные сейчас недоступны». Текущий open interest, ордера ликвидации и базис берутся с OKX; почасовая история (open interest, соотношение long/short, суммы ликвидаций) – с Gate, потому что статистику OKX нельзя прочитать из браузера."
+  },
+  pt: {
+    langAria: "Idioma", navCalc: "Calculadora", navTrade: "Prática", navJournal: "Diário", navLearn: "Aprender", navMarkets: "Mercados hoje", navNews: "Notícias", navPro: "Dados Pro",
+    navTeacher: "Para professores", navContact: "Contato", navPrivacy: "Privacidade", bug: "Relatar um erro", reportTranslation: "Relatar erro de tradução",
+    title: "Dados Pro",
+    lead: "Funding, open interest, razão long/short, liquidações, basis, volatilidade e correlação de BTC, ETH, SOL, XRP, BNB, DOGE, ouro e prata – direto de dados públicos das corretoras. Cada número mostra fonte e horário.",
+    disclaimer: "Só dados e ferramentas – sem sinais, sem recomendação de compra ou venda, sem previsões. Os dados vão direto das corretoras para o seu navegador; sem conta e sem chave de API.",
+    marketAria: "Mercado", tocAria: "Seções", autoNote: "Atualiza sozinho a cada 60 s.", refresh: "Atualizar agora", loading: "Carregando…",
+    hFunding: "Comparação de funding", hOi: "Open interest", hLs: "Razão long/short", hLiq: "Liquidações", hBasis: "Basis", hVol: "Volatilidade", hCorr: "Correlação",
+    limitsNote: "Só endpoints públicos. Bybit e Binance bloqueiam algumas regiões – então as linhas delas mostram “Dados indisponíveis no momento”. O open interest atual, as ordens de liquidação e o basis vêm da OKX; o histórico por hora (open interest, razão long/short, somas de liquidações) vem da Gate, porque as estatísticas da OKX não podem ser lidas pelo navegador."
+  }
+};
+let pageLang = (document.documentElement.getAttribute("lang") || "en").toLowerCase();
+if (pageLang.indexOf("pt") === 0) pageLang = "pt"; else pageLang = pageLang.slice(0, 2);
+let lang = T[pageLang] ? pageLang : "en";
+try { localStorage.setItem("tc_lang", lang); } catch (e) {}
+const t = k => (T[lang] && T[lang][k]) || T.en[k] || k;
+document.querySelectorAll("[data-i18n]").forEach(el => { el.textContent = t(el.dataset.i18n); });
+</script>
+<script src="../lotwise-lang.js"></script>
+<script src="../migrate.js"></script>
+<script src="../lotwise-pwa.js"></script>
+<script src="../lotwise-native.js"></script>
+<script src="../pro-i18n.js"></script>
+<script src="../pro-math.js"></script>
+<script src="../pro-data.js"></script>
+<script src="../pro-charts.js"></script>
+<script src="/pro/pro-app.js"></script>
+<script src="../lotwise-config.js"></script>
+<script src="../help-data.js"></script>
+<script src="../lotwise-chat.js"></script>
+<script src="../lotwise-help.js"></script>
+</body>
+</html>

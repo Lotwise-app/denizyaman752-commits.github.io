@@ -1,5 +1,5 @@
 /* Generated from src/ – do not edit, run npm run build */
-var CACHE = "lotwise-v1.9.0";
+var CACHE = "lotwise-v2.0.0";
 var PRECACHE = [
   "/",
   "/index.html",
@@ -38,6 +38,18 @@ var PRECACHE = [
   "/teacher-core.js?v=ceb0b2e0",
   "/trade/task-mode.js",
   "/vendor/qrcode.js",
+  "/pro/",
+  "/pro/index.html",
+  "/pro/pro-app.js",
+  "/pro-i18n.js?v=da4dbdc2",
+  "/pro-math.js?v=ce890884",
+  "/pro-data.js?v=9bd8f679",
+  "/pro-charts.js?v=7982c7a8",
+  "/pro-calc.js?v=0431b529",
+  "/pro-calc-ui.js?v=64f58a27",
+  "/pro-journal.js?v=423ac579",
+  "/journal/pro-journal-ui.js",
+  "/trade/chart-tools.js",
   "/datenschutz/",
   "/datenschutz/index.html",
   "/engine.js?v=c8d100cb",
