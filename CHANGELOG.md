@@ -1,3 +1,38 @@
+## v2.0.0
+
+### Pro area – data and tools for experienced traders
+- New page **/pro/** (“Pro data”, 7 languages, in the header of every page, in sitemap with hreflang, own Open Graph image `img/og-pro.png`). Markets: BTC, ETH, SOL, XRP, BNB, DOGE, gold (XAU) and silver (XAG) USDT perpetuals. Only data and tools – no signals, no buy/sell recommendations, no market judgements, no forecasts.
+- Everything runs in the browser against **public** exchange endpoints (no server, no API keys). Max. 1 request per second per exchange (queue), results cached in `sessionStorage` with timestamp, auto-update every 60 s plus “Update now”. Every number shows **source and time**; a failed source shows “Data currently unavailable” (7 languages) and is never replaced by older data. A source that just failed is not asked again before the next refresh.
+- **Funding comparison** across OKX, Bybit, Binance, Bitget, Gate and Hyperliquid: rate per period, the **correct interval** per market (from the API where available – e.g. Bybit `fundingInterval`, Binance `fundingInfo`, Bitget `fundingRateInterval`, Gate `funding_interval`; Hyperliquid documented 1 h), annualized rate (rate × payments per year, no compounding), next funding in local time (UTC on hover), a matrix for all markets and a 7-day history chart per exchange.
+- **Open interest**: current value from OKX (contracts, coins, USD); 1 h / 24 h change and 7-day chart from Gate `contract_stats` (hourly).
+- **Long/short ratio** (accounts) with a plain explanation; Gate hourly history, fallback Bitget. OKX Rubik statistics were requested but send no CORS header, so browsers cannot read them – documented on the page.
+- **Liquidations**: latest filled liquidation orders from OKX (largest, sums for 1 h / 24 h, covered time span shown) plus Gate hourly long/short liquidation sums; an honest note that public feeds are incomplete.
+- **Basis**: perpetual vs. spot (OKX) and quarterly futures vs. index with annualized basis (BTC, ETH, SOL – OKX lists quarterly futures only for these).
+- **Volatility**: ATR(14) on 1 h / 4 h / 1 d and realized volatility 7 / 30 days (annualized). Candles: OKX, fallback Bybit, then Binance; only closed candles are used.
+- **Correlation matrix** 30 / 90 days of daily returns incl. gold and silver (blue = moves together, orange = opposite); click a cell for the scatter plot with r.
+- Every metric has a “?” with a short explanation and a link to the new Learn lexicon entries (Annualized funding, Basis, Correlation, Fibonacci, Liquidation, Long/Short Ratio, Open Interest, Realized volatility; lexicon now sorted A–Z with anchors `#lex-…`).
+
+### Chart tools on /trade/
+- Drawing toolbar: horizontal line, trendline, rectangle, Fibonacci (0 / 0.236 / 0.382 / 0.5 / 0.618 / 0.705 / 0.79 / 1) and text; select, move, recolour (6 colours), delete, delete all. Saved per exchange, market and timeframe in `localStorage` (Replay drawings separately).
+- Indicators, all **off by default**: EMA 20 / 50 / 200, VWAP (resets 00:00 UTC), RSI 14 and ATR 14 strips.
+- **Second chart** with a higher timeframe (15m / 1h / 4h / 1d). In Replay it shows only candles complete at the current replay time; the forming candle is built from the visible candles only – no future data.
+- Keyboard shortcuts B (long), S (short), Space (play/pause), → (next candle), Esc, H (horizontal line), ? (list) – ignored while typing in a field.
+- Drag the SL/TP lines on the chart; the new value is applied only after **Apply** (Discard restores it).
+
+### Pro calculator (tab on the calculator page)
+- Up to 4 take-profits with share per TP: weighted R:R and profit per TP after fees; up to 4 scaled entries with average entry, size and risk; ATR stop helper (loads ATR(14) with source); portfolio risk across open positions with a hint when two markets correlate above 0.7 (90 days). Exact decimal arithmetic (`src/pro-calc.js`).
+- Homepage card “For experienced traders: Pro data, chart tools, pro calculator →” (7 languages).
+
+### Pro journal (tab on the journal page)
+- **CSV import** for Binance Futures (trade history), Bybit (closed P&L), OKX (position history) or any CSV via manual column mapping; preview, duplicate detection, data stays in the browser (`lw_pro_journal`), hint to export regularly.
+- Analyses: summary (win rate, net, avg R, profit factor, max. drawdown, streaks), R histogram, equity curve with drawdown, heatmap hour × weekday (UTC), results by side and market, **MAE/MFE in R** computed from public OKX candles with scatter plot. CSV export (semicolon + decimal comma outside en/ar).
+- Sample files in `tests/fixtures/`.
+
+### Tests
+- Unit tests: `pro_math_test.js` (funding annualization/intervals, OI change, ATR, realized vol, Pearson/correlation matrix, basis, synced candles, indicators), `pro_calc_test.js`, `pro_journal_test.js` (parsers, mapping, duplicates, analyses, MAE/MFE), `pro_i18n_test.js` (all keys in 7 languages, placeholders, no signal words).
+- Playwright: /pro/ with mocked APIs in all 7 languages, one exchange failing → “unavailable” row while the others show data, candle fallback, first render from cache < 2 s, 390 px without overflow, Arabic RTL; chart tools + second timeframe in Replay without future data; pro calculator; pro journal import/duplicates/mapping/analyses/export.
+- Version and service worker cache `lotwise-v2.0.0`.
+
 ## v1.9.0
 
 ### Teacher mode for trading schools – no server
