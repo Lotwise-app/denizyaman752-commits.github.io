@@ -2,6 +2,22 @@
 
 Honest flags for human review before shipping ar / es / ru / pt locales.
 
+## v3.2.0 Journal, academy, trust pages
+
+| Language | Key / area | Note |
+|----------|------------|------|
+| all | Journal dashboard | Profit factor, R-multiple (avg R), drawdown, win rate and equity curve keep the English term with a plain explanation in the “?” popover. Drawdown is shown in % of the account at its previous high, or in R when no account size was entered – please check “drawdown” reads naturally in tr/ar/ru. |
+| all | Academy | Lesson parts “Explanation / Check your understanding / Practical exercise”, status chips “New / In progress / Done / Test passed”, and the exercise button “Practice in Replay”. Replay, Stop-Loss, FVG, Order Block, BOS etc. stay in English. Comprehension answers are yes/no (“Is this a sound habit?”); please check the feedback for a wrong answer is not condescending. |
+| de | Academy | „Weitermachen, wo du aufgehört hast“, „Verständnis prüfen“ (question „Ist das eine gute Gewohnheit?“), „Praktische Übung“, „Im Replay üben“. |
+| ar | Academy / trust | The chapter list and lesson layout follow RTL; chapter numbers (1.1 … 7.7), R values and storage keys stay LTR. «بياناتك» for “Your data”, «معلومات قانونية» for the legal page. |
+| all | Markets / news cards | “Source”, “Updated hh:mm”, “No new price for …”, “Stale”, “Older than 24 h”, “Open original”. News cards show a relative time plus the absolute local time. |
+| all | Trust pages | /about/, /faq/, /storage/ (“Your data”), /legal/ are generated from `scripts/trust-content.mjs` (one place for all 7 languages). Placeholders (“no license file yet”, “operator details not published”) are deliberately marked – please do not “fill them in” during review. |
+| es/pt | Legal | “Aviso legal” is used for the page title; it is not a legal opinion. CFD risk sentence is generic (no broker percentages, which would be invented). |
+| ru | Legal / FAQ | «Не является инвестиционной рекомендацией» used for “no investment advice”; please confirm it matches common Russian disclaimers. |
+| tr | Trust pages | “Verilerin” (your data) and “Yasal bilgiler” (legal); FAQ uses informal “sen” like the rest of the site. |
+| all | My data | New “Delete all Lotwise data” button with a confirmation dialog. |
+| ar/es/ru/pt | Help assistant | Questions are now matched in the page language too (synonyms such as плечо, apalancamiento, alavancagem, الرافعة, Arabic letter variants folded). Refuse words for buy/sell/signal requests were added per language – please flag missing everyday phrasings. |
+
 ## v2.2.0 Own currency
 
 | Language | Key / area | Note |
