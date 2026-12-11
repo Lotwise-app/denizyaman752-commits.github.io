@@ -43,3 +43,5 @@ h3.ac-sec{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spac
 .ac-preset{display:flex;flex-wrap:wrap;gap:6px 12px;margin:0 0 8px;font-size:13px;color:var(--muted);font-weight:600}
 .ac-note{margin:8px 0 0;font-size:12px;color:var(--muted)}
 .ac-ex .actions,.ac-comp .actions{margin:0}
+
+.qopts label input[type=radio] { flex: 0 0 auto; }
