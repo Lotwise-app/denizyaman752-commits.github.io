@@ -258,7 +258,7 @@ footer a{color:var(--ink)}
 <footer>
   <div class="wrap">
     <p data-i18n="disclaimer">Simulation for learning. No signals, no investment advice. Real fills, fees and liquidation rules differ by exchange. Public market data from Binance, OKX, Bybit and other exchanges.</p>
-    <p>Lotwise v2.0.0 · <a href="../" data-i18n="navCalc">Calculator</a> · <a href="../trade/" data-i18n="navTrade">Practice</a> · <a href="../journal/" data-i18n="navJournal">Journal</a> · <a href="../learn/" data-i18n="navLearn">Learn</a> · <a href="../markets/" data-i18n="navMarkets">Markets today</a> · <a href="../news/" data-i18n="navNews">News</a> · <a href="../pro/" data-i18n="navPro">Pro data</a> · <a href="../teacher/" data-i18n="navTeacher">For teachers</a> · <a href="../kontakt/" data-i18n="navContact">Contact</a> · <a href="../datenschutz/" data-i18n="navPrivacy">Privacy</a> · <a href="https://github.com/denizyaman752-commits/trading-companion">GitHub</a> · <a href="https://github.com/denizyaman752-commits/trading-companion/issues" data-i18n="bug">Report a bug</a> · <a href="https://github.com/Lotwise-app/lotwise-app.github.io/issues/new?template=translation.yml" data-i18n="reportTranslation">Report a translation issue</a></p>
+    <p>Lotwise v2.1.0 · <a href="../" data-i18n="navCalc">Calculator</a> · <a href="../trade/" data-i18n="navTrade">Practice</a> · <a href="../journal/" data-i18n="navJournal">Journal</a> · <a href="../learn/" data-i18n="navLearn">Learn</a> · <a href="../markets/" data-i18n="navMarkets">Markets today</a> · <a href="../news/" data-i18n="navNews">News</a> · <a href="../pro/" data-i18n="navPro">Pro data</a> · <a href="../teacher/" data-i18n="navTeacher">For teachers</a> · <a href="../kontakt/" data-i18n="navContact">Contact</a> · <a href="../datenschutz/" data-i18n="navPrivacy">Privacy</a> · <a href="https://github.com/denizyaman752-commits/trading-companion">GitHub</a> · <a href="https://github.com/denizyaman752-commits/trading-companion/issues" data-i18n="bug">Report a bug</a> · <a href="https://github.com/Lotwise-app/lotwise-app.github.io/issues/new?template=translation.yml" data-i18n="reportTranslation">Report a translation issue</a></p>
   </div>
 </footer>
 
@@ -1633,7 +1633,7 @@ function validNum(v) { try { D(v); return true; } catch (e) { return false; } }
 /* ============================================================== the chart ===== */
 function Chart(canvas, legend) {
   this.cv = canvas; this.ctx = canvas.getContext("2d"); this.legend = legend;
-  this.data = []; this.bw = 9; this.offset = 0; this.lines = []; this.hover = null; this.tf = 60000; this.histBoundary = null;
+  this.data = []; this.bw = 9; this.offset = 0; this.lines = []; this.refLines = []; this.refTimes = []; this.hover = null; this.tf = 60000; this.histBoundary = null;
   this.learnOn = false; this._learnCache = null; this._learnAsOf = -1;
   const self = this; let drag = null, pinch = null;
   const idxAt = x => { const n = this.data.length; const k = Math.round((this.plotW() - this.rightPad() - x) / this.bw + this.offset); return n - 1 - k; };
@@ -1716,7 +1716,7 @@ Chart.prototype.draw = function () {
   for (let i = first; i <= Math.min(n - 1, last + 3); i++) { const c = this.data[i]; hi = Math.max(hi, c.h); lo = Math.min(lo, c.l); vmax = Math.max(vmax, c.v); }
   if (!isFinite(hi)) { hi = 1; lo = 0; }
   const span0 = hi - lo || hi * 0.01 || 1;
-  this.lines.forEach(l => { if (l.price > lo - span0 * 0.6 && l.price < hi + span0 * 0.6) { hi = Math.max(hi, l.price); lo = Math.min(lo, l.price); } });
+  this.lines.concat(this.refLines || []).forEach(l => { if (l.price > lo - span0 * 0.6 && l.price < hi + span0 * 0.6) { hi = Math.max(hi, l.price); lo = Math.min(lo, l.price); } });
   const pad = (hi - lo || 1) * 0.08; hi += pad; lo -= pad;
   const top = 8, h = ph - volH - top;
   const y = p => top + (hi - p) / (hi - lo) * h;
@@ -1845,9 +1845,20 @@ Chart.prototype.draw = function () {
       g.beginPath(); g.moveTo(Math.round(xx) + .5, 0); g.lineTo(Math.round(xx) + .5, ph); g.stroke();
     }
   }
+  // journal trade markers (vertical entry time)
+  (this.refTimes || []).forEach(rt => {
+    let bi = -1;
+    for (let i = 0; i < n; i++) { if (this.data[i].t <= rt.t) bi = i; else break; }
+    if (bi < 0 || rt.t >= this.data[n - 1].t + this.tf) return;
+    const xx = Math.round(xOf(bi)) + .5;
+    if (xx < 0 || xx > pw) return;
+    g.strokeStyle = rt.color; g.lineWidth = 1; g.setLineDash([4, 4]);
+    g.beginPath(); g.moveTo(xx, 0); g.lineTo(xx, ph); g.stroke(); g.setLineDash([]);
+    if (rt.label) { g.fillStyle = rt.color; g.fillText(rt.label, Math.min(xx + 4, pw - 40), 12); }
+  });
   // horizontal lines (entry, SL, TP, liquidation, limit, last price)
   const lastC = this.data[n - 1];
-  const all = this.lines.concat([{ price: lastC.c, color: lastC.c >= lastC.o ? "#22C55E" : "#EF4444", label: "", dash: [2, 3] }]);
+  const all = this.lines.concat(this.refLines || [], [{ price: lastC.c, color: lastC.c >= lastC.o ? "#22C55E" : "#EF4444", label: "", dash: [2, 3] }]);
   all.forEach(l => {
     if (l.price < lo || l.price > hi) return;
     const yy = Math.round(y(l.price)) + .5;
@@ -2679,7 +2690,11 @@ function renderJournal() {
   const stat = (k, v) => `<div class="stat"><span>${esc(t(k))}</span><b>${v}</b></div>`;
   $("#stats").innerHTML = stat("trades", s.trades) + stat("winRate", s.winRate ? fmt(s.winRate, 1) + " %" : "–") + stat("pf", s.profitFactor ? fmt(s.profitFactor, 2) : "–") +
     stat("expectancy", s.expectancy ? fmt(s.expectancy, 2) : "–") + stat("avgR", s.avgR ? fmt(s.avgR, 2) : "–") + stat("maxDd", fmt(s.maxDrawdown, 2) + " %") + stat("total", fmt(s.total, 2) + " " + quoteCcy());
-  if (!a.trades.length) { $("#jt").innerHTML = `<tr><td class="l" style="color:var(--muted)">${esc(t("noTrades"))}</td></tr>`; return; }
+  if (!a.trades.length) {
+    $("#jt").innerHTML = `<tr><td class="l" style="color:var(--muted)">${esc(t("noTrades"))}</td></tr>`;
+    if (window.LotwiseGuide) window.LotwiseGuide.onPracticeJournal(0);
+    return;
+  }
   let html = "<thead><tr>" + ["cTime", "cMarket", "cSide", "cQty", "cEntry", "cExit", "cNet", "cR", "cReason"].map(k => `<th>${esc(t(k))}</th>`).join("") + `<th class="l">${esc(t("cNote"))}</th></tr></thead><tbody>`;
   a.trades.slice().reverse().forEach(tr => {
     const net = D(tr.net);
@@ -2687,11 +2702,12 @@ function renderJournal() {
       <td class="num">${fmt(tr.qty, 4)}</td><td class="num">${fmt(tr.entry, pd())}</td><td class="num">${fmt(tr.exit, pd())}</td>
       <td class="num ${net.lt("0") ? "pnl-neg" : "pnl-pos"}">${fmt(net, 2)}</td><td class="num">${tr.r ? fmt(tr.r, 2) : "–"}</td>
       <td>${esc(t("r" + tr.reason))}${tr.uncertain ? `<span class="tag" title="${esc(t("uncertainTip"))}">${esc(t("uncertain"))}</span>` : ""}</td>
-      <td class="l"><input data-note="${tr.id}" value="${esc(tr.note || "")}" placeholder="${esc(t("notePh"))}"></td></tr>`;
+      <td class="l"><input data-note="${tr.id}" value="${esc(tr.note || "")}" placeholder="${esc(t("notePh"))}"><button type="button" class="btn lwg-tojournal" data-lwg-tojournal="${esc(String(tr.id))}" data-lwg="toJournalPractice"></button></td></tr>`;
   });
   $("#jt").innerHTML = html + "</tbody>";
   $("#jt").querySelectorAll("[data-note]").forEach(inp => inp.addEventListener("change", () => {
     const tr = a.trades.filter(x => String(x.id) === inp.dataset.note)[0]; if (tr) { tr.note = inp.value.slice(0, 500); save(); } }));
+  if (window.LotwiseGuide) window.LotwiseGuide.onPracticeJournal(a.trades.length);
 }
 function marketLabel(m) {
   if (m.id === "XAU") return t("metalGold");
@@ -2846,7 +2862,50 @@ document.addEventListener("keydown", e => {
   if (mode !== "replay" || /INPUT|SELECT|TEXTAREA/.test((e.target && e.target.tagName) || "")) return;
   if (e.key === "ArrowRight") { stopPlay(); replayStep(); } else if (e.key === "ArrowLeft") replayBack(); else if (e.key === " ") { e.preventDefault(); togglePlay(); }
 });
+/* —— Connections: ?from=calc|markets|pro prefills the order, ?from=journal opens Replay at the entry time —— */
+const lwgQ = (function () { try { return Object.fromEntries(new URLSearchParams(location.search)); } catch (e) { return {}; } })();
+const lwgHasOpt = (sel, v) => Array.prototype.some.call($(sel).options, o => o.value === v);
+const lwgNum = v => (v != null && v !== "" && validNum(String(v))) ? String(v) : "";
+function lwgSelectMarket(exId, sym) {
+  if (exId && lwgHasOpt("#ex", exId)) { $("#ex").value = exId; fillSymbols(sym); }
+  if (sym && !lwgHasOpt("#sym", sym)) {
+    const m = Paper.marketById(sym);
+    const e2 = m ? m.exchanges.filter(x => lwgHasOpt("#ex", x))[0] : null;
+    if (e2) { $("#ex").value = e2; fillSymbols(sym); }
+  }
+  if (sym && lwgHasOpt("#sym", sym)) $("#sym").value = sym;
+  updateReplayAvailability(); updateMetalNote();
+}
+window.lwgTrade = { from: lwgQ.from || "", entry: lwgNum(lwgQ.entry), exSwapped: "" };
+if (lwgQ.from === "calc" || lwgQ.from === "markets" || lwgQ.from === "pro") {
+  lwgSelectMarket(lwgQ.ex, lwgQ.sym);
+  if (lwgQ.side === "LONG" || lwgQ.side === "SHORT") {
+    side = lwgQ.side;
+    document.querySelectorAll("#orderCard .side button").forEach(x => x.setAttribute("aria-pressed", String(x.dataset.side === side)));
+  }
+  [["sl", "#osl"], ["tp", "#otp"], ["qty", "#oqty"], ["lev", "#olev"]].forEach(([k, id]) => { if (lwgNum(lwgQ[k])) $(id).value = lwgNum(lwgQ[k]); });
+}
+function lwgOpenJournalReplay() {
+  const want = $("#ex").value;
+  lwgSelectMarket(lwgQ.ex, lwgQ.sym);
+  if (ex().capabilities && !ex().capabilities.replay) {
+    lwgSelectMarket(Paper.FALLBACK_EX || "okx", lwgQ.sym);
+    window.lwgTrade.exSwapped = ex().name;
+  } else if (lwgQ.ex && lwgQ.ex !== $("#ex").value && want) window.lwgTrade.exSwapped = ex().name;
+  if (lwgQ.tf && lwgHasOpt("#tf", lwgQ.tf)) $("#tf").value = lwgQ.tf;
+  const at = Number(lwgQ.at);
+  $("#rstart").value = toLocalInput(new Date(at - 20 * tfMs()));
+  const lines = [];
+  [["mkE", "#93C5FD", "Entry"], ["mkS", "#EF4444", "SL"], ["mkT", "#22C55E", "TP"], ["mkX", "#F59E0B", "Exit"]].forEach(([k, color, label]) => {
+    const v = Number(lwgQ[k]); if (isFinite(v) && v > 0) lines.push({ price: v, color: color, label: label, dash: [6, 4] });
+  });
+  chart.refLines = lines;
+  chart.refTimes = [{ t: at, color: "#93C5FD", label: "Entry" }];
+  setMode("replay");
+  loadReplay();
+}
 if (/[?&]task=/.test(location.search)) { /* student mode: task-mode.js takes over */ }
+else if (lwgQ.from === "journal" && isFinite(Number(lwgQ.at)) && Number(lwgQ.at) > 0) lwgOpenJournalReplay();
 else if (location.hash === "#replay") setMode("replay"); else setMode("live");
 
 /* —— Learning aid overlay toggles (Structure / FVG / Order Blocks) + ?learn=1 —— */
@@ -2932,5 +2991,9 @@ else if (location.hash === "#replay") setMode("replay"); else setMode("live");
 <script src="../help-data.js"></script>
 <script src="../lotwise-chat.js"></script>
 <script src="../lotwise-help.js"></script>
+<script src="/lotwise-guide-i18n.js"></script>
+<script src="/lotwise-guide-core.js"></script>
+<script src="/search-data.js"></script>
+<script src="/lotwise-guide.js"></script>
 </body>
 </html>

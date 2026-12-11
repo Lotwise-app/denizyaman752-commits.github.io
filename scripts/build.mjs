@@ -13,6 +13,7 @@ import path from "node:path";
 import { spawnSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
 import { LOCALES, PAGE_SPECS, localizeHtml, localeOutRel } from "./localize.mjs";
+import { writeSearchData } from "./gen-search-index.mjs";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, "..");
@@ -124,6 +125,8 @@ if (!fs.existsSync(SRC)) {
     if (r.stdout) process.stdout.write(r.stdout);
   }
 }
+
+writeSearchData();
 
 const files = walk(SRC);
 // JS first so HTML can stamp ?v= from the built content hashes

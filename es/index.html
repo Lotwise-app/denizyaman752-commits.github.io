@@ -191,6 +191,7 @@ button.group{display:flex;align-items:center;gap:8px;width:100%;background:none;
     <section class="card ticket" aria-live="polite">
       <div id="out"></div>
       <div class="copyrow"><button type="button" class="tbtn" id="copyBtn" data-i18n="copy">Copiar resultado</button></div>
+      <div class="lwg-connect" id="lwgCalcConnect" hidden></div>
     </section>
   </div>
 </main>
@@ -249,7 +250,7 @@ footer a{color:var(--ink)}
 <footer>
   <div class="wrap">
     <div data-i18n="disclaimer">Solo cálculo. Sin señales, sin auto-trading, sin asesoramiento de inversión. Margen y costos son estimaciones; con gaps la pérdida puede ser mayor. La liquidación es solo estimación (lección 6) – cada exchange calcula distinto.</div>
-    <div>Lotwise v2.0.0 · <a href="./" data-i18n="navCalc">Calculadora</a> · <a href="trade/" data-i18n="navTrade">Práctica</a> · <a href="journal/" data-i18n="navJournal">Diario</a> · <a href="learn/" data-i18n="navLearn">Aprender</a> · <a href="markets/" data-i18n="navMarkets">Mercados hoy</a> · <a href="news/" data-i18n="navNews">Noticias</a> · <a href="pro/" data-i18n="navPro">Datos Pro</a> · <a href="teacher/" data-i18n="navTeacher">Para profesores</a> · <a href="kontakt/" data-i18n="navContact">Contacto</a> · <a href="datenschutz/" data-i18n="navPrivacy">Privacidad</a> · <a href="https://github.com/denizyaman752-commits/trading-companion">GitHub</a> · <a href="https://github.com/denizyaman752-commits/trading-companion/issues" data-i18n="bug">Reportar un error</a> · <a href="https://github.com/Lotwise-app/lotwise-app.github.io/issues/new?template=translation.yml" data-i18n="reportTranslation">Reportar un problema de traducción</a></div>
+    <div>Lotwise v2.1.0 · <a href="./" data-i18n="navCalc">Calculadora</a> · <a href="trade/" data-i18n="navTrade">Práctica</a> · <a href="journal/" data-i18n="navJournal">Diario</a> · <a href="learn/" data-i18n="navLearn">Aprender</a> · <a href="markets/" data-i18n="navMarkets">Mercados hoy</a> · <a href="news/" data-i18n="navNews">Noticias</a> · <a href="pro/" data-i18n="navPro">Datos Pro</a> · <a href="teacher/" data-i18n="navTeacher">Para profesores</a> · <a href="kontakt/" data-i18n="navContact">Contacto</a> · <a href="datenschutz/" data-i18n="navPrivacy">Privacidad</a> · <a href="https://github.com/denizyaman752-commits/trading-companion">GitHub</a> · <a href="https://github.com/denizyaman752-commits/trading-companion/issues" data-i18n="bug">Reportar un error</a> · <a href="https://github.com/Lotwise-app/lotwise-app.github.io/issues/new?template=translation.yml" data-i18n="reportTranslation">Reportar un problema de traducción</a></div>
   </div>
 </footer>
 <script src="../engine.js?v=c8d100cb"></script>
@@ -664,6 +665,7 @@ var __spreadProps = (a, b) => __defProps(a, __getOwnPropDescs(b));
   }, compute2 = function() {
     const out = $("#out");
     document.querySelectorAll(".f").forEach((el) => el.classList.remove("bad"));
+    if (tab === "ps") window.lwgCalc = null;
     try {
       if (tab === "ps") {
         if (priceAwaitingLive) {
@@ -714,6 +716,22 @@ var __spreadProps = (a, b) => __defProps(a, __getOwnPropDescs(b));
         if (det) det.addEventListener("toggle", () => {
           detailsOpen = det.open;
         });
+        window.lwgCalc = {
+          ok: true,
+          edited: userEditedPs,
+          pair: values.ps.pair || pair,
+          exchange: calcEx,
+          side,
+          entry: String(val2("entry", 1)),
+          stop: String(val2("stop", 1)),
+          tp: tp ? String(tp) : "",
+          lev: String(val2("lev") || ""),
+          qty: r.quantity.toPlain ? r.quantity.toPlain() : String(r.quantity),
+          equity: String(equity),
+          risk: String(riskPercent),
+          feeIn: String(val2("feeIn") || ""),
+          feeOut: String(val2("feeOut") || "")
+        };
         showNetNote2();
       } else if (tab === "pnl") {
         const r = tradePnl({
@@ -2962,4 +2980,8 @@ if (location.hash === "#pro") {
 <script src="../help-data.js?v=3e05628c"></script>
 <script src="../lotwise-chat.js?v=849deb95"></script>
 <script src="../lotwise-help.js?v=dc5b7e21"></script>
+<script src="/lotwise-guide-i18n.js?v=7c0a9bdd"></script>
+<script src="/lotwise-guide-core.js?v=966dea32"></script>
+<script src="/search-data.js?v=13952a45"></script>
+<script src="/lotwise-guide.js?v=3a8ef0d6"></script>
 </body></html>

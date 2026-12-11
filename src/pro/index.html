@@ -132,6 +132,7 @@ footer a{color:var(--ink)}
   <p class="disclaimer" data-i18n="disclaimer">Data and tools only – no signals, no buy or sell recommendations, no forecasts. Data comes directly from the exchanges into your browser; no account, no API key.</p>
 
   <div class="mkts" role="tablist" aria-label="Market" data-i18n-aria="marketAria" id="mkts"></div>
+  <div class="lwg-connect" id="lwgProConnect"></div>
   <div class="status"><span id="autoNote" data-i18n="autoNote">Updates automatically every 60 s.</span><span id="nextUp" class="num"></span><button class="btn" type="button" id="refresh" data-i18n="refresh">Update now</button></div>
   <nav class="toc" aria-label="Sections" data-i18n-aria="tocAria">
     <a href="#funding" data-i18n="hFunding">Funding comparison</a>
@@ -192,7 +193,7 @@ footer a{color:var(--ink)}
 </main>
 <footer>
   <div class="wrap">
-    <div>Lotwise v2.0.0 · <a href="../" data-i18n="navCalc">Calculator</a> · <a href="../trade/" data-i18n="navTrade">Practice</a> · <a href="../journal/" data-i18n="navJournal">Journal</a> · <a href="../learn/" data-i18n="navLearn">Learn</a> · <a href="../markets/" data-i18n="navMarkets">Markets today</a> · <a href="../news/" data-i18n="navNews">News</a> · <a href="../pro/" data-i18n="navPro">Pro data</a> · <a href="../teacher/" data-i18n="navTeacher">For teachers</a> · <a href="../kontakt/" data-i18n="navContact">Contact</a> · <a href="../datenschutz/" data-i18n="navPrivacy">Privacy</a> · <a href="https://github.com/denizyaman752-commits/trading-companion">GitHub</a> · <a href="https://github.com/denizyaman752-commits/trading-companion/issues" data-i18n="bug">Report a bug</a> · <a href="https://github.com/Lotwise-app/lotwise-app.github.io/issues/new?template=translation.yml" data-i18n="reportTranslation">Report a translation issue</a></div>
+    <div>Lotwise v2.1.0 · <a href="../" data-i18n="navCalc">Calculator</a> · <a href="../trade/" data-i18n="navTrade">Practice</a> · <a href="../journal/" data-i18n="navJournal">Journal</a> · <a href="../learn/" data-i18n="navLearn">Learn</a> · <a href="../markets/" data-i18n="navMarkets">Markets today</a> · <a href="../news/" data-i18n="navNews">News</a> · <a href="../pro/" data-i18n="navPro">Pro data</a> · <a href="../teacher/" data-i18n="navTeacher">For teachers</a> · <a href="../kontakt/" data-i18n="navContact">Contact</a> · <a href="../datenschutz/" data-i18n="navPrivacy">Privacy</a> · <a href="https://github.com/denizyaman752-commits/trading-companion">GitHub</a> · <a href="https://github.com/denizyaman752-commits/trading-companion/issues" data-i18n="bug">Report a bug</a> · <a href="https://github.com/Lotwise-app/lotwise-app.github.io/issues/new?template=translation.yml" data-i18n="reportTranslation">Report a translation issue</a></div>
   </div>
 </footer>
 <script>
@@ -288,5 +289,9 @@ document.querySelectorAll("[data-i18n]").forEach(el => { el.textContent = t(el.d
 <script src="../help-data.js"></script>
 <script src="../lotwise-chat.js"></script>
 <script src="../lotwise-help.js"></script>
+<script src="/lotwise-guide-i18n.js"></script>
+<script src="/lotwise-guide-core.js"></script>
+<script src="/search-data.js"></script>
+<script src="/lotwise-guide.js"></script>
 </body>
 </html>

@@ -147,11 +147,14 @@ footer a{color:var(--ink)}
     <button type="button" data-tab="new" aria-selected="true" data-i18n="tabNew">New trade</button>
     <button type="button" data-tab="list" aria-selected="false" data-i18n="tabList">Trades</button>
     <button type="button" data-tab="stats" aria-selected="false" data-i18n="tabStats">Statistics</button>
+    <button type="button" data-tab="review" aria-selected="false" data-lwg="tabReview"></button>
     <button type="button" data-tab="guide" aria-selected="false" data-i18n="tabGuide">Psychology guide</button>
     <button type="button" data-tab="pro" aria-selected="false" data-i18n="tabPro">Pro: import &amp; analysis</button>
   </div>
+  <div class="lwg-sample-banner" id="lwgJSample" hidden></div>
 
   <section id="panel_new">
+    <p class="lwg-note" id="lwgJDraft" hidden></p>
     <div class="grid">
       <form class="card" id="form" autocomplete="off" onsubmit="return false">
         <div class="side" role="group">
@@ -214,11 +217,15 @@ footer a{color:var(--ink)}
       <button class="btn danger" type="button" id="wipeBtn" data-i18n="wipe">Delete all</button>
       <input id="importFile" type="file" accept="application/json,.json" hidden>
     </div>
+    <div class="lwg-filter" id="lwgFilterList"></div>
     <div class="list" id="tradeList"></div>
   </section>
 
   <section id="panel_stats" hidden>
+    <div class="lwg-empty" id="lwgEmptyStats" hidden></div>
+    <div class="lwg-filter" id="lwgFilterStats"></div>
     <div class="statcards" id="statCards"></div>
+    <div class="card section lwg-insights" id="lwgInsights"></div>
     <div class="card section">
       <h2 data-i18n="equityTitle">Equity curve</h2>
       <canvas id="equityCurve" width="1000" height="220" aria-label="Equity curve"></canvas>
@@ -245,6 +252,8 @@ footer a{color:var(--ink)}
     </div>
   </section>
 
+  <section id="panel_review" hidden><div class="card lwg-review" id="lwgReview"></div></section>
+
   <section id="panel_pro" hidden></section>
 
   <section id="panel_guide" class="guide card" hidden>
@@ -267,7 +276,7 @@ footer a{color:var(--ink)}
 <footer>
   <div class="wrap">
     <div data-i18n="disclaimer">Journal data stays in this browser (localStorage). Export backups regularly. Safari may delete unused site data after 7 days – add Lotwise to your Home Screen.</div>
-    <div>Lotwise v2.0.0 · <a href="../" data-i18n="navCalc">Calculator</a> · <a href="../trade/" data-i18n="navTrade">Practice</a> · <a href="../journal/" data-i18n="navJournal">Journal</a> · <a href="../learn/" data-i18n="navLearn">Learn</a> · <a href="../markets/" data-i18n="navMarkets">Markets today</a> · <a href="../news/" data-i18n="navNews">News</a> · <a href="../pro/" data-i18n="navPro">Pro data</a> · <a href="../teacher/" data-i18n="navTeacher">For teachers</a> · <a href="../kontakt/" data-i18n="navContact">Contact</a> · <a href="../datenschutz/" data-i18n="navPrivacy">Privacy</a> · <a href="https://github.com/denizyaman752-commits/trading-companion">GitHub</a> · <a href="https://github.com/denizyaman752-commits/trading-companion/issues" data-i18n="bug">Report a bug</a> · <a href="https://github.com/Lotwise-app/lotwise-app.github.io/issues/new?template=translation.yml" data-i18n="reportTranslation">Report a translation issue</a></div>
+    <div>Lotwise v2.1.0 · <a href="../" data-i18n="navCalc">Calculator</a> · <a href="../trade/" data-i18n="navTrade">Practice</a> · <a href="../journal/" data-i18n="navJournal">Journal</a> · <a href="../learn/" data-i18n="navLearn">Learn</a> · <a href="../markets/" data-i18n="navMarkets">Markets today</a> · <a href="../news/" data-i18n="navNews">News</a> · <a href="../pro/" data-i18n="navPro">Pro data</a> · <a href="../teacher/" data-i18n="navTeacher">For teachers</a> · <a href="../kontakt/" data-i18n="navContact">Contact</a> · <a href="../datenschutz/" data-i18n="navPrivacy">Privacy</a> · <a href="https://github.com/denizyaman752-commits/trading-companion">GitHub</a> · <a href="https://github.com/denizyaman752-commits/trading-companion/issues" data-i18n="bug">Report a bug</a> · <a href="https://github.com/Lotwise-app/lotwise-app.github.io/issues/new?template=translation.yml" data-i18n="reportTranslation">Report a translation issue</a></div>
   </div>
 </footer>
 
@@ -275,6 +284,9 @@ footer a{color:var(--ink)}
 <script src="../paper.js"></script>
 <script src="../migrate.js"></script>
 <script src="../journal.js"></script>
+<script src="/lotwise-guide-i18n.js"></script>
+<script src="/lotwise-guide-core.js"></script>
+<script src="/search-data.js"></script>
 <script>
 {
 const T = {
@@ -1349,6 +1361,9 @@ const T = {
 };
 
 let lang = "en", side = "LONG", editingId = null, store = Journal.load();
+const G = LotwiseGuideCore, LS = (function () { try { return window.localStorage; } catch (e) { return null; } })();
+let sampleMode = false, srcFilter = "all", formSource = "real", reviewWeek = null;
+if (LS && !store.trades.length && G.sampleJournalStore(LS)) { store = G.sampleJournalStore(LS); sampleMode = true; }
 (function initLang(){
   let pageLang = (document.documentElement.getAttribute("lang") || "en").toLowerCase();
   if (pageLang.indexOf("pt") === 0) pageLang = "pt"; else pageLang = pageLang.slice(0, 2);
@@ -1440,6 +1455,7 @@ function renderCustomSetupSettings() {
 }
 
 function setupLearnHref(id) {
+  if (G.SETUP_CHAPTER[id]) return "../" + G.chapterHref(G.SETUP_CHAPTER[id]);
   const s = String(id || "").toLowerCase();
   // Stage 4 chapter anchors on /learn/4/
   let path = "../learn/4/";
@@ -1487,7 +1503,10 @@ function applyLang() {
   });
   /* lang select wired by lotwise-lang.js */
   fillStatic();
-  renderMetrics(); renderList(); renderStats(); updateBackupBanner();
+  const rvTab = document.querySelector('.tabs [data-tab="review"]');
+  if (rvTab) rvTab.textContent = lwgT("tabReview");
+  renderSampleBanner(); renderFilters();
+  renderMetrics(); renderList(); renderStats(); renderReview(); updateBackupBanner();
 }
 
 function collectForm() {
@@ -1507,7 +1526,7 @@ function collectForm() {
     entry: v("#entry"), stop: v("#stop"), tp: v("#tp") || null, exit: v("#exit") || null,
     qty: v("#qty"), lev: v("#lev") || null, feeIn: v("#feeIn") || null, feeOut: v("#feeOut") || null,
     equity: v("#equity") || null, setup: $("#setup").value === SETUP_NEW ? setupPrev : $("#setup").value,
-    feeling: $("#feeling").value,
+    feeling: $("#feeling").value, source: formSource,
     checklist, ruleBreaks, note: $("#note").value.trim().slice(0,2000),
     screenshot: v("#screenshot"), closedAt: v("#exit") ? new Date().toISOString() : null
   };
@@ -1538,7 +1557,154 @@ function renderMetrics() {
   }
 }
 
-function persist() { Journal.save(store); updateBackupBanner(); }
+function persist() {
+  if (sampleMode) { try { LS.setItem(G.SAMPLE.journal, JSON.stringify(store)); } catch (e) {} return; }
+  Journal.save(store); updateBackupBanner();
+}
+function chapterTitle(id) {
+  const d = typeof LOTWISE_SEARCH_DATA !== "undefined" ? LOTWISE_SEARCH_DATA.chapters.filter(c => c.id === id)[0] : null;
+  return id + (d ? " " + (d.t[lang] || d.t.en) : "");
+}
+function learnLink(id) {
+  return id ? `<a class="lwg-learn" href="../${G.chapterHref(id)}">${esc(lwgT("learnLink", { ch: chapterTitle(id) }))}</a>` : "";
+}
+function signR(x) { const n = Number(x); return (n > 0 ? "+" : "") + fmt(n, 2); }
+function leaveSample() { sampleMode = false; try { LS.removeItem(G.SAMPLE.journal); } catch (e) {} store = Journal.load(); }
+function removeSampleData() {
+  if (LS) G.removeSample(LS);
+  sampleMode = false; store = Journal.load(); reviewWeek = null; applyLang();
+  if (typeof LotwiseProJournalUI !== "undefined" && LotwiseProJournalUI && !$("#panel_pro").hidden) LotwiseProJournalUI.show();
+}
+window.lwgJournalReload = function () {
+  store = Journal.load(); sampleMode = false;
+  if (LS && !store.trades.length && G.sampleJournalStore(LS)) { store = G.sampleJournalStore(LS); sampleMode = true; }
+  reviewWeek = null; applyLang();
+};
+function loadSampleData() {
+  if (!LS) return;
+  G.loadSample(LS, Date.now());
+  store = G.sampleJournalStore(LS); sampleMode = !!store;
+  if (!store) store = Journal.load();
+  reviewWeek = null; applyLang();
+}
+function renderSampleBanner() {
+  const el = $("#lwgJSample");
+  el.hidden = !sampleMode;
+  if (!sampleMode) { el.innerHTML = ""; return; }
+  el.innerHTML = `<span>${esc(lwgT("sampleBanner"))}</span> <button type="button" class="btn" id="lwgJSampleRm">${esc(lwgT("sampleRemove"))}</button>`;
+  $("#lwgJSampleRm").onclick = removeSampleData;
+}
+function emptyBox(textKey) {
+  return `<div class="lwg-empty"><p>${esc(lwgT(textKey))}</p><div class="lwg-row">` +
+    `<button type="button" class="btn primary" data-lwg-first="1">${esc(lwgT("emJournalBtn"))}</button>` +
+    `<button type="button" class="btn" data-lwg-sample="1">${esc(lwgT("sampleLoad"))}</button></div></div>`;
+}
+function wireEmpty(root) {
+  root.querySelectorAll("[data-lwg-first]").forEach(b => b.onclick = () => { document.querySelector('[data-tab="new"]').click(); $("#entry").focus(); });
+  root.querySelectorAll("[data-lwg-sample]").forEach(b => b.onclick = loadSampleData);
+}
+function shown() { return G.filterSource(store.trades, srcFilter); }
+function renderFilters() {
+  ["#lwgFilterList", "#lwgFilterStats"].forEach(sel => {
+    const box = $(sel);
+    if (!box) return;
+    box.hidden = !store.trades.length;
+    box.innerHTML = `<span>${esc(lwgT("srcLabel"))}:</span>` + [["all", "srcAll"], ["real", "srcReal"], ["practice", "srcPractice"]].map(([id, k]) =>
+      `<button type="button" class="btn" data-src="${id}" aria-pressed="${srcFilter === id}">${esc(lwgT(k))}</button>`).join("");
+    box.querySelectorAll("[data-src]").forEach(b => b.onclick = () => { srcFilter = b.dataset.src; renderFilters(); renderList(); renderStats(); });
+  });
+}
+function renderInsights(list) {
+  const box = $("#lwgInsights");
+  if (!box) return;
+  if (!store.trades.length) { box.hidden = true; return; }
+  box.hidden = false;
+  const res = G.insights(list, { checklistIds: store.checklist.map(c => c.id) });
+  let h = `<h2>${esc(lwgT("insTitle"))}</h2><p class="lwg-muted">${esc(lwgT("insNote"))}</p>`;
+  if (!res.enough) h += `<p>${esc(lwgT("insNeed", { min: res.min, n: res.count }))}</p>`;
+  else if (!res.items.length) h += `<p>${esc(lwgT("insNone", { n: res.count }))}</p>`;
+  else {
+    const rbName = id => { const r = Journal.RULE_BREAKS.filter(x => x.id === id)[0]; return r ? t(r.key) : id; };
+    h += "<ul class=\"lwg-ins\">" + res.items.map(it => {
+      let line = "";
+      if (it.type === "ruleBreak") line = lwgT("ins_ruleBreak", { name: rbName(it.id), a: signR(it.withAvg), n: it.withN, b: signR(it.withoutAvg), m: it.withoutN });
+      else if (it.type === "lossHours") line = lwgT("ins_lossHours", { from: it.from, to: it.to, n: it.n, total: it.losses, pct: it.pct });
+      else if (it.type === "checklist") line = lwgT("ins_checklist", { a: signR(it.fullAvg), n: it.fullN, b: signR(it.partAvg), m: it.partN });
+      else if (it.type === "feeling") line = lwgT("ins_feeling", { name: t("feel_" + it.id), a: signR(it.avg), n: it.n, b: signR(it.otherAvg), m: it.otherN });
+      else if (it.type === "setup") line = lwgT("ins_setup", { best: setupLabel(it.best.id), a: signR(it.best.avg), n: it.best.n, worst: setupLabel(it.worst.id), b: signR(it.worst.avg), m: it.worst.n });
+      else if (it.type === "afterLoss") line = lwgT("ins_afterLoss", { a: signR(it.avg), n: it.n, b: signR(it.otherAvg), m: it.otherN });
+      const extra = it.type === "ruleBreak" ? " " + learnLink(G.BREAK_CHAPTER[it.id]) : "";
+      return `<li data-ins="${it.type}">${esc(line)}${extra}</li>`;
+    }).join("") + "</ul>";
+  }
+  box.innerHTML = h;
+}
+function renderReview() {
+  const box = $("#lwgReview");
+  if (!box) return;
+  const now = Date.now(), cur = G.weekStart(now), prev = G.weekStart(G.addDays(cur, -7));
+  if (reviewWeek == null) {
+    const dow = new Date(now).getDay();
+    const prevN = G.weekly(store.trades, prev).trades, curN = G.weekly(store.trades, cur).trades;
+    reviewWeek = prevN && (!curN || dow === 1 || dow === 2 || dow === 3) ? prev : cur;
+  }
+  const w = G.weekly(store.trades, reviewWeek);
+  const locale = lang === "pt" ? "pt-BR" : lang;
+  let df;
+  try { df = new Intl.DateTimeFormat(locale, { day: "2-digit", month: "2-digit", year: "numeric" }); } catch (e) { df = new Intl.DateTimeFormat("en"); }
+  const rbName = id => { const r = Journal.RULE_BREAKS.filter(x => x.id === id)[0]; return r ? t(r.key) : id; };
+  const trLine = tr => tr ? `${esc(tr.side)} ${esc(tr.market || "?")} · <span class="num">${esc(signR(tr.resultR))} R</span>` : "–";
+  let h = `<div class="lwg-wr-nav"><button type="button" class="btn" id="wrPrev">${esc(lwgT("wrPrev"))}</button>` +
+    `<h2>${esc(lwgT("wrWeek", { from: df.format(new Date(w.from)), to: df.format(new Date(w.to)) }))}</h2>` +
+    `<button type="button" class="btn" id="wrNext"${reviewWeek >= cur ? " disabled" : ""}>${esc(lwgT("wrNext"))}</button></div>`;
+  if (!w.trades) {
+    h += `<div class="lwg-empty"><p>${esc(lwgT("emReview"))}</p><div class="lwg-row"><button type="button" class="btn primary" data-lwg-first="1">${esc(lwgT("emJournalBtn"))}</button>` +
+      (store.trades.length ? "" : `<button type="button" class="btn" data-lwg-sample="1">${esc(lwgT("sampleLoad"))}</button>`) + `</div></div>`;
+  } else {
+    const breaks = Object.keys(w.breakCounts).map(id => esc(rbName(id)) + " ×" + w.breakCounts[id] + " " + learnLink(G.BREAK_CHAPTER[id])).join("<br>");
+    h += `<div class="lwg-kv">` +
+      `<div><span>${esc(lwgT("wrTrades"))}</span><b class="num">${w.trades}</b></div>` +
+      `<div><span>${esc(lwgT("wrR"))}</span><b class="num ${w.sumR < 0 ? "neg" : "pos"}">${esc(signR(w.sumR))} R</b></div>` +
+      `<div><span>${esc(lwgT("wrBreaks"))}</span><b class="num">${w.breaks}</b>${breaks ? `<small>${breaks}</small>` : ""}</div>` +
+      `<div><span>${esc(lwgT("wrBest"))}</span><b>${trLine(w.best)}</b></div>` +
+      `<div><span>${esc(lwgT("wrWorst"))}</span><b>${trLine(w.worst)}</b></div>` +
+      `<div><span>${esc(lwgT("wrLimits"))}</span><b class="num">${esc(lwgT("wrLimitsVal", { k: w.daysKept, d: w.days }))}</b><small>${esc(lwgT("wrLimitsNote"))}</small></div>` +
+      `</div>`;
+  }
+  const saved = (store.reviews && store.reviews[w.key] && store.reviews[w.key].take) || "";
+  h += `<label class="f lwg-take"><span>${esc(lwgT("wrTake"))}</span><textarea id="wrTake" maxlength="1000" placeholder="${esc(lwgT("wrTakePh"))}">${esc(saved)}</textarea></label>` +
+    `<div class="lwg-row"><button type="button" class="btn primary" id="wrSave">${esc(lwgT("wrSave"))}</button><span id="wrMsg" class="lwg-muted" aria-live="polite"></span></div>`;
+  box.innerHTML = h;
+  wireEmpty(box);
+  $("#wrPrev").onclick = () => { reviewWeek = G.addDays(reviewWeek, -7); renderReview(); };
+  $("#wrNext").onclick = () => { if (reviewWeek < cur) { reviewWeek = G.addDays(reviewWeek, 7); renderReview(); } };
+  $("#wrSave").onclick = () => {
+    store.reviews = store.reviews || {};
+    store.reviews[w.key] = { take: $("#wrTake").value.trim().slice(0, 1000), at: Date.now() };
+    persist();
+    $("#wrMsg").textContent = lwgT("wrSaved");
+  };
+}
+function applyDraft() {
+  if (!/[?&]draft=1/.test(location.search) || !LS) return;
+  let d = null;
+  try { d = JSON.parse(LS.getItem("lw_journal_draft")); LS.removeItem("lw_journal_draft"); } catch (e) {}
+  if (!d || typeof d !== "object") return;
+  resetForm(true);
+  formSource = d.source === "practice" ? "practice" : "real";
+  if (d.side === "LONG" || d.side === "SHORT") { side = d.side; document.querySelectorAll("[data-side]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.side === side))); }
+  if (d.openedAt) { const dt = new Date(d.openedAt); if (isFinite(dt.getTime())) { dt.setMinutes(dt.getMinutes() - dt.getTimezoneOffset()); $("#openedAt").value = dt.toISOString().slice(0, 16); } }
+  const names = ["Binance","OKX","Bybit","Bitget","Gate","MEXC","BingX","Hyperliquid"];
+  if (d.exchange && names.indexOf(d.exchange) >= 0) $("#exchange").value = d.exchange;
+  else if (d.exchange) { $("#exchange").value = "__other__"; $("#exchangeOther").hidden = false; $("#exchangeOther").value = d.exchange; }
+  const put = (id, val) => { if (val != null && val !== "") $(id).value = String(val); };
+  put("#market", d.market); put("#entry", d.entry); put("#stop", d.stop); put("#tp", d.tp); put("#exit", d.exit);
+  put("#qty", d.qty); put("#lev", d.lev); put("#feeIn", d.feeIn); put("#feeOut", d.feeOut); put("#equity", d.equity); put("#note", d.note);
+  const note = $("#lwgJDraft");
+  note.hidden = false; note.textContent = lwgT(formSource === "practice" ? "draftPractice" : "draftCalc");
+  document.querySelector('[data-tab="new"]').click();
+  renderMetrics();
+}
 
 function showSaveOk() {
   const msg = $("#formMsg");
@@ -1553,6 +1719,7 @@ function showSaveOk() {
 
 function saveTrade() {
   const msg = $("#formMsg");
+  if (sampleMode && !editingId) { leaveSample(); renderSampleBanner(); renderFilters(); }
   try {
     const f = collectForm();
     const m = Journal.computeMetrics(f);
@@ -1572,7 +1739,7 @@ function saveTrade() {
     persist();
     resetForm(false);
     showSaveOk();
-    renderList(); renderStats();
+    renderFilters(); renderList(); renderStats(); renderReview();
   } catch (e) {
     clearTimeout(saveMsgTimer);
     msg.hidden = false; msg.className = "err"; msg.textContent = t("invalid");
@@ -1596,7 +1763,8 @@ function resetForm(clearMsg) {
   $("#exchangeOther").hidden = true;
   $("#feeIn").value = "0.05"; $("#feeOut").value = "0.05"; $("#lev").value = "10";
   document.querySelectorAll("[data-chk],[data-rb]").forEach(c => { c.checked = false; });
-  editingId = null;
+  editingId = null; formSource = "real";
+  const dn = $("#lwgJDraft"); if (dn) dn.hidden = true;
   if (clearMsg !== false) { clearTimeout(saveMsgTimer); $("#formMsg").hidden = true; $("#formMsg").textContent = ""; }
   const d = new Date(); d.setMinutes(d.getMinutes()-d.getTimezoneOffset());
   $("#openedAt").value = d.toISOString().slice(0,16);
@@ -1607,7 +1775,7 @@ function resetForm(clearMsg) {
 }
 
 function loadTrade(tr) {
-  editingId = tr.id;
+  editingId = tr.id; formSource = tr.source === "practice" ? "practice" : "real";
   side = tr.side; document.querySelectorAll("[data-side]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.side === side)));
   if (tr.openedAt) { const d = new Date(tr.openedAt); d.setMinutes(d.getMinutes()-d.getTimezoneOffset()); $("#openedAt").value = d.toISOString().slice(0,16); }
   (function(){
@@ -1630,23 +1798,31 @@ function loadTrade(tr) {
 
 function renderList() {
   const box = $("#tradeList");
-  if (!store.trades.length) { box.innerHTML = `<p style="color:var(--muted)">${esc(t("emptyList"))}</p>`; return; }
-  const sorted = store.trades.slice().sort((a,b) => String(b.openedAt||"").localeCompare(String(a.openedAt||"")));
+  if (!store.trades.length) { box.innerHTML = emptyBox("emJournal"); wireEmpty(box); return; }
+  if (!shown().length) { box.innerHTML = `<p style="color:var(--muted)">${esc(t("emptyList"))}</p>`; return; }
+  const sorted = shown().slice().sort((a,b) => String(b.openedAt||"").localeCompare(String(a.openedAt||"")));
   box.innerHTML = sorted.map(tr => {
     const res = tr.resultUsdt != null ? `${fmt(tr.resultUsdt,2)} USDT` : "–";
     const cls = tr.resultUsdt != null ? (D(tr.resultUsdt).lt("0") ? "color:#FCA5A5" : "color:#BBF7D0") : "";
+    const rp = G.replayParams(tr);
+    const replayA = rp ? `<a class="btn" data-lwg-replay="${tr.id}" href="../trade/?${esc(G.qs(Object.assign({ from: "journal" }, rp)))}">${esc(lwgT("viewReplay"))}</a>` : "";
+    const learn = [G.SETUP_CHAPTER[tr.setup]].concat((tr.ruleBreaks || []).map(id => G.BREAK_CHAPTER[id]))
+      .filter((id, i, arr) => id && arr.indexOf(id) === i).map(learnLink).join(" ");
+    const srcTag = G.sourceOf(tr) === "practice" ? ` <span class="lwg-tag">${esc(lwgT("srcPractice"))}</span>` : "";
     return `<article class="item" data-id="${tr.id}">
-      <h3>${esc(tr.side)} ${esc(tr.market||"?")} · ${esc(tr.exchange||"")}</h3>
+      <h3>${esc(tr.side)} ${esc(tr.market||"?")} · ${esc(tr.exchange||"")}${srcTag}</h3>
       <div class="meta">${esc((tr.openedAt||"").slice(0,16).replace("T"," "))} · ${esc(setupLabel(tr.setup))}
       · <span class="num" style="${cls}">${esc(res)}${tr.resultR!=null?" · "+esc(fmt(tr.resultR,2))+" R":""}</span></div>
+      ${learn ? `<div class="lwg-learns">${learn}</div>` : ""}
       <div class="actions"><button class="btn" data-edit="${tr.id}" type="button">${esc(t("edit"))}</button>
+      ${replayA}
       <button class="btn danger" data-del="${tr.id}" type="button">${esc(t("del"))}</button></div></article>`;
   }).join("");
   box.querySelectorAll("[data-edit]").forEach(b => b.onclick = () => loadTrade(store.trades.filter(x=>String(x.id)===b.dataset.edit)[0]));
   box.querySelectorAll("[data-del]").forEach(b => b.onclick = () => {
     if (!confirm(t("confirmDel"))) return;
     store.trades = store.trades.filter(x => String(x.id) !== b.dataset.del);
-    persist(); renderList(); renderStats();
+    persist(); renderFilters(); renderList(); renderStats(); renderReview();
   });
 }
 
@@ -1684,7 +1860,15 @@ function tableHTML(title, rows) {
 }
 
 function renderStats() {
-  const st = Journal.overallStats(store.trades);
+  const list = shown();
+  const em = $("#lwgEmptyStats");
+  if (em) {
+    em.hidden = !!store.trades.length;
+    em.innerHTML = store.trades.length ? "" : emptyBox("emStats");
+    wireEmpty(em);
+  }
+  renderInsights(list);
+  const st = Journal.overallStats(list);
   const cards = [
     [t("trades"), st.trades],
     [t("winRate"), st.winRate==null?"–":fmt(st.winRate,1)+" %"],
@@ -1697,17 +1881,17 @@ function renderStats() {
   $("#statCards").innerHTML = cards.map(([k,v]) => `<div class="card"><div style="color:var(--muted);font-size:13px">${esc(k)}</div><div class="v num">${esc(String(v))}</div></div>`).join("");
   drawEquity(st.equityCurve);
 
-  const breaks = Journal.allRuleBreakCosts(store.trades);
+  const breaks = Journal.allRuleBreakCosts(list);
   $("#breakStats").innerHTML = breaks.length ? breaks.map(b => {
     const name = t(Journal.RULE_BREAKS.filter(r=>r.id===b.breakId)[0].key);
     const line = t("breakLine").replace("{name}", name).replace("{without}", fmt(b.counterfactualTotal,2)).replace("{actual}", fmt(b.actualTotal,2));
     return `<div style="margin-bottom:12px"><strong>${esc(name)}</strong>
       <div class="row"><span>${esc(t("withBreak"))} (${b.withCount})</span><span class="num">${esc(fmt(b.withSum,2))} · ØR ${esc(b.withAvgR==null?"–":fmt(b.withAvgR,2))}</span></div>
       <div class="row"><span>${esc(t("withoutBreak"))} (${b.withoutCount})</span><span class="num">${esc(fmt(b.withoutSum,2))} · ØR ${esc(b.withoutAvgR==null?"–":fmt(b.withoutAvgR,2))}</span></div>
-      <p style="margin:6px 0 0;font-size:14px">${esc(line)}</p></div>`;
+      <p style="margin:6px 0 0;font-size:14px">${esc(line)}</p>${learnLink(G.BREAK_CHAPTER[b.breakId])}</div>`;
   }).join("") : `<p style="color:var(--muted)">${esc(store.trades.length ? t("noRuleBreaks") : t("emptyList"))}</p>`;
 
-  const fid = Journal.checklistFidelity(store.trades, store.checklist);
+  const fid = Journal.checklistFidelity(list, store.checklist);
   $("#chkStats").innerHTML = `
     <div class="row"><span>${esc(t("fullChk"))} (${fid.full.count})</span><span class="num"> ${esc(fmt(fid.full.total,2))} · ØR ${esc(fid.full.avgR==null?"–":fmt(fid.full.avgR,2))}</span></div>
     <div class="row"><span>${esc(t("partialChk"))} (${fid.partial.count})</span><span class="num"> ${esc(fmt(fid.partial.total,2))} · ØR ${esc(fid.partial.avgR==null?"–":fmt(fid.partial.avgR,2))}</span></div>`;
@@ -1718,12 +1902,12 @@ function renderStats() {
     catch (e) { return new Intl.DateTimeFormat("en", { weekday: "short" }); }
   })();
   $("#breakdowns").innerHTML =
-    tableHTML(t("bySetup"), Journal.groupStats(store.trades, tr => setupLabel(tr.setup))) +
-    tableHTML(t("byMarket"), Journal.groupStats(store.trades, tr => tr.market || "–")) +
-    tableHTML(t("bySide"), Journal.groupStats(store.trades, tr => tr.side)) +
-    tableHTML(t("byWeekday"), Journal.groupStats(store.trades, tr => { const d=tr.openedAt?new Date(tr.openedAt):null; return d?wdFmt.format(d):"–"; })) +
-    tableHTML(t("byHour"), Journal.groupStats(store.trades, tr => { const d=tr.openedAt?new Date(tr.openedAt):null; return d?String(d.getHours()).padStart(2,"0")+":00":"–"; })) +
-    tableHTML(t("byFeeling"), Journal.groupStats(store.trades, tr => t("feel_"+(tr.feeling||"calm"))));
+    tableHTML(t("bySetup"), Journal.groupStats(list, tr => setupLabel(tr.setup))) +
+    tableHTML(t("byMarket"), Journal.groupStats(list, tr => tr.market || "–")) +
+    tableHTML(t("bySide"), Journal.groupStats(list, tr => tr.side)) +
+    tableHTML(t("byWeekday"), Journal.groupStats(list, tr => { const d=tr.openedAt?new Date(tr.openedAt):null; return d?wdFmt.format(d):"–"; })) +
+    tableHTML(t("byHour"), Journal.groupStats(list, tr => { const d=tr.openedAt?new Date(tr.openedAt):null; return d?String(d.getHours()).padStart(2,"0")+":00":"–"; })) +
+    tableHTML(t("byFeeling"), Journal.groupStats(list, tr => t("feel_"+(tr.feeling||"calm"))));
   renderCustomSetupSettings();
 }
 
@@ -1748,7 +1932,9 @@ document.querySelectorAll("[data-side]").forEach(b => b.addEventListener("click"
 }));
 document.querySelectorAll(".tabs button").forEach(b => b.addEventListener("click", () => {
   document.querySelectorAll(".tabs button").forEach(x => x.setAttribute("aria-selected", String(x===b)));
-  ["new","list","stats","guide","pro"].forEach(id => { $("#panel_"+id).hidden = b.dataset.tab !== id; });
+  ["new","list","stats","review","guide","pro"].forEach(id => { $("#panel_"+id).hidden = b.dataset.tab !== id; });
+  if (b.dataset.tab === "stats" && LS) G.tick(LS, "stats");
+  if (b.dataset.tab === "review") renderReview();
   if (b.dataset.tab === "pro" && typeof LotwiseProJournalUI !== "undefined" && LotwiseProJournalUI) LotwiseProJournalUI.show();
   if (b.dataset.tab === "stats") renderStats();
   if (b.dataset.tab === "list") renderList();
@@ -1786,6 +1972,7 @@ $("#importFile").onchange = () => {
   r.onload = () => {
     try {
       const j = JSON.parse(r.result);
+      if (sampleMode) leaveSample();
       if (typeof LotwiseMigrate !== "undefined" && LotwiseMigrate.isMigrateBundle(j)) {
         const jp = LotwiseMigrate.journalPayload(j);
         LotwiseMigrate.applyImport(j, localStorage);
@@ -1813,11 +2000,13 @@ $("#importFile").onchange = () => {
 };
 $("#wipeBtn").onclick = () => {
   if (!confirm(t("confirmWipe"))) return;
+  if (sampleMode) { if (LS) G.removeSample(LS); sampleMode = false; }
   store = Journal.emptyStore(); persist(); applyLang();
 };
 
 applyLang();
 restoreEquityField();
+applyDraft();
 }
 </script>
 <script src="../pro-i18n.js"></script>
@@ -1827,7 +2016,7 @@ restoreEquityField();
 <script src="../pro-journal.js"></script>
 <script src="/journal/pro-journal-ui.js"></script>
 <script>
-if (location.hash === "#pro") { const pb = document.querySelector('.tabs [data-tab="pro"]'); if (pb) pb.click(); }
+if (/^#(pro|stats|review|list|guide)$/.test(location.hash)) { const pb = document.querySelector('.tabs [data-tab="' + location.hash.slice(1) + '"]'); if (pb) pb.click(); }
 </script>
 
 <script src="../lotwise-lang.js"></script>
@@ -1838,5 +2027,6 @@ if (location.hash === "#pro") { const pb = document.querySelector('.tabs [data-t
 <script src="../help-data.js"></script>
 <script src="../lotwise-chat.js"></script>
 <script src="../lotwise-help.js"></script>
+<script src="/lotwise-guide.js"></script>
 </body>
 </html>

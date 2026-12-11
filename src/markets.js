@@ -347,6 +347,7 @@
 
     var calcHref = (lang === "en" ? "/" : "/" + lang + "/") + "?pair=" + encodeURIComponent(mkt.id) +
       "&entry=" + encodeURIComponent(String(last));
+    var practiceHref = (lang === "en" ? "/" : "/" + lang + "/") + "trade/?from=markets&sym=" + encodeURIComponent(mkt.id);
 
     el.querySelector(".m-body").innerHTML =
       "<div class=\"price-line\"><span class=\"big num\">" + fmtPrice(last) + "</span>" +
@@ -358,7 +359,8 @@
       "<div class=\"sess-wrap\"><div class=\"sess-title\">" + t("sessions") + "</div>" + sessions + "</div>" +
       fundHtml +
       "<canvas class=\"mini\" height=\"140\" aria-label=\"" + mkt.label + " chart\"></canvas>" +
-      "<a class=\"btn\" href=\"" + calcHref + "\">" + t("openCalc") + "</a>";
+      "<div class=\"lwg-row\"><a class=\"btn\" href=\"" + calcHref + "\">" + t("openCalc") + "</a>" +
+      "<a class=\"btn\" data-lwg=\"practiceChart\" href=\"" + practiceHref + "\">" + (typeof lwgT === "function" ? lwgT("practiceChart") : "") + "</a></div>";
 
     var canvas = el.querySelector("canvas.mini");
     drawMiniChart(canvas, data.chart, [

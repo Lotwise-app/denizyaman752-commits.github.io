@@ -10,13 +10,40 @@ var LotwiseProJournalUI = (function () {
   var imp = null, root = null, mae = {};
   var lang = P.lang();
 
-  function persist() { if (store) J.save(data, store); }
+  var SAMPLE_KEY = "lw_sample_pro_journal", sampleMode = false;
+  var sampleStore = {
+    getItem: function (k) { return k === J.STORAGE_KEY && store ? store.getItem(SAMPLE_KEY) : null; },
+    setItem: function (k, v) { if (k === J.STORAGE_KEY && store) store.setItem(SAMPLE_KEY, v); }
+  };
+  function persist() { if (store) J.save(data, sampleMode ? sampleStore : store); }
+  function g(k) { return typeof lwgT === "function" ? lwgT(k) : ""; }
+  function topBox() {
+    if (typeof lwgT !== "function") return "";
+    if (sampleMode) return '<div class="lwg-sample-banner" id="pjSample"><span>' + esc(g("sampleBanner")) + '</span> <button type="button" class="btn" id="pjSampleRm">' + esc(g("sampleRemove")) + "</button></div>";
+    if (data.trades.length) return "";
+    return '<div class="lwg-empty" id="pjEmpty"><p>' + esc(g("emPro")) + '</p><div class="lwg-row"><button type="button" class="btn primary" id="pjPick">' + esc(g("emProBtn")) +
+      '</button><button type="button" class="btn" id="pjLoadSample">' + esc(g("sampleLoad")) + "</button></div></div>";
+  }
+  function wireTop() {
+    var rm = root.querySelector("#pjSampleRm"), pick = root.querySelector("#pjPick"), ls = root.querySelector("#pjLoadSample");
+    if (rm) rm.addEventListener("click", function () {
+      if (typeof LotwiseGuideCore !== "undefined" && store) LotwiseGuideCore.removeSample(store);
+      sampleMode = false; show();
+      if (typeof window.lwgJournalReload === "function") window.lwgJournalReload();
+    });
+    if (pick) pick.addEventListener("click", function () { root.querySelector("#pjFile").click(); });
+    if (ls) ls.addEventListener("click", function () {
+      if (typeof LotwiseGuideCore !== "undefined" && store) LotwiseGuideCore.loadSample(store, Date.now());
+      show();
+      if (typeof window.lwgJournalReload === "function") window.lwgJournalReload();
+    });
+  }
   function n(v, d) { return P.fmtNum(Number(v), d == null ? 2 : d); }
   function utc(ms) { return ms == null ? "—" : new Date(ms).toISOString().slice(0, 16).replace("T", " "); }
 
   function render() {
     if (!root) return;
-    var h = '<section class="card pj-card"><h2>' + esc(t("j_importTitle")) + '</h2><p class="pj-note">' + esc(t("j_importLead")) + "</p>" +
+    var h = topBox() + '<section class="card pj-card"><h2>' + esc(t("j_importTitle")) + '</h2><p class="pj-note">' + esc(t("j_importLead")) + "</p>" +
       '<ul class="pj-how"><li>' + esc(t("j_howBinance")) + "</li><li>" + esc(t("j_howBybit")) + "</li><li>" + esc(t("j_howOkx")) + "</li></ul>" +
       '<div class="pj-row"><label class="f"><span>' + esc(t("j_format")) + '</span><select id="pjPreset"><option value="auto">' + esc(t("j_auto")) + "</option>" +
       Object.keys(J.PRESETS).map(function (k) { return '<option value="' + k + '">' + esc(J.PRESETS[k].name) + "</option>"; }).join("") +
@@ -31,6 +58,7 @@ var LotwiseProJournalUI = (function () {
       '<button type="button" class="btn" id="pjExport">' + esc(t("j_export")) + '</button> <button type="button" class="btn" id="pjClear">' + esc(t("j_clear")) + "</button></div>" +
       '<div id="pjList"></div></section>';
     root.innerHTML = h;
+    wireTop();
     root.querySelector("#pjFile").addEventListener("change", onFile);
     root.querySelector("#pjPreset").addEventListener("change", function () { if (imp && imp.text) runImport(); });
     root.querySelector("#pjRisk").addEventListener("input", function () { data.riskUnit = this.value.replace(",", "."); persist(); renderAnalyses(); renderList(); });
@@ -48,6 +76,12 @@ var LotwiseProJournalUI = (function () {
   function onFile() {
     var f = this.files && this.files[0];
     if (!f) return;
+    if (sampleMode) {
+      sampleMode = false;
+      data = { trades: [], riskUnit: data.riskUnit, start: data.start };
+      var sb = root.querySelector("#pjSample");
+      if (sb) sb.remove();
+    }
     var rd = new FileReader();
     rd.onload = function () { imp = { text: String(rd.result || ""), name: f.name }; runImport(); };
     rd.readAsText(f);
@@ -268,6 +302,11 @@ var LotwiseProJournalUI = (function () {
     root = document.getElementById("panel_pro");
     if (!root) return;
     data = store ? J.load(store) : data;
+    sampleMode = false;
+    if (store && !data.trades.length && store.getItem(SAMPLE_KEY)) {
+      var sd = J.load(sampleStore);
+      if (sd.trades.length) { data = sd; sampleMode = true; }
+    }
     render();
   }
   return { show: show, data: function () { return data; } };

@@ -13,8 +13,43 @@ var LotwiseProJournalUI = (function() {
   var data = store ? J.load(store) : { trades: [], riskUnit: "10", start: "1000" };
   var imp = null, root = null, mae = {};
   var lang = P.lang();
+  var SAMPLE_KEY = "lw_sample_pro_journal", sampleMode = false;
+  var sampleStore = {
+    getItem: function(k) {
+      return k === J.STORAGE_KEY && store ? store.getItem(SAMPLE_KEY) : null;
+    },
+    setItem: function(k, v) {
+      if (k === J.STORAGE_KEY && store) store.setItem(SAMPLE_KEY, v);
+    }
+  };
   function persist() {
-    if (store) J.save(data, store);
+    if (store) J.save(data, sampleMode ? sampleStore : store);
+  }
+  function g(k) {
+    return typeof lwgT === "function" ? lwgT(k) : "";
+  }
+  function topBox() {
+    if (typeof lwgT !== "function") return "";
+    if (sampleMode) return '<div class="lwg-sample-banner" id="pjSample"><span>' + esc(g("sampleBanner")) + '</span> <button type="button" class="btn" id="pjSampleRm">' + esc(g("sampleRemove")) + "</button></div>";
+    if (data.trades.length) return "";
+    return '<div class="lwg-empty" id="pjEmpty"><p>' + esc(g("emPro")) + '</p><div class="lwg-row"><button type="button" class="btn primary" id="pjPick">' + esc(g("emProBtn")) + '</button><button type="button" class="btn" id="pjLoadSample">' + esc(g("sampleLoad")) + "</button></div></div>";
+  }
+  function wireTop() {
+    var rm = root.querySelector("#pjSampleRm"), pick = root.querySelector("#pjPick"), ls = root.querySelector("#pjLoadSample");
+    if (rm) rm.addEventListener("click", function() {
+      if (typeof LotwiseGuideCore !== "undefined" && store) LotwiseGuideCore.removeSample(store);
+      sampleMode = false;
+      show();
+      if (typeof window.lwgJournalReload === "function") window.lwgJournalReload();
+    });
+    if (pick) pick.addEventListener("click", function() {
+      root.querySelector("#pjFile").click();
+    });
+    if (ls) ls.addEventListener("click", function() {
+      if (typeof LotwiseGuideCore !== "undefined" && store) LotwiseGuideCore.loadSample(store, Date.now());
+      show();
+      if (typeof window.lwgJournalReload === "function") window.lwgJournalReload();
+    });
   }
   function n(v, d) {
     return P.fmtNum(Number(v), d == null ? 2 : d);
@@ -24,12 +59,13 @@ var LotwiseProJournalUI = (function() {
   }
   function render() {
     if (!root) return;
-    var h = '<section class="card pj-card"><h2>' + esc(t("j_importTitle")) + '</h2><p class="pj-note">' + esc(t("j_importLead")) + '</p><ul class="pj-how"><li>' + esc(t("j_howBinance")) + "</li><li>" + esc(t("j_howBybit")) + "</li><li>" + esc(t("j_howOkx")) + '</li></ul><div class="pj-row"><label class="f"><span>' + esc(t("j_format")) + '</span><select id="pjPreset"><option value="auto">' + esc(t("j_auto")) + "</option>" + Object.keys(J.PRESETS).map(function(k) {
+    var h = topBox() + '<section class="card pj-card"><h2>' + esc(t("j_importTitle")) + '</h2><p class="pj-note">' + esc(t("j_importLead")) + '</p><ul class="pj-how"><li>' + esc(t("j_howBinance")) + "</li><li>" + esc(t("j_howBybit")) + "</li><li>" + esc(t("j_howOkx")) + '</li></ul><div class="pj-row"><label class="f"><span>' + esc(t("j_format")) + '</span><select id="pjPreset"><option value="auto">' + esc(t("j_auto")) + "</option>" + Object.keys(J.PRESETS).map(function(k) {
       return '<option value="' + k + '">' + esc(J.PRESETS[k].name) + "</option>";
     }).join("") + '<option value="manual">' + esc(t("j_manual")) + '</option></select></label><label class="f"><span>' + esc(t("j_file")) + '</span><input type="file" id="pjFile" accept=".csv,text/csv,text/plain"></label></div><div id="pjImport" aria-live="polite"></div></section>';
     h += '<section class="card pj-card"><h2>' + esc(t("j_aTitle")) + '</h2><div class="pj-row"><label class="f"><span>' + esc(t("j_riskUnit")) + '</span><input id="pjRisk" inputmode="decimal" value="' + esc(data.riskUnit) + '"></label><label class="f"><span>' + esc(t("j_start")) + '</span><input id="pjStart" inputmode="decimal" value="' + esc(data.start) + '"></label></div><p class="pj-note">' + esc(t("j_riskHint")) + '</p><div id="pjAnalyses"></div></section>';
     h += '<section class="card pj-card"><h2>' + esc(t("j_list")) + '</h2><div class="pj-row"><button type="button" class="btn" id="pjExport">' + esc(t("j_export")) + '</button> <button type="button" class="btn" id="pjClear">' + esc(t("j_clear")) + '</button></div><div id="pjList"></div></section>';
     root.innerHTML = h;
+    wireTop();
     root.querySelector("#pjFile").addEventListener("change", onFile);
     root.querySelector("#pjPreset").addEventListener("change", function() {
       if (imp && imp.text) runImport();
@@ -60,6 +96,12 @@ var LotwiseProJournalUI = (function() {
   function onFile() {
     var f = this.files && this.files[0];
     if (!f) return;
+    if (sampleMode) {
+      sampleMode = false;
+      data = { trades: [], riskUnit: data.riskUnit, start: data.start };
+      var sb = root.querySelector("#pjSample");
+      if (sb) sb.remove();
+    }
     var rd = new FileReader();
     rd.onload = function() {
       imp = { text: String(rd.result || ""), name: f.name };
@@ -232,8 +274,8 @@ var LotwiseProJournalUI = (function() {
   }
   function groupTable(rows) {
     var h = '<div class="tablewrap"><table class="pj-table"><thead><tr><th>' + esc(t("j_colGroup")) + "</th><th>" + esc(t("j_trades")) + "</th><th>" + esc(t("j_winRate")) + "</th><th>" + esc(t("j_pnl")) + "</th><th>" + esc(t("j_avgR")) + "</th></tr></thead><tbody>";
-    rows.forEach(function(g) {
-      h += "<tr><td>" + esc(g.key) + '</td><td class="num">' + g.count + '</td><td class="num">' + (g.winRate == null ? "\u2014" : n(g.winRate, 1) + " %") + '</td><td class="num ' + (g.pnl >= 0 ? "pos" : "neg") + '">' + n(g.pnl, 2) + '</td><td class="num">' + (g.avgR == null ? "\u2014" : n(g.avgR, 2)) + "</td></tr>";
+    rows.forEach(function(g2) {
+      h += "<tr><td>" + esc(g2.key) + '</td><td class="num">' + g2.count + '</td><td class="num">' + (g2.winRate == null ? "\u2014" : n(g2.winRate, 1) + " %") + '</td><td class="num ' + (g2.pnl >= 0 ? "pos" : "neg") + '">' + n(g2.pnl, 2) + '</td><td class="num">' + (g2.avgR == null ? "\u2014" : n(g2.avgR, 2)) + "</td></tr>";
     });
     return h + "</tbody></table></div>";
   }
@@ -330,6 +372,14 @@ var LotwiseProJournalUI = (function() {
     root = document.getElementById("panel_pro");
     if (!root) return;
     data = store ? J.load(store) : data;
+    sampleMode = false;
+    if (store && !data.trades.length && store.getItem(SAMPLE_KEY)) {
+      var sd = J.load(sampleStore);
+      if (sd.trades.length) {
+        data = sd;
+        sampleMode = true;
+      }
+    }
     render();
   }
   return { show, data: function() {
