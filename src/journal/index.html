@@ -83,6 +83,7 @@ header{border-bottom:1px solid var(--line);background:linear-gradient(180deg,#0E
 .statcards{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin-bottom:14px}
 .statcards .card{padding:12px}
 .statcards .v{font-size:20px;font-weight:700;margin-top:4px}
+.statcards .fxstat{grid-column:1/-1}
 #equityCurve{width:100%;height:220px;display:block;background:var(--bg);border-radius:10px;border:1px solid var(--line)}
 .section{margin-top:18px}
 .section h2{font-size:17px;margin:0 0 8px}
@@ -277,6 +278,7 @@ footer a{color:var(--ink)}
   <div class="wrap">
     <div data-i18n="disclaimer">Journal data stays in this browser (localStorage). Export backups regularly. Safari may delete unused site data after 7 days – add Lotwise to your Home Screen.</div>
     <div>Lotwise v2.1.0 · <a href="../" data-i18n="navCalc">Calculator</a> · <a href="../trade/" data-i18n="navTrade">Practice</a> · <a href="../journal/" data-i18n="navJournal">Journal</a> · <a href="../learn/" data-i18n="navLearn">Learn</a> · <a href="../markets/" data-i18n="navMarkets">Markets today</a> · <a href="../news/" data-i18n="navNews">News</a> · <a href="../pro/" data-i18n="navPro">Pro data</a> · <a href="../teacher/" data-i18n="navTeacher">For teachers</a> · <a href="../kontakt/" data-i18n="navContact">Contact</a> · <a href="../datenschutz/" data-i18n="navPrivacy">Privacy</a> · <a href="https://github.com/denizyaman752-commits/trading-companion">GitHub</a> · <a href="https://github.com/denizyaman752-commits/trading-companion/issues" data-i18n="bug">Report a bug</a> · <a href="https://github.com/Lotwise-app/lotwise-app.github.io/issues/new?template=translation.yml" data-i18n="reportTranslation">Report a translation issue</a></div>
+    <div>Lotwise v1.10.0 · <a href="../" data-i18n="navCalc">Calculator</a> · <a href="../trade/" data-i18n="navTrade">Practice</a> · <a href="../journal/" data-i18n="navJournal">Journal</a> · <a href="../learn/" data-i18n="navLearn">Learn</a> · <a href="../markets/" data-i18n="navMarkets">Markets today</a> · <a href="../news/" data-i18n="navNews">News</a> · <a href="../teacher/" data-i18n="navTeacher">For teachers</a> · <a href="../kontakt/" data-i18n="navContact">Contact</a> · <a href="../datenschutz/" data-i18n="navPrivacy">Privacy</a> · <a href="https://github.com/denizyaman752-commits/trading-companion">GitHub</a> · <a href="https://github.com/denizyaman752-commits/trading-companion/issues" data-i18n="bug">Report a bug</a> · <a href="https://github.com/Lotwise-app/lotwise-app.github.io/issues/new?template=translation.yml" data-i18n="reportTranslation">Report a translation issue</a></div>
   </div>
 </footer>
 
@@ -287,6 +289,7 @@ footer a{color:var(--ink)}
 <script src="/lotwise-guide-i18n.js"></script>
 <script src="/lotwise-guide-core.js"></script>
 <script src="/search-data.js"></script>
+<script src="../lotwise-currency.js"></script>
 <script>
 {
 const T = {
@@ -1389,6 +1392,9 @@ function fmt(x, p) {
   return (neg ? "−" : "") + i + (f ? dp + f : "");
 }
 function v(id) { return ($(id).value || "").trim().replace(",", "."); }
+/* Own currency: display only – stored trades stay in USDT, R unchanged. */
+const FX = typeof LotwiseCurrency !== "undefined" ? LotwiseCurrency : null;
+function fxSub(x) { return FX && x !== null && x !== undefined && x !== "" ? FX.subHtml(x) : ""; }
 let saveMsgTimer = null, setupPrev = "sweep_choch";
 const SETUP_NEW = "__custom_new__";
 
@@ -1542,15 +1548,16 @@ function renderMetrics() {
     }
     const m = Journal.computeMetrics(f);
     let html = "";
-    const row = (a,b) => `<div class="row"><span>${esc(a)}</span><span class="num">${esc(b)}</span></div>`;
-    html += row(t("riskUsdt"), fmt(m.riskUsdt, 4) + " USDT");
+    const row = (a,b,fx) => `<div class="row"><span>${esc(a)}</span><span class="num">${esc(b)}${fx || ""}</span></div>`;
+    html += row(t("riskUsdt"), fmt(m.riskUsdt, 4) + " USDT", fxSub(m.riskUsdt));
     if (m.riskPercent != null) html += row(t("riskPct"), fmt(m.riskPercent, 3) + " %");
     if (m.plannedRR != null) html += row(t("plannedRR"), "1 : " + fmt(m.plannedRR, 2));
     if (m.plannedNetRR != null) html += row(t("plannedNetRR"), "1 : " + fmt(m.plannedNetRR, 2));
-    if (m.resultUsdt != null) html += row(t("resultUsdt"), fmt(m.resultUsdt, 4) + " USDT");
+    if (m.resultUsdt != null) html += row(t("resultUsdt"), fmt(m.resultUsdt, 4) + " USDT", fxSub(m.resultUsdt));
     if (m.resultR != null) html += row(t("resultR"), fmt(m.resultR, 2) + " R");
     if (m.liq != null) html += row(t("liq"), fmt(m.liq, 4));
     if (m.liqBeforeSl) html += `<p class="warn" role="alert">${esc(t("liqWarn"))}</p>`;
+    if (FX && FX.active()) html += FX.rateHtml();
     box.innerHTML = html;
   } catch (e) {
     box.innerHTML = `<div class="err">${esc(t(e && e.message) !== e.message ? t(e.message) : t("invalid"))}</div>`;
@@ -1873,12 +1880,13 @@ function renderStats() {
     [t("trades"), st.trades],
     [t("winRate"), st.winRate==null?"–":fmt(st.winRate,1)+" %"],
     [t("avgR"), st.avgR==null?"–":fmt(st.avgR,2)],
-    [t("expectancy"), st.expectancy==null?"–":fmt(st.expectancy,2)],
+    [t("expectancy"), st.expectancy==null?"–":fmt(st.expectancy,2), st.expectancy==null?"":fxSub(st.expectancy), "avg"],
     [t("pf"), st.profitFactor==null?"–":fmt(st.profitFactor,2)],
     [t("maxDd"), st.maxDrawdown==null?"–":fmt(st.maxDrawdown,1)+" %"],
-    [t("total"), fmt(st.total,2)+" USDT"]
+    [t("total"), fmt(st.total,2)+" USDT", fxSub(st.total), "total"]
   ];
-  $("#statCards").innerHTML = cards.map(([k,v]) => `<div class="card"><div style="color:var(--muted);font-size:13px">${esc(k)}</div><div class="v num">${esc(String(v))}</div></div>`).join("");
+  $("#statCards").innerHTML = cards.map(([k,v,fx,id]) => `<div class="card"${id ? ` data-stat="${id}"` : ""}><div style="color:var(--muted);font-size:13px">${esc(k)}</div><div class="v num">${esc(String(v))}</div>${fx || ""}</div>`).join("") +
+    (FX && FX.active() ? `<div class="fxstat">${FX.rateHtml()}</div>` : "");
   drawEquity(st.equityCurve);
 
   const breaks = Journal.allRuleBreakCosts(list);
@@ -2007,6 +2015,7 @@ $("#wipeBtn").onclick = () => {
 applyLang();
 restoreEquityField();
 applyDraft();
+if (FX) FX.onChange(() => { renderMetrics(); renderStats(); });
 }
 </script>
 <script src="../pro-i18n.js"></script>

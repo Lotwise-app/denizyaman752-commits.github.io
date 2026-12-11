@@ -5,6 +5,7 @@
  *  2. paper engine unit tests (must report "0 failed")
  *  3. no ?? / ?. left as JS syntax in built output
  *  4. build is deterministic (second build → identical files)
+ *  Includes tests/currency_test.js (own-currency conversion, v1.10.0).
  */
 import { spawnSync } from "node:child_process";
 import fs from "node:fs";
@@ -21,6 +22,8 @@ const BUILT = [
   "engine.js",
   "paper.js",
   "journal.js",
+  "lotwise-currency.js",
+  "markets.js",
   path.join("trade", "index.html"),
   path.join("journal", "index.html"),
   path.join("pro", "index.html"),
@@ -282,6 +285,13 @@ process.stdout.write(teacherCore.stdout.split("\n").slice(-2).join("\n"));
 if (teacherCore.stderr) process.stderr.write(teacherCore.stderr);
 if (!/\b0 failed\b/.test(teacherCore.stdout)) fail('teacher_core_test.js did not report "0 failed"');
 console.log('OK: teacher_core_test.js reported "0 failed"');
+
+console.log("→ currency_test.js");
+const currency = run(process.execPath, [path.join("tests", "currency_test.js"), "."]);
+process.stdout.write(currency.stdout);
+if (currency.stderr) process.stderr.write(currency.stderr);
+if (!/\b0 failed\b/.test(currency.stdout)) fail('currency_test.js did not report "0 failed"');
+console.log('OK: currency_test.js reported "0 failed"');
 
 console.log("→ markets_i18n_test.js");
 const marketsI18n = run(process.execPath, [path.join("tests", "markets_i18n_test.js")]);
