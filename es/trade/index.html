@@ -250,12 +250,14 @@ footer a{color:var(--ink)}
 <footer>
   <div class="wrap">
     <p data-i18n="disclaimer">Simulación para aprender. Sin señales ni asesoramiento de inversión. Las ejecuciones, comisiones y reglas de liquidación reales varían por exchange. Datos de mercado públicos de Binance, OKX, Bybit y otros exchanges.</p>
-    <p>Lotwise v2.1.0 · <a href="../" data-i18n="navCalc">Calculadora</a> · <a href="../trade/" data-i18n="navTrade">Práctica</a> · <a href="../journal/" data-i18n="navJournal">Diario</a> · <a href="../learn/" data-i18n="navLearn">Aprender</a> · <a href="../markets/" data-i18n="navMarkets">Mercados hoy</a> · <a href="../news/" data-i18n="navNews">Noticias</a> · <a href="../pro/" data-i18n="navPro">Datos Pro</a> · <a href="../teacher/" data-i18n="navTeacher">Para profesores</a> · <a href="../kontakt/" data-i18n="navContact">Contacto</a> · <a href="../datenschutz/" data-i18n="navPrivacy">Privacidad</a> · <a href="https://github.com/denizyaman752-commits/trading-companion">GitHub</a> · <a href="https://github.com/denizyaman752-commits/trading-companion/issues" data-i18n="bug">Reportar un error</a> · <a href="https://github.com/Lotwise-app/lotwise-app.github.io/issues/new?template=translation.yml" data-i18n="reportTranslation">Reportar un problema de traducción</a></p>
+    <p>Lotwise v2.2.0 · <a href="../" data-i18n="navCalc">Calculadora</a> · <a href="../trade/" data-i18n="navTrade">Práctica</a> · <a href="../journal/" data-i18n="navJournal">Diario</a> · <a href="../learn/" data-i18n="navLearn">Aprender</a> · <a href="../markets/" data-i18n="navMarkets">Mercados hoy</a> · <a href="../news/" data-i18n="navNews">Noticias</a> · <a href="../pro/" data-i18n="navPro">Datos Pro</a> · <a href="../teacher/" data-i18n="navTeacher">Para profesores</a> · <a href="../kontakt/" data-i18n="navContact">Contacto</a> · <a href="../datenschutz/" data-i18n="navPrivacy">Privacidad</a> · <a href="https://github.com/denizyaman752-commits/trading-companion">GitHub</a> · <a href="https://github.com/denizyaman752-commits/trading-companion/issues" data-i18n="bug">Reportar un error</a> · <a href="https://github.com/Lotwise-app/lotwise-app.github.io/issues/new?template=translation.yml" data-i18n="reportTranslation">Reportar un problema de traducción</a></p>
+    <p>Lotwise v1.10.0 · <a href="../" data-i18n="navCalc">Calculadora</a> · <a href="../trade/" data-i18n="navTrade">Práctica</a> · <a href="../journal/" data-i18n="navJournal">Diario</a> · <a href="../learn/" data-i18n="navLearn">Aprender</a> · <a href="../markets/" data-i18n="navMarkets">Mercados hoy</a> · <a href="../news/" data-i18n="navNews">Noticias</a> · <a href="../teacher/" data-i18n="navTeacher">Para profesores</a> · <a href="../kontakt/" data-i18n="navContact">Contacto</a> · <a href="../datenschutz/" data-i18n="navPrivacy">Privacidad</a> · <a href="https://github.com/denizyaman752-commits/trading-companion">GitHub</a> · <a href="https://github.com/denizyaman752-commits/trading-companion/issues" data-i18n="bug">Reportar un error</a> · <a href="https://github.com/Lotwise-app/lotwise-app.github.io/issues/new?template=translation.yml" data-i18n="reportTranslation">Reportar un problema de traducción</a></p>
   </div>
 </footer>
 
 <script src="../../engine.js?v=c8d100cb"></script>
 <script src="../../paper.js?v=e92fc704"></script>
+<script src="../../lotwise-currency.js?v=4aed8a72"></script>
 <script src="../../migrate.js?v=76c3bda3"></script>
 <script src="../../learn-math.js?v=3bed3160"></script>
 <script>
@@ -3016,6 +3018,13 @@ function ENGrr(o, entry, q) {
   return { loss, rr };
 }
 const row = (a, b, cls) => '<div class="row '.concat(cls || "", '"><span>').concat(esc(a), "</span><span>").concat(b, "</span></div>");
+const FX = typeof LotwiseCurrency !== "undefined" && !/[?&]task=/.test(location.search) ? LotwiseCurrency : null;
+function fxOn() {
+  return !!(FX && FX.active() && quoteCcy() === "USDT");
+}
+function fxSub(v) {
+  return fxOn() && v !== null && v !== void 0 ? FX.subHtml(v) : "";
+}
 let posUiKey = null;
 function positionUiKey(a) {
   const p = a.position;
@@ -3035,6 +3044,8 @@ function updatePositionLive(a, p) {
       upnlEl.textContent = fmt(u, 2) + " " + quoteCcy();
       upnlEl.className = u.lt("0") ? "pnl-neg" : "pnl-pos";
     }
+    const fxEl = $("#posUpnlFx");
+    if (fxEl) fxEl.innerHTML = u === null ? "" : fxSub(u);
   }
   if (fund) fund.textContent = fmt(p.funding, 4);
 }
@@ -3080,7 +3091,8 @@ function renderPosition(force) {
   if (p) {
     const u = lastPrice && (mode !== "live" || sameMarket(a)) ? Paper.unrealized(a, lastPrice) : null;
     const upnlHtml = u === null ? '<b id="posUpnl">\u2013</b>' : '<b id="posUpnl" class="'.concat(u.lt("0") ? "pnl-neg" : "pnl-pos", '">').concat(fmt(u, 2), " ").concat(quoteCcy(), "</b>");
-    html += '<div class="big '.concat(p.side === "LONG" ? "pnl-pos" : "pnl-neg", '">').concat(p.side, " ").concat(esc(p.symbol), " \xB7 ").concat(fmt(p.qty, qd()), " \xB7 ").concat(fmt(p.lev, 0), '\xD7</div><div class="num">') + row(t("entry"), fmt(p.entry, pd())) + row(t("mark"), '<span id="posMark">'.concat(lastPrice ? fmt(lastPrice, pd()) : "\u2013", "</span>")) + row(t("upnl"), upnlHtml) + row(t("margin"), fmt(p.margin, 2)) + row(t("liq"), fmt(p.liq, pd())) + row(t("fundingPaid"), '<span id="posFund">'.concat(fmt(p.funding, 4), "</span>")) + '</div>\n      <div class="grid2" style="margin-top:8px"><label class="f"><span>'.concat(esc(t("sl")), '</span><input id="psl" inputmode="decimal" value="').concat(esc(p.sl || ""), '"></label>\n      <label class="f"><span>').concat(esc(t("tp")), '</span><input id="ptp" inputmode="decimal" value="').concat(esc(p.tp || ""), '"></label></div>\n      <div class="tools"><button class="btn" id="pstops" type="button">').concat(esc(t("saveStops")), '</button><button class="btn" id="pclose" type="button">').concat(esc(t("close")), "</button></div>");
+    const upnlFx = '<span id="posUpnlFx">'.concat(u === null ? "" : fxSub(u), "</span>");
+    html += '<div class="big '.concat(p.side === "LONG" ? "pnl-pos" : "pnl-neg", '">').concat(p.side, " ").concat(esc(p.symbol), " \xB7 ").concat(fmt(p.qty, qd()), " \xB7 ").concat(fmt(p.lev, 0), '\xD7</div><div class="num">') + row(t("entry"), fmt(p.entry, pd())) + row(t("mark"), '<span id="posMark">'.concat(lastPrice ? fmt(lastPrice, pd()) : "\u2013", "</span>")) + row(t("upnl"), upnlHtml + upnlFx) + row(t("margin"), fmt(p.margin, 2)) + row(t("liq"), fmt(p.liq, pd())) + row(t("fundingPaid"), '<span id="posFund">'.concat(fmt(p.funding, 4), "</span>")) + '</div>\n      <div class="grid2" style="margin-top:8px"><label class="f"><span>'.concat(esc(t("sl")), '</span><input id="psl" inputmode="decimal" value="').concat(esc(p.sl || ""), '"></label>\n      <label class="f"><span>').concat(esc(t("tp")), '</span><input id="ptp" inputmode="decimal" value="').concat(esc(p.tp || ""), '"></label></div>\n      <div class="tools"><button class="btn" id="pstops" type="button">').concat(esc(t("saveStops")), '</button><button class="btn" id="pclose" type="button">').concat(esc(t("close")), "</button></div>");
   } else html += '<p id="posEmpty" style="color:var(--muted);margin:0">'.concat(esc(t("none")), "</p>");
   a.orders.forEach((o) => {
     html += '<div class="row num" style="margin-top:8px"><span>'.concat(esc(t("order")), ": ").concat(o.side, " ").concat(fmt(o.qty, qd()), " @ ").concat(fmt(o.price, pd()), '</span><span><button class="btn" data-cancel="').concat(o.id, '" type="button">').concat(esc(t("cancel")), "</button></span></div>");
@@ -3091,8 +3103,9 @@ function renderPosition(force) {
 function renderAccount() {
   const a = A(), eq = lastPrice && (mode !== "live" || !a.position || sameMarket(a)) ? Paper.equity(a, lastPrice) : null;
   const res = eq ? eq.sub(a.start) : null;
-  let html = row(t("equity"), eq ? fmt(eq, 2) + " " + quoteCcy() : "\u2013") + row(t("cash"), fmt(a.cash, 2) + " " + quoteCcy()) + row(t("startCap").replace(" (USDT)", "").replace("USDT", quoteCcy()), fmt(a.start, 2) + " " + quoteCcy()) + row(t("resultTotal"), res ? '<b class="'.concat(res.lt("0") ? "pnl-neg" : "pnl-pos", '">').concat(fmt(res, 2), " ").concat(quoteCcy(), "</b>") : "\u2013");
+  let html = row(t("equity"), eq ? fmt(eq, 2) + " " + quoteCcy() + fxSub(eq) : "\u2013") + row(t("cash"), fmt(a.cash, 2) + " " + quoteCcy() + fxSub(a.cash)) + row(t("startCap").replace(" (USDT)", "").replace("USDT", quoteCcy()), fmt(a.start, 2) + " " + quoteCcy()) + row(t("resultTotal"), res ? '<b class="'.concat(res.lt("0") ? "pnl-neg" : "pnl-pos", '">').concat(fmt(res, 2), " ").concat(quoteCcy(), "</b>").concat(fxSub(res)) : "\u2013");
   if (mode === "live" && fundingNow && fundingNow.next) html += row("Funding", esc(t("funding", { rate: fmt(D(fundingNow.rate).mul("100"), 4) + " %", time: fmtTime(fundingNow.next) })));
+  if (fxOn()) html += FX.rateHtml();
   $("#accRows").innerHTML = html;
   const s = a.settings;
   $("#s_taker").value = s.takerFee;
@@ -3212,6 +3225,13 @@ function renderAll() {
   renderJournal();
   if (mode === "replay") renderReplayInfo();
 }
+if (FX) FX.onChange(() => {
+  try {
+    renderPosition();
+    renderAccount();
+  } catch (e) {
+  }
+});
 fillExchangeSelect();
 fillSymbols();
 updateReplayAvailability();
@@ -3515,12 +3535,12 @@ else setMode("live");
 <script src="../../lotwise-native.js?v=476421c7"></script>
 
 <script src="../../lotwise-config.js?v=f416a5ed"></script>
-<script src="../../help-data.js?v=8c5fa996"></script>
+<script src="../../help-data.js?v=e1142f24"></script>
 <script src="../../lotwise-chat.js?v=849deb95"></script>
 <script src="../../lotwise-help.js?v=dc5b7e21"></script>
-<script src="/lotwise-guide-i18n.js?v=7c0a9bdd"></script>
+<script src="/lotwise-guide-i18n.js?v=ac8efbe8"></script>
 <script src="/lotwise-guide-core.js?v=966dea32"></script>
 <script src="/search-data.js?v=13952a45"></script>
-<script src="/lotwise-guide.js?v=c8bc531b"></script>
+<script src="/lotwise-guide.js?v=a88d311c"></script>
 </body>
 </html>

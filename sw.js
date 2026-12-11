@@ -1,5 +1,5 @@
 /* Generated from src/ – do not edit, run npm run build */
-var CACHE = "lotwise-v2.1.0";
+var CACHE = "lotwise-v2.2.0";
 var PRECACHE = [
   "/",
   "/index.html",
@@ -46,13 +46,13 @@ var PRECACHE = [
   "/pro-data.js?v=bb8fa558",
   "/pro-charts.js?v=7982c7a8",
   "/pro-calc.js?v=0431b529",
-  "/pro-calc-ui.js?v=cdc8c742",
+  "/pro-calc-ui.js?v=734a3260",
   "/pro-journal.js?v=423ac579",
   "/journal/pro-journal-ui.js",
   "/trade/chart-tools.js",
-  "/lotwise-guide-i18n.js?v=7c0a9bdd",
+  "/lotwise-guide-i18n.js?v=ac8efbe8",
   "/lotwise-guide-core.js?v=966dea32",
-  "/lotwise-guide.js?v=c8bc531b",
+  "/lotwise-guide.js?v=a88d311c",
   "/search-data.js?v=13952a45",
   "/datenschutz/",
   "/datenschutz/index.html",
@@ -65,13 +65,14 @@ var PRECACHE = [
   "/learn-quiz-figs.js?v=4c455be0",
   "/markets-math.js?v=a016d97c",
   "/calendar-data.js?v=5ced9074",
-  "/markets.js?v=3d306a58",
+  "/markets.js?v=bc51181a",
   "/lotwise-config.js?v=f416a5ed",
   "/lotwise-chat.js?v=849deb95",
   "/lotwise-pwa.js?v=71dd0cda",
-  "/help-data.js?v=8c5fa996",
+  "/help-data.js?v=e1142f24",
   "/lotwise-help.js?v=dc5b7e21",
   "/lotwise-lang.js?v=0469064a",
+  "/lotwise-currency.js?v=4aed8a72",
   "/lotwise-native.js?v=476421c7",
   "/glossary.js?v=ca7603de",
   "/lotwise-fonts.css",
@@ -89,6 +90,9 @@ var PRECACHE = [
 ];
 var MARKET_HOSTS = [
   "fapi.binance.com",
+  "data-api.binance.vision",
+  "api.frankfurter.dev",
+  "api.frankfurter.app",
   "fstream.binance.com",
   "www.okx.com",
   "ws.okx.com",

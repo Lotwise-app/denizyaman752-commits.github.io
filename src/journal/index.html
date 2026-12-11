@@ -277,7 +277,7 @@ footer a{color:var(--ink)}
 <footer>
   <div class="wrap">
     <div data-i18n="disclaimer">Journal data stays in this browser (localStorage). Export backups regularly. Safari may delete unused site data after 7 days – add Lotwise to your Home Screen.</div>
-    <div>Lotwise v2.1.0 · <a href="../" data-i18n="navCalc">Calculator</a> · <a href="../trade/" data-i18n="navTrade">Practice</a> · <a href="../journal/" data-i18n="navJournal">Journal</a> · <a href="../learn/" data-i18n="navLearn">Learn</a> · <a href="../markets/" data-i18n="navMarkets">Markets today</a> · <a href="../news/" data-i18n="navNews">News</a> · <a href="../pro/" data-i18n="navPro">Pro data</a> · <a href="../teacher/" data-i18n="navTeacher">For teachers</a> · <a href="../kontakt/" data-i18n="navContact">Contact</a> · <a href="../datenschutz/" data-i18n="navPrivacy">Privacy</a> · <a href="https://github.com/denizyaman752-commits/trading-companion">GitHub</a> · <a href="https://github.com/denizyaman752-commits/trading-companion/issues" data-i18n="bug">Report a bug</a> · <a href="https://github.com/Lotwise-app/lotwise-app.github.io/issues/new?template=translation.yml" data-i18n="reportTranslation">Report a translation issue</a></div>
+    <div>Lotwise v2.2.0 · <a href="../" data-i18n="navCalc">Calculator</a> · <a href="../trade/" data-i18n="navTrade">Practice</a> · <a href="../journal/" data-i18n="navJournal">Journal</a> · <a href="../learn/" data-i18n="navLearn">Learn</a> · <a href="../markets/" data-i18n="navMarkets">Markets today</a> · <a href="../news/" data-i18n="navNews">News</a> · <a href="../pro/" data-i18n="navPro">Pro data</a> · <a href="../teacher/" data-i18n="navTeacher">For teachers</a> · <a href="../kontakt/" data-i18n="navContact">Contact</a> · <a href="../datenschutz/" data-i18n="navPrivacy">Privacy</a> · <a href="https://github.com/denizyaman752-commits/trading-companion">GitHub</a> · <a href="https://github.com/denizyaman752-commits/trading-companion/issues" data-i18n="bug">Report a bug</a> · <a href="https://github.com/Lotwise-app/lotwise-app.github.io/issues/new?template=translation.yml" data-i18n="reportTranslation">Report a translation issue</a></div>
     <div>Lotwise v1.10.0 · <a href="../" data-i18n="navCalc">Calculator</a> · <a href="../trade/" data-i18n="navTrade">Practice</a> · <a href="../journal/" data-i18n="navJournal">Journal</a> · <a href="../learn/" data-i18n="navLearn">Learn</a> · <a href="../markets/" data-i18n="navMarkets">Markets today</a> · <a href="../news/" data-i18n="navNews">News</a> · <a href="../teacher/" data-i18n="navTeacher">For teachers</a> · <a href="../kontakt/" data-i18n="navContact">Contact</a> · <a href="../datenschutz/" data-i18n="navPrivacy">Privacy</a> · <a href="https://github.com/denizyaman752-commits/trading-companion">GitHub</a> · <a href="https://github.com/denizyaman752-commits/trading-companion/issues" data-i18n="bug">Report a bug</a> · <a href="https://github.com/Lotwise-app/lotwise-app.github.io/issues/new?template=translation.yml" data-i18n="reportTranslation">Report a translation issue</a></div>
   </div>
 </footer>
@@ -1668,15 +1668,20 @@ function renderReview() {
     h += `<div class="lwg-empty"><p>${esc(lwgT("emReview"))}</p><div class="lwg-row"><button type="button" class="btn primary" data-lwg-first="1">${esc(lwgT("emJournalBtn"))}</button>` +
       (store.trades.length ? "" : `<button type="button" class="btn" data-lwg-sample="1">${esc(lwgT("sampleLoad"))}</button>`) + `</div></div>`;
   } else {
+    const wkEnd = G.addDays(reviewWeek, 7);
+    const wkList = store.trades.filter(tr => { const ms = Date.parse(tr.openedAt); return isFinite(ms) && ms >= reviewWeek && ms < wkEnd && tr.resultUsdt != null && tr.resultUsdt !== ""; });
+    const wkUsdt = wkList.length ? wkList.reduce((acc, tr) => acc.add(D(tr.resultUsdt)), D("0")) : null;
     const breaks = Object.keys(w.breakCounts).map(id => esc(rbName(id)) + " ×" + w.breakCounts[id] + " " + learnLink(G.BREAK_CHAPTER[id])).join("<br>");
     h += `<div class="lwg-kv">` +
       `<div><span>${esc(lwgT("wrTrades"))}</span><b class="num">${w.trades}</b></div>` +
       `<div><span>${esc(lwgT("wrR"))}</span><b class="num ${w.sumR < 0 ? "neg" : "pos"}">${esc(signR(w.sumR))} R</b></div>` +
+      (wkUsdt !== null ? `<div data-wr="usdt"><span>${esc(t("resultUsdt"))}</span><b class="num ${wkUsdt.lt(D("0")) ? "neg" : "pos"}">${esc(fmt(wkUsdt.toPlain(), 2))} USDT</b>${fxSub(wkUsdt.toPlain())}</div>` : "") +
       `<div><span>${esc(lwgT("wrBreaks"))}</span><b class="num">${w.breaks}</b>${breaks ? `<small>${breaks}</small>` : ""}</div>` +
       `<div><span>${esc(lwgT("wrBest"))}</span><b>${trLine(w.best)}</b></div>` +
       `<div><span>${esc(lwgT("wrWorst"))}</span><b>${trLine(w.worst)}</b></div>` +
       `<div><span>${esc(lwgT("wrLimits"))}</span><b class="num">${esc(lwgT("wrLimitsVal", { k: w.daysKept, d: w.days }))}</b><small>${esc(lwgT("wrLimitsNote"))}</small></div>` +
-      `</div>`;
+      `</div>` +
+      (wkUsdt !== null && FX && FX.active() ? FX.rateHtml() : "");
   }
   const saved = (store.reviews && store.reviews[w.key] && store.reviews[w.key].take) || "";
   h += `<label class="f lwg-take"><span>${esc(lwgT("wrTake"))}</span><textarea id="wrTake" maxlength="1000" placeholder="${esc(lwgT("wrTakePh"))}">${esc(saved)}</textarea></label>` +
@@ -2015,7 +2020,13 @@ $("#wipeBtn").onclick = () => {
 applyLang();
 restoreEquityField();
 applyDraft();
-if (FX) FX.onChange(() => { renderMetrics(); renderStats(); });
+if (FX) FX.onChange(() => {
+  renderMetrics(); renderStats();
+  const ta = $("#wrTake"), typed = ta ? ta.value : null, focused = ta && document.activeElement === ta;
+  if (focused) return;
+  renderReview();
+  if (typed !== null && $("#wrTake")) $("#wrTake").value = typed;
+});
 }
 </script>
 <script src="../pro-i18n.js"></script>

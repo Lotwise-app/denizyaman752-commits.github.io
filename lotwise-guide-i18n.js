@@ -62,7 +62,7 @@ var LOTWISE_GUIDE_I18N = {
     tc1h: "Side and market",
     tc1p: "Pick LONG or SHORT and your market. Example values are filled in \u2013 replace them with your own trade.",
     tc2h: "Risk and prices",
-    tc2p: "Enter account size, risk per trade (% or USDT), entry and stop-loss. The stop goes where your idea is wrong.",
+    tc2p: "Enter account size, risk per trade (% or USDT), entry and stop-loss. The stop goes where your idea is wrong. Tip: with \u201CMy currency\u201D you can type account size and risk in your own currency (switch USDT | EUR); Lotwise still calculates in USDT.",
     tc3h: "Position size",
     tc3p: "Read the size here: if the stop is hit, you lose about your risk \u2013 fees and slippage included.",
     tc4h: "Take it further",
@@ -265,7 +265,8 @@ var LOTWISE_GUIDE_I18N = {
     f_tours: "Guided tour \u201CHow it works\u201D",
     f_myData: "My data: backup and import",
     f_sample: "Sample data",
-    f_checklist: "First steps checklist"
+    f_checklist: "First steps checklist",
+    f_currency: "My currency (display and input)"
   },
   de: {
     searchBtn: "Suche",
@@ -329,7 +330,7 @@ var LOTWISE_GUIDE_I18N = {
     tc1h: "Richtung und Markt",
     tc1p: "W\xE4hle LONG oder SHORT und deinen Markt. Beispielwerte sind eingetragen \u2013 ersetze sie durch deinen Trade.",
     tc2h: "Risiko und Preise",
-    tc2p: "Trag Kontogr\xF6\xDFe, Risiko pro Trade (% oder USDT), Entry und Stop-Loss ein. Der Stop geh\xF6rt dorthin, wo deine Idee falsch ist.",
+    tc2p: "Trag Kontogr\xF6\xDFe, Risiko pro Trade (% oder USDT), Entry und Stop-Loss ein. Der Stop geh\xF6rt dorthin, wo deine Idee falsch ist. Tipp: Mit \u201EMeine W\xE4hrung\u201C gibst du Kontogr\xF6\xDFe und Risiko in deiner W\xE4hrung ein (Umschalter USDT | EUR); gerechnet wird weiter in USDT.",
     tc3h: "Positionsgr\xF6\xDFe",
     tc3p: "Hier liest du die Gr\xF6\xDFe ab: Wird der Stop ausgel\xF6st, verlierst du etwa dein Risiko \u2013 inklusive Geb\xFChren und Slippage.",
     tc4h: "Weitermachen",
@@ -532,7 +533,8 @@ var LOTWISE_GUIDE_I18N = {
     f_tours: "Gef\xFChrte Tour \u201ESo funktioniert\u2019s\u201C",
     f_myData: "Meine Daten: Sicherung und Import",
     f_sample: "Beispieldaten",
-    f_checklist: "Checkliste erste Schritte"
+    f_checklist: "Checkliste erste Schritte",
+    f_currency: "Meine W\xE4hrung (Anzeige und Eingabe)"
   },
   tr: {
     searchBtn: "Ara",
@@ -596,7 +598,7 @@ var LOTWISE_GUIDE_I18N = {
     tc1h: "Y\xF6n ve piyasa",
     tc1p: "LONG veya SHORT ve piyasan\u0131z\u0131 se\xE7in. \xD6rnek de\u011Ferler girili \u2013 kendi i\u015Fleminizle de\u011Fi\u015Ftirin.",
     tc2h: "Risk ve fiyatlar",
-    tc2p: "Hesap b\xFCy\xFCkl\xFC\u011F\xFC, i\u015Flem ba\u015F\u0131na risk (% veya USDT), giri\u015F ve stop-loss girin. Stop, fikrinizin yanl\u0131\u015F oldu\u011Fu yere konur.",
+    tc2p: "Hesap b\xFCy\xFCkl\xFC\u011F\xFC, i\u015Flem ba\u015F\u0131na risk (% veya USDT), giri\u015F ve stop-loss girin. Stop, fikrinizin yanl\u0131\u015F oldu\u011Fu yere konur. \u0130pucu: \u201CPara birimim\u201D ile hesap b\xFCy\xFCkl\xFC\u011F\xFCn\xFC ve riski kendi para biriminizde girebilirsiniz (USDT | TRY d\xFC\u011Fmesi); Lotwise yine USDT ile hesaplar.",
     tc3h: "Pozisyon b\xFCy\xFCkl\xFC\u011F\xFC",
     tc3p: "B\xFCy\xFCkl\xFC\u011F\xFC burada okuyun: stop \xE7al\u0131\u015F\u0131rsa yakla\u015F\u0131k riskiniz kadar kaybedersiniz \u2013 komisyon ve kayma dahil.",
     tc4h: "Devam edin",
@@ -799,7 +801,8 @@ var LOTWISE_GUIDE_I18N = {
     f_tours: "Rehberli tur \u201CNas\u0131l \xE7al\u0131\u015F\u0131r\u201D",
     f_myData: "Verilerim: yedek ve i\xE7e aktarma",
     f_sample: "\xD6rnek veriler",
-    f_checklist: "\u0130lk ad\u0131mlar listesi"
+    f_checklist: "\u0130lk ad\u0131mlar listesi",
+    f_currency: "Para birimim (g\xF6sterim ve giri\u015F)"
   },
   ar: {
     searchBtn: "\u0628\u062D\u062B",
@@ -863,7 +866,7 @@ var LOTWISE_GUIDE_I18N = {
     tc1h: "\u0627\u0644\u0627\u062A\u062C\u0627\u0647 \u0648\u0627\u0644\u0633\u0648\u0642",
     tc1p: "\u0627\u062E\u062A\u0631 LONG \u0623\u0648 SHORT \u0648\u0633\u0648\u0642\u0643. \u0627\u0644\u0642\u064A\u0645 \u0627\u0644\u0645\u0648\u062C\u0648\u062F\u0629 \u0623\u0645\u062B\u0644\u0629 \u2013 \u0627\u0633\u062A\u0628\u062F\u0644\u0647\u0627 \u0628\u0635\u0641\u0642\u062A\u0643.",
     tc2h: "\u0627\u0644\u0645\u062E\u0627\u0637\u0631\u0629 \u0648\u0627\u0644\u0623\u0633\u0639\u0627\u0631",
-    tc2p: "\u0623\u062F\u062E\u0644 \u062D\u062C\u0645 \u0627\u0644\u062D\u0633\u0627\u0628 \u0648\u0627\u0644\u0645\u062E\u0627\u0637\u0631\u0629 \u0644\u0643\u0644 \u0635\u0641\u0642\u0629 (% \u0623\u0648 USDT) \u0648\u0627\u0644\u062F\u062E\u0648\u0644 \u0648\u0648\u0642\u0641 \u0627\u0644\u062E\u0633\u0627\u0631\u0629. \u064A\u0648\u0636\u0639 \u0627\u0644\u0648\u0642\u0641 \u062D\u064A\u062B \u062A\u0635\u0628\u062D \u0641\u0643\u0631\u062A\u0643 \u062E\u0627\u0637\u0626\u0629.",
+    tc2p: "\u0623\u062F\u062E\u0644 \u062D\u062C\u0645 \u0627\u0644\u062D\u0633\u0627\u0628 \u0648\u0627\u0644\u0645\u062E\u0627\u0637\u0631\u0629 \u0644\u0643\u0644 \u0635\u0641\u0642\u0629 (% \u0623\u0648 USDT) \u0648\u0627\u0644\u062F\u062E\u0648\u0644 \u0648\u0648\u0642\u0641 \u0627\u0644\u062E\u0633\u0627\u0631\u0629. \u064A\u0648\u0636\u0639 \u0627\u0644\u0648\u0642\u0641 \u062D\u064A\u062B \u062A\u0635\u0628\u062D \u0641\u0643\u0631\u062A\u0643 \u062E\u0627\u0637\u0626\u0629. \u0646\u0635\u064A\u062D\u0629: \u0645\u0639 \xAB\u0639\u0645\u0644\u062A\u064A\xBB \u064A\u0645\u0643\u0646\u0643 \u0625\u062F\u062E\u0627\u0644 \u062D\u062C\u0645 \u0627\u0644\u062D\u0633\u0627\u0628 \u0648\u0627\u0644\u0645\u062E\u0627\u0637\u0631\u0629 \u0628\u0639\u0645\u0644\u062A\u0643 (\u0645\u0641\u062A\u0627\u062D USDT | AED)\u061B \u0648\u064A\u0628\u0642\u0649 \u0627\u0644\u062D\u0633\u0627\u0628 \u0628\u0640 USDT.",
     tc3h: "\u062D\u062C\u0645 \u0627\u0644\u0645\u0631\u0643\u0632",
     tc3p: "\u0627\u0642\u0631\u0623 \u0627\u0644\u062D\u062C\u0645 \u0647\u0646\u0627: \u0625\u0630\u0627 \u0636\u064F\u0631\u0628 \u0627\u0644\u0648\u0642\u0641 \u062A\u062E\u0633\u0631 \u062A\u0642\u0631\u064A\u0628\u064B\u0627 \u0645\u0642\u062F\u0627\u0631 \u0645\u062E\u0627\u0637\u0631\u062A\u0643 \u2013 \u0645\u0639 \u0627\u0644\u0631\u0633\u0648\u0645 \u0648\u0627\u0644\u0627\u0646\u0632\u0644\u0627\u0642.",
     tc4h: "\u062A\u0627\u0628\u0639",
@@ -1066,7 +1069,8 @@ var LOTWISE_GUIDE_I18N = {
     f_tours: "\u062C\u0648\u0644\u0629 \u0625\u0631\u0634\u0627\u062F\u064A\u0629 \xAB\u0643\u064A\u0641 \u064A\u0639\u0645\u0644\xBB",
     f_myData: "\u0628\u064A\u0627\u0646\u0627\u062A\u064A: \u0646\u0633\u062E \u0627\u062D\u062A\u064A\u0627\u0637\u064A \u0648\u0627\u0633\u062A\u064A\u0631\u0627\u062F",
     f_sample: "\u0628\u064A\u0627\u0646\u0627\u062A \u062A\u062C\u0631\u064A\u0628\u064A\u0629",
-    f_checklist: "\u0642\u0627\u0626\u0645\u0629 \u0627\u0644\u062E\u0637\u0648\u0627\u062A \u0627\u0644\u0623\u0648\u0644\u0649"
+    f_checklist: "\u0642\u0627\u0626\u0645\u0629 \u0627\u0644\u062E\u0637\u0648\u0627\u062A \u0627\u0644\u0623\u0648\u0644\u0649",
+    f_currency: "\u0639\u0645\u0644\u062A\u064A (\u0627\u0644\u0639\u0631\u0636 \u0648\u0627\u0644\u0625\u062F\u062E\u0627\u0644)"
   },
   es: {
     searchBtn: "Buscar",
@@ -1130,7 +1134,7 @@ var LOTWISE_GUIDE_I18N = {
     tc1h: "Direcci\xF3n y mercado",
     tc1p: "Elige LONG o SHORT y tu mercado. Hay valores de ejemplo \u2013 c\xE1mbialos por tu trade.",
     tc2h: "Riesgo y precios",
-    tc2p: "Introduce tama\xF1o de cuenta, riesgo por trade (% o USDT), entrada y stop-loss. El stop va donde tu idea deja de ser v\xE1lida.",
+    tc2p: "Introduce tama\xF1o de cuenta, riesgo por trade (% o USDT), entrada y stop-loss. El stop va donde tu idea deja de ser v\xE1lida. Consejo: con \xABMi moneda\xBB puedes escribir tama\xF1o de cuenta y riesgo en tu moneda (selector USDT | EUR); Lotwise sigue calculando en USDT.",
     tc3h: "Tama\xF1o de posici\xF3n",
     tc3p: "Aqu\xED lees el tama\xF1o: si salta el stop, pierdes m\xE1s o menos tu riesgo \u2013 comisiones y deslizamiento incluidos.",
     tc4h: "Sigue adelante",
@@ -1333,7 +1337,8 @@ var LOTWISE_GUIDE_I18N = {
     f_tours: "Tour guiado \xABC\xF3mo funciona\xBB",
     f_myData: "Mis datos: copia e importaci\xF3n",
     f_sample: "Datos de ejemplo",
-    f_checklist: "Lista de primeros pasos"
+    f_checklist: "Lista de primeros pasos",
+    f_currency: "Mi moneda (mostrar e introducir)"
   },
   ru: {
     searchBtn: "\u041F\u043E\u0438\u0441\u043A",
@@ -1397,7 +1402,7 @@ var LOTWISE_GUIDE_I18N = {
     tc1h: "\u041D\u0430\u043F\u0440\u0430\u0432\u043B\u0435\u043D\u0438\u0435 \u0438 \u0440\u044B\u043D\u043E\u043A",
     tc1p: "\u0412\u044B\u0431\u0435\u0440\u0438\u0442\u0435 LONG \u0438\u043B\u0438 SHORT \u0438 \u0440\u044B\u043D\u043E\u043A. \u041F\u043E\u0434\u0441\u0442\u0430\u0432\u043B\u0435\u043D\u044B \u043F\u0440\u0438\u043C\u0435\u0440\u043D\u044B\u0435 \u0437\u043D\u0430\u0447\u0435\u043D\u0438\u044F \u2013 \u0437\u0430\u043C\u0435\u043D\u0438\u0442\u0435 \u0438\u0445 \u0441\u0432\u043E\u0435\u0439 \u0441\u0434\u0435\u043B\u043A\u043E\u0439.",
     tc2h: "\u0420\u0438\u0441\u043A \u0438 \u0446\u0435\u043D\u044B",
-    tc2p: "\u0412\u0432\u0435\u0434\u0438\u0442\u0435 \u0440\u0430\u0437\u043C\u0435\u0440 \u0441\u0447\u0451\u0442\u0430, \u0440\u0438\u0441\u043A \u043D\u0430 \u0441\u0434\u0435\u043B\u043A\u0443 (% \u0438\u043B\u0438 USDT), \u0432\u0445\u043E\u0434 \u0438 \u0441\u0442\u043E\u043F-\u043B\u043E\u0441\u0441. \u0421\u0442\u043E\u043F \u0441\u0442\u0430\u0432\u0438\u0442\u0441\u044F \u0442\u0430\u043C, \u0433\u0434\u0435 \u0432\u0430\u0448\u0430 \u0438\u0434\u0435\u044F \u043F\u0435\u0440\u0435\u0441\u0442\u0430\u0451\u0442 \u0440\u0430\u0431\u043E\u0442\u0430\u0442\u044C.",
+    tc2p: "\u0412\u0432\u0435\u0434\u0438\u0442\u0435 \u0440\u0430\u0437\u043C\u0435\u0440 \u0441\u0447\u0451\u0442\u0430, \u0440\u0438\u0441\u043A \u043D\u0430 \u0441\u0434\u0435\u043B\u043A\u0443 (% \u0438\u043B\u0438 USDT), \u0432\u0445\u043E\u0434 \u0438 \u0441\u0442\u043E\u043F-\u043B\u043E\u0441\u0441. \u0421\u0442\u043E\u043F \u0441\u0442\u0430\u0432\u0438\u0442\u0441\u044F \u0442\u0430\u043C, \u0433\u0434\u0435 \u0432\u0430\u0448\u0430 \u0438\u0434\u0435\u044F \u043F\u0435\u0440\u0435\u0441\u0442\u0430\u0451\u0442 \u0440\u0430\u0431\u043E\u0442\u0430\u0442\u044C. \u0421\u043E\u0432\u0435\u0442: \u0441 \xAB\u041C\u043E\u044F \u0432\u0430\u043B\u044E\u0442\u0430\xBB \u043C\u043E\u0436\u043D\u043E \u0432\u0432\u043E\u0434\u0438\u0442\u044C \u0440\u0430\u0437\u043C\u0435\u0440 \u0441\u0447\u0451\u0442\u0430 \u0438 \u0440\u0438\u0441\u043A \u0432 \u0441\u0432\u043E\u0435\u0439 \u0432\u0430\u043B\u044E\u0442\u0435 (\u043F\u0435\u0440\u0435\u043A\u043B\u044E\u0447\u0430\u0442\u0435\u043B\u044C USDT | RUB); \u0440\u0430\u0441\u0447\u0451\u0442 \u0432\u0441\u0451 \u0440\u0430\u0432\u043D\u043E \u0432 USDT.",
     tc3h: "\u0420\u0430\u0437\u043C\u0435\u0440 \u043F\u043E\u0437\u0438\u0446\u0438\u0438",
     tc3p: "\u0417\u0434\u0435\u0441\u044C \u0432\u0438\u0434\u0435\u043D \u0440\u0430\u0437\u043C\u0435\u0440: \u0435\u0441\u043B\u0438 \u0441\u0440\u0430\u0431\u043E\u0442\u0430\u0435\u0442 \u0441\u0442\u043E\u043F, \u0432\u044B \u043F\u043E\u0442\u0435\u0440\u044F\u0435\u0442\u0435 \u043F\u0440\u0438\u043C\u0435\u0440\u043D\u043E \u0441\u0432\u043E\u0439 \u0440\u0438\u0441\u043A \u2013 \u0441 \u043A\u043E\u043C\u0438\u0441\u0441\u0438\u044F\u043C\u0438 \u0438 \u043F\u0440\u043E\u0441\u043A\u0430\u043B\u044C\u0437\u044B\u0432\u0430\u043D\u0438\u0435\u043C.",
     tc4h: "\u0414\u0430\u043B\u044C\u0448\u0435",
@@ -1600,7 +1605,8 @@ var LOTWISE_GUIDE_I18N = {
     f_tours: "\u0422\u0443\u0440 \xAB\u041A\u0430\u043A \u044D\u0442\u043E \u0440\u0430\u0431\u043E\u0442\u0430\u0435\u0442\xBB",
     f_myData: "\u041C\u043E\u0438 \u0434\u0430\u043D\u043D\u044B\u0435: \u043A\u043E\u043F\u0438\u044F \u0438 \u0438\u043C\u043F\u043E\u0440\u0442",
     f_sample: "\u041F\u0440\u0438\u043C\u0435\u0440 \u0434\u0430\u043D\u043D\u044B\u0445",
-    f_checklist: "\u0421\u043F\u0438\u0441\u043E\u043A \u043F\u0435\u0440\u0432\u044B\u0445 \u0448\u0430\u0433\u043E\u0432"
+    f_checklist: "\u0421\u043F\u0438\u0441\u043E\u043A \u043F\u0435\u0440\u0432\u044B\u0445 \u0448\u0430\u0433\u043E\u0432",
+    f_currency: "\u041C\u043E\u044F \u0432\u0430\u043B\u044E\u0442\u0430 (\u043E\u0442\u043E\u0431\u0440\u0430\u0436\u0435\u043D\u0438\u0435 \u0438 \u0432\u0432\u043E\u0434)"
   },
   pt: {
     searchBtn: "Buscar",
@@ -1664,7 +1670,7 @@ var LOTWISE_GUIDE_I18N = {
     tc1h: "Dire\xE7\xE3o e mercado",
     tc1p: "Escolha LONG ou SHORT e seu mercado. H\xE1 valores de exemplo \u2013 troque pelo seu trade.",
     tc2h: "Risco e pre\xE7os",
-    tc2p: "Informe tamanho da conta, risco por trade (% ou USDT), entrada e stop-loss. O stop fica onde sua ideia deixa de valer.",
+    tc2p: "Informe tamanho da conta, risco por trade (% ou USDT), entrada e stop-loss. O stop fica onde sua ideia deixa de valer. Dica: com \xABMinha moeda\xBB voc\xEA digita tamanho da conta e risco na sua moeda (bot\xE3o USDT | BRL); o Lotwise continua calculando em USDT.",
     tc3h: "Tamanho da posi\xE7\xE3o",
     tc3p: "Leia o tamanho aqui: se o stop for atingido, voc\xEA perde mais ou menos o seu risco \u2013 taxas e slippage inclu\xEDdos.",
     tc4h: "Siga em frente",
@@ -1867,7 +1873,8 @@ var LOTWISE_GUIDE_I18N = {
     f_tours: "Tour guiado \u201CComo funciona\u201D",
     f_myData: "Meus dados: backup e importa\xE7\xE3o",
     f_sample: "Dados de exemplo",
-    f_checklist: "Lista de primeiros passos"
+    f_checklist: "Lista de primeiros passos",
+    f_currency: "Minha moeda (exibi\xE7\xE3o e entrada)"
   }
 };
 function lwgLang() {

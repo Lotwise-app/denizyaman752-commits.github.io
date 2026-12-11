@@ -168,6 +168,12 @@ button.group{display:flex;align-items:center;gap:8px;width:100%;background:none;
 .details > summary .chev::before{content:"+"}
 .details .rows{border-top:0;margin-top:4px}
 @media(max-width:760px){.ticket{position:static}}
+.fxbox{margin:0 0 14px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--panel2)}
+.fxbox .fxhead{font-size:12px;font-weight:600;color:var(--muted);margin-bottom:2px}
+.fxbox .rows{border-top:0}
+.fxbox .row{padding:5px 0;font-size:14px}
+.fxbox .row:last-child{border-bottom:0}
+.fxnote{margin:4px 0 0}
 </style>
 <main class="wrap">
   <ol class="steps"><li data-i18n="s1">Paar und Kontogröße wählen</li><li data-i18n="s2">Risiko in % oder USDT festlegen</li><li data-i18n="s3">Entry und Stop-Loss eintragen</li><li data-i18n="s4">Positionsgröße ablesen</li></ol>
@@ -250,11 +256,13 @@ footer a{color:var(--ink)}
 <footer>
   <div class="wrap">
     <div data-i18n="disclaimer">Nur Berechnung. Keine Signale, kein Auto-Trading, keine Anlageberatung. Margin und Kosten sind Schätzungen; bei Kurslücken kann der Verlust größer sein. Die Liquidation ist nur eine Schätzung (siehe Lektion 6) – jede Börse berechnet sie anders.</div>
-    <div>Lotwise v2.1.0 · <a href="./" data-i18n="navCalc">Rechner</a> · <a href="trade/" data-i18n="navTrade">Üben</a> · <a href="journal/" data-i18n="navJournal">Journal</a> · <a href="learn/" data-i18n="navLearn">Lernen</a> · <a href="markets/" data-i18n="navMarkets">Markt heute</a> · <a href="news/" data-i18n="navNews">News</a> · <a href="pro/" data-i18n="navPro">Pro-Daten</a> · <a href="teacher/" data-i18n="navTeacher">Für Lehrer</a> · <a href="kontakt/" data-i18n="navContact">Kontakt</a> · <a href="datenschutz/" data-i18n="navPrivacy">Datenschutz</a> · <a href="https://github.com/denizyaman752-commits/trading-companion">GitHub</a> · <a href="https://github.com/denizyaman752-commits/trading-companion/issues" data-i18n="bug">Fehler melden</a> · <a href="https://github.com/Lotwise-app/lotwise-app.github.io/issues/new?template=translation.yml" data-i18n="reportTranslation">Übersetzungsfehler melden</a></div>
+    <div>Lotwise v2.2.0 · <a href="./" data-i18n="navCalc">Rechner</a> · <a href="trade/" data-i18n="navTrade">Üben</a> · <a href="journal/" data-i18n="navJournal">Journal</a> · <a href="learn/" data-i18n="navLearn">Lernen</a> · <a href="markets/" data-i18n="navMarkets">Markt heute</a> · <a href="news/" data-i18n="navNews">News</a> · <a href="pro/" data-i18n="navPro">Pro-Daten</a> · <a href="teacher/" data-i18n="navTeacher">Für Lehrer</a> · <a href="kontakt/" data-i18n="navContact">Kontakt</a> · <a href="datenschutz/" data-i18n="navPrivacy">Datenschutz</a> · <a href="https://github.com/denizyaman752-commits/trading-companion">GitHub</a> · <a href="https://github.com/denizyaman752-commits/trading-companion/issues" data-i18n="bug">Fehler melden</a> · <a href="https://github.com/Lotwise-app/lotwise-app.github.io/issues/new?template=translation.yml" data-i18n="reportTranslation">Übersetzungsfehler melden</a></div>
+    <div>Lotwise v1.10.0 · <a href="./" data-i18n="navCalc">Rechner</a> · <a href="trade/" data-i18n="navTrade">Üben</a> · <a href="journal/" data-i18n="navJournal">Journal</a> · <a href="learn/" data-i18n="navLearn">Lernen</a> · <a href="markets/" data-i18n="navMarkets">Markt heute</a> · <a href="news/" data-i18n="navNews">News</a> · <a href="teacher/" data-i18n="navTeacher">Für Lehrer</a> · <a href="kontakt/" data-i18n="navContact">Kontakt</a> · <a href="datenschutz/" data-i18n="navPrivacy">Datenschutz</a> · <a href="https://github.com/denizyaman752-commits/trading-companion">GitHub</a> · <a href="https://github.com/denizyaman752-commits/trading-companion/issues" data-i18n="bug">Fehler melden</a> · <a href="https://github.com/Lotwise-app/lotwise-app.github.io/issues/new?template=translation.yml" data-i18n="reportTranslation">Übersetzungsfehler melden</a></div>
   </div>
 </footer>
 <script src="../engine.js?v=c8d100cb"></script>
 <script src="../paper.js?v=e92fc704"></script>
+<script src="../lotwise-currency.js?v=4aed8a72"></script>
 <script>
 var __defProp = Object.defineProperty;
 var __defProps = Object.defineProperties;
@@ -326,8 +334,84 @@ var __spreadProps = (a, b) => __defProps(a, __getOwnPropDescs(b));
     if (!el) return;
     const fee = values.ps.feeIn || "0.05", slip = values.ps.slip || "5", lev = values.ps.lev || "\u2013";
     el.textContent = t("sumAdvanced").replace("{fee}", fee).replace("{slip}", slip).replace("{lev}", lev);
+  }, fxActive2 = function() {
+    return FX ? FX.active() : null;
+  }, inFiat2 = function() {
+    return inCur !== "USDT";
+  }, unitLabel2 = function(s) {
+    if (!inFiat2()) return s;
+    return s.indexOf("USDT") >= 0 ? s.split("USDT").join(inCur) : s + " (" + inCur + ")";
+  }, convertPsAmounts2 = function(to, rate) {
+    const keys = ["equity"];
+    if (riskUnit === "USDT") keys.push("risk");
+    keys.forEach((k) => {
+      const raw = fromInputNum2(values.ps[k] || "");
+      if (!raw) return;
+      try {
+        const d = to === "USDT" ? FX.toUsdt(raw, rate) : FX.toFiat(raw, rate);
+        values.ps[k] = stripTrailZeros2(FX.roundFor(to, d));
+      } catch (e) {
+      }
+    });
+  }, setInCur2 = function(next) {
+    const a = fxActive2();
+    if (!FX || next === inCur) return;
+    if (next !== "USDT" && (!a || a.code !== next)) return;
+    if (inFiat2()) {
+      const e = FX._state.rates[inCur];
+      if (e && e.rate) convertPsAmounts2("USDT", e.rate);
+    }
+    if (next !== "USDT") convertPsAmounts2(next, a.rate);
+    inCur = next;
+    inCurPref = next === "USDT" ? "USDT" : "fiat";
+    try {
+      localStorage.setItem("lw_calc_input_cur", inCurPref);
+    } catch (e) {
+    }
+    renderFields2();
+    compute2();
+  }, syncInCur2 = function() {
+    if (!FX) return false;
+    const a = fxActive2();
+    let changed = false;
+    if (inFiat2() && (!a || a.code !== inCur)) {
+      const e = FX._state.rates[inCur];
+      if (e && e.rate) convertPsAmounts2("USDT", e.rate);
+      inCur = "USDT";
+      changed = true;
+    }
+    if (!inFiat2() && a && inCurPref === "fiat") {
+      convertPsAmounts2(a.code, a.rate);
+      inCur = a.code;
+      changed = true;
+    }
+    return changed;
+  }, equityUsdt2 = function(equityIn) {
+    if (!inFiat2()) return equityIn;
+    const a = fxActive2();
+    if (!a) throw new CalcError("VALIDATION_ERROR", "INVALID");
+    return FX.toUsdt(equityIn, a.rate).toPlain();
+  }, inputFxNote2 = function(key) {
+    if (!inFiat2()) return "";
+    const raw = fromInputNum2(values.ps[key] || "");
+    const a = fxActive2();
+    if (!raw || !a) return "";
+    try {
+      return "\u2248 " + FX.money(FX.toUsdt(raw, a.rate), "USDT");
+    } catch (e) {
+      return "";
+    }
+  }, updateInputFx2 = function() {
+    ["equity", "risk"].forEach((k) => {
+      const el = document.getElementById("fx_" + k);
+      if (!el) return;
+      const txt = k === "risk" && riskUnit !== "USDT" ? "" : inputFxNote2(k);
+      el.textContent = txt;
+      el.hidden = !txt;
+    });
   }, labelFor2 = function(key) {
-    if (key === "risk") return riskUnit === "USDT" ? t("riskUsdt") : t("risk");
+    if (key === "risk") return riskUnit === "USDT" ? unitLabel2(t("riskUsdt")) : t("risk");
+    if (key === "equity" && tab === "ps") return unitLabel2(t("equity"));
     return t(key);
   }, hintFor2 = function(key) {
     if (key === "risk") return riskUnit === "USDT" ? "h_riskUsdt" : "h_risk";
@@ -387,8 +471,15 @@ var __spreadProps = (a, b) => __defProps(a, __getOwnPropDescs(b));
         return fieldShell2(key, esc(labelFor2(key)) + optMark, '<input id="i_'.concat(key, '" inputmode="decimal" value="').concat(esc(showV), '">').concat(key === "feeIn" ? feeNote : ""), hintKey, hidden);
       }
       if (tab === "ps" && key === "risk") {
-        const head = '<div class="riskhead"><label for="i_risk">'.concat(esc(labelFor2("risk"))).concat(optMark, ' <button type="button" class="hbtn" aria-label="').concat(esc(t("help")), ": ").concat(esc(labelFor2("risk")), '" aria-expanded="false" aria-controls="h_risk">?</button></label>\n        <div class="riskunit" role="group" aria-label="Risiko-Einheit" data-i18n-aria="riskUnitAria">\n          <button type="button" data-risk-unit="%" aria-pressed="').concat(riskUnit === "%", '">%</button>\n          <button type="button" data-risk-unit="USDT" aria-pressed="').concat(riskUnit === "USDT", '">USDT</button>\n        </div></div>');
-        return '<div class="f" data-key="risk"'.concat(hidden ? " hidden" : "", ">").concat(head, '\n        <input id="i_risk" inputmode="decimal" value="').concat(esc(showV), '" aria-describedby="h_risk">\n        <p class="hint" id="h_risk" hidden>').concat(esc(t(hintKey)), "</p></div>");
+        const head = '<div class="riskhead"><label for="i_risk">'.concat(esc(labelFor2("risk"))).concat(optMark, ' <button type="button" class="hbtn" aria-label="').concat(esc(t("help")), ": ").concat(esc(labelFor2("risk")), '" aria-expanded="false" aria-controls="h_risk">?</button></label>\n        <div class="riskunit" role="group" aria-label="Risiko-Einheit"riskUnitAria"))}" data-i18n-aria="riskUnitAria">\n          <button type="button" data-risk-unit="%" aria-pressed="').concat(riskUnit === "%", '">%</button>\n          <button type="button" data-risk-unit="USDT" aria-pressed="').concat(riskUnit === "USDT", '">').concat(esc(inCur), "</button>\n        </div></div>");
+        return '<div class="f" data-key="risk"'.concat(hidden ? " hidden" : "", ">").concat(head, '\n        <input id="i_risk" inputmode="decimal" value="').concat(esc(showV), '" aria-describedby="h_risk">\n        <p class="unote fxnote" id="fx_risk" hidden></p>\n        <p class="hint" id="h_risk" hidden>').concat(esc(t(hintKey)), "</p></div>");
+      }
+      if (tab === "ps" && key === "equity") {
+        const a = fxActive2();
+        fxShownCode = a ? a.code : null;
+        const toggle = a ? '<div class="riskunit" role="group" id="curUnit" aria-label="'.concat(esc(FX.t("inputIn")), '">\n          <button type="button" data-in-cur="USDT" aria-pressed="').concat(!inFiat2(), '">USDT</button>\n          <button type="button" data-in-cur="').concat(esc(a.code), '" aria-pressed="').concat(inCur === a.code, '">').concat(esc(a.code), "</button>\n        </div>") : "";
+        const head = '<div class="riskhead"><label for="i_equity">'.concat(esc(labelFor2("equity"))).concat(optMark, ' <button type="button" class="hbtn" aria-label="').concat(esc(t("help")), ": ").concat(esc(labelFor2("equity")), '" aria-expanded="false" aria-controls="h_equity">?</button></label>').concat(toggle, "</div>");
+        return '<div class="f" data-key="equity"'.concat(hidden ? " hidden" : "", ">").concat(head, '\n        <input id="i_equity" inputmode="decimal" value="').concat(esc(showV), '">\n        <p class="unote fxnote" id="fx_equity" hidden></p>\n        <p class="hint" id="h_equity" hidden>').concat(esc(t("h_equity")), "</p></div>");
       }
       if (tab === "ps" && key === "entry") {
         const control = '<div class="entryrow"><input id="i_entry" inputmode="decimal" value="'.concat(esc(showV), '"><button type="button" class="tbtn" id="livePriceBtn">').concat(esc(t("livePrice")), "</button></div>");
@@ -446,6 +537,7 @@ var __spreadProps = (a, b) => __defProps(a, __getOwnPropDescs(b));
       }
     });
     box.querySelectorAll("[data-risk-unit]").forEach((btn) => btn.addEventListener("click", () => setRiskUnit2(btn.dataset.riskUnit)));
+    box.querySelectorAll("[data-in-cur]").forEach((btn) => btn.addEventListener("click", () => setInCur2(btn.dataset.inCur)));
     const liveBtn = box.querySelector("#livePriceBtn");
     if (liveBtn) liveBtn.addEventListener("click", () => fetchLivePrice(pair));
     box.querySelectorAll(".hbtn").forEach((btn) => btn.addEventListener("click", () => {
@@ -662,6 +754,15 @@ var __spreadProps = (a, b) => __defProps(a, __getOwnPropDescs(b));
     const raw = val2("risk", 1);
     if (riskUnit === "USDT") return riskPercentFromAmount2(equity, raw);
     return raw;
+  }, fxResultBox2 = function(r, profitAtTp) {
+    if (!FX) return "";
+    const a = fxActive2();
+    if (!a) return FX.rateHtml();
+    const rows = [[FX.t("lossStop"), r.netRisk]];
+    if (profitAtTp) rows.push([FX.t("profitTp"), profitAtTp]);
+    rows.push([FX.t("posValue"), r.notional]);
+    if (r.margin) rows.push([FX.t("margin"), r.margin]);
+    return '<div class="fxbox" id="fxBox"><div class="fxhead">'.concat(esc(FX.t("approx").replace("{cur}", a.code)), '</div><div class="rows">') + rows.map(([l, v]) => '<div class="row"><span>'.concat(esc(l), '</span><span class="num" data-fx-row>').concat(FX.moneyHtml(FX.toFiat(v, a.rate), a.code), "</span></div>")).join("") + "</div>".concat(FX.rateHtml(), "</div>");
   }, compute2 = function() {
     const out = $("#out");
     document.querySelectorAll(".f").forEach((el) => el.classList.remove("bad"));
@@ -683,8 +784,10 @@ var __spreadProps = (a, b) => __defProps(a, __getOwnPropDescs(b));
         const fundRate = pctToRate(val2("fund"));
         const costs = { entryFee: pctToRate(val2("feeIn")), exitFee: pctToRate(val2("feeOut")), slippageBps: val2("slip"), funding: fundRate };
         const common = { side, entry: val2("entry", 1), stop: val2("stop", 1), multiplier: val2("mult") || "1" };
-        const equity = val2("equity", 1);
-        const riskPercent = riskPercentForPs2(equity);
+        const equityIn = val2("equity", 1);
+        const riskPercent = riskPercentForPs2(equityIn);
+        const equity = equityUsdt2(equityIn);
+        updateInputFx2();
         const r = positionSize(__spreadProps(__spreadValues({}, common), {
           equity,
           riskPercent,
@@ -701,16 +804,18 @@ var __spreadProps = (a, b) => __defProps(a, __getOwnPropDescs(b));
         let warnings = r.warnings.filter((w) => w !== "HIGH_RISK_PERCENT");
         const tp = val2("tp");
         let rrPreview = "";
+        let profitAtTp = null;
         if (tp) {
           const rr = riskReward(__spreadProps(__spreadValues({}, common), { takeProfit: tp, costs }));
-          const profitStr = fmt2(rr.netRewardPU.mul(r.quantity), 4) + " USDT";
+          profitAtTp = rr.netRewardPU.mul(r.quantity);
+          const profitStr = fmt2(profitAtTp, 4) + " USDT";
           const grossStr = "1 : " + fmt2(rr.grossRR, 2);
           const netStr = rr.netRR ? "1 : " + fmt2(rr.netRR, 2) : t("noNetRR");
           detail += row(t("resProfit"), profitStr) + row(t("rrGross"), grossStr) + row(t("rrNet"), netStr, "total");
           rrPreview = '<div class="rrprev rows" id="rrPreview">'.concat(row(t("rrGross"), grossStr)).concat(row(t("rrNet"), netStr)).concat(row(t("resProfit"), profitStr), "</div>");
           warnings = warnings.concat(rr.warnings);
         }
-        let html = (hi ? '<div class="hirisk" role="alert">'.concat(esc(t("hiRisk")), "</div>") : "") + '<div class="label">'.concat(esc(t("resQty")), '</div>\n        <div class="big num">').concat(esc(fmtQty2(r.quantity)), ' <span style="font-size:.45em;color:var(--muted)">').concat(esc(coin), '</span></div>\n        <p class="say">').concat(esc(say), '</p>\n        <div class="sub">').concat(esc(t("resNotional")), ' <span class="num">').concat(esc(fmt2(r.notional, 2)), " USDT</span>").concat(r.margin ? " \xB7 ".concat(esc(t("resMargin")), ' <span class="num">').concat(esc(fmt2(r.margin, 2)), " USDT</span>") : "", "</div>\n        ").concat(rrPreview, '\n        <details class="details"').concat(detailsOpen ? " open" : "", "><summary><span>").concat(esc(t("details")), '</span><span class="chev" aria-hidden="true"></span></summary><div class="rows">').concat(detail, "</div></details>");
+        let html = (hi ? '<div class="hirisk" role="alert">'.concat(esc(t("hiRisk")), "</div>") : "") + '<div class="label">'.concat(esc(t("resQty")), '</div>\n        <div class="big num">').concat(esc(fmtQty2(r.quantity)), ' <span style="font-size:.45em;color:var(--muted)">').concat(esc(coin), '</span></div>\n        <p class="say">').concat(esc(say), '</p>\n        <div class="sub">').concat(esc(t("resNotional")), ' <span class="num">').concat(esc(fmt2(r.notional, 2)), " USDT</span>").concat(r.margin ? " \xB7 ".concat(esc(t("resMargin")), ' <span class="num">').concat(esc(fmt2(r.margin, 2)), " USDT</span>") : "", "</div>\n        ").concat(fxResultBox2(r, profitAtTp), "\n        ").concat(rrPreview, '\n        <details class="details"').concat(detailsOpen ? " open" : "", "><summary><span>").concat(esc(t("details")), '</span><span class="chev" aria-hidden="true"></span></summary><div class="rows">').concat(detail, "</div></details>");
         out.innerHTML = html + warnList(warnings);
         const det = out.querySelector("details.details");
         if (det) det.addEventListener("toggle", () => {
@@ -746,7 +851,7 @@ var __spreadProps = (a, b) => __defProps(a, __getOwnPropDescs(b));
           initialRisk: val2("initRisk")
         });
         const cls = r.net.gt("0") ? "pos" : r.net.lt("0") ? "neg" : "";
-        out.innerHTML = '<div class="label">'.concat(esc(t("resPnl")), '</div>\n        <div class="big num ').concat(cls, '">').concat(esc(fmt2(r.net, 4)), ' <span style="font-size:.45em">USDT</span></div>\n        <div class="sub">').concat(r.r ? esc(t("resR")) + ' <span class="num">'.concat(esc(fmt2(r.r, 2)), " R</span>") : "&nbsp;", '</div><div class="rows">') + row(t("resGrossPnl"), fmt2(r.gross, 4) + " USDT") + row(t("resFeesPnl"), r.fees ? fmt2(r.fees, 4) + " USDT" : "\u2013") + row(t("resFunding"), fmt2(r.funding, 4) + " USDT") + row(t("resPnl"), fmt2(r.net, 4) + " USDT", "total") + "</div>" + warnList(r.warnings);
+        out.innerHTML = '<div class="label">'.concat(esc(t("resPnl")), '</div>\n        <div class="big num ').concat(cls, '">').concat(esc(fmt2(r.net, 4)), ' <span style="font-size:.45em">USDT</span></div>').concat(FX ? FX.subHtml(r.net) : "", '\n        <div class="sub">').concat(r.r ? esc(t("resR")) + ' <span class="num">'.concat(esc(fmt2(r.r, 2)), " R</span>") : "&nbsp;", '</div><div class="rows">') + row(t("resGrossPnl"), fmt2(r.gross, 4) + " USDT") + row(t("resFeesPnl"), r.fees ? fmt2(r.fees, 4) + " USDT" : "\u2013") + row(t("resFunding"), fmt2(r.funding, 4) + " USDT") + row(t("resPnl"), fmt2(r.net, 4) + " USDT", "total") + "</div>" + warnList(r.warnings);
       } else {
         const r = breakEven({ side, entry: val2("entry", 1), entryFee: pctToRate(val2("feeIn")), exitFee: pctToRate(val2("feeOut")) });
         out.innerHTML = '<div class="label">'.concat(esc(t("resBe")), '</div>\n        <div class="big num">').concat(esc(fmt2(r.price, 6)), '</div>\n        <div class="sub">').concat(esc(t("resMove")), ' <span class="num">').concat(esc(fmt2(r.movePercent, 3)), " %</span></div>") + warnList(r.warnings);
@@ -770,7 +875,7 @@ var __spreadProps = (a, b) => __defProps(a, __getOwnPropDescs(b));
     renderFields2();
     compute2();
   };
-  var exchangesForPair = exchangesForPair2, ensureExchangeForPair = ensureExchangeForPair2, fmt = fmt2, fromInputNum = fromInputNum2, stripTrailZeros = stripTrailZeros2, toInputNum = toInputNum2, fmtQty = fmtQty2, riskPercentFromAmount = riskPercentFromAmount2, groupSummary = groupSummary2, labelFor = labelFor2, hintFor = hintFor2, fieldShell = fieldShell2, renderFields = renderFields2, isValidStopNumber = isValidStopNumber2, syncStopCoachFromInput = syncStopCoachFromInput2, showNetNote = showNetNote2, httpErrFromRes = httpErrFromRes2, applySpecToPs = applySpecToPs2, levelsMatchAuto = levelsMatchAuto2, shouldClearStopsAfterLivePrice = shouldClearStopsAfterLivePrice2, writePsLevels = writePsLevels2, clearPsLevels = clearPsLevels2, applyFallbackLevels = applyFallbackLevels2, setRiskUnit = setRiskUnit2, applyExchangeFeeDefaults = applyExchangeFeeDefaults2, calcExchange = calcExchange2, decimalsFromTick = decimalsFromTick2, val = val2, riskPercentForPs = riskPercentForPs2, compute = compute2, applyLang = applyLang2;
+  var exchangesForPair = exchangesForPair2, ensureExchangeForPair = ensureExchangeForPair2, fmt = fmt2, fromInputNum = fromInputNum2, stripTrailZeros = stripTrailZeros2, toInputNum = toInputNum2, fmtQty = fmtQty2, riskPercentFromAmount = riskPercentFromAmount2, groupSummary = groupSummary2, fxActive = fxActive2, inFiat = inFiat2, unitLabel = unitLabel2, convertPsAmounts = convertPsAmounts2, setInCur = setInCur2, syncInCur = syncInCur2, equityUsdt = equityUsdt2, inputFxNote = inputFxNote2, updateInputFx = updateInputFx2, labelFor = labelFor2, hintFor = hintFor2, fieldShell = fieldShell2, renderFields = renderFields2, isValidStopNumber = isValidStopNumber2, syncStopCoachFromInput = syncStopCoachFromInput2, showNetNote = showNetNote2, httpErrFromRes = httpErrFromRes2, applySpecToPs = applySpecToPs2, levelsMatchAuto = levelsMatchAuto2, shouldClearStopsAfterLivePrice = shouldClearStopsAfterLivePrice2, writePsLevels = writePsLevels2, clearPsLevels = clearPsLevels2, applyFallbackLevels = applyFallbackLevels2, setRiskUnit = setRiskUnit2, applyExchangeFeeDefaults = applyExchangeFeeDefaults2, calcExchange = calcExchange2, decimalsFromTick = decimalsFromTick2, val = val2, riskPercentForPs = riskPercentForPs2, fxResultBox = fxResultBox2, compute = compute2, applyLang = applyLang2;
   const T = {
     en: {
       navNews: "News",
@@ -2338,6 +2443,14 @@ var __spreadProps = (a, b) => __defProps(a, __getOwnPropDescs(b));
     if (savedUnit === "%" || savedUnit === "USDT") riskUnit = savedUnit;
   } catch (e) {
   }
+  const FX = typeof LotwiseCurrency !== "undefined" ? LotwiseCurrency : null;
+  let inCur = "USDT";
+  let inCurPref = "USDT";
+  try {
+    if (localStorage.getItem("lw_calc_input_cur") === "fiat") inCurPref = "fiat";
+  } catch (e) {
+  }
+  let fxShownCode = null;
   let marketsEntryOverride = null;
   let deepLinkPair = false;
   let priceAwaitingLive = false;
@@ -2867,6 +2980,7 @@ var __spreadProps = (a, b) => __defProps(a, __getOwnPropDescs(b));
   $("#resetBtn").addEventListener("click", () => {
     values[tab] = {};
     if (tab === "ps") {
+      inCur = "USDT";
       values.ps.pair = pair;
       netNote = "";
       stopCoach = false;
@@ -2877,6 +2991,7 @@ var __spreadProps = (a, b) => __defProps(a, __getOwnPropDescs(b));
       netNote = t("priceLoading");
     }
     renderFields2();
+    if (tab === "ps" && syncInCur2()) renderFields2();
     compute2();
     if (tab === "ps") {
       loadPairSpec(pair).finally(() => seedExamplePrices(pair));
@@ -2950,6 +3065,17 @@ var __spreadProps = (a, b) => __defProps(a, __getOwnPropDescs(b));
     compute2();
   }));
   applyLang2();
+  if (FX) {
+    FX.onChange(() => {
+      const unitChanged = syncInCur2();
+      const a = fxActive2();
+      const code = a ? a.code : null;
+      if (unitChanged || code !== fxShownCode) renderFields2();
+      compute2();
+    });
+    if (syncInCur2()) renderFields2();
+    compute2();
+  }
   if (priceAwaitingLive) {
     netNote = t("priceLoading");
     showNetNote2();
@@ -2964,7 +3090,7 @@ var __spreadProps = (a, b) => __defProps(a, __getOwnPropDescs(b));
 <script src="../pro-math.js?v=ce890884"></script>
 <script src="../pro-data.js?v=bb8fa558"></script>
 <script src="../pro-calc.js?v=0431b529"></script>
-<script src="../pro-calc-ui.js?v=cdc8c742"></script>
+<script src="../pro-calc-ui.js?v=734a3260"></script>
 <script>
 if (location.hash === "#pro") {
   const pb = document.getElementById("tab_pro");
@@ -2977,11 +3103,11 @@ if (location.hash === "#pro") {
 <script src="../lotwise-pwa.js?v=71dd0cda"></script>
 <script src="../lotwise-native.js?v=476421c7"></script>
 <script src="../lotwise-config.js?v=f416a5ed"></script>
-<script src="../help-data.js?v=8c5fa996"></script>
+<script src="../help-data.js?v=e1142f24"></script>
 <script src="../lotwise-chat.js?v=849deb95"></script>
 <script src="../lotwise-help.js?v=dc5b7e21"></script>
-<script src="/lotwise-guide-i18n.js?v=7c0a9bdd"></script>
+<script src="/lotwise-guide-i18n.js?v=ac8efbe8"></script>
 <script src="/lotwise-guide-core.js?v=966dea32"></script>
 <script src="/search-data.js?v=13952a45"></script>
-<script src="/lotwise-guide.js?v=c8bc531b"></script>
+<script src="/lotwise-guide.js?v=a88d311c"></script>
 </body></html>

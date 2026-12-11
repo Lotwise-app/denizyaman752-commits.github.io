@@ -2,7 +2,7 @@
 
 Honest flags for human review before shipping ar / es / ru / pt locales.
 
-## v1.10.0 Own currency
+## v2.2.0 Own currency
 
 | Language | Key / area | Note |
 |----------|------------|------|
@@ -11,7 +11,8 @@ Honest flags for human review before shipping ar / es / ru / pt locales.
 | ar | Digits | Amounts use `ar-u-nu-latn` (Latin digits, Arabic separators) and sit in `<bdi dir="ltr">`; please confirm Latin digits are preferred. |
 | tr | “Kurs” | “Kur” used for exchange rate (“Kur mevcut değil”, “Kur güncel değil”). |
 | ru | Rate outdated | «Курс устарел»; “USDT ≈ USD” hint reads «Принято USDT ≈ USD». |
-| all | Privacy | New sections “Exchange rates for My currency” and “My data” on the privacy page in all 7 languages. |
+| all | Privacy | New section “Exchange rates for My currency” on the privacy page in all 7 languages; the picker itself lives in the “My data” panel. |
+| all | Help / tour | New help answer “own-currency”, search entry “My currency (display and input)” and an added tip in calculator tour step 2. |
 
 ## v2.1.0 Onboarding, tours, connections, My data
 

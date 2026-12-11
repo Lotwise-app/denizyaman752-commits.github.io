@@ -53,7 +53,10 @@ var LotwiseProCalcUI = (function () {
     h += ' <span class="pc-sum' + (Math.abs(sum - 100) > 1e-9 ? " bad" : "") + '">' + esc(t("k_shareSum", { s: n(sum, 2) })) + "</span>";
     return h;
   }
-  function kv(label, val, cls) { return '<div><span>' + esc(label) + '</span><b class="num' + (cls ? " " + cls : "") + '">' + val + "</b></div>"; }
+  function kv(label, val, cls, usdt) { return '<div><span>' + esc(label) + '</span><b class="num' + (cls ? " " + cls : "") + '">' + val + "</b>" + fxSub(usdt) + "</div>"; }
+  function fx() { return typeof LotwiseCurrency !== "undefined" && LotwiseCurrency.active() ? LotwiseCurrency : null; }
+  function fxSub(usdt) { var F = fx(); return F && usdt != null && usdt !== "" ? F.subHtml(usdt) : ""; }
+  function fxRate() { var F = fx(); return F ? F.rateHtml() : ""; }
 
   function marketOptions(sel, withOther) {
     var list = typeof ProData !== "undefined" ? ProData.MARKETS.map(function (m) { return m.id; }) : ["BTC", "ETH"];
@@ -146,7 +149,7 @@ var LotwiseProCalcUI = (function () {
         h += "<tr><td>" + (i + 1) + " · " + px(x.price) + '</td><td class="num">' + n(x.share, 2) + ' %</td><td class="num">' + n(x.qty, 6) + '</td><td class="num">' + n(x.net, 2) + '</td><td class="num">' + n(x.r, 2) + "</td></tr>";
       });
       h += '</tbody></table></div><div class="pc-kv">' + kv(t("k_wR"), "1 : " + n(r.weightedR, 2)) + kv(t("k_netRR"), r.netRR == null ? "—" : "1 : " + n(r.netRR, 2)) +
-        kv(t("k_loss"), n(r.lossAtStop, 2), "neg") + kv(t("k_totalNet"), n(r.totalNet, 2), Number(r.totalNet) >= 0 ? "pos" : "neg") + "</div>";
+        kv(t("k_loss"), n(r.lossAtStop, 2), "neg", r.lossAtStop) + kv(t("k_totalNet"), n(r.totalNet, 2), Number(r.totalNet) >= 0 ? "pos" : "neg", r.totalNet) + "</div>" + fxRate();
       out.innerHTML = h;
     } catch (e) { out.innerHTML = errMsg(e); }
   }
@@ -158,7 +161,7 @@ var LotwiseProCalcUI = (function () {
       r.rows.forEach(function (x) {
         h += "<tr><td>" + px(x.price) + '</td><td class="num">' + n(x.share, 2) + ' %</td><td class="num">' + n(x.qty, 6) + '</td><td class="num">' + n(x.notional, 2) + '</td><td class="num">' + n(x.risk, 2) + "</td></tr>";
       });
-      h += '</tbody></table></div><div class="pc-kv">' + kv(t("k_avg"), px(r.avgPrice)) + kv(t("k_totalQty"), n(r.totalQty, 6)) + kv(t("k_notional"), n(r.notional, 2)) + kv(t("k_totalRisk"), n(r.totalRisk, 2), "neg") + "</div>";
+      h += '</tbody></table></div><div class="pc-kv">' + kv(t("k_avg"), px(r.avgPrice)) + kv(t("k_totalQty"), n(r.totalQty, 6)) + kv(t("k_notional"), n(r.notional, 2), "", r.notional) + kv(t("k_totalRisk"), n(r.totalRisk, 2), "neg", r.totalRisk) + "</div>" + fxRate();
       out.innerHTML = h;
     } catch (e) { out.innerHTML = errMsg(e); }
   }
@@ -219,7 +222,7 @@ var LotwiseProCalcUI = (function () {
       var r = ProCalc.portfolioRisk({ account: S.pf.account, positions: S.pf.positions, corr: corrState.data || {} });
       var h = '<div class="tablewrap"><table><thead><tr><th>' + esc(t("k_market")) + "</th><th>" + esc(t("k_side")) + "</th><th>" + esc(t("k_colRisk")) + "</th><th>%</th></tr></thead><tbody>";
       r.rows.forEach(function (x) { h += "<tr><td>" + esc(x.market) + "</td><td>" + esc(x.side) + '</td><td class="num">' + (x.risk == null ? "—" : n(x.risk, 2)) + '</td><td class="num">' + (x.pct == null ? "—" : n(x.pct, 2) + " %") + "</td></tr>"; });
-      h += '</tbody></table></div><div class="pc-kv">' + kv(t("k_pfTotal"), n(r.total, 2), "neg") + kv(t("k_pfShare"), n(r.pct, 2) + " %") + "</div>";
+      h += '</tbody></table></div><div class="pc-kv">' + kv(t("k_pfTotal"), n(r.total, 2), "neg", r.total) + kv(t("k_pfShare"), n(r.pct, 2) + " %") + "</div>" + fxRate();
       if (r.noStop.length) h += '<p class="pc-warn">' + esc(t("k_pfNoStop", { n: r.noStop.length })) + "</p>";
       r.warnings.forEach(function (w) { h += '<p class="pc-warn" role="note">' + esc(t("k_pfWarn", { a: w.a, b: w.b, side: w.side, r: n(w.corr, 2) })) + "</p>"; });
       if (ids.length >= 2) {
@@ -254,10 +257,15 @@ var LotwiseProCalcUI = (function () {
     ".pc-big{font-size:18px;font-weight:700;margin:6px 0 0}";
   document.head.appendChild(css);
 
+  var fxBound = false;
   function show() {
     root = document.getElementById("proPanel");
     if (!root) return;
     render();
+    if (!fxBound && typeof LotwiseCurrency !== "undefined") {
+      fxBound = true;
+      LotwiseCurrency.onChange(function () { if (root && root.isConnected !== false && root.querySelector("#pcTpOut")) computeAll(); });
+    }
   }
   return { show: show, state: S };
 })();

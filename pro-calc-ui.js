@@ -60,8 +60,19 @@ var LotwiseProCalcUI = (function() {
     h += ' <span class="pc-sum' + (Math.abs(sum - 100) > 1e-9 ? " bad" : "") + '">' + esc(t("k_shareSum", { s: n(sum, 2) })) + "</span>";
     return h;
   }
-  function kv(label, val, cls) {
-    return "<div><span>" + esc(label) + '</span><b class="num' + (cls ? " " + cls : "") + '">' + val + "</b></div>";
+  function kv(label, val, cls, usdt) {
+    return "<div><span>" + esc(label) + '</span><b class="num' + (cls ? " " + cls : "") + '">' + val + "</b>" + fxSub(usdt) + "</div>";
+  }
+  function fx() {
+    return typeof LotwiseCurrency !== "undefined" && LotwiseCurrency.active() ? LotwiseCurrency : null;
+  }
+  function fxSub(usdt) {
+    var F = fx();
+    return F && usdt != null && usdt !== "" ? F.subHtml(usdt) : "";
+  }
+  function fxRate() {
+    var F = fx();
+    return F ? F.rateHtml() : "";
   }
   function marketOptions(sel, withOther) {
     var list = typeof ProData !== "undefined" ? ProData.MARKETS.map(function(m) {
@@ -162,7 +173,7 @@ var LotwiseProCalcUI = (function() {
       r.rows.forEach(function(x, i) {
         h += "<tr><td>" + (i + 1) + " \xB7 " + px(x.price) + '</td><td class="num">' + n(x.share, 2) + ' %</td><td class="num">' + n(x.qty, 6) + '</td><td class="num">' + n(x.net, 2) + '</td><td class="num">' + n(x.r, 2) + "</td></tr>";
       });
-      h += '</tbody></table></div><div class="pc-kv">' + kv(t("k_wR"), "1 : " + n(r.weightedR, 2)) + kv(t("k_netRR"), r.netRR == null ? "\u2014" : "1 : " + n(r.netRR, 2)) + kv(t("k_loss"), n(r.lossAtStop, 2), "neg") + kv(t("k_totalNet"), n(r.totalNet, 2), Number(r.totalNet) >= 0 ? "pos" : "neg") + "</div>";
+      h += '</tbody></table></div><div class="pc-kv">' + kv(t("k_wR"), "1 : " + n(r.weightedR, 2)) + kv(t("k_netRR"), r.netRR == null ? "\u2014" : "1 : " + n(r.netRR, 2)) + kv(t("k_loss"), n(r.lossAtStop, 2), "neg", r.lossAtStop) + kv(t("k_totalNet"), n(r.totalNet, 2), Number(r.totalNet) >= 0 ? "pos" : "neg", r.totalNet) + "</div>" + fxRate();
       out.innerHTML = h;
     } catch (e) {
       out.innerHTML = errMsg(e);
@@ -176,7 +187,7 @@ var LotwiseProCalcUI = (function() {
       r.rows.forEach(function(x) {
         h += "<tr><td>" + px(x.price) + '</td><td class="num">' + n(x.share, 2) + ' %</td><td class="num">' + n(x.qty, 6) + '</td><td class="num">' + n(x.notional, 2) + '</td><td class="num">' + n(x.risk, 2) + "</td></tr>";
       });
-      h += '</tbody></table></div><div class="pc-kv">' + kv(t("k_avg"), px(r.avgPrice)) + kv(t("k_totalQty"), n(r.totalQty, 6)) + kv(t("k_notional"), n(r.notional, 2)) + kv(t("k_totalRisk"), n(r.totalRisk, 2), "neg") + "</div>";
+      h += '</tbody></table></div><div class="pc-kv">' + kv(t("k_avg"), px(r.avgPrice)) + kv(t("k_totalQty"), n(r.totalQty, 6)) + kv(t("k_notional"), n(r.notional, 2), "", r.notional) + kv(t("k_totalRisk"), n(r.totalRisk, 2), "neg", r.totalRisk) + "</div>" + fxRate();
       out.innerHTML = h;
     } catch (e) {
       out.innerHTML = errMsg(e);
@@ -260,7 +271,7 @@ var LotwiseProCalcUI = (function() {
       r.rows.forEach(function(x) {
         h += "<tr><td>" + esc(x.market) + "</td><td>" + esc(x.side) + '</td><td class="num">' + (x.risk == null ? "\u2014" : n(x.risk, 2)) + '</td><td class="num">' + (x.pct == null ? "\u2014" : n(x.pct, 2) + " %") + "</td></tr>";
       });
-      h += '</tbody></table></div><div class="pc-kv">' + kv(t("k_pfTotal"), n(r.total, 2), "neg") + kv(t("k_pfShare"), n(r.pct, 2) + " %") + "</div>";
+      h += '</tbody></table></div><div class="pc-kv">' + kv(t("k_pfTotal"), n(r.total, 2), "neg", r.total) + kv(t("k_pfShare"), n(r.pct, 2) + " %") + "</div>" + fxRate();
       if (r.noStop.length) h += '<p class="pc-warn">' + esc(t("k_pfNoStop", { n: r.noStop.length })) + "</p>";
       r.warnings.forEach(function(w) {
         h += '<p class="pc-warn" role="note">' + esc(t("k_pfWarn", { a: w.a, b: w.b, side: w.side, r: n(w.corr, 2) })) + "</p>";
@@ -278,10 +289,17 @@ var LotwiseProCalcUI = (function() {
   var css = document.createElement("style");
   css.textContent = ".pc-lead{color:var(--muted);margin:0 0 14px;max-width:820px}.pc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:16px}.pc-card h3{margin:0 0 4px;font-size:17px}.pc-note{color:var(--muted);font-size:13px;margin:0 0 10px}.pc-fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px 10px;margin-bottom:10px}.pc-fields .f,.pc-leg .f,.pc-pos .f{margin:0}.pc-legs{display:grid;gap:8px;margin-bottom:8px}.pc-leg{display:grid;grid-template-columns:1fr 90px auto;gap:8px;align-items:end}.pc-pos{display:grid;grid-template-columns:repeat(5,minmax(0,1fr)) auto;gap:6px;align-items:end;border-bottom:1px solid var(--line);padding-bottom:8px}@media(max-width:560px){.pc-pos{grid-template-columns:repeat(2,minmax(0,1fr))}.pc-pos .pc-x{grid-column:span 2}}.pc-x{min-width:44px;min-height:44px}.pc-sum{font-size:13px;color:var(--muted)}.pc-sum.bad{color:var(--warn)}.pc-out{margin-top:12px}.pc-out table{width:100%;border-collapse:collapse;font-size:13px}.pc-out th,.pc-out td{padding:6px 8px;border-bottom:1px solid var(--line);text-align:end;white-space:nowrap}.pc-out th:first-child,.pc-out td:first-child{text-align:start}.pc-out th{color:var(--muted);font-weight:600}.pc-out .tablewrap{overflow-x:auto}.pc-kv{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px;margin-top:10px}.pc-kv div{background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:8px 10px}.pc-kv span{display:block;color:var(--muted);font-size:12px}.pc-kv .pos{color:var(--good)}.pc-kv .neg{color:var(--bad)}.pc-err{color:#FCA5A5;font-weight:600;font-size:14px;margin:0}.pc-warn{background:rgba(245,158,11,.1);border:1px solid var(--warn);color:#FDE68A;border-radius:10px;padding:8px 10px;font-size:13px}.pc-big{font-size:18px;font-weight:700;margin:6px 0 0}";
   document.head.appendChild(css);
+  var fxBound = false;
   function show() {
     root = document.getElementById("proPanel");
     if (!root) return;
     render();
+    if (!fxBound && typeof LotwiseCurrency !== "undefined") {
+      fxBound = true;
+      LotwiseCurrency.onChange(function() {
+        if (root && root.isConnected !== false && root.querySelector("#pcTpOut")) computeAll();
+      });
+    }
   }
   return { show, state: S };
 })();

@@ -1877,9 +1877,7 @@ def run_v180_learn():
     check((ROOT / "learn-math.js").is_file(), "learn-math.js built")
     sw = (ROOT / "sw.js").read_text()
     check("/learn/" in sw and "learn-math.js" in sw and "course-data.js" in sw, "SW precaches learn")
-    check("lotwise-v1.10.0" in sw, "SW cache lotwise-v1.10.0")
-
-    check("lotwise-v2.1.0" in sw, "SW cache lotwise-v2.1.0")
+    check("lotwise-v2.2.0" in sw, "SW cache lotwise-v2.2.0")
     langs = ["", "de/", "tr/", "ar/", "es/", "ru/", "pt/"]
     with sync_playwright() as pw:
         b = pw.chromium.launch()
@@ -2233,9 +2231,6 @@ def run_v190_teacher():
 print("=== v1.8.0 learn"); run_v180_learn()
 print("=== v1.8.1 learn"); run_v181_learn()
 print("=== v1.9.0 teacher"); run_v190_teacher()
-with sync_playwright() as _pw:
-    print("=== v1.10.0 own currency"); run_v110_currency(_pw, BASE, check, route_apis, FAKE_WS, str(SHOT_DIR) if SHOT_DIR else None, ART_DIR)
-
 # ───────────────────────────── v2.0.0 Pro ─────────────────────────────
 PRO_SYMS = ["BTC","ETH","SOL","XRP","BNB","DOGE","XAU","XAG"]
 PRO_PX = {"BTC":60000,"ETH":3000,"SOL":150,"XRP":0.6,"BNB":600,"DOGE":0.15,"XAU":2400,"XAG":30}

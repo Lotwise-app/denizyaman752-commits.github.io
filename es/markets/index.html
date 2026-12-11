@@ -44,6 +44,13 @@ h1{font-size:clamp(28px,4vw,40px);margin:0 0 10px;letter-spacing:-.01em}
 .mcard h2{margin:0 0 10px;font-size:18px}
 .price-line{display:flex;flex-wrap:wrap;align-items:baseline;gap:10px 14px;margin-bottom:6px}
 .big{font-size:clamp(26px,4vw,34px);font-weight:600}
+.fx-markets{margin:0 0 14px;font-size:14px;color:var(--muted)}
+.fx-markets label{display:inline-flex;align-items:center;gap:8px;min-height:36px;cursor:pointer}
+.fx-markets input{accent-color:var(--accent);width:18px;height:18px}
+.fx-price{margin:-2px 0 6px;font-size:14px;color:var(--muted)}
+.fx-gram{margin:4px 0 8px;padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:var(--panel2);font-size:14px}
+.fx-gram .fx-gram-val{display:block;font-size:17px;font-weight:600;color:var(--ink)}
+.fx-gram small{display:block;color:var(--muted);font-size:12px}
 .chg{font-weight:700}.chg.up{color:var(--long)}.chg.down{color:var(--short)}.chg small{font-weight:500;color:var(--muted)}
 .src,.muted{color:var(--muted);font-size:13px;margin:0 0 10px}
 .row{display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-bottom:1px solid var(--line);font-size:14px;flex-wrap:wrap}
@@ -119,6 +126,7 @@ footer a{color:var(--ink)}
   <p class="lead" data-i18n="lead">Datos diarios de Bitcoin, Ethereum, oro y plata.</p>
   <p class="disclaimer" data-i18n="disclaimer">Solo información. Sin señales ni asesoramiento de inversión. Máx./mín. son valores pasados, no una predicción. Los titulares enlazan a fuentes externas que Lotwise no verifica.</p>
   <p id="newsStale" class="news-stale" hidden data-i18n="newsStale">Las noticias pueden no estar actualizadas</p>
+  <div id="fxMarkets" class="fx-markets" hidden></div>
 
   <div class="grid">
     <article class="mcard" data-market="BTC"><h2>BTC/USDT</h2><div class="m-body"><p class="muted" data-i18n="loading">Cargando…</p></div></article>
@@ -140,7 +148,8 @@ footer a{color:var(--ink)}
 </main>
 <footer>
   <div class="wrap">
-    <div>Lotwise v2.1.0 · <a href="../" data-i18n="navCalc">Calculadora</a> · <a href="../trade/" data-i18n="navTrade">Práctica</a> · <a href="../journal/" data-i18n="navJournal">Diario</a> · <a href="../learn/" data-i18n="navLearn">Aprender</a> · <a href="../markets/" data-i18n="navMarkets">Mercados hoy</a> · <a href="../news/" data-i18n="navNews">Noticias</a> · <a href="../pro/" data-i18n="navPro">Datos Pro</a> · <a href="../teacher/" data-i18n="navTeacher">Para profesores</a> · <a href="../kontakt/" data-i18n="navContact">Contacto</a> · <a href="../datenschutz/" data-i18n="navPrivacy">Privacidad</a> · <a href="https://github.com/denizyaman752-commits/trading-companion">GitHub</a> · <a href="https://github.com/denizyaman752-commits/trading-companion/issues" data-i18n="bug">Reportar un error</a> · <a href="https://github.com/Lotwise-app/lotwise-app.github.io/issues/new?template=translation.yml" data-i18n="reportTranslation">Reportar un problema de traducción</a></div>
+    <div>Lotwise v2.2.0 · <a href="../" data-i18n="navCalc">Calculadora</a> · <a href="../trade/" data-i18n="navTrade">Práctica</a> · <a href="../journal/" data-i18n="navJournal">Diario</a> · <a href="../learn/" data-i18n="navLearn">Aprender</a> · <a href="../markets/" data-i18n="navMarkets">Mercados hoy</a> · <a href="../news/" data-i18n="navNews">Noticias</a> · <a href="../pro/" data-i18n="navPro">Datos Pro</a> · <a href="../teacher/" data-i18n="navTeacher">Para profesores</a> · <a href="../kontakt/" data-i18n="navContact">Contacto</a> · <a href="../datenschutz/" data-i18n="navPrivacy">Privacidad</a> · <a href="https://github.com/denizyaman752-commits/trading-companion">GitHub</a> · <a href="https://github.com/denizyaman752-commits/trading-companion/issues" data-i18n="bug">Reportar un error</a> · <a href="https://github.com/Lotwise-app/lotwise-app.github.io/issues/new?template=translation.yml" data-i18n="reportTranslation">Reportar un problema de traducción</a></div>
+    <div>Lotwise v1.10.0 · <a href="../" data-i18n="navCalc">Calculadora</a> · <a href="../trade/" data-i18n="navTrade">Práctica</a> · <a href="../journal/" data-i18n="navJournal">Diario</a> · <a href="../learn/" data-i18n="navLearn">Aprender</a> · <a href="../markets/" data-i18n="navMarkets">Mercados hoy</a> · <a href="../news/" data-i18n="navNews">Noticias</a> · <a href="../teacher/" data-i18n="navTeacher">Para profesores</a> · <a href="../kontakt/" data-i18n="navContact">Contacto</a> · <a href="../datenschutz/" data-i18n="navPrivacy">Privacidad</a> · <a href="https://github.com/denizyaman752-commits/trading-companion">GitHub</a> · <a href="https://github.com/denizyaman752-commits/trading-companion/issues" data-i18n="bug">Reportar un error</a> · <a href="https://github.com/Lotwise-app/lotwise-app.github.io/issues/new?template=translation.yml" data-i18n="reportTranslation">Reportar un problema de traducción</a></div>
   </div>
 </footer>
 <script>
@@ -852,20 +861,22 @@ window.LOTWISE_MARKETS_I18N = T;
   });
 })();
 </script>
+<script src="../../engine.js?v=c8d100cb"></script>
+<script src="../../lotwise-currency.js?v=4aed8a72"></script>
 <script src="../../markets-math.js?v=a016d97c"></script>
 <script src="../../calendar-data.js?v=5ced9074"></script>
 <script src="../../news.js?v=fc011103"></script>
-<script src="../../markets.js?v=3d306a58"></script>
+<script src="../../markets.js?v=bc51181a"></script>
 <script src="../../lotwise-lang.js?v=0469064a"></script>
 <script src="../../migrate.js?v=76c3bda3"></script>
 <script src="../../lotwise-pwa.js?v=71dd0cda"></script>
 <script src="../../lotwise-config.js?v=f416a5ed"></script>
-<script src="../../help-data.js?v=8c5fa996"></script>
+<script src="../../help-data.js?v=e1142f24"></script>
 <script src="../../lotwise-chat.js?v=849deb95"></script>
 <script src="../../lotwise-help.js?v=dc5b7e21"></script>
-<script src="/lotwise-guide-i18n.js?v=7c0a9bdd"></script>
+<script src="/lotwise-guide-i18n.js?v=ac8efbe8"></script>
 <script src="/lotwise-guide-core.js?v=966dea32"></script>
 <script src="/search-data.js?v=13952a45"></script>
-<script src="/lotwise-guide.js?v=c8bc531b"></script>
+<script src="/lotwise-guide.js?v=a88d311c"></script>
 </body>
 </html>

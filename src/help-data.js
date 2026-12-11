@@ -5560,5 +5560,109 @@ var LOTWISE_HELP_DATA = [
       "replay-practice",
       "journal-why"
     ]
+  },
+  {
+    "id": "own-currency",
+    "q": {
+      "en": "Can I see amounts in my own currency (EUR, TRY …)?",
+      "de": "Kann ich Beträge in meiner Währung sehen (EUR, TRY …)?",
+      "tr": "Tutarları kendi para birimimde (TRY, EUR …) görebilir miyim?",
+      "ar": "هل يمكنني رؤية المبالغ بعملتي (AED، EUR …)؟",
+      "es": "¿Puedo ver los importes en mi moneda (EUR, BRL …)?",
+      "ru": "Можно видеть суммы в своей валюте (RUB, EUR …)?",
+      "pt": "Posso ver os valores na minha moeda (BRL, EUR …)?"
+    },
+    "a": {
+      "en": "Yes – for input and display only; everything is still calculated in USDT. 1) Choose “My currency” next to the language menu or in “My data”. 2) In the calculator switch “Account size” to your currency (USDT | TRY) – the position size stays the same. 3) Practice, Journal, weekly review and Pro calculator show a small second line “≈ …” with rate, source and time. Rates come from Binance, OKX or ECB (Frankfurter); the conversion is approximate, your exchange calculates in USDT. Rates older than 24 h are not used.",
+      "de": "Ja – nur zur Eingabe und Anzeige; gerechnet wird weiter in USDT. 1) Wähle „Meine Währung“ neben der Sprachauswahl oder unter „Meine Daten“. 2) Stell im Rechner „Kontogröße“ auf deine Währung um (USDT | EUR) – die Positionsgröße bleibt gleich. 3) Übung, Journal, Wochenrückblick und Pro-Rechner zeigen eine kleine zweite Zeile „≈ …“ mit Kurs, Quelle und Uhrzeit. Kurse kommen von Binance, OKX oder EZB (Frankfurter); die Umrechnung ist ungefähr, deine Börse rechnet in USDT. Kurse älter als 24 h werden nicht genutzt.",
+      "tr": "Evet – yalnızca giriş ve gösterim için; hesaplama yine USDT ile yapılır. 1) Dil menüsünün yanındaki veya “Verilerim” içindeki “Para birimim”i seçin. 2) Hesaplayıcıda “Hesap büyüklüğü”nü kendi para biriminize çevirin (USDT | TRY) – pozisyon büyüklüğü aynı kalır. 3) Pratik, Günlük, haftalık değerlendirme ve Pro hesaplayıcı kur, kaynak ve saatle küçük bir ikinci satır “≈ …” gösterir. Kurlar Binance, OKX veya ECB’den (Frankfurter) gelir; çevrim yaklaşıktır, borsanız USDT ile hesaplar. 24 saatten eski kurlar kullanılmaz.",
+      "ar": "نعم – للإدخال والعرض فقط؛ الحساب يبقى بـ USDT. 1) اختر «عملتي» بجانب قائمة اللغة أو في «بياناتي». 2) في الحاسبة بدّل «حجم الحساب» إلى عملتك (USDT | AED) – يبقى حجم المركز كما هو. 3) التدريب واليومية والمراجعة الأسبوعية وحاسبة Pro تعرض سطراً ثانياً صغيراً «≈ …» مع السعر والمصدر والوقت. الأسعار من Binance أو OKX أو البنك المركزي الأوروبي (Frankfurter)؛ التحويل تقريبي، ومنصتك تحسب بـ USDT. لا تُستخدم أسعار أقدم من 24 ساعة.",
+      "es": "Sí, solo para introducir y mostrar; todo se sigue calculando en USDT. 1) Elige «Mi moneda» junto al menú de idioma o en «Mis datos». 2) En la calculadora cambia «Tamaño de cuenta» a tu moneda (USDT | EUR): el tamaño de la posición no cambia. 3) Práctica, Diario, revisión semanal y calculadora Pro muestran una segunda línea pequeña «≈ …» con tipo, fuente y hora. Los tipos vienen de Binance, OKX o el BCE (Frankfurter); la conversión es aproximada, tu exchange calcula en USDT. No se usan tipos de más de 24 h.",
+      "ru": "Да – только для ввода и отображения; расчёт по-прежнему в USDT. 1) Выберите «Моя валюта» рядом с выбором языка или в «Мои данные». 2) В калькуляторе переключите «Размер счёта» на свою валюту (USDT | RUB) – размер позиции не меняется. 3) Практика, журнал, итоги недели и Pro-калькулятор показывают небольшую вторую строку «≈ …» с курсом, источником и временем. Курсы берутся с Binance, OKX или ЕЦБ (Frankfurter); пересчёт приблизительный, биржа считает в USDT. Курсы старше 24 ч не используются.",
+      "pt": "Sim – só para digitar e exibir; tudo continua calculado em USDT. 1) Escolha «Minha moeda» ao lado do menu de idioma ou em «Meus dados». 2) Na calculadora mude «Tamanho da conta» para sua moeda (USDT | BRL) – o tamanho da posição não muda. 3) Prática, Diário, revisão semanal e calculadora Pro mostram uma segunda linha pequena «≈ …» com cotação, fonte e hora. As cotações vêm da Binance, OKX ou BCE (Frankfurter); a conversão é aproximada, sua corretora calcula em USDT. Cotações com mais de 24 h não são usadas."
+    },
+    "keywords": {
+      "en": [
+        "currency",
+        "my currency",
+        "euro",
+        "lira",
+        "try",
+        "eur",
+        "exchange rate",
+        "convert",
+        "local currency",
+        "gold gram"
+      ],
+      "de": [
+        "währung",
+        "meine währung",
+        "euro",
+        "lira",
+        "wechselkurs",
+        "umrechnen",
+        "umrechnung",
+        "gramm gold"
+      ],
+      "tr": [
+        "para birimi",
+        "para birimim",
+        "lira",
+        "tl",
+        "kur",
+        "döviz",
+        "çevir",
+        "gram altın"
+      ],
+      "ar": [
+        "عملة",
+        "عملتي",
+        "سعر الصرف",
+        "تحويل",
+        "درهم",
+        "غرام ذهب"
+      ],
+      "es": [
+        "moneda",
+        "mi moneda",
+        "euro",
+        "tipo de cambio",
+        "convertir",
+        "gramo de oro"
+      ],
+      "ru": [
+        "валюта",
+        "моя валюта",
+        "рубль",
+        "курс",
+        "пересчёт",
+        "грамм золота"
+      ],
+      "pt": [
+        "moeda",
+        "minha moeda",
+        "real",
+        "câmbio",
+        "cotação",
+        "converter",
+        "grama de ouro"
+      ]
+    },
+    "link": {
+      "path": "/#my-data",
+      "label": {
+        "en": "Choose my currency",
+        "de": "Meine Währung wählen",
+        "tr": "Para birimimi seç",
+        "ar": "اختر عملتي",
+        "es": "Elegir mi moneda",
+        "ru": "Выбрать валюту",
+        "pt": "Escolher minha moeda"
+      }
+    },
+    "related": [
+      "my-data",
+      "position-size"
+    ]
   }
 ];

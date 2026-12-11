@@ -754,14 +754,14 @@
     host.appendChild(label);
     bindSelect(sel, true);
   }
-  function mountPicker(el) {
+  function mountPicker(el, id) {
     if (!el) return null;
-    el.innerHTML = '<label class="lw-cur-card"><span>' + esc(L.pick) + '</span><select class="lw-cur-full" id="curSelectData"></select></label><p class="lw-fx-small">' + esc(L.stored) + "</p><div data-lw-fx-rate-host></div>";
+    el.innerHTML = '<label class="lw-cur-card"><span>' + esc(L.pick) + '</span><select class="lw-cur-full" id="' + esc(id || "curSelectData") + '"></select></label><p class="lw-fx-small">' + esc(L.stored) + "</p><div data-lw-fx-rate-host></div>";
     var sel = el.querySelector("select");
     bindSelect(sel, false);
     var host = el.querySelector("[data-lw-fx-rate-host]");
     var paint = function() {
-      host.innerHTML = rateHtml();
+      if (host.isConnected !== false) host.innerHTML = rateHtml();
     };
     paint();
     onChange(paint);
@@ -813,8 +813,6 @@
   function boot() {
     injectCss();
     mountMenuPicker();
-    var host = document.getElementById("fxMyData");
-    if (host) mountPicker(host);
     document.addEventListener("click", function(ev) {
       var b = ev.target && ev.target.closest ? ev.target.closest("[data-lw-fx-ok]") : null;
       if (!b) return;

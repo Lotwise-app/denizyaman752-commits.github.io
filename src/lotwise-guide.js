@@ -7,7 +7,7 @@
   if (typeof LOTWISE_GUIDE_I18N === "undefined" || typeof LotwiseGuideCore === "undefined") return;
 
   var C = LotwiseGuideCore;
-  var VERSION = "2.1.0";
+  var VERSION = "2.2.0";
   var lang = lwgLang();
   var RTL = lang === "ar";
   var ROOT = lang === "en" ? "/" : "/" + lang + "/";
@@ -64,6 +64,7 @@
     ".lwg-results a:hover,.lwg-results a:focus{background:var(--panel2,#16213A);border-color:var(--line,#24314F);outline:none}",
     ".lwg-results a b{display:block;font-size:15px}.lwg-results a span{display:block;font-size:13px;color:var(--muted,#93A2C0);overflow:hidden;text-overflow:ellipsis}",
     ".lwg-md-list{margin:8px 0;padding-inline-start:18px;font-size:14px}",
+    ".lwg-md-cur{border:1px solid var(--line,#24314F);border-radius:10px;padding:10px 12px;margin:10px 0}",
     ".lwg-md-lead{background:rgba(59,130,246,.1);border:1px solid rgba(59,130,246,.35);border-radius:10px;padding:10px 12px;margin:0 0 12px}",
     ".lwg-home{padding-top:18px}",
     ".lwg-card0{background:var(--panel,#111A2E);border:1px solid var(--line,#24314F);border-radius:14px;padding:16px 18px;margin:0 0 14px}",
@@ -189,13 +190,13 @@
     ["stats", "journal/#stats"], ["insights", "journal/#stats"], ["weekly", "journal/#review"], ["ruleBreaks", "journal/#stats"], ["csvImport", "journal/#pro"],
     ["funding", "pro/#funding"], ["oi", "pro/#oi"], ["corr", "pro/#corr"], ["calendar", "markets/#calHeading"], ["sessions", "markets/"],
     ["teacherTask", "teacher/#create"], ["teacherReview", "teacher/#review"], ["plan", "learn/6/#ch-6-3"], ["lexicon", "learn/#lexSearch"],
-    ["tours", "?tour=1"], ["myData", "#my-data"], ["sample", "journal/#stats"], ["checklist", "?steps=1"]];
+    ["tours", "?tour=1"], ["myData", "#my-data"], ["currency", "#my-data"], ["sample", "journal/#stats"], ["checklist", "?steps=1"]];
   var searchIndex = null;
   function searchEntries() {
     var en = function (k) { return lwgT(k, null, "en"); };
     var out = [];
     PAGES.forEach(function (p) { out.push({ group: "page", title: T("pg_" + p[0]), text: T("pd_" + p[0]), kw: en("pg_" + p[0]) + " " + en("pd_" + p[0]), url: href(p[1]) }); });
-    FEATURES.forEach(function (f) { out.push({ group: "feature", title: T("f_" + f[0]), text: "", kw: en("f_" + f[0]), url: f[1].charAt(0) === "#" && f[0] === "myData" ? "#my-data" : href(f[1]) }); });
+    FEATURES.forEach(function (f) { out.push({ group: "feature", title: T("f_" + f[0]), text: "", kw: en("f_" + f[0]), url: f[1] === "#my-data" ? "#my-data" : href(f[1]) }); });
     if (typeof LOTWISE_SEARCH_DATA !== "undefined") {
       LOTWISE_SEARCH_DATA.chapters.forEach(function (c) {
         out.push({ group: "chapter", title: c.id + " " + (c.t[lang] || c.t.en), text: c.d[lang] || c.d.en, kw: c.t.en, url: href("learn/" + c.stage + "/#ch-" + c.id.replace(".", "-")) });
@@ -297,6 +298,7 @@
     var body = '<p class="lwg-md-lead">' + esc(T("mdLead")) + "</p>" +
       "<p><b>" + esc(T("mdCount", { n: total })) + "</b></p>" + (cats ? '<ul class="lwg-md-list">' + cats + "</ul>" : "") +
       '<p class="lwg-muted" id="lwgMdLast">' + esc(last ? T("mdLast", { date: fmtDate(last) }) : T("mdNever")) + "</p>" +
+      (typeof LotwiseCurrency !== "undefined" ? '<div class="lwg-md-cur" id="lwgMdCurrency"></div>' : "") +
       '<div class="lwg-row"><button type="button" class="lwg-btn primary" id="lwgExport">' + esc(T("mdExport")) + '</button>' +
       '<button type="button" class="lwg-btn" id="lwgImport">' + esc(T("mdImport")) + '</button><input type="file" id="lwgImportFile" accept="application/json,.json" hidden></div>' +
       '<p class="lwg-muted">' + esc(T("mdImportHint")) + '</p><p id="lwgMdMsg" aria-live="polite" style="margin:6px 0 0;font-weight:600"></p>' +
@@ -306,6 +308,8 @@
       (LS && C.hasSample(LS) ? '<div class="lwg-sample-banner"><span>' + esc(T("mdSample")) + '</span><button type="button" class="btn" id="lwgMdRmSample">' + esc(T("sampleRemove")) + "</button></div>" : "");
     var m = modal("lwgMyData", T("mdTitle"), body);
     var msg = $("#lwgMdMsg", m.box);
+    var curHost = $("#lwgMdCurrency", m.box);
+    if (curHost) LotwiseCurrency.mountPicker(curHost, "curSelectMyData");
     $("#lwgExport", m.box).addEventListener("click", function () {
       var name = exportAll();
       msg.textContent = T("mdExported", { file: name });

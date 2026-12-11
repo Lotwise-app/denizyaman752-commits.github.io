@@ -5557,5 +5557,109 @@ var LOTWISE_HELP_DATA = [
       "replay-practice",
       "journal-why"
     ]
+  },
+  {
+    "id": "own-currency",
+    "q": {
+      "en": "Can I see amounts in my own currency (EUR, TRY \u2026)?",
+      "de": "Kann ich Betr\xE4ge in meiner W\xE4hrung sehen (EUR, TRY \u2026)?",
+      "tr": "Tutarlar\u0131 kendi para birimimde (TRY, EUR \u2026) g\xF6rebilir miyim?",
+      "ar": "\u0647\u0644 \u064A\u0645\u0643\u0646\u0646\u064A \u0631\u0624\u064A\u0629 \u0627\u0644\u0645\u0628\u0627\u0644\u063A \u0628\u0639\u0645\u0644\u062A\u064A (AED\u060C EUR \u2026)\u061F",
+      "es": "\xBFPuedo ver los importes en mi moneda (EUR, BRL \u2026)?",
+      "ru": "\u041C\u043E\u0436\u043D\u043E \u0432\u0438\u0434\u0435\u0442\u044C \u0441\u0443\u043C\u043C\u044B \u0432 \u0441\u0432\u043E\u0435\u0439 \u0432\u0430\u043B\u044E\u0442\u0435 (RUB, EUR \u2026)?",
+      "pt": "Posso ver os valores na minha moeda (BRL, EUR \u2026)?"
+    },
+    "a": {
+      "en": "Yes \u2013 for input and display only; everything is still calculated in USDT. 1) Choose \u201CMy currency\u201D next to the language menu or in \u201CMy data\u201D. 2) In the calculator switch \u201CAccount size\u201D to your currency (USDT | TRY) \u2013 the position size stays the same. 3) Practice, Journal, weekly review and Pro calculator show a small second line \u201C\u2248 \u2026\u201D with rate, source and time. Rates come from Binance, OKX or ECB (Frankfurter); the conversion is approximate, your exchange calculates in USDT. Rates older than 24 h are not used.",
+      "de": "Ja \u2013 nur zur Eingabe und Anzeige; gerechnet wird weiter in USDT. 1) W\xE4hle \u201EMeine W\xE4hrung\u201C neben der Sprachauswahl oder unter \u201EMeine Daten\u201C. 2) Stell im Rechner \u201EKontogr\xF6\xDFe\u201C auf deine W\xE4hrung um (USDT | EUR) \u2013 die Positionsgr\xF6\xDFe bleibt gleich. 3) \xDCbung, Journal, Wochenr\xFCckblick und Pro-Rechner zeigen eine kleine zweite Zeile \u201E\u2248 \u2026\u201C mit Kurs, Quelle und Uhrzeit. Kurse kommen von Binance, OKX oder EZB (Frankfurter); die Umrechnung ist ungef\xE4hr, deine B\xF6rse rechnet in USDT. Kurse \xE4lter als 24 h werden nicht genutzt.",
+      "tr": "Evet \u2013 yaln\u0131zca giri\u015F ve g\xF6sterim i\xE7in; hesaplama yine USDT ile yap\u0131l\u0131r. 1) Dil men\xFCs\xFCn\xFCn yan\u0131ndaki veya \u201CVerilerim\u201D i\xE7indeki \u201CPara birimim\u201Di se\xE7in. 2) Hesaplay\u0131c\u0131da \u201CHesap b\xFCy\xFCkl\xFC\u011F\xFC\u201Dn\xFC kendi para biriminize \xE7evirin (USDT | TRY) \u2013 pozisyon b\xFCy\xFCkl\xFC\u011F\xFC ayn\u0131 kal\u0131r. 3) Pratik, G\xFCnl\xFCk, haftal\u0131k de\u011Ferlendirme ve Pro hesaplay\u0131c\u0131 kur, kaynak ve saatle k\xFC\xE7\xFCk bir ikinci sat\u0131r \u201C\u2248 \u2026\u201D g\xF6sterir. Kurlar Binance, OKX veya ECB\u2019den (Frankfurter) gelir; \xE7evrim yakla\u015F\u0131kt\u0131r, borsan\u0131z USDT ile hesaplar. 24 saatten eski kurlar kullan\u0131lmaz.",
+      "ar": "\u0646\u0639\u0645 \u2013 \u0644\u0644\u0625\u062F\u062E\u0627\u0644 \u0648\u0627\u0644\u0639\u0631\u0636 \u0641\u0642\u0637\u061B \u0627\u0644\u062D\u0633\u0627\u0628 \u064A\u0628\u0642\u0649 \u0628\u0640 USDT. 1) \u0627\u062E\u062A\u0631 \xAB\u0639\u0645\u0644\u062A\u064A\xBB \u0628\u062C\u0627\u0646\u0628 \u0642\u0627\u0626\u0645\u0629 \u0627\u0644\u0644\u063A\u0629 \u0623\u0648 \u0641\u064A \xAB\u0628\u064A\u0627\u0646\u0627\u062A\u064A\xBB. 2) \u0641\u064A \u0627\u0644\u062D\u0627\u0633\u0628\u0629 \u0628\u062F\u0651\u0644 \xAB\u062D\u062C\u0645 \u0627\u0644\u062D\u0633\u0627\u0628\xBB \u0625\u0644\u0649 \u0639\u0645\u0644\u062A\u0643 (USDT | AED) \u2013 \u064A\u0628\u0642\u0649 \u062D\u062C\u0645 \u0627\u0644\u0645\u0631\u0643\u0632 \u0643\u0645\u0627 \u0647\u0648. 3) \u0627\u0644\u062A\u062F\u0631\u064A\u0628 \u0648\u0627\u0644\u064A\u0648\u0645\u064A\u0629 \u0648\u0627\u0644\u0645\u0631\u0627\u062C\u0639\u0629 \u0627\u0644\u0623\u0633\u0628\u0648\u0639\u064A\u0629 \u0648\u062D\u0627\u0633\u0628\u0629 Pro \u062A\u0639\u0631\u0636 \u0633\u0637\u0631\u0627\u064B \u062B\u0627\u0646\u064A\u0627\u064B \u0635\u063A\u064A\u0631\u0627\u064B \xAB\u2248 \u2026\xBB \u0645\u0639 \u0627\u0644\u0633\u0639\u0631 \u0648\u0627\u0644\u0645\u0635\u062F\u0631 \u0648\u0627\u0644\u0648\u0642\u062A. \u0627\u0644\u0623\u0633\u0639\u0627\u0631 \u0645\u0646 Binance \u0623\u0648 OKX \u0623\u0648 \u0627\u0644\u0628\u0646\u0643 \u0627\u0644\u0645\u0631\u0643\u0632\u064A \u0627\u0644\u0623\u0648\u0631\u0648\u0628\u064A (Frankfurter)\u061B \u0627\u0644\u062A\u062D\u0648\u064A\u0644 \u062A\u0642\u0631\u064A\u0628\u064A\u060C \u0648\u0645\u0646\u0635\u062A\u0643 \u062A\u062D\u0633\u0628 \u0628\u0640 USDT. \u0644\u0627 \u062A\u064F\u0633\u062A\u062E\u062F\u0645 \u0623\u0633\u0639\u0627\u0631 \u0623\u0642\u062F\u0645 \u0645\u0646 24 \u0633\u0627\u0639\u0629.",
+      "es": "S\xED, solo para introducir y mostrar; todo se sigue calculando en USDT. 1) Elige \xABMi moneda\xBB junto al men\xFA de idioma o en \xABMis datos\xBB. 2) En la calculadora cambia \xABTama\xF1o de cuenta\xBB a tu moneda (USDT | EUR): el tama\xF1o de la posici\xF3n no cambia. 3) Pr\xE1ctica, Diario, revisi\xF3n semanal y calculadora Pro muestran una segunda l\xEDnea peque\xF1a \xAB\u2248 \u2026\xBB con tipo, fuente y hora. Los tipos vienen de Binance, OKX o el BCE (Frankfurter); la conversi\xF3n es aproximada, tu exchange calcula en USDT. No se usan tipos de m\xE1s de 24 h.",
+      "ru": "\u0414\u0430 \u2013 \u0442\u043E\u043B\u044C\u043A\u043E \u0434\u043B\u044F \u0432\u0432\u043E\u0434\u0430 \u0438 \u043E\u0442\u043E\u0431\u0440\u0430\u0436\u0435\u043D\u0438\u044F; \u0440\u0430\u0441\u0447\u0451\u0442 \u043F\u043E-\u043F\u0440\u0435\u0436\u043D\u0435\u043C\u0443 \u0432 USDT. 1) \u0412\u044B\u0431\u0435\u0440\u0438\u0442\u0435 \xAB\u041C\u043E\u044F \u0432\u0430\u043B\u044E\u0442\u0430\xBB \u0440\u044F\u0434\u043E\u043C \u0441 \u0432\u044B\u0431\u043E\u0440\u043E\u043C \u044F\u0437\u044B\u043A\u0430 \u0438\u043B\u0438 \u0432 \xAB\u041C\u043E\u0438 \u0434\u0430\u043D\u043D\u044B\u0435\xBB. 2) \u0412 \u043A\u0430\u043B\u044C\u043A\u0443\u043B\u044F\u0442\u043E\u0440\u0435 \u043F\u0435\u0440\u0435\u043A\u043B\u044E\u0447\u0438\u0442\u0435 \xAB\u0420\u0430\u0437\u043C\u0435\u0440 \u0441\u0447\u0451\u0442\u0430\xBB \u043D\u0430 \u0441\u0432\u043E\u044E \u0432\u0430\u043B\u044E\u0442\u0443 (USDT | RUB) \u2013 \u0440\u0430\u0437\u043C\u0435\u0440 \u043F\u043E\u0437\u0438\u0446\u0438\u0438 \u043D\u0435 \u043C\u0435\u043D\u044F\u0435\u0442\u0441\u044F. 3) \u041F\u0440\u0430\u043A\u0442\u0438\u043A\u0430, \u0436\u0443\u0440\u043D\u0430\u043B, \u0438\u0442\u043E\u0433\u0438 \u043D\u0435\u0434\u0435\u043B\u0438 \u0438 Pro-\u043A\u0430\u043B\u044C\u043A\u0443\u043B\u044F\u0442\u043E\u0440 \u043F\u043E\u043A\u0430\u0437\u044B\u0432\u0430\u044E\u0442 \u043D\u0435\u0431\u043E\u043B\u044C\u0448\u0443\u044E \u0432\u0442\u043E\u0440\u0443\u044E \u0441\u0442\u0440\u043E\u043A\u0443 \xAB\u2248 \u2026\xBB \u0441 \u043A\u0443\u0440\u0441\u043E\u043C, \u0438\u0441\u0442\u043E\u0447\u043D\u0438\u043A\u043E\u043C \u0438 \u0432\u0440\u0435\u043C\u0435\u043D\u0435\u043C. \u041A\u0443\u0440\u0441\u044B \u0431\u0435\u0440\u0443\u0442\u0441\u044F \u0441 Binance, OKX \u0438\u043B\u0438 \u0415\u0426\u0411 (Frankfurter); \u043F\u0435\u0440\u0435\u0441\u0447\u0451\u0442 \u043F\u0440\u0438\u0431\u043B\u0438\u0437\u0438\u0442\u0435\u043B\u044C\u043D\u044B\u0439, \u0431\u0438\u0440\u0436\u0430 \u0441\u0447\u0438\u0442\u0430\u0435\u0442 \u0432 USDT. \u041A\u0443\u0440\u0441\u044B \u0441\u0442\u0430\u0440\u0448\u0435 24 \u0447 \u043D\u0435 \u0438\u0441\u043F\u043E\u043B\u044C\u0437\u0443\u044E\u0442\u0441\u044F.",
+      "pt": "Sim \u2013 s\xF3 para digitar e exibir; tudo continua calculado em USDT. 1) Escolha \xABMinha moeda\xBB ao lado do menu de idioma ou em \xABMeus dados\xBB. 2) Na calculadora mude \xABTamanho da conta\xBB para sua moeda (USDT | BRL) \u2013 o tamanho da posi\xE7\xE3o n\xE3o muda. 3) Pr\xE1tica, Di\xE1rio, revis\xE3o semanal e calculadora Pro mostram uma segunda linha pequena \xAB\u2248 \u2026\xBB com cota\xE7\xE3o, fonte e hora. As cota\xE7\xF5es v\xEAm da Binance, OKX ou BCE (Frankfurter); a convers\xE3o \xE9 aproximada, sua corretora calcula em USDT. Cota\xE7\xF5es com mais de 24 h n\xE3o s\xE3o usadas."
+    },
+    "keywords": {
+      "en": [
+        "currency",
+        "my currency",
+        "euro",
+        "lira",
+        "try",
+        "eur",
+        "exchange rate",
+        "convert",
+        "local currency",
+        "gold gram"
+      ],
+      "de": [
+        "w\xE4hrung",
+        "meine w\xE4hrung",
+        "euro",
+        "lira",
+        "wechselkurs",
+        "umrechnen",
+        "umrechnung",
+        "gramm gold"
+      ],
+      "tr": [
+        "para birimi",
+        "para birimim",
+        "lira",
+        "tl",
+        "kur",
+        "d\xF6viz",
+        "\xE7evir",
+        "gram alt\u0131n"
+      ],
+      "ar": [
+        "\u0639\u0645\u0644\u0629",
+        "\u0639\u0645\u0644\u062A\u064A",
+        "\u0633\u0639\u0631 \u0627\u0644\u0635\u0631\u0641",
+        "\u062A\u062D\u0648\u064A\u0644",
+        "\u062F\u0631\u0647\u0645",
+        "\u063A\u0631\u0627\u0645 \u0630\u0647\u0628"
+      ],
+      "es": [
+        "moneda",
+        "mi moneda",
+        "euro",
+        "tipo de cambio",
+        "convertir",
+        "gramo de oro"
+      ],
+      "ru": [
+        "\u0432\u0430\u043B\u044E\u0442\u0430",
+        "\u043C\u043E\u044F \u0432\u0430\u043B\u044E\u0442\u0430",
+        "\u0440\u0443\u0431\u043B\u044C",
+        "\u043A\u0443\u0440\u0441",
+        "\u043F\u0435\u0440\u0435\u0441\u0447\u0451\u0442",
+        "\u0433\u0440\u0430\u043C\u043C \u0437\u043E\u043B\u043E\u0442\u0430"
+      ],
+      "pt": [
+        "moeda",
+        "minha moeda",
+        "real",
+        "c\xE2mbio",
+        "cota\xE7\xE3o",
+        "converter",
+        "grama de ouro"
+      ]
+    },
+    "link": {
+      "path": "/#my-data",
+      "label": {
+        "en": "Choose my currency",
+        "de": "Meine W\xE4hrung w\xE4hlen",
+        "tr": "Para birimimi se\xE7",
+        "ar": "\u0627\u062E\u062A\u0631 \u0639\u0645\u0644\u062A\u064A",
+        "es": "Elegir mi moneda",
+        "ru": "\u0412\u044B\u0431\u0440\u0430\u0442\u044C \u0432\u0430\u043B\u044E\u0442\u0443",
+        "pt": "Escolher minha moeda"
+      }
+    },
+    "related": [
+      "my-data",
+      "position-size"
+    ]
   }
 ];

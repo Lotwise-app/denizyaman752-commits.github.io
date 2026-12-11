@@ -84,6 +84,7 @@ header{border-bottom:1px solid var(--line);background:linear-gradient(180deg,#0E
 .statcards{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin-bottom:14px}
 .statcards .card{padding:12px}
 .statcards .v{font-size:20px;font-weight:700;margin-top:4px}
+.statcards .fxstat{grid-column:1/-1}
 #equityCurve{width:100%;height:220px;display:block;background:var(--bg);border-radius:10px;border:1px solid var(--line)}
 .section{margin-top:18px}
 .section h2{font-size:17px;margin:0 0 8px}
@@ -268,7 +269,8 @@ footer a{color:var(--ink)}
 <footer>
   <div class="wrap">
     <div data-i18n="disclaimer">Os dados do diário ficam neste navegador (localStorage). Exporte backups com frequência. O Safari pode apagar dados após 7 dias — adicione o Lotwise à Tela de Início.</div>
-    <div>Lotwise v2.1.0 · <a href="../" data-i18n="navCalc">Calculadora</a> · <a href="../trade/" data-i18n="navTrade">Prática</a> · <a href="../journal/" data-i18n="navJournal">Diário</a> · <a href="../learn/" data-i18n="navLearn">Aprender</a> · <a href="../markets/" data-i18n="navMarkets">Mercados hoje</a> · <a href="../news/" data-i18n="navNews">Notícias</a> · <a href="../pro/" data-i18n="navPro">Dados Pro</a> · <a href="../teacher/" data-i18n="navTeacher">Para professores</a> · <a href="../kontakt/" data-i18n="navContact">Contato</a> · <a href="../datenschutz/" data-i18n="navPrivacy">Privacidade</a> · <a href="https://github.com/denizyaman752-commits/trading-companion">GitHub</a> · <a href="https://github.com/denizyaman752-commits/trading-companion/issues" data-i18n="bug">Reportar um bug</a> · <a href="https://github.com/Lotwise-app/lotwise-app.github.io/issues/new?template=translation.yml" data-i18n="reportTranslation">Reportar problema de tradução</a></div>
+    <div>Lotwise v2.2.0 · <a href="../" data-i18n="navCalc">Calculadora</a> · <a href="../trade/" data-i18n="navTrade">Prática</a> · <a href="../journal/" data-i18n="navJournal">Diário</a> · <a href="../learn/" data-i18n="navLearn">Aprender</a> · <a href="../markets/" data-i18n="navMarkets">Mercados hoje</a> · <a href="../news/" data-i18n="navNews">Notícias</a> · <a href="../pro/" data-i18n="navPro">Dados Pro</a> · <a href="../teacher/" data-i18n="navTeacher">Para professores</a> · <a href="../kontakt/" data-i18n="navContact">Contato</a> · <a href="../datenschutz/" data-i18n="navPrivacy">Privacidade</a> · <a href="https://github.com/denizyaman752-commits/trading-companion">GitHub</a> · <a href="https://github.com/denizyaman752-commits/trading-companion/issues" data-i18n="bug">Reportar um bug</a> · <a href="https://github.com/Lotwise-app/lotwise-app.github.io/issues/new?template=translation.yml" data-i18n="reportTranslation">Reportar problema de tradução</a></div>
+    <div>Lotwise v1.10.0 · <a href="../" data-i18n="navCalc">Calculadora</a> · <a href="../trade/" data-i18n="navTrade">Prática</a> · <a href="../journal/" data-i18n="navJournal">Diário</a> · <a href="../learn/" data-i18n="navLearn">Aprender</a> · <a href="../markets/" data-i18n="navMarkets">Mercados hoje</a> · <a href="../news/" data-i18n="navNews">Notícias</a> · <a href="../teacher/" data-i18n="navTeacher">Para professores</a> · <a href="../kontakt/" data-i18n="navContact">Contato</a> · <a href="../datenschutz/" data-i18n="navPrivacy">Privacidade</a> · <a href="https://github.com/denizyaman752-commits/trading-companion">GitHub</a> · <a href="https://github.com/denizyaman752-commits/trading-companion/issues" data-i18n="bug">Reportar um bug</a> · <a href="https://github.com/Lotwise-app/lotwise-app.github.io/issues/new?template=translation.yml" data-i18n="reportTranslation">Reportar problema de tradução</a></div>
   </div>
 </footer>
 
@@ -276,9 +278,10 @@ footer a{color:var(--ink)}
 <script src="../../paper.js?v=e92fc704"></script>
 <script src="../../migrate.js?v=76c3bda3"></script>
 <script src="../../journal.js?v=9e6e2c1b"></script>
-<script src="/lotwise-guide-i18n.js?v=7c0a9bdd"></script>
+<script src="/lotwise-guide-i18n.js?v=ac8efbe8"></script>
 <script src="/lotwise-guide-core.js?v=966dea32"></script>
 <script src="/search-data.js?v=13952a45"></script>
+<script src="../../lotwise-currency.js?v=4aed8a72"></script>
 <script>
 {
   let fmt2 = function(x, p) {
@@ -293,6 +296,8 @@ footer a{color:var(--ink)}
     return (neg ? "\u2212" : "") + i + (f ? dp + f : "");
   }, v2 = function(id) {
     return ($(id).value || "").trim().replace(",", ".");
+  }, fxSub2 = function(x) {
+    return FX && x !== null && x !== void 0 && x !== "" ? FX.subHtml(x) : "";
   }, setupLabel2 = function(id) {
     return Journal.setupName(store, id, t);
   }, fillSetupSelect2 = function(prefer) {
@@ -463,15 +468,16 @@ footer a{color:var(--ink)}
       }
       const m = Journal.computeMetrics(f);
       let html = "";
-      const row = (a, b) => '<div class="row"><span>'.concat(esc(a), '</span><span class="num">').concat(esc(b), "</span></div>");
-      html += row(t("riskUsdt"), fmt2(m.riskUsdt, 4) + " USDT");
+      const row = (a, b, fx) => '<div class="row"><span>'.concat(esc(a), '</span><span class="num">').concat(esc(b)).concat(fx || "", "</span></div>");
+      html += row(t("riskUsdt"), fmt2(m.riskUsdt, 4) + " USDT", fxSub2(m.riskUsdt));
       if (m.riskPercent != null) html += row(t("riskPct"), fmt2(m.riskPercent, 3) + " %");
       if (m.plannedRR != null) html += row(t("plannedRR"), "1 : " + fmt2(m.plannedRR, 2));
       if (m.plannedNetRR != null) html += row(t("plannedNetRR"), "1 : " + fmt2(m.plannedNetRR, 2));
-      if (m.resultUsdt != null) html += row(t("resultUsdt"), fmt2(m.resultUsdt, 4) + " USDT");
+      if (m.resultUsdt != null) html += row(t("resultUsdt"), fmt2(m.resultUsdt, 4) + " USDT", fxSub2(m.resultUsdt));
       if (m.resultR != null) html += row(t("resultR"), fmt2(m.resultR, 2) + " R");
       if (m.liq != null) html += row(t("liq"), fmt2(m.liq, 4));
       if (m.liqBeforeSl) html += '<p class="warn" role="alert">'.concat(esc(t("liqWarn")), "</p>");
+      if (FX && FX.active()) html += FX.rateHtml();
       box.innerHTML = html;
     } catch (e) {
       box.innerHTML = '<div class="err">'.concat(esc(t(e && e.message) !== e.message ? t(e.message) : t("invalid")), "</div>");
@@ -604,8 +610,14 @@ footer a{color:var(--ink)}
     if (!w.trades) {
       h += '<div class="lwg-empty"><p>'.concat(esc(lwgT("emReview")), '</p><div class="lwg-row"><button type="button" class="btn primary" data-lwg-first="1">').concat(esc(lwgT("emJournalBtn")), "</button>") + (store.trades.length ? "" : '<button type="button" class="btn" data-lwg-sample="1">'.concat(esc(lwgT("sampleLoad")), "</button>")) + "</div></div>";
     } else {
+      const wkEnd = G.addDays(reviewWeek, 7);
+      const wkList = store.trades.filter((tr) => {
+        const ms = Date.parse(tr.openedAt);
+        return isFinite(ms) && ms >= reviewWeek && ms < wkEnd && tr.resultUsdt != null && tr.resultUsdt !== "";
+      });
+      const wkUsdt = wkList.length ? wkList.reduce((acc, tr) => acc.add(D(tr.resultUsdt)), D("0")) : null;
       const breaks = Object.keys(w.breakCounts).map((id) => esc(rbName(id)) + " \xD7" + w.breakCounts[id] + " " + learnLink2(G.BREAK_CHAPTER[id])).join("<br>");
-      h += '<div class="lwg-kv">' + "<div><span>".concat(esc(lwgT("wrTrades")), '</span><b class="num">').concat(w.trades, "</b></div>") + "<div><span>".concat(esc(lwgT("wrR")), '</span><b class="num ').concat(w.sumR < 0 ? "neg" : "pos", '">').concat(esc(signR2(w.sumR)), " R</b></div>") + "<div><span>".concat(esc(lwgT("wrBreaks")), '</span><b class="num">').concat(w.breaks, "</b>").concat(breaks ? "<small>".concat(breaks, "</small>") : "", "</div>") + "<div><span>".concat(esc(lwgT("wrBest")), "</span><b>").concat(trLine(w.best), "</b></div>") + "<div><span>".concat(esc(lwgT("wrWorst")), "</span><b>").concat(trLine(w.worst), "</b></div>") + "<div><span>".concat(esc(lwgT("wrLimits")), '</span><b class="num">').concat(esc(lwgT("wrLimitsVal", { k: w.daysKept, d: w.days })), "</b><small>").concat(esc(lwgT("wrLimitsNote")), "</small></div>") + "</div>";
+      h += '<div class="lwg-kv">' + "<div><span>".concat(esc(lwgT("wrTrades")), '</span><b class="num">').concat(w.trades, "</b></div>") + "<div><span>".concat(esc(lwgT("wrR")), '</span><b class="num ').concat(w.sumR < 0 ? "neg" : "pos", '">').concat(esc(signR2(w.sumR)), " R</b></div>") + (wkUsdt !== null ? '<div data-wr="usdt"><span>'.concat(esc(t("resultUsdt")), '</span><b class="num ').concat(wkUsdt.lt(D("0")) ? "neg" : "pos", '">').concat(esc(fmt2(wkUsdt.toPlain(), 2)), " USDT</b>").concat(fxSub2(wkUsdt.toPlain()), "</div>") : "") + "<div><span>".concat(esc(lwgT("wrBreaks")), '</span><b class="num">').concat(w.breaks, "</b>").concat(breaks ? "<small>".concat(breaks, "</small>") : "", "</div>") + "<div><span>".concat(esc(lwgT("wrBest")), "</span><b>").concat(trLine(w.best), "</b></div>") + "<div><span>".concat(esc(lwgT("wrWorst")), "</span><b>").concat(trLine(w.worst), "</b></div>") + "<div><span>".concat(esc(lwgT("wrLimits")), '</span><b class="num">').concat(esc(lwgT("wrLimitsVal", { k: w.daysKept, d: w.days })), "</b><small>").concat(esc(lwgT("wrLimitsNote")), "</small></div>") + "</div>" + (wkUsdt !== null && FX && FX.active() ? FX.rateHtml() : "");
     }
     const saved = store.reviews && store.reviews[w.key] && store.reviews[w.key].take || "";
     h += '<label class="f lwg-take"><span>'.concat(esc(lwgT("wrTake")), '</span><textarea id="wrTake" maxlength="1000" placeholder="').concat(esc(lwgT("wrTakePh")), '">').concat(esc(saved), "</textarea></label>") + '<div class="lwg-row"><button type="button" class="btn primary" id="wrSave">'.concat(esc(lwgT("wrSave")), '</button><span id="wrMsg" class="lwg-muted" aria-live="polite"></span></div>');
@@ -899,12 +911,12 @@ footer a{color:var(--ink)}
       [t("trades"), st.trades],
       [t("winRate"), st.winRate == null ? "\u2013" : fmt2(st.winRate, 1) + " %"],
       [t("avgR"), st.avgR == null ? "\u2013" : fmt2(st.avgR, 2)],
-      [t("expectancy"), st.expectancy == null ? "\u2013" : fmt2(st.expectancy, 2)],
+      [t("expectancy"), st.expectancy == null ? "\u2013" : fmt2(st.expectancy, 2), st.expectancy == null ? "" : fxSub2(st.expectancy), "avg"],
       [t("pf"), st.profitFactor == null ? "\u2013" : fmt2(st.profitFactor, 2)],
       [t("maxDd"), st.maxDrawdown == null ? "\u2013" : fmt2(st.maxDrawdown, 1) + " %"],
-      [t("total"), fmt2(st.total, 2) + " USDT"]
+      [t("total"), fmt2(st.total, 2) + " USDT", fxSub2(st.total), "total"]
     ];
-    $("#statCards").innerHTML = cards.map(([k, v3]) => '<div class="card"><div style="color:var(--muted);font-size:13px">'.concat(esc(k), '</div><div class="v num">').concat(esc(String(v3)), "</div></div>")).join("");
+    $("#statCards").innerHTML = cards.map(([k, v3, fx, id]) => '<div class="card"'.concat(id ? ' data-stat="'.concat(id, '"') : "", '><div style="color:var(--muted);font-size:13px">').concat(esc(k), '</div><div class="v num">').concat(esc(String(v3)), "</div>").concat(fx || "", "</div>")).join("") + (FX && FX.active() ? '<div class="fxstat">'.concat(FX.rateHtml(), "</div>") : "");
     drawEquity2(st.equityCurve);
     const breaks = Journal.allRuleBreakCosts(list);
     $("#breakStats").innerHTML = breaks.length ? breaks.map((b) => {
@@ -955,7 +967,7 @@ footer a{color:var(--ink)}
       msg.textContent = t("backupOk");
     }
   };
-  var fmt = fmt2, v = v2, setupLabel = setupLabel2, fillSetupSelect = fillSetupSelect2, fillStatic = fillStatic2, renderCustomSetupSettings = renderCustomSetupSettings2, setupLearnHref = setupLearnHref2, syncSetupLearn = syncSetupLearn2, onSetupChange = onSetupChange2, applyLang = applyLang2, collectForm = collectForm2, renderMetrics = renderMetrics2, persist = persist2, chapterTitle = chapterTitle2, learnLink = learnLink2, signR = signR2, leaveSample = leaveSample2, removeSampleData = removeSampleData2, loadSampleData = loadSampleData2, renderSampleBanner = renderSampleBanner2, emptyBox = emptyBox2, wireEmpty = wireEmpty2, shown = shown2, renderFilters = renderFilters2, renderInsights = renderInsights2, renderReview = renderReview2, applyDraft = applyDraft2, showSaveOk = showSaveOk2, saveTrade = saveTrade2, restoreEquityField = restoreEquityField2, persistEquityField = persistEquityField2, resetForm = resetForm2, loadTrade = loadTrade2, renderList = renderList2, drawEquity = drawEquity2, tableHTML = tableHTML2, renderStats = renderStats2, updateBackupBanner = updateBackupBanner2, download = download2;
+  var fmt = fmt2, v = v2, fxSub = fxSub2, setupLabel = setupLabel2, fillSetupSelect = fillSetupSelect2, fillStatic = fillStatic2, renderCustomSetupSettings = renderCustomSetupSettings2, setupLearnHref = setupLearnHref2, syncSetupLearn = syncSetupLearn2, onSetupChange = onSetupChange2, applyLang = applyLang2, collectForm = collectForm2, renderMetrics = renderMetrics2, persist = persist2, chapterTitle = chapterTitle2, learnLink = learnLink2, signR = signR2, leaveSample = leaveSample2, removeSampleData = removeSampleData2, loadSampleData = loadSampleData2, renderSampleBanner = renderSampleBanner2, emptyBox = emptyBox2, wireEmpty = wireEmpty2, shown = shown2, renderFilters = renderFilters2, renderInsights = renderInsights2, renderReview = renderReview2, applyDraft = applyDraft2, showSaveOk = showSaveOk2, saveTrade = saveTrade2, restoreEquityField = restoreEquityField2, persistEquityField = persistEquityField2, resetForm = resetForm2, loadTrade = loadTrade2, renderList = renderList2, drawEquity = drawEquity2, tableHTML = tableHTML2, renderStats = renderStats2, updateBackupBanner = updateBackupBanner2, download = download2;
   const T = {
     en: {
       navNews: "News",
@@ -2059,6 +2071,7 @@ footer a{color:var(--ink)}
   const $ = (s) => document.querySelector(s);
   const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
   const t = (k) => T[lang][k] !== void 0 ? T[lang][k] : T.en[k] !== void 0 ? T.en[k] : k;
+  const FX = typeof LotwiseCurrency !== "undefined" ? LotwiseCurrency : null;
   let saveMsgTimer = null, setupPrev = "sweep_choch";
   const SETUP_NEW = "__custom_new__";
   window.lwgJournalReload = function() {
@@ -2171,6 +2184,14 @@ footer a{color:var(--ink)}
   applyLang2();
   restoreEquityField2();
   applyDraft2();
+  if (FX) FX.onChange(() => {
+    renderMetrics2();
+    renderStats2();
+    const ta = $("#wrTake"), typed = ta ? ta.value : null, focused = ta && document.activeElement === ta;
+    if (focused) return;
+    renderReview2();
+    if (typed !== null && $("#wrTake")) $("#wrTake").value = typed;
+  });
 }
 </script>
 <script src="../../pro-i18n.js?v=da4dbdc2"></script>
@@ -2191,9 +2212,9 @@ if (/^#(pro|stats|review|list|guide)$/.test(location.hash)) {
 <script src="../../lotwise-native.js?v=476421c7"></script>
 
 <script src="../../lotwise-config.js?v=f416a5ed"></script>
-<script src="../../help-data.js?v=8c5fa996"></script>
+<script src="../../help-data.js?v=e1142f24"></script>
 <script src="../../lotwise-chat.js?v=849deb95"></script>
 <script src="../../lotwise-help.js?v=dc5b7e21"></script>
-<script src="/lotwise-guide.js?v=c8bc531b"></script>
+<script src="/lotwise-guide.js?v=a88d311c"></script>
 </body>
 </html>

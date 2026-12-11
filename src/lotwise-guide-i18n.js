@@ -26,7 +26,7 @@ var LOTWISE_GUIDE_I18N = {
     tourBtn: "How it works", tourOffer: "New here? A short tour shows how this page works.", tourStart: "Start tour", tourNo: "No thanks",
     next: "Next", back: "Back", end: "End tour", finish: "Finish", stepOf: "Step {n} of {m}",
     tc1h: "Side and market", tc1p: "Pick LONG or SHORT and your market. Example values are filled in – replace them with your own trade.",
-    tc2h: "Risk and prices", tc2p: "Enter account size, risk per trade (% or USDT), entry and stop-loss. The stop goes where your idea is wrong.",
+    tc2h: "Risk and prices", tc2p: "Enter account size, risk per trade (% or USDT), entry and stop-loss. The stop goes where your idea is wrong. Tip: with “My currency” you can type account size and risk in your own currency (switch USDT | EUR); Lotwise still calculates in USDT.",
     tc3h: "Position size", tc3p: "Read the size here: if the stop is hit, you lose about your risk – fees and slippage included.",
     tc4h: "Take it further", tc4p: "“Open in Practice” takes the values to a virtual trade. “Add to journal” saves them as a planned trade.",
     tc5h: "Pro tools", tc5p: "Several take-profits, scaled entries, an ATR stop helper and the risk of all open positions.",
@@ -123,7 +123,7 @@ var LOTWISE_GUIDE_I18N = {
     f_csvImport: "CSV import from Binance, Bybit, OKX", f_funding: "Funding comparison", f_oi: "Open interest", f_corr: "Correlation matrix",
     f_calendar: "US economic calendar", f_sessions: "Trading sessions", f_teacherTask: "Create a task for students", f_teacherReview: "Review student results",
     f_plan: "Trading plan template", f_lexicon: "Lexicon A–Z", f_tours: "Guided tour “How it works”", f_myData: "My data: backup and import",
-    f_sample: "Sample data", f_checklist: "First steps checklist"
+    f_sample: "Sample data", f_checklist: "First steps checklist", f_currency: "My currency (display and input)"
   },
   de: {
     searchBtn: "Suche", searchTitle: "Lotwise durchsuchen", searchPh: "Seiten, Funktionen, Lernkapitel, Lexikon…",
@@ -150,7 +150,7 @@ var LOTWISE_GUIDE_I18N = {
     tourBtn: "So funktioniert’s", tourOffer: "Neu hier? Eine kurze Tour zeigt, wie diese Seite funktioniert.", tourStart: "Tour starten", tourNo: "Nein, danke",
     next: "Weiter", back: "Zurück", end: "Tour beenden", finish: "Fertig", stepOf: "Schritt {n} von {m}",
     tc1h: "Richtung und Markt", tc1p: "Wähle LONG oder SHORT und deinen Markt. Beispielwerte sind eingetragen – ersetze sie durch deinen Trade.",
-    tc2h: "Risiko und Preise", tc2p: "Trag Kontogröße, Risiko pro Trade (% oder USDT), Entry und Stop-Loss ein. Der Stop gehört dorthin, wo deine Idee falsch ist.",
+    tc2h: "Risiko und Preise", tc2p: "Trag Kontogröße, Risiko pro Trade (% oder USDT), Entry und Stop-Loss ein. Der Stop gehört dorthin, wo deine Idee falsch ist. Tipp: Mit „Meine Währung“ gibst du Kontogröße und Risiko in deiner Währung ein (Umschalter USDT | EUR); gerechnet wird weiter in USDT.",
     tc3h: "Positionsgröße", tc3p: "Hier liest du die Größe ab: Wird der Stop ausgelöst, verlierst du etwa dein Risiko – inklusive Gebühren und Slippage.",
     tc4h: "Weitermachen", tc4p: "„Im Üben öffnen“ nimmt die Werte in einen virtuellen Trade mit. „Ins Journal“ speichert sie als geplanten Trade.",
     tc5h: "Pro-Werkzeuge", tc5p: "Mehrere Take-Profits, gestaffelte Einstiege, ATR-Stop-Hilfe und das Risiko aller offenen Positionen.",
@@ -247,7 +247,7 @@ var LOTWISE_GUIDE_I18N = {
     f_csvImport: "CSV-Import von Binance, Bybit, OKX", f_funding: "Funding-Vergleich", f_oi: "Open Interest", f_corr: "Korrelations-Matrix",
     f_calendar: "US-Wirtschaftskalender", f_sessions: "Handelssitzungen (Sessions)", f_teacherTask: "Aufgabe für Schüler erstellen", f_teacherReview: "Ergebnisse der Schüler auswerten",
     f_plan: "Vorlage Trading-Plan", f_lexicon: "Lexikon A–Z", f_tours: "Geführte Tour „So funktioniert’s“", f_myData: "Meine Daten: Sicherung und Import",
-    f_sample: "Beispieldaten", f_checklist: "Checkliste erste Schritte"
+    f_sample: "Beispieldaten", f_checklist: "Checkliste erste Schritte", f_currency: "Meine Währung (Anzeige und Eingabe)"
   },
   tr: {
     searchBtn: "Ara", searchTitle: "Lotwise içinde ara", searchPh: "Sayfalar, özellikler, ders bölümleri, sözlük…",
@@ -274,7 +274,7 @@ var LOTWISE_GUIDE_I18N = {
     tourBtn: "Nasıl çalışır", tourOffer: "Yeni misiniz? Kısa bir tur bu sayfanın nasıl çalıştığını gösterir.", tourStart: "Turu başlat", tourNo: "Hayır, teşekkürler",
     next: "İleri", back: "Geri", end: "Turu bitir", finish: "Bitir", stepOf: "Adım {n} / {m}",
     tc1h: "Yön ve piyasa", tc1p: "LONG veya SHORT ve piyasanızı seçin. Örnek değerler girili – kendi işleminizle değiştirin.",
-    tc2h: "Risk ve fiyatlar", tc2p: "Hesap büyüklüğü, işlem başına risk (% veya USDT), giriş ve stop-loss girin. Stop, fikrinizin yanlış olduğu yere konur.",
+    tc2h: "Risk ve fiyatlar", tc2p: "Hesap büyüklüğü, işlem başına risk (% veya USDT), giriş ve stop-loss girin. Stop, fikrinizin yanlış olduğu yere konur. İpucu: “Para birimim” ile hesap büyüklüğünü ve riski kendi para biriminizde girebilirsiniz (USDT | TRY düğmesi); Lotwise yine USDT ile hesaplar.",
     tc3h: "Pozisyon büyüklüğü", tc3p: "Büyüklüğü burada okuyun: stop çalışırsa yaklaşık riskiniz kadar kaybedersiniz – komisyon ve kayma dahil.",
     tc4h: "Devam edin", tc4p: "“Pratikte aç” değerleri sanal bir işleme taşır. “Günlüğe ekle” onları planlanan işlem olarak kaydeder.",
     tc5h: "Pro araçlar", tc5p: "Birden çok take-profit, kademeli girişler, ATR stop yardımcısı ve tüm açık pozisyonların riski.",
@@ -371,7 +371,7 @@ var LOTWISE_GUIDE_I18N = {
     f_csvImport: "Binance, Bybit, OKX'ten CSV içe aktarma", f_funding: "Funding karşılaştırması", f_oi: "Open interest", f_corr: "Korelasyon matrisi",
     f_calendar: "ABD ekonomik takvimi", f_sessions: "İşlem seansları", f_teacherTask: "Öğrenciler için görev oluştur", f_teacherReview: "Öğrenci sonuçlarını değerlendir",
     f_plan: "Trading planı şablonu", f_lexicon: "Sözlük A–Z", f_tours: "Rehberli tur “Nasıl çalışır”", f_myData: "Verilerim: yedek ve içe aktarma",
-    f_sample: "Örnek veriler", f_checklist: "İlk adımlar listesi"
+    f_sample: "Örnek veriler", f_checklist: "İlk adımlar listesi", f_currency: "Para birimim (gösterim ve giriş)"
   },
   ar: {
     searchBtn: "بحث", searchTitle: "البحث في Lotwise", searchPh: "الصفحات والميزات وفصول التعلّم والمعجم…",
@@ -398,7 +398,7 @@ var LOTWISE_GUIDE_I18N = {
     tourBtn: "كيف يعمل", tourOffer: "جديد هنا؟ جولة قصيرة تُريك كيف تعمل هذه الصفحة.", tourStart: "ابدأ الجولة", tourNo: "لا، شكرًا",
     next: "التالي", back: "السابق", end: "إنهاء الجولة", finish: "إنهاء", stepOf: "الخطوة {n} من {m}",
     tc1h: "الاتجاه والسوق", tc1p: "اختر LONG أو SHORT وسوقك. القيم الموجودة أمثلة – استبدلها بصفقتك.",
-    tc2h: "المخاطرة والأسعار", tc2p: "أدخل حجم الحساب والمخاطرة لكل صفقة (% أو USDT) والدخول ووقف الخسارة. يوضع الوقف حيث تصبح فكرتك خاطئة.",
+    tc2h: "المخاطرة والأسعار", tc2p: "أدخل حجم الحساب والمخاطرة لكل صفقة (% أو USDT) والدخول ووقف الخسارة. يوضع الوقف حيث تصبح فكرتك خاطئة. نصيحة: مع «عملتي» يمكنك إدخال حجم الحساب والمخاطرة بعملتك (مفتاح USDT | AED)؛ ويبقى الحساب بـ USDT.",
     tc3h: "حجم المركز", tc3p: "اقرأ الحجم هنا: إذا ضُرب الوقف تخسر تقريبًا مقدار مخاطرتك – مع الرسوم والانزلاق.",
     tc4h: "تابع", tc4p: "«افتح في التدريب» ينقل القيم إلى صفقة افتراضية. «أضف إلى اليومية» يحفظها كصفقة مخطّطة.",
     tc5h: "أدوات Pro", tc5p: "عدة أهداف ربح ودخول متدرّج ومساعد وقف ATR ومخاطرة كل المراكز المفتوحة.",
@@ -495,7 +495,7 @@ var LOTWISE_GUIDE_I18N = {
     f_csvImport: "استيراد CSV من Binance وBybit وOKX", f_funding: "مقارنة التمويل", f_oi: "الفائدة المفتوحة (Open Interest)", f_corr: "مصفوفة الارتباط",
     f_calendar: "التقويم الاقتصادي الأمريكي", f_sessions: "جلسات التداول", f_teacherTask: "أنشئ مهمة للطلاب", f_teacherReview: "راجع نتائج الطلاب",
     f_plan: "قالب خطة التداول", f_lexicon: "المعجم أ–ي", f_tours: "جولة إرشادية «كيف يعمل»", f_myData: "بياناتي: نسخ احتياطي واستيراد",
-    f_sample: "بيانات تجريبية", f_checklist: "قائمة الخطوات الأولى"
+    f_sample: "بيانات تجريبية", f_checklist: "قائمة الخطوات الأولى", f_currency: "عملتي (العرض والإدخال)"
   },
   es: {
     searchBtn: "Buscar", searchTitle: "Buscar en Lotwise", searchPh: "Páginas, funciones, capítulos de Aprender, léxico…",
@@ -522,7 +522,7 @@ var LOTWISE_GUIDE_I18N = {
     tourBtn: "Cómo funciona", tourOffer: "¿Eres nuevo? Un tour corto muestra cómo funciona esta página.", tourStart: "Empezar tour", tourNo: "No, gracias",
     next: "Siguiente", back: "Atrás", end: "Terminar tour", finish: "Listo", stepOf: "Paso {n} de {m}",
     tc1h: "Dirección y mercado", tc1p: "Elige LONG o SHORT y tu mercado. Hay valores de ejemplo – cámbialos por tu trade.",
-    tc2h: "Riesgo y precios", tc2p: "Introduce tamaño de cuenta, riesgo por trade (% o USDT), entrada y stop-loss. El stop va donde tu idea deja de ser válida.",
+    tc2h: "Riesgo y precios", tc2p: "Introduce tamaño de cuenta, riesgo por trade (% o USDT), entrada y stop-loss. El stop va donde tu idea deja de ser válida. Consejo: con «Mi moneda» puedes escribir tamaño de cuenta y riesgo en tu moneda (selector USDT | EUR); Lotwise sigue calculando en USDT.",
     tc3h: "Tamaño de posición", tc3p: "Aquí lees el tamaño: si salta el stop, pierdes más o menos tu riesgo – comisiones y deslizamiento incluidos.",
     tc4h: "Sigue adelante", tc4p: "«Abrir en Práctica» lleva los valores a un trade virtual. «Añadir al diario» los guarda como trade planificado.",
     tc5h: "Herramientas Pro", tc5p: "Varios take-profits, entradas escalonadas, ayuda de stop ATR y el riesgo de todas las posiciones abiertas.",
@@ -619,7 +619,7 @@ var LOTWISE_GUIDE_I18N = {
     f_csvImport: "Importar CSV de Binance, Bybit, OKX", f_funding: "Comparativa de funding", f_oi: "Open interest", f_corr: "Matriz de correlación",
     f_calendar: "Calendario económico de EE. UU.", f_sessions: "Sesiones de trading", f_teacherTask: "Crear una tarea para alumnos", f_teacherReview: "Revisar resultados de alumnos",
     f_plan: "Plantilla de plan de trading", f_lexicon: "Léxico A–Z", f_tours: "Tour guiado «Cómo funciona»", f_myData: "Mis datos: copia e importación",
-    f_sample: "Datos de ejemplo", f_checklist: "Lista de primeros pasos"
+    f_sample: "Datos de ejemplo", f_checklist: "Lista de primeros pasos", f_currency: "Mi moneda (mostrar e introducir)"
   },
   ru: {
     searchBtn: "Поиск", searchTitle: "Поиск по Lotwise", searchPh: "Страницы, функции, главы курса, словарь…",
@@ -646,7 +646,7 @@ var LOTWISE_GUIDE_I18N = {
     tourBtn: "Как это работает", tourOffer: "Вы здесь впервые? Короткий тур покажет, как устроена эта страница.", tourStart: "Начать тур", tourNo: "Нет, спасибо",
     next: "Далее", back: "Назад", end: "Завершить тур", finish: "Готово", stepOf: "Шаг {n} из {m}",
     tc1h: "Направление и рынок", tc1p: "Выберите LONG или SHORT и рынок. Подставлены примерные значения – замените их своей сделкой.",
-    tc2h: "Риск и цены", tc2p: "Введите размер счёта, риск на сделку (% или USDT), вход и стоп-лосс. Стоп ставится там, где ваша идея перестаёт работать.",
+    tc2h: "Риск и цены", tc2p: "Введите размер счёта, риск на сделку (% или USDT), вход и стоп-лосс. Стоп ставится там, где ваша идея перестаёт работать. Совет: с «Моя валюта» можно вводить размер счёта и риск в своей валюте (переключатель USDT | RUB); расчёт всё равно в USDT.",
     tc3h: "Размер позиции", tc3p: "Здесь виден размер: если сработает стоп, вы потеряете примерно свой риск – с комиссиями и проскальзыванием.",
     tc4h: "Дальше", tc4p: "«Открыть в практике» переносит значения в виртуальную сделку. «В журнал» сохраняет их как запланированную сделку.",
     tc5h: "Pro-инструменты", tc5p: "Несколько тейк-профитов, ступенчатый вход, помощник ATR-стопа и риск всех открытых позиций.",
@@ -743,7 +743,7 @@ var LOTWISE_GUIDE_I18N = {
     f_csvImport: "Импорт CSV из Binance, Bybit, OKX", f_funding: "Сравнение funding", f_oi: "Open interest", f_corr: "Матрица корреляции",
     f_calendar: "Экономический календарь США", f_sessions: "Торговые сессии", f_teacherTask: "Создать задание для учеников", f_teacherReview: "Разбор результатов учеников",
     f_plan: "Шаблон торгового плана", f_lexicon: "Словарь А–Я", f_tours: "Тур «Как это работает»", f_myData: "Мои данные: копия и импорт",
-    f_sample: "Пример данных", f_checklist: "Список первых шагов"
+    f_sample: "Пример данных", f_checklist: "Список первых шагов", f_currency: "Моя валюта (отображение и ввод)"
   },
   pt: {
     searchBtn: "Buscar", searchTitle: "Buscar no Lotwise", searchPh: "Páginas, funções, capítulos do Aprender, léxico…",
@@ -770,7 +770,7 @@ var LOTWISE_GUIDE_I18N = {
     tourBtn: "Como funciona", tourOffer: "Novo por aqui? Um tour curto mostra como esta página funciona.", tourStart: "Iniciar tour", tourNo: "Não, obrigado",
     next: "Próximo", back: "Voltar", end: "Encerrar tour", finish: "Concluir", stepOf: "Passo {n} de {m}",
     tc1h: "Direção e mercado", tc1p: "Escolha LONG ou SHORT e seu mercado. Há valores de exemplo – troque pelo seu trade.",
-    tc2h: "Risco e preços", tc2p: "Informe tamanho da conta, risco por trade (% ou USDT), entrada e stop-loss. O stop fica onde sua ideia deixa de valer.",
+    tc2h: "Risco e preços", tc2p: "Informe tamanho da conta, risco por trade (% ou USDT), entrada e stop-loss. O stop fica onde sua ideia deixa de valer. Dica: com «Minha moeda» você digita tamanho da conta e risco na sua moeda (botão USDT | BRL); o Lotwise continua calculando em USDT.",
     tc3h: "Tamanho da posição", tc3p: "Leia o tamanho aqui: se o stop for atingido, você perde mais ou menos o seu risco – taxas e slippage incluídos.",
     tc4h: "Siga em frente", tc4p: "“Abrir na Prática” leva os valores para um trade virtual. “Adicionar ao diário” salva como trade planejado.",
     tc5h: "Ferramentas Pro", tc5p: "Vários take-profits, entradas escalonadas, ajuda de stop ATR e o risco de todas as posições abertas.",
@@ -867,7 +867,7 @@ var LOTWISE_GUIDE_I18N = {
     f_csvImport: "Importar CSV da Binance, Bybit, OKX", f_funding: "Comparação de funding", f_oi: "Open interest", f_corr: "Matriz de correlação",
     f_calendar: "Calendário econômico dos EUA", f_sessions: "Sessões de trading", f_teacherTask: "Criar uma tarefa para alunos", f_teacherReview: "Revisar resultados dos alunos",
     f_plan: "Modelo de plano de trading", f_lexicon: "Léxico A–Z", f_tours: "Tour guiado “Como funciona”", f_myData: "Meus dados: backup e importação",
-    f_sample: "Dados de exemplo", f_checklist: "Lista de primeiros passos"
+    f_sample: "Dados de exemplo", f_checklist: "Lista de primeiros passos", f_currency: "Minha moeda (exibição e entrada)"
   }
 };
 function lwgLang() {

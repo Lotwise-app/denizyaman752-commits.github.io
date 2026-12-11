@@ -185,7 +185,11 @@ function loadHelp(lang, opts) {
     ["de", "Wochenrückblick", "weekly-review", "/de/journal/#review"],
     ["de", "Beispieldaten entfernen", "sample-data", "/de/journal/"],
     ["tr", "yedek", "my-data", "/tr/#my-data"],
-    ["de", "Backup auf neues Gerät", "my-data", "/de/#my-data"]
+    ["de", "Backup auf neues Gerät", "my-data", "/de/#my-data"],
+    ["en", "Can I see amounts in my own currency?", "own-currency", "/#my-data"],
+    ["de", "Beträge in Euro umrechnen", "own-currency", "/de/#my-data"],
+    ["tr", "para birimi TL", "own-currency", "/tr/#my-data"],
+    ["ar", "currency", "own-currency", "/ar/#my-data"]
   ];
   for (const [lang, q, id, href] of cases) {
     const ctx = loadHelp(lang);

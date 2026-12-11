@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * v1.10.0 own currency: exact round-trip, rounding, stale/off rates, gram conversion,
+ * v2.2.0 own currency: exact round-trip, rounding, stale/off rates, gram conversion,
  * default per language, source fallback order, sessionStorage cache + rate limit.
  * Runs against the built lotwise-currency.js (repo root, after npm run build).
  */
@@ -207,6 +207,35 @@ function fakeFetch(opts) {
   eq(FX.I18N.de.notice, "Umrechnung ist ungefähr; deine Börse rechnet in USDT.", "de notice text");
   eq(FX.I18N.de.gram, "Gramm Gold (rechnerisch aus XAU/USDT, nicht Juwelier-/Bankpreis)", "de gram label");
   eq(FX.I18N.de.pick, "Meine Währung", "de picker label");
+
+  // v2.1 one-file backup carries the currency settings
+  {
+    const G = require(path.join(root, "lotwise-guide-core.js"));
+    const keys = [];
+    const store = {};
+    const st = {
+      get length() { return keys.length; }, key: i => keys[i],
+      getItem: k => (k in store ? store[k] : null),
+      setItem: (k, v) => { if (!(k in store)) keys.push(k); store[k] = String(v); },
+      removeItem: k => { delete store[k]; const i = keys.indexOf(k); if (i >= 0) keys.splice(i, 1); }
+    };
+    st.setItem("lw_currency", "TRY"); st.setItem("lw_calc_input_cur", "fiat"); st.setItem("lw_fx_markets", "1"); st.setItem("lw_journal", "{\"trades\":[]}");
+    const b = G.collect(st, Date.UTC(2026, 11, 11), "2.2.0");
+    eq(b.keys.lw_currency, "TRY", "backup contains lw_currency");
+    eq(b.keys.lw_calc_input_cur, "fiat", "backup contains calculator input unit");
+    const keys2 = [], store2 = {};
+    const dst = {
+      get length() { return keys2.length; }, key: i => keys2[i],
+      getItem: k => (k in store2 ? store2[k] : null),
+      setItem: (k, v) => { if (!(k in store2)) keys2.push(k); store2[k] = String(v); },
+      removeItem: k => { delete store2[k]; const i = keys2.indexOf(k); if (i >= 0) keys2.splice(i, 1); }
+    };
+    dst.setItem("lw_currency", "EUR");
+    const r = G.restore(JSON.parse(JSON.stringify(b)), dst);
+    check(r.ok, "backup restore ok");
+    eq(dst.getItem("lw_currency"), "TRY", "restore brings back lw_currency");
+    eq(dst.getItem("lw_fx_markets"), "1", "restore brings back markets toggle");
+  }
 
   console.log(`${passed} passed, ${failed} failed`);
   process.exit(failed ? 1 : 0);
