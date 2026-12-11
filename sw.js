@@ -111,7 +111,9 @@ var PRECACHE = [
   "/img/icon-192.png",
   "/img/icon-512.png",
   "/img/icon-512-maskable.png",
-  "/img/apple-touch-icon.png"
+  "/img/apple-touch-icon.png",
+  "/img/favicon.svg",
+  "/img/favicon-32.png"
 ];
 var MARKET_HOSTS = [
   "fapi.binance.com",
