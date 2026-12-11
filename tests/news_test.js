@@ -229,6 +229,49 @@ check(
   check(picked.some((x) => x.sourceId === "world-gold-council" && /mining/i.test(x.title)), "selectItems prefers WGC research");
   check(picked.length <= 20, "selectItems respects max");
 }
+// Feed content is untrusted: only absolute http(s) links may survive the pipeline.
+{
+  const { isSafeLink } = await import(pathToFileURL(path.join(ROOT, "scripts/news/parse-rss.mjs")).href);
+  const now = new Date().toUTCString();
+  const hostile = `<rss><channel>
+<item><title>Bitcoin a</title><link>x&quot;&gt;&lt;img src=x onerror=alert(1)&gt;</link><pubDate>${now}</pubDate></item>
+<item><title>Bitcoin b</title><link>javascript:alert(1)</link><pubDate>${now}</pubDate></item>
+<item><title>Bitcoin c</title><link>data:text/html,&lt;script&gt;alert(1)&lt;/script&gt;</link><pubDate>${now}</pubDate></item>
+<item><title>Bitcoin d</title><link>https://example.com/ok</link><pubDate>${now}</pubDate></item>
+</channel></rss>`;
+  const got = parseFeed(hostile).map((r) => buildItem(r, { id: "t", name: "T", lang: "en" })).filter((it) => acceptNewsItem(it));
+  check(got.length === 1 && got[0].link === "https://example.com/ok", `hostile feed: only the https item survives (${JSON.stringify(got.map((x) => x.link))})`);
+  check(!acceptNewsItem({ title: "Bitcoin", link: "javascript:alert(1)", topics: ["btc"] }), "acceptNewsItem rejects javascript: links");
+  check(!isSafeLink('https://a.example/"><img src=x>'), "isSafeLink rejects quotes/brackets");
+  const stored = JSON.parse(fs.readFileSync(path.join(ROOT, "data", "news.json"), "utf8"));
+  const bad = (stored.items || []).filter((it) => !isSafeLink(it.link));
+  check(bad.length === 0, `data/news.json: every link is http(s) (${bad.length} bad)`);
+
+  globalThis.document = { documentElement: { getAttribute: () => "en" }, getElementById: () => null };
+  await import(pathToFileURL(path.join(ROOT, "news.js")).href);
+  const N = globalThis.LotwiseNews;
+  check(N.linkHtml({ title: "t", link: "javascript:alert(1)" }) === "<span>t</span>", "news.js: unsafe link rendered as text");
+  check(/^<a href="https:\/\/example\.com\/ok" /.test(N.linkHtml({ title: "t", link: "https://example.com/ok" })), "news.js: https link kept");
+  delete globalThis.document;
+}
+
+{
+  const V = await import(pathToFileURL(path.join(ROOT, "scripts/news/validate-news.mjs")).href);
+  const live = JSON.parse(fs.readFileSync(path.join(ROOT, "data", "news.json"), "utf8"));
+  check(V.validateNewsPayload(live).length === 0, "validate-news: published data/news.json passes the strict schema");
+  const ok = { title: "Bitcoin up", source: "S", sourceId: "s-1", link: "https://example.com/a", publishedAt: "2026-12-11T10:00:00.000Z", lang: "en", topics: ["btc"] };
+  const pay = (items) => ({ fetchedAt: "2026-12-11T10:00:00.000Z", count: items.length, items });
+  check(V.validateNewsPayload(pay([ok])).length === 0, "validate-news: clean item accepted");
+  check(V.validateNewsPayload(pay([{ ...ok, title: "<img src=x onerror=alert(1)>BTC" }])).length > 0, "validate-news: HTML in title rejected");
+  check(V.validateNewsPayload(pay([{ ...ok, link: "javascript:alert(1)" }])).length > 0, "validate-news: javascript: link rejected");
+  check(V.validateNewsPayload(pay([{ ...ok, extra: 1 }])).length > 0, "validate-news: unexpected key rejected");
+  check(V.validateNewsPayload(pay([{ ...ok, title: "x".repeat(301) }])).length > 0, "validate-news: overlong title rejected");
+  check(V.validateNewsPayload({ ...pay([ok]), count: 5 }).length > 0, "validate-news: count mismatch rejected");
+  check(V.cleanText("a <b>bold</b> \u0007 < 5", 300) === "a bold ‹ 5", "validate-news: cleanText strips tags/control chars");
+  const evil = parseFeed(`<rss><channel><item><title>Bitcoin &lt;img src=x onerror=alert(1)&gt; up</title><link>https://example.org/b</link></item></channel></rss>`);
+  check(evil.length === 1 && !/[<>]/.test(buildItem(evil[0], src).title), "parse-rss: HTML stripped from feed titles");
+}
+
 for (const s of cfg.sources) {
   check(s.id && s.name && s.lang && s.url, `source fields ${s.id}`);
   check(/^https:\/\//.test(s.url), `https url ${s.id}`);

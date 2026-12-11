@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-KpWQFiwg6GjF1Me7VBzj09tUs7ivUGtgRliG1gZdiSQ='; style-src 'unsafe-inline'; img-src 'self' data:; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Lotwise has moved</title>
 <meta name="robots" content="noindex">
@@ -11,6 +12,7 @@
 <script>
 (function(){
   var NEW_ORIGIN = "https://lotwise-app.github.io";
+  if (location.hostname === "lotwise-app.github.io") { location.replace(NEW_ORIGIN + "/"); return; }
   if ('serviceWorker' in navigator) navigator.serviceWorker.register('/sw.js').catch(function(){});
   var path = location.pathname || '/';
   location.replace(NEW_ORIGIN + path + location.search + location.hash);

@@ -5,6 +5,13 @@
 (function () {
   if (typeof document === "undefined") return;
 
+  /* Clickjacking guard: GitHub Pages cannot send frame-ancestors / X-Frame-Options, and no Lotwise page is meant to be framed. */
+  try {
+    if (window.self !== window.top) document.documentElement.style.setProperty("display", "none", "important");
+  } catch (e) {
+    document.documentElement.style.setProperty("display", "none", "important");
+  }
+
   var SITE = "https://lotwise-app.github.io";
   var LANGS = [
     { id: "en", hreflang: "en", native: "English" },
@@ -89,7 +96,7 @@
   }
 
   function enPathFromLocation() {
-    var p = location.pathname || "/";
+    var p = (location.pathname || "/").replace(/\/{2,}/g, "/");
     // strip leading /{lang}/ 
     var m = p.match(/^\/(de|tr|ar|es|ru|pt)(\/|$)/);
     if (m) {

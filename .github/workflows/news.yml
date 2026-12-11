@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: write
+  contents: read
 
 concurrency:
   group: news-rss
@@ -15,13 +15,27 @@ concurrency:
 jobs:
   fetch:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: "20"
+      # Feeds are third-party input. Every step below fails closed: on any error nothing is committed.
       - name: Fetch RSS headlines
         run: node scripts/news/fetch-news.mjs
+      - name: Validate news.json (strict schema, http(s) links, plain-text titles, length limits)
+        run: node scripts/news/validate-news.mjs data/news.json
+      - name: News regression tests
+        run: node tests/news_test.js
+      - name: Only data/news.json may change
+        run: |
+          changed="$(git status --porcelain | awk '{print $2}' | sort -u)"
+          if [ -n "$changed" ] && [ "$changed" != "data/news.json" ]; then
+            echo "Unexpected changes:"; echo "$changed"; exit 1
+          fi
       - name: Commit if changed
         run: |
           git config user.name "github-actions[bot]"

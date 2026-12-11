@@ -144,7 +144,7 @@ var LotwiseCfdCalcUI = (function() {
     var spec = C.resolve(S.broker, S.account, S.symbol, { accCcy: S.accCcy, overrides: overrides() });
     var unit = t("unit_" + spec.unitName);
     var h = '<p class="cfd-lead"><b>' + esc(t("calcTitle")) + "</b><br>" + esc(t("calcIntro")) + "</p>";
-    h += '<div class="grid"><form class="card" id="cfdForm" autocomplete="off" onsubmit="return false">';
+    h += '<div class="grid"><form class="card" id="cfdForm" autocomplete="off">';
     h += '<div class="side" role="group"><button type="button" data-cside="LONG" aria-pressed="' + (S.side === "LONG") + '">LONG</button><button type="button" data-cside="SHORT" aria-pressed="' + (S.side === "SHORT") + '">SHORT</button></div>';
     h += '<div class="fields">';
     h += select("broker", t("broker"), brokers().map(function(id) {

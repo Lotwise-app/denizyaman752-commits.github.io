@@ -1,5 +1,5 @@
 /* Generated from src/ – do not edit, run npm run build */
-var CACHE = "lotwise-v3.2.0";
+var CACHE = "lotwise-v3.2.1";
 var PRECACHE = [
   "/",
   "/index.html",
@@ -31,7 +31,7 @@ var PRECACHE = [
   "/learn/academy.css",
   "/markets/",
   "/markets/index.html",
-  "/news.js?v=e2272067",
+  "/news.js?v=8caceb57",
   "/news/index.html",
   "/news/",
   "/about/",
@@ -63,8 +63,8 @@ var PRECACHE = [
   "/journal/pro-journal-ui.js",
   "/trade/chart-tools.js",
   "/lotwise-guide-i18n.js?v=71f495e2",
-  "/lotwise-guide-core.js?v=5aec28c1",
-  "/lotwise-guide.js?v=874886e2",
+  "/lotwise-guide-core.js?v=2025d91c",
+  "/lotwise-guide.js?v=05aaa14a",
   "/search-data.js?v=28f47c18",
   "/datenschutz/",
   "/datenschutz/index.html",
@@ -75,25 +75,25 @@ var PRECACHE = [
   "/provider-status.js?v=5a1398ba",
   "/cfd-math.js?v=1268b85a",
   "/cfd-i18n.js?v=43017e49",
-  "/cfd-calc-ui.js?v=8684987a",
+  "/cfd-calc-ui.js?v=1bb8480a",
   "/refdata.js?v=6a98307b",
   "/engine.js?v=c8d100cb",
-  "/paper.js?v=c738c915",
+  "/paper.js?v=9c7e4cb9",
   "/migrate.js?v=76c3bda3",
-  "/journal.js?v=a243ee33",
+  "/journal.js?v=74df2552",
   "/journal-dash.js?v=f55c7201",
   "/learn-math.js?v=3bed3160",
   "/learn-figs.js?v=c660aead",
   "/learn-quiz-figs.js?v=4c455be0",
   "/markets-math.js?v=a016d97c",
   "/calendar-data.js?v=5ced9074",
-  "/markets.js?v=691a54b6",
+  "/markets.js?v=fbd8e954",
   "/lotwise-config.js?v=f416a5ed",
   "/lotwise-chat.js?v=a4fbc3a9",
-  "/lotwise-pwa.js?v=9ff1a437",
+  "/lotwise-pwa.js?v=8275d8f0",
   "/help-data.js?v=ae0737a0",
   "/lotwise-help.js?v=295b79b3",
-  "/lotwise-lang.js?v=d55ebacc",
+  "/lotwise-lang.js?v=8ebaeadd",
   "/lotwise-currency.js?v=35dbffb2",
   "/lotwise-native.js?v=2638d06c",
   "/glossary.js?v=ca7603de",
@@ -185,11 +185,18 @@ self.addEventListener("fetch", function(event) {
   var req = event.request;
   if (req.method !== "GET") return;
   if (isMarket(req.url)) return;
+  var origin;
+  try {
+    origin = new URL(req.url).origin;
+  } catch (e) {
+    return;
+  }
+  if (origin !== self.location.origin) return;
   event.respondWith(
     caches.match(req).then(function(cached) {
       function network() {
         return fetch(req).then(function(res) {
-          if (res && res.ok && req.url.indexOf(self.location.origin) === 0) {
+          if (res && res.ok && res.type === "basic") {
             var copy = res.clone();
             caches.open(CACHE).then(function(cache) {
               cache.put(req, copy);

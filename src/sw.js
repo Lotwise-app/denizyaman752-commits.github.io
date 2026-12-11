@@ -1,5 +1,5 @@
 /* Lotwise service worker – cache app shell; never cache market-data APIs. */
-var CACHE = "lotwise-v3.2.0";
+var CACHE = "lotwise-v3.2.1";
 var PRECACHE = [
   "/",
   "/index.html",
@@ -175,12 +175,15 @@ self.addEventListener("fetch", function (event) {
   var req = event.request;
   if (req.method !== "GET") return;
   if (isMarket(req.url)) return; // network only – never cache market data
+  var origin;
+  try { origin = new URL(req.url).origin; } catch (e) { return; }
+  if (origin !== self.location.origin) return; // third-party requests bypass the worker and are never cached
 
   event.respondWith(
     caches.match(req).then(function (cached) {
       function network() {
         return fetch(req).then(function (res) {
-          if (res && res.ok && req.url.indexOf(self.location.origin) === 0) {
+          if (res && res.ok && res.type === "basic") {
             var copy = res.clone();
             caches.open(CACHE).then(function (cache) { cache.put(req, copy); });
           }

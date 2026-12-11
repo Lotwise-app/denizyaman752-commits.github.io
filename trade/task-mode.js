@@ -384,7 +384,7 @@
       st.name = localStorage.getItem("lw_task_name") || "";
     } catch (e) {
     }
-  }
+  } else st.account = Paper.sanitizeAccount(st.account);
   document.documentElement.classList.add("task-mode");
   document.documentElement.style.setProperty("--task", LT.COLORS[task.color]);
   acc.replay = st.account;

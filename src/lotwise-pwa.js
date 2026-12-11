@@ -354,6 +354,7 @@
     migrateBanner.querySelector("#lwMigrateFile").onchange = function () {
       var f = migrateBanner.querySelector("#lwMigrateFile").files[0];
       if (!f) return;
+      if (f.size > 10 * 1024 * 1024) { alert(mt.bad); return; }
       var reader = new FileReader();
       reader.onload = function () {
         try {

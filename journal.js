@@ -46,6 +46,67 @@ var Journal = (function() {
       seq: 0
     };
   }
+  var UNSAFE_KEYS = { "__proto__": 1, "constructor": 1, "prototype": 1 };
+  var SAFE_ID = /^[A-Za-z0-9_.:-]{1,80}$/;
+  function own(map, k) {
+    return typeof k === "string" && Object.prototype.hasOwnProperty.call(map, k);
+  }
+  function cleanJson(v, depth) {
+    if (v === null || typeof v === "boolean") return v;
+    if (typeof v === "number") return isFinite(v) ? v : null;
+    if (typeof v === "string") return v.length > 4e3 ? v.slice(0, 4e3) : v;
+    if (depth > 6 || typeof v !== "object") return null;
+    if (Array.isArray(v)) return v.slice(0, 500).map(function(x) {
+      return cleanJson(x, depth + 1);
+    });
+    var out = {};
+    Object.keys(v).slice(0, 100).forEach(function(k) {
+      if (UNSAFE_KEYS[k] !== 1 && k.length <= 80) out[k] = cleanJson(v[k], depth + 1);
+    });
+    return out;
+  }
+  function sanitizeStore(data) {
+    if (!data || typeof data !== "object" || !Array.isArray(data.trades)) return emptyStore();
+    var knownBreaks = RULE_BREAKS.map(function(r) {
+      return r.id;
+    });
+    var maxId = 0;
+    var out = cleanJson(data, -1);
+    out.version = VERSION;
+    out.trades = data.trades.slice(0, 2e4).filter(function(t) {
+      return t && typeof t === "object" && !Array.isArray(t);
+    }).map(function(t) {
+      var c = cleanJson(t, 0);
+      if (typeof c.id === "number" && c.id > 0 && Math.floor(c.id) === c.id) maxId = Math.max(maxId, c.id);
+      else if (!(typeof c.id === "string" && SAFE_ID.test(c.id))) c.id = null;
+      c.side = c.side === "SHORT" ? "SHORT" : "LONG";
+      c.ruleBreaks = Array.isArray(c.ruleBreaks) ? c.ruleBreaks.filter(function(id) {
+        return knownBreaks.indexOf(id) >= 0;
+      }) : [];
+      c.tags = Array.isArray(c.tags) ? c.tags.filter(function(id) {
+        return PSYCH_TAGS.indexOf(id) >= 0;
+      }) : [];
+      if (c.feeling != null && FEELINGS.indexOf(c.feeling) < 0) c.feeling = "";
+      if (c.checklist && (typeof c.checklist !== "object" || Array.isArray(c.checklist))) c.checklist = {};
+      return c;
+    });
+    var seq = typeof out.seq === "number" && isFinite(out.seq) ? Math.max(out.seq, maxId) : maxId;
+    out.trades.forEach(function(t) {
+      if (t.id === null) t.id = ++seq;
+    });
+    out.seq = seq;
+    out.checklist = Array.isArray(out.checklist) ? out.checklist.filter(function(c) {
+      return c && typeof c === "object" && typeof c.id === "string" && SAFE_ID.test(c.id);
+    }) : [];
+    if (!out.checklist.length) out.checklist = emptyStore().checklist;
+    out.customSetups = Array.isArray(out.customSetups) ? out.customSetups.filter(function(s) {
+      return s && typeof s === "object" && typeof s.id === "string" && SAFE_ID.test(s.id);
+    }).map(function(s) {
+      return { id: s.id, name: String(s.name == null ? "" : s.name).slice(0, 80) };
+    }) : [];
+    if (out.lastBackupAt != null && typeof out.lastBackupAt !== "string") out.lastBackupAt = null;
+    return out;
+  }
   function loadRaw(storage) {
     storage = storage || (typeof localStorage !== "undefined" ? localStorage : null);
     if (!storage) return emptyStore();
@@ -54,10 +115,7 @@ var Journal = (function() {
       if (!raw) return emptyStore();
       var data = JSON.parse(raw);
       if (!data || data.version !== VERSION || !Array.isArray(data.trades)) return emptyStore();
-      if (!Array.isArray(data.checklist) || !data.checklist.length) data.checklist = emptyStore().checklist;
-      if (!Array.isArray(data.customSetups)) data.customSetups = [];
-      if (typeof data.seq !== "number") data.seq = data.trades.length;
-      return data;
+      return sanitizeStore(data);
     } catch (e) {
       return emptyStore();
     }
@@ -243,7 +301,7 @@ var Journal = (function() {
     });
   }
   function groupStats(trades, keyFn) {
-    var map = {};
+    var map = /* @__PURE__ */ Object.create(null);
     trades.forEach(function(t) {
       var k = keyFn(t) || "\u2013";
       if (!map[k]) map[k] = [];
@@ -351,7 +409,7 @@ var Journal = (function() {
     };
   }
   function strategyStats(trades, keyFn) {
-    var map = {}, order = [];
+    var map = /* @__PURE__ */ Object.create(null), order = [];
     (trades || []).filter(isClosed).forEach(function(t) {
       var k = (keyFn ? keyFn(t) : t.setup) || "\u2013";
       if (!map[k]) {
@@ -390,7 +448,7 @@ var Journal = (function() {
     });
     var cleanAvg = avgR(clean);
     var withAny = 0, instances = 0;
-    var per = {};
+    var per = /* @__PURE__ */ Object.create(null);
     closed.forEach(function(t) {
       var b = (t.ruleBreaks || []).filter(function(id, i, arr) {
         return id && arr.indexOf(id) === i;
@@ -463,17 +521,20 @@ var Journal = (function() {
     (Array.isArray(t.tags) ? t.tags : []).forEach(function(x) {
       if (PSYCH_TAGS.indexOf(x) >= 0) add(x);
     });
-    if (t.feeling && FEELING_TAG[t.feeling]) add(FEELING_TAG[t.feeling]);
-    (t.ruleBreaks || []).forEach(function(id) {
-      add(BREAK_TAG[id]);
+    if (own(FEELING_TAG, t.feeling)) add(FEELING_TAG[t.feeling]);
+    (Array.isArray(t.ruleBreaks) ? t.ruleBreaks : []).forEach(function(id) {
+      if (own(BREAK_TAG, id)) add(BREAK_TAG[id]);
     });
-    var re = /#([a-z\-_]+)/gi, m, note = String(t.note || "");
-    while (m = re.exec(note)) add(NOTE_TAG[m[1].toLowerCase().replace(/[-_]/g, "")]);
+    var re = /#([a-z\-_]+)/gi, m, note = String(t.note || ""), nk;
+    while (m = re.exec(note)) {
+      nk = m[1].toLowerCase().replace(/[-_]/g, "");
+      if (own(NOTE_TAG, nk)) add(NOTE_TAG[nk]);
+    }
     return out;
   }
   function psychologyStats(trades) {
     var closed = (trades || []).filter(isClosed);
-    var per = {};
+    var per = /* @__PURE__ */ Object.create(null);
     var tagged = 0;
     closed.forEach(function(t) {
       var tags = tradeTags(t);
@@ -548,7 +609,9 @@ var Journal = (function() {
         if (c === "ruleBreaks") v = (t.ruleBreaks || []).join("|");
         if (c === "tags") v = (t.tags || []).join("|");
         if (v === null || v === void 0) v = "";
-        v = String(v).replace(/"/g, '""');
+        v = String(v);
+        if (/^[=+\-@\t\r]/.test(v) && isNaN(Number(v))) v = "'" + v;
+        v = v.replace(/"/g, '""');
         if (/[",\n]/.test(v)) v = '"' + v + '"';
         return v;
       }).join(","));
@@ -574,6 +637,7 @@ var Journal = (function() {
     SETUPS,
     emptyStore,
     load: loadRaw,
+    sanitizeStore,
     save: saveRaw,
     computeMetrics,
     ruleBreakCost,

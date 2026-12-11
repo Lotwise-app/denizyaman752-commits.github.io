@@ -24,7 +24,7 @@ App-Name: **Lotwise**
 - [ ] Google-Play-Entwicklerkonto anlegen und Gebühr zahlen (Betrag in der Play Console prüfen)
 - [ ] Optional lokal: JDK 17 / Android SDK / Bubblewrap, falls du das `.aab` neu bauen willst (Test-`.aab` liegt schon unter `apps/android/`)
 - [ ] Eigenen Upload-Keystore erzeugen und **sicher aufbewahren** (nicht ins Git)
-- [ ] `.well-known/assetlinks.json` mit finalem SHA-256 (Upload- oder Play-App-Signing-Zertifikat)
+- [ ] `.well-known/assetlinks.json`: SHA-256 des Play-App-Signing-Zertifikats ergänzen (Upload-Key ist eingetragen)
 
 ### Apple *(erst wenn du veröffentlichen willst – kostet Geld, braucht Mac)*
 - [ ] Apple-ID
@@ -41,7 +41,7 @@ App-Name: **Lotwise**
 | --- | --- |
 | `apps/android/` | Bubblewrap-TWA-Projekt (Gradle) |
 | `apps/android/twa-manifest.json` | TWA-Konfiguration (Name, Farben, Host, Icons) |
-| `apps/android/app-release-bundle.aab` | Signiertes **Test**-App-Bundle |
+| `apps/android/app-release-bundle.aab` | Signiertes **Test**-App-Bundle – **Build-Ausgabe, nicht mehr im Repo** (das Repo ist zugleich die öffentliche Website). Neu bauen mit `bubblewrap build` (unten); die alte v1.4-Datei liegt in der Git-Historie (`git show 7c862c2:apps/android/app-release-bundle.aab > app-release-bundle.aab`) und im Tag `backup/pre-v3.2.1`. |
 | `apps/android-signing/` | **Lokal**, gitignored: Keystore + SHA – **nie committen** |
 
 Die Android-App öffnet die PWA unter `https://lotwise-app.github.io/` in einer Trusted Web Activity (Chrome Custom Tabs / TWA). Icons, Splash und Farben kommen aus dem Web-Manifest (`#0B1220`).
@@ -76,7 +76,7 @@ keytool -list -v \
 Datei: `.well-known/assetlinks.json`  
 - `package_name`: `io.github.denizyaman752.lotwise`  
 - Ein Fingerprint ist der **Test**-Upload-Key aus der lokalen Erzeugung (falls vorhanden).  
-- Platzhalter `BITTE_SHA256_PLAY_APP_SIGNING_ODER_EIGENEN_UPLOAD_SCHLUESSEL_EINTRAGEN` durch den SHA-256 aus der **Play Console → App-Signatur** (und/oder deinen Upload-Key) ersetzen.  
+- Vor dem Play-Release den SHA-256 aus der **Play Console → App-Signatur** als **zweiten** Eintrag in `sha256_cert_fingerprints` ergänzen (Format `AA:BB:…`, 32 Bytes; kein Platzhaltertext – die Datei ist öffentlich).  
 Nach dem Deploy: https://lotwise-app.github.io/.well-known/assetlinks.json im Browser öffnen (HTTP 200).
 
 ### 1.4 Projekt neu bauen (optional)
@@ -119,7 +119,7 @@ bubblewrap build --skipPwaValidation \
 | `apps/ios/ios/` | Xcode-Projekt (`io.github.denizyaman752.lotwise`) |
 | Plugins | Share, Filesystem, Haptics, StatusBar |
 
-Die App lädt **nicht** nur die Remote-Website: HTML/CSS/JS liegen im App-Paket (`www` → `App/public`). Rechner, Journal, Lektionen und Hilfe-Assistent funktionieren offline. Marktkurse brauchen Online-Zugriff, wenn Live-Daten gewünscht sind.
+Die App lädt **nicht** nur die Remote-Website: HTML/CSS/JS liegen im App-Paket (`www` → `App/public`). `App/public` ist Build-Ausgabe von `cap sync` und wird **nicht** committet (sonst wäre eine alte App-Kopie auf lotwise-app.github.io erreichbar); vor jedem Xcode-Build `node scripts/sync-www.mjs` ausführen. Rechner, Journal, Lektionen und Hilfe-Assistent funktionieren offline. Marktkurse brauchen Online-Zugriff, wenn Live-Daten gewünscht sind.
 
 ### 2.2 Native Funktionen (gegen Apple 4.2 „nur Webseite“)
 - **Teilen:** Rechner-Ergebnis über natives Share-Sheet (`lotwise-native.js`)  

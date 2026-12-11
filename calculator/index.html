@@ -3,6 +3,17 @@
 <html lang="en" dir="ltr">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-stfmjfi4g9LSbaWtybH96l545B2RbAClULl5FLu5kh8=' 'sha256-RU+L2CzxHyHGtYsXlhEGv/jTZhkaEt0Kw0xdhcCXkTM=' 'sha256-zV0C2tKWFq/cTd2N+oXFgY0cAFwMoLXyFItJaplOiNA='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' https://fapi.binance.com wss://fstream.binance.com https://data-api.binance.vision https://www.okx.com wss://ws.okx.com:8443 https://api.bybit.com wss://stream.bybit.com https://api.bitget.com wss://ws.bitget.com https://api.gateio.ws wss://fx-ws.gateio.ws wss://contract.mexc.com wss://open-api-swap.bingx.com https://api.hyperliquid.xyz wss://api.hyperliquid.xyz https://api.kraken.com wss://ws.kraken.com https://api.frankfurter.dev; frame-src 'none'; media-src 'self'; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<script>
+if (location.pathname.indexOf("/src/") === 0) {
+  try {
+    window.stop();
+  } catch (e) {
+  }
+  location.replace("/");
+}
+</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Lotwise – Free Position Size Calculator for Crypto Futures</title>
 <meta name="description" content="Lotwise: free position size calculator for crypto futures (Long and Short). Risk/reward, PnL and break-even with fees and slippage, plus short lessons on risk management. English, Deutsch, Türkçe.">
@@ -191,7 +202,7 @@ button.group{display:flex;align-items:center;gap:8px;width:100%;background:none;
   <div role="tabpanel" id="cfdPanel" aria-labelledby="tab_cfd" hidden></div>
 
   <div class="grid" role="tabpanel" id="panel" aria-labelledby="tab_ps">
-    <form class="card" id="form" autocomplete="off" onsubmit="return false">
+    <form class="card" id="form" autocomplete="off">
       <div class="side" role="group">
         <button type="button" data-side="LONG" aria-pressed="true">LONG</button>
         <button type="button" data-side="SHORT" aria-pressed="false">SHORT</button>
@@ -249,7 +260,7 @@ button.group{display:flex;align-items:center;gap:8px;width:100%;background:none;
   </div>
   <div class="hire">
     <div><h2 data-i18n="hTitle">Want your own tool?</h2><p data-i18n="hText">Custom trading calculators, Excel reports and data automation with Python. English, Deutsch, Türkçe.</p></div>
-    <a class="btn" href="https://www.fiverr.com/deniz10yaman/automate-your-excel-reports-and-data-cleaning-with-python" target="_blank" rel="noopener" data-i18n="hBtn">Order on Fiverr</a>
+    <a class="btn" href="https://www.fiverr.com/deniz10yaman/automate-your-excel-reports-and-data-cleaning-with-python" target="_blank" rel="noopener noreferrer" data-i18n="hBtn">Order on Fiverr</a>
   </div>
 </section>
 
@@ -261,11 +272,11 @@ footer a{color:var(--ink)}
 <footer>
   <div class="wrap">
     <div data-i18n="disclaimer">Calculation only. No signals, no auto-trading, no investment advice. Margin and costs are estimates; on price gaps the loss can be larger. Liquidation is only an estimate (see lesson 6) – each exchange calculates it differently.</div>
-    <div>Lotwise v3.2.0 · <a href="./" data-i18n="navCalc">Calculator</a> · <a href="../trade/" data-i18n="navTrade">Practice</a> · <a href="../journal/" data-i18n="navJournal">Journal</a> · <a href="../learn/" data-i18n="navLearn">Learn</a> · <a href="../markets/" data-i18n="navMarkets">Markets today</a> · <a href="../news/" data-i18n="navNews">News</a> · <a href="../pro/" data-i18n="navPro">Pro data</a> · <a href="../brokers/" data-foot="brokers">Brokers &amp; exchanges</a> · <a href="../about/" data-foot="about">About Lotwise</a> · <a href="../faq/" data-foot="faq">FAQ</a> · <a href="../storage/" data-foot="storage">Your data</a> · <a href="../legal/" data-foot="legal">Legal &amp; disclaimer</a> · <a href="../teacher/" data-i18n="navTeacher">For teachers</a> · <a href="../kontakt/" data-i18n="navContact">Contact</a> · <a href="../datenschutz/" data-i18n="navPrivacy">Privacy</a> · <a href="https://github.com/denizyaman752-commits/trading-companion">GitHub</a> · <a href="https://github.com/denizyaman752-commits/trading-companion/issues" data-i18n="bug">Report a bug</a> · <a href="https://github.com/Lotwise-app/lotwise-app.github.io/issues/new?template=translation.yml" data-i18n="reportTranslation">Report a translation issue</a></div>
+    <div>Lotwise v3.2.1 · <a href="./" data-i18n="navCalc">Calculator</a> · <a href="../trade/" data-i18n="navTrade">Practice</a> · <a href="../journal/" data-i18n="navJournal">Journal</a> · <a href="../learn/" data-i18n="navLearn">Learn</a> · <a href="../markets/" data-i18n="navMarkets">Markets today</a> · <a href="../news/" data-i18n="navNews">News</a> · <a href="../pro/" data-i18n="navPro">Pro data</a> · <a href="../brokers/" data-foot="brokers">Brokers &amp; exchanges</a> · <a href="../about/" data-foot="about">About Lotwise</a> · <a href="../faq/" data-foot="faq">FAQ</a> · <a href="../storage/" data-foot="storage">Your data</a> · <a href="../legal/" data-foot="legal">Legal &amp; disclaimer</a> · <a href="../teacher/" data-i18n="navTeacher">For teachers</a> · <a href="../kontakt/" data-i18n="navContact">Contact</a> · <a href="../datenschutz/" data-i18n="navPrivacy">Privacy</a> · <a href="https://github.com/denizyaman752-commits/trading-companion" rel="noopener noreferrer">GitHub</a> · <a href="https://github.com/denizyaman752-commits/trading-companion/issues" data-i18n="bug" rel="noopener noreferrer">Report a bug</a> · <a href="https://github.com/Lotwise-app/lotwise-app.github.io/issues/new?template=translation.yml" data-i18n="reportTranslation" rel="noopener noreferrer">Report a translation issue</a></div>
   </div>
 </footer>
 <script src="../engine.js?v=c8d100cb"></script>
-<script src="../paper.js?v=c738c915"></script>
+<script src="../paper.js?v=9c7e4cb9"></script>
 <script src="../lotwise-currency.js?v=35dbffb2"></script>
 <script>
 var __defProp = Object.defineProperty;
@@ -2514,6 +2525,9 @@ var __spreadProps = (a, b) => __defProps(a, __getOwnPropDescs(b));
   } catch (e) {
   }
   const $ = (s) => document.querySelector(s);
+  document.addEventListener("submit", (e) => {
+    if (e.target && /^(form|cfdForm)$/.test(e.target.id)) e.preventDefault();
+  });
   const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
   const t = (k) => {
     var _a;
@@ -3108,7 +3122,7 @@ var __spreadProps = (a, b) => __defProps(a, __getOwnPropDescs(b));
 <script src="../cfd-math.js?v=1268b85a"></script>
 <script src="../refdata.js?v=6a98307b"></script>
 <script src="../cfd-i18n.js?v=43017e49"></script>
-<script src="../cfd-calc-ui.js?v=8684987a"></script>
+<script src="../cfd-calc-ui.js?v=1bb8480a"></script>
 <script>
 if (typeof LotwiseCfdCalcUI !== "undefined" && LotwiseCfdCalcUI) {
   const cb = document.getElementById("tab_cfd");
@@ -3123,17 +3137,17 @@ if (location.hash === "#pro") {
 }
 </script>
 
-<script src="../lotwise-lang.js?v=d55ebacc"></script>
+<script src="../lotwise-lang.js?v=8ebaeadd"></script>
 <script src="../migrate.js?v=76c3bda3"></script>
-<script src="../lotwise-pwa.js?v=9ff1a437"></script>
+<script src="../lotwise-pwa.js?v=8275d8f0"></script>
 <script src="../lotwise-native.js?v=2638d06c"></script>
 <script src="../lotwise-config.js?v=f416a5ed"></script>
 <script src="../help-data.js?v=ae0737a0"></script>
 <script src="../lotwise-chat.js?v=a4fbc3a9"></script>
 <script src="../lotwise-help.js?v=295b79b3"></script>
 <script src="/lotwise-guide-i18n.js?v=71f495e2"></script>
-<script src="/lotwise-guide-core.js?v=5aec28c1"></script>
+<script src="/lotwise-guide-core.js?v=2025d91c"></script>
 <script src="/search-data.js?v=28f47c18"></script>
-<script src="/lotwise-guide.js?v=874886e2"></script>
+<script src="/lotwise-guide.js?v=05aaa14a"></script>
 <script src="/lotwise-nav.js?v=36efdbb6"></script>
 </body></html>

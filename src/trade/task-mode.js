@@ -185,7 +185,7 @@
   if (!st || st.id !== id || !Paper.validAccount(st.account)) {
     st = { v: 1, id: id, name: "", account: Paper.newAccount(String(task.cap)), violations: [], steps: 0, ended: false, quiz: null, result: null };
     try { st.name = localStorage.getItem("lw_task_name") || ""; } catch (e) {}
-  }
+  } else st.account = Paper.sanitizeAccount(st.account);
   document.documentElement.classList.add("task-mode");
   document.documentElement.style.setProperty("--task", LT.COLORS[task.color]);
 

@@ -2,6 +2,7 @@
 <html lang="en" dir="ltr">
 <head>
 <meta charset="utf-8">
+<script>if(location.pathname.indexOf("/src/")===0){try{window.stop()}catch(e){}location.replace("/")}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Lotwise Practice – Paper Trading with Live Charts and Replay</title>
 <meta name="description" content="Practice crypto futures trading with virtual money: live charts from Binance, OKX, Bybit and others, paper trading with fees, slippage and funding, and chart replay of past markets. No login, no real orders.">
@@ -271,7 +272,7 @@ footer a{color:var(--ink)}
 <footer>
   <div class="wrap">
     <p data-i18n="disclaimer">Simulation for learning. No signals, no investment advice. Real fills, fees and liquidation rules differ by exchange. Public market data from Binance, OKX, Bybit and other exchanges.</p>
-    <p>Lotwise v3.2.0 · <a href="../calculator/" data-i18n="navCalc">Calculator</a> · <a href="../trade/" data-i18n="navTrade">Practice</a> · <a href="../journal/" data-i18n="navJournal">Journal</a> · <a href="../learn/" data-i18n="navLearn">Learn</a> · <a href="../markets/" data-i18n="navMarkets">Markets today</a> · <a href="../news/" data-i18n="navNews">News</a> · <a href="../pro/" data-i18n="navPro">Pro data</a> · <!--LW_BROKERS--><a href="../teacher/" data-i18n="navTeacher">For teachers</a> · <a href="../kontakt/" data-i18n="navContact">Contact</a> · <a href="../datenschutz/" data-i18n="navPrivacy">Privacy</a> · <a href="https://github.com/denizyaman752-commits/trading-companion">GitHub</a> · <a href="https://github.com/denizyaman752-commits/trading-companion/issues" data-i18n="bug">Report a bug</a> · <a href="https://github.com/Lotwise-app/lotwise-app.github.io/issues/new?template=translation.yml" data-i18n="reportTranslation">Report a translation issue</a></p>
+    <p>Lotwise v3.2.1 · <a href="../calculator/" data-i18n="navCalc">Calculator</a> · <a href="../trade/" data-i18n="navTrade">Practice</a> · <a href="../journal/" data-i18n="navJournal">Journal</a> · <a href="../learn/" data-i18n="navLearn">Learn</a> · <a href="../markets/" data-i18n="navMarkets">Markets today</a> · <a href="../news/" data-i18n="navNews">News</a> · <a href="../pro/" data-i18n="navPro">Pro data</a> · <!--LW_BROKERS--><a href="../teacher/" data-i18n="navTeacher">For teachers</a> · <a href="../kontakt/" data-i18n="navContact">Contact</a> · <a href="../datenschutz/" data-i18n="navPrivacy">Privacy</a> · <a href="https://github.com/denizyaman752-commits/trading-companion">GitHub</a> · <a href="https://github.com/denizyaman752-commits/trading-companion/issues" data-i18n="bug">Report a bug</a> · <a href="https://github.com/Lotwise-app/lotwise-app.github.io/issues/new?template=translation.yml" data-i18n="reportTranslation">Report a translation issue</a></p>
   </div>
 </footer>
 
@@ -1939,7 +1940,7 @@ const accStore = {
 };
 let cfdTouched = !!(accStore.cfd.live || accStore.cfd.replay);
 ["crypto", "cfd"].forEach(k => ["live", "replay"].forEach(m => {
-  if (!Paper.validAccount(accStore[k][m])) accStore[k][m] = Paper.newAccount("10000", k === "cfd" ? { slipUnits: "0" } : undefined);
+  accStore[k][m] = Paper.validAccount(accStore[k][m]) ? Paper.sanitizeAccount(accStore[k][m]) : Paper.newAccount("10000", k === "cfd" ? { slipUnits: "0" } : undefined);
 }));
 const accKind = () => { const el = document.getElementById("ex"); return el && isCfdEx(el.value) ? "cfd" : "crypto"; };
 const acc = {};
@@ -2919,7 +2920,7 @@ function renderPosition(force) {
       : `<b id="posUpnl" class="${u.lt("0") ? "pnl-neg" : "pnl-pos"}">${fmt(u, 2)} ${quoteCcy()}</b>`;
     const upnlFx = `<span id="posUpnlFx">${u === null ? "" : fxSub(u)}</span>`;
     const qtyTxt = p.cfd ? fmt(D(p.qty).div(p.cfd.contract), qd()) + " " + esc(ct("lots")) : fmt(p.qty, qd());
-    html += `<div class="big ${p.side === "LONG" ? "pnl-pos" : "pnl-neg"}">${p.side} ${esc(p.symbol)} · ${qtyTxt} · ${fmt(p.lev, 0)}×</div><div class="num">` +
+    html += `<div class="big ${p.side === "LONG" ? "pnl-pos" : "pnl-neg"}">${esc(p.side)} ${esc(p.symbol)} · ${qtyTxt} · ${fmt(p.lev, 0)}×</div><div class="num">` +
       row(t("entry"), fmt(p.entry, pd())) +
       row(t("mark"), `<span id="posMark">${lastPrice ? fmt(lastPrice, pd()) : "–"}</span>`) +
       row(t("upnl"), upnlHtml + upnlFx) +
@@ -2929,7 +2930,7 @@ function renderPosition(force) {
       <label class="f"><span>${esc(t("tp"))}</span><input id="ptp" inputmode="decimal" value="${esc(p.tp || "")}"></label></div>
       <div class="tools"><button class="btn" id="pstops" type="button">${esc(t("saveStops"))}</button><button class="btn" id="pclose" type="button">${esc(t("close"))}</button></div>`;
   } else html += `<p id="posEmpty" style="color:var(--muted);margin:0">${esc(t("none"))}</p>`;
-  a.orders.forEach(o => { html += `<div class="row num" style="margin-top:8px"><span>${esc(t("order"))}: ${o.side} ${o.cfd ? fmt(D(o.qty).div(o.cfd.contract), qd()) + " " + esc(ct("lots")) : fmt(o.qty, qd())} @ ${fmt(o.price, pd())}</span><span><button class="btn" data-cancel="${o.id}" type="button">${esc(t("cancel"))}</button></span></div>`; });
+  a.orders.forEach(o => { html += `<div class="row num" style="margin-top:8px"><span>${esc(t("order"))}: ${esc(o.side)} ${o.cfd ? fmt(D(o.qty).div(o.cfd.contract), qd()) + " " + esc(ct("lots")) : fmt(o.qty, qd())} @ ${fmt(o.price, pd())}</span><span><button class="btn" data-cancel="${esc(String(o.id))}" type="button">${esc(t("cancel"))}</button></span></div>`; });
   box.innerHTML = html;
   wirePositionControls();
 }
@@ -2967,11 +2968,11 @@ function renderJournal() {
   let html = "<thead><tr>" + ["cTime", "cMarket", "cSide", "cQty", "cEntry", "cExit", "cNet", "cR", "cReason"].map(k => `<th>${esc(t(k))}</th>`).join("") + `<th class="l">${esc(t("cNote"))}</th></tr></thead><tbody>`;
   a.trades.slice().reverse().forEach(tr => {
     const net = D(tr.net);
-    html += `<tr><td>${esc(fmtTime(tr.closeTime, true))}</td><td>${esc(Paper.EXCHANGES[tr.exchange] ? Paper.EXCHANGES[tr.exchange].name : tr.exchange)} ${esc(Paper.pairLabel ? Paper.pairLabel(tr.exchange, tr.symbol) : (tr.symbol + "/USDT"))}</td><td class="${tr.side === "LONG" ? "pnl-pos" : "pnl-neg"}">${tr.side}</td>
+    html += `<tr><td>${esc(fmtTime(tr.closeTime, true))}</td><td>${esc(Paper.EXCHANGES[tr.exchange] ? Paper.EXCHANGES[tr.exchange].name : tr.exchange)} ${esc(Paper.pairLabel ? Paper.pairLabel(tr.exchange, tr.symbol) : (tr.symbol + "/USDT"))}</td><td class="${tr.side === "LONG" ? "pnl-pos" : "pnl-neg"}">${esc(tr.side)}</td>
       <td class="num">${tr.lots ? fmt(tr.lots, 2) + " " + esc(ct("lots")) : fmt(tr.qty, 4)}</td><td class="num">${fmt(tr.entry, pd())}</td><td class="num">${fmt(tr.exit, pd())}</td>
       <td class="num ${net.lt("0") ? "pnl-neg" : "pnl-pos"}">${fmt(net, 2)}</td><td class="num">${tr.r ? fmt(tr.r, 2) : "–"}</td>
       <td>${esc(t("r" + tr.reason))}${tr.uncertain ? `<span class="tag" title="${esc(t("uncertainTip"))}">${esc(t("uncertain"))}</span>` : ""}</td>
-      <td class="l"><input data-note="${tr.id}" value="${esc(tr.note || "")}" placeholder="${esc(t("notePh"))}"><button type="button" class="btn lwg-tojournal" data-lwg-tojournal="${esc(String(tr.id))}" data-lwg="toJournalPractice"></button></td></tr>`;
+      <td class="l"><input data-note="${esc(String(tr.id))}" value="${esc(tr.note || "")}" placeholder="${esc(t("notePh"))}"><button type="button" class="btn lwg-tojournal" data-lwg-tojournal="${esc(String(tr.id))}" data-lwg="toJournalPractice"></button></td></tr>`;
   });
   $("#jt").innerHTML = html + "</tbody>";
   $("#jt").querySelectorAll("[data-note]").forEach(inp => inp.addEventListener("change", () => {
@@ -3216,17 +3217,18 @@ $("#aexport").addEventListener("click", () => {
 $("#aimport").addEventListener("click", () => $("#afile").click());
 $("#afile").addEventListener("change", () => {
   const f = $("#afile").files[0]; if (!f) return;
+  if (f.size > 10 * 1024 * 1024) { message(t("importBad")); $("#afile").value = ""; return; }
   const r = new FileReader();
   r.onload = () => { try { let j = JSON.parse(r.result);
       if (typeof LotwiseMigrate !== "undefined" && LotwiseMigrate.isMigrateBundle(j)) {
         LotwiseMigrate.applyImport(j, localStorage);
         const ap = LotwiseMigrate.accountsPayload(j);
         if (!ap || !Paper.validAccount(ap.live) || !Paper.validAccount(ap.replay)) throw new Error("bad");
-        accStore.crypto.live = ap.live; accStore.crypto.replay = ap.replay; cryptoTouched = true; save(); message(t("imported"), true); renderAll();
+        accStore.crypto.live = Paper.sanitizeAccount(ap.live); accStore.crypto.replay = Paper.sanitizeAccount(ap.replay); cryptoTouched = true; save(); message(t("imported"), true); renderAll();
       } else {
         if (j.lotwise !== "accounts" || !Paper.validAccount(j.live) || !Paper.validAccount(j.replay)) throw new Error("bad");
-        accStore.crypto.live = j.live; accStore.crypto.replay = j.replay; cryptoTouched = true;
-        if (j.cfd && Paper.validAccount(j.cfd.live) && Paper.validAccount(j.cfd.replay)) { accStore.cfd.live = j.cfd.live; accStore.cfd.replay = j.cfd.replay; cfdTouched = true; }
+        accStore.crypto.live = Paper.sanitizeAccount(j.live); accStore.crypto.replay = Paper.sanitizeAccount(j.replay); cryptoTouched = true;
+        if (j.cfd && Paper.validAccount(j.cfd.live) && Paper.validAccount(j.cfd.replay)) { accStore.cfd.live = Paper.sanitizeAccount(j.cfd.live); accStore.cfd.replay = Paper.sanitizeAccount(j.cfd.replay); cfdTouched = true; }
         save(); message(t("imported"), true); renderAll();
       }
     }

@@ -16,5 +16,9 @@
     "@capacitor/ios": "^6.2.4",
     "@capacitor/share": "^6.0.4",
     "@capacitor/status-bar": "^6.0.3"
+  },
+  "overrides": {
+    "glob": "^15.0.3",
+    "minimatch": "^11.0.12"
   }
 }

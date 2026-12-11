@@ -564,7 +564,7 @@
   function listEvents(list, expl) {
     if (!list || !list.length) return "";
     return '<ul class="cal-list">' + list.map(function(e) {
-      return '<li><span class="imp ' + e.importance + '">' + importanceLabel(e.importance) + "</span> <strong>" + eventLabel(e) + "</strong> \xB7 " + fmtLocal(e.utc) + ' <a href="' + e.sourceUrl + '" target="_blank" rel="noopener">' + e.source + '</a><div class="explain">' + (expl[e.kind] || "") + "</div></li>";
+      return '<li><span class="imp ' + e.importance + '">' + importanceLabel(e.importance) + "</span> <strong>" + eventLabel(e) + "</strong> \xB7 " + fmtLocal(e.utc) + ' <a href="' + escAttr(e.sourceUrl) + '" target="_blank" rel="noopener noreferrer">' + escAttr(e.source) + '</a><div class="explain">' + (expl[e.kind] || "") + "</div></li>";
     }).join("") + "</ul>";
   }
   var FOLLOW_COINS = [

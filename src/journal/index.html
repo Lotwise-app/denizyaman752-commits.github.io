@@ -2,6 +2,7 @@
 <html lang="en" dir="ltr">
 <head>
 <meta charset="utf-8">
+<script>if(location.pathname.indexOf("/src/")===0){try{window.stop()}catch(e){}location.replace("/")}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Lotwise Journal – Real Trades & Psychology</title>
 <meta name="description" content="Private trading journal in your browser: log real trades, psychology checklists, rule-break costs and statistics. No login, data stays on your device.">
@@ -169,7 +170,7 @@ footer a{color:var(--ink)}
   <section id="panel_new">
     <p class="lwg-note" id="lwgJDraft" hidden></p>
     <div class="grid">
-      <form class="card" id="form" autocomplete="off" onsubmit="return false">
+      <form class="card" id="form" autocomplete="off">
         <div class="side" role="group">
           <button type="button" data-side="LONG" aria-pressed="true">LONG</button>
           <button type="button" data-side="SHORT" aria-pressed="false">SHORT</button>
@@ -296,7 +297,7 @@ footer a{color:var(--ink)}
 <footer>
   <div class="wrap">
     <div data-i18n="disclaimer">Journal data stays in this browser (localStorage). Export backups regularly. Safari may delete unused site data after 7 days – add Lotwise to your Home Screen.</div>
-    <div>Lotwise v3.2.0 · <a href="../calculator/" data-i18n="navCalc">Calculator</a> · <a href="../trade/" data-i18n="navTrade">Practice</a> · <a href="../journal/" data-i18n="navJournal">Journal</a> · <a href="../learn/" data-i18n="navLearn">Learn</a> · <a href="../markets/" data-i18n="navMarkets">Markets today</a> · <a href="../news/" data-i18n="navNews">News</a> · <a href="../pro/" data-i18n="navPro">Pro data</a> · <!--LW_BROKERS--><a href="../teacher/" data-i18n="navTeacher">For teachers</a> · <a href="../kontakt/" data-i18n="navContact">Contact</a> · <a href="../datenschutz/" data-i18n="navPrivacy">Privacy</a> · <a href="https://github.com/denizyaman752-commits/trading-companion">GitHub</a> · <a href="https://github.com/denizyaman752-commits/trading-companion/issues" data-i18n="bug">Report a bug</a> · <a href="https://github.com/Lotwise-app/lotwise-app.github.io/issues/new?template=translation.yml" data-i18n="reportTranslation">Report a translation issue</a></div>
+    <div>Lotwise v3.2.1 · <a href="../calculator/" data-i18n="navCalc">Calculator</a> · <a href="../trade/" data-i18n="navTrade">Practice</a> · <a href="../journal/" data-i18n="navJournal">Journal</a> · <a href="../learn/" data-i18n="navLearn">Learn</a> · <a href="../markets/" data-i18n="navMarkets">Markets today</a> · <a href="../news/" data-i18n="navNews">News</a> · <a href="../pro/" data-i18n="navPro">Pro data</a> · <!--LW_BROKERS--><a href="../teacher/" data-i18n="navTeacher">For teachers</a> · <a href="../kontakt/" data-i18n="navContact">Contact</a> · <a href="../datenschutz/" data-i18n="navPrivacy">Privacy</a> · <a href="https://github.com/denizyaman752-commits/trading-companion">GitHub</a> · <a href="https://github.com/denizyaman752-commits/trading-companion/issues" data-i18n="bug">Report a bug</a> · <a href="https://github.com/Lotwise-app/lotwise-app.github.io/issues/new?template=translation.yml" data-i18n="reportTranslation">Report a translation issue</a></div>
   </div>
 </footer>
 
@@ -1398,6 +1399,7 @@ if (LS && !store.trades.length && G.sampleJournalStore(LS)) { store = G.sampleJo
 })();
 
 const $ = s => document.querySelector(s);
+document.addEventListener("submit", e => { if (e.target && /^(form)$/.test(e.target.id)) e.preventDefault(); });
 const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const t = k => (T[lang][k] !== undefined ? T[lang][k] : (T.en[k] !== undefined ? T.en[k] : k));
 function fmt(x, p) {
@@ -1440,7 +1442,7 @@ function fillStatic() {
   fillSetupSelect($("#setup").value);
   $("#feeling").innerHTML = Journal.FEELINGS.map(f => `<option value="${f}">${esc(t("feel_"+f))}</option>`).join("");
   $("#checklist").innerHTML = store.checklist.map(c =>
-    `<label><input type="checkbox" data-chk="${c.id}"> <span>${esc(t(c.key))}</span></label>`).join("");
+    `<label><input type="checkbox" data-chk="${esc(String(c.id))}"> <span>${esc(t(c.key))}</span></label>`).join("");
   $("#ruleBreaks").innerHTML = Journal.RULE_BREAKS.map(r =>
     `<label><input type="checkbox" data-rb="${r.id}"> ${esc(t(r.key))}</label>`).join("");
   const keepTags = Array.prototype.filter.call(document.querySelectorAll("[data-tag]"), c => c.checked).map(c => c.dataset.tag);
@@ -1843,18 +1845,18 @@ function renderList() {
     const res = tr.resultUsdt != null ? `${fmt(tr.resultUsdt,2)} USDT` : "–";
     const cls = tr.resultUsdt != null ? (D(tr.resultUsdt).lt("0") ? "color:#FCA5A5" : "color:#C9F0DC") : "";
     const rp = G.replayParams(tr);
-    const replayA = rp ? `<a class="btn" data-lwg-replay="${tr.id}" href="../trade/?${esc(G.qs(Object.assign({ from: "journal" }, rp)))}">${esc(lwgT("viewReplay"))}</a>` : "";
+    const replayA = rp ? `<a class="btn" data-lwg-replay="${esc(String(tr.id))}" href="../trade/?${esc(G.qs(Object.assign({ from: "journal" }, rp)))}">${esc(lwgT("viewReplay"))}</a>` : "";
     const learn = [G.SETUP_CHAPTER[tr.setup]].concat((tr.ruleBreaks || []).map(id => G.BREAK_CHAPTER[id]))
       .filter((id, i, arr) => id && arr.indexOf(id) === i).map(learnLink).join(" ");
     const srcTag = G.sourceOf(tr) === "practice" ? ` <span class="lwg-tag">${esc(lwgT("srcPractice"))}</span>` : "";
-    return `<article class="item" data-id="${tr.id}">
+    return `<article class="item" data-id="${esc(String(tr.id))}">
       <h3>${esc(tr.side)} ${esc(tr.market||"?")} · ${esc(tr.exchange||"")}${srcTag}</h3>
       <div class="meta">${esc((tr.openedAt||"").slice(0,16).replace("T"," "))} · ${esc(setupLabel(tr.setup))}
       · <span class="num" style="${cls}">${esc(res)}${tr.resultR!=null?" · "+esc(fmt(tr.resultR,2))+" R":""}</span></div>
       ${learn ? `<div class="lwg-learns">${learn}</div>` : ""}
-      <div class="actions"><button class="btn" data-edit="${tr.id}" type="button">${esc(t("edit"))}</button>
+      <div class="actions"><button class="btn" data-edit="${esc(String(tr.id))}" type="button">${esc(t("edit"))}</button>
       ${replayA}
-      <button class="btn danger" data-del="${tr.id}" type="button">${esc(t("del"))}</button></div></article>`;
+      <button class="btn danger" data-del="${esc(String(tr.id))}" type="button">${esc(t("del"))}</button></div></article>`;
   }).join("");
   box.querySelectorAll("[data-edit]").forEach(b => b.onclick = () => loadTrade(store.trades.filter(x=>String(x.id)===b.dataset.edit)[0]));
   box.querySelectorAll("[data-del]").forEach(b => b.onclick = () => {
@@ -2055,6 +2057,7 @@ $("#exportCsv").onclick = () => download("lotwise-journal.csv", Journal.toCSV(st
 $("#importBtn").onclick = () => $("#importFile").click();
 $("#importFile").onchange = () => {
   const f = $("#importFile").files[0]; if (!f) return;
+  if (f.size > 10 * 1024 * 1024) { alert(t("importBad")); $("#importFile").value = ""; return; }
   const r = new FileReader();
   r.onload = () => {
     try {
@@ -2064,8 +2067,7 @@ $("#importFile").onchange = () => {
         const jp = LotwiseMigrate.journalPayload(j);
         LotwiseMigrate.applyImport(j, localStorage);
         if (jp && jp.data) {
-          store = jp.data;
-          if (!store.version) store.version = Journal.VERSION;
+          store = Journal.sanitizeStore(jp.data);
           Journal.markBackup(store); persist();
         }
         applyLang();
@@ -2075,8 +2077,8 @@ $("#importFile").onchange = () => {
         (j.lotwise === "journal" && j.data && Array.isArray(j.data.trades)) ? j : null
       );
       if (!payload || !payload.data || !Array.isArray(payload.data.trades)) throw new Error("bad");
-      store = payload.data; if (!store.version) store.version = Journal.VERSION;
-      if (j.learn && typeof j.learn === "object") {
+      store = Journal.sanitizeStore(payload.data);
+      if (j.learn && typeof j.learn === "object" && !Array.isArray(j.learn)) {
         try { localStorage.setItem("lw_learn_progress", JSON.stringify(j.learn)); } catch (e2) {}
       }
       Journal.markBackup(store); persist(); applyLang();

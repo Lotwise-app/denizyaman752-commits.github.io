@@ -13,7 +13,8 @@ const WWW = path.join(IOS, "www");
 const skip = new Set([
   ".git", "node_modules", "apps", "tests", "scripts", "src",
   "package.json", "package-lock.json", "STORE.md", "CHANGELOG.md",
-  "README.md", "exchanges-status.md"
+  "README.md", "exchanges-status.md", ".github", "redirect-old", "docs",
+  "SECURITY.md", "translation-review.md", ".gitignore", ".nojekyll"
 ]);
 
 fs.rmSync(WWW, { recursive: true, force: true });

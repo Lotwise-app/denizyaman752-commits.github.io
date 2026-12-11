@@ -1,3 +1,25 @@
+## v3.2.1 – Security hardening
+
+Lotwise v3.2.1 is a security release. It changes no features, storage keys or data formats; existing journals, practice accounts, Learn progress and backups keep working. Imported files are now cleaned before they are used, so a crafted file can no longer run code in the app.
+
+### Security
+- **News links (high):** headline links are only used when they are `http(s)` URLs; anything else (for example `javascript:`) is shown as plain text, in the browser and in the news bot. The bot strips HTML and control characters from titles, enforces length limits, validates the whole `data/news.json` against a strict schema and **fails closed** (it keeps the previous file and the workflow fails) when anything is wrong.
+- **Imported data (medium):** journal exports, “My data” backups, practice account files, Learn progress and stored data are cleaned before use: ids must be simple tokens, sides are LONG/SHORT, rule breaks, psychology tags and feelings must be known values, `__proto__` / `constructor` / `prototype` keys are dropped, nesting depth, string length and trade count are capped. Imports larger than 10 MB are refused without being read. Statistics use prototype-free maps, so odd setup or tag names can no longer break the dashboard.
+- **Content-Security-Policy on every page** (all 7 languages, generated at build time with script hashes): `default-src 'self'`, no `unsafe-inline` / `unsafe-eval` for scripts, an exact list of the market, currency and exchange hosts in `connect-src` (including the WebSocket streams), `img-src 'self' data: blob:`, `object-src 'none'`, `base-uri 'self'`, `form-action 'self'`, `frame-src 'none'`, `upgrade-insecure-requests`. Plus `<meta name="referrer" content="strict-origin-when-cross-origin">`.
+- **External links** open with `rel="noopener noreferrer"`; inline event handlers were removed.
+- **Framing:** Lotwise pages hide themselves when shown inside another site’s frame (meta CSP cannot set `frame-ancestors`).
+- **Service worker:** only same-origin requests are handled and only successful same-origin responses are cached; third-party responses are never stored. Cache `lotwise-v3.2.1`.
+- **Published files:** the old v1.4 web copy inside the iOS project and the Android `.aab` are no longer in the repository (both are build outputs; see `apps/README.md` and `STORE.md` for how to regenerate them). The source copies under `/src/` redirect to the real page, and the legacy `/redirect-old/` pages do nothing on this site. A new `pages.yml` workflow can publish an allowlisted site (SHA-pinned actions, least privilege) once the repository’s Pages source is switched to “GitHub Actions”.
+- **CI:** new `ci.yml` runs the unit tests, the news validator, the site allowlist check and the full browser suite on every push and pull request. All workflow actions are pinned to commit SHAs with minimal permissions.
+- **Android App Links:** `assetlinks.json` lists only real certificate fingerprints.
+- **Privacy page** (7 languages) now names exactly which hosts each page contacts and when.
+- **`SECURITY.md`** explains how to report a vulnerability privately.
+- CSV exports guard against spreadsheet formula injection.
+
+### Tests
+- New `tests/csp_test.mjs` (CSP present and hash-correct on every page, no inline handlers, external links hardened), sanitizer and prototype tests for journal, practice and news, and a news validator test.
+- The browser suite runs with the CSP enforced and fails on any CSP violation; it no longer rewrites the tracked `tests/_results/providers.json`.
+
 ## v3.2.0 – Journal, academy, trust
 
 Lotwise v3.2.0 turns the journal into a dashboard, rebuilds Learn as an academy with exercises, makes every price and headline say where it comes from and how old it is, and adds plain-language pages about what Lotwise is, what it stores and what it is not. Nothing was removed; storage keys and formats are unchanged (one new additive key, `lw_learn_last`).

@@ -291,5 +291,25 @@ const acc = () => P.newAccount("10000");   // taker 0.05 %, maker 0.02 %, slippa
   eq(ENG.roundPriceToTick("100.006", "0.01"), "100.01", "roundPriceToTick up");
 }
 
+/* v3.2.1 security: practice accounts from storage/import are normalised */
+{
+  const a = acc();
+  const evil = JSON.parse(JSON.stringify(a));
+  evil.trades.push({ id: '9"><img src=x onerror=alert(1)>', side: "<img src=x>", note: "ok" });
+  evil.orders.push({ id: "o1", side: "SHORT" });
+  evil.position = { id: "<x>", side: "LONG" };
+  const raw = JSON.parse(JSON.stringify(evil).replace('"note":"ok"', '"note":"ok","__proto__":{"polluted":1}'));
+  const s = P.sanitizeAccount(raw);
+  is(P.validAccount(s), true, "sanitizeAccount: result is still a valid account");
+  is(/^[A-Za-z0-9_.:-]+$/.test(String(s.trades[0].id)), true, "sanitizeAccount: unsafe trade id replaced");
+  is(s.trades[0].side, "LONG", "sanitizeAccount: side forced to LONG/SHORT");
+  is(s.orders[0].side, "SHORT", "sanitizeAccount: SHORT kept");
+  is(/^[A-Za-z0-9_.:-]+$/.test(String(s.position.id)), true, "sanitizeAccount: unsafe position id replaced");
+  is(Object.prototype.hasOwnProperty.call(s.trades[0], "__proto__"), false, "sanitizeAccount: __proto__ dropped");
+  is(({}).polluted, undefined, "sanitizeAccount: no prototype pollution");
+  is(s.cash, a.cash, "sanitizeAccount: numbers/strings unchanged");
+  is(P.sanitizeAccount(null), null, "sanitizeAccount: invalid input passed through for validAccount to reject");
+}
+
 console.log(passed + " passed, " + failed + " failed");
 process.exit(failed ? 1 : 0);

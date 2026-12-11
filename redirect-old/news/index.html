@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-CDnVR5Twnb+/h+CngoK5nD9lLdI70qPtM0d5fRlPHdo='; style-src 'unsafe-inline'; img-src 'self' data:; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Lotwise has moved</title>
 <link rel="canonical" href="https://lotwise-app.github.io/news/">
@@ -15,6 +16,7 @@
 
 (function(){
   var NEW_ORIGIN = "https://lotwise-app.github.io";
+  if (location.hostname === "lotwise-app.github.io") { location.replace(NEW_ORIGIN + "/"); return; }
   var I18N = {"en": {"title": "Lotwise has moved", "body": "Lotwise has moved to lotwise-app.github.io. Your data is still here.", "export": "Take my data with me", "continue": "Continue to the new site", "exported": "Download started. You can import the file on the new site."}, "de": {"title": "Lotwise ist umgezogen", "body": "Lotwise ist umgezogen nach lotwise-app.github.io. Deine Daten liegen noch hier.", "export": "Meine Daten mitnehmen", "continue": "Weiter zur neuen Seite", "exported": "Download gestartet. Auf der neuen Seite kannst du die Datei importieren."}, "tr": {"title": "Lotwise taşındı", "body": "Lotwise lotwise-app.github.io adresine taşındı. Verileriniz hâlâ burada.", "export": "Verilerimi yanımda götür", "continue": "Yeni siteye devam et", "exported": "İndirme başladı. Dosyayı yeni sitede içe aktarabilirsiniz."}, "ar": {"title": "انتقل Lotwise", "body": "انتقل Lotwise إلى lotwise-app.github.io. بياناتك ما زالت هنا.", "export": "خذ بياناتي معي", "continue": "المتابعة إلى الموقع الجديد", "exported": "بدأ التنزيل. يمكنك استيراد الملف في الموقع الجديد."}, "es": {"title": "Lotwise se ha mudado", "body": "Lotwise se ha mudado a lotwise-app.github.io. Tus datos siguen aquí.", "export": "Llevarme mis datos", "continue": "Continuar al sitio nuevo", "exported": "Descarga iniciada. Puedes importar el archivo en el sitio nuevo."}, "ru": {"title": "Lotwise переехал", "body": "Lotwise переехал на lotwise-app.github.io. Ваши данные всё ещё здесь.", "export": "Забрать мои данные", "continue": "Перейти на новый сайт", "exported": "Загрузка началась. Импортируйте файл на новом сайте."}, "pt": {"title": "Lotwise mudou de endereço", "body": "Lotwise mudou para lotwise-app.github.io. Seus dados ainda estão aqui.", "export": "Levar meus dados", "continue": "Continuar para o novo site", "exported": "Download iniciado. Importe o arquivo no novo site."}};
   function detectLang(){
     try {

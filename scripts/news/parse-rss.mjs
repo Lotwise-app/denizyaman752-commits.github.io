@@ -49,7 +49,18 @@ function linkFromItem(block) {
   if (guid && /^https?:\/\//i.test(guid)) return guid;
   const id = tagText(block, "id");
   if (id && /^https?:\/\//i.test(id)) return id;
-  return textLink || "";
+  return "";
+}
+
+/** Only absolute http(s) URLs without quotes/brackets/whitespace may reach data/news.json. */
+export function isSafeLink(url) {
+  const s = String(url || "");
+  if (!/^https?:\/\/[^\s"'<>]+$/i.test(s)) return false;
+  try {
+    return /^https?:$/.test(new URL(s).protocol);
+  } catch {
+    return false;
+  }
 }
 
 function pubDateFromItem(block) {
@@ -80,7 +91,7 @@ export function parseFeed(xml) {
     while ((m = entryRe.exec(text))) items.push(m[0]);
     const out = [];
     for (const block of items) {
-      const title = tagText(block, "title");
+      const title = stripHtml(tagText(block, "title"));
       const link = linkFromItem(block);
       if (!title || !link) continue;
       const description = descriptionFromItem(block);

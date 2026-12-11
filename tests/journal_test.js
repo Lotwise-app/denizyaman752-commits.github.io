@@ -199,6 +199,51 @@ function seeded(withEquity) {
   is(st.drawdownBasis, "equity", "sample: drawdown vs equity");
   is(Number(st.maxDrawdown) > 0 && Number(st.maxDrawdown) < 20, true, "sample: max drawdown " + Number(st.maxDrawdown).toFixed(2) + " % (old formula 423.5 %)");
 }
+{
+  const csv = J.toCSV([{ id: 1, note: "=HYPERLINK(\"http://x\")", market: "+cmd", setup: "@x", resultUsdt: "-12.5" }]);
+  const row = csv.split("\n")[1];
+  is(/"'=HYPERLINK/.test(row), true, "CSV: formula in note is neutralised");
+  is(row.indexOf(",'+cmd,") >= 0, true, "CSV: leading + neutralised");
+  is(row.indexOf(",-12.5,") >= 0, true, "CSV: negative numbers stay numbers");
+}
+
+/* v3.2.1 security: imported / stored journal data is normalised before any rendering. */
+{
+  const evil = {
+    version: 1, seq: "x",
+    trades: [
+      { id: '1"><img src=x onerror=alert(1)>', side: "<b>", ruleBreaks: ["chase", "x\"><img>", "__proto__"], tags: ["fomo", "<svg>"],
+        feeling: "constructor", checklist: [1, 2], note: "n".repeat(5000), setup: "fvg", resultR: "1", resultUsdt: "10", openedAt: "2026-01-01T00:00:00.000Z" },
+      { id: 7, side: "SHORT", ruleBreaks: "nope", __proto__x: 1, resultR: "-1", resultUsdt: "-5", openedAt: "2026-01-02T00:00:00.000Z" },
+      "not a trade", null
+    ],
+    checklist: [{ id: 'a"><img>', key: "x" }, { id: "trend", key: "chkTrend" }],
+    customSetups: [{ id: "custom_ok", name: "Mine" }, { id: "<b>", name: "bad" }]
+  };
+  const polluted = JSON.parse('{"version":1,"trades":[{"id":3,"__proto__":{"polluted":1},"constructor":{"prototype":{"polluted":1}}}]}');
+  const s = J.sanitizeStore(evil);
+  is(s.trades.length, 2, "sanitize: non-object trades dropped");
+  is(typeof s.trades[0].id, "number", "sanitize: unsafe id replaced by a number");
+  is(s.trades[0].id !== s.trades[1].id, true, "sanitize: replacement id is unique");
+  is(s.trades[0].side, "LONG", "sanitize: side forced to LONG/SHORT");
+  is(s.trades[1].side, "SHORT", "sanitize: SHORT kept");
+  is(s.trades[0].ruleBreaks.join(","), "chase", "sanitize: only known rule breaks");
+  is(s.trades[0].tags.join(","), "fomo", "sanitize: only known psych tags");
+  is(s.trades[0].feeling, "", "sanitize: unknown feeling cleared");
+  is(s.trades[0].note.length, 4000, "sanitize: long strings capped");
+  is(Array.isArray(s.trades[1].ruleBreaks) && s.trades[1].ruleBreaks.length === 0, true, "sanitize: non-array ruleBreaks → []");
+  is(s.checklist.map(c => c.id).join(","), "trend", "sanitize: unsafe checklist ids dropped");
+  is(s.customSetups.map(c => c.id).join(","), "custom_ok", "sanitize: unsafe custom setup ids dropped");
+  is(s.seq >= 7, true, "sanitize: seq ≥ highest id");
+  const p = J.sanitizeStore(polluted);
+  is(Object.prototype.hasOwnProperty.call(p.trades[0], "__proto__"), false, "sanitize: __proto__ key dropped");
+  is(({}).polluted, undefined, "sanitize: no prototype pollution");
+  is(J.sanitizeStore("x").trades.length, 0, "sanitize: non-object → empty store");
+  const rb = J.ruleBreakSummary([{ resultR: "1", resultUsdt: "5", ruleBreaks: ["__proto__", "constructor"] }]);
+  is(rb.rows.map(r => r.id).join(","), "__proto__,constructor", "ruleBreakSummary: prototype-named ids counted, no crash");
+  is(J.tradeTags({ feeling: "constructor", ruleBreaks: ["toString"], note: "#constructor" }).length, 0, "tradeTags: prototype keys ignored");
+  is(J.groupStats([{ setup: "__proto__", resultR: "1", resultUsdt: "5" }], t => t.setup).length >= 0, true, "groupStats: __proto__ key does not crash");
+}
 
 console.log(passed + " passed, " + failed + " failed");
 process.exit(failed ? 1 : 0);

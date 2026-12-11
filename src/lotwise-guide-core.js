@@ -86,7 +86,7 @@ var LotwiseGuideCore = (function () {
       if (full.length >= gmin && part.length >= gmin) items.push({ type: "checklist", fullN: full.length, fullAvg: avg(full), partN: part.length, partAvg: avg(part) });
     }
 
-    var feel = {};
+    var feel = Object.create(null);
     closed.forEach(function (t) { var f = t.feeling || "calm"; (feel[f] = feel[f] || []).push(rOf(t)); });
     var worstF = null;
     Object.keys(feel).sort().forEach(function (f) {
@@ -99,7 +99,7 @@ var LotwiseGuideCore = (function () {
       if (avg(rest) > worstF.avg) items.push({ type: "feeling", id: worstF.id, n: worstF.n, avg: worstF.avg, otherN: rest.length, otherAvg: avg(rest) });
     }
 
-    var setups = {};
+    var setups = Object.create(null);
     closed.forEach(function (t) { var k = t.setup || "other"; (setups[k] = setups[k] || []).push(rOf(t)); });
     var rows = Object.keys(setups).sort().filter(function (k) { return setups[k].length >= gmin; })
       .map(function (k) { return { id: k, n: setups[k].length, avg: avg(setups[k]) }; });
@@ -142,7 +142,7 @@ var LotwiseGuideCore = (function () {
     var list = (trades || []).filter(function (t) { var ms = timeOf(t); return ms !== null && ms >= startMs && ms < endMs; })
       .sort(function (a, b) { return timeOf(a) - timeOf(b); });
     var closed = closedTrades(list);
-    var sumR = 0, breaks = 0, breakCounts = {}, best = null, worst = null, days = {};
+    var sumR = 0, breaks = 0, breakCounts = Object.create(null), best = null, worst = null, days = Object.create(null);
     closed.forEach(function (t) {
       var r = rOf(t);
       sumR += r;
