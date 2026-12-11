@@ -1,7 +1,174 @@
 {
-  "fetchedAt": "2026-12-11T12:16:31.680Z",
+  "fetchedAt": "2026-12-11T14:11:02.807Z",
   "count": 100,
   "items": [
+    {
+      "title": "Ledger investiga falha em suas carteiras de Bitcoin do tipo Taproot e recomenda migração de fundos",
+      "source": "Livecoins",
+      "sourceId": "livecoins",
+      "link": "https://livecoins.com.br/ledger-investiga-falha-em-suas-carteiras-de-bitcoin-do-tipo-taproot-e-recomenda-migracao-de-fundos",
+      "publishedAt": "2026-12-11T14:07:44.000Z",
+      "lang": "pt",
+      "topics": [
+        "btc"
+      ]
+    },
+    {
+      "title": "Krypto-Anleger fordern klare Regeln: Was die EU-Befragung zu MiCA zeigt",
+      "source": "BTC-ECHO",
+      "sourceId": "btc-echo",
+      "link": "https://www.btc-echo.de/news/krypto-anleger-fordern-klare-regeln-was-die-eu-befragung-zu-mica-zeigt-242412",
+      "publishedAt": "2026-12-11T13:53:00.000Z",
+      "lang": "de",
+      "topics": [
+        "regulation"
+      ]
+    },
+    {
+      "title": "Bitcoin’de Borsa Akışı Tersine Döndü: Dipten Bu Yana 28 Bin BTC Net Çıkış",
+      "source": "Koin Bülteni",
+      "sourceId": "koinbulteni",
+      "link": "https://koinbulteni.com/bitcoinde-borsa-akisi-tersine-dondu-dipten-bu-yana-28-bin-btc-net-cikis-294769.html",
+      "publishedAt": "2026-12-11T13:40:03.000Z",
+      "lang": "tr",
+      "topics": [
+        "btc"
+      ]
+    },
+    {
+      "title": "CEO.CA's Inside the Boardroom: Independence Gold: Drilling 16km from Blackwater Toward 1M Oz Gold",
+      "source": "Yahoo Finance GC=F",
+      "sourceId": "yahoo-gcf",
+      "link": "https://finance.yahoo.com/markets/commodities/articles/ceo-cas-inside-boardroom-independence-133000083.html?.tsrc=rss",
+      "publishedAt": "2026-12-11T13:30:00.000Z",
+      "lang": "en",
+      "topics": [
+        "gold"
+      ]
+    },
+    {
+      "title": "Tether backs Ethena's digital dollar expansion",
+      "source": "Yahoo Finance GC=F",
+      "sourceId": "yahoo-gcf",
+      "link": "https://finance.yahoo.com/video/tether-backs-ethenas-digital-dollar-expansion-132959791.html?.tsrc=rss",
+      "publishedAt": "2026-12-11T13:29:59.000Z",
+      "lang": "en",
+      "topics": [
+        "macro"
+      ]
+    },
+    {
+      "title": "Ledger’dan Resmî Bitcoin Uyarısı: Bu Kullanıcılara Fonlarını Taşıma Çağrısı",
+      "source": "Koin Bülteni",
+      "sourceId": "koinbulteni",
+      "link": "https://koinbulteni.com/ledgerdan-resmi-bitcoin-uyarisi-bu-kullanicilara-fonlarini-tasima-cagrisi-294765.html",
+      "publishedAt": "2026-12-11T13:25:03.000Z",
+      "lang": "tr",
+      "topics": [
+        "btc"
+      ]
+    },
+    {
+      "title": "Toogood Gold Finishes 2026 Soil Sampling Campaign Across its Toogood Gold Project",
+      "source": "Yahoo Finance GC=F",
+      "sourceId": "yahoo-gcf",
+      "link": "https://finance.yahoo.com/markets/commodities/articles/toogood-gold-finishes-2026-soil-131737237.html?.tsrc=rss",
+      "publishedAt": "2026-12-11T13:17:37.000Z",
+      "lang": "en",
+      "topics": [
+        "gold"
+      ]
+    },
+    {
+      "title": "El hackeo a Mercado Bitcoin destapa un nuevo riesgo para sus usuarios",
+      "source": "CriptoNoticias",
+      "sourceId": "criptonoticias",
+      "link": "https://www.criptonoticias.com/sucesos/hackeo-mercado-bitcoin-nuevo-riesgo-usuarios-informacion",
+      "publishedAt": "2026-12-11T13:16:11.000Z",
+      "lang": "es",
+      "topics": [
+        "btc"
+      ]
+    },
+    {
+      "title": "Thistle Resources Receives TSX Venture Approval of Its Option Purchase Agreement to Acquire 100% of the Little River Gold Project",
+      "source": "Yahoo Finance GC=F",
+      "sourceId": "yahoo-gcf",
+      "link": "https://finance.yahoo.com/markets/commodities/articles/thistle-resources-receives-tsx-venture-131500422.html?.tsrc=rss",
+      "publishedAt": "2026-12-11T13:15:00.000Z",
+      "lang": "en",
+      "topics": [
+        "gold"
+      ]
+    },
+    {
+      "title": "Ledger confirms flaw in older Bitcoin app versions, urges affected Taproot users to move funds today",
+      "source": "The Block",
+      "sourceId": "theblock",
+      "link": "https://www.theblock.co/news/business/2026-12-11-ledger-confirms-flaw-in-older-bitcoin-app-versions-urges-affected-taproot-users-to-move-funds-today-454711",
+      "publishedAt": "2026-12-11T13:14:57.000Z",
+      "lang": "en",
+      "topics": [
+        "btc"
+      ]
+    },
+    {
+      "title": "BTV Explores: Gold, Silver & Critical Minerals - 8 Companies to Watch",
+      "source": "Yahoo Finance GC=F",
+      "sourceId": "yahoo-gcf",
+      "link": "https://finance.yahoo.com/markets/commodities/articles/btv-explores-gold-silver-critical-131400040.html?.tsrc=rss",
+      "publishedAt": "2026-12-11T13:14:00.000Z",
+      "lang": "en",
+      "topics": [
+        "silver",
+        "gold"
+      ]
+    },
+    {
+      "title": "Stock Market Pro Thinks Gold And Bonds Will Soon Shine",
+      "source": "Yahoo Finance GC=F",
+      "sourceId": "yahoo-gcf",
+      "link": "https://finance.yahoo.com/m/602aa398-c024-345e-8d24-dab1028af352/stock-market-pro-thinks-gold.html?.tsrc=rss",
+      "publishedAt": "2026-12-11T13:00:57.000Z",
+      "lang": "en",
+      "topics": [
+        "gold"
+      ]
+    },
+    {
+      "title": "Nine Mile Metals and SGS Canada Report Excellent Recoveries of 97% Copper, 94% Silver, 88% Gold, 99% Zinc and 94% Lead Producing Upgraded Concentrate of 16.2% Copper and 22.4% Cu-Eq in First SGS Lakefield Metallurgical Testwork at Nine Mile Brook VMS Project",
+      "source": "Yahoo Finance GC=F",
+      "sourceId": "yahoo-gcf",
+      "link": "https://finance.yahoo.com/markets/commodities/articles/nine-mile-metals-sgs-canada-130000339.html?.tsrc=rss",
+      "publishedAt": "2026-12-11T13:00:00.000Z",
+      "lang": "en",
+      "topics": [
+        "silver",
+        "gold"
+      ]
+    },
+    {
+      "title": "Silver price today, Friday, December 11, 2026: Silver prices tank; largest daily decline since May",
+      "source": "Yahoo Finance GC=F",
+      "sourceId": "yahoo-gcf",
+      "link": "https://finance.yahoo.com/personal-finance/investing/article/silver-price-today-friday-december-11-2026-silver-prices-tank-largest-daily-decline-since-may-123550570.html?.tsrc=rss",
+      "publishedAt": "2026-12-11T12:35:50.000Z",
+      "lang": "en",
+      "topics": [
+        "silver"
+      ]
+    },
+    {
+      "title": "Gold price today, Friday, December 11, 2026: Gold prices fall hard at open as rate increase makes presence felt across markets",
+      "source": "Yahoo Finance GC=F",
+      "sourceId": "yahoo-gcf",
+      "link": "https://finance.yahoo.com/personal-finance/investing/article/gold-price-today-friday-december-11-2026-gold-prices-fall-hard-at-open-as-rate-increase-makes-presence-felt-across-markets-122426100.html?.tsrc=rss",
+      "publishedAt": "2026-12-11T12:24:26.000Z",
+      "lang": "en",
+      "topics": [
+        "gold"
+      ]
+    },
     {
       "title": "Bitcoin trades at 33% below its long-term trend, other assets are faring worse",
       "source": "CoinDesk",
@@ -937,176 +1104,6 @@
       "link": "https://www.criptonoticias.com/tecnologia/sobrevivamos-absoluta-locura-bitcoin-encrucijada-criptografia-actualizacion",
       "publishedAt": "2026-12-10T21:01:24.000Z",
       "lang": "es",
-      "topics": [
-        "btc"
-      ]
-    },
-    {
-      "title": "Ethereum weighs greater power for large validators to counter quantum threats",
-      "source": "Cointelegraph",
-      "sourceId": "cointelegraph",
-      "link": "https://cointelegraph.com/news/ethereum-considers-consensus-overhaul-in-race-against-quantum-threats?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-      "publishedAt": "2026-12-10T20:52:35.000Z",
-      "lang": "en",
-      "topics": [
-        "eth"
-      ]
-    },
-    {
-      "title": "Binance recebe nota A em avaliação anticorrupção da Transparência Internacional",
-      "source": "Livecoins",
-      "sourceId": "livecoins",
-      "link": "https://livecoins.com.br/binance-recebe-nota-a-em-avaliacao-anticorrupcao-da-transparencia-internacional",
-      "publishedAt": "2026-12-10T20:46:11.000Z",
-      "lang": "pt",
-      "topics": [
-        "exchanges"
-      ]
-    },
-    {
-      "title": "Nestlé confirms data breach as hackers demand $80 million in bitcoin, monero",
-      "source": "The Block",
-      "sourceId": "theblock",
-      "link": "https://www.theblock.co/news/business/2026-12-10-nestle-confirms-data-breach-hackers-demand-80-million-bitcoin-monero-454288",
-      "publishedAt": "2026-12-10T20:40:56.000Z",
-      "lang": "en",
-      "topics": [
-        "btc",
-        "exchanges"
-      ]
-    },
-    {
-      "title": "Your Gold ETF Has a Tax Surprise Most Retirees Don’t See Coming",
-      "source": "Yahoo Finance GC=F",
-      "sourceId": "yahoo-gcf",
-      "link": "https://247wallst.com/personal-finance/2026/12/10/your-gold-etf-has-a-tax-surprise-most-retirees-dont-see-coming/?.tsrc=rss",
-      "publishedAt": "2026-12-10T20:26:00.000Z",
-      "lang": "en",
-      "topics": [
-        "gold"
-      ]
-    },
-    {
-      "title": "Newmont Sinks 6% as Gold Slides Below $3,800 on Fed’s Rate-Hike Signal",
-      "source": "Yahoo Finance GC=F",
-      "sourceId": "yahoo-gcf",
-      "link": "https://www.tikr.com/blog/newmont-sinks-6-as-gold-slides-below-3800-on-feds-rate-hike-signal?ref=yahoofinance&tlnk=yf-261210-895q627x&.tsrc=rss",
-      "publishedAt": "2026-12-10T20:18:01.000Z",
-      "lang": "en",
-      "topics": [
-        "gold",
-        "macro"
-      ]
-    },
-    {
-      "title": "Ethereum, BNB Chain, Solana y otras redes: la batalla por la tokenización",
-      "source": "CriptoNoticias",
-      "sourceId": "criptonoticias",
-      "link": "https://www.criptonoticias.com/mercados/ethereum-bnb-chain-solana-otras-redes-batalla-tokenizacion",
-      "publishedAt": "2026-12-10T20:17:23.000Z",
-      "lang": "es",
-      "topics": [
-        "eth",
-        "altcoins"
-      ]
-    },
-    {
-      "title": "Ethereum Ağlarında Ücretlerin Yüzde 90’ı Üç Ağa Gitti: Bir Ağ Daha Kapanmaya Hazırlanıyor",
-      "source": "Koin Bülteni",
-      "sourceId": "koinbulteni",
-      "link": "https://koinbulteni.com/ethereum-aglarinda-ucretlerin-yuzde-90i-uc-aga-gitti-bir-ag-daha-kapanmaya-hazirlaniyor-294676.html",
-      "publishedAt": "2026-12-10T20:15:52.000Z",
-      "lang": "tr",
-      "topics": [
-        "eth"
-      ]
-    },
-    {
-      "title": "BC-Gold-Silver",
-      "source": "Yahoo Finance GC=F",
-      "sourceId": "yahoo-gcf",
-      "link": "https://finance.yahoo.com/markets/commodities/articles/bc-gold-silver-200015126.html?.tsrc=rss",
-      "publishedAt": "2026-12-10T20:00:15.000Z",
-      "lang": "en",
-      "topics": [
-        "silver",
-        "gold"
-      ]
-    },
-    {
-      "title": "Coinbase Aims to Make All Its Stored Bitcoin Quantum-Resistant by January",
-      "source": "Decrypt",
-      "sourceId": "decrypt",
-      "link": "https://decrypt.co/384980/coinbase-stored-bitcoin-quantum-resistant-january",
-      "publishedAt": "2026-12-10T19:46:03.000Z",
-      "lang": "en",
-      "topics": [
-        "btc",
-        "exchanges"
-      ]
-    },
-    {
-      "title": "Metal or Miners? Why Gold Stocks Have Outrun the Gold They Dig Up",
-      "source": "Yahoo Finance GC=F",
-      "sourceId": "yahoo-gcf",
-      "link": "https://247wallst.com/personal-finance/2026/12/10/metal-or-miners-why-gold-stocks-have-outrun-the-gold-they-dig-up/?.tsrc=rss",
-      "publishedAt": "2026-12-10T19:42:00.000Z",
-      "lang": "en",
-      "topics": [
-        "gold"
-      ]
-    },
-    {
-      "title": "Bitcoin’de Yükselişe Oynayanların Tasfiyesi 10 Milyar Dolara Dayandı",
-      "source": "Koin Bülteni",
-      "sourceId": "koinbulteni",
-      "link": "https://koinbulteni.com/bitcoinde-yukselise-oynayanlarin-tasfiyesi-10-milyar-dolara-dayandi-294668.html",
-      "publishedAt": "2026-12-10T19:21:41.000Z",
-      "lang": "tr",
-      "topics": [
-        "btc"
-      ]
-    },
-    {
-      "title": "South Atlantic Gold: Channel Sampling at Mirador Returns Gold in Trench TPB023, With Further Gold in Trenches TPB020 and TPB019",
-      "source": "Yahoo Finance GC=F",
-      "sourceId": "yahoo-gcf",
-      "link": "https://finance.yahoo.com/markets/commodities/articles/south-atlantic-gold-channel-sampling-191731189.html?.tsrc=rss",
-      "publishedAt": "2026-12-10T19:17:31.000Z",
-      "lang": "en",
-      "topics": [
-        "gold"
-      ]
-    },
-    {
-      "title": "Bitcoin’de 5,1 Milyar Dolarlık Rekor Transferin Ardından Borsa Akışı Yavaşladı",
-      "source": "Koin Bülteni",
-      "sourceId": "koinbulteni",
-      "link": "https://koinbulteni.com/bitcoinde-51-milyar-dolarlik-rekor-transferin-ardindan-borsa-akisi-yavasladi-294664.html",
-      "publishedAt": "2026-12-10T19:06:41.000Z",
-      "lang": "tr",
-      "topics": [
-        "btc"
-      ]
-    },
-    {
-      "title": "AmericanFortress pitches free quantum shield for Bitcoin, with blind spots",
-      "source": "Cointelegraph",
-      "sourceId": "cointelegraph",
-      "link": "https://cointelegraph.com/interview/americanfortress-pitches-free-quantum-shield-bitcoin-blind-spots?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-      "publishedAt": "2026-12-10T19:01:26.000Z",
-      "lang": "en",
-      "topics": [
-        "btc"
-      ]
-    },
-    {
-      "title": "Bitcoin long liquidations near $10 billion in Q4, second-highest on record",
-      "source": "The Block",
-      "sourceId": "theblock",
-      "link": "https://www.theblock.co/news/markets/2026-12-10-bitcoin-long-liquidations-near-10-billion-q4-second-highest-on-record-454274",
-      "publishedAt": "2026-12-10T18:57:02.000Z",
-      "lang": "en",
       "topics": [
         "btc"
       ]
