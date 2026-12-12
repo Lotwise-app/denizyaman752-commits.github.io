@@ -303,7 +303,22 @@ def run_v320(pw, BASE, check, route_apis, hyperliquid, FAKE_WS, art_dir=None):
 
     ctx, pg, errs = new_page(390)
     pg.goto(BASE + "/legal/", wait_until="load")
-    check(pg.evaluate("document.querySelectorAll('[data-placeholder]').length") >= 2, "legal: licence and operator details are marked placeholders (nothing invented)")
+    # v3.4.0: the placeholders are replaced by the operator's own statement; further details only from config/operator.json
+    check(pg.evaluate("document.querySelectorAll('[data-placeholder]').length") == 0, "legal: no placeholder boxes left")
+    op = pg.inner_text("#operator")
+    check("Operator: Deniz Yaman · Contact via the contact page." in op, f"legal: operator statement ({op[:80]})")
+    check(pg.evaluate("!document.querySelector('[data-operator-extra]')"), "legal: no further operator details while config/operator.json is empty (nothing invented)")
+    lic = pg.inner_text("#license")
+    check("MIT" in lic and "Copyright (c) 2026 Deniz Yaman" in lic, f"legal: MIT licence, Copyright (c) 2026 Deniz Yaman ({lic[:80]})")
+    foot = pg.inner_text("footer")
+    check("© 2026 Deniz Yaman · MIT" in foot, "legal: footer says the same (© 2026 Deniz Yaman · MIT)")
+    for l, want in (("de/", "Betreiber: Deniz Yaman · Kontakt über die Kontaktseite."), ("ar/", "المشغّل: Deniz Yaman")):
+        pg.goto(BASE + "/" + l + "legal/", wait_until="load")
+        check(want in pg.inner_text("#operator"), f"legal {l}: operator statement translated")
+        check("© 2026 Deniz Yaman · MIT" in pg.inner_text("footer"), f"legal {l}: same footer statement")
+    pg.goto(BASE + "/calculator/", wait_until="load")
+    check("© 2026 Deniz Yaman · MIT" in pg.inner_text("footer"), "footer: operator + licence on the calculator too")
+    pg.goto(BASE + "/legal/", wait_until="load")
     txt = pg.inner_text("main")
     check("not investment advice" in txt.lower() or "no investment advice" in txt.lower(), "legal: no-investment-advice statement")
     check("CFD" in txt and "leverage" in txt.lower(), "legal: leverage / CFD risk warning")

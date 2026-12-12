@@ -1,0 +1,293 @@
+# Lotwise – QA report v3.4.0 (PASS / FAIL / NOT TESTED)
+
+Audit of every function named in the v3.4 order, before and after the fixes on branch `claude/v3.4-qa-audit`.
+
+- **Before** = `main` at v3.3.0 (commit 142a215).
+  - Unit tests: `npm test`, all passed.
+  - Full Playwright suite: 2130 OK / 3 FAIL. Log: one run of `tests/browser_test.py` under the real CSP.
+  - Plus a review of each item in the order against the code.
+- **After** = this branch, v3.4.0.
+  - `npm test`: all passed, including the new `timeframe_test.js` and the secret scan.
+  - Full Playwright suite: 2224 OK / 0 FAIL (see "Test runs after the fixes").
+  - New section `tests/browser_v340.py`: 82 checks.
+
+The status is per function. If a function is checked in several viewports, it is PASS only if every listed viewport passes.
+
+**Viewports**
+
+| Code | Meaning |
+|---|---|
+| D | Desktop 1440 px |
+| P | Phone 390 × 844, touch emulation (`has_touch`, `is_mobile`), portrait |
+| L | Phone 844 × 390, touch emulation, landscape |
+
+**Where the tests live**
+
+| Short form | File and section |
+|---|---|
+| `bt:` | a section of `tests/browser_test.py` (`=== …`) |
+| `v3xx:` | the checks in `tests/browser_v3xx.py` |
+| `unit:` | a file in `tests/` run by `npm test` |
+
+**No network in the sandbox.** This sandbox cannot reach exchanges. Every browser test of live data uses recorded payload shapes (mocks). Real network results come from the live smoke test `tests/live_sources_smoke.py`. Its last recorded run is `tests/_live/sources.json` from 2026-12-11, made on the live origin. That run could not be repeated here.
+
+## Totals
+
+| | PASS | FAIL | NOT TESTED | Functions |
+|---|---:|---:|---:|---:|
+| Before (v3.3.0) | 52 | 24 | 3 | 79 |
+| After (v3.4.0) | 79 | 0 | 0 | 79 |
+
+**Playwright suite**
+
+| Run | OK | FAIL |
+|---|---:|---:|
+| Before | 2130 | 3 |
+| After | 2224 | 0 (see "Test runs after the fixes") |
+
+The 3 failures before:
+- 2 came from the supply-and-demand drawing test. It depended on the date of the mock data: the wide box was clicked outside the plot, and the chart correctly ignores such clicks.
+- 1 was a console error on Markets today. The page asked the real Kraken API, which is not reachable in the sandbox.
+
+Both are fixed in the tests (row 79), not by changing behaviour.
+
+---
+
+## 1. Calculator
+
+| # | Function | View | Before | After | Reason / test |
+|---|---|---|---|---|---|
+| 1 | Crypto tab: position size, leverage, liquidation, R:R | D P L | PASS | PASS | `bt: normal browser`, `calc seed pair + fallback`, `375px screenshots + tabs`; `unit: paper_engine_test` (12 582 checks). L: `v340: landscape: 19 pages …` |
+| 2 | Forex / CFD tab: lots, pip value, broker profile | D P | PASS | PASS | `v310: v310 calc …` (practice link carries broker, account, lots); `unit: cfd_math_test`, `brokers_data_test` |
+| 3 | Pro calculator | D P | PASS | PASS | `bt: v2.0.0 pro`; `unit: pro_calc_test` |
+| 4 | Own currency (TRY / EUR …) | D P | PASS | PASS | `bt: v2.2.0 own currency` (calc TRY/EUR, markets per gram); `unit: currency_test` |
+
+## 2. Live data per exchange (each entry in the menu on its own)
+
+| # | Exchange | Before | After | Reason / test |
+|---|---|---|---|---|
+| 5 | Binance (REST + WS) | PASS | PASS | Mock: `bt: normal browser` (500 candles, `btcusdt@kline_5m`). Live smoke: REST and WS blocked from the test machine (geo block), so the page falls back to OKX: `bt: binance network abort → OKX` |
+| 6 | OKX (REST + WS) | PASS | PASS | Mock: `bt: normal browser` (300 candles, `candle5m` subscribe). Live smoke: `okx_rest` 5 candles, `okx_ws` close received |
+| 7 | Bybit (WS + borrowed history) | PASS | PASS | Mock: `bt: new exchanges`, `live-only history` ("borrowed candles remain"). Live smoke: `bybit_ws` OK; REST blocked from the test machine, and the page does not use it |
+| 8 | Bitget (REST + WS) | PASS | PASS | Mock: `bt: new exchanges`. Live smoke: `bitget_rest`, `bitget_ws` OK |
+| 9 | Gate (REST + WS) | PASS | PASS | Mock: `bt: new exchanges`. `v340`: Gate 3m / 2h / 1w built from 1m / 1h / 1d. Live smoke: `gate_rest`, `gate_ws` OK |
+| 10 | MEXC (WS) | PASS | PASS | Mock: `bt: new exchanges`. Live smoke: `mexc_ws` OK |
+| 11 | BingX (WS, gzip) | PASS | PASS | Mock: `bt: new exchanges`. Live smoke: `bingx_ws` OK |
+| 12 | Hyperliquid (REST + WS) | PASS | PASS | Mock: `bt: new exchanges` (HL funding, USDC account). Live smoke: `hl_rest`, `hl_ws` OK |
+| 13 | Fallback chain (exchange down → OKX, both down → error, nothing remembered) | PASS | PASS | `bt: binance network abort → OKX`, `binance+okx abort → error, no remember`, `ws throw → REST poll + SL` |
+| 14 | CFD reference prices (Kraken FX, Hyperliquid xyz) | PASS | PASS | `v310` (brokers section); `unit: refdata_test` (4588 checks). Live smoke: `kraken_rest/ws`, `hl_xyz_rest/ws/meta/mids` OK |
+
+## 3. Timeframes (1m 3m 5m 15m 30m 1h 2h 4h 1d 1w)
+
+| # | Function | View | Before | After | Reason / test |
+|---|---|---|---|---|---|
+| 15 | One list of all 10 timeframes in Live, Replay, second chart and teacher tasks | D | FAIL (only 1m 5m 15m 1h 4h 1d) | PASS | `v340: timeframes: Practice menu = …`; `unit: timeframe_test` (lists of Paper, teacher, refdata identical) |
+| 16 | Timeframe the exchange does not offer → built from smaller candles (OHLCV) | D | FAIL (did not exist) | PASS | `unit: timeframe_test` (hand-checked aggregation, partial buckets, duplicates, Monday weeks, live aggregation). `v340: Gate 3m/2h/1w built …`, "note says … built from …", "live 1m update builds the current 3m candle" |
+| 17 | Second chart offers every higher timeframe | D | FAIL (15m 1h 4h 1d only) | PASS | `v340: second chart offers all higher timeframes` |
+| 18 | Replay with a built timeframe: no future data | D | FAIL (did not exist) | PASS | `v340: Replay Gate 2h (built) shows no candle after the start`, step adds one candle |
+| 19 | Teacher tasks accept every timeframe | D | FAIL (`2h` was rejected) | PASS | `unit: timeframe_test` (validateTask for all 10, `7m` rejected); `unit: teacher_core_test` |
+
+Native support per exchange is based on the public API documentation; it could not be checked against the live APIs here.
+
+| Exchange | Built here (small timeframe → target) |
+|---|---|
+| Binance, OKX, Bybit, BingX, Hyperliquid | nothing (all 10 native) |
+| Bitget | 3m from 1m, 2h from 1h |
+| Gate | 3m from 1m, 2h from 1h, 1w from 1d (Gate's "7d" is not Monday-aligned) |
+| MEXC | 3m from 1m, 2h from 1h |
+| Kraken FX (CFD) | 3m from 1m, 2h from 1h, 1w from 1d |
+
+Weeks start on Monday 00:00 UTC everywhere. When a timeframe is built, the chart says so ("Gate has no 3m candles – they are built here from 1m candles …").
+
+## 4. Replay
+
+| # | Function | View | Before | After | Reason / test |
+|---|---|---|---|---|---|
+| 20 | Load | D P | PASS | PASS | `bt: normal browser` ("replay: no candle after the start time is visible", "future candles loaded but hidden") |
+| 21 | Play | D P | PASS | PASS | `bt: v1.4.1 live-test fixes` / `v1.6.x` replay play checks; `v340: mobile replay: Play / Step bar stays on screen in full screen` |
+| 22 | Step | D P | PASS | PASS | `bt: normal browser` ("5 steps → 5 more candles"); `v340` built-2h step |
+| 23 | Back | D | PASS | PASS | `bt: normal browser` ("back restores the account exactly") |
+| 24 | No future data (chart and second chart) | D | PASS | PASS | `bt: normal browser` ("chart ends at the current candle"); `unit: pro_math_test` (syncedCandles) |
+
+## 5. Paper trading – one calculation per function, checked by hand
+
+Defaults (`Paper.DEFAULT_SETTINGS`):
+
+| Setting | Value |
+|---|---|
+| Taker fee | 0.05 % |
+| Maker fee | 0.02 % |
+| Slippage | 5 bps |
+| Maintenance margin | 0.5 % |
+
+Start capital is 10 000. The engine values below were produced with `paper.js` and re-checked by hand.
+
+| # | Function | Example | Before | After | Reason / test |
+|---|---|---|---|---|---|
+| 25 | Market | Long 0.1 BTC at 60 000, leverage 10. Fill 60 000 × 1.0005 = **60 030**. Margin 0.1 × 60 030 / 10 = **600.30**. Cash 10 000 − 600.30 − 3.0015 = **9 396.6985** | PASS | PASS | `bt: normal browser` (size by risk, long opened); `unit: paper_engine_test` |
+| 26 | Limit | Long 0.2 BTC limit 59 000, leverage 5. Reserved margin 2 360 + maker fee 0.2 × 59 000 × 0.0002 = 2.36 → **2 362.36**. Fills at exactly 59 000, no slippage, when the low reaches 58 900 | PASS | PASS | `unit: paper_engine_test`; `bt: v1.4 B small` |
+| 27 | Stop-loss | The long from row 25 with SL 58 000. Exit 58 000 × 0.9995 = **57 971**. Gross (57 971 − 60 030) × 0.1 = **−205.90**. Fees 3.0015 + 2.89855 = 5.90005. Net **−211.80005** = **−1.00 R** | PASS | PASS | `bt: normal browser` ("loss ≈ 1 % of 10,000"); `bt: ws throw → REST poll + SL` |
+| 28 | Take-profit | Short 1 ETH at 3 000. Fill 2 998.5, TP 2 800 (maker, no slippage). Gross **198.50**. Fees 1.49925 + 0.56 = 2.05925. Net **196.44075** | PASS | PASS | `unit: paper_engine_test` |
+| 29 | Liquidation | Long 0.1 BTC, leverage 20, entry 60 030. Liq = 60 030 × (1 − 1/20 + 0.005) = **57 328.65**. A candle low of 57 000 → LIQ, the whole margin **300.15** is lost, net −303.1515 | PASS | PASS | `unit: paper_engine_test` (gap and inside-candle rules) |
+| 30 | Fees | Taker 0.1 × 60 030 × 0.0005 = **3.0015**; maker 0.2 × 59 000 × 0.0002 = **2.36** | PASS | PASS | `unit: paper_engine_test` |
+| 31 | Slippage | 5 bps against the trader: buy 60 000 → 60 030, sell 3 000 → 2 998.5, stop 58 000 → 57 971 | PASS | PASS | `unit: paper_engine_test` |
+| 32 | Funding | Long 1 ETH, mark 3 010, rate 0.01 % → pays **0.301**; a short receives it | PASS | PASS | `bt: new exchanges` (HL funding time); `unit: paper_engine_test` |
+
+## 6. Chart: overlay, tools, indicators, second chart
+
+| # | Function | View | Before | After | Reason / test |
+|---|---|---|---|---|---|
+| 33 | Overlay: structure, FVG, order blocks (learning aid, no signal) | D P | PASS | PASS | `bt: v1.8.0 learn`, `v1.8.1 learn` ("overlay toggles off by default", "?learn=1 checks all overlays", 48 checks); `unit: learn_math_test` |
+| 34 | Drawing tools (hline, trend, rectangle, fib, text, move) – desktop | D | PASS | PASS | `bt: v2.0.0 pro` ("chart tools: hline + fib drawn"); `v330` S&D exercise draws rectangles |
+| 35 | Drawing tools by touch, tap targets ≥ 44 px | P L | FAIL (36–40 px) | PASS | `v340: mobile portrait/landscape: chart tools and order buttons are ≥ 44 px` |
+| 36 | Indicators (EMA / SMA / BB / VWAP / RSI) | D | PASS | PASS | `bt: v2.0.0 pro` chart tools; `unit: pro_math_test` |
+| 37 | Indicators by touch (checkboxes and menu ≥ 44 px) | P L | FAIL (40 px) | PASS | `v340` tap-target check (theme rule raised from 40 to 44 px); `bt: v3.0.0 design + navigation` |
+| 38 | Second chart (live and Replay, synchronised, no future data) | D | PASS | PASS | `bt: v2.0.0 pro`; `unit: pro_math_test`; `v340` row 17 |
+
+## 7. Phone chart controls (Practice, Replay, teacher, Markets today)
+
+| # | Function | View | Before | After | Reason / test |
+|---|---|---|---|---|---|
+| 39 | Pinch = zoom (Practice / Replay / task) | P L | PASS | PASS | `v340: mobile …: pinch zooms in (9 → 27)`. Pinch already existed but only measured the horizontal distance; now it uses the real distance between the fingers |
+| 40 | Swipe = pan (Practice / Replay / task) | P L | PASS | PASS | `v340: mobile …: swipe moves the chart` |
+| 41 | Double tap = reset zoom and position | P L | FAIL (only a mouse double click, and it reset the position, not the zoom) | PASS | `v340: mobile …: double tap resets zoom and position ([9, 0])` |
+| 42 | Full-screen button (≥ 44 px) | P L D | FAIL (did not exist) | PASS | `v340: full-screen button ≥ 44 px`, "full screen on", "leaving full screen restores the page" |
+| 43 | Landscape uses the full width | L | FAIL (did not exist) | PASS | `v340: mobile landscape: chart uses the full width (842 of 844)`, "uses most of the height" |
+| 44 | Order form in full screen as a collapsible bar | P L | FAIL (did not exist) | PASS | `v340: order form is a collapsed bar at the bottom`, "tapping the bar opens the order form". Screenshots `v340-fullscreen-order-portrait/landscape` |
+| 45 | Replay controls stay usable in full screen | P | FAIL (no full screen) | PASS | `v340: mobile replay: Play / Step bar stays on screen in full screen` |
+| 46 | Teacher chart: zoom, double tap / double click reset, full screen | D P | FAIL (static picture) | PASS | `bt: v1.9.0 teacher` ("review: zoom shows fewer candles", "double click resets", "full-screen chart uses the width") |
+| 47 | Markets today charts: pinch, swipe, double tap, full screen | P | FAIL (static picture) | PASS | `v340: markets: pinch zooms the mini chart`, "swipe shows older candles", "double tap resets", "full screen chart fills the screen" |
+
+## 8. Journal
+
+| # | Function | Before | After | Reason / test |
+|---|---|---|---|---|
+| 48 | Save trades and notes | PASS | PASS | `bt: journal UX` ("journal note saved", 142 journal checks) |
+| 49 | Statistics (win rate, PF, R, drawdown, weekly review) | PASS | PASS | `bt: v3.2.0 journal academy trust`; `unit: journal_test`, `pro_journal_test` |
+| 50 | CSV import per exchange (Binance, Bybit, OKX, manual column mapping, duplicates skipped) | PASS | PASS | `bt: v2.0.0 pro` ("11 trades imported from 3 exchange CSVs", "re-import → duplicates skipped", "manual column mapping"); `v340: xss: exchange CSV import shows file data as text` |
+| 51 | Export (JSON / CSV) | PASS | PASS | `bt: v2.0.0 pro` (export download); `bt: v1.9.0 teacher` (CSV en/de) |
+
+## 9. Teacher mode, Markets today, news, pro data
+
+| # | Function | Before | After | Reason / test |
+|---|---|---|---|---|
+| 52 | Teacher mode, full flow (create → link / QR → student → result file / code → review → class overview → CSV) | PASS | PASS | `bt: v1.9.0 teacher` (78 checks) |
+| 53 | Markets today (prices, sessions, prior day / week, gold per gram) | PASS | PASS | `bt: v1.5 markets`, `v1.5.1 live fixes`, `v2.2.0 own currency` |
+| 54 | News (RSS headlines, filters, no signals) | PASS | PASS | `bt: v1.x news` / `v3.0.0` news checks; `unit: news_test` |
+| 55 | Pro data page | PASS | PASS | `bt: v2.0.0 pro`; `unit: pro_math_test`, `pro_i18n_test` |
+
+## 10. Learning, knowledge, brokers
+
+| # | Function | Before | After | Reason / test |
+|---|---|---|---|---|
+| 56 | Learn: all 7 stages + tests / quizzes | PASS | PASS | `bt: v1.8.0 learn`, `v1.8.1 learn`, `lessons + locale pages`; `unit: learn_course_test`, `learn_figs_test`, `learn_math_test` |
+| 57 | Knowledge centre (24 lessons × 7 languages, quizzes, live calculators) | PASS | PASS | `v330` (hub + every lesson in 7 languages at 390 / 1440); `unit: knowledge_test` |
+| 58 | Brokers page (profiles, compatibility table) | PASS | PASS | `v310` brokers; `unit: brokers_data_test` (1139 checks) |
+
+## 11. My data, help, search, tour
+
+| # | Function | Before | After | Reason / test |
+|---|---|---|---|---|
+| 59 | My data: export / import (backup file) | PASS | PASS | `bt: v3.0.0 …` ("my data: one backup file"), `v330` backup roundtrip of `lw_knowledge`; `unit: migrate_test`, `guide_core_test` |
+| 60 | Help assistant | PASS | PASS | `bt: v1.4 help`, `v1.6.6 help + console`; `unit: help_test` |
+| 61 | Search | PASS | PASS | `bt: v3.0.0 design + navigation` ("search: '/' opens search with focus", results) |
+| 62 | Tour (per page, inside the 390 px viewport) | PASS | PASS | `bt: v3.0.0 …` (101 tour checks) |
+
+## 12. Languages, RTL, offline
+
+| # | Function | Before | After | Reason / test |
+|---|---|---|---|---|
+| 63 | All 7 languages (en de tr ar es ru pt) | PASS | PASS | `unit: i18n_test`, `no_en_ui_test`, `markets_i18n_test`, `guide_i18n_test`, `pro_i18n_test`; `bt: v1.5 languages`. New v3.4 strings in all 7 languages (timeframe note, chart source, full screen, operator) |
+| 64 | RTL (Arabic) | PASS | PASS | `bt: v1.6.4 position panel + ar RTL`, `ar/learn/*: page is RTL`; `v340: landscape ar / portrait ar: 19 pages` |
+| 65 | Offline / PWA (manifest, service worker precache, update bar) | PASS | PASS | `bt: v1.4 D PWA` (manifest, SW cache `lotwise-v3.4.0`); new files `chart-touch.js`, `trade/chart-mobile.js` are precached |
+| 66 | All main pages in phone landscape | NOT TESTED | PASS | `v340: landscape: 19 pages render without overflow / page errors` |
+
+## 13. CFD brokers in the chart – where do the prices really come from?
+
+| # | Function | Before | After | Reason / test |
+|---|---|---|---|---|
+| 67 | The chart names the real price source, never the broker as the source | FAIL – the title was "IC Markets · EURUSD CFD (Kraken) · 5m", broker first | PASS – "Prices: Kraken, not from IC Markets – may differ · EURUSD CFD · 5m" (7 languages) | `v340: cfd en/ / de/: chart names the price source, not the broker` |
+| 68 | The broker group in the exchange menu names the sources | FAIL – "CFD & forex brokers (profile + reference price)" | PASS – "CFD & forex brokers – prices from Kraken / Hyperliquid, not from the broker" | `v340: cfd …: broker group in the menu names the sources` |
+
+**Research result.** None of the six brokers offers an official, public, keyless price API that a browser could call:
+- IC Markets
+- Pepperstone
+- VT Markets
+- Exness
+- FP Markets
+- XM
+
+Their prices come through MetaTrader 4/5, cTrader or their own platform, all of which need an account or login. FIX / REST APIs exist only for clients.
+
+So Lotwise keeps the broker only as a **cost profile**: spread, commission, contract size, trading hours and leverage. Prices come from:
+
+| Symbols | Price source |
+|---|---|
+| Forex (EURUSD, GBPUSD, USDJPY, …) | **Kraken** spot (public REST `/0/public/OHLC`, WebSocket v2) |
+| Metals, oil, indices, shares | **Hyperliquid HIP-3 market "xyz"** (public `/info` `candleSnapshot`, WebSocket `candle`) |
+| Conversion rates when Kraken has no pair | Frankfurter (ECB daily) |
+
+Where the source is shown:
+- in the chart title;
+- in the menu group;
+- in the CFD info bar ("Reference price (Kraken), not your broker's feed …");
+- on Markets today ("Reference price, not your broker's feed").
+
+These prices can differ from the broker's own quotes. Details are in `docs/data-sources.md`.
+
+## 14. Legal
+
+| # | Function | Before | After | Reason / test |
+|---|---|---|---|---|
+| 69 | No yellow placeholder boxes; neutral operator statement | FAIL – 2 placeholder boxes (licence, operator) | PASS – "Operator: Deniz Yaman · Contact via the contact page." (de: "Betreiber: Deniz Yaman · Kontakt über die Kontaktseite.") in 7 languages | `v320: legal: no placeholder boxes left`, "operator statement", "legal de/ / ar/: operator statement translated" |
+| 70 | `config/operator.json` (empty = not shown) | FAIL (did not exist) | PASS – fields `address`, `email`, `phone`, all empty, so nothing is published. A filled field appears under "Operator" after `npm run build` | `v320: legal: no further operator details while config/operator.json is empty`; checked by hand with a test email (shown, then removed) |
+| 71 | LICENSE MIT, "Copyright (c) 2026 Deniz Yaman" | FAIL (no licence file) | PASS – `LICENSE`; the legal page says "MIT license – Copyright (c) 2026 Deniz Yaman" and links to the file | `v320: legal: MIT licence, Copyright (c) 2026 Deniz Yaman` |
+| 72 | Legal page and footer say the same everywhere | FAIL – footers linked "GitHub" / "Report a bug" to the old repository `denizyaman752-commits/trading-companion`, the legal page to `Lotwise-app/lotwise-app.github.io`; no operator or licence statement in the footer | PASS – all footers link to `Lotwise-app/lotwise-app.github.io`, and every footer with the trust links shows "© 2026 Deniz Yaman · MIT" (→ `/legal/#operator`) | `v320: legal: footer says the same`, "footer: operator + licence on the calculator too" |
+
+## 15. Security
+
+| # | Function | Before | After | Reason / test |
+|---|---|---|---|---|
+| 73 | `npm audit`: no high / critical vulnerabilities | PASS (0 of any level) | PASS (0) | `npm audit --json` → info 0, low 0, moderate 0, high 0, critical 0 (only dev dependency: esbuild) |
+| 74 | CSP `<meta>` on all pages; only needed sources; tawk.to only when configured; no inline script without a hash | PASS | PASS | `unit: csp_test.mjs`; the whole browser suite runs under the real CSP (`csp_harness.py`): "no Content-Security-Policy violations during the whole suite". The new code is in external files; the only new inline style is a `<style>` element (`style-src 'unsafe-inline'`, as before) |
+| 75 | User input, link data and news titles shown only as text – proven with XSS cases | NOT TESTED (no explicit cases) | PASS | `v340` with payload `<img src=x onerror=…>`: symbol search, journal note (practice and journal page), task title / instructions / school from the link, exchange CSV import, news titles (the markup is visible as text). No `img` element and no `window.__xss` |
+| 76 | No secrets in the repo | NOT TESTED | PASS | New `scripts/secret-scan.mjs` (private keys, AWS, GitHub, Slack, Google, Stripe, OpenAI / Anthropic keys, passwords in URLs, assigned secrets), part of `npm test`: 739 files, nothing found. Lotwise uses no API keys |
+| 77 | SECURITY.md: how to report | PASS | PASS | `SECURITY.md` (private vulnerability reporting, fallback contact, testing rules), plus a v3.4 section on the automated checks |
+
+## 16. Test reliability
+
+| # | Function | Before | After | Reason / test |
+|---|---|---|---|---|
+| 78 | Markets today without console errors (test independent of the network) | FAIL in the sandbox (`ERR_TUNNEL_CONNECTION_FAILED` – the test asked the real Kraken API) | PASS | `bt: v2.2.0 own currency` now mocks Kraken like the other sections |
+| 79 | S&D drawing exercise "too wide" and saved result | FAIL (test depended on the date of the mock data) | PASS | `v330`: the wide box stays inside the visible price range. A click outside the plot is ignored, which is correct behaviour |
+
+## Changed during this audit (all FAIL items above)
+
+- **Timeframes:**
+  - `paper.js`: `TF_LIST`, `tfPlan`, `aggregateCandles`, `liveAggregator`, `loadKlines`, `tfFloor`.
+  - `refdata.js`, `teacher-core.js`, `trade/index.html` (history, Replay, REST poll, WebSocket).
+  - `teacher/teacher-app.js`, `trade/chart-tools.js`, `pro-math.js` (Monday weeks).
+- **Phone charts:**
+  - new `chart-touch.js` and `trade/chart-mobile.js`;
+  - `markets.js`, `teacher/teacher-app.js`;
+  - tap targets raised to 44 px in `lotwise-theme.css` and `chart-tools.js`.
+- **CFD:** `cfd-i18n.js` (`exGroupCfd`, `chartSrc`), chart title in `trade/index.html`.
+- **Legal:**
+  - `scripts/trust-content.mjs`, `scripts/gen-trust-pages.mjs`, `scripts/chrome.mjs`;
+  - `LICENSE`, `config/operator.json`;
+  - repository links in all footers.
+- **Security:** `scripts/secret-scan.mjs`, XSS cases, `SECURITY.md`.
+
+## Test runs after the fixes
+
+- **`npm test`:** all passed. This includes:
+  - `timeframe_test.js` (242 / 0);
+  - the secret scan (739 files);
+  - the CSP check;
+  - the second build, identical (292 files).
+- **`npm audit`:** 0 vulnerabilities.
+- **Full Playwright suite on this branch:** 2222 OK / 2 FAIL. Both failures were test problems, now fixed:
+  - **`markets: no console errors`:** the real Kraken API was not reachable from the sandbox. This is item 78; Kraken is now mocked.
+  - **`timeframes: Gate 3m built …`:** the mock delivered candles only up to the suite's start time. About 40 minutes later, the real live candle left a real data gap of one bucket, and the chart showed it correctly. The mock now delivers candles up to the current time.
+- **Re-run of the changed sections** (`v2.2.0 own currency`, `v3.3.0 knowledge`, `v3.4.0 audit`): 298 OK / 0 FAIL. Then `v3.4.0 audit` alone, 3 times: 0 FAIL.
+- **Total after the fixes:** 2224 OK / 0 FAIL. 0 CSP violations.

@@ -41,7 +41,7 @@ ok(T.decodeTask(T.encodeTask(minimal, opts), opts).ok, "optional fields may be e
 const bad = [
   ["v", 2, "VERSION"], ["title", "", "TITLE"], ["title", "x".repeat(81), "TITLE"], ["instr", "x".repeat(501), "INSTR"],
   ["school", "x".repeat(41), "SCHOOL"], ["color", "pink", "COLOR"], ["ex", "kraken", "EXCHANGE"], ["ex", "BIN<>", "EXCHANGE"],
-  ["sym", "DOGEUSDT", "MARKET"], ["sym", "btc/usdt", "MARKET"], ["tf", "2h", "TIMEFRAME"], ["start", "yesterday", "START"],
+  ["sym", "DOGEUSDT", "MARKET"], ["sym", "btc/usdt", "MARKET"], ["tf", "7m", "TIMEFRAME"], ["start", "yesterday", "START"],
   ["start", NOW, "START_FUTURE"], ["n", 19, "CANDLES"], ["n", 501, "CANDLES"], ["n", 50.5, "CANDLES"], ["cap", 50, "CAPITAL"],
   ["risk", 0, "RISK"], ["risk", 11, "RISK"], ["lev", 126, "LEVERAGE"], ["lev", 0, "LEVERAGE"], ["slReq", "yes", "FORMAT"],
   ["overlay", 1, "FORMAT"], ["chapter", "8.1", "CHAPTER"], ["chapter", "<script>", "CHAPTER"], ["due", "24.12.2026", "DUE"],

@@ -12,7 +12,9 @@
   var FORMAT = "1";
   var RESULT_PREFIX = "LWR1.";
   var COLORS = { blue: "#3B82F6", green: "#22C55E", violet: "#A78BFA", amber: "#F59E0B", rose: "#F43F5E", teal: "#14B8A6" };
-  var TFS = { "1m": 60000, "5m": 300000, "15m": 900000, "1h": 3600000, "4h": 14400000, "1d": 86400000 };
+  /* v3.4.0: same timeframe list as Live / Replay / second chart (order = menu order). */
+  var TFS = { "1m": 60000, "3m": 180000, "5m": 300000, "15m": 900000, "30m": 1800000, "1h": 3600000,
+    "2h": 7200000, "4h": 14400000, "1d": 86400000, "1w": 604800000 };
   var LIMITS = { title: 80, instr: 500, school: 40, name: 40, note: 500, minN: 20, maxN: 500, minCap: 100, maxCap: 10000000,
     minRisk: 0.1, maxRisk: 10, minLev: 1, maxLev: 125, maxTrades: 1000 };
   var MIN_START = Date.UTC(2017, 0, 1);

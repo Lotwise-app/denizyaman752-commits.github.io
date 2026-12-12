@@ -26,7 +26,106 @@ var Paper = (function () {
   var ZERO = Dd("0"), ONE = Dd("1"), HUNDRED = Dd("100"), TENK = Dd("10000");
 
   /* ------------------------------------------------------------------ market data ---- */
-  var TF_MS = { "1m": 60000, "5m": 300000, "15m": 900000, "1h": 3600000, "4h": 14400000, "1d": 86400000 };
+  /* v3.4.0: one timeframe list everywhere (Live, Replay, second chart, teacher tasks). */
+  var TF_LIST = ["1m", "3m", "5m", "15m", "30m", "1h", "2h", "4h", "1d", "1w"];
+  var TF_MS = { "1m": 60000, "3m": 180000, "5m": 300000, "15m": 900000, "30m": 1800000, "1h": 3600000,
+    "2h": 7200000, "4h": 14400000, "1d": 86400000, "1w": 604800000 };
+  /* Weekly candles start Monday 00:00 UTC (1970-01-05), like Binance / OKX (1Wutc) / Bybit. */
+  var WEEK_ANCHOR = 345600000;
+  /* Smaller timeframe used to build a timeframe an exchange does not offer itself. */
+  var TF_BUILD = { "3m": "1m", "30m": "15m", "2h": "1h", "1w": "1d" };
+  /** Start (ms, UTC) of the candle of timeframe tf that contains time t. */
+  function tfFloor(t, tf) {
+    var ms = typeof tf === "number" ? tf : TF_MS[tf];
+    if (!ms) return t;
+    var off = ms === TF_MS["1w"] ? WEEK_ANCHOR : 0;
+    return Math.floor((t - off) / ms) * ms + off;
+  }
+  function decMax(a, b) { return Dd(a).cmp(Dd(b)) >= 0 ? a : b; }
+  function decMin(a, b) { return Dd(a).cmp(Dd(b)) <= 0 ? a : b; }
+  function decAdd(a, b) {
+    try { return Dd(a || "0").add(Dd(b || "0")).toPlain(); } catch (e) { return String((Number(a) || 0) + (Number(b) || 0)); }
+  }
+  /**
+   * Build candles of timeframe tf from smaller candles (OHLCV): open = first open, high = highest high,
+   * low = lowest low, close = last close, volume = sum. Prices stay decimal strings.
+   * Each result carries n (number of small candles) and complete (all small candles present).
+   */
+  function aggregateCandles(candles, tf, smallTf) {
+    var ms = TF_MS[tf], sms = TF_MS[smallTf] || 0, need = sms ? Math.round(ms / sms) : 0;
+    var rows = (candles || []).slice().sort(function (a, b) { return a.t - b.t; });
+    var out = [], cur = null, lastT = null;
+    for (var i = 0; i < rows.length; i++) {
+      var c = rows[i];
+      if (c.t === lastT) continue; // duplicate small candle
+      lastT = c.t;
+      var b = tfFloor(c.t, tf);
+      if (!cur || cur.t !== b) {
+        if (cur) out.push(cur);
+        cur = { t: b, o: String(c.o), h: String(c.h), l: String(c.l), c: String(c.c), v: String(c.v != null ? c.v : "0"), n: 1, closed: !!c.closed };
+      } else {
+        cur.h = decMax(cur.h, String(c.h));
+        cur.l = decMin(cur.l, String(c.l));
+        cur.c = String(c.c);
+        cur.v = decAdd(cur.v, c.v != null ? String(c.v) : "0");
+        cur.n++;
+        cur.closed = !!c.closed;
+      }
+    }
+    if (cur) out.push(cur);
+    out.forEach(function (x) { x.complete = need ? x.n >= need : true; x.closed = x.closed && x.complete; });
+    return out;
+  }
+  /** Timeframes the adapter E offers itself (all of TF_LIST when it does not say). */
+  function nativeTfs(E, base) {
+    if (!E) return TF_LIST.slice();
+    if (E.tfsFor) return E.tfsFor(base);
+    return E.tfs ? E.tfs.slice() : TF_LIST.slice();
+  }
+  /**
+   * How to load timeframe tf: { tf, native: true } or { tf: smallTf, native: false, factor }.
+   * null = this timeframe cannot be shown for this exchange (greyed out in the menu).
+   */
+  function tfPlan(E, base, tf) {
+    if (!TF_MS[tf]) return null;
+    var nat = nativeTfs(E, base);
+    if (nat.indexOf(tf) >= 0) return { tf: tf, native: true, factor: 1 };
+    var small = TF_BUILD[tf];
+    if (small && nat.indexOf(small) >= 0) return { tf: small, native: false, factor: Math.round(TF_MS[tf] / TF_MS[small]) };
+    return null;
+  }
+  /** Fetch + parse recent candles for tf, building them from smaller ones when needed. opt.limit = wanted count. */
+  function loadKlines(E, base, tf, opt, getJSON) {
+    var plan = tfPlan(E, base, tf);
+    if (!plan) return Promise.reject(new Error("TF_UNSUPPORTED"));
+    opt = opt || {};
+    var req = E.klinesUrl(base, plan.tf, opt);
+    if (!req) return Promise.resolve([]);
+    return Promise.resolve(getJSON(req)).then(function (raw) {
+      var rows = E.parseKlines(raw);
+      return plan.native ? rows : aggregateCandles(rows, tf, plan.tf);
+    });
+  }
+  /**
+   * Live stream helper for a built timeframe: feed every small candle update, get the current big candle.
+   * Keeps only the small candles of the current big candle.
+   */
+  function liveAggregator(tf, smallTf) {
+    var bucket = null, parts = {};
+    return {
+      push: function (k) {
+        if (!k) return null;
+        var b = tfFloor(k.t, tf);
+        if (bucket === null || b > bucket) { bucket = b; parts = {}; }
+        else if (b < bucket) return null; // late update of an older candle
+        parts[k.t] = k;
+        var list = Object.keys(parts).map(function (x) { return parts[x]; });
+        var agg = aggregateCandles(list, tf, smallTf)[0];
+        if (agg) agg.closed = !!(k.closed && k.t + TF_MS[smallTf] >= b + TF_MS[tf]);
+        return agg || null;
+      }
+    };
+  }
   /* Markets: category + which exchanges offer them. Crypto on Binance+OKX; precious metals OKX-only. */
   var MARKETS = [
     { id: "BTC", category: "crypto", exchanges: ["binance", "okx", "bybit", "bitget", "gate", "mexc", "bingx", "hyperliquid"] },
@@ -61,6 +160,7 @@ var Paper = (function () {
       name: "Binance",
       market: "USDT-M perpetual",
       maxPerRequest: 1500,
+      tfs: TF_LIST.slice(),
       symbol: function (base) { return base + "USDT"; },
       klinesUrl: function (base, tf, opt) {
         var u = "https://fapi.binance.com/fapi/v1/klines?symbol=" + base + "USDT&interval=" + tf + "&limit=" + (opt.limit || 1500);
@@ -105,7 +205,8 @@ var Paper = (function () {
       name: "OKX",
       market: "USDT perpetual swap",
       maxPerRequest: 100,
-      bar: { "1m": "1m", "5m": "5m", "15m": "15m", "1h": "1H", "4h": "4H", "1d": "1Dutc" },
+      tfs: TF_LIST.slice(),
+      bar: { "1m": "1m", "3m": "3m", "5m": "5m", "15m": "15m", "30m": "30m", "1h": "1H", "2h": "2H", "4h": "4H", "1d": "1Dutc", "1w": "1Wutc" },
       symbol: function (base) { return base + "-USDT-SWAP"; },
       klinesUrl: function (base, tf, opt) {
         // recent candles: /market/candles ; older: /market/history-candles with after = "earlier than"
@@ -165,7 +266,7 @@ var Paper = (function () {
       parseKlines: function () { throw new Error("NO_REST"); },
       wsUrl: function () { return "wss://stream.bybit.com/v5/public/linear"; },
       wsSubscribe: function (base, tf) {
-        var map = { "1m": "1", "5m": "5", "15m": "15", "1h": "60", "4h": "240", "1d": "D" };
+        var map = { "1m": "1", "3m": "3", "5m": "5", "15m": "15", "30m": "30", "1h": "60", "2h": "120", "4h": "240", "1d": "D", "1w": "W" };
         var iv = map[tf] || "5";
         return JSON.stringify({ op: "subscribe", args: ["kline." + iv + "." + base + "USDT", "tickers." + base + "USDT"] });
       },
@@ -202,7 +303,9 @@ var Paper = (function () {
       wsBinary: null,
       defaultFees: { taker: "0.06", maker: "0.02" },
       symbol: function (base) { return base + "USDT"; },
-      bar: { "1m": "1m", "5m": "5m", "15m": "15m", "1h": "1H", "4h": "4H", "1d": "1D" },
+      /* no 2H on Bitget; 3m is not offered on the public candle WebSocket → both are built */
+      tfs: ["1m", "5m", "15m", "30m", "1h", "4h", "1d", "1w"],
+      bar: { "1m": "1m", "5m": "5m", "15m": "15m", "30m": "30m", "1h": "1H", "4h": "4H", "1d": "1D", "1w": "1W" },
       klinesUrl: function (base, tf, opt) {
         var u = "https://api.bitget.com/api/v2/mix/market/candles?productType=USDT-FUTURES&symbol=" + base + "USDT&granularity=" + (this.bar[tf] || "5m") + "&limit=" + (opt.limit || 200);
         if (opt.end != null) u += "&endTime=" + opt.end;
@@ -217,7 +320,7 @@ var Paper = (function () {
       },
       wsUrl: function () { return "wss://ws.bitget.com/v2/ws/public"; },
       wsSubscribe: function (base, tf) {
-        var ch = { "1m": "candle1m", "5m": "candle5m", "15m": "candle15m", "1h": "candle1H", "4h": "candle4H", "1d": "candle1D" }[tf] || "candle5m";
+        var ch = { "1m": "candle1m", "5m": "candle5m", "15m": "candle15m", "30m": "candle30m", "1h": "candle1H", "4h": "candle4H", "1d": "candle1D", "1w": "candle1W" }[tf] || "candle5m";
         return JSON.stringify({ op: "subscribe", args: [{ instType: "USDT-FUTURES", channel: ch, instId: base + "USDT" }] });
       },
       parseWs: function (msg) {
@@ -267,7 +370,9 @@ var Paper = (function () {
       wsBinary: null,
       defaultFees: { taker: "0.05", maker: "0.015" },
       symbol: function (base) { return base + "_USDT"; },
-      bar: { "1m": "1m", "5m": "5m", "15m": "15m", "1h": "1h", "4h": "4h", "1d": "1d" },
+      /* Gate has no 3m / 2h; its weekly candle ("7d") is not Monday-aligned → 3m, 2h, 1w are built */
+      tfs: ["1m", "5m", "15m", "30m", "1h", "4h", "1d"],
+      bar: { "1m": "1m", "5m": "5m", "15m": "15m", "30m": "30m", "1h": "1h", "4h": "4h", "1d": "1d" },
       klinesUrl: function (base, tf, opt) {
         var u = "https://api.gateio.ws/api/v4/futures/usdt/candlesticks?contract=" + base + "_USDT&interval=" + (this.bar[tf] || "5m") + "&limit=" + (opt.limit || 500);
         if (opt.start != null) u += "&from=" + Math.floor(opt.start / 1000);
@@ -319,6 +424,7 @@ var Paper = (function () {
       capabilities: { rest: false, ws: true, replay: false },
       rangeStyle: "none",
       wsBinary: null,
+      tfs: ["1m", "5m", "15m", "30m", "1h", "4h", "1d", "1w"],
       defaultFees: { taker: "0.02", maker: "0" },
       defaultTicks: { BTC: "0.1", ETH: "0.01", SOL: "0.01", XRP: "0.0001", BNB: "0.01", DOGE: "0.00001", ADA: "0.0001", LINK: "0.001" },
       symbol: function (base) { return base + "_USDT"; },
@@ -326,7 +432,7 @@ var Paper = (function () {
       parseKlines: function () { throw new Error("NO_REST"); },
       wsUrl: function () { return "wss://contract.mexc.com/edge"; },
       wsSubscribe: function (base, tf) {
-        var map = { "1m": "Min1", "5m": "Min5", "15m": "Min15", "1h": "Min60", "4h": "Hour4", "1d": "Day1" };
+        var map = { "1m": "Min1", "5m": "Min5", "15m": "Min15", "30m": "Min30", "1h": "Min60", "4h": "Hour4", "1d": "Day1", "1w": "Week1" };
         return JSON.stringify({ method: "sub.kline", param: { symbol: base + "_USDT", interval: map[tf] || "Min5" } });
       },
       parseWs: function (msg) {
@@ -387,10 +493,11 @@ var Paper = (function () {
       wsBinary: null,
       defaultFees: { taker: "0.035", maker: "0.01" },
       symbol: function (base) { return base; },
-      bar: { "1m": "1m", "5m": "5m", "15m": "15m", "1h": "1h", "4h": "4h", "1d": "1d" },
+      tfs: TF_LIST.slice(),
+      bar: { "1m": "1m", "3m": "3m", "5m": "5m", "15m": "15m", "30m": "30m", "1h": "1h", "2h": "2h", "4h": "4h", "1d": "1d", "1w": "1w" },
       klinesReq: function (base, tf, opt) {
         var end = opt.end != null ? opt.end : Date.now();
-        var start = opt.start != null ? opt.start : (end - (opt.limit || 300) * ( { "1m": 60000, "5m": 300000, "15m": 900000, "1h": 3600000, "4h": 14400000, "1d": 86400000 }[tf] || 300000 ));
+        var start = opt.start != null ? opt.start : (end - (opt.limit || 300) * (TF_MS[tf] || 300000));
         return {
           url: "https://api.hyperliquid.xyz/info",
           method: "POST",
@@ -942,7 +1049,8 @@ var Paper = (function () {
     return EXCHANGE_ORDER.map(function (id) { return EXCHANGES[id].name; });
   }
 
-  return { TF_MS: TF_MS, SYMBOLS: SYMBOLS, MARKETS: MARKETS, EXCHANGES: EXCHANGES, EXCHANGE_ORDER: EXCHANGE_ORDER,
+  return { TF_MS: TF_MS, TF_LIST: TF_LIST, TF_BUILD: TF_BUILD, tfFloor: tfFloor, aggregateCandles: aggregateCandles,
+    nativeTfs: nativeTfs, tfPlan: tfPlan, loadKlines: loadKlines, liveAggregator: liveAggregator, SYMBOLS: SYMBOLS, MARKETS: MARKETS, EXCHANGES: EXCHANGES, EXCHANGE_ORDER: EXCHANGE_ORDER,
     FALLBACK_EX: FALLBACK_EX, DEFAULT_SETTINGS: DEFAULT_SETTINGS,
     marketsForExchange: marketsForExchange, symbolsForExchange: symbolsForExchange, marketById: marketById,
     newAccount: newAccount, liqPrice: liqPrice, checkOrder: checkOrder, marketOrder: marketOrder, limitOrder: limitOrder,

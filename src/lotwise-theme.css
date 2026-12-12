@@ -239,21 +239,21 @@ footer { border-top: 1px solid var(--lw-border) !important; color: var(--lw-grey
 footer a { color: var(--lw-text); }
 footer a:hover { color: var(--lw-green-soft); }
 
-/* ───────── touch: tap targets ≥ 40 px (small icons get an invisible hit area) ───────── */
+/* ───────── touch: tap targets ≥ 44 px (v3.4.0, was 40) (small icons get an invisible hit area) ───────── */
 @media (max-width: 760px), (pointer: coarse) {
-  .lwg-pill, .lwg-offer .btn, main .btn, main .ctb { min-height: 40px; }
-  main .ctb { min-width: 40px; }
+  .lwg-pill, .lwg-offer .btn, main .btn, main .ctb { min-height: 44px; }
+  main .ctb { min-width: 44px; }
   .hbtn, .qbtn, .ct-sw { position: relative; }
   .hbtn::after, .qbtn::after, .ct-sw::after { content: ""; position: absolute; inset: -9px; }
   .ct-sw::after { inset: -8px -3px; }
   html body .lwg-pill, html body .lwg-offer .btn, html body .lwg-btn, html body .lwg-level button,
-  html body main button:not(.hbtn):not(.qbtn):not(.ct-sw), html body main select { min-height: 40px; }
+  html body main button:not(.hbtn):not(.qbtn):not(.ct-sw), html body main select { min-height: 44px; }
   html body main summary { padding-block: 11px; }
-  html body main .ct-opts select { height: 40px; }
-  html body .lwg-cl li { min-height: 40px; }
-  html body .lwg-cl a, html body .ex a, main dd a, main .learn-link { display: inline-flex; align-items: center; min-height: 40px; }
-  main nav.toc a { display: inline-flex; align-items: center; min-height: 40px; }
-  main .checks label, main .qopts label { min-height: 40px; }
+  html body main .ct-opts select { height: 44px; }
+  html body .lwg-cl li { min-height: 44px; }
+  html body .lwg-cl a, html body .ex a, main dd a, main .learn-link { display: inline-flex; align-items: center; min-height: 44px; }
+  main nav.toc a { display: inline-flex; align-items: center; min-height: 44px; }
+  main .checks label, main .qopts label { min-height: 44px; }
   main .setup-learn { position: relative; }
   main .setup-learn::after { content: ""; position: absolute; inset: -11px; }
   .ncard .ntitle { padding: 9px 0; }

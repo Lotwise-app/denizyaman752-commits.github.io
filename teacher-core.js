@@ -4,7 +4,18 @@
   var FORMAT = "1";
   var RESULT_PREFIX = "LWR1.";
   var COLORS = { blue: "#3B82F6", green: "#22C55E", violet: "#A78BFA", amber: "#F59E0B", rose: "#F43F5E", teal: "#14B8A6" };
-  var TFS = { "1m": 6e4, "5m": 3e5, "15m": 9e5, "1h": 36e5, "4h": 144e5, "1d": 864e5 };
+  var TFS = {
+    "1m": 6e4,
+    "3m": 18e4,
+    "5m": 3e5,
+    "15m": 9e5,
+    "30m": 18e5,
+    "1h": 36e5,
+    "2h": 72e5,
+    "4h": 144e5,
+    "1d": 864e5,
+    "1w": 6048e5
+  };
   var LIMITS = {
     title: 80,
     instr: 500,

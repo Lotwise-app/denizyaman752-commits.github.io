@@ -42,3 +42,24 @@ Out of scope: the exchanges and data providers themselves, GitHub's own infrastr
 - GitHub Actions are pinned to full commit SHAs and run with least-privilege `permissions`.
 
 GitHub Pages cannot send custom HTTP headers, so `frame-ancestors`, `X-Frame-Options` and CSP violation reports are not available; a small script hides pages that are loaded inside a frame instead.
+
+## Automated checks (since v3.4.0)
+
+- `npm audit`: 0 known vulnerabilities at any level, checked for every release.
+- `scripts/secret-scan.mjs` runs inside `npm test`. It scans every tracked file for:
+  - private keys;
+  - cloud, GitHub, Slack and payment tokens;
+  - AI API keys;
+  - passwords in URLs;
+  - assigned secrets.
+
+  Lotwise needs no API keys.
+- XSS cases in `tests/browser_v340.py` feed `<img src=x onerror=…>` into:
+  - the symbol search;
+  - journal notes;
+  - teacher task links;
+  - exchange CSV imports;
+  - news headlines.
+
+  Each case shows the payload as plain text and never runs it.
+- The whole browser suite runs under the real Content-Security-Policy and fails on any violation.

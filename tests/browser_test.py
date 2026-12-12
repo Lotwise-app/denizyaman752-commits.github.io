@@ -13,6 +13,7 @@ from browser_v300 import run_v300  # noqa: E402
 from browser_v310 import run_v310  # noqa: E402
 from browser_v320 import run_v320  # noqa: E402
 from browser_v330 import run_v330  # noqa: E402
+from browser_v340 import run_v340  # noqa: E402
 
 # Repo root = parent of tests/; serve built pages via a tiny local server
 ROOT = Path(__file__).resolve().parents[1]
@@ -58,8 +59,8 @@ MARKETS = f"{BASE}/markets/"
 MARKETS_DE = f"{BASE}/de/markets/"
 KONTAKT = f"{BASE}/kontakt/"
 DATENSCHUTZ = f"{BASE}/datenschutz/"
-TF = {"1m":60000,"5m":300000,"15m":900000,"1h":3600000,"4h":14400000,"1d":86400000,
-      "1H":3600000,"4H":14400000,"1Dutc":86400000}
+TF = {"1m":60000,"3m":180000,"5m":300000,"15m":900000,"30m":1800000,"1h":3600000,"2h":7200000,"4h":14400000,"1d":86400000,"1w":604800000,
+      "1H":3600000,"2H":7200000,"4H":14400000,"1Dutc":86400000,"1Wutc":604800000}
 
 # Mutable mock controls for special scenarios
 FORCE_CLOSE = None          # override last candle close (and h/l) when set
@@ -1902,7 +1903,7 @@ def run_v180_learn():
     check((ROOT / "learn-math.js").is_file(), "learn-math.js built")
     sw = (ROOT / "sw.js").read_text()
     check("/learn/" in sw and "learn-math.js" in sw and "course-data.js" in sw, "SW precaches learn")
-    check("lotwise-v3.3.0" in sw, "SW cache lotwise-v3.3.0")
+    check("lotwise-v3.4.0" in sw, "SW cache lotwise-v3.4.0")
     langs = ["", "de/", "tr/", "ar/", "es/", "ru/", "pt/"]
     with sync_playwright() as pw:
         b = pw.chromium.launch()
@@ -2186,6 +2187,18 @@ def run_v190_teacher():
         tp.wait_for_selector("#dChart svg", timeout=10000)
         check(tp.evaluate("document.querySelectorAll('#dChart svg rect').length") >= 25, "review: detail chart shows the task candles")
         check(tp.evaluate("document.querySelectorAll('#dChart svg path').length") == 2, "review: 2 entry markers for Alice")
+        # v3.4.0: same chart controls as the practice chart (wheel / pinch zoom, double click / double tap reset, full screen)
+        n_all = tp.evaluate("document.querySelectorAll('#dChart svg rect').length")
+        check(tp.is_visible("#dChartFs"), "review: chart has a full-screen button")
+        tp.locator("#dChart").hover(); tp.mouse.wheel(0, -900); tp.wait_for_timeout(100)
+        n_zoom = tp.evaluate("document.querySelectorAll('#dChart svg rect').length")
+        check(10 <= n_zoom < n_all, f"review: zoom shows fewer candles ({n_all} → {n_zoom})")
+        tp.dblclick("#dChart"); tp.wait_for_timeout(100)
+        check(tp.evaluate("document.querySelectorAll('#dChart svg rect').length") == n_all, "review: double click resets the chart")
+        tp.click("#dChartFs"); tp.wait_for_timeout(100)
+        fsr = tp.evaluate("(() => { const r = document.querySelector('#dChart svg').getBoundingClientRect(); return [!!document.getElementById('dChart').closest('.lw-fs'), r.width, innerWidth]; })()")
+        check(fsr[0] and fsr[1] >= fsr[2] - 40, f"review: full-screen chart uses the width ({fsr})")
+        tp.click("#dChartFs")
         check(tp.evaluate("document.querySelectorAll('#dTable tbody tr').length") == 2, "review: Alice trade list")
         with tp.expect_download() as dl:
             tp.click("#revCsv")
@@ -3003,5 +3016,6 @@ with sync_playwright() as _pw:
 with sync_playwright() as _pw:
     if _want("v3.2.0 journal academy trust"): print("=== v3.2.0 journal academy trust"); _safe(lambda: run_v320(_pw, BASE, check, route_apis, hyperliquid, FAKE_WS, ART_DIR))
     if _want("v3.3.0 knowledge"): print("=== v3.3.0 knowledge"); _safe(lambda: run_v330(_pw, BASE, check, route_apis, hyperliquid, FAKE_WS, ART_DIR))
+    if _want("v3.4.0 audit"): print("=== v3.4.0 audit"); _safe(lambda: run_v340(_pw, BASE, check, route_apis, candle, NOW, FAKE_WS, ART_DIR, hyperliquid))
 check(csp_harness.report() == 0, "no Content-Security-Policy violations during the whole suite")
 print("FAILED:", check.failed); sys.exit(1 if check.failed else 0)

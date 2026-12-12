@@ -79,6 +79,10 @@ h1{font-size:clamp(28px,4vw,40px);margin:0 0 10px;letter-spacing:-.01em}
 .sess.active{border-color:var(--accent);background:rgba(53,201,130,.1)}
 .sess em{font-style:normal;font-size:12px;color:var(--accent);font-weight:700}
 .mini{width:100%;height:140px;margin:12px 0;border-radius:10px;border:1px solid var(--line);display:block}
+.mini{touch-action:pan-y}
+.m-body>.lw-fs-btn{display:flex;margin:10px 0 -4px;margin-inline-start:auto}
+.mcard.lw-fs,.rcard.lw-fs{padding:12px}
+.lw-fs .m-body>*:not(.mini):not(.lw-fs-btn){display:none!important}
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 16px;border-radius:10px;background:var(--accent);color:#101412;font-weight:600;text-decoration:none;margin-top:4px}
 .m-news{margin-top:14px;padding-top:12px;border-top:1px solid var(--line)}
 .m-news h3{margin:0 0 8px;font-size:13px;color:var(--muted);font-weight:700}
@@ -122,7 +126,7 @@ footer a{color:var(--ink)}
 <link rel="stylesheet" href="../../lotwise-fonts.css?v=1181694d">
 <link rel="stylesheet" href="../../lotwise-rtl.css?v=b9464d18">
 <link rel="stylesheet" href="../../lotwise-chrome.css?v=2f11cffe">
-<link rel="stylesheet" href="../../lotwise-theme.css?v=6aec44df">
+<link rel="stylesheet" href="../../lotwise-theme.css?v=db872599">
 <style>.lang-select{appearance:none;background:var(--panel2,#1B2420);border:1px solid var(--line,#2A3630);border-radius:8px;color:var(--ink,#E4E8E5);padding:6px 28px 6px 10px;font:600 13px/1.2 Inter,system-ui,sans-serif;min-height:36px;cursor:pointer}.lang{background:transparent;border:0;padding:0}.visually-hidden{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);border:0}</style>
 </head>
 <body>
@@ -163,7 +167,7 @@ footer a{color:var(--ink)}
 </main>
 <footer>
   <div class="wrap">
-    <div>Lotwise v3.3.0 · <a href="../calculator/" data-i18n="navCalc">Rechner</a> · <a href="../trade/" data-i18n="navTrade">Üben</a> · <a href="../journal/" data-i18n="navJournal">Journal</a> · <a href="../learn/" data-i18n="navLearn">Lernen</a> · <a href="../markets/" data-i18n="navMarkets">Markt heute</a> · <a href="../news/" data-i18n="navNews">News</a> · <a href="../pro/" data-i18n="navPro">Pro-Daten</a> · <a href="../knowledge/" data-foot="knowledge">Wissen</a> · <a href="../brokers/" data-foot="brokers">Broker &amp; Börsen</a> · <a href="../about/" data-foot="about">Über Lotwise</a> · <a href="../faq/" data-foot="faq">Häufige Fragen</a> · <a href="../storage/" data-foot="storage">Deine Daten</a> · <a href="../legal/" data-foot="legal">Rechtliches</a> · <a href="../teacher/" data-i18n="navTeacher">Für Lehrer</a> · <a href="../kontakt/" data-i18n="navContact">Kontakt</a> · <a href="../datenschutz/" data-i18n="navPrivacy">Datenschutz</a> · <a href="https://github.com/denizyaman752-commits/trading-companion" rel="noopener noreferrer">GitHub</a> · <a href="https://github.com/denizyaman752-commits/trading-companion/issues" data-i18n="bug" rel="noopener noreferrer">Fehler melden</a> · <a href="https://github.com/Lotwise-app/lotwise-app.github.io/issues/new?template=translation.yml" data-i18n="reportTranslation" rel="noopener noreferrer">Übersetzungsfehler melden</a></div>
+    <div>Lotwise v3.4.0 · <a href="../calculator/" data-i18n="navCalc">Rechner</a> · <a href="../trade/" data-i18n="navTrade">Üben</a> · <a href="../journal/" data-i18n="navJournal">Journal</a> · <a href="../learn/" data-i18n="navLearn">Lernen</a> · <a href="../markets/" data-i18n="navMarkets">Markt heute</a> · <a href="../news/" data-i18n="navNews">News</a> · <a href="../pro/" data-i18n="navPro">Pro-Daten</a> · <a href="../knowledge/" data-foot="knowledge">Wissen</a> · <a href="../brokers/" data-foot="brokers">Broker &amp; Börsen</a> · <a href="../about/" data-foot="about">Über Lotwise</a> · <a href="../faq/" data-foot="faq">Häufige Fragen</a> · <a href="../storage/" data-foot="storage">Deine Daten</a> · <a href="../legal/" data-foot="legal">Rechtliches</a> · <a href="../legal/#operator" data-foot="operator" dir="ltr">© 2026 Deniz Yaman · MIT</a> · <a href="../teacher/" data-i18n="navTeacher">Für Lehrer</a> · <a href="../kontakt/" data-i18n="navContact">Kontakt</a> · <a href="../datenschutz/" data-i18n="navPrivacy">Datenschutz</a> · <a href="https://github.com/Lotwise-app/lotwise-app.github.io" rel="noopener noreferrer">GitHub</a> · <a href="https://github.com/Lotwise-app/lotwise-app.github.io/issues" data-i18n="bug" rel="noopener noreferrer">Fehler melden</a> · <a href="https://github.com/Lotwise-app/lotwise-app.github.io/issues/new?template=translation.yml" data-i18n="reportTranslation" rel="noopener noreferrer">Übersetzungsfehler melden</a></div>
   </div>
 </footer>
 <script>
@@ -903,8 +907,9 @@ window.LOTWISE_MARKETS_I18N = T;
 <script src="../../lotwise-state.js?v=f3e599c1"></script>
 <script src="../../news.js?v=8caceb57"></script>
 <script src="../../brokers-data.js?v=db393e20"></script>
-<script src="../../refdata.js?v=6a98307b"></script>
-<script src="../../markets.js?v=fbd8e954"></script>
+<script src="../../refdata.js?v=6cdbb5be"></script>
+<script src="../../chart-touch.js?v=347ea782"></script>
+<script src="../../markets.js?v=d091ce66"></script>
 <script src="../../lotwise-lang.js?v=8ebaeadd"></script>
 <script src="../../migrate.js?v=76c3bda3"></script>
 <script src="../../lotwise-pwa.js?v=8275d8f0"></script>
@@ -915,7 +920,7 @@ window.LOTWISE_MARKETS_I18N = T;
 <script src="/lotwise-guide-i18n.js?v=bfc7adaf"></script>
 <script src="/lotwise-guide-core.js?v=e00cbb3c"></script>
 <script src="/search-data.js?v=a8baaf54"></script>
-<script src="/lotwise-guide.js?v=92ef3eec"></script>
+<script src="/lotwise-guide.js?v=67e5f8fe"></script>
 <script src="/lotwise-nav.js?v=36efdbb6"></script>
 </body>
 </html>
