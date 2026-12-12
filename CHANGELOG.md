@@ -1,3 +1,18 @@
+## v3.4.1 – Security hardening
+
+Security only; there are no feature changes.
+- **XSS fuzz test** (`tests/browser_xss_fuzz.py`). It poisons every input that can come from someone else:
+  - URL parameters and the hash (63 pages: 21 pages in en, de and ar);
+  - every `localStorage` key, including `__proto__` / `constructor` keys;
+  - a restored backup;
+  - imported journal, account and backup files;
+  - a student's result file and result code shown to the teacher.
+
+  Result: there were no findings. On every page the payload stays text: it never becomes HTML, never runs, never adds a `javascript:` link and never pollutes a prototype. A control check confirms that the payload really reaches 21 pages.
+- `/.well-known/security.txt` (RFC 9116) with the private reporting link.
+- Dependabot for the pinned GitHub Actions and the npm dev dependency.
+- `SECURITY.md` describes the new checks.
+
 ## v3.4.0 – Quality audit and open items
 
 Lotwise v3.4.0 is a quality release:

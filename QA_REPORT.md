@@ -291,3 +291,20 @@ These prices can differ from the broker's own quotes. Details are in `docs/data-
   - **`timeframes: Gate 3m built …`:** the mock delivered candles only up to the suite's start time. About 40 minutes later, the real live candle left a real data gap of one bucket, and the chart showed it correctly. The mock now delivers candles up to the current time.
 - **Re-run of the changed sections** (`v2.2.0 own currency`, `v3.3.0 knowledge`, `v3.4.0 audit`): 298 OK / 0 FAIL. Then `v3.4.0 audit` alone, 3 times: 0 FAIL.
 - **Total after the fixes:** 2224 OK / 0 FAIL. 0 CSP violations.
+
+## Addendum v3.4.1 – security hardening
+
+| # | Function | Status | Reason / test |
+|---|---|---|---|
+| 80 | XSS through URL parameters and the hash (28 parameters, 21 pages × en / de / ar) | PASS | `xss fuzz: 63 pages × 28 URL parameters + hash` |
+| 81 | XSS through stored data and restored backups (51 keys) | PASS | `xss fuzz: … poisoned localStorage keys`, `restored poisoned backup`. Control check: the payload is visible as text on 21 pages |
+| 82 | Prototype pollution through `__proto__` / `constructor` keys | PASS | `xss fuzz` checks `({}).lwPolluted` on every page |
+| 83 | Files from other people (a student's result file and code for the teacher, journal / account / backup import; en + ar) | PASS | `xss fuzz: imported files …` (the student's name and notes are visible as text in the teacher review) |
+| 84 | Security contact (`/.well-known/security.txt`) and dependency updates (Dependabot) | PASS | The file is copied into the deployed site (`assemble-site.mjs` copies `.well-known`) |
+
+Also checked by reading the code, with no findings:
+- **GitHub Actions:** pinned to SHAs, `contents: read`, `persist-credentials: false`, no `pull_request_target`.
+- **Navigation:** no open redirect; every `location` target is relative.
+- **News links:** only `http(s)` URLs, with `rel="noopener noreferrer"`.
+- **Service worker:** caches same-origin GET requests only, never market data; it only accepts the message `SKIP_WAITING`.
+- **tawk.to chat:** off. It loads nothing without a property ID and the visitor's consent.
