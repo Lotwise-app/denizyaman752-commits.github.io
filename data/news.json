@@ -1,7 +1,18 @@
 {
-  "fetchedAt": "2026-12-11T23:59:03.919Z",
+  "fetchedAt": "2026-12-12T01:28:26.070Z",
   "count": 100,
   "items": [
+    {
+      "title": "What Endeavour Silver (TSX:EDR) High Grade Drill Results Mean For Shareholders",
+      "source": "Yahoo Finance GC=F",
+      "sourceId": "yahoo-gcf",
+      "link": "https://finance.yahoo.com/markets/stocks/articles/endeavour-silver-tsx-edr-high-001809837.html?.tsrc=rss",
+      "publishedAt": "2026-12-12T00:18:09.000Z",
+      "lang": "en",
+      "topics": [
+        "silver"
+      ]
+    },
     {
       "title": "‘I Put $50,000 Into Gold in 2019. It Hit $173,500 in January and Fell to $118,300 This Week,’ Says a 71-Year-Old Retiree Weighing Whether to Sell",
       "source": "Yahoo Finance GC=F",
@@ -1096,18 +1107,6 @@
       "lang": "en",
       "topics": [
         "gold"
-      ]
-    },
-    {
-      "title": "Coinbase Beş Altcoin’i Delist Edecek; Biri Yüzde 16 Geriledi!",
-      "source": "Koin Bülteni",
-      "sourceId": "koinbulteni",
-      "link": "https://koinbulteni.com/coinbase-bes-altcoini-delist-edecek-biri-yuzde-16-geriledi-294730.html",
-      "publishedAt": "2026-12-11T07:13:59.000Z",
-      "lang": "tr",
-      "topics": [
-        "altcoins",
-        "exchanges"
       ]
     },
     {
