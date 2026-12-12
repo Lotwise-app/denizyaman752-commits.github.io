@@ -88,7 +88,7 @@
     var e = ACAD.exercise(ch.id);
     if (!e) return "";
     var html = '<section class="ac-ex" data-ex="' + esc(e.kind) + '"><h3>' + esc(A("exTitle")) + "</h3>";
-    html += '<p class="ac-ex-task">' + esc(A("ex_" + e.kind)) + "</p>";
+    html += '<p class="ac-ex-task">' + esc(ACAD.exText ? ACAD.exText(pageLang(), ch.id) : A("ex_" + e.kind)) + "</p>";
     if (e.journal) {
       html += '<div class="actions"><a class="btn primary ac-ex-btn" href="' + basePrefix() + 'journal/">' + esc(A("exJournalBtn")) + "</a></div>";
     } else {
@@ -412,7 +412,7 @@
       }
     };
     if (exp) exp.onclick = function() {
-      var blob = new Blob([JSON.stringify({ lotwise: "learn-plan", version: "3.4.1", plan: ta.value || "" }, null, 2)], { type: "application/json" });
+      var blob = new Blob([JSON.stringify({ lotwise: "learn-plan", version: "3.4.2", plan: ta.value || "" }, null, 2)], { type: "application/json" });
       var a = document.createElement("a");
       a.href = URL.createObjectURL(blob);
       a.download = "lotwise-learn-plan.json";

@@ -101,10 +101,15 @@ html[dir] .lw-top .lw-nav {
   background: none; color: var(--lw-grey); text-decoration: none; white-space: nowrap; cursor: pointer;
   font: 600 14px/1.2 var(--lw-font); flex: 0 0 auto;
 }
-.lw-top .lw-nav a:hover, .lw-top .lw-more-btn:hover { color: var(--lw-white); background: var(--lw-surface-2); }
+/* v3.4.2: hover only for real pointers – on touch screens a tapped item kept the hover look and seemed active next to the current page */
+@media (hover: hover) and (pointer: fine) {
+  .lw-top .lw-nav a:not([aria-current="page"]):hover, .lw-top .lw-more-btn:hover { color: var(--lw-white); background: var(--lw-surface-2); }
+}
+.lw-top .lw-nav a:not([aria-current="page"]):focus-visible { color: var(--lw-white); outline: 2px solid var(--lw-green); outline-offset: -2px; }
 .lw-top .lw-nav a[aria-current="page"] { color: var(--lw-green); background: var(--lw-emerald); box-shadow: inset 0 -2px 0 var(--lw-green); }
 .lw-top .lw-more { position: relative; flex: 0 0 auto; }
 .lw-top .lw-more.is-active > .lw-more-btn { color: var(--lw-green); box-shadow: inset 0 -2px 0 var(--lw-green); }
+.lw-top .lw-more.open.is-active > .lw-more-btn { color: var(--lw-grey); box-shadow: none; } /* v3.4.2: open menu shows the current item itself – only one marked */
 .lw-top .lw-more-btn[aria-expanded="true"] svg { transform: rotate(180deg); }
 .lw-top .lw-more-menu {
   display: none; position: absolute; top: calc(100% + 6px); inset-inline-end: 0; min-width: 210px; z-index: 1000;
