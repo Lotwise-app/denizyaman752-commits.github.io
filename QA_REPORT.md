@@ -308,3 +308,13 @@ Also checked by reading the code, with no findings:
 - **News links:** only `http(s)` URLs, with `rel="noopener noreferrer"`.
 - **Service worker:** caches same-origin GET requests only, never market data; it only accepts the message `SKIP_WAITING`.
 - **tawk.to chat:** off. It loads nothing without a property ID and the visitor's consent.
+
+## Addendum v3.4.2 – learn course fix
+
+| # | Function | View | Before | After | Reason / test |
+|---|---|---|---|---|---|
+| 85 | Lesson 4.5 has its own practical exercise (FVG), Replay `ov=f` | D P | FAIL (copy of 4.4, Replay with the Structure overlay) | PASS | `v3.4.2 learn fix: … learn 4.5: own FVG exercise`, “Replay link ov=f”, “→ Replay: only the FVG overlay is on” (en + de, desktop + phone) |
+| 86 | No two lessons with the same exercise text | D | FAIL (shared templates, for example stage 3 ×6) | PASS | `unit: academy_ex_test.mjs` (7 languages); `v3.4.2: no two lessons share an exercise text, 7 languages × 7 stages` |
+| 87 | The overlay in the exercise link fits the topic | – | FAIL (4.5 Structure instead of FVG; 4.8 FVG instead of Structure) | PASS | `unit: academy_ex_test.mjs` (topic → overlay, text → overlay) |
+| 88 | Phone menu: never two items marked as active | P | FAIL (tapped item kept its hover look, for example “Ana sayfa” + “Hesaplayıcı”) | PASS | `v3.4.2: phone menu (390 px, touch): exactly one item marked on 126 pages` |
+| 89 | Desktop menu: never two items marked (More open) | D | FAIL (“More” + current item) | PASS | `v3.4.2: desktop menu: never two items marked` |

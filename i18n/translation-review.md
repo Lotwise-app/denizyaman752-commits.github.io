@@ -2,6 +2,14 @@
 
 Honest flags for human review before shipping ar / es / ru / pt locales.
 
+## v3.4.2 Learn course fix
+
+| Language | Key / place | Note |
+|---|---|---|
+| all | `academy-ex.js` exercises (26 lessons) | One own exercise per lesson. The wording is simple and asks the learner to observe and note, never to buy or sell, and does not call a result right or wrong. Indicator names (EMA, RSI, ATR, VWAP) and SMC terms (BOS, CHoCH, FVG) stay in English, as in the lessons. |
+| de | 4.5 | Owner wording, verbatim: „Schalte das FVG-Overlay ein. Suche eine starke Bewegung aus 1–3 großen Kerzen. …“ |
+| all | 3.3 / 3.6 | These exercises say that the chart has no MACD / Bollinger Bands and use EMA 20/50 or ATR 14 instead, so the exercise can really be done. |
+
 ## v3.4.0 QA audit
 
 | Language | Key / place | Note |

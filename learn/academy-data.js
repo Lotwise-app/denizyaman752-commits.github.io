@@ -392,10 +392,10 @@ var LotwiseAcademy = (function() {
     "4.2": "structure",
     "4.3": "structure",
     "4.4": "liquidity",
-    "4.5": "liquidity",
+    "4.5": "fvg",
     "4.6": "fvg",
     "4.7": "ob",
-    "4.8": "fvg",
+    "4.8": "structure",
     "4.9": "order",
     "5.1": "sessions",
     "5.3": "corr",
@@ -406,11 +406,29 @@ var LotwiseAcademy = (function() {
     "6.7": "order"
   };
   var OV_49 = "sfo";
+  var EX = typeof LotwiseAcademyEx !== "undefined" ? LotwiseAcademyEx : typeof require === "function" ? (function() {
+    try {
+      return require("./academy-ex.js");
+    } catch (e) {
+      return null;
+    }
+  })() : null;
   function exercise(chId) {
     var k = MAP[chId];
     if (!k) return null;
     var p = T[k];
-    return { id: chId, kind: k, journal: !!p.journal, ex: "okx", sym: p.sym || null, tf: p.tf || null, ov: chId === "4.9" ? OV_49 : p.ov || "" };
+    var own = EX && EX.P[chId];
+    if (own) p = own;
+    return { id: chId, kind: k, own: !!(EX && EX.T[chId]), journal: !!p.journal, ex: "okx", sym: p.sym || null, tf: p.tf || null, ov: chId === "4.9" ? OV_49 : p.ov || "" };
+  }
+  function exText(lang, chId) {
+    var e = exercise(chId);
+    if (!e) return "";
+    if (EX && EX.T[chId]) {
+      var i = EX.LANGS.indexOf(lang);
+      return EX.T[chId][i >= 0 ? i : 0] || EX.T[chId][0];
+    }
+    return ui(lang, "ex_" + e.kind);
   }
   function replayQuery(e) {
     if (!e || e.journal) return "";
@@ -423,6 +441,6 @@ var LotwiseAcademy = (function() {
     });
     return s;
   }
-  return { UI, MAP, exercise, replayQuery, ui };
+  return { UI, MAP, exercise, exText, replayQuery, ui };
 })();
 if (typeof module !== "undefined") module.exports = LotwiseAcademy;

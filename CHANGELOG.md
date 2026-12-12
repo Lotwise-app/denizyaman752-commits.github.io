@@ -1,3 +1,18 @@
+## v3.4.2 – Learn course fix
+
+- **Lesson 4.5, Displacement & imbalance:** the practical exercise was a copy of 4.4 (liquidity). It now has its own FVG exercise: “Turn on the FVG overlay. Look for a strong move made of 1–3 large candles. Check: did it leave an FVG? Note whether price came back into the gap within the next 20 candles – without calling it right or wrong.” Its Replay link opens with `ov=f` (FVG overlay only).
+- **One exercise per lesson:** before, several lessons shared one template, for example all of stage 3 and five lessons of stage 1. Now every lesson with an exercise has its own task, in all 7 languages (`src/learn/academy-ex.js`).
+  - The exercises ask only for indicators the chart really has. For MACD and Bollinger they say so and use EMA / ATR instead.
+  - The Replay presets fit each topic, for example lesson 4.8 (premium / discount) now opens with the Structure overlay instead of FVG.
+- **New automatic test** `tests/academy_ex_test.mjs` (part of `npm test`, 869 checks). It checks every lesson:
+  - no two lessons have the same exercise text, in any language;
+  - every text is translated;
+  - the Replay link's overlay fits the topic and what the text asks to turn on.
+- **Menu:** two menu items could look active at the same time.
+  - **Phone:** after tapping the menu button, the item under the finger (for example “Ana sayfa”) kept its hover look next to the current page (“Hesaplayıcı”). Hover effects now apply only to a real mouse.
+  - **Desktop:** with the “More” menu open, the More button is no longer marked together with the current item.
+  - New Playwright check: exactly one item marked on 126 pages (18 pages × 7 languages), on the phone (touch) and on the desktop.
+
 ## v3.4.1 – Security hardening
 
 Security only; there are no feature changes.

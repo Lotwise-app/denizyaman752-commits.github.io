@@ -208,17 +208,34 @@ var LotwiseAcademy = (function () {
     "1.1": "order", "1.2": "order", "1.3": "order", "1.4": "order", "1.5": "levels", "1.6": "order",
     "2.1": "candles", "2.2": "mtf", "2.3": "candles", "2.4": "levels", "2.5": "levels", "2.6": "levels",
     "3.1": "indicator", "3.2": "indicator", "3.3": "indicator", "3.4": "indicator", "3.5": "indicator", "3.6": "indicator", "3.7": "indicator",
-    "4.1": "structure", "4.2": "structure", "4.3": "structure", "4.4": "liquidity", "4.5": "liquidity", "4.6": "fvg", "4.7": "ob",
-    "4.8": "fvg", "4.9": "order", "5.1": "sessions", "5.3": "corr", "5.4": "metals",
+    "4.1": "structure", "4.2": "structure", "4.3": "structure", "4.4": "liquidity", "4.5": "fvg", "4.6": "fvg", "4.7": "ob",
+    "4.8": "structure", "4.9": "order", "5.1": "sessions", "5.3": "corr", "5.4": "metals",
     "6.1": "order", "6.4": "journal", "6.5": "order", "6.7": "order"
   };
   var OV_49 = "sfo";
+
+  /* v3.4.2: per-lesson exercise text + preset (academy-ex.js) – no two lessons share an exercise. */
+  var EX = (typeof LotwiseAcademyEx !== "undefined") ? LotwiseAcademyEx
+    : (typeof require === "function" ? (function () { try { return require("./academy-ex.js"); } catch (e) { return null; } })() : null);
 
   function exercise(chId) {
     var k = MAP[chId];
     if (!k) return null;
     var p = T[k];
-    return { id: chId, kind: k, journal: !!p.journal, ex: "okx", sym: p.sym || null, tf: p.tf || null, ov: chId === "4.9" ? OV_49 : (p.ov || "") };
+    var own = EX && EX.P[chId];
+    if (own) p = own;
+    return { id: chId, kind: k, own: !!(EX && EX.T[chId]), journal: !!p.journal, ex: "okx", sym: p.sym || null, tf: p.tf || null, ov: chId === "4.9" ? OV_49 : (p.ov || "") };
+  }
+
+  /** The exercise text of one lesson in one language (falls back to English, then to the shared template). */
+  function exText(lang, chId) {
+    var e = exercise(chId);
+    if (!e) return "";
+    if (EX && EX.T[chId]) {
+      var i = EX.LANGS.indexOf(lang);
+      return EX.T[chId][i >= 0 ? i : 0] || EX.T[chId][0];
+    }
+    return ui(lang, "ex_" + e.kind);
   }
 
   /** Query string for /trade/: Replay with market, timeframe and overlays preset. */
@@ -234,6 +251,6 @@ var LotwiseAcademy = (function () {
     return s;
   }
 
-  return { UI: UI, MAP: MAP, exercise: exercise, replayQuery: replayQuery, ui: ui };
+  return { UI: UI, MAP: MAP, exercise: exercise, exText: exText, replayQuery: replayQuery, ui: ui };
 })();
 if (typeof module !== "undefined") module.exports = LotwiseAcademy;
