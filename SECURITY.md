@@ -63,3 +63,17 @@ GitHub Pages cannot send custom HTTP headers, so `frame-ancestors`, `X-Frame-Opt
 
   Each case shows the payload as plain text and never runs it.
 - The whole browser suite runs under the real Content-Security-Policy and fails on any violation.
+- XSS fuzz test, `tests/browser_xss_fuzz.py` (since v3.4.1; also the section `xss fuzz` in `browser_test.py`).
+  - It feeds the same payload into every input that can come from someone else:
+    - 28 URL parameters plus the hash, on 21 pages in en, de and ar;
+    - every Lotwise `localStorage` key, including `__proto__` / `constructor` keys (prototype pollution);
+    - a restored backup;
+    - imported journal, account and backup files;
+    - a student's result file and result code opened by a teacher.
+  - It fails if the payload becomes an HTML element, runs, adds a `javascript:` link or pollutes `Object.prototype`.
+  - A control check proves that the payload really reaches the pages, where it is shown as text.
+
+## Security contact file and dependency updates
+
+- `/.well-known/security.txt` (RFC 9116) points to the private reporting link above. Its `Expires` date must be renewed before it passes, at least once a year.
+- `.github/dependabot.yml` opens weekly update pull requests for the pinned GitHub Actions and for the npm dev dependency.
