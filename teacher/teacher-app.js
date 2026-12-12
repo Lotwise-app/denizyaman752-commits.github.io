@@ -174,7 +174,7 @@
     };
     if (chSel.value) task.chapter = chSel.value;
     if ($("#fDue").value) task.due = $("#fDue").value;
-    if (isFinite(task.start)) task.start = Math.floor(task.start / LT.TFS[task.tf]) * LT.TFS[task.tf];
+    if (isFinite(task.start)) task.start = P.tfFloor ? P.tfFloor(task.start, task.tf) : Math.floor(task.start / LT.TFS[task.tf]) * LT.TFS[task.tf];
     return task;
   }
   var FIELD_INPUT = {
@@ -591,9 +591,22 @@
     });
   }
   function fetchRange(task) {
+    var E0 = P.EXCHANGES[task.ex], plan = P.tfPlan ? P.tfPlan(E0, task.sym, task.tf) : null;
+    if (!plan || plan.native) return fetchRangeNative(task);
+    var ms = LT.TFS[task.tf], from = task.start, to = task.start + (task.n + 1) * ms, sms = P.TF_MS[plan.tf];
+    var small = { ex: task.ex, sym: task.sym, tf: plan.tf, start: from, n: Math.round((to - from) / sms) - 1 };
+    return fetchRangeNative(small, sms).then(function(rows) {
+      return P.aggregateCandles(rows, task.tf, plan.tf).filter(function(c) {
+        return c.t >= from && c.t < to;
+      }).map(function(c) {
+        return { t: c.t, o: Number(c.o), h: Number(c.h), l: Number(c.l), c: Number(c.c) };
+      });
+    });
+  }
+  function fetchRangeNative(task, msOverride) {
     var key = task.ex + task.sym + task.tf + task.start + task.n;
     if (candleCache[key]) return Promise.resolve(candleCache[key]);
-    var E = P.EXCHANGES[task.ex], ms = LT.TFS[task.tf], from = task.start, to = task.start + (task.n + 1) * ms, out = [];
+    var E = P.EXCHANGES[task.ex], ms = msOverride || LT.TFS[task.tf], from = task.start, to = task.start + (task.n + 1) * ms, out = [];
     var style = E.rangeStyle || (task.ex === "binance" ? "forward" : "backward");
     function done() {
       var seen = {};
@@ -664,7 +677,82 @@
     return stepB();
   }
   var chartToken = 0;
+  var view = null, fsDone = false;
+  function renderView() {
+    var box = $("#dChart");
+    if (!view) return;
+    var win = view.cs.slice(view.a, view.a + view.n);
+    var fsOn = box.classList.contains("lw-fs-grow-host");
+    var wide = fsOn ? Math.max(600, Math.round(360 * (box.clientWidth || 900) / Math.max(200, (box.clientHeight || 360) - 24))) : 0;
+    box.innerHTML = chartSvg(win, view.trades, view.task, wide);
+    var svg = box.querySelector("svg");
+    if (svg && box.classList.contains("lw-fs-grow-host")) svg.classList.add("lw-fs-grow");
+  }
+  function clampView() {
+    var len = view.cs.length;
+    view.n = Math.max(Math.min(10, len), Math.min(len, Math.round(view.n)));
+    view.a = Math.max(0, Math.min(len - view.n, Math.round(view.a)));
+  }
+  function setupChartTouch() {
+    if (fsDone || typeof LotwiseChartTouch === "undefined") return;
+    fsDone = true;
+    var box = $("#dChart"), CT = LotwiseChartTouch, panRest = 0;
+    CT.gestures(box, {
+      zoom: function(f, x) {
+        if (!view) return;
+        var w = box.clientWidth || 1, frac = Math.max(0, Math.min(1, x / w)), mid = view.a + view.n * frac;
+        view.n = view.n / f;
+        clampView();
+        view.a = mid - view.n * frac;
+        clampView();
+        renderView();
+      },
+      pan: function(dx) {
+        if (!view) return;
+        var per = (box.clientWidth || 1) / view.n;
+        panRest += dx / per;
+        var step = Math.trunc(panRest);
+        if (!step) return;
+        panRest -= step;
+        view.a -= step;
+        clampView();
+        renderView();
+      },
+      reset: function() {
+        if (!view) return;
+        view.a = 0;
+        view.n = view.cs.length;
+        renderView();
+      }
+    });
+    box.addEventListener("wheel", function(e) {
+      if (!view) return;
+      e.preventDefault();
+      var r = box.getBoundingClientRect(), frac = (e.clientX - r.left) / (r.width || 1), mid = view.a + view.n * frac;
+      view.n = view.n * (e.deltaY < 0 ? 1 / 1.15 : 1.15);
+      clampView();
+      view.a = mid - view.n * frac;
+      clampView();
+      renderView();
+    }, { passive: false });
+    var frame = document.createElement("div");
+    frame.className = "chart-frame";
+    box.parentNode.insertBefore(frame, box);
+    frame.appendChild(box);
+    CT.fullscreen(frame, {
+      host: frame,
+      before: box,
+      id: "dChartFs",
+      reserve: 70,
+      onChange: function(on) {
+        box.classList.toggle("lw-fs-grow-host", on);
+        renderView();
+      }
+    });
+    CT.hint(frame.parentNode, frame.nextSibling);
+  }
   function drawChart(r) {
+    setupChartTouch();
     var box = $("#dChart"), task = r.task || ref.task, tok = ++chartToken;
     box.textContent = "";
     if (!task) {
@@ -675,15 +763,16 @@
     fetchRange(task).then(function(cs) {
       if (tok !== chartToken) return;
       if (!cs.length) throw new Error("NO_DATA");
-      box.innerHTML = chartSvg(cs, r.trades, task);
+      view = { cs, trades: r.trades, task, a: 0, n: cs.length };
+      renderView();
     }).catch(function() {
       if (tok !== chartToken) return;
       box.textContent = "";
       box.appendChild(el("p", { class: "muted", style: "padding:12px" }, t("chartFail")));
     });
   }
-  function chartSvg(cs, trades, task) {
-    var W = 900, H = 360, padL = 8, padR = 64, padT = 12, padB = 22;
+  function chartSvg(cs, trades, task, wide) {
+    var W = wide || 900, H = 360, padL = 8, padR = 64, padT = 12, padB = 22;
     var ms = LT.TFS[task.tf];
     var lo = Infinity, hi = -Infinity;
     cs.forEach(function(c) {

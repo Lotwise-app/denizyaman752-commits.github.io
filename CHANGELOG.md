@@ -1,3 +1,63 @@
+## v3.4.0 – Quality audit and open items
+
+Lotwise v3.4.0 is a quality release:
+- Every function was audited as PASS / FAIL / NOT TESTED, on desktop at 1440 px and on a 390 px phone in portrait and landscape. The results are in `QA_REPORT.md`: 79 functions, before 52 / 24 / 3, after 79 / 0 / 0.
+- Every FAIL was fixed in this release.
+- Nothing was removed. Storage keys and file formats are unchanged.
+
+### Timeframes
+- The same 10 timeframes everywhere: 1m, 3m, 5m, 15m, 30m, 1h, 2h, 4h, 1d, 1w. This covers Live, Replay, the second chart and teacher tasks.
+- When an exchange has no native candles for a timeframe, they are built correctly from smaller candles (OHLCV, exact decimals). Weeks start on Monday 00:00 UTC. This works for:
+  - REST history;
+  - Replay;
+  - the REST poll;
+  - the live WebSocket stream.
+- The chart says when a timeframe is built.
+- The unit test `tests/timeframe_test.js` has 242 checks.
+
+### Phone charts
+- On Practice, Replay, teacher charts and Markets today:
+  - pinch = zoom;
+  - swipe = move;
+  - double tap = reset;
+  - a full-screen button.
+- Landscape uses the full width.
+- In full screen, the order form becomes a collapsible bar at the bottom, and the Replay controls stay on screen.
+- Tap targets for chart tools, indicators and order buttons are now at least 44 px on touch screens.
+- New shared helper `chart-touch.js`, plus `trade/chart-mobile.js`.
+
+### CFD brokers
+- The chart title now names the real price source: “Prices: Kraken, not from IC Markets – may differ”.
+- The broker group in the menu says “prices from Kraken / Hyperliquid, not from the broker”.
+- None of the six brokers has a public, keyless price API. The details are in `docs/data-sources.md` and `QA_REPORT.md`.
+
+### Legal
+- The placeholder boxes are replaced with “Operator: Deniz Yaman · Contact via the contact page.” in 7 languages.
+- New `config/operator.json`. If it is empty, nothing is shown. If it is filled, the address, email or phone appear on the legal page after a build.
+- New `LICENSE` (MIT, Copyright (c) 2026 Deniz Yaman).
+- Every footer shows “© 2026 Deniz Yaman · MIT” and links to the same repository as the legal page. Before, footers pointed to the old repository.
+
+### Security
+- `npm audit`: 0 vulnerabilities.
+- New secret scan (`scripts/secret-scan.mjs`) inside `npm test`.
+- XSS test cases for the symbol search, journal notes, teacher links, CSV import and news headlines.
+- `SECURITY.md` has a new section on these checks.
+- The CSP is unchanged: hash-based, on every page.
+
+### Tests
+- New Playwright section `v3.4.0 audit` (`tests/browser_v340.py`):
+  - timeframes;
+  - the CFD source;
+  - phone portrait and landscape gestures;
+  - full screen and the order bar;
+  - 19 pages in landscape, including Arabic;
+  - Markets today gestures;
+  - XSS.
+- The teacher chart has new zoom, reset and full-screen checks.
+- Two tests no longer depend on the date or the network:
+  - The S&D exercise box stays inside the visible price range.
+  - Markets today in the own-currency section now mocks Kraken.
+
 ## v3.3.0 – Knowledge centre, part 1
 
 Lotwise v3.3.0 adds a knowledge centre with 24 full lessons in all 7 languages, explanations for trading terms directly where they are used, and a supply & demand drawing exercise in Replay. Nothing was removed; existing storage keys and formats are unchanged (one new additive key, `lw_knowledge`). The plan and inventory written before coding are in `docs/v330-plan.md`.

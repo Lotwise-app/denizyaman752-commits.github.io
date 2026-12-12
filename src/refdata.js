@@ -10,8 +10,11 @@ var LotwiseRef = (function () {
     hlxyz: { name: "Hyperliquid xyz", desc: "Hyperliquid HIP-3 market \"xyz\"", url: "https://hyperliquid.gitbook.io/hyperliquid-docs/for-developers/api", depth: 5000 },
     frankfurter: { name: "Frankfurter (ECB)", desc: "ECB reference rates, daily", url: "https://frankfurter.dev/" }
   };
-  var TF_MS = { "1m": 60000, "5m": 300000, "15m": 900000, "1h": 3600000, "4h": 14400000, "1d": 86400000 };
-  var KRAKEN_IV = { "1m": 1, "5m": 5, "15m": 15, "1h": 60, "4h": 240, "1d": 1440 };
+  var TF_MS = { "1m": 60000, "3m": 180000, "5m": 300000, "15m": 900000, "30m": 1800000, "1h": 3600000,
+    "2h": 7200000, "4h": 14400000, "1d": 86400000, "1w": 604800000 };
+  var ALL_TFS = ["1m", "3m", "5m", "15m", "30m", "1h", "2h", "4h", "1d", "1w"];
+  /* Kraken has no 3m / 2h and its weekly candle is not Monday-aligned → those are built from smaller candles. */
+  var KRAKEN_IV = { "1m": 1, "5m": 5, "15m": 15, "30m": 30, "1h": 60, "4h": 240, "1d": 1440 };
   var HL = "https://api.hyperliquid.xyz/info";
 
   function sym(base) { return B.symbol(base); }
@@ -38,6 +41,7 @@ var LotwiseRef = (function () {
     rangeStyle: "hl_snapshot", wsBinary: null, defaultFees: null,
     rangeStyleFor: function (base) { return srcOf(base) === "kraken" ? "kraken_last" : "hl_snapshot"; },
     source: function (base) { return SOURCES[srcOf(base)] || null; },
+    tfsFor: function (base) { return srcOf(base) === "kraken" ? Object.keys(KRAKEN_IV) : ALL_TFS.slice(); },
     depth: function (base) { var s = SOURCES[srcOf(base)]; return s ? s.depth : 0; },
     klinesUrl: function (base, tf, opt) {
       var s = sym(base); if (!s) return null;
@@ -144,7 +148,12 @@ var LotwiseRef = (function () {
   }
 
   /* ----------------------------------------------------------- history depth text ---- */
-  function depthSpanMs(base, tf) { return adapter.depth(base) * (TF_MS[tf] || 0); }
+  /* depth counts the source's own candles; a built timeframe (e.g. 1w from 1d) uses the smaller candle */
+  var BUILD = { "3m": "1m", "30m": "15m", "2h": "1h", "1w": "1d" };
+  function depthSpanMs(base, tf) {
+    var own = adapter.tfsFor(base).indexOf(tf) >= 0 ? tf : (BUILD[tf] || tf);
+    return adapter.depth(base) * (TF_MS[own] || 0);
+  }
 
   /* --------------------------------------------------------------- symbol search ---- */
   function norm(s) {

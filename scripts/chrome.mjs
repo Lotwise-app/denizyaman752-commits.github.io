@@ -96,7 +96,9 @@ export function brokersLinkHtml(srcRel, lang) {
   const pre = prefixFor(srcRel);
   const p = pre === "./" ? "" : pre;
   return `<a href="${p}knowledge/" data-foot="knowledge">${esc(L.knowledge)}</a> · <a href="${p}brokers/" data-foot="brokers">${esc(L.brokers)}</a> · ` +
-    TRUST.slice(0, 4).map(([id, rel]) => `<a href="${p}${rel}" data-foot="${id}">${esc(L[id])}</a> · `).join("");
+    TRUST.slice(0, 4).map(([id, rel]) => `<a href="${p}${rel}" data-foot="${id}">${esc(L[id])}</a> · `).join("") +
+    // v3.4.0: same operator + licence statement as the legal page, on every page with this footer
+    `<a href="${p}legal/#operator" data-foot="operator" dir="ltr">© 2026 Deniz Yaman · MIT</a> · `;
 }
 
 export const TRUSTNAV_MARK = "<!--LW_TRUSTNAV-->";

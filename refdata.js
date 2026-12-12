@@ -7,8 +7,20 @@ var LotwiseRef = (function() {
     hlxyz: { name: "Hyperliquid xyz", desc: 'Hyperliquid HIP-3 market "xyz"', url: "https://hyperliquid.gitbook.io/hyperliquid-docs/for-developers/api", depth: 5e3 },
     frankfurter: { name: "Frankfurter (ECB)", desc: "ECB reference rates, daily", url: "https://frankfurter.dev/" }
   };
-  var TF_MS = { "1m": 6e4, "5m": 3e5, "15m": 9e5, "1h": 36e5, "4h": 144e5, "1d": 864e5 };
-  var KRAKEN_IV = { "1m": 1, "5m": 5, "15m": 15, "1h": 60, "4h": 240, "1d": 1440 };
+  var TF_MS = {
+    "1m": 6e4,
+    "3m": 18e4,
+    "5m": 3e5,
+    "15m": 9e5,
+    "30m": 18e5,
+    "1h": 36e5,
+    "2h": 72e5,
+    "4h": 144e5,
+    "1d": 864e5,
+    "1w": 6048e5
+  };
+  var ALL_TFS = ["1m", "3m", "5m", "15m", "30m", "1h", "2h", "4h", "1d", "1w"];
+  var KRAKEN_IV = { "1m": 1, "5m": 5, "15m": 15, "30m": 30, "1h": 60, "4h": 240, "1d": 1440 };
   var HL = "https://api.hyperliquid.xyz/info";
   function sym(base) {
     return B.symbol(base);
@@ -50,6 +62,9 @@ var LotwiseRef = (function() {
     },
     source: function(base) {
       return SOURCES[srcOf(base)] || null;
+    },
+    tfsFor: function(base) {
+      return srcOf(base) === "kraken" ? Object.keys(KRAKEN_IV) : ALL_TFS.slice();
     },
     depth: function(base) {
       var s = SOURCES[srcOf(base)];
@@ -191,8 +206,10 @@ var LotwiseRef = (function() {
       return { rates: out, sources: src };
     });
   }
+  var BUILD = { "3m": "1m", "30m": "15m", "2h": "1h", "1w": "1d" };
   function depthSpanMs(base, tf) {
-    return adapter.depth(base) * (TF_MS[tf] || 0);
+    var own = adapter.tfsFor(base).indexOf(tf) >= 0 ? tf : BUILD[tf] || tf;
+    return adapter.depth(base) * (TF_MS[own] || 0);
   }
   function norm(s) {
     return String(s || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9\u0400-\u04ff\u0600-\u06ff]+/g, "");

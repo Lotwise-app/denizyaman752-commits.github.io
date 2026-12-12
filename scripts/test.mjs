@@ -390,7 +390,7 @@ if (help.stderr) process.stderr.write(help.stderr);
 if (!/\b0 failed\b/.test(help.stdout)) fail('help_test.js did not report "0 failed"');
 console.log('OK: help_test.js reported "0 failed"');
 
-for (const name of ["pro_math_test.js", "pro_calc_test.js", "pro_journal_test.js", "pro_i18n_test.js", "guide_core_test.js", "guide_i18n_test.js", "brokers_data_test.js", "cfd_math_test.js", "cfd_paper_test.js", "refdata_test.js"]) {
+for (const name of ["pro_math_test.js", "pro_calc_test.js", "pro_journal_test.js", "pro_i18n_test.js", "guide_core_test.js", "guide_i18n_test.js", "brokers_data_test.js", "cfd_math_test.js", "cfd_paper_test.js", "refdata_test.js", "timeframe_test.js"]) {
   console.log("→ " + name);
   const r = run(process.execPath, [path.join("tests", name), "."]);
   process.stdout.write(r.stdout.split("\n").slice(-2).join("\n"));
@@ -424,6 +424,14 @@ console.log("→ provider_status_test.mjs");
   if (r.stderr) process.stderr.write(r.stderr);
   if (!/\b0 failed\b/.test(r.stdout)) fail('provider_status_test.mjs did not report "0 failed"');
   console.log('OK: provider_status_test.mjs reported "0 failed"');
+}
+
+console.log("→ secret-scan.mjs");
+{
+  const r = run(process.execPath, [path.join("scripts", "secret-scan.mjs")]);
+  process.stdout.write(r.stdout);
+  if (r.stderr) process.stderr.write(r.stderr);
+  if (r.status !== 0) fail("secret scan found possible credentials");
 }
 
 // --- 3. no ?? / ?. ---

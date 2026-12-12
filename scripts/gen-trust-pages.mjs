@@ -20,6 +20,18 @@ const SHARED = ["navCalc", "navTrade", "navJournal", "navLearn", "navMarkets", "
   "send", "empty", "refuse"];
 const EXT = '<svg class="lw-ext" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M6 3H3v10h10v-3M9 3h4v4M13 3L7 9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 
+/** config/operator.json – optional operator details. Only non-empty fields are published; nothing is invented. */
+const OP_FIELDS = ["address", "email", "phone"];
+function operatorData() {
+  const f = path.resolve(__dirname, "..", "config", "operator.json");
+  try {
+    const j = JSON.parse(fs.readFileSync(f, "utf8"));
+    const out = {};
+    OP_FIELDS.forEach((k) => { if (typeof j[k] === "string" && j[k].trim()) out[k] = j[k].trim(); });
+    return out;
+  } catch (e) { return {}; }
+}
+
 function esc(s) {
   return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 }
@@ -65,7 +77,12 @@ function renderPage(page, chrome) {
       const base = `${sec.id}_${bi}`;
       if (b.p) body += "\n    " + txt("p", base, b.p);
       else if (b.ul) body += "\n    <ul class=\"tl\">" + b.ul.map((it, i) => txt("li", `${base}_${i}`, it)).join("") + "</ul>";
-      else if (b.placeholder) {
+      else if (b.operator) {
+        // v3.4.0: further operator details only when they are filled in config/operator.json (empty = not shown)
+        const op = operatorData();
+        const rows = OP_FIELDS.filter((f) => op[f]).map((f) => `<p class="op-${f}"><span data-i18n="op_${f}">${esc(UI["op_" + f].en)}</span>: <span dir="auto">${esc(op[f])}</span></p>`);
+        if (rows.length) body += "\n    <div class=\"op-extra\" data-operator-extra>" + rows.join("") + "</div>";
+      } else if (b.placeholder) {
         body += `\n    <div class="ph" role="note" data-placeholder><strong data-i18n="phLabel">${esc(UI.phLabel.en)}</strong>${txt("p", base, b.placeholder)}</div>`;
       } else if (b.keys) {
         body += "\n    <div class=\"tbl-wrap\"><table class=\"keys\"><thead><tr><th scope=\"col\" data-i18n=\"thFeature\">" + esc(UI.thFeature.en) +
@@ -168,7 +185,7 @@ footer a{color:var(--ink)}
 </main>
 <footer>
   <div class="wrap">
-    <div>Lotwise v3.3.0 · <a href="../calculator/" data-i18n="navCalc">Calculator</a> · <a href="../trade/" data-i18n="navTrade">Practice</a> · <a href="../journal/" data-i18n="navJournal">Journal</a> · <a href="../learn/" data-i18n="navLearn">Learn</a> · <a href="../markets/" data-i18n="navMarkets">Markets today</a> · <a href="../news/" data-i18n="navNews">News</a> · <a href="../pro/" data-i18n="navPro">Pro data</a> · <!--LW_BROKERS--><a href="../teacher/" data-i18n="navTeacher">For teachers</a> · <a href="../kontakt/" data-i18n="navContact">Contact</a> · <a href="../datenschutz/" data-i18n="navPrivacy">Privacy</a> · <a href="https://github.com/denizyaman752-commits/trading-companion">GitHub</a> · <a href="https://github.com/denizyaman752-commits/trading-companion/issues" data-i18n="bug">Report a bug</a> · <a href="https://github.com/Lotwise-app/lotwise-app.github.io/issues/new?template=translation.yml" data-i18n="reportTranslation">Report a translation issue</a></div>
+    <div>Lotwise v3.4.0 · <a href="../calculator/" data-i18n="navCalc">Calculator</a> · <a href="../trade/" data-i18n="navTrade">Practice</a> · <a href="../journal/" data-i18n="navJournal">Journal</a> · <a href="../learn/" data-i18n="navLearn">Learn</a> · <a href="../markets/" data-i18n="navMarkets">Markets today</a> · <a href="../news/" data-i18n="navNews">News</a> · <a href="../pro/" data-i18n="navPro">Pro data</a> · <!--LW_BROKERS--><a href="../teacher/" data-i18n="navTeacher">For teachers</a> · <a href="../kontakt/" data-i18n="navContact">Contact</a> · <a href="../datenschutz/" data-i18n="navPrivacy">Privacy</a> · <a href="https://github.com/Lotwise-app/lotwise-app.github.io">GitHub</a> · <a href="https://github.com/Lotwise-app/lotwise-app.github.io/issues" data-i18n="bug">Report a bug</a> · <a href="https://github.com/Lotwise-app/lotwise-app.github.io/issues/new?template=translation.yml" data-i18n="reportTranslation">Report a translation issue</a></div>
   </div>
 </footer>
 <script>

@@ -1,4 +1,4 @@
-# Lotwise data sources (v3.2.0)
+# Lotwise data sources (v3.4.0)
 
 Lotwise has no server and no API keys. Every price request goes straight from the visitor's browser to a
 public, keyless endpoint that allows cross-origin (CORS) requests. Nothing is proxied, nothing is stored
@@ -65,6 +65,42 @@ Not added, because their data is not publicly readable:
 | Plus500 | Instrument pages refused the request (HTTP 403). |
 
 Swap (overnight financing) is **not modelled** for any broker.
+
+## Timeframes (v3.4.0)
+
+Lotwise offers the same 10 timeframes everywhere: 1m, 3m, 5m, 15m, 30m, 1h, 2h, 4h, 1d and 1w. This covers Live, Replay, the second chart and teacher tasks.
+
+When a source has no native candle for a timeframe, the app builds it from smaller candles:
+- open = the first open in the bucket, close = the last close, high/low = the maximum/minimum, volume = the sum (exact decimals);
+- weeks start on Monday 00:00 UTC;
+- a bucket that is not yet complete stays open;
+- the chart shows a note when a timeframe is built.
+
+The code is `Paper.tfPlan`, `Paper.aggregateCandles` and `Paper.liveAggregator`, tested in `tests/timeframe_test.js`.
+
+| Source | Built here (small timeframe → target) |
+|---|---|
+| Binance, OKX, Bybit, BingX, Hyperliquid | – (all 10 native) |
+| Bitget | 1m → 3m, 1h → 2h |
+| Gate | 1m → 3m, 1h → 2h, 1d → 1w |
+| MEXC | 1m → 3m, 1h → 2h |
+| Kraken (FX reference) | 1m → 3m, 1h → 2h, 1d → 1w |
+
+## Where CFD prices come from (v3.4.0 check)
+
+None of these six brokers offers a public, keyless price API that a browser could call:
+- IC Markets
+- Pepperstone
+- VT Markets
+- Exness
+- FP Markets
+- XM
+
+Their prices come through MT4/MT5, cTrader or their own platform, all of which need an account.
+
+Lotwise therefore never shows prices as coming from the broker:
+- The chart title says “Prices: Kraken / Hyperliquid, not from <broker> – may differ”.
+- The menu group says “CFD & forex brokers – prices from Kraken / Hyperliquid, not from the broker”.
 
 ## Crypto exchanges: real live integrations (unchanged)
 

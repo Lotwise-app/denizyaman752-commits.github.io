@@ -188,6 +188,89 @@
   }
   function drawMiniChart(canvas, candles, lines) {
     if (!canvas || !candles || !candles.length) return;
+    var st = canvas._lw;
+    if (!st || st.all !== candles) {
+      st = canvas._lw = { all: candles, lines, a: 0, n: candles.length };
+      var card0 = canvas.closest ? canvas.closest(".mcard, .rcard") : null, v = card0 && card0._lwView;
+      if (v && v.len === candles.length) {
+        st.a = v.a;
+        st.n = v.n;
+      }
+    }
+    st.lines = lines;
+    paintMini(canvas, candles.slice(st.a, st.a + st.n), lines);
+    bindMini(canvas);
+  }
+  function miniClamp(st) {
+    var len = st.all.length;
+    st.n = Math.max(Math.min(8, len), Math.min(len, Math.round(st.n)));
+    st.a = Math.max(0, Math.min(len - st.n, Math.round(st.a)));
+  }
+  function miniRedraw(canvas) {
+    var st = canvas._lw;
+    if (!st) return;
+    var card = canvas.closest ? canvas.closest(".mcard, .rcard") : null;
+    if (card) card._lwView = { a: st.a, n: st.n, len: st.all.length };
+    paintMini(canvas, st.all.slice(st.a, st.a + st.n), st.lines);
+  }
+  function bindMini(canvas) {
+    if (canvas._lwBound || typeof LotwiseChartTouch === "undefined") return;
+    canvas._lwBound = true;
+    var CT = LotwiseChartTouch, rest = 0;
+    function zoomAt(f, x) {
+      var st = canvas._lw;
+      if (!st) return;
+      var frac = Math.max(0, Math.min(1, x / (canvas.clientWidth || 1))), mid = st.a + st.n * frac;
+      st.n = st.n / f;
+      miniClamp(st);
+      st.a = mid - st.n * frac;
+      miniClamp(st);
+      miniRedraw(canvas);
+    }
+    CT.gestures(canvas, {
+      zoom: zoomAt,
+      pan: function(dx) {
+        var st = canvas._lw;
+        if (!st) return;
+        rest += dx / ((canvas.clientWidth || 1) / st.n);
+        var step = Math.trunc(rest);
+        if (!step) return;
+        rest -= step;
+        st.a -= step;
+        miniClamp(st);
+        miniRedraw(canvas);
+      },
+      reset: function() {
+        var st = canvas._lw;
+        if (!st) return;
+        st.a = 0;
+        st.n = st.all.length;
+        miniRedraw(canvas);
+      }
+    });
+    canvas.addEventListener("wheel", function(e) {
+      e.preventDefault();
+      var r = canvas.getBoundingClientRect();
+      zoomAt(e.deltaY < 0 ? 1.15 : 1 / 1.15, e.clientX - r.left);
+    }, { passive: false });
+    var card = canvas.closest ? canvas.closest(".mcard, .rcard") : null;
+    if (card) {
+      CT.fullscreen(card, {
+        host: canvas.parentNode,
+        before: canvas,
+        grow: canvas,
+        reserve: 120,
+        onChange: function() {
+          setTimeout(function() {
+            var c = card.querySelector("canvas.mini");
+            if (c) miniRedraw(c);
+          }, 30);
+        }
+      });
+    }
+  }
+  function paintMini(canvas, candles, lines) {
+    if (!canvas || !candles || !candles.length) return;
     var ctx = canvas.getContext("2d");
     var dpr = window.devicePixelRatio || 1;
     var w = canvas.clientWidth || 320;

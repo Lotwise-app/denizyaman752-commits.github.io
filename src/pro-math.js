@@ -320,13 +320,18 @@
    * Build higher-timeframe candles from lower-timeframe ones (all with t ≤ asOfMs).
    * The last bucket can be partial; it is flagged partial: true.
    */
+  /* v3.4.0: weekly buckets start Monday 00:00 UTC (like Paper.tfFloor); all others are epoch-aligned. */
+  function bucketStart(t, tfMs) {
+    var off = tfMs === 604800000 ? 345600000 : 0;
+    return Math.floor((t - off) / tfMs) * tfMs + off;
+  }
   function aggregate(candles, tfMs, asOfMs) {
     var out = [], cur = null;
     var s = sortByT(candles);
     for (var i = 0; i < s.length; i++) {
       var c = s[i];
       if (asOfMs != null && c.t > asOfMs) break;
-      var b = Math.floor(c.t / tfMs) * tfMs;
+      var b = bucketStart(c.t, tfMs);
       if (!cur || cur.t !== b) {
         if (cur) out.push(cur);
         cur = { t: b, o: Number(c.o), h: Number(c.h), l: Number(c.l), c: Number(c.c), v: Number(c.v) || 0 };
@@ -348,7 +353,7 @@
   function syncedCandles(higher, tf2Ms, visibleLower, asOfMs) {
     var done = sortByT(higher).filter(function (c) { return c.t + tf2Ms <= asOfMs; });
     var lastStart = done.length ? done[done.length - 1].t + tf2Ms : null;
-    var bucket = Math.floor((asOfMs - 1) / tf2Ms) * tf2Ms;
+    var bucket = bucketStart(asOfMs - 1, tf2Ms);
     if (lastStart != null && bucket < lastStart) return done;
     var part = aggregate((visibleLower || []).filter(function (c) { return c.t >= bucket && c.t < asOfMs; }), tf2Ms, null);
     if (part.length) {
@@ -390,6 +395,7 @@
     changeOver: changeOver,
     liqSums: liqSums,
     aggregate: aggregate,
+    bucketStart: bucketStart,
     syncedCandles: syncedCandles
   };
 

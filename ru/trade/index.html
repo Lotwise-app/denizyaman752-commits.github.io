@@ -3,7 +3,7 @@
 <html lang="ru" dir="ltr">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-stfmjfi4g9LSbaWtybH96l545B2RbAClULl5FLu5kh8=' 'sha256-UO9yE4Ycoq92CrlkBVuN4OJYxBDz0TQ35+FfWJ1mTP4='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' https://fapi.binance.com wss://fstream.binance.com https://data-api.binance.vision https://www.okx.com wss://ws.okx.com:8443 https://api.bybit.com wss://stream.bybit.com https://api.bitget.com wss://ws.bitget.com https://api.gateio.ws wss://fx-ws.gateio.ws wss://contract.mexc.com wss://open-api-swap.bingx.com https://api.hyperliquid.xyz wss://api.hyperliquid.xyz https://api.kraken.com wss://ws.kraken.com https://api.frankfurter.dev; frame-src 'none'; media-src 'self'; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-stfmjfi4g9LSbaWtybH96l545B2RbAClULl5FLu5kh8=' 'sha256-ua6K69xOPXnWeeWys4du6dPrqlVF7+fcXL0w2HZECdE='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' https://fapi.binance.com wss://fstream.binance.com https://data-api.binance.vision https://www.okx.com wss://ws.okx.com:8443 https://api.bybit.com wss://stream.bybit.com https://api.bitget.com wss://ws.bitget.com https://api.gateio.ws wss://fx-ws.gateio.ws wss://contract.mexc.com wss://open-api-swap.bingx.com https://api.hyperliquid.xyz wss://api.hyperliquid.xyz https://api.kraken.com wss://ws.kraken.com https://api.frankfurter.dev; frame-src 'none'; media-src 'self'; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <script>
 if (location.pathname.indexOf("/src/") === 0) {
@@ -96,7 +96,7 @@ input:focus,select:focus{border-color:var(--accent);outline:none}
 .learn-link{color:#7FE0B0;font-weight:600;text-decoration:none;white-space:nowrap}
 @media(max-width:600px){#chart{height:52vh}}
 .chartwrap{position:relative}
-.legend{position:absolute;left:10px;top:8px;font-size:12px;color:var(--muted);pointer-events:none;line-height:1.4}
+.legend{position:absolute;left:10px;top:8px;max-width:calc(100% - 70px);font-size:12px;color:var(--muted);pointer-events:none;line-height:1.4}
 .legend b{color:var(--ink)}
 .rbar{display:flex;gap:6px;align-items:center;flex-wrap:wrap;padding:8px 10px;border-top:1px solid var(--line)}
 .rbar .info{font-size:12px;color:var(--muted);margin-left:auto}
@@ -145,6 +145,22 @@ td input{width:100%;min-width:140px;min-height:32px;padding:4px 6px;font-family:
 .tag{font-size:11px;border:1px solid var(--warn);color:var(--warn);border-radius:6px;padding:0 5px;margin-left:4px}
 footer{border-top:1px solid var(--line);padding:20px 0 36px;color:var(--muted);font-size:13px;margin-top:24px}
 footer a{color:var(--ink)}
+/* v3.4.0 phone chart: full screen + collapsible order bar + 44 px tap targets */
+.chartbox.lw-fs{display:flex;flex-direction:column;padding-bottom:60px!important}
+.chartbox.lw-fs>.chartwrap{order:-2}
+.chartbox.lw-fs>.rbar{order:-1}
+.obar-toggle{display:none}
+html.lw-fs-on #orderCard.obar-fs{position:fixed;left:0;right:0;bottom:0;z-index:9001;margin:0;border-radius:12px 12px 0 0;max-height:62vh;max-height:62dvh;overflow:auto;padding-top:0;box-shadow:0 -6px 24px rgba(0,0,0,.45)}
+html.lw-fs-on #orderCard.obar-fs .obar-toggle{display:flex;position:sticky;top:0;z-index:1;width:100%;min-height:48px;align-items:center;justify-content:center;gap:6px;border:0;border-bottom:1px solid var(--line);background:var(--panel);color:var(--ink);font-weight:800;font-size:15px;cursor:pointer;margin-bottom:8px}
+html.lw-fs-on #orderCard.obar-fs.obar-collapsed{padding-bottom:0}
+html.lw-fs-on #orderCard.obar-fs.obar-collapsed>:not(.obar-toggle){display:none!important}
+html.lw-fs-on #orderCard.obar-fs.obar-collapsed .obar-toggle{margin-bottom:0;border-bottom:0}
+@media (pointer:coarse){
+  .seg button,.side button,.rbar .btn,.rbar select,.place,#osize{min-height:44px}
+  .learn-toggle{min-height:44px}
+  .learn-toggle input{width:22px;height:22px}
+  details summary{min-height:44px;display:flex;align-items:center}
+}
 </style>
 
 <link rel="manifest" href="/manifest.webmanifest">
@@ -156,7 +172,7 @@ footer a{color:var(--ink)}
 <link rel="stylesheet" href="../../lotwise-fonts.css?v=1181694d">
 <link rel="stylesheet" href="../../lotwise-rtl.css?v=b9464d18">
 <link rel="stylesheet" href="../../lotwise-chrome.css?v=2f11cffe">
-<link rel="stylesheet" href="../../lotwise-theme.css?v=6aec44df">
+<link rel="stylesheet" href="../../lotwise-theme.css?v=db872599">
 <style>.lang-select{appearance:none;background:var(--panel2,#1B2420);border:1px solid var(--line,#2A3630);border-radius:8px;color:var(--ink,#E4E8E5);padding:6px 28px 6px 10px;font:600 13px/1.2 Inter,system-ui,sans-serif;min-height:36px;cursor:pointer}.lang{background:transparent;border:0;padding:0}.visually-hidden{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);border:0}</style>
 </head>
 <body>
@@ -180,7 +196,7 @@ footer a{color:var(--ink)}
       <div class="sym-results" id="symResults" role="listbox" hidden></div></div>
     <label><span data-i18n="exchange">Биржа</span><select id="ex"></select></label>
     <label><span data-i18n="symbol">Рынок</span><select id="sym"></select></label>
-    <label><span data-i18n="tf">Таймфрейм</span><select id="tf"><option>1m</option><option selected>5m</option><option>15m</option><option>1h</option><option>4h</option><option>1d</option></select></label>
+    <label><span data-i18n="tf">Таймфрейм</span><select id="tf"><option>1m</option><option>3m</option><option selected>5m</option><option>15m</option><option>30m</option><option>1h</option><option>2h</option><option>4h</option><option>1d</option><option>1w</option></select></label>
     <label class="ronly" hidden><span data-i18n="start">Время старта</span><input id="rstart" type="datetime-local"></label>
     <button class="btn primary ronly" id="rload" hidden data-i18n="load">Загрузить</button>
     <span class="status" id="status" aria-live="polite"></span>
@@ -284,20 +300,21 @@ footer a{color:var(--ink)}
 <footer>
   <div class="wrap">
     <p data-i18n="disclaimer">Симуляция для обучения. Без сигналов и инвестиционных советов. Реальное исполнение, комиссии и правила ликвидации различаются по биржам. Публичные рыночные данные Binance, OKX, Bybit и других бирж.</p>
-    <p>Lotwise v3.3.0 · <a href="../calculator/" data-i18n="navCalc">Калькулятор</a> · <a href="../trade/" data-i18n="navTrade">Практика</a> · <a href="../journal/" data-i18n="navJournal">Журнал</a> · <a href="../learn/" data-i18n="navLearn">Обучение</a> · <a href="../markets/" data-i18n="navMarkets">Рынки сегодня</a> · <a href="../news/" data-i18n="navNews">Новости</a> · <a href="../pro/" data-i18n="navPro">Pro-данные</a> · <a href="../knowledge/" data-foot="knowledge">База знаний</a> · <a href="../brokers/" data-foot="brokers">Брокеры и биржи</a> · <a href="../about/" data-foot="about">О Lotwise</a> · <a href="../faq/" data-foot="faq">Вопросы и ответы</a> · <a href="../storage/" data-foot="storage">Ваши данные</a> · <a href="../legal/" data-foot="legal">Правовая информация</a> · <a href="../teacher/" data-i18n="navTeacher">Для преподавателей</a> · <a href="../kontakt/" data-i18n="navContact">Контакты</a> · <a href="../datenschutz/" data-i18n="navPrivacy">Конфиденциальность</a> · <a href="https://github.com/denizyaman752-commits/trading-companion" rel="noopener noreferrer">GitHub</a> · <a href="https://github.com/denizyaman752-commits/trading-companion/issues" data-i18n="bug" rel="noopener noreferrer">Сообщить об ошибке</a> · <a href="https://github.com/Lotwise-app/lotwise-app.github.io/issues/new?template=translation.yml" data-i18n="reportTranslation" rel="noopener noreferrer">Сообщить о проблеме с переводом</a></p>
+    <p>Lotwise v3.4.0 · <a href="../calculator/" data-i18n="navCalc">Калькулятор</a> · <a href="../trade/" data-i18n="navTrade">Практика</a> · <a href="../journal/" data-i18n="navJournal">Журнал</a> · <a href="../learn/" data-i18n="navLearn">Обучение</a> · <a href="../markets/" data-i18n="navMarkets">Рынки сегодня</a> · <a href="../news/" data-i18n="navNews">Новости</a> · <a href="../pro/" data-i18n="navPro">Pro-данные</a> · <a href="../knowledge/" data-foot="knowledge">База знаний</a> · <a href="../brokers/" data-foot="brokers">Брокеры и биржи</a> · <a href="../about/" data-foot="about">О Lotwise</a> · <a href="../faq/" data-foot="faq">Вопросы и ответы</a> · <a href="../storage/" data-foot="storage">Ваши данные</a> · <a href="../legal/" data-foot="legal">Правовая информация</a> · <a href="../legal/#operator" data-foot="operator" dir="ltr">© 2026 Deniz Yaman · MIT</a> · <a href="../teacher/" data-i18n="navTeacher">Для преподавателей</a> · <a href="../kontakt/" data-i18n="navContact">Контакты</a> · <a href="../datenschutz/" data-i18n="navPrivacy">Конфиденциальность</a> · <a href="https://github.com/Lotwise-app/lotwise-app.github.io" rel="noopener noreferrer">GitHub</a> · <a href="https://github.com/Lotwise-app/lotwise-app.github.io/issues" data-i18n="bug" rel="noopener noreferrer">Сообщить об ошибке</a> · <a href="https://github.com/Lotwise-app/lotwise-app.github.io/issues/new?template=translation.yml" data-i18n="reportTranslation" rel="noopener noreferrer">Сообщить о проблеме с переводом</a></p>
   </div>
 </footer>
 
 <script src="../../lotwise-state.js?v=f3e599c1"></script>
 <script src="../../engine.js?v=c8d100cb"></script>
-<script src="../../paper.js?v=9c7e4cb9"></script>
+<script src="../../paper.js?v=4fec24a9"></script>
 <script src="../../brokers-data.js?v=db393e20"></script>
 <script src="../../cfd-math.js?v=1268b85a"></script>
-<script src="../../refdata.js?v=6a98307b"></script>
-<script src="../../cfd-i18n.js?v=43017e49"></script>
+<script src="../../refdata.js?v=6cdbb5be"></script>
+<script src="../../cfd-i18n.js?v=1acdd5b1"></script>
 <script src="../../lotwise-currency.js?v=35dbffb2"></script>
 <script src="../../migrate.js?v=76c3bda3"></script>
 <script src="../../learn-math.js?v=301a9cc1"></script>
+<script src="../../chart-touch.js?v=347ea782"></script>
 <script>
 const T = {
   en: {
@@ -414,6 +431,7 @@ const T = {
     liveOnlyTag: "live only",
     histLiveTitle: "History: {hist} \xB7 Live: {live}",
     noHistory: "No history available \u2013 chart fills from now",
+    tfBuilt: "{ex} has no {tf} candles \u2013 they are built here from {small} candles (open, high, low, close, volume)",
     replayUnavailable: "Replay is not available for this exchange (no public candle history from the browser).",
     replaySuggest: "Replay works with {alt}.",
     replayUse: "Use {alt} for Replay",
@@ -591,6 +609,7 @@ const T = {
     liveOnlyTag: "nur Live",
     histLiveTitle: "Verlauf: {hist} \xB7 Live: {live}",
     noHistory: "Kein Verlauf verf\xFCgbar \u2013 Chart f\xFCllt sich ab jetzt",
+    tfBuilt: "{ex} bietet keine {tf}-Kerzen \u2013 sie werden hier aus {small}-Kerzen gebaut (Er\xF6ffnung, Hoch, Tief, Schluss, Volumen)",
     replayUnavailable: "Replay ist f\xFCr diese B\xF6rse nicht verf\xFCgbar (keine \xF6ffentlichen Kerzen-Historie aus dem Browser).",
     replaySuggest: "Replay funktioniert mit {alt}.",
     replayUse: "{alt} f\xFCr Replay nutzen",
@@ -768,6 +787,7 @@ const T = {
     liveOnlyTag: "sadece canl\u0131",
     histLiveTitle: "Ge\xE7mi\u015F: {hist} \xB7 Canl\u0131: {live}",
     noHistory: "Ge\xE7mi\u015F yok \u2013 grafik \u015Fimdiden dolacak",
+    tfBuilt: "{ex} {tf} mumu sunmuyor \u2013 burada {small} mumlar\u0131ndan olu\u015Fturuluyor (a\xE7\u0131l\u0131\u015F, y\xFCksek, d\xFC\u015F\xFCk, kapan\u0131\u015F, hacim)",
     replayUnavailable: "Bu borsa i\xE7in Replay yok (taray\u0131c\u0131dan genel mum ge\xE7mi\u015Fi al\u0131nam\u0131yor).",
     replaySuggest: "Replay {alt} ile \xE7al\u0131\u015F\u0131r.",
     replayUse: "Replay i\xE7in {alt} kullan",
@@ -945,6 +965,7 @@ const T = {
     liveOnlyTag: "\u0645\u0628\u0627\u0634\u0631 \u0641\u0642\u0637",
     histLiveTitle: "\u0627\u0644\u0633\u062C\u0644: {hist} \xB7 \u0645\u0628\u0627\u0634\u0631: {live}",
     noHistory: "\u0644\u0627 \u0633\u062C\u0644 \u0645\u062A\u0627\u062D \u2014 \u064A\u064F\u0645\u0644\u0623 \u0627\u0644\u0631\u0633\u0645 \u0645\u0646 \u0627\u0644\u0622\u0646",
+    tfBuilt: "{ex} has no {tf} candles \u2013 they are built here from {small} candles (open, high, low, close, volume)",
     replayUnavailable: "Replay \u063A\u064A\u0631 \u0645\u062A\u0627\u062D \u0644\u0647\u0630\u0647 \u0627\u0644\u0645\u0646\u0635\u0629 (\u0644\u0627 \u0633\u062C\u0644 \u0634\u0645\u0648\u0639 \u0639\u0627\u0645 \u0645\u0646 \u0627\u0644\u0645\u062A\u0635\u0641\u062D).",
     replaySuggest: "\u064A\u0639\u0645\u0644 Replay \u0645\u0639 {alt}.",
     replayUse: "\u0627\u0633\u062A\u062E\u062F\u0645 {alt} \u0644\u0640 Replay",
@@ -1144,6 +1165,7 @@ const T = {
     liveOnlyTag: "solo en vivo",
     histLiveTitle: "Historial: {hist} \xB7 En vivo: {live}",
     noHistory: "Sin historial \u2014 el gr\xE1fico se llena desde ahora",
+    tfBuilt: "{ex} has no {tf} candles \u2013 they are built here from {small} candles (open, high, low, close, volume)",
     replayUnavailable: "Replay no disponible para este exchange (sin historial p\xFAblico de velas desde el navegador).",
     replaySuggest: "Replay funciona con {alt}.",
     replayUse: "Usar {alt} para Replay",
@@ -1343,6 +1365,7 @@ const T = {
     liveOnlyTag: "\u0442\u043E\u043B\u044C\u043A\u043E live",
     histLiveTitle: "\u0418\u0441\u0442\u043E\u0440\u0438\u044F: {hist} \xB7 Live: {live}",
     noHistory: "\u0418\u0441\u0442\u043E\u0440\u0438\u0438 \u043D\u0435\u0442 \u2014 \u0433\u0440\u0430\u0444\u0438\u043A \u0437\u0430\u043F\u043E\u043B\u043D\u044F\u0435\u0442\u0441\u044F \u0441 \u0442\u0435\u043A\u0443\u0449\u0435\u0433\u043E \u043C\u043E\u043C\u0435\u043D\u0442\u0430",
+    tfBuilt: "{ex} has no {tf} candles \u2013 they are built here from {small} candles (open, high, low, close, volume)",
     replayUnavailable: "Replay \u043D\u0435\u0434\u043E\u0441\u0442\u0443\u043F\u0435\u043D \u0434\u043B\u044F \u044D\u0442\u043E\u0439 \u0431\u0438\u0440\u0436\u0438 (\u043D\u0435\u0442 \u043F\u0443\u0431\u043B\u0438\u0447\u043D\u043E\u0439 \u0438\u0441\u0442\u043E\u0440\u0438\u0438 \u0441\u0432\u0435\u0447\u0435\u0439 \u0438\u0437 \u0431\u0440\u0430\u0443\u0437\u0435\u0440\u0430).",
     replaySuggest: "Replay \u0440\u0430\u0431\u043E\u0442\u0430\u0435\u0442 \u0441 {alt}.",
     replayUse: "\u0418\u0441\u043F\u043E\u043B\u044C\u0437\u043E\u0432\u0430\u0442\u044C {alt} \u0434\u043B\u044F Replay",
@@ -1542,6 +1565,7 @@ const T = {
     liveOnlyTag: "s\xF3 ao vivo",
     histLiveTitle: "Hist\xF3rico: {hist} \xB7 Ao vivo: {live}",
     noHistory: "Sem hist\xF3rico \u2014 o gr\xE1fico preenche a partir de agora",
+    tfBuilt: "{ex} has no {tf} candles \u2013 they are built here from {small} candles (open, high, low, close, volume)",
     replayUnavailable: "Replay indispon\xEDvel para esta exchange (sem hist\xF3rico p\xFAblico de candles no navegador).",
     replaySuggest: "Replay funciona com {alt}.",
     replayUse: "Usar {alt} para Replay",
@@ -1761,6 +1785,7 @@ function Chart(canvas, legend) {
     e.preventDefault();
     self.zoom(e.deltaY < 0 ? 1.15 : 1 / 1.15);
   }, { passive: false });
+  const tdist = (e) => Math.hypot(e.touches[0].clientX - e.touches[1].clientX, e.touches[0].clientY - e.touches[1].clientY);
   canvas.addEventListener("touchstart", (e) => {
     if (e.touches.length === 1 && self.tools && self.tools.down(pt(e.touches[0].clientX, e.touches[0].clientY), e)) {
       toolDrag = true;
@@ -1770,7 +1795,7 @@ function Chart(canvas, legend) {
     if (e.touches.length === 1) drag = { x: e.touches[0].clientX, off: self.offset };
     if (e.touches.length === 2) {
       drag = null;
-      pinch = { d: Math.abs(e.touches[0].clientX - e.touches[1].clientX), bw: self.bw };
+      pinch = { d: tdist(e), bw: self.bw };
     }
   }, { passive: true });
   canvas.addEventListener("touchmove", (e) => {
@@ -1781,7 +1806,7 @@ function Chart(canvas, legend) {
       return;
     }
     if (pinch && e.touches.length === 2) {
-      const d = Math.abs(e.touches[0].clientX - e.touches[1].clientX);
+      const d = tdist(e);
       self.bw = Math.max(2, Math.min(40, pinch.bw * d / Math.max(20, pinch.d)));
       self.draw();
     } else if (drag && e.touches.length === 1) {
@@ -2404,6 +2429,13 @@ async function gunzipText(buf) {
   const stream = new Blob([buf]).stream().pipeThrough(ds);
   return await new Response(stream).text();
 }
+function noteTfBuilt() {
+  const E = ex(), pl = Paper.tfPlan(E, base(), tf());
+  if (pl && !pl.native) {
+    const src = E.cfd && E.source ? E.source(base()) : null;
+    showExNote(t("tfBuilt", { ex: src ? src.name : E.name || $("#ex").value, tf: tf(), small: pl.tf }));
+  }
+}
 function showExNote(text) {
   const el = $("#exNote");
   if (!el) return;
@@ -2523,7 +2555,7 @@ async function fetchRecent() {
   const E = ex();
   if (!E.capabilities || !E.capabilities.rest || !E.klinesUrl(base(), tf(), { limit: 10 })) return [];
   const lim = $("#ex").value === "binance" ? 500 : 300;
-  return E.parseKlines(await getJSON(E.klinesUrl(base(), tf(), { limit: lim })));
+  return loadK(E, base(), tf(), { limit: lim });
 }
 async function fetchBorrowedHistory() {
   const b = base(), timeframe = tf();
@@ -2532,9 +2564,8 @@ async function fetchBorrowedHistory() {
       if (!Paper.marketsForExchange(id).some((m) => m.id === b)) continue;
       const E = Paper.EXCHANGES[id];
       const lim = id === "binance" ? 500 : 300;
-      const req = E.klinesUrl(b, timeframe, { limit: lim });
-      if (!req) continue;
-      const ks = E.parseKlines(await getJSON(req));
+      if (!E.klinesUrl(b, timeframe, { limit: lim })) continue;
+      const ks = await loadK(E, b, timeframe, { limit: lim });
       if (ks && ks.length) return { source: id, candles: ks };
     } catch (e) {
     }
@@ -2550,8 +2581,17 @@ function histBoundaryIndex(arr) {
 function refreshHistBoundary() {
   chart.setHistBoundary(histBoundaryIndex(liveCandles));
 }
+function loadK(E, b, timeframe, opt) {
+  return Paper.loadKlines(E, b, timeframe, opt, getJSON);
+}
 async function fetchRange(from, to, m) {
   const E = Paper.EXCHANGES[m.ex], ms = Paper.TF_MS[m.tf], out = [];
+  const plan = Paper.tfPlan(E, m.base, m.tf);
+  if (!plan) return [];
+  if (!plan.native) {
+    const small = await fetchRange(Paper.tfFloor(from, m.tf), to, Object.assign({}, m, { tf: plan.tf }));
+    return Paper.aggregateCandles(small, m.tf, plan.tf).filter((c) => c.t >= from && c.t < to);
+  }
   const base2 = () => m.base, tf2 = () => m.tf;
   const style = (E.rangeStyleFor ? E.rangeStyleFor(m.base) : E.rangeStyle) || (m.ex === "binance" ? "forward" : "backward");
   if (!E.capabilities || !E.capabilities.replay) return [];
@@ -2636,6 +2676,10 @@ function chartTitleText() {
     const histName = Paper.EXCHANGES[hm.source] && Paper.EXCHANGES[hm.source].name || hm.source;
     return t("histLiveTitle", { hist: histName, live: ex().name }) + " \xB7 " + contractLabel() + " \xB7 " + tf();
   }
+  if (cfdOn()) {
+    const src = ex().source ? ex().source(base()) : null;
+    return ct("chartSrc", { src: src ? src.name : "\u2013", broker: ex().name }) + " \xB7 " + base() + " CFD \xB7 " + tf();
+  }
   return Paper.chartTitle ? Paper.chartTitle($("#ex").value, base(), tf()) : ex().name + " \xB7 " + contractLabel() + " Perpetual \xB7 " + tf();
 }
 function clearLiveOnlyTimer() {
@@ -2658,8 +2702,7 @@ function armLiveOnlyTimeout(token) {
   }, 1e4);
 }
 function seedCandleFromPrice(price) {
-  const ms = tfMs();
-  const t0 = Date.now() - Date.now() % ms;
+  const t0 = Paper.tfFloor(Date.now(), tf());
   const p = String(price);
   return { t: t0, o: p, h: p, l: p, c: p, v: "0", closed: false };
 }
@@ -2669,6 +2712,7 @@ function applyLiveSnapshot(token, snap) {
   const recent = Array.isArray(snap) ? snap : snap && snap.candles || [];
   const nextHist = Array.isArray(snap) ? histMeta : snap ? snap.hist : null;
   if (snap && snap.noHistory) showExNote(t("noHistory"));
+  else noteTfBuilt();
   histMeta = nextHist || null;
   liveCandles = (recent || []).map((c) => {
     const n = toNum(c);
@@ -2801,11 +2845,10 @@ async function pollLiveCandle(token) {
   const failedId = $("#ex").value;
   try {
     const E = ex();
-    const req = E.klinesUrl(base(), tf(), { limit: 2 });
-    if (!req) return;
-    const raw = await getJSON(req);
+    const plan = Paper.tfPlan(E, base(), tf());
+    if (!E.klinesUrl(base(), tf(), { limit: 2 })) return;
+    const ks = await loadK(E, base(), tf(), { limit: plan && !plan.native ? plan.factor + 1 : 2 });
     if (token !== loadToken || liveFeed !== "rest") return;
-    const ks = E.parseKlines(raw);
     if (!ks.length) return;
     onLiveTick(ks[ks.length - 1]);
   } catch (e) {
@@ -2813,8 +2856,7 @@ async function pollLiveCandle(token) {
     if (!Paper.isExchangeUnavailable(e) || failedId === (Paper.FALLBACK_EX || "okx") || isCfdEx(failedId)) return;
     try {
       const fb = Paper.EXCHANGES[Paper.FALLBACK_EX || "okx"];
-      const raw = await getJSON(fb.klinesUrl(base(), tf(), { limit: 2 }));
-      fb.parseKlines(raw);
+      await loadK(fb, base(), tf(), { limit: 2 });
       if (token !== loadToken) return;
       adoptFallbackAfterFail(failedId, e);
       startLive();
@@ -2824,6 +2866,8 @@ async function pollLiveCandle(token) {
 }
 function connectWs(token, background) {
   const E = ex();
+  const wsPlan = Paper.tfPlan(E, base(), tf()) || { tf: tf(), native: true };
+  const wsTf = wsPlan.tf, wsAgg = wsPlan.native ? null : Paper.liveAggregator(tf(), wsPlan.tf);
   clearTimeout(wsTimer);
   clearInterval(pingTimer);
   pingTimer = null;
@@ -2839,7 +2883,7 @@ function connectWs(token, background) {
   }
   let sock;
   try {
-    sock = new WebSocket(E.wsUrl(base(), tf()));
+    sock = new WebSocket(E.wsUrl(base(), wsTf));
   } catch (e) {
     if (!background) startRestFallback(token, true);
     else scheduleWsRetry(token);
@@ -2857,7 +2901,7 @@ function connectWs(token, background) {
   sock.onopen = () => {
     if (token !== loadToken || ws !== sock) return;
     if (E.wsSubscribe) try {
-      sock.send(E.wsSubscribe(base(), tf()));
+      sock.send(E.wsSubscribe(base(), wsTf));
     } catch (e) {
     }
     if (E.wsPing) pingTimer = setInterval(() => {
@@ -2907,8 +2951,12 @@ function connectWs(token, background) {
         return;
       }
     }
-    const k = E.parseWs(msg);
+    let k = E.parseWs(msg);
     if (!k) return;
+    if (wsAgg) {
+      k = wsAgg.push(k);
+      if (!k) return;
+    }
     if (liveFeed !== "ws") {
       stopRestPoll();
       liveFeed = "ws";
@@ -3060,7 +3108,8 @@ async function loadReplay() {
   const ms = tfMs(), token = ++loadToken;
   const failedId = $("#ex").value;
   if (cfdOn()) {
-    const earliest = Date.now() - (ex().depth(base()) - 250) * ms;
+    const dPlan = Paper.tfPlan(ex(), base(), tf()), span = ex().depth(base()) * Paper.TF_MS[dPlan ? dPlan.tf : tf()];
+    const earliest = Date.now() - span + Math.min(250 * ms, span / 2);
     if (startMs < earliest) {
       startMs = Math.ceil(earliest / ms) * ms;
       $("#rstart").value = toLocalInput(new Date(startMs));
@@ -3070,6 +3119,7 @@ async function loadReplay() {
   setStatus(t("stLoading"));
   try {
     await finishReplayLoad(token, startMs, ms);
+    if (token === loadToken) noteTfBuilt();
   } catch (e) {
     if (token !== loadToken) return;
     if (Paper.isExchangeUnavailable(e) && failedId !== (Paper.FALLBACK_EX || "okx") && !isCfdEx(failedId)) {
@@ -4068,10 +4118,11 @@ else setMode("live");
 })();
 </script>
 <script src="../../pro-i18n.js?v=da4dbdc2"></script>
-<script src="../../pro-math.js?v=ce890884"></script>
-<script src="/trade/chart-tools.js?v=05c9444c"></script>
+<script src="../../pro-math.js?v=faf8a017"></script>
+<script src="/trade/chart-tools.js?v=154a03cf"></script>
+<script src="/trade/chart-mobile.js?v=b817b50d"></script>
 <script src="/trade/sd-exercise.js?v=ca518c7f"></script>
-<script src="../../teacher-core.js?v=ceb0b2e0"></script>
+<script src="../../teacher-core.js?v=f63b52aa"></script>
 <script src="/trade/task-mode.js?v=04a06948"></script>
 
 <script src="../../lotwise-lang.js?v=8ebaeadd"></script>
@@ -4079,7 +4130,7 @@ else setMode("live");
 <script src="../../lotwise-native.js?v=2638d06c"></script>
 
 <script src="../../lotwise-config.js?v=f416a5ed"></script>
-<script src="../../knowledge-terms.js?v=508a957c"></script>
+<script src="../../knowledge-terms.js?v=297ed9ca"></script>
 <script src="../../lotwise-terms.js?v=d0491609"></script>
 <script src="../../help-data.js?v=882b3406"></script>
 <script src="../../lotwise-chat.js?v=a4fbc3a9"></script>
@@ -4087,7 +4138,7 @@ else setMode("live");
 <script src="/lotwise-guide-i18n.js?v=bfc7adaf"></script>
 <script src="/lotwise-guide-core.js?v=e00cbb3c"></script>
 <script src="/search-data.js?v=a8baaf54"></script>
-<script src="/lotwise-guide.js?v=92ef3eec"></script>
+<script src="/lotwise-guide.js?v=67e5f8fe"></script>
 <script src="/lotwise-nav.js?v=36efdbb6"></script>
 </body>
 </html>

@@ -22,7 +22,7 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, "..");
 const SRC = path.join(ROOT, "src");
 const SITE = "https://lotwise-app.github.io";
-const VERSION = "3.3.0";
+const VERSION = "3.4.0";
 const SITEMAP_DATE = "2026-12-11";
 
 globalThis.LearnMath = require("../src/learn-math.js");
@@ -291,7 +291,7 @@ function pageShell({ lang, enPath, srcRel, title, desc, body, bodyAttrs, scripts
   const up = "../".repeat(depth);
   const footer = `<footer>
   <div class="wrap">
-    <div>Lotwise v${VERSION} · <a href="${up}calculator/">${esc(L.calc)}</a> · <a href="${up}trade/">${esc(C.navTrade || L.trade)}</a> · <a href="${up}journal/">${esc(L.journal)}</a> · <a href="${up}learn/">${esc(L.learn)}</a> · <a href="${up}markets/">${esc(L.markets)}</a> · <a href="${up}news/">${esc(L.news)}</a> · <a href="${up}pro/">${esc(L.pro)}</a> · <!--LW_BROKERS--><a href="${up}teacher/">${esc(L.teacher)}</a> · <a href="${up}kontakt/">${esc(L.contact)}</a> · <a href="${up}datenschutz/">${esc(L.privacy)}</a> · <a href="https://github.com/denizyaman752-commits/trading-companion">GitHub</a> · <a href="https://github.com/denizyaman752-commits/trading-companion/issues">${esc(C.bug)}</a> · <a href="https://github.com/Lotwise-app/lotwise-app.github.io/issues/new?template=translation.yml">${esc(C.reportTranslation)}</a></div>
+    <div>Lotwise v${VERSION} · <a href="${up}calculator/">${esc(L.calc)}</a> · <a href="${up}trade/">${esc(C.navTrade || L.trade)}</a> · <a href="${up}journal/">${esc(L.journal)}</a> · <a href="${up}learn/">${esc(L.learn)}</a> · <a href="${up}markets/">${esc(L.markets)}</a> · <a href="${up}news/">${esc(L.news)}</a> · <a href="${up}pro/">${esc(L.pro)}</a> · <!--LW_BROKERS--><a href="${up}teacher/">${esc(L.teacher)}</a> · <a href="${up}kontakt/">${esc(L.contact)}</a> · <a href="${up}datenschutz/">${esc(L.privacy)}</a> · <a href="https://github.com/Lotwise-app/lotwise-app.github.io">GitHub</a> · <a href="https://github.com/Lotwise-app/lotwise-app.github.io/issues">${esc(C.bug)}</a> · <a href="https://github.com/Lotwise-app/lotwise-app.github.io/issues/new?template=translation.yml">${esc(C.reportTranslation)}</a></div>
   </div>
 </footer>`;
   const html = `<!DOCTYPE html>

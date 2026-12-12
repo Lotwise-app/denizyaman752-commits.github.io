@@ -278,7 +278,11 @@ def run_v330(pw, BASE, check, route_apis, hyperliquid, FAKE_WS, art_dir=None):
         pg.locator("#sdxPanel").scroll_into_view_if_needed()
         shot(pg, "v330-sd-exercise-1440", "#sdxPanel")
         h = zone["top"] - zone["bottom"]
-        draw(zone["top"] + 3 * h, zone["bottom"] - 3 * h, zone["i0"], zone["i1"])
+        # v3.4.0: keep the wide box inside the visible price range – a click outside the plot is (correctly) ignored,
+        # and where the zone sits depends on the date of the mock candles
+        rng = pg.evaluate("[chart.geo.lo, chart.geo.hi]")
+        pad = (rng[1] - rng[0]) * 0.03
+        draw(min(zone["top"] + 3 * h, rng[1] - pad), max(zone["bottom"] - 3 * h, rng[0] + pad), zone["i0"], zone["i1"])
         pg.click("#sdxCheck")
         code2 = pg.get_attribute("#sdxOut", "data-code")
         check(code2 == "tooWide", f"exercise: much wider box → 'too wide' feedback ({code2})")

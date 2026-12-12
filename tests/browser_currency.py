@@ -63,6 +63,9 @@ def run_v220_currency(pw, BASE, check, route_apis, FAKE_WS, shot_dir=None, art_d
     def new_page(cur=None, extra_js="", lang_prefix=""):
         ctx = b.new_context(viewport={"width": 390, "height": 844}, device_scale_factor=2)
         route_apis(ctx)
+        # v3.4.0: the markets page also loads Kraken reference prices – mocked, so the test never depends on the network
+        from browser_v310 import kraken as _kraken
+        ctx.route("https://api.kraken.com/**", _kraken)
         init = FAKE_WS + "try{localStorage.setItem('tc_lang_chosen','1');localStorage.setItem('lw_install_dismiss_until', String(Date.now() + 864e5));localStorage.setItem('lw_migrate_hint_seen','1');}catch(e){}"
         if cur:
             init += "try{if(!sessionStorage.getItem('__lwInit')){localStorage.setItem('lw_currency','%s');sessionStorage.setItem('__lwInit','1');}}catch(e){}" % cur
@@ -199,7 +202,7 @@ def run_v220_currency(pw, BASE, check, route_apis, FAKE_WS, shot_dir=None, art_d
     with pg.expect_download() as dl:
         pg.click("#lwgExport")
     bk = json.loads(open(dl.value.path(), encoding="utf-8").read())
-    check(bk.get("lotwise") == "lotwise-backup" and bk.get("app") == "3.3.0", f"backup: header app 3.3.0 ({bk.get('app')})")
+    check(bk.get("lotwise") == "lotwise-backup" and bk.get("app") == "3.4.0", f"backup: header app 3.4.0 ({bk.get('app')})")
     check(bk.get("keys", {}).get("lw_currency") == "BRL", "backup: export contains lw_currency")
     pg.evaluate("(() => { const s = document.getElementById('curSelectMyData'); s.size = 13; s.style.height = 'auto'; })()")
     shot(pg, "v220-currency-picker-mydata-390", pg.locator("#lwgMyData"))
